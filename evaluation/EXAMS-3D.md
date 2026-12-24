@@ -43,3 +43,5 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | npc | 1 | Fairness check | Foes who flee win "close fights" (+16); hidden aim help for the player (5 to 7 points); players' habits not as described; too much luck |
 | ux | 1 | Fairness check | 6 must-fix faults, among them a false zero for a late start and half marks for easing by the game's clock |
 | ux | 2 | Repaired | Reference 49.7 of 60 measured, naive 9.2, sample 0. Marks 2.4 times too large lose only 2.6, so that is left to the judges |
+| economy | 1 | Fairness check | Impossible jobs counted as worthless offers; repairs priced before `fade`; the newcomer did not save as described |
+| ux | 2 | Plain agent, three judges | 72.7 (43.5 measured, judges 29.4, 29.4, 28.9). **Locked**, hash `b994e129733138e8` |
