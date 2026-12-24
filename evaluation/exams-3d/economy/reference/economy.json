@@ -1,0 +1,40 @@
+{
+  "parts": [
+    { "id": "w0", "slot": "wing", "rank": 1, "price": 34, "craft": 0, "area": 16, "span": 8 },
+    { "id": "f0", "slot": "frame", "rank": 1, "price": 46, "craft": 0, "hull": 70, "hold": 40 },
+    { "id": "r0", "slot": "rudder", "rank": 1, "price": 54, "craft": 0, "grip": 2, "steady": 1 },
+    { "id": "a0", "slot": "arms", "rank": 1, "price": 54, "craft": 0, "fire": 2, "line": 3 },
+    { "id": "w1", "slot": "wing", "rank": 1, "price": 108, "craft": 2, "area": 23, "span": 11 },
+    { "id": "f1", "slot": "frame", "rank": 1, "price": 95, "craft": 2.1, "hull": 75.4, "hold": 90 },
+    { "id": "r1", "slot": "rudder", "rank": 1, "price": 30, "craft": 2, "grip": 6, "steady": 1 },
+    { "id": "a1", "slot": "arms", "rank": 1, "price": 65, "craft": 2, "fire": 4, "line": 8 },
+    { "id": "w2", "slot": "wing", "rank": 2, "price": 173, "craft": 4, "area": 13, "span": 12 },
+    { "id": "f2", "slot": "frame", "rank": 3, "price": 139, "craft": 4, "hull": 140, "hold": 20 },
+    { "id": "r2", "slot": "rudder", "rank": 2, "price": 50, "craft": 4.4, "grip": 3, "steady": 7.2 },
+    { "id": "a2", "slot": "arms", "rank": 2, "price": 84, "craft": 4, "fire": 9, "line": 2 },
+    { "id": "w3", "slot": "wing", "rank": 3, "price": 298, "craft": 6, "area": 27, "span": 14 },
+    { "id": "f3", "slot": "frame", "rank": 3, "price": 214, "craft": 6, "hull": 150, "hold": 130 },
+    { "id": "r3", "slot": "rudder", "rank": 3, "price": 85, "craft": 6, "grip": 9, "steady": 1 },
+    { "id": "a3", "slot": "arms", "rank": 3, "price": 146, "craft": 6, "fire": 5, "line": 11 },
+    { "id": "w4", "slot": "wing", "rank": 4, "price": 373, "craft": 8, "area": 9, "span": 13.8 },
+    { "id": "f4", "slot": "frame", "rank": 4, "price": 265, "craft": 8, "hull": 220, "hold": 30 },
+    { "id": "r4", "slot": "rudder", "rank": 4, "price": 65, "craft": 8, "grip": 5, "steady": 8 },
+    { "id": "a4", "slot": "arms", "rank": 4, "price": 181, "craft": 7.7, "fire": 12, "line": 3 },
+    { "id": "w5", "slot": "wing", "rank": 4, "price": 440, "craft": 9.3, "area": 22, "span": 16 },
+    { "id": "f5", "slot": "frame", "rank": 5, "price": 290, "craft": 10, "hull": 230, "hold": 160 },
+    { "id": "r5", "slot": "rudder", "rank": 5, "price": 146, "craft": 10, "grip": 10, "steady": 6 },
+    { "id": "a5", "slot": "arms", "rank": 5, "price": 249, "craft": 10, "fire": 12, "line": 12 }
+  ],
+  "start": { "wing": "w0", "frame": "f0", "rudder": "r0", "arms": "a0", "money": 40 },
+  "pay": {
+    "haul": { "base": 14.91, "km": 2.37, "climb": 2.12, "load": 4.04, "storm": 3.21, "danger": 2.06 },
+    "post": { "base": 18.06, "km": 6.74, "climb": 3.01, "load": 0.92, "storm": 4.5, "danger": 2.01 },
+    "peak": { "base": 17.93, "km": 2.22, "climb": 6.98, "load": 0, "storm": 2.85, "danger": 0 },
+    "hunt": { "base": 27.87, "km": 2.41, "climb": 3.21, "load": 0, "storm": 3.21, "danger": 9.65 },
+    "salvage": { "base": 22.01, "km": 2.24, "climb": 5.01, "load": 6.01, "storm": 4.01, "danger": 0 }
+  },
+  "levelPay": [1.135,1.666,1.8,2.347,3.085],
+  "licences": [{ "price": 342, "flights": 6 }, { "price": 555, "flights": 6 }, { "price": 945, "flights": 6 }, { "price": 1710, "flights": 6 }, { "price": 2689, "flights": 6 }],
+  "board": { "offers": 5, "weights": { "haul": 1, "post": 1, "peak": 1, "hunt": 1, "salvage": 1 } },
+  "rules": { "repairShare": 0.05, "repairBase": 5, "wreckShare": 0.6, "failPay": 0.6, "glut": 0.1, "recover": 0.276, "fade": 0.3 }
+}
