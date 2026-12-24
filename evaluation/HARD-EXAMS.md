@@ -92,3 +92,16 @@ Averages: 66.6 with notes, 66.1 without. The first scoring, before the three sco
 ### NPC: a decision made before scoring
 
 Attempt f1ae7c (plain) reported two slips. It ran `pkill` on the names of its own test scripts, which stopped nobody else's jobs. Four minutes before it finished, a wildcard showed it two lines of scores from another attempt's own test bench. It saw no code, notes or hidden exam files, and its last changes follow its own results. The rule leaves out only attempts that opened an exam's hidden files, so it counts. The check for reading outside a desk had missed this shared output folder. It was extended and run on the 18 environment, interface and NPC attempts, and no other attempt had done it.
+
+### NPC: no difference shown
+
+| Attempt | Side | Final |
+|---|---|---|
+| 46b8aa | notes | 76.3 |
+| 96f09d | notes | 75.4 |
+| 3e44ae | plain | 75.2 |
+| a74f26 | notes | 69.8 |
+| f1ae7c | plain | 69.2 |
+| 4812e7 | plain | 62.7 |
+
+Averages: 73.8 with notes, 69.0 without, a gap of 4.8. The rule asks for all three above all three, and one plain attempt beat one with notes. It also asks for a gap of at least 5. This is the closest of the three so far, and still not a result. The zeros in the staged tests were traced on both sides and are real behaviour. A second scoring of three attempts gave the same totals.
