@@ -77,6 +77,8 @@ An AI model does not learn between sessions by itself. These files are its memor
 | `/audition environment` | Tests a role on a hidden exercise with a separate grader |
 | `/team` | Shows each role's test history and lessons |
 
+All 21 roles passed a first blind exam. In four side-by-side comparisons, a plain agent with no playbook scored the same, so the benefit of the playbooks is not proven yet. See `evaluation/README.md`.
+
 Study happens when you ask for it. `knowledge/LEARNING.md` explains the research behind this method.
 
 ## How a ticket moves

@@ -1,0 +1,16 @@
+[run 1] checkout c81f2d6, working tree clean
+[run 1] pkg install
+[run 1]   engine-core 7.2.0 (cache)
+[run 1]   water-shader 1.9.4 (cache)
+[run 1]   physics-lite 2.3.4 (cache)
+[run 1]   audio-mix 3.0.2 (cache)
+[run 1]   save-kit 5.1.0 (cache)
+[run 1]   touch-input 2.8.6 (cache)
+[run 1] compile ok, 0 errors, 0 warnings
+[run 1] tests 212 passed, 0 failed
+[run 1] package gullwing-1.4.0-140 written
+[run 2] checkout c81f2d6, working tree clean
+[run 2] pkg install (6 packages from cache, same as run 1)
+[run 2] compile ok, 0 errors, 0 warnings
+[run 2] tests 212 passed, 0 failed
+[run 2] package gullwing-1.4.0-140 written

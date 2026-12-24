@@ -1,0 +1,32 @@
+# Client logs, playtest 14, lot 7. The test rig lined the clocks up, so times match server.log to the millisecond.
+
+## Cy, messages received
+60.060 seq=40 prev=39 lot.opened lot=7 price=50 durationMs=20000
+62.160 seq=41 prev=40 price.changed lot=7 price=80 leader=Ada
+64.060 seq=43 prev=41 price.changed lot=7 price=100 leader=Cy
+64.060 seq=44 prev=43 gold.private gold=400 held=100
+66.510 seq=46 prev=44 price.changed lot=7 price=130 leader=Ada
+66.510 seq=48 prev=46 gold.private gold=500 held=0
+66.580 seq=49 prev=48 price.changed lot=7 price=150 leader=Bea
+71.320 seq=52 prev=49 price.changed lot=7 price=170 leader=Bea
+80.060 seq=54 prev=52 lot.closed lot=7 winner=Bea paid=170
+
+## Bea
+66.100 screen price=100 leader=Cy, button reads "Raise to 120"
+66.400 tap raise
+66.400 send conn=b1 cmdId=6 raise lot=7 by=20
+66.560 socket closed
+66.560 screen "Reconnecting"
+71.140 send conn=b2 resend 1 command: cmdId=1 raise lot=7 by=20
+71.320 snapshot applied
+71.380 seq=52 price=170 leader=Bea
+71.380 ack cmdId=1 accepted
+
+## Dov
+60.320 lot.opened lot=7, countdown starts at 20.0
+80.120 countdown reads 0.2
+80.120 tap raise
+80.120 send conn=d1 cmdId=2 raise lot=7 by=20
+80.320 countdown reads 0.0
+80.320 lot.closed lot=7 winner=Bea paid=170
+80.760 ack cmdId=2 rejected reason=closed

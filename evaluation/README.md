@@ -18,6 +18,15 @@ Run one with `/audition <role>`. Results are kept in `results/` and `results.jso
 - After a blind exam, add the general lesson to a playbook if it is worth it, never the exam's own case or figures.
 - Never edit a rubric to turn a fail into a pass. If a rubric is wrong, record why in `rubric-changes.md` and grade again from the start.
 
+## Do the playbooks help? Not shown yet
+
+On 2026-12-24 all 21 roles passed their first blind exam (mostly 8/8, lowest 6/8). Four of those exams were also given to a plain agent with no playbook: environment, npc, economy and ux. It scored 8/8 on all four, the same as the trained roles. Its work and grades are in `controls/`.
+
+- So a pass shows that a role is competent at that task. It does not show that the playbook made the difference.
+- These exams are too easy to tell the two apart. They also give all the facts on paper, so they do not test looking at a picture, long projects or work between roles.
+- Four exams, run once each, is a small sample. All candidates and graders use the same family of model.
+- Next: write harder exams, and always run a plain agent beside the trained one. Cut any part of a playbook that never changes a result.
+
 ## Planted defects
 
 ```bash

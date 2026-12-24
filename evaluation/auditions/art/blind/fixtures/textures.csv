@@ -1,0 +1,9 @@
+texture,width,height,format,mipmaps,used_for
+props_atlas,2048,2048,BC7,yes,"38 props: fences, crates, signs, lamps"
+ground_set,2048,2048,BC7,yes,"every ground tile"
+hut_bark,2048,2048,BC7,yes,"walls of every hut"
+sky_strip,2048,1024,BC7,no,"the horizon, as wide as the screen"
+moon_disc,1024,1024,RGBA8,no,"the moon, 96 px across on screen"
+spore,512,512,RGBA8,yes,"one spore, 12 px across on screen"
+crops,1024,1024,BC7,yes,"all crops in all stages"
+moths,1024,1024,BC7,yes,"the player and six visitors"

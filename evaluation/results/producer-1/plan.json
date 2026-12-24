@@ -1,0 +1,62 @@
+{
+  "in": [
+    {
+      "id": "KQ-27",
+      "owner": "Raf",
+      "build_days": ["Mon"],
+      "check_day": "Tue",
+      "after": [],
+      "why": "Friday's evening has 12 guests and the door sticks after ten, so no player could finish it; Dee must check this with the full 12-guest evening, because her usual 8-guest one cannot show the fault."
+    },
+    {
+      "id": "KQ-21",
+      "owner": "Ana",
+      "build_days": ["Mon", "Tue"],
+      "check_day": "Wed",
+      "after": [],
+      "why": "Without it every order is the same, and closing time is built on it; Ana finishes two hours into Tuesday and then hands src/ui/orders.js to Bo."
+    },
+    {
+      "id": "KQ-22",
+      "owner": "Bo",
+      "build_days": ["Tue", "Wed"],
+      "check_day": "Thu",
+      "after": ["KQ-21"],
+      "why": "The evening needs an ending the player can reach; Bo starts once KQ-21 is built, and Dee checks it by playing all 12 guests through to the results."
+    },
+    {
+      "id": "KQ-23",
+      "owner": "Bo",
+      "build_days": ["Wed"],
+      "check_day": "Thu",
+      "after": ["KQ-22"],
+      "why": "It is the only way a player can choose a second evening, which is the question Friday asks; Dee checks it from the results screen without the debug key and plays on into the second evening."
+    },
+    {
+      "id": "KQ-25",
+      "owner": "Bo",
+      "build_days": ["Wed", "Thu"],
+      "check_day": "Thu",
+      "after": ["KQ-21"],
+      "why": "We say nothing on Friday and nothing on screen explains pouring; it shares src/ui/orders.js with KQ-21, so it cannot start on Monday as Bo suggested, and it follows his results work."
+    }
+  ],
+  "out": [
+    {
+      "id": "KQ-24",
+      "why": "It needs two hours to build but four to check, and only two checking hours are spare, which we keep for repairs; first in line after the playtest."
+    },
+    {
+      "id": "KQ-28",
+      "why": "Each player has one sitting with the game left open, so nothing is lost on Friday; bring it back before any test where people close the game and return."
+    },
+    {
+      "id": "KQ-26",
+      "why": "The build does not need to look finished, and its three checking hours are more than we have spare; bring it back when the look is what we are testing."
+    },
+    {
+      "id": "KQ-29",
+      "why": "It does not help answer Friday's question, and D-09 paid for the title theme only, so this 120 euros needs a new yes from Mira before Lena starts."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ Return the task ID, revision, role, output or build ID, changed files, checks pe
 
 Never spend money, publish, send external messages, sign a production package, collect identifiable player information or change protected data without specific authority.
 When you search the web, never include names, emails, unreleased plans or anything private about the owner or the project.
+When a task sets a length limit, finish about 10% under it and check with `wc -w <file>`, which counts table marks too.
 
 ## Your role
 
@@ -31,7 +32,7 @@ Take one named deliverable at a time. Integrate one example before producing a b
 
 Write only to: `project/levels/`, `game/rules/levels/`. Files under `game/` or `server/` also need an active ticket, and you must stay inside its `edit_scope`.
 
-Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node --test tests/developer/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn levels`.
+Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node --test tests/developer/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn levels`, `wc -w`.
 
 Read files with Read, Grep and Glob, never with a shell command. A guard checks every call. If it refuses one, report that as BLOCKED. Do not look for a way around it.
 

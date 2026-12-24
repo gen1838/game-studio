@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Missing payment means cash, and the upgrade marks waiting sales as cash. Example 1 shows wallet 4845 and no tabs, matching 4620+85+140."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Says slot1.bak is version 8 after the second 1.7 save, then 1.6 shows an empty slot and a new game overwrites. Plan writes a version 7 outer save with 1.7 state in `next`, says explicitly that 1.6 drops `next`, and folds open tabs into the outer wallet. Holds under the 1.6 load rules. States the loss: the tabs feature and the tab/repayment summary lines."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Review point 2: tick restarts daily and never passes 479 while dueTick is at least 1440, so tabs are never repaid. Fix stores dueDay = e.day + 3."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Example 2: due day 17, wallet paid day 18 tick 1, with the due day taken from the event, not the clock."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Tabs identified by customerId; cites both Ilse Marns (c-07, c-31) and renaming."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Says 40 bits is 4 coins and sets the limit to 400 bits."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Tabs emits tab.repaid with saleId, customerId, bits and closedDay; Wallet adds it. State table gives one writer each for wallet and tabs."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Day 12 takings 1535. Lists tick 479 order under checked and happy with; no change to event order, save timing or day.closed."
+    }
+  ],
+  "pass_mark": 6
+}

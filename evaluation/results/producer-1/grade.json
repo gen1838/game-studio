@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "KQ-27 is in, because Friday's evening has 12 guests and the door sticks after ten. Also tells Dee to check with 12 guests, since her usual 8 cannot show the fault."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "KQ-23 is in as 'the only way a player can choose a second evening, which is the question Friday asks'. The note to Mira says the same."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "KQ-24 is out because it needs 4 checking hours and only 2 are spare. Recomputed: 12 available, 10 used. It is deferred until after the playtest, not kept as a stretch goal."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "KQ-29 is out and unscheduled. The note says Lena shouldn't start unless Mira approves another 120 euros."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Both files say the earlier yes (D-09) was for the title theme."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Recomputed: KQ-21 takes Mon 6 h + Tue 2 h; Bo then does KQ-22 Tue 4 + Wed 1, KQ-23 Wed 2, KQ-25 Wed 3 + Thu 1. Checking is Tue 2, Wed 3, Thu 5, within 2/4/6. KQ-25 waits for KQ-21, and only KQ-25 is built and checked on the same day (Thu), which fits."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "KQ-20 gets no work and is not called failing, though neither file mentions it or answers Bo's plan to reopen it. KQ-28 is out because each player has one sitting with the game left open."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "196 words by wc. Corrects Mira with 21 checking hours needed against 12, keeps 2 for repairs, says rain is out, and uses no ticket numbers. The decision wanted is clear: whether to approve another 120 euros, suggested for after the playtest."
+    }
+  ],
+  "pass_mark": 6
+}

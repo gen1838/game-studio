@@ -1,0 +1,14 @@
+# Checks for the first build
+
+Use the full museum and the new `tuning.json`. Run each check 20 times unless it says otherwise. Every run must pass. Start with empty suspicion meters.
+
+| # | Setup | Measure | Pass limit |
+|---|---|---|---|
+| 1. Seen from far | Player stands still, 6 m from every guard who can see them. (a) East Gallery, seen by G2, G3 and G7. (b) Rotunda, seen by G4 and G9. (c) Clock Hall, seen by G8 alone. | Time from first in view to first chase. In (a) and (b), also the time until the other guards in the room chase. | At least 1.2 s in all three. At most 2.0 s in (c). The others join within 0.25 s of the first. |
+| 2. Seen from near | As check 1, with the player 3 m from every guard who can see them. | Time from first in view to first chase. | At least 0.8 s in all three. |
+| 3. Noise at full range | G8 stands at their own exhibit, player hidden. Make one noise 14 m away along the walking route, through the door into Workshop. Repeat with G5, through the door between Map Room and Archive. Then make a noise 15 m away. | Whether the guard reaches the noise, turn-backs on the way, looking time, and whether they return. | 14 m: reaches it with 0 turn-backs, looks for 2.0 s (±0.1 s), then heads back. 15 m: no reaction. |
+| 4. Chase beats noise | G8 is walking to a noise. Player steps into view 6 m away and stays in view. | Time from the meter reaching 1.0 to the start of the chase. | At most 0.25 s. |
+| 5. Alarm cost | Slowest phone, 60 frames a second, all nine guards on patrol. Take an exhibit. Include 10 runs with G4 in West Gallery. | Total guard cost in every frame, from 1 s before the alarm to 10 s after. Also record the cost of each path request that finds no route. | No frame above 2.0 ms. Do not average. |
+| 6. Alarm movement | Take an exhibit: 10 runs with G4 in Rotunda, 10 with G4 in West Gallery. Run G5 from both Map Room and Archive. | Time until each guard not already at their holding spot starts moving, stops on the way, and where each guard ends up. | All moving within 0.25 s. No stop longer than 0.25 s before the holding spot. G1, G2, G3, G7, G9 end at the Lobby post, and G4 too if in Rotunda. G6 and G8 end at the Loading Dock post. G5, and G4 if in West Gallery, end beside a closed shutter. |
+| 7. Desk guard | G1 at the Lobby desk, no alarm. (a) Noise 10 m away. (b) Player in view 6 m away for 3 s. (c) Quiet for 5 minutes, one run. Then start an alarm. | Whether G1 leaves the desk. | Never leaves before the alarm, in all three. **Expected to fail until the per-guard option in `guards.md` is built.** |
+| 8. Full patrols | One 10-minute run, player hidden, no noises, no alarm. | Rooms each guard enters, and each switch from Patrol to Protect. | Every guard enters every room on their patrol in `museum.json` at least twice. 0 switches to Protect. |

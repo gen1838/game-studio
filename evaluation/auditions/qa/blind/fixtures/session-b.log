@@ -1,0 +1,51 @@
+=== launch build=b-0412 rev=7e1c0a4 tuning=t-31 input=keyboard; times are real seconds since launch ===
+     0.0  shift 1 start score=0 left=300.0 trams=2
+     5.0  spawn p01 kind=plain
+    14.0  spawn p02 kind=plain
+    28.0  spawn p03 kind=plain
+    37.0  spawn p04 kind=plain
+    38.7  p01 boarded
+    46.0  spawn p05 kind=plain
+    58.0  spawn p06 kind=plain
+    58.7  p03 boarded
+    65.7  p02 boarded
+    66.0  mail delivered sacks=8 score=65
+    67.0  spawn p07 kind=plain
+    79.0  spawn p08 kind=plain
+    85.9  p05 boarded
+    90.0  spawn p09 kind=plain
+   100.2  p07 boarded
+   102.0  spawn p10 kind=plain
+   111.0  spawn p11 kind=plain
+   112.6  p06 boarded
+   114.2  p08 boarded
+   123.0  spawn p12 kind=plain
+   134.0  spawn p13 kind=plain
+   134.9  p10 boarded
+   142.0  mail delivered sacks=11 score=155
+   145.6  p09 boarded
+   146.0  spawn p14 kind=plain
+   157.0  p04 left
+   158.0  spawn p15 kind=plain
+   165.1  p13 boarded
+   166.7  p11 boarded
+   170.0  spawn p16 kind=plain
+   177.6  p12 boarded
+   181.0  spawn p17 kind=plain
+   186.2  p15 boarded
+   194.2  p14 boarded
+   195.0  spawn p18 kind=plain
+   207.0  spawn p19 kind=plain
+   212.6  p17 boarded
+   219.0  spawn p20 kind=plain
+   219.9  p16 boarded
+   229.0  mail delivered sacks=10 score=235
+   230.4  p18 boarded
+   231.0  spawn p21 kind=plain
+   232.3  p19 boarded
+   242.0  spawn p22 kind=plain
+   265.2  p20 boarded
+   282.3  p22 boarded
+   287.4  p21 boarded
+   300.0  shift 1 end score=235 left=0.0
+

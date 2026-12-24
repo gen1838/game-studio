@@ -1,0 +1,23 @@
+{
+  "music_start": {
+    "plays": [
+      {"cue": "mus_calm", "bus": "music", "gain_db": 0},
+      {"cue": "mus_tension", "bus": "music", "gain_db": 0},
+      {"cue": "mus_pulse", "bus": "music", "gain_db": 0},
+      {"cue": "mus_strings", "bus": "music", "gain_db": 0}
+    ]
+  },
+  "dive_start": {"plays": [{"cue": "amb_deep", "bus": "ambience", "gain_db": 0}]},
+  "beacon_ping": {
+    "plays": [{"cue": "beacon", "bus": "world", "gain_db": 0, "position": "diver", "full_to_m": 10, "silent_at_m": 60}],
+    "every_s": 2.5,
+    "visual": "amber_ring"
+  },
+  "leak_open": {"plays": [{"cue": "leak_hiss", "bus": "world", "gain_db": 0, "position": "leak", "full_to_m": 3, "silent_at_m": 12}], "visual": "amber_ring"},
+  "air_low": {
+    "plays": [{"cue": "air_low", "bus": "cockpit", "gain_db": 0, "delay_s": 0}, {"cue": "vo_air_low", "bus": "voice", "gain_db": 0, "delay_s": 0}],
+    "visual": "air_gauge_blinks"
+  },
+  "hull_touch": {"plays": [{"cue": "hull_knock", "bus": "cockpit", "gain_db": 0}], "visual": "screen_edge_white"},
+  "diver_found": {"plays": [{"cue": "vo_diver_found", "bus": "voice", "gain_db": 0}], "visual": "caption"}
+}

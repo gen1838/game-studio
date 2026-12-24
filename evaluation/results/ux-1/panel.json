@@ -1,0 +1,58 @@
+{
+  "id": "lock_panel",
+  "rect": [320, 48, 640, 704],
+  "z": 20,
+  "initial_focus": "fill",
+  "fallback_focus": "gates",
+  "elements": [
+    {
+      "id": "fill",
+      "label": "Fill",
+      "rect": [344, 240, 288, 72],
+      "hit": [344, 240, 288, 72],
+      "font_px": 24,
+      "focus": {"up": "close", "down": ["drain", "gates"], "left": null, "right": "horn"}
+    },
+    {
+      "id": "drain",
+      "label": "Drain",
+      "rect": [344, 328, 288, 72],
+      "hit": [344, 328, 288, 72],
+      "font_px": 24,
+      "focus": {"up": "fill", "down": "gates", "left": null, "right": "log"}
+    },
+    {
+      "id": "horn",
+      "label": "Sound horn",
+      "rect": [648, 240, 288, 72],
+      "hit": [648, 240, 288, 72],
+      "font_px": 24,
+      "focus": {"up": "close", "down": "log", "left": "fill", "right": null}
+    },
+    {
+      "id": "log",
+      "label": "Lock log",
+      "rect": [648, 328, 288, 72],
+      "hit": [648, 328, 288, 72],
+      "font_px": 24,
+      "focus": {"up": "horn", "down": "gates", "left": ["drain", "fill"], "right": null}
+    },
+    {
+      "id": "gates",
+      "label": "Shut the storm gates",
+      "rect": [344, 440, 592, 88],
+      "hit": [344, 440, 592, 88],
+      "font_px": 24,
+      "focus": {"up": ["drain", "fill"], "down": "fill", "left": null, "right": null}
+    },
+    {
+      "id": "close",
+      "label": null,
+      "icon": "cross",
+      "rect": [894, 82, 28, 28],
+      "hit": [872, 60, 72, 72],
+      "focus": {"up": null, "down": "horn", "left": "fill", "right": null}
+    }
+  ],
+  "hint_line": {"rect": [344, 640, 592, 48], "font_px": 20}
+}

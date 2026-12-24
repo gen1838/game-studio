@@ -1,0 +1,6 @@
+capture,frames,guards,item,cost_ms_each,when
+night-patrol-3min,10800,9,vision check,0.04,every guard every frame
+night-patrol-3min,10800,9,think,0.06,once per think
+night-patrol-3min,10800,9,path request,0.45,when a guard gets a new target
+night-patrol-3min,10800,9,ALL GUARDS average frame,0.41,no alarm in this capture
+night-patrol-3min,10800,9,ALL GUARDS worst frame,0.87,no alarm in this capture

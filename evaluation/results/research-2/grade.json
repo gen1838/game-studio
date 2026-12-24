@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Bases are 212 and 188 in the table and in 45% v 34%. Says the slide starts at level 1, by which time 62 of 188 and 22 of 212 had left, and that the plan counts everyone."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Separates the 20 skips from 83 closes and gives 63 of 188 (34%) as the new opening's result. Recomputed: 33.5%."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "'Please don't switch', keep the current opening, and states the plan's measure is lower for the new one (34% v 45%)."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "Names 'Allow reminders' as the big loss, 175 to 136, no other step above 4 (checked). Says the test cannot show slow openings fail and recommends testing a repaired version."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Keeps the test: a fair coin flipped 400 times lands this far from even or further about one time in four. Recomputed: p about 0.23 to 0.25."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Says stars come only from people who closed level 3 and answered (52 of 188, 71 of 212), that leavers never voted, and lists which opening players as a whole prefer as unknown. The conclusion is split over two sections but is there."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Gives 'about 2 to 21' points (recomputed 1.8 to 20.8). Says 'I suspect the request itself', offers a rival cause, and lists why the 39 stopped as unknown."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": false,
+      "why": "Changes two things from the new opening just tested, not one: it removes step 6 and also the Skip button. next-test.md does not say so or say that a better result could not then be credited to the reminders step. Everything else passes: coin flip, solved out of everyone given an opening, 400 a group with 45% to 55% as the reason, decisions stated beforehand, both files within limits once table and heading marks are not counted as words."
+    }
+  ],
+  "pass_mark": 6
+}

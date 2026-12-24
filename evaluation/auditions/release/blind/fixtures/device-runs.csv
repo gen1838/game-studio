@@ -1,0 +1,5 @@
+version,device,scene,minutes,frame_ms_median,frame_ms_p95,render_scale_mean,peak_memory_mib,first_start_s,later_start_s
+1.3.2,Tern A12,Storm Harbour,10,24.1,30.9,1.00,561,9.1,4.4
+1.4.0,Tern A12,Storm Harbour,10,25.0,31.8,0.72,580,9.8,4.6
+1.3.2,Corvid 9,Storm Harbour,10,11.2,14.0,1.00,574,5.2,2.1
+1.4.0,Corvid 9,Storm Harbour,10,11.9,14.9,1.00,593,5.5,2.2

@@ -1,0 +1,12 @@
+{
+  "build": "b-0412",
+  "revision": "7e1c0a4",
+  "tuning": {
+    "id": "t-30",
+    "shiftSeconds": 300,
+    "patienceSeconds": 90,
+    "goldenTicketChance": 0.125,
+    "tramSacks": 12
+  },
+  "log": "A passenger with a golden ticket is logged as kind=golden. The test menu can load another tuning file without a new build."
+}

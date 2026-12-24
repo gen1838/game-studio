@@ -1,0 +1,5 @@
+{
+  "sun": {"azimuth_deg": 180, "elevation_deg": 5.6, "colour_kelvin": 4300},
+  "sky": {"value": 0.62},
+  "fog": {"value": 0.62, "start_m": 186, "density_per_m": 0.042}
+}

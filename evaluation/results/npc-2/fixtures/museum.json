@@ -1,0 +1,27 @@
+{
+  "rooms": ["Lobby", "Rotunda", "East Gallery", "West Gallery", "Map Room", "Archive", "Clock Hall", "Workshop", "Loading Dock"],
+  "exitPosts": ["Lobby", "Loading Dock"],
+  "links": [
+    { "between": ["Lobby", "Rotunda"], "type": "arch" },
+    { "between": ["Rotunda", "East Gallery"], "type": "arch" },
+    { "between": ["Rotunda", "West Gallery"], "type": "shutter" },
+    { "between": ["West Gallery", "Map Room"], "type": "arch" },
+    { "between": ["Map Room", "Archive"], "type": "door" },
+    { "between": ["Map Room", "Workshop"], "type": "shutter" },
+    { "between": ["East Gallery", "Clock Hall"], "type": "shutter" },
+    { "between": ["Clock Hall", "Workshop"], "type": "door" },
+    { "between": ["Workshop", "Loading Dock"], "type": "door" }
+  ],
+  "guards": [
+    { "id": "G1", "patrol": ["Lobby"] },
+    { "id": "G2", "patrol": ["East Gallery"] },
+    { "id": "G3", "patrol": ["East Gallery"] },
+    { "id": "G4", "patrol": ["Rotunda", "West Gallery"] },
+    { "id": "G5", "patrol": ["Map Room", "Archive"] },
+    { "id": "G6", "patrol": ["Workshop", "Loading Dock"] },
+    { "id": "G7", "patrol": ["East Gallery"] },
+    { "id": "G8", "patrol": ["Clock Hall"] },
+    { "id": "G9", "patrol": ["Lobby", "Rotunda"] }
+  ],
+  "notes": "Guards open doors. Nobody opens a shutter until the alarm ends."
+}

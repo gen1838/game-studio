@@ -10,3 +10,7 @@ Audition the role: $ARGUMENTS
 3. Start a separate general-purpose agent as the grader. Give it `evaluation/auditions/<role>/<set>/rubric.md` and the candidate's folder. Ask for strict pass or fail with a reason for each criterion, saved as JSON: `{"criteria":[{"id","critical","pass","why"}],"pass_mark":n}`.
 4. `node evaluation/audition.mjs record <role> <set> <grade file>`.
 5. On a fail, show the owner what was missed. Improve the playbook, never the rubric, and use a fresh task before claiming the role improved: passing a repeated test may only show that it has seen the answers.
+
+## Compare with a plain agent
+
+For a blind exam, also give the same `task.md` and `fixtures/` to a general-purpose agent in a scratch folder. Tell it not to open this project. Have a separate grader mark it with the same rubric, and save the work and `grade.json` in `evaluation/controls/<role>/`. Report both scores side by side. If they are equal, say that the exam does not show the playbook helped.

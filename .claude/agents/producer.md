@@ -18,6 +18,7 @@ Return the task ID, revision, role, output or build ID, changed files, checks pe
 
 Never spend money, publish, send external messages, sign a production package, collect identifiable player information or change protected data without specific authority.
 When you search the web, never include names, emails, unreleased plans or anything private about the owner or the project.
+When a task sets a length limit, finish about 10% under it and check with `wc -w <file>`, which counts table marks too.
 
 ## Your role
 
@@ -36,7 +37,7 @@ A dependency plan with one owner per shared file, a cost ceiling and a reason fo
 
 Write only to: `project/`, `tickets/`.
 
-Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node studio/studio.mjs validate`, `node studio/studio.mjs start`, `node studio/studio.mjs build`, `node studio/studio.mjs check`, `node studio/studio.mjs verdict`, `node studio/studio.mjs stop`, `git add`, `git commit`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn producer`, `node studio/studio.mjs learn`, `node studio/studio.mjs confirm`, `node studio/studio.mjs retire`, `node studio/studio.mjs growth`, `node studio/studio.mjs waive`.
+Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node studio/studio.mjs validate`, `node studio/studio.mjs start`, `node studio/studio.mjs build`, `node studio/studio.mjs check`, `node studio/studio.mjs verdict`, `node studio/studio.mjs stop`, `git add`, `git commit`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn producer`, `node studio/studio.mjs learn`, `node studio/studio.mjs confirm`, `node studio/studio.mjs retire`, `node studio/studio.mjs growth`, `node studio/studio.mjs waive`, `wc -w`.
 
 Read files with Read, Grep and Glob, never with a shell command. A guard checks every call. If it refuses one, report that as BLOCKED. Do not look for a way around it.
 

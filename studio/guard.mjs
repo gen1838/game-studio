@@ -41,6 +41,9 @@ export function decide(call, roster, state) {
     const ok = commands.some((c) => command === c || command.startsWith(c.endsWith('/') ? c : c + ' '));
     if (!ok) return refuse(`${name} may only run: ${commands.join(', ')}.`);
     if (/evaluation/i.test(command)) return refuse('the evaluation exercises are hidden from the agents they test.');
+    // History and wide diffs would show the hidden exercises too.
+    if (!main && /^git log\b/.test(command) && !/^git log( (--oneline|--stat|--name-only|-n \d+|-\d+))*$/.test(command)) return refuse('git log may only list commits, for example "git log --oneline -20".');
+    if (!main && /^git diff\b/.test(command) && !/^git diff( (--stat|--name-only|--cached))+$/.test(command) && !/^git diff( --cached)? -- [\w./-]*\w[\w./-]*$/.test(command)) return refuse('name what to compare, for example "git diff -- game/src".');
     return null;
   }
   const target = input.file_path ?? input.notebook_path;

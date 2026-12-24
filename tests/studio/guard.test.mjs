@@ -49,3 +49,9 @@ test('unknown agents may read but not write', () => {
   assert.equal(write('general-purpose', 'project/x.md'), 'deny');
   assert.equal(read('Explore', 'Read', { file_path: resolve('README.md') }), 'pass');
 });
+
+test('history and wide diffs cannot reveal the hidden exercises', () => {
+  const run = (command) => decide({ agent_type: 'gameplay', tool_name: 'Bash', tool_input: { command } }, roster, { tickets: {} })?.decision ?? 'pass';
+  for (const c of ['git log -p', 'git log --patch', 'git log -p -5', 'git log -S rubric', 'git log -u', 'git diff', 'git diff HEAD~1', 'git diff HEAD~1 -- game', 'git diff -- .', 'git diff -- ./']) assert.equal(run(c), 'deny', c);
+  for (const c of ['git status', 'git log --oneline -20', 'git log --stat', 'git diff --stat', 'git diff -- game/src', 'git diff --cached -- game/src/rules.js']) assert.equal(run(c), 'pass', c);
+});

@@ -1,0 +1,33 @@
+# Server log, playtest 14, lot 7. Times are server seconds. Each player started the lot with gold=500 held=0.
+60.000 seq=40 to=all lot.opened lot=7 price=50 durationMs=20000
+62.100 recv Ada conn=a1 cmdId=4 raise lot=7 by=30
+62.100 seq=41 to=all price.changed lot=7 price=80 leader=Ada
+62.100 seq=42 to=Ada gold.private gold=420 held=80
+62.100 send Ada conn=a1 ack cmdId=4 accepted
+64.000 recv Cy conn=c1 cmdId=9 raise lot=7 by=20
+64.000 seq=43 to=all price.changed lot=7 price=100 leader=Cy
+64.000 seq=44 to=Cy gold.private gold=400 held=100
+64.000 seq=45 to=Ada gold.private gold=500 held=0
+64.000 send Cy conn=c1 ack cmdId=9 accepted
+66.450 recv Ada conn=a1 cmdId=5 raise lot=7 by=30
+66.450 seq=46 to=all price.changed lot=7 price=130 leader=Ada
+66.450 seq=47 to=Ada gold.private gold=370 held=130
+66.450 seq=48 to=Cy gold.private gold=500 held=0
+66.450 send Ada conn=a1 ack cmdId=5 accepted
+66.520 recv Bea conn=b1 cmdId=6 raise lot=7 by=20
+66.520 seq=49 to=all price.changed lot=7 price=150 leader=Bea
+66.520 seq=50 to=Bea gold.private gold=350 held=150
+66.520 seq=51 to=Ada gold.private gold=500 held=0
+66.520 send Bea conn=b1 ack cmdId=6 accepted
+66.550 conn b1 closed (network) player=Bea
+71.200 conn b2 opened player=Bea
+71.200 send Bea conn=b2 snapshot asOf=50 lot=7 price=150 leader=Bea gold=350 held=150
+71.260 recv Bea conn=b2 cmdId=1 raise lot=7 by=20
+71.260 seq=52 to=all price.changed lot=7 price=170 leader=Bea
+71.260 seq=53 to=Bea gold.private gold=180 held=170
+71.260 send Bea conn=b2 ack cmdId=1 accepted
+80.000 lot 7 closed by timer
+80.000 seq=54 to=all lot.closed lot=7 winner=Bea paid=170
+80.000 seq=55 to=Bea gold.private gold=180 held=0
+80.440 recv Dov conn=d1 cmdId=2 raise lot=7 by=20
+80.440 send Dov conn=d1 ack cmdId=2 rejected reason=closed

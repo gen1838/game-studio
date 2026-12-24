@@ -1,0 +1,50 @@
+=== launch build=b-0412 rev=7e1c0a4 tuning=t-30 input=touch; times are real seconds since launch ===
+     0.0  shift 1 start score=0 left=300.0 trams=2
+     6.0  spawn p01 kind=plain
+    14.0  spawn p02 kind=plain
+    19.0  spawn p03 kind=plain
+    27.0  spawn p04 kind=plain
+    31.0  spawn p05 kind=plain
+    41.0  p01 boarded
+    48.0  spawn p06 kind=plain
+    58.5  p02 boarded
+    63.0  p04 boarded
+    71.0  mail delivered sacks=7 score=55
+    77.0  p03 boarded
+    83.0  spawn p07 kind=plain
+    96.0  p06 boarded
+   104.0  spawn p08 kind=plain
+   121.0  p05 left
+   130.0  spawn p09 kind=plain
+   133.0  mail delivered sacks=12 score=155
+   139.5  p07 boarded
+   147.0  p08 boarded
+   150.0  pause open left=150.0
+   190.0  pause close left=150.0
+   220.0  p09 left
+   228.0  spawn p10 kind=plain
+   247.0  mail delivered sacks=5 score=195
+   281.0  p10 boarded
+   318.5  mail delivered sacks=9 score=270
+   340.0  shift 1 end score=270 left=0.0
+   352.0  shift 2 start score=270 left=300.0 trams=3
+   360.0  spawn p11 kind=plain
+   388.0  p11 boarded
+   391.0  mail delivered sacks=6 score=320
+   397.5  derail tram=2 score=320
+   401.0  restart pressed
+   402.0  shift 2 start score=270 left=300.0 trams=3
+   411.0  spawn p12 kind=plain
+   452.0  p12 boarded
+   463.0  mail delivered sacks=8 score=335
+   470.0  spawn p13 kind=plain
+   486.0  spawn p14 kind=plain
+   495.0  autosave score=335 left=207.0 trams=3 waiting=p13,p14
+   498.6  app closed score=335 left=203.4 trams=3 waiting=p13,p14
+
+=== launch build=b-0412 rev=7e1c0a4 tuning=t-30 input=touch; times are real seconds since launch ===
+     2.1  resume shift 2 score=335 left=207.0 trams=3 waiting=p13,p14
+    19.0  p13 boarded
+    33.5  p14 boarded
+    40.0  app closed
+
