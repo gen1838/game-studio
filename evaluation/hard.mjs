@@ -2,6 +2,7 @@
 //   node evaluation/hard.mjs freeze <dir>                       copies every role's notes to <dir>, once
 //   node evaluation/hard.mjs desks <role> <dir> <frozen notes>   makes 3 desks with notes and 3 without, under random names
 //   node evaluation/hard.mjs desk <role> <dir>                   makes one plain desk for calibration
+// Put EXAMS=exams-3d in front to use evaluation/exams-3d/<role> (rules: evaluation/EXAMS-3D.md).
 // The key to which desk is which is written to <dir>/<role>-key.json. Judges and graders never see it.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { randomBytes, randomInt } from 'node:crypto';
@@ -23,12 +24,12 @@ if (action === 'freeze') {
   }
   console.log(`OK    notes frozen in ${a}`);
 } else if (action === 'desk' || action === 'desks') {
-  const exam = `${root}/evaluation/auditions/${a}/hard`;
+  const exam = process.env.EXAMS ? `${root}/evaluation/${process.env.EXAMS}/${a}` : `${root}/evaluation/auditions/${a}/hard`;
   if (!existsSync(`${exam}/task.md`)) fail(`${exam}/task.md does not exist.`);
   if (!b) fail('Give a folder.');
   const sides = action === 'desk' ? ['plain'] : ['plain', 'plain', 'plain', 'notes', 'notes', 'notes'];
   for (let i = sides.length - 1; i > 0; i--) { const j = randomInt(i + 1); [sides[i], sides[j]] = [sides[j], sides[i]]; }
-  if (sides.includes('notes') && !existsSync(`${c}/${a}/playbook.md`)) fail('Give the folder with the frozen notes.');
+  if (sides.includes('notes') && !['playbook.md', 'field-notes.md'].some((f) => existsSync(`${c}/${a}/${f}`))) fail('Give the folder with the frozen notes.');
   const key = {};
   for (const side of sides) {
     const id = randomBytes(3).toString('hex'), desk = `${b}/${id}`;

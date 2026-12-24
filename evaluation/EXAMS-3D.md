@@ -1,0 +1,39 @@
+# Do the new field notes help? A test in 3D
+
+Written on 2026-12-24, before any of these exams existed. The rules below do not change after a result is seen.
+
+**Question.** With everything else equal, does an agent who reads a role's new field notes do better work than the same agent without them, in a game the notes were not written from?
+
+**Notes tested.** `knowledge/<role>/study/2026-12-24-field-notes.md` for environment, ux, npc and economy, with their two scripts, as saved in commit `34aa1c8`. Hash of the frozen copy: `66f1186f960ac05324e6ac278017ddd9f9dc61ce6d7260a4f2f0c70a00e93520`. The long playbooks are not given to either side.
+
+**The game.** *Kitewake*, a third-person 3D game of flight and combat among floating islands. The earlier exams were a side-scroller, a management screen, a top-down hunt and a trading season. The setting is in `exams-3d/WORLD.md`.
+
+**Exams.** One for each role in `exams-3d/<role>/`, scored from 0 to 100. The authors have not seen the notes, their evidence, the earlier exams or this file. They work from `exams-3d/AUTHORS.md`.
+
+**Fairness check, new this time.** An earlier exam had simulated players with a habit that its brief never mentioned, and that alone made an 8 point gap. So a second agent, also blind to the notes, compares each brief with its scorer before any attempt. Everything that moves the score must follow from the brief. Simulated players must differ in their habits, and the brief must describe those habits.
+
+**Calibration.** One plain agent tries each exam. A score from 25 to 75 locks it. Otherwise the author changes the difficulty and a new plain agent tries. Calibration scores are not used again.
+
+**The real run.** Three new attempts for each side: same agent type, model, tools, task and time guidance. The only difference is a `notes/` folder and one sentence telling the agent to read it. Attempts start in pairs, one from each side. Every attempt counts. The only reruns are for a machine fault before anything was delivered, and they are listed.
+
+**Judges.** Where people would judge, three new agents score pictures under random names. They are not told that two sides exist.
+
+## How the result is decided
+
+**Main result, all four roles together.** For each role, take the average with notes minus the average without. The result is the mean of those four gaps.
+- *The notes help:* the mean gap is at least +3 points, and shuffling the labels inside each exam gives a gap that large or larger in at most 5% of cases.
+- *The notes hurt:* the same in the other direction.
+- *No difference shown:* anything else.
+
+**For each role.** *Helped* only if all three attempts with notes beat all three without and the averages differ by at least 5 points. *Hurt* is the reverse. Otherwise *no difference shown*.
+
+**What follows.** If the notes help, the advice to the owner is to use them. If no difference is shown, the advice is not to add them to what agents must read.
+
+**If a scorer proves faulty** after the first real attempt: the fault is written down, all six are scored again with the repair, and both results are reported.
+
+**Limits.** With three attempts a side, this can only show a gap of about 5 points or more. Authors, reviewers, candidates and judges are the same family of model. Time and tokens used by each side are reported, because longer work could explain a gap.
+
+## Log
+
+| Exam | Version | Step | Outcome |
+|---|---|---|---|
