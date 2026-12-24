@@ -103,14 +103,14 @@ const INPAGE = (cfg) => {
     let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; if (o < 0.15) return false;
     const cl = H.clip(el, r, true); return cl.right - cl.left > 3 && cl.bottom - cl.top > 3;
   };
-  const scrolls = (e, ax) => { const v = getComputedStyle(e)['overflow' + ax]; return v === 'auto' || v === 'scroll'; };
+  const scrolls = (e, ax) => { const c = getComputedStyle(e), v = c['overflow' + ax]; return c.display !== 'contents' && (v === 'auto' || v === 'scroll'); };
   // rect after clipping by ancestors. reach: things that can be scrolled to count as shown.
   H.clip = (el, r, reach) => {
     let c = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
     let fixed = getComputedStyle(el).position === 'fixed';
     if (getComputedStyle(el).clipPath.startsWith('inset(50%')) return { left: 0, top: 0, right: 0, bottom: 0 };
     for (let e = el.parentElement; e && e !== document.documentElement && !fixed; e = e.parentElement) {
-      const s = getComputedStyle(e); if (s.position === 'fixed') fixed = true;
+      const s = getComputedStyle(e); if (s.display === 'contents') continue; if (s.position === 'fixed') fixed = true;
       if (s.clipPath.startsWith('inset(50%')) return { left: 0, top: 0, right: 0, bottom: 0 };
       if (e === document.body && getComputedStyle(document.documentElement).overflowY === 'visible') break;
       if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
@@ -334,9 +334,9 @@ class Stage {
     return { ok: false };
   }
   async activate(mode, names, opener) {
-    if (mode === 'pad' || mode === 'keys') { const r = await this.go(mode, names, opener); if (!r.ok) return r; await this.key(mode, 'A'); await this.settle(40); return { ok: true, presses: r.presses + 1 }; }
+    if (mode === 'pad' || mode === 'keys') { const r = await this.go(mode, names, opener); if (!r.ok) return r; await this.pace(); await this.key(mode, 'A'); await this.settle(40); return { ok: true, presses: r.presses + 1 }; }
     const p = await this.ev(([n, o]) => __h.tapPoint(n, o), [names, opener]); if (!p) return { ok: false };
-    if (mode === 'touch') await this.page.touchscreen.tap(p.x, p.y); else await this.page.mouse.click(p.x, p.y);
+    await this.pace(); if (mode === 'touch') await this.page.touchscreen.tap(p.x, p.y); else await this.page.mouse.click(p.x, p.y);
     await this.settle(60); return { ok: true, presses: 1 + p.swipes };
   }
   // Get to a control the way a player would: open what must be opened, close what is in the way, go there.
@@ -354,7 +354,9 @@ class Stage {
     }
     return { ok: false, presses };
   }
-  async pressHere(mode, p) { if (mode === 'pad' || mode === 'keys') await this.key(mode, 'A'); else if (mode === 'touch') await this.page.touchscreen.tap(p.x, p.y); else await this.page.mouse.click(p.x, p.y); await this.settle(60); }
+  // The brief promises one press a second. The game clock is ours but the page's own timers are real, so real presses must not come faster than a person's.
+  async pace() { const gap = 400 - (Date.now() - (this.last || 0)); if (gap > 0) await new Promise(r => setTimeout(r, gap)); this.last = Date.now(); }
+  async pressHere(mode, p) { await this.pace(); if (mode === 'pad' || mode === 'keys') await this.key(mode, 'A'); else if (mode === 'touch') await this.page.touchscreen.tap(p.x, p.y); else await this.page.mouse.click(p.x, p.y); await this.settle(60); }
   async job(mode, names, expect) {
     const had = await this.ev(() => __log.length); const r = await this.reach(mode, names); let presses = r.presses;
     if (r.ok) { await this.pressHere(mode, r.p); presses++; }

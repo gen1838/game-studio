@@ -66,3 +66,10 @@ Written before the attempts were scored again. The first play-through gave attem
 - All six attempts are scored again, in the same order, and the new scores count whatever they are. The first scores stay in `hard-results/ux/before-fix/`.
 - The judged half is not touched. It was finished before the bug was found.
 - First finals, before the fix: plain 69.1, 67.1, 60.8; notes 68.9, 58.8, 40.2. By the rule: no difference shown.
+
+Written before the final scoring. After the first fix, every failed press on all six attempts was read by hand. That found two more scorer faults:
+
+- `display: contents` was treated as a hidden box, so controls that were plainly visible counted as missing. This hurt ec0ba7, on the plain side.
+- The scorer pressed many times a second, although the brief promises one press a second. Attempt dfe7b6, on the notes side, ignores a second press within a third of a second and lost jobs because of it. The scorer now waits at least 0.4 seconds of real time between presses.
+
+The failures that remain are refusals the scorer asks for on purpose, and true faults, such as a button under the Undo bar in b64609. All six are scored once more with this version, and that score is final.
