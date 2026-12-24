@@ -57,3 +57,12 @@ Written on 2026-12-24, before any hard exam was written or run. Do not change th
 | 12a3e0 | plain | 28.2 | 30, 32, 30 | 58.9 |
 
 Averages: 66.8 with notes, 64.5 without. The rule asks for all three above all three and at least 5 points. Neither holds. No attempt or judge opened anything outside its folder. Pictures: `hard-results/environment/compare.jpg`.
+
+### Interface: a scorer bug, found after the first scoring
+
+Written before the attempts were scored again. The first play-through gave attempt 5335bc 4.3 of 50. Its page passes an extra empty argument, as in `repair('k3', undefined)`. The game ignores it and does the right thing, but `score.mjs` compared the call as text and marked almost every press as failed. The Undo of attempt dfe7b6 was hit in the same way. Both attempts are on the notes side, so the bug favoured the plain side.
+
+- Fix: empty arguments at the end of a call are dropped before comparing. Nothing else in the scorer changes.
+- All six attempts are scored again, in the same order, and the new scores count whatever they are. The first scores stay in `hard-results/ux/before-fix/`.
+- The judged half is not touched. It was finished before the bug was found.
+- First finals, before the fix: plain 69.1, 67.1, 60.8; notes 68.9, 58.8, 40.2. By the rule: no difference shown.

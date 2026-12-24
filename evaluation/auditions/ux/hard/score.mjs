@@ -61,7 +61,7 @@ const PEOPLE = ['Una', 'Viggo', 'Wren', 'Xander', 'Yara', 'Zeb', 'Pia', 'Quill',
 const INPAGE = (cfg) => {
   window.__log = []; window.__say = []; window.__err = [];
   addEventListener('error', e => window.__err.push(String(e.message)));
-  window.UNDERGLOW_TEST = { shift: cfg.shift, hold: true, lang: cfg.lang || 'en', text: cfg.text || 1, calm: !!cfg.calm, log: (k, a, ok) => window.__log.push({ k, a: a.map(String), ok }) };
+  window.UNDERGLOW_TEST = { shift: cfg.shift, hold: true, lang: cfg.lang || 'en', text: cfg.text || 1, calm: !!cfg.calm, log: (k, a, ok) => { a = [...a]; while (a.length && a[a.length - 1] === undefined) a.pop(); window.__log.push({ k, a: a.map(String), ok }); } };
   if (cfg.lang) window.UNDERGLOW_TEST.translate = (0, eval)(cfg.translate);
   if (cfg.pad != null) {
     const P = window.__pad = { on: true, b: Array(17).fill(0), x: [0.17, -0.15, 0.1, 0.18] };

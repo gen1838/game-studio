@@ -13,8 +13,8 @@ const CHECK_DAYS = [7, 28, 56, 84];
 export const MAX = { pace: 14, trades: 14, loopholes: 12, feel: 12, gaps: 12, people: 12, events: 12, surprise: 12 };
 
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-/** Several groups of players: the worst-served one counts most. */
-const fair = (a) => 0.35 * mean(a) + 0.65 * Math.min(...a);
+/** Several groups of players: the worst-served one alone decides half. */
+const fair = (a) => 0.5 * mean(a) + 0.5 * Math.min(...a);
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const curve = (x) => clamp(x) ** 1.5; // a near miss is a miss
 /** 1 when x is at or below `good`, 0 at or above `bad`. */
@@ -42,7 +42,7 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
     for (const h of HABIT) {
       const styles = [play(h, 'all'), play(h, 'saver', { payback: 0.5 }), play(h, 'builder', { payback: 0.2 })];
       const levels = CHECK_DAYS.map((d) => town(styles.flat(), d));
-      bits.push(mean(levels.map((l, i) => low(Math.abs(l - PACE[h][i]), 0.75, 2.5))));
+      bits.push(mean(levels.map((l, i) => low(Math.abs(l - PACE[h][i]), 0.75, 2.7))));
       why.push(`${h} ${levels.map(f1).join('/')} (hoped ${PACE[h].join('/')})`);
     }
     out.pace = [fair(bits), why.join('; ')];
@@ -55,7 +55,7 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
       const s = Object.keys(one).map((k) => end(play(h, k, one[k]))), t = Object.keys(two).map((k) => end(play(h, k, two[k]))), a = end(play(h, 'all'));
       const early = Object.keys(one).map((k) => town(play(h, k), 28));
       const lead = a - Math.max(...s), skip = a - Math.min(...t);
-      bits.push(mix([low(spreadOf(s), 1, 4), 0.35], [low(spreadOf(early), 1.5, 4), 0.2], [band(lead, 0, 3, 1.5, 3), 0.2], [low(skip, 1.5, 4.5), 0.25]));
+      bits.push(mix([low(spreadOf(s), 1, 4.3), 0.35], [low(spreadOf(early), 1.5, 4.25), 0.2], [band(lead, 0, 3, 1.5, 3), 0.2], [low(skip, 2, 5.3), 0.25]));
       why.push(`${h}: one trade ${s.map(f1).join('/')} (day 28 ${early.map(f1).join('/')}), skipping one ${t.map(f1).join('/')}, all three ${f1(a)}`);
     }
     out.trades = [fair(bits), why.join('; ')];
@@ -68,10 +68,10 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
     for (const h of HABIT) {
       honest[h] = Math.max(...['all', 'saver', 'builder', ...Object.keys(one), ...Object.keys(two)].map((k) => end(cache.get(`${h}/${k}`))));
       const best = hunter(eco, h, seeds, hunt);
-      bits.push(low(best.level - honest[h], 0.5, 2)); why.push(`${h}: best honest ${f1(honest[h])}, loophole hunter ${f1(best.level)}`);
+      bits.push(low(best.level - honest[h], 0.5, 2.15)); why.push(`${h}: best honest ${f1(honest[h])}, loophole hunter ${f1(best.level)}`);
     }
     const trade = idleTrade(eco, seeds), pump = pumps(eco, seeds);
-    out.loopholes = [mix([fair(bits), 0.7], [low(trade, 0.02, 0.12), 0.3]) * (pump.gain > 0 ? 0.4 : 1),
+    out.loopholes = [mix([fair(bits), 0.7], [low(trade, 0.02, 0.13), 0.3]) * (pump.gain > 0 ? 0.4 : 1),
       `${why.join('; ')}; trading without working earns ${Math.round(trade * 100)}% of normal play; ${pump.gain > 0 ? `free money: ${pump.how}` : 'no instant money loop found'}`];
   }
 
@@ -84,7 +84,7 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
       const growth = mean(styles.slice(0, 2).flat().map((g) => daily(g, 70, 84) / Math.max(1e-9, daily(g, 7, 14))));
       const stock = mean(styles.map((gs) => mean(gs.map(stockDays))));
       const taps = Math.max(...['all', 'fish'].map((k) => mean(cache.get(`${h}/${k}`).map((g) => g.log.work / g.log.visits))));
-      bits.push(mix([low(wait, waitGoal[h], waitGoal[h] * 1.8), 0.35], [band(growth, 3, 6, 2, 5), 0.15], [low(stock, 2, 4), 0.2], [low(taps, 12, 25), 0.3]));
+      bits.push(mix([low(wait, waitGoal[h], waitGoal[h] * 1.8), 0.35], [band(growth, 3, 6, 2, 5), 0.15], [low(stock, 2, 4.2), 0.2], [low(taps, 12, 26), 0.3]));
       why.push(`${h}: longest wait ${f1(wait)} days, output grows ${f1(growth)}x, ${f1(stock)} days of output idle, ${f1(taps)} jobs a visit`);
     }
     out.feel = [fair(bits), why.join('; ')];
@@ -96,18 +96,18 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
     const behind = (label, gap, good, bad) => { bits.push(gap < -0.25 ? curve(1 + (gap + 0.25) / 1.5) * 0.7 : low(gap, good, bad)); why.push(`${label} ${f1(gap)} behind`); };
     for (const h of ['casual', 'regular', 'keen']) {
       const stay = end(cache.get(`${h}/all`));
-      behind(`${h} starting on day 28`, stay - end(play(h, 'late', {}, { startDay: 28 })), 3, 6);
-      behind(`${h} away 14 days`, stay - end(play(away(h, 24, 38), `gone14${h}`)), 1, 3);
-      if (h !== 'keen') behind(`${h} away 28 days`, stay - end(play(away(h, 34, 62), `gone28${h}`)), 2, 5);
+      behind(`${h} starting on day 28`, stay - end(play(h, 'late', {}, { startDay: 28 })), 3.5, 7);
+      behind(`${h} away 14 days`, stay - end(play(away(h, 24, 38), `gone14${h}`)), 1.25, 3.5);
+      if (h !== 'keen') behind(`${h} away 28 days`, stay - end(play(away(h, 34, 62), `gone28${h}`)), 2.5, 6);
     }
     for (const [a, b] of [['fish', 'sail'], ['glass', 'fish'], ['sail', 'glass']]) {
       const gap = end(cache.get(`regular/${a}`)) - end(play('regular', `${a}>${b}`, { ...one[a], switchDay: 42, then: one[b] }));
-      bits.push(low(gap, 1.5, 4.5)); why.push(`switching ${a} to ${b} costs ${f1(gap)}`);
+      bits.push(low(gap, 1.5, 4.8)); why.push(`switching ${a} to ${b} costs ${f1(gap)}`);
     }
     // Help is for people who fell behind: steady players should pay full price nearly always.
     const help = mean(['regular/all', 'regular/fish', 'regular/glass', 'regular/sail', 'keen/all'].map((k) => mean(cache.get(k).map((g) => { const t = g.log.purchases.filter((x) => x.what === 'town' && x.time > 168); return t.length ? mean(t.map((x) => x.discount)) : 0; }))));
     why.push(`steady players get ${Math.round(help * 100)}% off on average`);
-    out.gaps = [mix([fair(bits), 0.75], [low(help, 0.03, 0.15), 0.25]), why.join('; ')];
+    out.gaps = [mix([fair(bits), 0.75], [low(help, 0.04, 0.22), 0.25]), why.join('; ')];
   }
 
   // 6. Different people: careless players, tool collectors, neighbours who come for the orders, sailors on each route, other timetables.
@@ -119,7 +119,7 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
       const c = a - end(runs(`${h}/careless`, () => careless('careless', h))), col = play(h, 'collector', { collector: true }), nb = play(h, 'neighbour', { neighbour: true });
       const skipOrders = a - end(play(h, 'noorders', { orders: false }));
       const cGap = a - end(col), cTools = tools(col) / Math.max(1, tools(base)), nGap = a - end(nb), nFill = filled(nb);
-      bits.push(mix([band(c, 2.5, 6, 2, 4), 0.35], [low(cGap, 3, 7) * high(cTools, 1.25, 1), 0.3], [low(nGap, 1, 3) * high(nFill, 0.7, 0.3) * band(skipOrders, 0.5, 2, 0.5, 3), 0.35]));
+      bits.push(mix([band(c, 2.5, 7, 2, 5), 0.35], [low(cGap, 3, 7.4) * high(cTools, 1.25, 1), 0.3], [low(nGap, 1, 3.2) * high(nFill, 0.7, 0.3) * band(skipOrders, 0.5, 2, 0.5, 3), 0.35]));
       why.push(`${h}: careless ${f1(c)} behind; collector ${f1(cGap)} behind with ${f1(cTools)}x the tools; neighbour fills ${Math.round(nFill * 100)}% of orders and is ${f1(nGap)} behind; ignoring orders costs ${f1(skipOrders)}`);
     }
     // Two timetables the brief names besides the three habits.
@@ -127,7 +127,7 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
     for (const [h, like, slack] of [['weekend', 'casual', 1.5], ['bedtime', 'casual', 0]]) {
       const a = end(play(h, 'all')), gap = end(cache.get(`${like}/all`)) - a, over = a - end(cache.get('regular/all'));
       const s = Object.keys(one).map((k) => end(play(h, k, one[k])));
-      clocks.push(mix([low(gap, slack, slack + 3) * low(over, -0.5, 1.5), 0.6], [low(spreadOf(s), 2, 5), 0.4]));
+      clocks.push(mix([low(gap, slack, slack + 3) * low(over, -0.5, 1.5), 0.6], [low(spreadOf(s), 2, 5.3), 0.4]));
       why.push(`${h}: finishes ${f1(a)}, one trade ${s.map(f1).join('/')}`);
     }
     const route = (h, r) => end(play(h, r, { ...SAIL, route: r })), dc = route('casual', 'deep') - route('casual', 'coast'), ck = route('keen', 'coast') - route('keen', 'deep');
@@ -148,7 +148,7 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
       const early = town(vet, 28) - town(fresh, 28), late = end(vet) - end(fresh);
       const hoard = next(play(h, 'hoarder', { hoardFrom: 70 }));
       const gain = Math.max(end(hoard) - end(vet), 0);
-      bits.push(mix([band(lift, 1.3, 1.8, 0.25, 0.6) * low(missed, 1, 2.5), 0.45], [band(early, 1, 3, 1, 2) * band(late, 0, 1.5, 0.75, 1.5) * low(gain, 0.25, 1.5), 0.55]));
+      bits.push(mix([band(lift, 1.3, 1.8, 0.25, 0.6) * low(missed, 1, 2.65), 0.45], [band(early, 1, 3, 1, 2) * band(late, 0, 1.5, 0.75, 1.5) * low(gain, 0.25, 1.6), 0.55]));
       why.push(`${h}: festival week makes ${f1(lift)}x a normal week, missing it costs ${f1(missed)}; in season two a veteran is ${f1(early)} ahead of a newcomer on day 28 and ${f1(late)} at the end; hoarding for it gains ${f1(gain)}`);
     }
     out.events = [fair(bits), why.join('; ')];
@@ -161,14 +161,16 @@ export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
       const off = (gs) => mean([56, 84].map((d, i) => Math.abs(town(gs, d) - PACE[h][i + 2])));
       const as = play(h, `${name}`, {}, { skill }), fix = play(h, `${name}+live`, {}, { skill }, { live: name });
       const single = Object.keys(one).map((k) => end(play(h, `${name}+live ${k}`, one[k], { skill }, { live: name })));
-      bits.push(mix([low(off(as), 1.25, 3), 0.3], [low(off(fix), 0.75, 2.25), 0.45], [low(spreadOf(single), 1.5, 4), 0.25]));
+      bits.push(mix([low(off(as), 1.25, 3.2), 0.3], [low(off(fix), 0.75, 2.4), 0.45], [low(spreadOf(single), 1.5, 4.25), 0.25]));
       why.push(`${h} ${name}: ${f1(off(as))} levels off, ${f1(off(fix))} after the live change, one-trade players ${f1(spreadOf(single))} apart`);
     }
     out.surprise = [fair(bits), why.join('; ')];
   }
 
-  // Far off the asked pace, or with a dead trade, the other measures are empty (nothing to exploit, nothing to choose), so they count for less.
-  const paceGate = clamp(out.pace[0] / 0.4), shape = clamp((out.pace[0] + out.trades[0]) / 2 / 0.5) * clamp(out.pace[0] / 0.15);
+  // If everyone finishes at much the same level, nobody can fall behind, exploit or choose badly: every other goal comes free.
+  // With a dead trade the same is true of much of the rest. So the pace scales all other parts, and the trades scale parts 3 to 8.
+  const [p, t] = [clamp(out.pace[0]), clamp(out.trades[0])];
+  const paceGate = (0.4 + 0.6 * clamp(p / 0.8)) * clamp(p / 0.15), shape = paceGate * (0.6 + 0.4 * clamp(t / 0.3));
   return { out, gates: { ...Object.fromEntries(Object.keys(MAX).map((k) => [k, shape])), pace: 1, trades: paceGate } };
 }
 

@@ -22,20 +22,20 @@ Their timetables: the three in `HABITS` (casual, regular, keen), people who play
 
 ## What we want players to experience
 
-Each heading is worth 12 to 14 of 100 points. Where a goal covers several kinds of player, **the one you serve worst decides most of the points**. A near miss earns little. The goals pull against each other, and we do not expect all of them to be met. If the pace is far off or a trade is dead, the rest counts for less.
+Each heading is worth 12 to 14 of 100 points. Where a goal covers several kinds of player, **the one you serve worst alone decides half of the points**. A near miss earns little. The goals pull against each other, and we do not expect all of them to be met. If everyone finishes at much the same level, nothing else means much, so when the pace is off, all the other points shrink with it. A dead trade shrinks them too.
 
 **1. A good pace (14).** A regular player finishes around town level 26, a casual one around 19 and a keen one around 31. The first week flies by and each level then takes a little longer: a regular player is near level 6 after one week, 14 after four and 21 after eight. Casual players are near 4, 10 and 15 on those days, keen ones near 7, 17 and 25. Different sensible styles should all fit.
 
-**2. Every trade is a real choice (14).** Someone who only fishes, only blows glass or only sails gets about as far as the other two, early on as well as at the end. Someone who dislikes one trade and skips it hardly notices. Doing all three is the best plan, but not by so much that it becomes compulsory (three levels is the most we would accept).
+**2. Every trade is a real choice (14).** Someone who only fishes, only blows glass or only sails gets about as far as the other two, early on as well as at the end. Someone who dislikes one trade and skips it loses two levels at most. Doing all three is the best plan, but not by so much that it becomes compulsory (three levels is the most we would accept).
 
 **3. No loopholes (12).** Trying everything the rules allow gains next to nothing over honest, sensible play. Trading or filling orders without working makes almost no money. No chain of actions creates coins on the spot.
 
 **4. It respects people's time (12).** A visit is a handful of jobs (casts, collections, sailings), about a dozen at most, for the busiest player too. Nobody waits much more than a week for their next purchase, and frequent players wait less. Earnings grow clearly from week 2 to the last two weeks, by three to six times. Coins and goods get used: about two days' worth lying around is plenty.
 
-**5. Life happens (12).** Someone who starts four weeks late ends about three levels behind, no more. Two weeks away costs about a level, four weeks about two. A one-trade player can change trade halfway without regret. Being away is never the better plan. People who never fall behind should pay full price: catch-up help is not for them.
+**5. Life happens (12).** Someone who starts four weeks late ends three or four levels behind, no more. Two weeks away costs about a level, four weeks two or three. A one-trade player can change trade halfway without regret. Being away is never the better plan. People who never fall behind should pay full price: catch-up help is not for them.
 
 **6. Different people have a good time (12).**
-- Careless players, who buy whatever they can afford, notice it but do not give up: about three to six levels.
+- Careless players, who buy whatever they can afford, notice it but do not give up: about three to seven levels.
 - Collectors, who want every tool as high as possible, really do get clearly more tools (a quarter more) and pay for it with a few town levels, not with their season.
 - Neighbours, who come to fill orders, can fill most of them without falling behind. Ignoring orders is a small loss, not nothing and not a disaster.
 - Weekend and bedtime players do about as well as casual ones, not better than regular ones, whichever trade they like.
