@@ -41,3 +41,4 @@ Written on 2026-12-24, before any hard exam was written or run. Do not change th
 | environment | 2 | 58.8 (29.8 measured, 29 judged) | In range, locked |
 | economy | 1 | 89.5 | Too easy, made harder |
 | ux | 2 | 31.3 measured of 50. The judged half was not run, because it would need 43.8 of 50 to pass the limit | In range, locked |
+| npc | 2 | 69.3 | In range, locked |
