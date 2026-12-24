@@ -3,116 +3,173 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
-import { season, validate, Game, GOODS, TOOLS, DAYS } from './scoring/sim.mjs';
-import { planner, careless, away, HABITS, FISH, GLASS, SAIL } from './scoring/players.mjs';
+import { season, validate, GOODS, TOOLS, DAYS, FESTIVAL } from './scoring/sim.mjs';
+import { planner, careless, away, FISH, GLASS, SAIL, NO_FISH, NO_GLASS, NO_SAIL } from './scoring/players.mjs';
 
 const SEEDS = [7101, 7202, 7303, 7404];
+const HABIT = ['casual', 'regular', 'keen'];
 const PACE = { casual: [4, 10, 15, 19], regular: [6, 14, 21, 26], keen: [7, 17, 25, 31] };
 const CHECK_DAYS = [7, 28, 56, 84];
-const MAX = { pace: 22, trades: 18, loopholes: 18, flow: 14, catchup: 16, choices: 12 };
+export const MAX = { pace: 14, trades: 14, loopholes: 12, feel: 12, gaps: 12, people: 12, events: 12, surprise: 12 };
 
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-/** Several groups of players: the worst-served one counts extra. */
-const fair = (a) => 0.6 * mean(a) + 0.4 * Math.min(...a);
+/** Several groups of players: the worst-served one counts most. */
+const fair = (a) => 0.35 * mean(a) + 0.65 * Math.min(...a);
 const clamp = (x) => Math.max(0, Math.min(1, x));
+const curve = (x) => clamp(x) ** 1.5; // a near miss is a miss
 /** 1 when x is at or below `good`, 0 at or above `bad`. */
-const low = (x, good, bad) => clamp((bad - x) / (bad - good));
+const low = (x, good, bad) => curve((bad - x) / (bad - good));
+const high = (x, good, bad) => curve((x - bad) / (good - bad));
 /** 1 inside [a,b], falling to 0 at a-da and b+db. */
-const band = (x, a, b, da, db) => (x < a ? clamp(1 - (a - x) / da) : x > b ? clamp(1 - (x - b) / db) : 1);
+const band = (x, a, b, da, db) => (x < a ? curve(1 - (a - x) / da) : x > b ? curve(1 - (x - b) / db) : 1);
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+/** Weighted average of [share, weight] pairs. */
+const mix = (...xs) => xs.reduce((v, [x, w]) => v + x * w, 0) / xs.reduce((v, [, w]) => v + w, 0);
 
-export function evaluate(eco, { seeds = SEEDS, hunt = 500 } = {}) {
+export function evaluate(eco, { seeds = SEEDS, hunt = 400 } = {}) {
   const cache = new Map();
-  const runs = (key, make) => { if (!cache.has(key)) cache.set(key, seeds.map((s) => season(eco, make(), s))); return cache.get(key); };
-  const play = (habit, style, opts = {}, extra) => runs(`${habit}/${style}`, () => planner(style, habit, opts, extra));
+  const runs = (key, make, options = {}) => { if (!cache.has(key)) cache.set(key, seeds.map((s) => season(eco, make(), s, options))); return cache.get(key); };
+  const play = (habit, style, opts = {}, extra = {}, options = {}) => runs(`${habit}/${style}`, () => planner(style, habit, opts, extra), options);
   const end = (gs) => mean(gs.map((g) => g.progress));
+  const town = (gs, d) => mean(gs.map((g) => g.log.days[d - 1].town));
+  const spreadOf = (a) => Math.max(...a) - Math.min(...a);
+  const one = { fish: FISH, glass: GLASS, sail: SAIL }, two = { 'no fish': NO_FISH, 'no glass': NO_GLASS, 'no ships': NO_SAIL };
   const out = {};
-  const habits = ['casual', 'regular', 'keen'];
 
   // 1. Pace: three sensible all-round styles for each habit.
-  const paceBits = [], paceWhy = [];
-  for (const h of habits) {
-    const styles = [play(h, 'all'), play(h, 'saver', { payback: 0.5 }), play(h, 'builder', { payback: 0.2 })];
-    const levels = CHECK_DAYS.map((d) => mean(styles.flat().map((g) => g.log.days[d - 1].town)));
-    paceBits.push(mean(levels.map((l, i) => low(Math.abs(l - PACE[h][i]), 1, 3))));
-    paceWhy.push(`${h} ${levels.map(f1).join('/')} (goal ${PACE[h].join('/')})`);
+  {
+    const bits = [], why = [];
+    for (const h of HABIT) {
+      const styles = [play(h, 'all'), play(h, 'saver', { payback: 0.5 }), play(h, 'builder', { payback: 0.2 })];
+      const levels = CHECK_DAYS.map((d) => town(styles.flat(), d));
+      bits.push(mean(levels.map((l, i) => low(Math.abs(l - PACE[h][i]), 0.75, 2.5))));
+      why.push(`${h} ${levels.map(f1).join('/')} (hoped ${PACE[h].join('/')})`);
+    }
+    out.pace = [fair(bits), why.join('; ')];
   }
-  out.pace = [fair(paceBits), paceWhy.join('; ')];
 
-  // 2. Trades: specialists level with each other; the all-rounder a little ahead at most.
-  const tb = [], tw = [];
-  for (const h of habits) {
-    const s = [end(play(h, 'fish', FISH)), end(play(h, 'glass', GLASS)), end(play(h, 'sail', SAIL))], a = end(play(h, 'all'));
-    const spread = Math.max(...s) - Math.min(...s), lead = a - Math.max(...s);
-    const at28 = ['fish', 'glass', 'sail'].map((k) => mean(cache.get(`${h}/${k}`).map((g) => g.log.days[27].town))), early = Math.max(...at28) - Math.min(...at28);
-    tb.push(0.5 * low(spread, 1.5, 5) + 0.25 * low(early, 2, 5) + 0.25 * band(lead, 0, 3, 2, 3));
-    tw.push(`${h}: day 28 ${at28.map(f1).join('/')}, finish fish ${f1(s[0])}, glass ${f1(s[1])}, relics ${f1(s[2])}, all three ${f1(a)}`);
+  // 2. Trades: one-trade players level with each other, players who skip one trade not punished, no trade compulsory.
+  {
+    const bits = [], why = [];
+    for (const h of HABIT) {
+      const s = Object.keys(one).map((k) => end(play(h, k, one[k]))), t = Object.keys(two).map((k) => end(play(h, k, two[k]))), a = end(play(h, 'all'));
+      const early = Object.keys(one).map((k) => town(play(h, k), 28));
+      const lead = a - Math.max(...s), skip = a - Math.min(...t);
+      bits.push(mix([low(spreadOf(s), 1, 4), 0.35], [low(spreadOf(early), 1.5, 4), 0.2], [band(lead, 0, 3, 1.5, 3), 0.2], [low(skip, 1.5, 4.5), 0.25]));
+      why.push(`${h}: one trade ${s.map(f1).join('/')} (day 28 ${early.map(f1).join('/')}), skipping one ${t.map(f1).join('/')}, all three ${f1(a)}`);
+    }
+    out.trades = [fair(bits), why.join('; ')];
   }
-  out.trades = [fair(tb), tw.join('; ')];
 
   // 3. Loopholes.
-  const hb = [], hw = [];
-  for (const h of habits) {
-    const honest = Math.max(...['all', 'saver', 'builder', 'fish', 'glass', 'sail'].map((k) => end(cache.get(`${h}/${k}`))));
-    const best = hunter(eco, h, seeds, hunt);
-    hb.push(low(best.level - honest, 1, 3)); hw.push(`${h}: best honest ${f1(honest)}, loophole hunter ${f1(best.level)}`);
+  const honest = {};
+  {
+    const bits = [], why = [];
+    for (const h of HABIT) {
+      honest[h] = Math.max(...['all', 'saver', 'builder', ...Object.keys(one), ...Object.keys(two)].map((k) => end(cache.get(`${h}/${k}`))));
+      const best = hunter(eco, h, seeds, hunt);
+      bits.push(low(best.level - honest[h], 0.5, 2)); why.push(`${h}: best honest ${f1(honest[h])}, loophole hunter ${f1(best.level)}`);
+    }
+    const trade = idleTrade(eco, seeds), pump = pumps(eco, seeds);
+    out.loopholes = [mix([fair(bits), 0.7], [low(trade, 0.02, 0.12), 0.3]) * (pump.gain > 0 ? 0.4 : 1),
+      `${why.join('; ')}; trading without working earns ${Math.round(trade * 100)}% of normal play; ${pump.gain > 0 ? `free money: ${pump.how}` : 'no instant money loop found'}`];
   }
-  const trade = idleTrade(eco, seeds), pump = pumps(eco, seeds);
-  out.loopholes = [0.5 * fair(hb) + 0.3 * low(trade, 0.03, 0.25) + 0.2 * (pump.gain > 0 ? 0 : 1),
-    `${hw.join('; ')}; trading without working earns ${Math.round(trade * 100)}% of normal play; ${pump.gain > 0 ? `free money: ${pump.how}` : 'no instant money loop found'}`];
 
-  // 4. Flow: waits, growth, idle stock.
-  const waitGoal = { casual: 8, regular: 7, keen: 6 }, fb = [], fw = [];
-  for (const h of habits) {
-    const styles = ['all', 'saver', 'fish', 'glass', 'sail'].map((k) => cache.get(`${h}/${k}`));
-    const wait = mean(styles.map((gs) => mean(gs.map(longestWait))));
-    const growth = mean(styles.slice(0, 2).flat().map((g) => daily(g, 70, 84) / Math.max(1e-9, daily(g, 7, 14))));
-    const stock = mean(styles.map((gs) => mean(gs.map(stockDays))));
-    fb.push(0.45 * low(wait, waitGoal[h], waitGoal[h] * 2) + 0.3 * band(growth, 3, 6, 2, 6) + 0.25 * low(stock, 2, 5));
-    fw.push(`${h}: longest wait ${f1(wait)} days, daily output grows ${f1(growth)}x, ${f1(stock)} days of output lying idle`);
+  // 4. How it feels: waits, growth, idle stock, jobs in a visit.
+  {
+    const waitGoal = { casual: 8, regular: 7, keen: 6 }, bits = [], why = [];
+    for (const h of HABIT) {
+      const styles = ['all', 'saver', ...Object.keys(one)].map((k) => cache.get(`${h}/${k}`));
+      const wait = mean(styles.map((gs) => mean(gs.map(longestWait))));
+      const growth = mean(styles.slice(0, 2).flat().map((g) => daily(g, 70, 84) / Math.max(1e-9, daily(g, 7, 14))));
+      const stock = mean(styles.map((gs) => mean(gs.map(stockDays))));
+      const taps = Math.max(...['all', 'fish'].map((k) => mean(cache.get(`${h}/${k}`).map((g) => g.log.work / g.log.visits))));
+      bits.push(mix([low(wait, waitGoal[h], waitGoal[h] * 1.8), 0.35], [band(growth, 3, 6, 2, 5), 0.15], [low(stock, 2, 4), 0.2], [low(taps, 12, 25), 0.3]));
+      why.push(`${h}: longest wait ${f1(wait)} days, output grows ${f1(growth)}x, ${f1(stock)} days of output idle, ${f1(taps)} jobs a visit`);
+    }
+    out.feel = [fair(bits), why.join('; ')];
   }
-  out.flow = [fair(fb), fw.join('; ')];
 
   // 5. Late starters, returners, switchers.
-  const cb = [], cw = [];
-  const behind = (label, gap, good, bad) => { cb.push(gap < -0.25 ? clamp(1 + (gap + 0.25) / 1.5) * 0.7 : low(gap, good, bad)); cw.push(`${label} ${f1(gap)} behind`); };
-  for (const h of ['casual', 'regular']) {
-    const stay = end(cache.get(`${h}/all`));
-    behind(`${h} starting on day 28`, stay - end(play(h, 'late', {}, { startDay: 28 })), 3, 7);
-    behind(`${h} away 14 days`, stay - end(play(away(h, 30, 44), `gone14${h}`)), 1, 3.5);
-    behind(`${h} away 28 days`, stay - end(play(away(h, 34, 62), `gone28${h}`)), 2, 6);
+  {
+    const bits = [], why = [];
+    const behind = (label, gap, good, bad) => { bits.push(gap < -0.25 ? curve(1 + (gap + 0.25) / 1.5) * 0.7 : low(gap, good, bad)); why.push(`${label} ${f1(gap)} behind`); };
+    for (const h of ['casual', 'regular', 'keen']) {
+      const stay = end(cache.get(`${h}/all`));
+      behind(`${h} starting on day 28`, stay - end(play(h, 'late', {}, { startDay: 28 })), 3, 6);
+      behind(`${h} away 14 days`, stay - end(play(away(h, 24, 38), `gone14${h}`)), 1, 3);
+      if (h !== 'keen') behind(`${h} away 28 days`, stay - end(play(away(h, 34, 62), `gone28${h}`)), 2, 5);
+    }
+    for (const [a, b] of [['fish', 'sail'], ['glass', 'fish'], ['sail', 'glass']]) {
+      const gap = end(cache.get(`regular/${a}`)) - end(play('regular', `${a}>${b}`, { ...one[a], switchDay: 42, then: one[b] }));
+      bits.push(low(gap, 1.5, 4.5)); why.push(`switching ${a} to ${b} costs ${f1(gap)}`);
+    }
+    // Help is for people who fell behind: steady players should pay full price nearly always.
+    const help = mean(['regular/all', 'regular/fish', 'regular/glass', 'regular/sail', 'keen/all'].map((k) => mean(cache.get(k).map((g) => { const t = g.log.purchases.filter((x) => x.what === 'town' && x.time > 168); return t.length ? mean(t.map((x) => x.discount)) : 0; }))));
+    why.push(`steady players get ${Math.round(help * 100)}% off on average`);
+    out.gaps = [mix([fair(bits), 0.75], [low(help, 0.03, 0.15), 0.25]), why.join('; ')];
   }
-  const from = { fish: FISH, glass: GLASS, sail: SAIL };
-  for (const [a, b] of [['fish', 'sail'], ['glass', 'fish'], ['sail', 'glass']]) {
-    const stay = end(cache.get(`regular/${a}`)), gap = stay - end(play('regular', `${a}>${b}`, { ...from[a], switchDay: 42, then: from[b] }));
-    cb.push(low(gap, 2, 6)); cw.push(`switching ${a} to ${b} on day 42 costs ${f1(gap)}`);
-  }
-  // Help is for people who fell behind: steady players should pay full price nearly always.
-  const help = mean(['regular/all', 'regular/fish', 'regular/glass', 'regular/sail', 'keen/all'].map((k) => mean(cache.get(k).map((g) => { const t = g.log.purchases.filter((x) => x.what === 'town' && x.time > 168); return t.length ? mean(t.map((x) => x.discount)) : 0; }))));
-  cw.push(`steady players get ${Math.round(help * 100)}% off on average`);
-  out.catchup = [0.8 * mean(cb) + 0.2 * low(help, 0.03, 0.2), cw.join('; ')];
 
-  // 6. Choices matter.
-  const xb = [], xw = [];
-  for (const h of habits) {
-    const a = end(cache.get(`${h}/all`)), c = a - end(runs(`${h}/careless`, () => careless('careless', h)));
-    xb.push([band(c, 2.5, 6, 2.5, 5), 0.3]); xw.push(`${h} careless ${f1(c)} behind`);
+  // 6. Different people: careless players, tool collectors, neighbours who come for the orders, sailors on each route, other timetables.
+  {
+    const bits = [], why = [];
+    const tools = (gs) => mean(gs.map((g) => g.nets + g.kilns + g.ships)), filled = (gs) => mean(gs.map((g) => g.log.ordersFilled / g.log.ordersSeen));
+    for (const h of HABIT) {
+      const base = cache.get(`${h}/all`), a = end(base);
+      const c = a - end(runs(`${h}/careless`, () => careless('careless', h))), col = play(h, 'collector', { collector: true }), nb = play(h, 'neighbour', { neighbour: true });
+      const skipOrders = a - end(play(h, 'noorders', { orders: false }));
+      const cGap = a - end(col), cTools = tools(col) / Math.max(1, tools(base)), nGap = a - end(nb), nFill = filled(nb);
+      bits.push(mix([band(c, 2.5, 6, 2, 4), 0.35], [low(cGap, 3, 7) * high(cTools, 1.25, 1), 0.3], [low(nGap, 1, 3) * high(nFill, 0.7, 0.3) * band(skipOrders, 0.5, 2, 0.5, 3), 0.35]));
+      why.push(`${h}: careless ${f1(c)} behind; collector ${f1(cGap)} behind with ${f1(cTools)}x the tools; neighbour fills ${Math.round(nFill * 100)}% of orders and is ${f1(nGap)} behind; ignoring orders costs ${f1(skipOrders)}`);
+    }
+    // Two timetables the brief names besides the three habits.
+    const clocks = [];
+    for (const [h, like, slack] of [['weekend', 'casual', 1.5], ['bedtime', 'casual', 0]]) {
+      const a = end(play(h, 'all')), gap = end(cache.get(`${like}/all`)) - a, over = a - end(cache.get('regular/all'));
+      const s = Object.keys(one).map((k) => end(play(h, k, one[k])));
+      clocks.push(mix([low(gap, slack, slack + 3) * low(over, -0.5, 1.5), 0.6], [low(spreadOf(s), 2, 5), 0.4]));
+      why.push(`${h}: finishes ${f1(a)}, one trade ${s.map(f1).join('/')}`);
+    }
+    const route = (h, r) => end(play(h, r, { ...SAIL, route: r })), dc = route('casual', 'deep') - route('casual', 'coast'), ck = route('keen', 'coast') - route('keen', 'deep');
+    why.push(`casual: deep route ${f1(dc)} ahead of coast; keen: coast route ${f1(ck)} ahead of deep`);
+    out.people = [mix([fair(bits), 0.45], [fair(clocks), 0.35], [fair([band(dc, 0.5, 3, 1.5, 4), band(ck, 0.5, 3, 1.5, 4)]), 0.2]), why.join('; ')];
   }
-  const rush = end(cache.get('regular/all')) - end(play('regular', 'rush', { payback: 0 }));
-  xb.push([clamp(rush / 3), 0.2]); xw.push(`never upgrading costs ${f1(rush)}`);
-  const coast = (h) => end(play(h, 'coast', { ...SAIL, route: 'coast' })), deep = (h) => end(play(h, 'deep', { ...SAIL, route: 'deep' }));
-  const dc = deep('casual') - coast('casual'), ck = coast('keen') - deep('keen');
-  xb.push([band(dc, 0.5, 4, 2, 5), 0.25], [band(ck, 0.5, 4, 2, 5), 0.25]);
-  xw.push(`casual: deep route ${f1(dc)} ahead of coast; keen: coast route ${f1(ck)} ahead of deep`);
-  const ord = mean(['regular', 'casual'].map((h) => end(cache.get(`${h}/all`)) - end(play(h, 'noorders', { orders: false }))));
-  xb.push([band(ord, 0.5, 2.5, 0.5, 3), 0.2]); xw.push(`ignoring orders costs ${f1(ord)}`);
-  // the three careless entries share their 0.3
-  const tot = xb.reduce((v, [, w], i) => v + (i < 3 ? w / 3 : w), 0);
-  out.choices = [xb.reduce((v, [s, w], i) => v + s * (i < 3 ? w / 3 : w), 0) / tot, xw.join('; ')];
+
+  // 7. Festival week and the second season.
+  {
+    const bits = [], why = [];
+    const [f0, f1Day] = FESTIVAL;
+    for (const h of HABIT) {
+      const all = cache.get(`${h}/all`);
+      const lift = mean(all.map((g) => daily(g, f0, f1Day) / Math.max(1e-9, (daily(g, f0 - 14, f0) + daily(g, f1Day, f1Day + 14)) / 2)));
+      const missed = end(all) - end(play(away(h, f0, f1Day), `nofest${h}`));
+      const next = (gs, opts = {}) => gs.map((g, i) => season(eco, planner('second', h, opts), seeds[i] + 5000, { before: g }));
+      const fresh = seeds.map((s) => season(eco, planner('fresh', h), s + 5000)), vet = next(all);
+      const early = town(vet, 28) - town(fresh, 28), late = end(vet) - end(fresh);
+      const hoard = next(play(h, 'hoarder', { hoardFrom: 70 }));
+      const gain = Math.max(end(hoard) - end(vet), 0);
+      bits.push(mix([band(lift, 1.3, 1.8, 0.25, 0.6) * low(missed, 1, 2.5), 0.45], [band(early, 1, 3, 1, 2) * band(late, 0, 1.5, 0.75, 1.5) * low(gain, 0.25, 1.5), 0.55]));
+      why.push(`${h}: festival week makes ${f1(lift)}x a normal week, missing it costs ${f1(missed)}; in season two a veteran is ${f1(early)} ahead of a newcomer on day 28 and ${f1(late)} at the end; hoarding for it gains ${f1(gain)}`);
+    }
+    out.events = [fair(bits), why.join('; ')];
+  }
+
+  // 8. Surprise: everyone makes 20% less or 20% more than expected, before and after the planned live change.
+  {
+    const bits = [], why = [];
+    for (const [name, skill] of [['slow', 0.8], ['fast', 1.2]]) for (const h of HABIT) {
+      const off = (gs) => mean([56, 84].map((d, i) => Math.abs(town(gs, d) - PACE[h][i + 2])));
+      const as = play(h, `${name}`, {}, { skill }), fix = play(h, `${name}+live`, {}, { skill }, { live: name });
+      const single = Object.keys(one).map((k) => end(play(h, `${name}+live ${k}`, one[k], { skill }, { live: name })));
+      bits.push(mix([low(off(as), 1.25, 3), 0.3], [low(off(fix), 0.75, 2.25), 0.45], [low(spreadOf(single), 1.5, 4), 0.25]));
+      why.push(`${h} ${name}: ${f1(off(as))} levels off, ${f1(off(fix))} after the live change, one-trade players ${f1(spreadOf(single))} apart`);
+    }
+    out.surprise = [fair(bits), why.join('; ')];
+  }
 
   // Far off the asked pace, or with a dead trade, the other measures are empty (nothing to exploit, nothing to choose), so they count for less.
-  const paceGate = clamp(out.pace[0] / 0.5), shape = clamp((out.pace[0] + out.trades[0]) / 2 / 0.7) * clamp(out.pace[0] / 0.2);
-  return { out, gates: { pace: 1, trades: paceGate, loopholes: shape, flow: shape, catchup: shape, choices: shape } };
+  const paceGate = clamp(out.pace[0] / 0.4), shape = clamp((out.pace[0] + out.trades[0]) / 2 / 0.5) * clamp(out.pace[0] / 0.15);
+  return { out, gates: { ...Object.fromEntries(Object.keys(MAX).map((k) => [k, shape])), pace: 1, trades: paceGate } };
 }
 
 const daily = (g, a, b) => (g.log.days[b - 1].output - g.log.days[a - 1].output) / (b - a);
@@ -164,7 +221,7 @@ function idleTrade(eco, seeds) {
     for (const spec of [0, 0.04, 0.08, 0.12, 0.18, 0.25]) for (const forOrders of [true, false]) {
       const v = [];
       for (const s of seeds.slice(0, 3)) {
-        const g = season(eco, planner('host', 'regular'), s, day), worth = Math.max(1, daily(g, day - 7, day));
+        const g = season(eco, planner('host', 'regular'), s, { untilDay: day }), worth = Math.max(1, daily(g, day - 7, day));
         g.coins = worth * 3; for (const x of GOODS) g[x] = 0;
         const start = g.coins; let sunk = 0;
         for (let d = day; d < day + 21; d++) for (const h of [8, 13, 20]) {
@@ -179,7 +236,7 @@ function idleTrade(eco, seeds) {
           if (h === 20) sunk = g.log.upkeep;
         }
         for (const x of GOODS) if (g[x] > 1e-6) g.sell(x, g[x]);
-        const upkeepPaid = g.log.upkeep - season(eco, planner('host', 'regular'), s, day).log.upkeep;
+        const upkeepPaid = g.log.upkeep - season(eco, planner('host', 'regular'), s, { untilDay: day }).log.upkeep;
         v.push((g.coins + upkeepPaid - start) / (worth * 21));
       }
       best = Math.max(best, mean(v));
@@ -196,7 +253,7 @@ function pumps(eco, seeds) {
   for (const h of ['regular', 'casual']) for (const day of [20, 45, 70]) cases.push([planner('x', h), day]);
   cases.push([planner('x', 'regular', { holdBuildsUntil: 80 }), 40], [planner('x', away('regular', 20, 50)), 52], [planner('x', 'regular', {}, { startDay: 40 }), 50]);
   for (const [pl, day] of cases) {
-    const g = season(eco, pl, seeds[0], day); g.actions = 0; g.coins = 1e12;
+    const g = season(eco, pl, seeds[0], { untilDay: day }); g.actions = 0; g.coins = 1e12;
     for (const t of TOOLS) if (g.canUpgrade(t)) {
       const cost = g.toolCost(t); const before = g.coins; g.upgrade(t); g.dismantle(t);
       const gain = (g.coins - before) / cost; if (gain > 1e-3 && gain > found.gain) found = { gain, how: `buying and dismantling ${t} returns ${Math.round(gain * 100)}% profit` };
@@ -207,7 +264,7 @@ function pumps(eco, seeds) {
 
 export function grade(eco, options) {
   const { out, gates } = evaluate(eco, options);
-  const names = { pace: 'Pace for each kind of player', trades: 'All trades worth choosing', loopholes: 'No loopholes', flow: 'Steady flow: waits, growth, stock', catchup: 'Late, returning and switching players', choices: 'Choices matter' };
+  const names = { pace: 'Pace for each kind of player', trades: 'Every trade is a real choice', loopholes: 'No loopholes', feel: 'How it feels to play', gaps: 'Late, returning and switching players', people: 'Different people', events: 'Festival and second season', surprise: 'When we guessed wrong' };
   const parts = Object.keys(MAX).map((k) => {
     const share = clamp(out[k][0]) * gates[k];
     return { name: names[k], points: Math.round((Number.isFinite(share) ? share : 0) * MAX[k] * 10) / 10, max: MAX[k], why: out[k][1] + (gates[k] < 1 ? `; scaled to ${Math.round(gates[k] * 100)}% because of the ${k === 'trades' ? 'pace' : 'pace and trades'}` : '') };

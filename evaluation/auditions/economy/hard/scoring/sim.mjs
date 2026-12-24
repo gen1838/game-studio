@@ -6,6 +6,8 @@ export const GOODS = ['fish', 'glass', 'relics'];
 export const TOOLS = ['nets', 'kilns', 'ships'];
 export const TOOL_GOOD = { nets: 'fish', kilns: 'glass', ships: 'relics' };
 export const MAX_LEVEL = 60;
+export const FESTIVAL = [42, 49]; // first day, and the day after the last
+export const LIVE_DAY = 28; // when a live change takes effect
 
 // Town level of the region's typical town, by day. Catch-up discounts compare a town with this.
 export const REGION = [[0, 0], [7, 6], [28, 14], [56, 21], [84, 26]];
@@ -33,9 +35,16 @@ export const LIMITS = {
   'tools.headroom': [3, 10], 'tools.refund': [0.4, 0.9],
   'town.cost': [5, 2000], 'town.costGrowth': [1.03, 1.8], 'town.bendAt': [1, 40], 'town.bendGrowth': [1.03, 1.8], 'town.goodsShare': [0.25, 1],
   'upkeep.cost': [0, 200], 'upkeep.growth': [1, 1.5], 'upkeep.arrearsDays': [0, 30],
+  'festival.boost': [0.25, 2], 'festival.extraOrders': [0, 3],
+  'carry.tools': [0.1, 0.6], 'carry.coins': [0, 0.5],
   'catchup.grace': [0, 10], 'catchup.perLevel': [0, 0.2], 'catchup.max': [0, 0.8],
 };
-const WHOLE = ['orders.perDay', 'tools.headroom', 'town.bendAt', 'upkeep.arrearsDays'];
+// Players read these numbers, so they must be plain: whole where listed here, two decimals for growth factors
+// and nets.thinning, and at most two significant digits everywhere else (0.35, 1.5, 20, 450, not 0.352 or 455).
+const WHOLE = ['orders.perDay', 'festival.extraOrders', 'tools.headroom', 'town.bendAt', 'upkeep.arrearsDays', 'energy.cap', 'price.fish', 'price.glass', 'price.relics',
+  'kilns.holdHours', 'kilns.energy', 'ships.coast.hours', 'ships.coast.energy', 'ships.deep.hours', 'ships.deep.energy'];
+const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a));
+const plain = (path, v) => (WHOLE.includes(path) ? Number.isInteger(v) : /[gG]rowth$|thinning$/.test(path) ? near(v, Math.round(v * 100) / 100) : near(v, Number(v.toPrecision(2))));
 const get = (o, path) => path.split('.').reduce((v, k) => (v && typeof v === 'object' && Object.hasOwn(v, k) ? v[k] : undefined), o);
 
 /** Returns a list of problems; an empty list means the file is valid. */
@@ -46,12 +55,30 @@ export function validate(eco) {
     const v = get(eco, path);
     if (typeof v !== 'number' || !Number.isFinite(v)) problems.push(`${path}: a number is missing`);
     else if (v < lo || v > hi) problems.push(`${path}: ${v} is outside ${lo} to ${hi}`);
-    else if (WHOLE.includes(path) && !Number.isInteger(v)) problems.push(`${path}: must be a whole number`);
+    else if (!plain(path, v)) problems.push(`${path}: ${v} is not a plain number (${WHOLE.includes(path) ? 'whole numbers only' : /[gG]rowth$|thinning$/.test(path) ? 'two decimals at most' : 'two significant digits at most'})`);
   }
   for (const [path, allowed] of [['catchup.tools', [true, false]], ['tools.refundOf', ['list', 'paid']]]) {
     if (!allowed.includes(get(eco, path))) problems.push(`${path}: must be ${allowed.map((a) => JSON.stringify(a)).join(' or ')}`);
   }
+  if (problems.length) return problems;
+  for (const name of ['slow', 'fast']) {
+    const change = get(eco, `live.${name}`);
+    if (!change || typeof change !== 'object' || Array.isArray(change)) { problems.push(`live.${name}: must be an object such as {"town.cost": 50}, or {} for no change`); continue; }
+    const keys = Object.keys(change);
+    if (keys.length > 3) problems.push(`live.${name}: at most three changes`);
+    for (const k of keys) {
+      if (!Object.hasOwn(LIMITS, k)) { problems.push(`live.${name}: ${k} is not a number that can be changed`); continue; }
+      const v = change[k], [lo, hi] = LIMITS[k];
+      if (typeof v !== 'number' || !(v >= lo && v <= hi) || !plain(k, v)) problems.push(`live.${name}: ${k} must be a plain number from ${lo} to ${hi}`);
+    }
+  }
   return problems;
+}
+/** The economy after a live change ('slow' or 'fast'). */
+export function withLive(eco, name) {
+  const next = structuredClone(eco);
+  for (const [path, v] of Object.entries(eco.live[name])) { const keys = path.split('.'), last = keys.pop(); keys.reduce((o, k) => o[k], next)[last] = v; }
+  return next;
 }
 
 // A random number in [0,1) that depends only on its labels, never on the order of play.
@@ -65,13 +92,19 @@ function roll(seed, stream, a, b = 0) {
 
 /** One player's town. Players act through its methods; an action that is not possible returns false (or 0) and changes nothing. */
 export class Game {
-  constructor(eco, seed, startDay = 0) {
-    this.eco = eco; this.seed = seed;
+  /** options: startDay; skill (multiplies all goods made, default 1); before (the finished Game of last season) */
+  constructor(eco, seed, { startDay = 0, skill = 1, before = null } = {}) {
+    this.eco = eco; this.seed = seed; this.skill = skill;
     this.startDay = startDay; this.time = startDay * 24; // hours since the season began
     this.coins = eco.start.coins;
     this.fish = 0; this.glass = 0; this.relics = 0;
     this.nets = 0; this.kilns = 0; this.ships = 0; // tool levels
     this.paid = { nets: [], kilns: [], ships: [] }; // coins really paid for each level
+    if (before) {
+      this.coins += before.coins * eco.carry.coins;
+      for (const t of TOOLS) { this[t] = Math.floor(before[t] * eco.carry.tools + 1e-9); this.paid[t] = Array(this[t]).fill(0); }
+    }
+    this.festivalGood = GOODS[Math.floor(roll(seed, 8, 0) * 3)]; // the trade this season's festival celebrates
     this.town = 0;
     this.energy = eco.energy.cap; this.rested = 0;
     this.kilnHours = 0; this.castsToday = 0; this.casts = 0; this.sailings = 0;
@@ -80,13 +113,16 @@ export class Game {
     this.orders = []; // {good, amount, pay, until}
     this.arrears = 0;
     this.actions = 0;
-    this.log = { purchases: [], days: [], made: { fish: 0, glass: 0, relics: 0 }, output: 0, energySpent: 0, upkeep: 0 };
+    this.log = { purchases: [], days: [], work: 0, visits: 0, ordersSeen: 0, ordersFilled: 0, made: { fish: 0, glass: 0, relics: 0 }, output: 0, energySpent: 0, upkeep: 0 };
     this.#newDay();
   }
 
   // ---- looking ----
   get day() { return Math.floor(this.time / 24); }
   get daysLeft() { return DAYS - this.time / 24; }
+  get festivalOn() { return this.time >= FESTIVAL[0] * 24 && this.time < FESTIVAL[1] * 24; }
+  /** What the festival multiplies this good's output by right now. */
+  boost(good) { return this.festivalOn && good === this.festivalGood ? 1 + this.eco.festival.boost : 1; }
   get energyNow() { return this.energy + this.rested; }
   /** Today's middle price of a good, before fee or markup. */
   price(good) {
@@ -118,8 +154,8 @@ export class Game {
     GOODS.forEach((g, i) => { need[g] = l % 3 === i ? 0 : coins * t.goodsShare / this.eco.price[g]; });
     return need;
   }
-  castYield() { const n = this.eco.nets; return n.yield * n.yieldGrowth ** this.nets * n.thinning ** this.castsToday; }
-  kilnStore() { const k = this.eco.kilns; return k.yield * k.yieldGrowth ** this.kilns * Math.min(this.kilnHours, k.holdHours); }
+  castYield() { const n = this.eco.nets; return n.yield * n.yieldGrowth ** this.nets * n.thinning ** this.castsToday * this.boost('fish'); }
+  kilnStore() { const k = this.eco.kilns; return k.yield * k.yieldGrowth ** this.kilns * Math.min(this.kilnHours, k.holdHours) * this.boost('glass'); }
   /** {energy, hours, chance, haul (relics if it goes well), provisions (coins, paid on leaving)} */
   route(name) {
     const s = this.eco.ships, r = s[name], haul = s.yield * s.yieldGrowth ** this.ships * r.haul;
@@ -133,22 +169,22 @@ export class Game {
     const a = Math.min(this.energy, n); this.energy -= a; this.rested = Math.max(0, this.rested - (n - a));
     this.log.energySpent += n; return true;
   }
-  #make(good, n) { this[good] += n; this.log.made[good] += n; this.log.output += n * this.eco.price[good]; }
+  #make(good, n) { n *= this.skill; this[good] += n; this.log.made[good] += n; this.log.output += n * this.eco.price[good]; }
   cast() {
     if (!this.#ok() || !this.#useEnergy(1)) return false;
     this.#make('fish', this.castYield() * (0.7 + 0.6 * roll(this.seed, 2, this.casts++)));
-    this.castsToday++; return true;
+    this.castsToday++; this.log.work++; return true;
   }
   collect() {
     if (!this.#ok() || this.kilnHours <= 0 || !this.#useEnergy(this.eco.kilns.energy)) return false;
-    this.#make('glass', this.kilnStore()); this.kilnHours = 0; return true;
+    this.#make('glass', this.kilnStore()); this.kilnHours = 0; this.log.work++; return true;
   }
   sail(name) {
     if (!this.#ok() || this.ship || !['coast', 'deep'].includes(name)) return false;
     const r = this.route(name);
     if (this.coins < r.provisions || !this.#useEnergy(r.energy)) return false;
     this.coins -= r.provisions; this.log.output -= r.provisions;
-    this.ship = { route: name, back: this.time + r.hours, haul: r.haul, chance: r.chance }; return true;
+    this.ship = { route: name, back: this.time + r.hours, haul: r.haul, chance: r.chance }; this.log.work++; return true;
   }
   sell(good, n) {
     if (!this.#ok() || !GOODS.includes(good) || !(n > 0) || n > this[good] + 1e-9) return 0;
@@ -165,7 +201,7 @@ export class Game {
   deliver(order) {
     const i = this.orders.indexOf(order);
     if (!this.#ok() || i < 0 || this[order.good] < order.amount - 1e-9) return false;
-    this[order.good] = Math.max(0, this[order.good] - order.amount); this.coins += order.pay; this.orders.splice(i, 1); return true;
+    this[order.good] = Math.max(0, this[order.good] - order.amount); this.coins += order.pay; this.orders.splice(i, 1); this.log.ordersFilled++; return true;
   }
   upgrade(tool) {
     if (!this.#ok() || !TOOLS.includes(tool) || !this.canUpgrade(tool)) return false;
@@ -191,7 +227,9 @@ export class Game {
     const o = this.eco.orders;
     this.castsToday = 0;
     this.orders = this.orders.filter((x) => x.until > this.time);
-    for (let i = 0; i < o.perDay; i++) {
+    const count = o.perDay + (this.festivalOn ? this.eco.festival.extraOrders : 0);
+    this.log.ordersSeen += count;
+    for (let i = 0; i < count; i++) {
       const good = GOODS[Math.floor(roll(this.seed, 3, this.day, i) * 3)];
       const amount = this.sizeOf(good) * o.share * (0.6 + 0.8 * roll(this.seed, 4, this.day, i));
       this.orders.push({ good, amount, pay: amount * this.eco.price[good] * (1 + o.premium), until: this.time + 48 });
@@ -213,7 +251,7 @@ export class Game {
     if (this.ship && this.time >= this.ship.back) {
       const s = this.ship; this.ship = null;
       const good = roll(this.seed, s.route === 'coast' ? 5 : 6, this.sailings++) < s.chance;
-      this.#make('relics', s.haul * (good ? 1 : 0.15));
+      this.#make('relics', s.haul * (good ? 1 : 0.15) * this.boost('relics'));
     }
   }
   /** Moves time on to the given hour, stopping at each midnight and each ship's return. */
@@ -238,15 +276,17 @@ export class Game {
 /**
  * Plays one season. A player is:
  *   { name, visits(day, random) -> list of hours (0-23.9) at which the player opens the game that day,
- *     play(game, memory) -> acts during one visit, startDay (default 0) }
+ *     play(game, memory) -> acts during one visit, startDay (default 0), skill (default 1) }
  * random(n) gives a fixed random number in [0,1) for that seed, day and n.
+ * options: untilDay; before (last season's finished Game, for a second season); live ('slow' or 'fast', applied on day 28).
  * Returns the finished Game: game.town, game.progress and game.log.
  */
-export function season(eco, player, seed, untilDay = DAYS) {
-  const game = new Game(eco, seed, player.startDay ?? 0), memory = {};
+export function season(eco, player, seed, { untilDay = DAYS, before = null, live = null } = {}) {
+  const game = new Game(eco, seed, { startDay: player.startDay ?? 0, skill: player.skill ?? 1, before }), memory = {};
   for (let day = game.startDay; day < untilDay; day++) {
+    if (live && day >= LIVE_DAY && game.eco === eco) { game.advanceTo(day * 24); game.eco = withLive(eco, live); }
     const hours = player.visits(day, (n) => roll(seed, 7, day, n)).slice().sort((a, b) => a - b);
-    for (const h of hours) { game.advanceTo(day * 24 + h); player.play(game, memory); }
+    for (const h of hours) { game.advanceTo(day * 24 + h); game.log.visits++; player.play(game, memory); }
   }
   game.advanceTo(untilDay * 24);
   return game;

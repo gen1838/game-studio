@@ -6,6 +6,10 @@ export const HABITS = {
   // opens the game most days, once or sometimes twice
   casual: (d, r) => (r(0) < 0.3 ? [] : r(1) < 0.25 ? [12.5 + r(2), 20 + 2 * r(3)] : [18 + 4 * r(3)]),
   regular: (d, r) => (r(0) < 0.05 ? [20] : [7.5 + r(1), 19 + 3 * r(2)]),
+  // plays only at weekends, a few times each day
+  weekend: (d, r) => (d % 7 < 5 ? [] : [9 + r(1), 13 + 2 * r(2), 17 + 2 * r(3), 21 + r(4)]),
+  // once a day at bedtime, never misses
+  bedtime: (d, r) => [22 + r(1)],
   keen: (d, r) => [7 + r(1), 11.5 + r(2), 16 + r(3), 19 + r(4), 22 + r(5)],
 };
 export const away = (habit, from, to) => (d, r) => (d >= from && d < to ? [] : HABITS[habit](d, r));
@@ -15,12 +19,13 @@ const DEFAULT = {
   lean: { nets: 1, kilns: 1, ships: 1 }, // how keen to upgrade each
   route: 'auto', payback: 0.33, orders: true, buyForOrders: false, holdBuildsUntil: 0, cashOutDay: 999,
   speculate: 0, sellAt: 1, dodgeUpkeep: false, flip: false, switchDay: 999, then: null,
+  collector: false, neighbour: false, hoardFrom: 999,
 };
 
 export function planner(name, habit, opts = {}, extra = {}) {
   const base = { ...DEFAULT, ...opts };
   return {
-    name, visits: typeof habit === 'function' ? habit : HABITS[habit], startDay: extra.startDay ?? 0,
+    name, visits: typeof habit === 'function' ? habit : HABITS[habit], startDay: extra.startDay ?? 0, skill: extra.skill ?? 1,
     play(g, m) {
       let p = base;
       if (g.day >= base.switchDay) p = { ...base, ...base.then };
@@ -99,7 +104,8 @@ function spend(g, p, m) {
   // Orders: hand over what is held if it pays more than the market would.
   if (p.orders) for (const o of [...g.orders]) {
     if (g[o.good] < o.amount && p.buyForOrders) { const lack = o.amount - g[o.good]; if (g.quoteBuy(o.good, lack) < o.pay * lack / o.amount * 0.98) g.buy(o.good, lack); }
-    if (g[o.good] >= o.amount && o.pay > g.quoteSell(o.good, o.amount)) g.deliver(o);
+    if (p.neighbour && g[o.good] < o.amount && o.until - g.time < 30) { const lack = o.amount - g[o.good]; if (g.quoteBuy(o.good, lack) < Math.min(g.coins, o.pay * lack / o.amount * 1.3)) g.buy(o.good, lack * 1.0001); }
+    if (g[o.good] >= o.amount && (p.neighbour || o.pay > g.quoteSell(o.good, o.amount))) g.deliver(o);
   }
   if (p.speculate) for (const x of GOODS) {
     const q = g.price(x) / g.eco.price[x], step = g.sizeOf(x) * 0.1;
@@ -110,10 +116,12 @@ function spend(g, p, m) {
   if (cashOut) for (const t of TOOLS) while (g[t] > 0 && g.refundFor(t) > 0) if (!g.dismantle(t)) break;
   // Working money: keep enough to send the ship out again, twice if ships are the only income.
   const float = p.use.ships && !cashOut && g.daysLeft > 3 ? g.route(p.route === 'deep' ? 'deep' : 'coast').provisions * (p.use.nets || p.use.kilns ? (g.ship ? 1 : 0) : 2) : 0;
+  if (g.day >= p.hoardFrom) { raise(g, p, Infinity, true); return; } // save everything for next season
   for (let guard = 0; guard < 40; guard++) {
     // Best tool by payback time.
     let tool = null, days = Infinity;
     if (!cashOut) for (const t of TOOLS) if (p.use[t] && p.lean[t] > 0 && g.canUpgrade(t)) { const d = g.toolCost(t) / Math.max(1e-9, dailyGain(g, t, m, p)) / p.lean[t]; if (d < days) { days = d; tool = t; } }
+    if (p.collector) { tool = TOOLS.filter((t) => g.canUpgrade(t)).sort((a, b) => g.toolCost(a) - g.toolCost(b))[0]; days = 0; } // wants every tool as high as it goes
     if (tool && days < g.daysLeft * p.payback) {
       const c = g.toolCost(tool); raise(g, p, c + float);
       if (g.coins < c + float || !g.upgrade(tool)) break;
@@ -135,6 +143,8 @@ function spend(g, p, m) {
 }
 
 const only = (t) => ({ use: { nets: +(t === 'nets'), kilns: +(t === 'kilns'), ships: +(t === 'ships') } });
+const without = (t) => ({ use: { nets: +(t !== 'nets'), kilns: +(t !== 'kilns'), ships: +(t !== 'ships') } });
+export const NO_FISH = without('nets'), NO_GLASS = without('kilns'), NO_SAIL = without('ships');
 export const FISH = only('nets'), GLASS = only('kilns'), SAIL = only('ships');
 
 /** Plays without a plan: any affordable purchase, chosen by habit rather than by worth. */

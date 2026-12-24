@@ -1,5 +1,5 @@
 // Three simple players to get you started. They are honest and not very clever.
-// Write your own beside them: a player is { name, visits(day, random), play(game, memory), startDay }.
+// Write your own beside them: a player is { name, visits(day, random), play(game, memory), startDay, skill }.
 import { GOODS, TOOLS } from './sim.mjs';
 
 // When each kind of player opens the game. These are the real habits, also used for scoring.

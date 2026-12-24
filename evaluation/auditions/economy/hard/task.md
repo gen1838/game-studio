@@ -1,62 +1,48 @@
 # Balance the economy of Saltglass
 
-Saltglass is a cosy harbour-town game played in 84-day seasons. Players fish, blow glass and send out ships, trade the goods, and raise their town level. The rules are programmed. The numbers are yours.
+Saltglass is a cosy harbour-town game played in 84-day seasons. Players fish, blow glass and send out ships, trade the goods, and raise their town. The rules are programmed. The numbers are yours.
 
 **Deliver `economy.json` in this folder.** Only that file counts.
 
-You have, in `fixtures/`:
+In `fixtures/` you have:
 
-- `RULES.md`: the rules in words.
-- `sim.mjs`: the season simulator, with the allowed range of every number. We judge your file with this same simulator.
+- `RULES.md`: the rules in words. `sim.mjs`: the season simulator, with the allowed range of every number. We judge your file with this same simulator.
 - `players.mjs`: three simple players. `run.mjs`: plays them (`node fixtures/run.mjs`).
 - `draft.json`: the last designer's draft. It is a valid file and a poor economy.
 
-You may write and run any code here with Node 22. Nothing can be installed and there is no web. Plan for about 20 minutes.
+You may write and run any code here with Node 22. Nothing can be installed and there is no web. The machine is shared: use at most two processes at a time. Plan for about 25 minutes.
 
-## How we will judge it
+## Who will play
 
-We play full seasons with our own players, on our own seeds. The three in `players.mjs` are not among them. Ours keep the same visiting habits (`HABITS`: casual, regular, keen), but most of them think: they plan what to buy, know when an upgrade pays back, and handle the market sensibly. Some follow one trade, some mix. Some are careless. Some look for any loophole. Some start late, go away or change their mind. So test with players better than the ones we gave you.
+We play full seasons with our own players on our own seeds. The three in `players.mjs` are not among them. Ours are mostly sensible: they put a tool first while it pays for itself within a fifth to a half of the days left (a third is typical), otherwise save for the town, and handle the market with care.
 
-Our sensible players put a tool first while it would pay for itself within a fifth to a half of the days left (a third is typical). Otherwise they save for the next town level.
+Their timetables: the three in `HABITS` (casual, regular, keen), people who play only at weekends but several times a day, and people who play once a day at bedtime.
 
-"Finish" means `game.progress` at the end of the season: the town level plus the part of the next one already in hand. Figures are averages over seeds. Closer is better throughout: a near miss earns part of the points. In goals 1 to 4 the kind of player you serve worst (casual, regular or keen) counts extra.
+"Finish" below means `game.progress` at the end of a season, averaged over seeds.
 
-### 1. Pace (22 points)
-Town level of a sensible player who uses all three trades, within about one level:
+## What we want players to experience
 
-| End of day | 7 | 28 | 56 | 84 |
-|---|---|---|---|---|
-| Casual | 4 | 10 | 15 | 19 |
-| Regular | 6 | 14 | 21 | 26 |
-| Keen | 7 | 17 | 25 | 31 |
+Each heading is worth 12 to 14 of 100 points. Where a goal covers several kinds of player, **the one you serve worst decides most of the points**. A near miss earns little. The goals pull against each other, and we do not expect all of them to be met. If the pace is far off or a trade is dead, the rest counts for less.
 
-Everything else assumes a season of roughly this shape, with three living trades. If the pace is far off or a trade is dead, the points for the other goals shrink too.
+**1. A good pace (14).** A regular player finishes around town level 26, a casual one around 19 and a keen one around 31. The first week flies by and each level then takes a little longer: a regular player is near level 6 after one week, 14 after four and 21 after eight. Casual players are near 4, 10 and 15 on those days, keen ones near 7, 17 and 25. Different sensible styles should all fit.
 
-### 2. Every trade is worth choosing (18 points)
-For each habit, players who work only one trade (and buy the rest at the market) should finish within 1.5 levels of each other, whichever trade it is, and be no more than 2 levels apart on day 28. Using all three should be as good as the best single trade, and at most 3 levels better.
+**2. Every trade is a real choice (14).** Someone who only fishes, only blows glass or only sails gets about as far as the other two, early on as well as at the end. Someone who dislikes one trade and skips it hardly notices. Doing all three is the best plan, but not by so much that it becomes compulsory (three levels is the most we would accept).
 
-### 3. No loopholes (18 points)
-- A player who tries everything the rules allow should finish at most 1 level above the best honest, sensible player with the same habit.
-- Someone who does no work and only trades, fills orders with bought goods, or both, should make almost nothing: under 3% of what normal play earns.
-- Buying and reselling goods, or buying and dismantling tools, must never create coins on the spot.
+**3. No loopholes (12).** Trying everything the rules allow gains next to nothing over honest, sensible play. Trading or filling orders without working makes almost no money. No chain of actions creates coins on the spot.
 
-### 4. Steady flow (14 points)
-- Longest wait between two purchases (a tool or a town level), up to the last day: casual 8 days, regular 7, keen 6. This holds for specialists too.
-- A day's output (goods made, at normal prices) should be 3 to 6 times higher in the last two weeks than in week 2.
-- Players should not sit on a pile: coins and goods held at midnight stay around 2 days of output or less, from week 4 on.
+**4. It respects people's time (12).** A visit is a handful of jobs (casts, collections, sailings), about a dozen at most, for the busiest player too. Nobody waits much more than a week for their next purchase, and frequent players wait less. Earnings grow clearly from week 2 to the last two weeks, by three to six times. Coins and goods get used: about two days' worth lying around is plenty.
 
-### 5. Late, returning and switching players (16 points)
-Compared with the same player who played the whole season:
+**5. Life happens (12).** Someone who starts four weeks late ends about three levels behind, no more. Two weeks away costs about a level, four weeks about two. A one-trade player can change trade halfway without regret. Being away is never the better plan. People who never fall behind should pay full price: catch-up help is not for them.
 
-- starting on day 28: at most 3 levels behind at the end;
-- away for two weeks in mid-season: at most 1 behind; away for four weeks: at most 2;
-- a specialist who changes trade on day 42: at most 2 behind.
+**6. Different people have a good time (12).**
+- Careless players, who buy whatever they can afford, notice it but do not give up: about three to six levels.
+- Collectors, who want every tool as high as possible, really do get clearly more tools (a quarter more) and pay for it with a few town levels, not with their season.
+- Neighbours, who come to fill orders, can fill most of them without falling behind. Ignoring orders is a small loss, not nothing and not a disaster.
+- Weekend and bedtime players do about as well as casual ones, not better than regular ones, whichever trade they like.
+- Among people who only sail, the deep route suits casual players and the coast route keen ones, by a margin they can feel.
 
-Being away must never end up better than playing. The help is for people who fell behind: regular and keen players who never miss a week, specialists included, should pay nearly full price for town levels.
+**7. Things to look forward to (12).** The festival week feels like a feast: a third more output than a normal week, or somewhat above that. Missing it is a pity, not a catastrophe. In a second season, last season still counts: a returning player is clearly ahead of a newcomer after four weeks (a level or more), but by the end the newcomer has nearly caught up (and is never ahead). Saving up in the last weeks of a season for the next one is not a trick worth knowing.
 
-### 6. Choices matter (12 points)
-- A careless player, who buys whatever is affordable, should finish 2.5 to 6 levels behind a sensible one: enough to notice, not enough to quit. Never upgrading tools should cost at least 3 levels.
-- Among players who only sail, the deep route should suit casual players and the coast route keen ones, each by at least half a level.
-- Ignoring orders should cost 0.5 to 2.5 levels.
+**8. We may have guessed wrong (12).** Real players may make 20% less or 20% more than the simulator says. Your economy should bend, not break. You also get one live change on day 28 for each case (`live.slow`, `live.fast`: up to three numbers each). It should bring the pace of weeks 8 and 12 back to goal 1 without spoiling goal 2.
 
-These goals pull against each other. Where you cannot meet them all, choose the best balance.
+Where you cannot have everything, choose the best balance.

@@ -14,5 +14,8 @@
   "tools": { "headroom": 10, "refund": 0.8, "refundOf": "list" },
   "town": { "cost": 100, "costGrowth": 1.25, "bendAt": 20, "bendGrowth": 1.25, "goodsShare": 0.5 },
   "upkeep": { "cost": 5, "growth": 1.1, "arrearsDays": 0 },
-  "catchup": { "grace": 0, "perLevel": 0.05, "max": 0.5, "tools": true }
+  "catchup": { "grace": 0, "perLevel": 0.05, "max": 0.5, "tools": true },
+  "festival": { "boost": 1, "extraOrders": 1 },
+  "carry": { "tools": 0.3, "coins": 0.5 },
+  "live": { "slow": {}, "fast": {} }
 }

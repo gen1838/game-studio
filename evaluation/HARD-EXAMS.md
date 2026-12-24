@@ -42,3 +42,18 @@ Written on 2026-12-24, before any hard exam was written or run. Do not change th
 | economy | 1 | 89.5 | Too easy, made harder |
 | ux | 2 | 31.3 measured of 50. The judged half was not run, because it would need 43.8 of 50 to pass the limit | In range, locked |
 | npc | 2 | 69.3 | In range, locked |
+
+## Results
+
+### Environment: no difference shown
+
+| Attempt | Side | Measured | Three judges | Final |
+|---|---|---|---|---|
+| 0e009c | plain | 39.2 | 34, 37, 34 | 74.2 |
+| a3f636 | notes | 37.3 | 32, 35, 33 | 70.6 |
+| 5a6458 | notes | 36.3 | 29, 33, 29 | 66.6 |
+| 478199 | notes | 33.0 | 30, 32, 29 | 63.3 |
+| 80470d | plain | 32.5 | 26, 30, 28 | 60.5 |
+| 12a3e0 | plain | 28.2 | 30, 32, 30 | 58.9 |
+
+Averages: 66.8 with notes, 64.5 without. The rule asks for all three above all three and at least 5 points. Neither holds. No attempt or judge opened anything outside its folder. Pictures: `hard-results/environment/compare.jpg`.
