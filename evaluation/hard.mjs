@@ -3,7 +3,7 @@
 //   node evaluation/hard.mjs desks <role> <dir> <frozen notes>   makes 3 desks with notes and 3 without, under random names
 //   node evaluation/hard.mjs desk <role> <dir>                   makes one plain desk for calibration
 // The key to which desk is which is written to <dir>/<role>-key.json. Judges and graders never see it.
-import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { randomBytes, randomInt } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +34,9 @@ if (action === 'freeze') {
     const id = randomBytes(3).toString('hex'), desk = `${b}/${id}`;
     mkdirSync(desk, { recursive: true });
     cpSync(`${exam}/task.md`, `${desk}/task.md`);
-    if (existsSync(`${exam}/fixtures`)) cpSync(`${exam}/fixtures`, `${desk}/fixtures`, { recursive: true });
+    // Some tasks speak of "fixtures/", others expect those files beside task.md.
+    const flat = !readFileSync(`${exam}/task.md`, 'utf8').includes('fixtures/');
+    if (existsSync(`${exam}/fixtures`)) cpSync(`${exam}/fixtures`, flat ? desk : `${desk}/fixtures`, { recursive: true });
     if (side === 'notes') cpSync(`${c}/${a}`, `${desk}/notes`, { recursive: true });
     key[id] = side;
   }
