@@ -18,7 +18,7 @@ export function createInput(target, onAction) {
     if (held.has(id)) return;
     held.add(id);
     // onAction returns true when a menu used the press, so it must not also dash.
-    if (onAction(action)) return;
+    if (onAction(action, source)) return;
     if (action === 'dash') dashPressed = true;
   };
   const release = (source, action) => held.delete(source + ':' + action);
@@ -27,10 +27,11 @@ export function createInput(target, onAction) {
   target.addEventListener('keydown', (e) => {
     const action = KEYS[e.code];
     if (!action || e.ctrlKey || e.metaKey || e.altKey) return;
+    // A key held since before a menu opened must not press the menu's button.
+    if (e.repeat) return e.preventDefault();
     // Let focused buttons handle their own Enter and Space.
     if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
     e.preventDefault();
-    if (e.repeat) return;
     device = 'keyboard';
     press(e.code, action);
   });
@@ -50,14 +51,24 @@ export function createInput(target, onAction) {
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, off);
   }
 
+  // Movement may resume while held. Everything else needs a fresh press.
+  function blockPad() {
+    for (const action of Object.values(PAD)) if (action !== 'left' && action !== 'right') padBlocked.add(action);
+  }
+
+  let hadPad = false;
   function pollPad() {
     const pad = [...(navigator.getGamepads?.() ?? [])].find((p) => p?.connected);
-    const now = new Set();
-    if (pad) {
-      for (const [index, action] of Object.entries(PAD)) if (pad.buttons[index]?.pressed) now.add(action);
-      if (pad.axes[0] < -0.4) now.add('left');
-      if (pad.axes[0] > 0.4) now.add('right');
+    if (!pad) {
+      if (hadPad) { for (const action of Object.values(PAD)) release('pad', action); blockPad(); }
+      hadPad = false;
+      return;
     }
+    hadPad = true;
+    const now = new Set();
+    for (const [index, action] of Object.entries(PAD)) if (pad.buttons[index]?.pressed) now.add(action);
+    if (pad.axes[0] < -0.4) now.add('left');
+    if (pad.axes[0] > 0.4) now.add('right');
     for (const action of new Set(Object.values(PAD))) {
       if (!now.has(action)) { padBlocked.delete(action); release('pad', action); }
       else if (!padBlocked.has(action)) { device = 'gamepad'; press('pad', action); }
@@ -76,8 +87,7 @@ export function createInput(target, onAction) {
     releaseAll() {
       held.clear();
       dashPressed = false;
-      // Movement may resume while held. Everything else needs a fresh press.
-      for (const action of Object.values(PAD)) if (action !== 'left' && action !== 'right') padBlocked.add(action);
+      blockPad();
     },
   };
 }

@@ -16,3 +16,10 @@
 {"at":"2026-12-24T08:26:28.768Z","action":"checked","build":"test-6b67efb89dff","status":"PASS"}
 {"at":"2026-12-24T08:40:28.084Z","action":"stopped","ticket":"DASH_01","reason":"All checks passed, but QA found a major defect outside them"}
 {"at":"2026-12-24T08:40:28.121Z","action":"stopped","ticket":"DASH_UI_01","reason":"Minor defects from QA"}
+{"at":"2026-12-24T08:40:28.806Z","action":"started","ticket":"DASH_01","base":"667b6f7ed99c7f29a0619f2ee9bd100a68f51d2e"}
+{"at":"2026-12-24T08:40:28.858Z","action":"started","ticket":"DASH_UI_01","base":"667b6f7ed99c7f29a0619f2ee9bd100a68f51d2e"}
+{"at":"2026-12-24T08:40:40.284Z","action":"built","ticket":"DASH_01","build":"test-093c05064cf1"}
+{"at":"2026-12-24T08:40:40.504Z","action":"built","ticket":"DASH_UI_01","build":"test-093c05064cf1"}
+{"at":"2026-12-24T08:40:53.129Z","action":"checked","build":"test-093c05064cf1","status":"PASS"}
+{"at":"2026-12-24T08:47:40.448Z","action":"verdict","ticket":"DASH_01","build":"test-093c05064cf1","overall":"PASS","failed":[],"report":"tests/qa/reports/DASH_01-test-093c05064cf1.json"}
+{"at":"2026-12-24T08:47:40.490Z","action":"verdict","ticket":"DASH_UI_01","build":"test-093c05064cf1","overall":"PASS","failed":[],"report":"tests/qa/reports/DASH_UI_01-test-093c05064cf1.json"}

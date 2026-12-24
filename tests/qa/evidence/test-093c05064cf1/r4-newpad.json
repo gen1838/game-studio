@@ -1,0 +1,378 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "r4-newpad",
+ "rows": [
+  {
+   "label": "never-seen pad, A on title, with connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "never-seen pad, Start on playing, with connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "paused",
+     0
+    ],
+    [
+     "playing",
+     0
+    ]
+   ]
+  },
+  {
+   "label": "never-seen pad, A on playing, with connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     1
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "idle pad returns, A on title, with connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "title",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "idle pad returns, Start on playing, with connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "playing",
+      0
+     ],
+     [
+      "paused",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "idle pad returns, A on playing, with connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "playing",
+      0
+     ],
+     [
+      "playing",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "label": "never-seen pad, Start on paused, with connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "paused",
+     0
+    ]
+   ]
+  },
+  {
+   "label": "never-seen pad, A on paused, with connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "idle pad returns, A on paused, with connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "paused",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "idle pad returns, Start on paused, with connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "paused",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "never-seen pad, A on fallen, with connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "idle pad returns, A on fallen, with connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "fallen",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "never-seen pad, A on title, no connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "never-seen pad, Start on playing, no connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "paused",
+     0
+    ],
+    [
+     "playing",
+     0
+    ]
+   ]
+  },
+  {
+   "label": "never-seen pad, A on playing, no connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     1
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "idle pad returns, A on title, no connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "title",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "idle pad returns, Start on playing, no connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "playing",
+      0
+     ],
+     [
+      "paused",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "idle pad returns, A on playing, no connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "playing",
+      0
+     ],
+     [
+      "playing",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "label": "never-seen pad, Start on paused, no connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "paused",
+     0
+    ]
+   ]
+  },
+  {
+   "label": "never-seen pad, A on paused, no connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "idle pad returns, Start on paused, no connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "paused",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "idle pad returns, A on paused, no connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "paused",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "never-seen pad, A on fallen, no connect event: first press acts",
+   "pass": true,
+   "detail": [
+    [
+     "playing",
+     0
+    ],
+    [
+     "playing",
+     1
+    ]
+   ]
+  },
+  {
+   "label": "idle pad returns, A on fallen, no connect event: first press acts",
+   "note": true,
+   "detail": {
+    "acted": false,
+    "trail": [
+     [
+      "fallen",
+      0
+     ],
+     [
+      "playing",
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

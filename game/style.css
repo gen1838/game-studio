@@ -33,9 +33,9 @@ body:not([data-phase=playing]) :is(#dash,#pause,#touch){display:none}
 body[data-phase=paused] #dash{display:flex}
 
 #touch{position:fixed;inset:auto 0 0;padding:16px;display:none;gap:12px}
-#touch button{min-width:72px;min-height:72px;background:#0b1530cc;color:var(--ink);box-shadow:inset 0 0 0 2px #7f97ee;touch-action:none}
+#touch button{min-width:72px;min-height:72px;background:#0b1530cc;color:var(--ink);box-shadow:inset 0 0 0 2px #7f97ee;touch-action:none;font-size:min(1.0625rem,22px)}
 #touch #touch-dash{margin-left:auto;min-width:104px;background:var(--lime);color:var(--night)}
 @media(pointer:coarse){#touch{display:flex}#pause{min-width:72px}}
 body[data-device=touch] #touch{display:flex}
-@media(max-height:460px){#menu dl{display:none}#menu{padding:16px}}
+@media(max-height:460px){#menu{padding:14px 16px;gap:8px 12px}#menu h1{font-size:min(2rem,34px)}#menu p{margin:0;font-size:min(1.125rem,20px)}#menu dl{margin:0;gap:0}#menu button{padding:.5em 1.2em}body[data-phase=paused] #menu dl{display:none}}
 @media(max-width:700px) and (orientation:portrait){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}#menu{--top:12px;grid-area:2/1}}

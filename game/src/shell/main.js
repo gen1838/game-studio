@@ -46,7 +46,7 @@ function mainAction() {
 const hud = createHud(rules, { main: mainAction, restart: start, mute, pause: () => sim.pause() });
 hud.setMuted(audio.muted);
 
-const input = createInput(window, (action) => {
+const input = createInput(window, (action, source) => {
   audio.unlock();
   if (action === 'mute') { mute(); return true; }
   if (sim.phase === 'playing') {
@@ -54,6 +54,8 @@ const input = createInput(window, (action) => {
     if (action === 'restart') { start(); return true; }
     return false;
   }
+  // Shift also moves focus backwards with Tab, so in menus it does nothing.
+  if (String(source).startsWith('Shift')) return true;
   if (action === 'dash' || action === 'confirm') { mainAction(); return true; }
   if (action === 'pause' && sim.phase === 'paused') { mainAction(); return true; }
   if (action === 'restart' && sim.phase !== 'title') { start(); return true; }

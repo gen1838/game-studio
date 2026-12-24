@@ -28,7 +28,7 @@ async function run(name, ctl, opts = {}, keep = false) {
   log.ok(`A6 ${name}: both gaps, door reached`, s.phase === 'cleared' && land.join() === 'island,goal' && s.attempt === 1, { land, phase: s.phase, attempt: s.attempt, time: e.at(-1)?.time, errors: game.errors });
   if (keep) {
     const [trace, pos] = await page.evaluate(() => [__trace, __pos]);
-    writeFileSync(`${out}/DASH_01-input-trace.json`, JSON.stringify({ ticket: 'DASH_01', revision: 'r3', build, ticksPerSecond: 120, controls: name, place_used: false, inputs: trace, events: e, position_columns: ['attempt', 'tick', 'x', 'y', 'phase', 'cooldownTicks'], positions: pos }, null, 0));
+    writeFileSync(`${out}/DASH_01-input-trace.json`, JSON.stringify({ ticket: 'DASH_01', revision: process.argv[3] ?? 'r3', build, ticksPerSecond: 120, controls: name, place_used: false, inputs: trace, events: e, position_columns: ['attempt', 'tick', 'x', 'y', 'phase', 'cooldownTicks'], positions: pos }, null, 0));
     const v = page.video(); await game.close(); renameSync(await v.path(), `${out}/a6-clip.webm`);
   } else await game.close();
 }

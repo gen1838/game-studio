@@ -1,0 +1,14 @@
+{
+  "build_id": "test-093c05064cf1",
+  "tickets": {
+    "DASH_01": "r4",
+    "DASH_UI_01": "r3"
+  },
+  "base": "667b6f7ed99c7f29a0619f2ee9bd100a68f51d2e",
+  "head": "667b6f7ed99c7f29a0619f2ee9bd100a68f51d2e",
+  "changed_files": [
+    "game/style.css"
+  ],
+  "node": "v22.24.0",
+  "built_at": "2026-12-24T08:40:40.502Z"
+}
