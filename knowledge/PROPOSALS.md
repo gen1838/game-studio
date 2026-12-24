@@ -1,5 +1,13 @@
 # Playbook changes waiting for the owner
 
+## New: short field notes for four roles
+
+Drafts, not in use yet: `knowledge/<role>/study/2026-12-24-field-notes.md` for environment, ux, npc and economy. Each has 600 words at most and holds only mistakes that strong attempts really made, with fixes tried on copies of those attempts. Proof for each rule: `evaluation/field-notes/<role>-evidence.md`. Two small test scripts come with them: `faults.mjs` (ux) and `standout.mjs` (environment).
+
+**If the owner approves:** these four roles read their field notes at the start of each task, and open the long playbook only when they need it. Nothing is deleted.
+
+**Not shown yet:** that an agent who reads them does better work. The fixes were tested, not the notes. That needs new exams, with notes against no notes, because these came from the old ones.
+
 From the study of 2026-12-24, after more sources were opened. The topic files and references are already updated. Nothing below is in a playbook yet.
 
 ## All roles
