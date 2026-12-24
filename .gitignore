@@ -1,0 +1,8 @@
+node_modules/
+builds/scratch/
+evidence/scratch/
+evaluation/runs/
+builds/next.html
+*.webm
+!evidence/**/*.webm
+evidence/scratch/

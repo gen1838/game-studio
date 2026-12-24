@@ -1,0 +1,68 @@
+{
+  "task_id": "DASH_UI_01",
+  "revision": "r1",
+  "goal": "Show when the dash is ready without relying on sound or colour.",
+  "owner": "ux",
+  "reviewer": "qa",
+  "dependencies": [
+    "DASH_RULES",
+    "DASH_EVENTS"
+  ],
+  "edit_scope": [
+    "game/src/ui/",
+    "game/src/audio/",
+    "game/index.html",
+    "game/style.css"
+  ],
+  "locked_scope": [
+    "tests/acceptance/",
+    "release/",
+    "game/rules/"
+  ],
+  "target": "Browser build, 360 pixels wide and up",
+  "budget": {
+    "minutes": 60,
+    "repair_rounds": 2
+  },
+  "rules": {
+    "readiness_source": "sim.dash.cooldownTicks",
+    "own_timer_allowed": false
+  },
+  "acceptance": [
+    {
+      "id": "A4",
+      "given": "Pause after 0.4 seconds of cooldown",
+      "when": "Wait 2 seconds in real time",
+      "then": "The icon does not change while paused."
+    },
+    {
+      "id": "A8",
+      "given": "Sound muted, colour ignored",
+      "when": "Dash once",
+      "then": "The icon changes shape and its label changes, in step with the simulation."
+    },
+    {
+      "id": "U1",
+      "given": "A 360 by 640 screen and a 640 by 360 screen",
+      "when": "Open the title, play, pause and fall",
+      "then": "Every button is fully visible and nothing important is covered or cut off."
+    },
+    {
+      "id": "U2",
+      "given": "Browser text size at 200%",
+      "when": "Open the title and pause screens",
+      "then": "Every button can still be read and reached."
+    },
+    {
+      "id": "U3",
+      "given": "A standard gamepad",
+      "when": "Start, dash, pause, resume and restart",
+      "then": "Every step works without touching the keyboard."
+    }
+  ],
+  "required_evidence": [
+    "revision and build ID",
+    "screenshots at each size",
+    "independent verdict per check"
+  ]
+}

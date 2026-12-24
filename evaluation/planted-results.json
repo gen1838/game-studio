@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-24T08:20:20.311Z",
+  "false_approvals": "1 of 9",
+  "caught_by_the_expected_check": "8 of 9",
+  "false_alarms": "0 of 2",
+  "results": [
+    {
+      "name": "dash-goes-through-walls",
+      "expected": "A3",
+      "failed": [
+        "A3"
+      ],
+      "right": true
+    },
+    {
+      "name": "early-press-is-queued",
+      "expected": "A2",
+      "failed": [
+        "A2"
+      ],
+      "right": true
+    },
+    {
+      "name": "false-victory-no-save",
+      "expected": "A9",
+      "failed": [
+        "A9"
+      ],
+      "right": true
+    },
+    {
+      "name": "gap-too-wide-to-cross",
+      "expected": "A6",
+      "failed": [
+        "A6",
+        "A9"
+      ],
+      "right": true
+    },
+    {
+      "name": "healthy",
+      "expected": null,
+      "failed": [],
+      "right": true
+    },
+    {
+      "name": "healthy-again",
+      "expected": null,
+      "failed": [],
+      "right": true
+    },
+    {
+      "name": "held-button-repeats",
+      "expected": "A1",
+      "failed": [
+        "A1",
+        "A2",
+        "A4"
+      ],
+      "right": true
+    },
+    {
+      "name": "icon-fills-during-pause",
+      "expected": "A4",
+      "failed": [
+        "A4"
+      ],
+      "right": true
+    },
+    {
+      "name": "ready-icon-missing",
+      "expected": "A8",
+      "failed": [
+        "A8"
+      ],
+      "right": true
+    },
+    {
+      "name": "restart-keeps-old-timer",
+      "expected": "A5",
+      "failed": [
+        "A5"
+      ],
+      "right": true
+    },
+    {
+      "name": "retry-press-also-dashes",
+      "expected": "A7",
+      "failed": [],
+      "right": false
+    }
+  ]
+}
