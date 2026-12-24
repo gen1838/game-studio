@@ -45,3 +45,4 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | ux | 2 | Repaired | Reference 49.7 of 60 measured, naive 9.2, sample 0. Marks 2.4 times too large lose only 2.6, so that is left to the judges |
 | economy | 1 | Fairness check | Impossible jobs counted as worthless offers; repairs priced before `fade`; the newcomer did not save as described |
 | ux | 2 | Plain agent, three judges | 72.7 (43.5 measured, judges 29.4, 29.4, 28.9). **Locked**, hash `b994e129733138e8` |
+| npc | 2 | Repaired | 300 flights on seeds nobody tuned on. Reference 60.5 (spread of one answer 1.7), naive 10.8, sample 6.5, doing nothing 0. Fleeing and surrendering no longer pay |
