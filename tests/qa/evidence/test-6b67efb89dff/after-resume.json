@@ -1,0 +1,54 @@
+{
+ "build": "test-6b67efb89dff",
+ "script": "after-resume",
+ "rows": [
+  {
+   "label": "resume Escape",
+   "note": true,
+   "detail": [
+    "3 ms on main: LOST",
+    "2.7 ms on main: LOST",
+    "10.8 ms on BODY: heard",
+    "8.7 ms on BODY: heard",
+    "17.2 ms on BODY: heard",
+    "26 ms on BODY: heard",
+    "20.1 ms on BODY: heard",
+    "41.8 ms on BODY: heard",
+    "65.8 ms on BODY: heard",
+    "130.9 ms on BODY: heard"
+   ]
+  },
+  {
+   "label": "resume Space",
+   "note": true,
+   "detail": [
+    "8 ms on BODY: heard",
+    "1.8 ms on main: LOST",
+    "1.7 ms on main: LOST",
+    "7.8 ms on BODY: heard",
+    "12 ms on main: LOST",
+    "23.7 ms on BODY: heard",
+    "18.8 ms on BODY: heard",
+    "42.2 ms on BODY: heard",
+    "63.8 ms on BODY: heard",
+    "123.4 ms on BODY: heard"
+   ]
+  },
+  {
+   "label": "resume click",
+   "note": true,
+   "detail": [
+    "4.5 ms on main: LOST",
+    "12.5 ms on BODY: heard",
+    "3.2 ms on main: LOST",
+    "3.8 ms on main: LOST",
+    "12.6 ms on BODY: heard",
+    "22 ms on BODY: heard",
+    "20.8 ms on BODY: heard",
+    "43 ms on BODY: heard",
+    "64.6 ms on BODY: heard",
+    "128.6 ms on BODY: heard"
+   ]
+  }
+ ]
+}

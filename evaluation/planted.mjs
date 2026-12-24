@@ -19,7 +19,8 @@ const CASES = [
   { name: 'restart-keeps-old-timer', expect: 'A5', file: 'src/world/sim.js', from: "    sim.dash = newDash();\n    sim.phase = 'playing';", to: "    sim.phase = 'playing';" },
   { name: 'gap-too-wide-to-cross', expect: 'A6', file: 'rules/DASH_RULES.json', from: '"x": 9.4,  "y": -6, "w": 3.2', to: '"x": 11.4, "y": -6, "w": 1.2' },
   { name: 'retry-press-also-dashes', expect: 'A7', file: 'src/shell/main.js', from: "if (action === 'dash' || action === 'confirm') { mainAction(); return true; }", to: "if (action === 'dash' || action === 'confirm') { mainAction(); return false; }" },
-  { name: 'late-dash-hits-the-island', expect: 'A10', file: 'src/player/dash.js', from: 'player.y = player.ledgeY;', to: '' },
+  { name: 'late-dash-hits-the-island', expect: 'A10', file: 'src/player/dash.js', from: 'if (!player.grounded) player.y = player.ledgeY;', to: '' },
+  { name: 'held-key-closes-menus', expect: 'A12', file: 'src/shell/input.js', from: 'if (e.repeat) return e.preventDefault();', to: '' },
   { name: 'ready-icon-missing', expect: 'A8', file: 'index.html', from: '<path class="arrow"', to: '<path class="arrow" style="display:none"' },
   { name: 'false-victory-no-save', expect: 'A9', file: 'src/shell/save.js', from: '    store.setItem(KEY, JSON.stringify(next));\n    return { save: next, stored: store.getItem(KEY) === JSON.stringify(next) };', to: '    return { save: next, stored: true };' },
 ];

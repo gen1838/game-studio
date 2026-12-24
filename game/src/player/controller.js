@@ -1,7 +1,7 @@
 import { dashStep, endDash, tryDash } from './dash.js';
 
 export function newPlayer(rules) {
-  return { x: rules.room.start_x, y: 0, vy: 0, dir: 1, grounded: true, airTicks: 0, moving: false };
+  return { x: rules.room.start_x, y: 0, ledgeY: 0, vy: 0, dir: 1, grounded: true, airTicks: 0, moving: false };
 }
 
 const EPS = 1e-9;
@@ -59,6 +59,7 @@ export function stepPlayer(player, dash, input, rules, emit) {
   if (floor) {
     if (!wasGrounded) emit('landed', { x: player.x, solid: floor.id });
     player.vy = 0;
+    player.ledgeY = player.y;
     player.airTicks = 0;
   } else player.airTicks += 1;
 }

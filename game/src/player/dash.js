@@ -18,6 +18,8 @@ export function tryDash(dash, player, rules, emit) {
   dash.dir = player.dir;
   dash.travelled = 0;
   player.vy = 0;
+  // A late dash starts from the ledge just left, so the short fall cannot clip the far side.
+  if (!player.grounded) player.y = player.ledgeY;
   emit('dash_started', { x: player.x, dir: dash.dir });
 }
 

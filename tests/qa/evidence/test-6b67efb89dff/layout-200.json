@@ -1,0 +1,2450 @@
+[
+ {
+  "label": "640x360-200 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    272,
+    272
+   ],
+   "rects": {
+    "menu": [
+     35.2,
+     39.6,
+     604.8,
+     311.2
+    ]
+   },
+   "buttons": {
+    "main": [
+     51.2,
+     206.8,
+     217.3,
+     295.2
+    ],
+    "sound": [
+     229.3,
+     206.8,
+     567.3,
+     295.2
+    ]
+   }
+  }
+ },
+ {
+  "label": "960x540-200 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    509,
+    469
+   ],
+   "rects": {
+    "menu": [
+     48,
+     59.4,
+     912,
+     528
+    ]
+   },
+   "buttons": {
+    "main": [
+     76.8,
+     239.4,
+     242.9,
+     327.8
+    ],
+    "sound": [
+     254.9,
+     239.4,
+     592.9,
+     327.8
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200-touch title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "Walk",
+     "tag": "DT",
+     "rect": [
+      34,
+      500.8,
+      178,
+      680.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 1,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Arrow keys, A and D,",
+     "tag": "DD",
+     "rect": [
+      190,
+      500.8,
+      326,
+      680.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 1,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Dash",
+     "tag": "DT",
+     "rect": [
+      34,
+      684.8,
+      178,
+      909.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Space, Shift or X, o",
+     "tag": "DD",
+     "rect": [
+      190,
+      684.8,
+      326,
+      909.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Pause",
+     "tag": "DT",
+     "rect": [
+      34,
+      913.8,
+      178,
+      1093.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Esc or P, or gamepad",
+     "tag": "DD",
+     "rect": [
+      190,
+      913.8,
+      326,
+      1093.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Restart",
+     "tag": "DT",
+     "rect": [
+      34,
+      1097.8,
+      178,
+      1232.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "R, or gamepad Back",
+     "tag": "DD",
+     "rect": [
+      190,
+      1097.8,
+      326,
+      1232.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    1169,
+    546
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     628
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     251.2,
+     200.1,
+     339.6
+    ],
+    "sound": [
+     34,
+     351.6,
+     326,
+     480.8
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "Walk",
+     "tag": "DT",
+     "rect": [
+      34,
+      500.8,
+      178,
+      680.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 1,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Arrow keys, A and D,",
+     "tag": "DD",
+     "rect": [
+      190,
+      500.8,
+      326,
+      680.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 1,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Dash",
+     "tag": "DT",
+     "rect": [
+      34,
+      684.8,
+      178,
+      909.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Space, Shift or X, o",
+     "tag": "DD",
+     "rect": [
+      190,
+      684.8,
+      326,
+      909.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Pause",
+     "tag": "DT",
+     "rect": [
+      34,
+      913.8,
+      178,
+      1093.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Esc or P, or gamepad",
+     "tag": "DD",
+     "rect": [
+      190,
+      913.8,
+      326,
+      1093.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Restart",
+     "tag": "DT",
+     "rect": [
+      34,
+      1097.8,
+      178,
+      1232.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "R, or gamepad Back",
+     "tag": "DD",
+     "rect": [
+      190,
+      1097.8,
+      326,
+      1232.8
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    1169,
+    546
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     628
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     251.2,
+     200.1,
+     339.6
+    ],
+    "sound": [
+     34,
+     351.6,
+     326,
+     480.8
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     97.6,
+     17,
+     296.8,
+     71
+    ],
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ]
+   },
+   "buttons": {
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ]
+   }
+  }
+ },
+ {
+  "label": "960x540-200 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     28.8,
+     24,
+     84.8,
+     80
+    ],
+    "label": [
+     107.2,
+     25,
+     306.4,
+     79
+    ],
+    "pause": [
+     734.2,
+     24,
+     931.2,
+     112.4
+    ]
+   },
+   "buttons": {
+    "pause": [
+     734.2,
+     24,
+     931.2,
+     112.4
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200-touch ready: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "touch-dash",
+     "tag": "BUTTON",
+     "rect": [
+      238.4,
+      535.6,
+      344,
+      624
+     ],
+     "inside": true,
+     "cut": true,
+     "covered": 0,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": true
+     }
+    }
+   ],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     94.4,
+     15,
+     293.6,
+     69
+    ],
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ],
+    "touch-left": [
+     16,
+     535.6,
+     115.2,
+     624
+    ],
+    "touch-right": [
+     127.2,
+     535.6,
+     226.4,
+     624
+    ],
+    "touch-dash": [
+     238.4,
+     535.6,
+     344,
+     624
+    ]
+   },
+   "buttons": {
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ],
+    "touch-left": [
+     16,
+     535.6,
+     115.2,
+     624
+    ],
+    "touch-right": [
+     127.2,
+     535.6,
+     226.4,
+     624
+    ],
+    "touch-dash": [
+     238.4,
+     535.6,
+     344,
+     624
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     94.4,
+     15,
+     293.6,
+     69
+    ],
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ]
+   },
+   "buttons": {
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     97.6,
+     17,
+     298.2,
+     71
+    ],
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ]
+   },
+   "buttons": {
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200-touch recharging: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "touch-dash",
+     "tag": "BUTTON",
+     "rect": [
+      238.4,
+      535.6,
+      344,
+      624
+     ],
+     "inside": true,
+     "cut": true,
+     "covered": 0,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": true
+     }
+    }
+   ],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     94.4,
+     15,
+     295,
+     69
+    ],
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ],
+    "touch-left": [
+     16,
+     535.6,
+     115.2,
+     624
+    ],
+    "touch-right": [
+     127.2,
+     535.6,
+     226.4,
+     624
+    ],
+    "touch-dash": [
+     238.4,
+     535.6,
+     344,
+     624
+    ]
+   },
+   "buttons": {
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ],
+    "touch-left": [
+     16,
+     535.6,
+     115.2,
+     624
+    ],
+    "touch-right": [
+     127.2,
+     535.6,
+     226.4,
+     624
+    ],
+    "touch-dash": [
+     238.4,
+     535.6,
+     344,
+     624
+    ]
+   }
+  }
+ },
+ {
+  "label": "960x540-200 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     28.8,
+     24,
+     84.8,
+     80
+    ],
+    "label": [
+     107.2,
+     25,
+     307.8,
+     79
+    ],
+    "pause": [
+     734.2,
+     24,
+     931.2,
+     112.4
+    ]
+   },
+   "buttons": {
+    "pause": [
+     734.2,
+     24,
+     931.2,
+     112.4
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     94.4,
+     15,
+     295,
+     69
+    ],
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ]
+   },
+   "buttons": {
+    "pause": [
+     147,
+     78,
+     344,
+     166.4
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200 paused: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "again",
+     "tag": "BUTTON",
+     "rect": [
+      330.2,
+      361.2,
+      588.8,
+      490.4
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "sound",
+     "tag": "BUTTON",
+     "rect": [
+      330.2,
+      502.4,
+      588.8,
+      631.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    608,
+    308
+   ],
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     97.6,
+     17,
+     298.2,
+     71
+    ],
+    "menu": [
+     314.2,
+     39.6,
+     604.8,
+     348
+    ]
+   },
+   "buttons": {
+    "main": [
+     330.2,
+     260.8,
+     559,
+     349.2
+    ],
+    "again": [
+     330.2,
+     361.2,
+     588.8,
+     490.4
+    ],
+    "sound": [
+     330.2,
+     502.4,
+     588.8,
+     631.5
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200-touch paused: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "sound",
+     "tag": "BUTTON",
+     "rect": [
+      34,
+      546.8,
+      326,
+      676
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 1,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Walk",
+     "tag": "DT",
+     "rect": [
+      34,
+      696,
+      178,
+      876
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Arrow keys, A and D,",
+     "tag": "DD",
+     "rect": [
+      190,
+      696,
+      326,
+      876
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Dash",
+     "tag": "DT",
+     "rect": [
+      34,
+      880,
+      178,
+      1105
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Space, Shift or X, o",
+     "tag": "DD",
+     "rect": [
+      190,
+      880,
+      326,
+      1105
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Pause",
+     "tag": "DT",
+     "rect": [
+      34,
+      1109,
+      178,
+      1289
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Esc or P, or gamepad",
+     "tag": "DD",
+     "rect": [
+      190,
+      1109,
+      326,
+      1289
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Restart",
+     "tag": "DT",
+     "rect": [
+      34,
+      1293,
+      178,
+      1428
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "R, or gamepad Back",
+     "tag": "DD",
+     "rect": [
+      190,
+      1293,
+      326,
+      1428
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    1364,
+    546
+   ],
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     94.4,
+     15,
+     295,
+     69
+    ],
+    "menu": [
+     16,
+     82,
+     344,
+     628
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     305.2,
+     262.9,
+     393.6
+    ],
+    "again": [
+     34,
+     405.6,
+     326,
+     534.8
+    ],
+    "sound": [
+     34,
+     546.8,
+     326,
+     676
+    ]
+   }
+  }
+ },
+ {
+  "label": "960x540-200 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "Walk",
+     "tag": "DT",
+     "rect": [
+      352.6,
+      548.5,
+      496.6,
+      638.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Arrow keys, A and D,",
+     "tag": "DD",
+     "rect": [
+      508.6,
+      548.5,
+      886.4,
+      638.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Dash",
+     "tag": "DT",
+     "rect": [
+      352.6,
+      642.5,
+      496.6,
+      732.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Space, Shift or X, o",
+     "tag": "DD",
+     "rect": [
+      508.6,
+      642.5,
+      886.4,
+      732.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Pause",
+     "tag": "DT",
+     "rect": [
+      352.6,
+      736.5,
+      496.6,
+      826.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Esc or P, or gamepad",
+     "tag": "DD",
+     "rect": [
+      508.6,
+      736.5,
+      886.4,
+      826.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Restart",
+     "tag": "DT",
+     "rect": [
+      352.6,
+      830.5,
+      496.6,
+      875.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "R, or gamepad Back",
+     "tag": "DD",
+     "rect": [
+      508.6,
+      830.5,
+      886.4,
+      875.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    845,
+    469
+   ],
+   "rects": {
+    "icon": [
+     28.8,
+     24,
+     84.8,
+     80
+    ],
+    "label": [
+     107.2,
+     25,
+     307.8,
+     79
+    ],
+    "menu": [
+     323.8,
+     59.4,
+     915.2,
+     528
+    ]
+   },
+   "buttons": {
+    "main": [
+     352.6,
+     239.4,
+     581.4,
+     327.8
+    ],
+    "again": [
+     352.6,
+     339.8,
+     724.1,
+     428.2
+    ],
+    "sound": [
+     352.6,
+     440.2,
+     690.7,
+     528.5
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200 paused: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "sound",
+     "tag": "BUTTON",
+     "rect": [
+      34,
+      546.8,
+      326,
+      676
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 1,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Walk",
+     "tag": "DT",
+     "rect": [
+      34,
+      696,
+      178,
+      876
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Arrow keys, A and D,",
+     "tag": "DD",
+     "rect": [
+      190,
+      696,
+      326,
+      876
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Dash",
+     "tag": "DT",
+     "rect": [
+      34,
+      880,
+      178,
+      1105
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Space, Shift or X, o",
+     "tag": "DD",
+     "rect": [
+      190,
+      880,
+      326,
+      1105
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Pause",
+     "tag": "DT",
+     "rect": [
+      34,
+      1109,
+      178,
+      1289
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Esc or P, or gamepad",
+     "tag": "DD",
+     "rect": [
+      190,
+      1109,
+      326,
+      1289
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "Restart",
+     "tag": "DT",
+     "rect": [
+      34,
+      1293,
+      178,
+      1428
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "R, or gamepad Back",
+     "tag": "DD",
+     "rect": [
+      190,
+      1293,
+      326,
+      1428
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    1364,
+    546
+   ],
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     94.4,
+     15,
+     295,
+     69
+    ],
+    "menu": [
+     16,
+     82,
+     344,
+     628
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     305.2,
+     262.9,
+     393.6
+    ],
+    "again": [
+     34,
+     405.6,
+     326,
+     534.8
+    ],
+    "sound": [
+     34,
+     546.8,
+     326,
+     676
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200 fallen: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "sound",
+     "tag": "BUTTON",
+     "rect": [
+      51.2,
+      307.2,
+      389.3,
+      395.6
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 4,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    372,
+    308
+   ],
+   "rects": {
+    "menu": [
+     35.2,
+     39.6,
+     604.8,
+     348
+    ]
+   },
+   "buttons": {
+    "main": [
+     51.2,
+     206.8,
+     301.4,
+     295.2
+    ],
+    "sound": [
+     51.2,
+     307.2,
+     389.3,
+     395.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "360x640-200-touch fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    471,
+    471
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     552.8
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     305.2,
+     284.2,
+     393.6
+    ],
+    "sound": [
+     34,
+     405.6,
+     326,
+     534.8
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200-touch: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "960x540-200 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    297,
+    297
+   ],
+   "rects": {
+    "menu": [
+     48,
+     59.4,
+     912,
+     356.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     76.8,
+     239.4,
+     327,
+     327.8
+    ],
+    "sound": [
+     339,
+     239.4,
+     677.1,
+     327.8
+    ]
+   }
+  }
+ },
+ {
+  "label": "960x540-200: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "360x640-200 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    471,
+    471
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     552.8
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     305.2,
+     284.2,
+     393.6
+    ],
+    "sound": [
+     34,
+     405.6,
+     326,
+     534.8
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-200: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "browser default font",
+  "note": true,
+  "detail": "16px"
+ },
+ {
+  "label": "browser default font",
+  "note": true,
+  "detail": "16px"
+ },
+ {
+  "label": "640x360-200-touch title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    272,
+    272
+   ],
+   "rects": {
+    "menu": [
+     35.2,
+     39.6,
+     604.8,
+     311.2
+    ]
+   },
+   "buttons": {
+    "main": [
+     51.2,
+     206.8,
+     217.3,
+     295.2
+    ],
+    "sound": [
+     229.3,
+     206.8,
+     567.3,
+     295.2
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-browser200 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    177,
+    177
+   ],
+   "rects": {
+    "menu": [
+     104,
+     39.6,
+     536,
+     216.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     120,
+     152.9,
+     203,
+     200.9
+    ],
+    "sound": [
+     215,
+     152.9,
+     384.1,
+     200.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-browser200 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    342,
+    342
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     423.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     117,
+     238.6
+    ],
+    "sound": [
+     129,
+     190.6,
+     298.1,
+     238.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200-touch ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     97.6,
+     17,
+     296.8,
+     71
+    ],
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ],
+    "touch-left": [
+     16,
+     255.6,
+     143.6,
+     344
+    ],
+    "touch-right": [
+     155.6,
+     255.6,
+     283.2,
+     344
+    ],
+    "touch-dash": [
+     444.3,
+     255.6,
+     624,
+     344
+    ]
+   },
+   "buttons": {
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ],
+    "touch-left": [
+     16,
+     255.6,
+     143.6,
+     344
+    ],
+    "touch-right": [
+     155.6,
+     255.6,
+     283.2,
+     344
+    ],
+    "touch-dash": [
+     444.3,
+     255.6,
+     624,
+     344
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-browser200 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186,
+     57.5
+    ],
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   },
+   "buttons": {
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-browser200 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     182.8,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200-touch recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     97.6,
+     17,
+     298.2,
+     71
+    ],
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ],
+    "touch-left": [
+     16,
+     255.6,
+     143.6,
+     344
+    ],
+    "touch-right": [
+     155.6,
+     255.6,
+     283.2,
+     344
+    ],
+    "touch-dash": [
+     444.3,
+     255.6,
+     624,
+     344
+    ]
+   },
+   "buttons": {
+    "pause": [
+     423.8,
+     16,
+     620.8,
+     104.4
+    ],
+    "touch-left": [
+     16,
+     255.6,
+     143.6,
+     344
+    ],
+    "touch-right": [
+     155.6,
+     255.6,
+     283.2,
+     344
+    ],
+    "touch-dash": [
+     444.3,
+     255.6,
+     624,
+     344
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-browser200 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-browser200 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186.7,
+     57.5
+    ],
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   },
+   "buttons": {
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200-touch paused: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "again",
+     "tag": "BUTTON",
+     "rect": [
+      330.2,
+      361.2,
+      588.8,
+      490.4
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    },
+    {
+     "n": "sound",
+     "tag": "BUTTON",
+     "rect": [
+      330.2,
+      502.4,
+      588.8,
+      631.5
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 5,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    608,
+    308
+   ],
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     97.6,
+     17,
+     298.2,
+     71
+    ],
+    "menu": [
+     314.2,
+     39.6,
+     604.8,
+     348
+    ]
+   },
+   "buttons": {
+    "main": [
+     330.2,
+     260.8,
+     559,
+     349.2
+    ],
+    "again": [
+     330.2,
+     361.2,
+     588.8,
+     490.4
+    ],
+    "sound": [
+     330.2,
+     502.4,
+     588.8,
+     631.5
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-browser200 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    237,
+    237
+   ],
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186.7,
+     57.5
+    ],
+    "menu": [
+     202.7,
+     39.6,
+     604.8,
+     276.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     218.7,
+     152.9,
+     333.1,
+     200.9
+    ],
+    "again": [
+     345.1,
+     152.9,
+     530.9,
+     200.9
+    ],
+    "sound": [
+     218.7,
+     212.9,
+     387.7,
+     260.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-browser200 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    462,
+    462
+   ],
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "menu": [
+     16,
+     82,
+     344,
+     543.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     148.4,
+     238.6
+    ],
+    "again": [
+     34,
+     250.6,
+     219.8,
+     298.6
+    ],
+    "sound": [
+     34,
+     310.6,
+     203,
+     358.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200-touch fallen: buttons fully visible, no overlaps",
+  "pass": false,
+  "detail": {
+   "overlaps": [],
+   "problems": [
+    {
+     "n": "sound",
+     "tag": "BUTTON",
+     "rect": [
+      51.2,
+      307.2,
+      389.3,
+      395.6
+     ],
+     "inside": false,
+     "cut": false,
+     "covered": 4,
+     "afterScroll": {
+      "inside": true,
+      "covered": 0,
+      "cut": false
+     }
+    }
+   ],
+   "menuScroll": [
+    372,
+    308
+   ],
+   "rects": {
+    "menu": [
+     35.2,
+     39.6,
+     604.8,
+     348
+    ]
+   },
+   "buttons": {
+    "main": [
+     51.2,
+     206.8,
+     301.4,
+     295.2
+    ],
+    "sound": [
+     51.2,
+     307.2,
+     389.3,
+     395.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-200-touch: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "360x640-browser200 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    235,
+    235
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     316.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     159.1,
+     238.6
+    ],
+    "sound": [
+     34,
+     250.6,
+     203,
+     298.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-browser200 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    177,
+    177
+   ],
+   "rects": {
+    "menu": [
+     104,
+     39.6,
+     536,
+     216.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     120,
+     152.9,
+     245.1,
+     200.9
+    ],
+    "sound": [
+     257.1,
+     152.9,
+     426.2,
+     200.9
+    ]
+   }
+  }
+ }
+]

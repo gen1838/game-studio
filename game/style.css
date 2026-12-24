@@ -8,8 +8,12 @@ button{font:700 1.0625rem/1.2 'Space Grotesk',system-ui,sans-serif;min-height:48
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #7f97ee}
 
-#dash{position:fixed;left:max(16px,3vw);top:max(14px,2.5vw);display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.125rem}
-#dash svg{width:3.5rem;height:3.5rem;overflow:visible}
+/* The bar and the menu share one grid, so they cannot overlap. The menu sits beside the bar, or below it on narrow screens. */
+body{display:grid;grid-template:minmax(0,1fr)/minmax(min-content,1fr) minmax(0,27rem) minmax(0,1fr);column-gap:16px;align-items:start;padding:0 max(16px,3vw)}
+#bar{position:relative;grid-area:1/1;margin-top:max(14px,2.5vw);min-height:56px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 16px}
+body[data-phase=playing] #bar{grid-column:1/-1}
+#dash{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.125rem;white-space:nowrap}
+#dash svg{flex:none;width:56px;height:56px;overflow:visible}
 .track,#fill{fill:none;stroke-width:6}
 .track{stroke:#4b62ad}
 #fill{stroke:var(--soft);stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%}
@@ -17,9 +21,9 @@ button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #7f97ee
 #dash[data-ready=true] :is(.track,#fill),#dash[data-ready=false] .arrow{display:none}
 #dash[data-ready=true]{color:var(--lime)}
 #dash[data-ready=false]{color:var(--soft)}
-#pause{position:fixed;right:max(16px,3vw);top:max(14px,2.5vw);background:#0b1530b3;color:var(--ink)}
+#pause{margin-left:auto;background:#0b1530b3;color:var(--ink)}
 
-#menu{position:fixed;left:50%;top:clamp(12px,11vh,88px);transform:translateX(-50%);width:min(27rem,100vw - 32px);max-height:calc(89% - 12px);overflow-y:auto;padding:clamp(18px,3vw,30px);background:#0b1530f0;border-radius:10px;display:flex;flex-wrap:wrap;gap:12px}
+#menu{--top:clamp(12px,11vh,88px);position:relative;grid-area:1/2;justify-self:center;margin-top:var(--top);width:min(27rem,100%);max-height:calc(100% - var(--top) - 12px);overflow-y:auto;padding:clamp(18px,3vw,30px);background:#0b1530f0;border-radius:10px;display:flex;flex-wrap:wrap;gap:12px}
 #menu h1{margin:0;width:100%;font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
 #menu p{margin:0 0 6px;width:100%;font-size:1.125rem;color:var(--soft)}
 #menu dl{width:100%;margin:8px 0 0;display:grid;gap:4px;font-size:.9375rem}
@@ -34,3 +38,4 @@ body[data-phase=paused] #dash{display:flex}
 @media(pointer:coarse){#touch{display:flex}#pause{min-width:72px}}
 body[data-device=touch] #touch{display:flex}
 @media(max-height:460px){#menu dl{display:none}#menu{padding:16px}}
+@media(max-width:700px) and (orientation:portrait){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}#menu{--top:12px;grid-area:2/1}}

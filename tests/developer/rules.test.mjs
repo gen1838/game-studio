@@ -33,6 +33,36 @@ test('ledge grace accepts a slightly late press and rejects a later one', () => 
     assert.equal(log.at(-1).type, type);
   }
 });
+// Walks off the first ledge, presses dash `late` ticks after leaving it, then runs until landing or falling.
+function lateDash(late, room = rules.room) {
+  const log = []; const sim = createSim({ ...rules, room }, (e) => log.push(e)); sim.start();
+  for (let i = 0; i < 60; i++) sim.step(IDLE);
+  const ledge = sim.player.y;
+  while (sim.player.grounded) sim.step(RIGHT);
+  while (sim.player.airTicks < late) sim.step(RIGHT);
+  log.length = 0;
+  sim.step({ move: 1, dashPressed: true });
+  const y = sim.player.y;
+  while (sim.phase === 'playing' && !sim.player.grounded) sim.step(RIGHT);
+  return { sim, log, ledge, y };
+}
+test('a late dash starts at ledge height and lands on the island', () => {
+  for (const late of [1, 5, 10]) {
+    const { log, ledge, y } = lateDash(late);
+    assert.equal(y, ledge, `${late} ticks late`);
+    assert.equal(log.find((e) => e.type === 'landed')?.solid, 'island', `${late} ticks late`);
+  }
+});
+test('a press after the grace window falls and keeps the charge', () => {
+  const { sim, log } = lateDash(11);
+  assert.deepEqual(log.map((e) => e.type), ['dash_rejected', 'fell']); assert.ok(sim.ready());
+});
+test('a late dash uses the height of the ledge it left, not zero', () => {
+  const lowered = { ...rules.room, solids: rules.room.solids.map((s) => ({ ...s, y: s.y - 1 })) };
+  const { log, ledge, y } = lateDash(10, lowered);
+  assert.equal(ledge, -1); assert.equal(y, ledge);
+  assert.equal(log.find((e) => e.type === 'landed')?.solid, 'island');
+});
 test('direction cannot change in the middle of a dash', () => {
   const { sim } = fresh(); sim.step(DASH);
   for (let i = 0; i < 23; i++) sim.step({ move: -1, dashPressed: false });

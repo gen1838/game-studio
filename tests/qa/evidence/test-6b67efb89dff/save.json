@@ -1,0 +1,162 @@
+{
+ "build": "test-6b67efb89dff",
+ "script": "save",
+ "rows": [
+  {
+   "label": "fresh title",
+   "note": true,
+   "detail": {
+    "text": "One Dash | Reach the door. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "store": {}
+   }
+  },
+  {
+   "label": "first clear",
+   "note": true,
+   "detail": {
+    "t1": 3.216666666666667,
+    "text": "You made it | 3.22 s on attempt 1. Best time 3.22 s. | Play again | Turn sound off",
+    "store": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.216666666666667}"
+    }
+   }
+  },
+  {
+   "label": "A9 best time on title after closing the browser",
+   "pass": true,
+   "detail": {
+    "title": "One Dash | Reach the door. Best time 3.22 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "t1": 3.216666666666667,
+    "store": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.216666666666667}"
+    }
+   }
+  },
+  {
+   "label": "A9 old save 9 loads, then beaten",
+   "pass": true,
+   "detail": {
+    "title": "One Dash | Reach the door. Best time 9.00 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s": {
+     "one-dash-save": "9"
+    },
+    "t": 3.175,
+    "after": "You made it | 3.17 s on attempt 1. Best time 3.17 s. | Play again | Turn sound off",
+    "s2": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.175}"
+    },
+    "again": "One Dash | Reach the door. Best time 3.17 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s3": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.175}"
+    }
+   }
+  },
+  {
+   "label": "A9 old save 2.5 loads",
+   "pass": true,
+   "detail": {
+    "title": "One Dash | Reach the door. Best time 2.50 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s": {
+     "one-dash-save": "2.5"
+    },
+    "t": 3.175,
+    "after": "You made it | 3.17 s on attempt 1. Best time 2.50 s. | Play again | Turn sound off",
+    "s2": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":2.5}"
+    },
+    "again": "One Dash | Reach the door. Best time 2.50 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s3": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":2.5}"
+    }
+   }
+  },
+  {
+   "label": "A9 slower run keeps the old best",
+   "pass": true,
+   "detail": {
+    "t1": 3.216666666666667,
+    "t2": 4.1,
+    "txt": "You made it | 4.10 s on attempt 1. Best time 3.22 s. | Play again | Turn sound off",
+    "store": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.216666666666667}"
+    }
+   }
+  },
+  {
+   "label": "A9 best still there after second relaunch",
+   "pass": true,
+   "detail": "One Dash | Reach the door. Best time 3.22 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back"
+  },
+  {
+   "label": "A9 unreadable \"\": copied aside and game playable",
+   "pass": true,
+   "detail": {
+    "title": "One Dash | Reach the door. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s": {
+     "one-dash-save": "",
+     "one-dash-save-unreadable": ""
+    },
+    "t": 3.183333333333333,
+    "after": "You made it | 3.18 s on attempt 1. Best time 3.18 s. | Play again | Turn sound off",
+    "s2": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.183333333333333}",
+     "one-dash-save-unreadable": ""
+    },
+    "again": "One Dash | Reach the door. Best time 3.18 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s3": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.183333333333333}",
+     "one-dash-save-unreadable": ""
+    }
+   }
+  },
+  {
+   "label": "A9 unreadable \"{\\\"v\\\":1,\\\"cleared\\\":\\\"yes\\\",\\\"best\\\":-4}\": copied aside and game playable",
+   "pass": true,
+   "detail": {
+    "title": "One Dash | Reach the door. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s": {
+     "one-dash-save": "{\"v\":1,\"cleared\":\"yes\",\"best\":-4}",
+     "one-dash-save-unreadable": "{\"v\":1,\"cleared\":\"yes\",\"best\":-4}"
+    },
+    "t": 3.183333333333333,
+    "after": "You made it | 3.18 s on attempt 1. Best time 3.18 s. | Play again | Turn sound off",
+    "s2": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.183333333333333}",
+     "one-dash-save-unreadable": "{\"v\":1,\"cleared\":\"yes\",\"best\":-4}"
+    },
+    "again": "One Dash | Reach the door. Best time 3.18 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s3": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.183333333333333}",
+     "one-dash-save-unreadable": "{\"v\":1,\"cleared\":\"yes\",\"best\":-4}"
+    }
+   }
+  },
+  {
+   "label": "A9 unreadable \"{broken\": copied aside and game playable",
+   "pass": true,
+   "detail": {
+    "title": "One Dash | Reach the door. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s": {
+     "one-dash-save": "{broken",
+     "one-dash-save-unreadable": "{broken"
+    },
+    "t": 3.175,
+    "after": "You made it | 3.17 s on attempt 1. Best time 3.17 s. | Play again | Turn sound off",
+    "s2": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.175}",
+     "one-dash-save-unreadable": "{broken"
+    },
+    "again": "One Dash | Reach the door. Best time 3.17 s. | Play | Turn sound off | Walk | Arrow keys, A and D, or left stick | Dash | Space, Shift or X, or gamepad A | Pause | Esc or P, or gamepad Start | Restart | R, or gamepad Back",
+    "s3": {
+     "one-dash-save": "{\"v\":1,\"cleared\":true,\"best\":3.175}",
+     "one-dash-save-unreadable": "{broken"
+    }
+   }
+  },
+  {
+   "label": "no page errors",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}

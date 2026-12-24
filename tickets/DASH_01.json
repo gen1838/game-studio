@@ -1,6 +1,6 @@
 {
   "task_id": "DASH_01",
-  "revision": "r3",
+  "revision": "r4",
   "goal": "Cross a gap with one dash and learn when the next dash is ready.",
   "owner": "gameplay",
   "reviewer": "qa",
@@ -95,6 +95,12 @@
       "given": "A gamepad button held down during play",
       "when": "The window loses focus",
       "then": "The game pauses and stays paused until a button is released and pressed again."
+    },
+    {
+      "id": "A12",
+      "given": "Space or Enter is still held from play when a menu opens",
+      "when": "The key repeats and is then released. Separately, Shift and Tab move the focus",
+      "then": "The menu stays open until a fresh press. Shift never activates a menu button."
     }
   ],
   "required_evidence": [

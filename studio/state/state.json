@@ -2,7 +2,7 @@
   "tickets": {
     "DASH_01": {
       "status": "stopped",
-      "revision": "r2",
+      "revision": "r3",
       "owner": "gameplay",
       "reviewer": "qa",
       "edit_scope": [
@@ -11,16 +11,17 @@
         "game/src/shell/",
         "tests/developer/"
       ],
-      "base": "29a213ee06e2b7212d8e42cf99ad3bf3fcf9fe8d",
-      "started_at": "2026-12-24T08:21:26.568Z",
+      "base": "fb999b03d77ae4c4588c5f522ea8cf10d5e8cd12",
+      "started_at": "2026-12-24T08:24:27.831Z",
       "repairs": 0,
       "builds": [
-        "test-787ee70a8961"
+        "test-c99f28af58d9",
+        "test-6b67efb89dff"
       ]
     },
     "DASH_UI_01": {
       "status": "stopped",
-      "revision": "r1",
+      "revision": "r2",
       "owner": "ux",
       "reviewer": "qa",
       "edit_scope": [
@@ -29,11 +30,11 @@
         "game/index.html",
         "game/style.css"
       ],
-      "base": "29a213ee06e2b7212d8e42cf99ad3bf3fcf9fe8d",
-      "started_at": "2026-12-24T08:21:26.629Z",
+      "base": "fb999b03d77ae4c4588c5f522ea8cf10d5e8cd12",
+      "started_at": "2026-12-24T08:24:27.878Z",
       "repairs": 0,
       "builds": [
-        "test-787ee70a8961"
+        "test-6b67efb89dff"
       ]
     }
   }

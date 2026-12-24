@@ -1,0 +1,1343 @@
+{
+ "build": "test-6b67efb89dff",
+ "script": "flow",
+ "rows": [
+  {
+   "label": "A4 paused, press Space",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "dashes": 0,
+    "ready": true
+   }
+  },
+  {
+   "label": "A4 resume by Space does not also spend the dash",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A5 R mid-cooldown: ready at once",
+   "pass": true,
+   "detail": {
+    "s": {
+     "phase": "playing",
+     "tick": 2,
+     "attempt": 2,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     },
+     "player": {
+      "x": 2.6,
+      "y": 0,
+      "ledgeY": 0,
+      "vy": 0,
+      "dir": 1,
+      "grounded": true,
+      "airTicks": 0,
+      "moving": false
+     }
+    },
+    "h": {
+     "ready": "true",
+     "label": "Dash ready",
+     "offset": "0",
+     "fill": "visible/none/1",
+     "arrow": "visible/inline/1"
+    }
+   }
+  },
+  {
+   "label": "A4 paused, press Enter",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "dashes": 0,
+    "ready": true
+   }
+  },
+  {
+   "label": "A4 resume by Enter does not also spend the dash",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 A: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     41,
+     1
+    ],
+    "p1": [
+     "paused",
+     41,
+     1
+    ],
+    "during": [
+     "playing",
+     1
+    ]
+   }
+  },
+  {
+   "label": "A7 Space: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "A11 A: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A7 Space: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A11 A: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 1,
+    "dash": {
+     "ready": false,
+     "cooldownTicks": 81,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A11 A: fresh press resumes",
+   "pass": true,
+   "detail": "playing"
+  },
+  {
+   "label": "A5 R mid-cooldown: nothing stale in 1.6 s",
+   "pass": true,
+   "detail": {
+    "after": [],
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A4 paused, press KeyX",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "dashes": 0,
+    "ready": true
+   }
+  },
+  {
+   "label": "A4 resume by KeyX does not also spend the dash",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A5 R mid-cooldown: dash works in the new run",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A5 R mid-cooldown: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A4 Escape: frozen for 2 s",
+   "pass": true,
+   "detail": {
+    "before": {
+     "ready": false,
+     "cooldownTicks": 75,
+     "active": false
+    },
+    "x0": 5.6,
+    "after": {
+     "ready": false,
+     "cooldownTicks": 75,
+     "active": false
+    },
+    "x1": 5.6,
+    "tick": [
+     58,
+     58
+    ]
+   }
+  },
+  {
+   "label": "A4 Escape: icon frozen",
+   "pass": true,
+   "detail": {
+    "h0": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "62.5",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    },
+    "h1": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "62.5",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    }
+   }
+  },
+  {
+   "label": "A5 R mid-dash, keys held: ready at once",
+   "pass": true,
+   "detail": {
+    "s": {
+     "phase": "playing",
+     "tick": 2,
+     "attempt": 2,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     },
+     "player": {
+      "x": 2.6750000000000003,
+      "y": 0,
+      "ledgeY": 0,
+      "vy": 0,
+      "dir": 1,
+      "grounded": true,
+      "airTicks": 0,
+      "moving": true
+     }
+    },
+    "h": {
+     "ready": "true",
+     "label": "Dash ready",
+     "offset": "0",
+     "fill": "visible/none/1",
+     "arrow": "visible/inline/1"
+    }
+   }
+  },
+  {
+   "label": "A4 Escape: ready 120 ticks after dash",
+   "pass": true,
+   "detail": {
+    "t0": 13,
+    "pausedAt": 58,
+    "ready": 133,
+    "remainingAtPause": 75
+   }
+  },
+  {
+   "label": "A4 Escape: resume did not dash or restart",
+   "pass": true,
+   "detail": {
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 13,
+      "x": 2.6,
+      "dir": 1
+     }
+    ]
+   }
+  },
+  {
+   "label": "A4 Escape: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A4 paused, press ShiftLeft",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "dashes": 0,
+    "ready": true
+   }
+  },
+  {
+   "label": "A4 resume by ShiftLeft does not also spend the dash",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 Back: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     17,
+     2
+    ],
+    "p1": [
+     "paused",
+     17,
+     2
+    ],
+    "during": [
+     "playing",
+     2
+    ]
+   }
+  },
+  {
+   "label": "A7 ShiftLeft: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "A4 paused, press KeyP",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "dashes": 0,
+    "ready": true
+   }
+  },
+  {
+   "label": "A4 resume by KeyP does not also spend the dash",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 Back: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A7 ShiftLeft: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A11 Back: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 3,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A5 R mid-dash, keys held: nothing stale in 1.6 s",
+   "pass": true,
+   "detail": {
+    "after": [],
+    "x": 2.7125000000000004
+   }
+  },
+  {
+   "label": "A5 R mid-dash, keys held: dash works in the new run",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A5 R mid-dash, keys held: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 Start: pressing it left play",
+   "note": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A5 pause then Restart the room: ready at once",
+   "pass": true,
+   "detail": {
+    "s": {
+     "phase": "playing",
+     "tick": 2,
+     "attempt": 2,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     },
+     "player": {
+      "x": 2.6,
+      "y": 0,
+      "ledgeY": 0,
+      "vy": 0,
+      "dir": 1,
+      "grounded": true,
+      "airTicks": 0,
+      "moving": false
+     }
+    },
+    "h": {
+     "ready": "true",
+     "label": "Dash ready",
+     "offset": "0",
+     "fill": "visible/none/1",
+     "arrow": "visible/inline/1"
+    }
+   }
+  },
+  {
+   "label": "A4 KeyP: frozen for 2 s",
+   "pass": true,
+   "detail": {
+    "before": {
+     "ready": false,
+     "cooldownTicks": 76,
+     "active": false
+    },
+    "x0": 5.6,
+    "after": {
+     "ready": false,
+     "cooldownTicks": 76,
+     "active": false
+    },
+    "x1": 5.6,
+    "tick": [
+     57,
+     57
+    ]
+   }
+  },
+  {
+   "label": "A4 KeyP: icon frozen",
+   "pass": true,
+   "detail": {
+    "h0": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "63.3333",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    },
+    "h1": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "63.3333",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    }
+   }
+  },
+  {
+   "label": "A7 KeyX: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "A11 Start: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     27,
+     1
+    ],
+    "p1": [
+     "paused",
+     27,
+     1
+    ],
+    "during": [
+     "paused",
+     1
+    ]
+   }
+  },
+  {
+   "label": "A7 KeyX: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A11 Start: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A4 KeyP: ready 120 ticks after dash",
+   "pass": true,
+   "detail": {
+    "t0": 13,
+    "pausedAt": 57,
+    "ready": 133,
+    "remainingAtPause": 76
+   }
+  },
+  {
+   "label": "A4 KeyP: resume did not dash or restart",
+   "pass": true,
+   "detail": {
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 13,
+      "x": 2.6,
+      "dir": 1
+     }
+    ]
+   }
+  },
+  {
+   "label": "A4 KeyP: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 Start: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 1,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A11 Start: fresh press resumes",
+   "pass": true,
+   "detail": "playing"
+  },
+  {
+   "label": "A5 pause then Restart the room: nothing stale in 1.6 s",
+   "pass": true,
+   "detail": {
+    "after": [],
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A5 pause then Restart the room: dash works in the new run",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A5 pause then Restart the room: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 Dpad right: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     36,
+     1
+    ],
+    "p1": [
+     "paused",
+     36,
+     1
+    ],
+    "during": [
+     "playing",
+     1
+    ]
+   }
+  },
+  {
+   "label": "A11 Dpad right: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A11 Dpad right: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "paused",
+    "attempt": 1,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A7 held key does not restart",
+   "pass": true,
+   "detail": "fallen"
+  },
+  {
+   "label": "A7 release does not restart",
+   "pass": true,
+   "detail": "fallen"
+  },
+  {
+   "label": "A7 Space held from the fall: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "A4 button: frozen for 2 s",
+   "pass": true,
+   "detail": {
+    "before": {
+     "ready": false,
+     "cooldownTicks": 69,
+     "active": false
+    },
+    "x0": 5.6,
+    "after": {
+     "ready": false,
+     "cooldownTicks": 69,
+     "active": false
+    },
+    "x1": 5.6,
+    "tick": [
+     59,
+     59
+    ]
+   }
+  },
+  {
+   "label": "A4 button: icon frozen",
+   "pass": true,
+   "detail": {
+    "h0": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "57.5",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    },
+    "h1": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "57.5",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    }
+   }
+  },
+  {
+   "label": "A7 Space held from the fall: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A5 25 rapid dash+restart: clean",
+   "pass": true,
+   "detail": {
+    "s": {
+     "phase": "playing",
+     "tick": 179,
+     "attempt": 26,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     },
+     "player": {
+      "x": 2.6,
+      "y": 0,
+      "ledgeY": 0,
+      "vy": 0,
+      "dir": 1,
+      "grounded": true,
+      "airTicks": 0,
+      "moving": false
+     }
+    },
+    "tail": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 24
+     },
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 25
+     },
+     {
+      "type": "dash_started",
+      "tick": 1,
+      "x": 2.6,
+      "dir": 1
+     },
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 26
+     }
+    ]
+   }
+  },
+  {
+   "label": "A5 one run_started per attempt",
+   "pass": true,
+   "detail": {
+    "runs": 26,
+    "attempt": 26
+   }
+  },
+  {
+   "label": "A4 button: ready 120 ticks after dash",
+   "pass": true,
+   "detail": {
+    "t0": 8,
+    "pausedAt": 59,
+    "ready": 128,
+    "remainingAtPause": 69
+   }
+  },
+  {
+   "label": "A4 button: resume did not dash or restart",
+   "pass": true,
+   "detail": {
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 8,
+      "x": 2.6,
+      "dir": 1
+     }
+    ]
+   }
+  },
+  {
+   "label": "A4 button: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A5 clock still 120 ticks/s after restarts",
+   "pass": true,
+   "detail": {
+    "rate": 120.85190688459633
+   }
+  },
+  {
+   "label": "A11 B: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     39,
+     1
+    ],
+    "p1": [
+     "paused",
+     39,
+     1
+    ],
+    "during": [
+     "playing",
+     1
+    ]
+   }
+  },
+  {
+   "label": "A11 B: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A11 B: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "paused",
+    "attempt": 1,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A7 mashing dash through the fall",
+   "note": true,
+   "detail": {
+    "trail": [
+     [
+      5,
+      "playing",
+      2,
+      true
+     ],
+     [
+      70,
+      "playing",
+      2,
+      true
+     ],
+     [
+      136,
+      "playing",
+      2,
+      false
+     ],
+     [
+      203,
+      "playing",
+      2,
+      false
+     ],
+     [
+      268,
+      "playing",
+      2,
+      false
+     ],
+     [
+      333,
+      "playing",
+      2,
+      false
+     ],
+     [
+      399,
+      "playing",
+      2,
+      false
+     ],
+     [
+      464,
+      "playing",
+      2,
+      false
+     ],
+     [
+      532,
+      "playing",
+      2,
+      false
+     ],
+     [
+      598,
+      "playing",
+      2,
+      false
+     ],
+     [
+      665,
+      "playing",
+      2,
+      false
+     ],
+     [
+      733,
+      "playing",
+      2,
+      false
+     ]
+    ],
+    "ev": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 150,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 154,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 158,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 163,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 166,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 171,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 174,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 178,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 182,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 187,
+      "reason": "airborne"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 190,
+      "reason": "airborne"
+     },
+     {
+      "type": "fell",
+      "tick": 192,
+      "x": 9
+     },
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 2
+     },
+     {
+      "type": "dash_started",
+      "tick": 9,
+      "x": 2.6,
+      "dir": 1
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 17,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 25,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_ended",
+      "tick": 32,
+      "x": 5.6,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 32,
+      "x": 5.6,
+      "solid": "start"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 33,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 40,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 49,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 56,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 64,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 73,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 80,
+      "reason": "recharging"
+     },
+     {
+      "type": "dash_rejected",
+      "tick": 88,
+      "reason": "recharging"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A4 blur: frozen for 2 s",
+   "pass": true,
+   "detail": {
+    "before": {
+     "ready": false,
+     "cooldownTicks": 75,
+     "active": false
+    },
+    "x0": 5.6,
+    "after": {
+     "ready": false,
+     "cooldownTicks": 75,
+     "active": false
+    },
+    "x1": 5.6,
+    "tick": [
+     51,
+     51
+    ]
+   }
+  },
+  {
+   "label": "A4 blur: icon frozen",
+   "pass": true,
+   "detail": {
+    "h0": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "62.5",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    },
+    "h1": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "62.5",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    }
+   }
+  },
+  {
+   "label": "A11 Y: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     36,
+     1
+    ],
+    "p1": [
+     "paused",
+     36,
+     1
+    ],
+    "during": [
+     "playing",
+     1
+    ]
+   }
+  },
+  {
+   "label": "A11 Y: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A11 Y: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "paused",
+    "attempt": 1,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A4 blur: ready 120 ticks after dash",
+   "pass": true,
+   "detail": {
+    "t0": 6,
+    "pausedAt": 51,
+    "ready": 126,
+    "remainingAtPause": 75
+   }
+  },
+  {
+   "label": "A4 blur: resume did not dash or restart",
+   "pass": true,
+   "detail": {
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 6,
+      "x": 2.6,
+      "dir": 1
+     }
+    ]
+   }
+  },
+  {
+   "label": "A4 blur: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A7 Enter: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "A7 Enter: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A11 stick: pauses on blur and stays paused while held",
+   "pass": true,
+   "detail": {
+    "p0": [
+     "paused",
+     36,
+     1
+    ],
+    "p1": [
+     "paused",
+     36,
+     1
+    ],
+    "during": [
+     "playing",
+     1
+    ]
+   }
+  },
+  {
+   "label": "A11 stick: release alone keeps pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A11 stick: fresh press after release",
+   "note": true,
+   "detail": {
+    "phase": "paused",
+    "attempt": 1,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A4 middash: frozen for 2 s",
+   "pass": true,
+   "detail": {
+    "before": {
+     "ready": false,
+     "cooldownTicks": 114,
+     "active": true
+    },
+    "x0": 3.475,
+    "after": {
+     "ready": false,
+     "cooldownTicks": 114,
+     "active": true
+    },
+    "x1": 3.475,
+    "tick": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "label": "A4 middash: icon frozen",
+   "pass": true,
+   "detail": {
+    "h0": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "95",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    },
+    "h1": {
+     "ready": "false",
+     "label": "Recharging",
+     "offset": "95",
+     "fill": "visible/inline/1",
+     "arrow": "visible/none/1"
+    }
+   }
+  },
+  {
+   "label": "A7 KeyR: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "A11 A held, stick let go: still paused",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A7 KeyR: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  },
+  {
+   "label": "A4 middash: ready 120 ticks after dash",
+   "pass": true,
+   "detail": {
+    "t0": 9,
+    "pausedAt": 15,
+    "ready": 129,
+    "remainingAtPause": 114
+   }
+  },
+  {
+   "label": "A11 pad disappears and returns with A held",
+   "note": true,
+   "detail": {
+    "phase": "playing"
+   }
+  },
+  {
+   "label": "A4 middash: resume did not dash or restart",
+   "pass": true,
+   "detail": {
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 9,
+      "x": 2.6,
+      "dir": 1
+     }
+    ]
+   }
+  },
+  {
+   "label": "A4 middash: dash still 3.0 long",
+   "pass": true,
+   "detail": {
+    "e": {
+     "type": "dash_ended",
+     "tick": 32,
+     "x": 5.6,
+     "reason": "complete"
+    }
+   }
+  },
+  {
+   "label": "A4 middash: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A11 hidden tab pauses, stays paused with A held",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "A7 click: failure message",
+   "pass": true,
+   "detail": {
+    "text": "You fell\n\nBack to the start, and try again.\n\nTry again\nTurn sound off"
+   }
+  },
+  {
+   "label": "blur with walk key held: no stuck walking after resume",
+   "pass": true,
+   "detail": {
+    "x0": 3.0875000000000012,
+    "x1": 3.0875000000000012
+   }
+  },
+  {
+   "label": "A7 click: one press restarts, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "x": 2.6
+   }
+  }
+ ]
+}

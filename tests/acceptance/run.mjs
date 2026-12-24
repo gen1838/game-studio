@@ -255,6 +255,24 @@ check('A11', 'Losing focus with a held gamepad button', async (page, game) => {
   return 'stays paused while held, a fresh press resumes, the next one dashes';
 });
 
+check('A12', 'Held keys never close a menu', async (page) => {
+  await begin(page);
+  const hold = async (key) => { for (let i = 0; i < 4; i++) { await page.keyboard.down(key); await page.waitForTimeout(40); } };
+  await hold('Space'); await page.keyboard.press('KeyP'); await untilPhase(page, 'paused');
+  await hold('Space'); await page.keyboard.up('Space'); await page.waitForTimeout(80);
+  need((await state(page)).phase === 'paused', 'letting go of a held Space closed the pause menu');
+  await page.keyboard.press('Space'); await untilPhase(page, 'playing');
+  for (const key of ['Space', 'Enter']) {
+    await page.keyboard.press('KeyR'); await page.keyboard.down('ArrowRight'); await untilX(page, 7.6);
+    await page.waitForTimeout(150); await hold(key); await untilPhase(page, 'fallen'); await page.waitForTimeout(80);
+    await hold(key); await page.keyboard.up(key); await page.keyboard.up('ArrowRight'); await page.waitForTimeout(80);
+    need((await state(page)).phase === 'fallen', `a held ${key} closed the failure message`);
+  }
+  await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+  need((await state(page)).phase === 'fallen' && await page.evaluate(() => document.activeElement.id) === 'main', 'Shift and Tab did not just move the focus');
+  return 'pause and failure menus stay open through held Space and Enter, Shift+Tab only moves the focus';
+});
+
 // Every check has its own browser and profile, so they can run side by side.
 const worker = async () => { while (queue.length) await runCheck(...queue.shift()); };
 await Promise.all(Array.from({ length: Math.max(1, Math.min(4, availableParallelism())) }, worker));

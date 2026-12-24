@@ -9,6 +9,8 @@ const PAD = { 0: 'dash', 2: 'dash', 9: 'pause', 8: 'restart', 14: 'left', 15: 'r
 
 export function createInput(target, onAction) {
   const held = new Set();
+  // Gamepad actions ignored after releaseAll until they are seen released.
+  const padBlocked = new Set();
   let dashPressed = false;
   let device = 'keyboard';
   const press = (source, action) => {
@@ -57,7 +59,8 @@ export function createInput(target, onAction) {
       if (pad.axes[0] > 0.4) now.add('right');
     }
     for (const action of new Set(Object.values(PAD))) {
-      if (now.has(action)) { device = 'gamepad'; press('pad', action); } else release('pad', action);
+      if (!now.has(action)) { padBlocked.delete(action); release('pad', action); }
+      else if (!padBlocked.has(action)) { device = 'gamepad'; press('pad', action); }
     }
   }
 
@@ -70,6 +73,11 @@ export function createInput(target, onAction) {
       return input;
     },
     clearPending() { dashPressed = false; },
-    releaseAll() { held.clear(); dashPressed = false; },
+    releaseAll() {
+      held.clear();
+      dashPressed = false;
+      // Movement may resume while held. Everything else needs a fresh press.
+      for (const action of Object.values(PAD)) if (action !== 'left' && action !== 'right') padBlocked.add(action);
+    },
   };
 }

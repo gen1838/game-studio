@@ -7,3 +7,12 @@
 {"at":"2026-12-24T08:24:06.670Z","action":"verdict","ticket":"DASH_UI_01","build":"test-787ee70a8961","overall":"BLOCKED","failed":[],"report":"tests/qa/reports/DASH_UI_01-test-787ee70a8961.json"}
 {"at":"2026-12-24T08:24:27.592Z","action":"stopped","ticket":"DASH_01","reason":"Late dash defect found, ticket revised to r3"}
 {"at":"2026-12-24T08:24:27.628Z","action":"stopped","ticket":"DASH_UI_01","reason":"Overlap found, ticket revised to r2"}
+{"at":"2026-12-24T08:24:27.832Z","action":"started","ticket":"DASH_01","base":"fb999b03d77ae4c4588c5f522ea8cf10d5e8cd12"}
+{"at":"2026-12-24T08:24:27.878Z","action":"started","ticket":"DASH_UI_01","base":"fb999b03d77ae4c4588c5f522ea8cf10d5e8cd12"}
+{"at":"2026-12-24T08:24:28.071Z","action":"built","ticket":"DASH_01","build":"test-c99f28af58d9"}
+{"at":"2026-12-24T08:24:37.164Z","action":"checked","build":"test-c99f28af58d9","status":"FAIL"}
+{"at":"2026-12-24T08:26:17.195Z","action":"built","ticket":"DASH_01","build":"test-6b67efb89dff"}
+{"at":"2026-12-24T08:26:17.412Z","action":"built","ticket":"DASH_UI_01","build":"test-6b67efb89dff"}
+{"at":"2026-12-24T08:26:28.768Z","action":"checked","build":"test-6b67efb89dff","status":"PASS"}
+{"at":"2026-12-24T08:40:28.084Z","action":"stopped","ticket":"DASH_01","reason":"All checks passed, but QA found a major defect outside them"}
+{"at":"2026-12-24T08:40:28.121Z","action":"stopped","ticket":"DASH_UI_01","reason":"Minor defects from QA"}

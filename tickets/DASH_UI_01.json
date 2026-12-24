@@ -1,6 +1,6 @@
 {
   "task_id": "DASH_UI_01",
-  "revision": "r2",
+  "revision": "r3",
   "goal": "Show when the dash is ready without relying on sound or colour.",
   "owner": "ux",
   "reviewer": "qa",
@@ -64,6 +64,12 @@
       "given": "A 640 by 360 screen, and a 360 by 640 screen at 200% text size",
       "when": "Play, then pause",
       "then": "The dash icon, its label, the Pause button and the menu never overlap."
+    },
+    {
+      "id": "U5",
+      "given": "A 640 by 360 screen, and a 360 by 640 touch screen, both at 100% and 200% text",
+      "when": "Open the title, play and pause",
+      "then": "The title lists the controls, the touch Dash label fits its button, and the main menu button is fully visible without scrolling."
     }
   ],
   "required_evidence": [

@@ -96,4 +96,4 @@ npm test
 npm run planted
 ```
 
-The second command plants ten known defects in copies of the game and confirms each one is caught. It takes about a minute.
+The second command plants eleven known defects in copies of the game and confirms each one is caught. It takes about a minute.
