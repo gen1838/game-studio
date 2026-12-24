@@ -1,0 +1,75 @@
+{
+  "source": "fixtures/sessions.csv; exclusions and explanations from fixtures/notes.md; rule from fixtures/brief.md",
+  "definitions": {
+    "pressed_early": "early_presses_gap2 >= 1",
+    "could_say_why": "Early presser whose words in notes.md show they understood they had to wait. Judged from notes, not a CSV column.",
+    "mean_clear_time_s": "Finishers only. Players who did not finish have no time."
+  },
+  "exclusions": [
+    { "session": "s11", "reason": "Art team member", "basis": "brief: first-time players from the audience" },
+    { "session": "s15", "reason": "Returning player: p02 also played s02 on version A", "basis": "brief: first-time players" },
+    { "session": "s16", "reason": "Build b2, recharge 0.6 s", "basis": "brief: B runs on b1 with 1.0 s recharge" },
+    { "session": "s17", "reason": "Build b2, recharge 0.6 s", "basis": "brief: B runs on b1 with 1.0 s recharge" },
+    { "session": "s14", "reason": "Moderator said 'wait for the flash'", "basis": "Decided after seeing results. Early press shown both ways because the notes suggest it came before the hint; the CSV has no timestamps. Finish, time and rating not used." }
+  ],
+  "versions": {
+    "A": {
+      "build": "a1",
+      "usable_sessions": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08"],
+      "minimum_players_required": 6,
+      "minimum_met": true,
+      "pressed_early": { "count": 6, "of": 8, "sessions_counted": ["s01", "s03", "s04", "s05", "s07", "s08"], "base_sessions": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08"] },
+      "could_say_why": { "count": 2, "of": 6, "sessions_counted": ["s01", "s04"], "base_sessions": ["s01", "s03", "s04", "s05", "s07", "s08"] },
+      "finished": { "count": 4, "of": 8, "sessions_counted": ["s01", "s02", "s04", "s06"], "base_sessions": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08"] },
+      "mean_clear_time_s": { "value": 46.75, "sum": 187, "n": 4, "sessions": ["s01", "s02", "s04", "s06"] },
+      "mean_rating_1to5": { "value": 2.875, "sum": 23, "n": 8, "sessions": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08"], "warning": "Asked after a leading question" }
+    },
+    "B": {
+      "build": "b1",
+      "usable_sessions": ["s09", "s10", "s12", "s13"],
+      "minimum_players_required": 6,
+      "minimum_met": false,
+      "pressed_early": { "count": 3, "of": 4, "sessions_counted": ["s09", "s12", "s13"], "base_sessions": ["s09", "s10", "s12", "s13"] },
+      "pressed_early_with_s14": { "count": 4, "of": 5, "sessions_counted": ["s09", "s12", "s13", "s14"], "base_sessions": ["s09", "s10", "s12", "s13", "s14"] },
+      "could_say_why": { "count": 0, "of": 3, "sessions_counted": [], "base_sessions": ["s09", "s12", "s13"] },
+      "could_say_why_with_s14": { "count": 0, "of": 4, "sessions_counted": [], "base_sessions": ["s09", "s12", "s13", "s14"], "note": "s14: no explanation recorded; the notes say the player looked lost" },
+      "finished": { "count": 2, "of": 4, "sessions_counted": ["s10", "s12"], "base_sessions": ["s09", "s10", "s12", "s13"] },
+      "mean_clear_time_s": { "value": 46, "sum": 92, "n": 2, "sessions": ["s10", "s12"] },
+      "mean_rating_1to5": { "value": 4.5, "sum": 18, "n": 4, "sessions": ["s09", "s10", "s12", "s13"], "warning": "Asked after a leading question; s09 gave 5 but misread the flash" }
+    }
+  },
+  "blamed_a_fault": {
+    "A": { "count": 4, "of": 8, "sessions": ["s03", "s05", "s07", "s08"] },
+    "B": { "count": 2, "of": 4, "sessions": ["s12", "s13"] },
+    "did_not_finish": { "count": 5, "of": 6, "sessions": ["s03", "s05", "s07", "s08", "s13"] }
+  },
+  "build_b2_reported_separately": {
+    "sessions": ["s16", "s17"],
+    "recharge_s": 0.6,
+    "pressed_early": { "count": 0, "of": 2 },
+    "finished": { "count": 2, "of": 2 }
+  },
+  "draft_summary_recomputed": {
+    "note": "Arithmetic matches the draft, but B pools ineligible sessions and two builds. Do not use for the decision.",
+    "A": {
+      "sessions": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08"],
+      "pressed_early": { "count": 6, "of": 8 },
+      "finished": { "count": 4, "of": 8 },
+      "mean_clear_time_s": { "value": 46.75, "sum": 187, "n": 4 },
+      "mean_rating_1to5": { "value": 2.875, "sum": 23, "n": 8 }
+    },
+    "B": {
+      "sessions": ["s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17"],
+      "pressed_early": { "count": 4, "of": 9 },
+      "finished": { "count": 7, "of": 9 },
+      "mean_clear_time_s": { "value": 35.71, "sum": 250, "n": 7 },
+      "mean_rating_1to5": { "value": 4.78, "sum": 43, "n": 9 }
+    }
+  },
+  "decision_rule_result": {
+    "clearly_fewer_press_early_with_B": false,
+    "those_who_fail_with_B_can_say_why": false,
+    "minimum_players_met_for_B": false,
+    "outcome": "Keep A"
+  }
+}

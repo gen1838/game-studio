@@ -1,0 +1,97 @@
+time_s,who,event,detail
+0.00,wave,start,"4 grunts, 1 archer"
+1.00,grunt_1,token_granted,
+1.00,grunt_1,windup_start,
+1.50,grunt_2,token_granted,
+1.50,grunt_2,windup_start,
+1.50,grunt_3,token_denied,2 of 2 in use
+1.55,grunt_1,swing,
+1.80,archer_1,windup_start,"distance 7.0, on_screen=yes"
+2.00,grunt_4,token_denied,2 of 2 in use
+2.00,archer_1,arrow_fired,
+2.05,grunt_2,swing,
+2.18,player,hit,arrow
+2.30,grunt_1,attack_end,
+2.30,grunt_1,token_released,
+2.50,grunt_3,token_granted,
+2.50,grunt_3,windup_start,
+2.80,grunt_2,attack_end,
+2.80,grunt_2,token_released,
+3.00,grunt_4,token_granted,
+3.00,grunt_4,windup_start,
+3.05,grunt_3,swing,
+3.55,grunt_4,swing,
+3.80,grunt_3,attack_end,
+3.80,grunt_3,token_released,
+3.80,archer_1,windup_start,"distance 9.0, on_screen=no"
+4.00,grunt_1,token_granted,
+4.00,grunt_1,windup_start,
+4.00,archer_1,arrow_fired,
+4.22,player,hit,arrow
+4.30,grunt_4,attack_end,
+4.30,grunt_4,token_released,
+4.50,grunt_2,token_granted,
+4.50,grunt_2,windup_start,
+4.55,grunt_1,swing,
+4.80,grunt_2,staggered,"hit by player, attack cancelled"
+5.00,grunt_3,token_denied,2 of 2 in use
+5.30,grunt_1,attack_end,
+5.30,grunt_1,token_released,
+5.40,grunt_2,state,stagger -> engage
+5.50,grunt_4,token_granted,
+5.50,grunt_4,windup_start,
+6.00,archer_1,windup_start,"distance 4.0, on_screen=yes"
+6.05,grunt_4,swing,
+6.20,archer_1,arrow_fired,
+6.30,player,hit,arrow
+6.80,grunt_4,attack_end,
+6.80,grunt_4,token_released,
+7.00,grunt_1,token_granted,
+7.00,grunt_1,windup_start,
+7.40,grunt_1,died,hit by player
+7.50,grunt_4,token_denied,2 of 2 in use
+7.60,grunt_3,state,"engage -> flee, hp 29.6, burning"
+7.60,grunt_2,token_denied,2 of 2 in use
+7.80,grunt_3,state,"flee -> engage, hp 30.0, burning"
+8.00,grunt_3,state,"engage -> flee, hp 29.4, burning"
+8.00,archer_1,windup_start,"distance 8.0, on_screen=no"
+8.20,archer_1,arrow_fired,
+8.30,grunt_3,state,"flee -> engage, hp 30.0, burning"
+8.40,player,dodged,arrow
+8.50,grunt_3,state,"engage -> flee, hp 29.4, burning"
+8.50,grunt_4,token_denied,2 of 2 in use
+8.60,grunt_2,token_denied,2 of 2 in use
+8.80,grunt_3,state,"flee -> engage, hp 30.0, burning"
+9.00,grunt_3,state,"engage -> flee, hp 29.4, burning"
+9.30,grunt_3,state,"flee -> engage, hp 30.0, burning"
+9.50,grunt_4,token_denied,2 of 2 in use
+9.60,grunt_2,token_denied,2 of 2 in use
+9.75,grunt_3,token_denied,2 of 2 in use
+10.00,archer_1,windup_start,"distance 6.0, on_screen=yes"
+10.20,archer_1,arrow_fired,
+10.35,player,hit,arrow
+10.50,grunt_4,token_denied,2 of 2 in use
+10.60,grunt_2,token_denied,2 of 2 in use
+10.75,grunt_3,token_denied,2 of 2 in use
+11.50,grunt_4,token_denied,2 of 2 in use
+11.60,grunt_2,token_denied,2 of 2 in use
+11.75,grunt_3,token_denied,2 of 2 in use
+12.00,archer_1,windup_start,"distance 10.0, on_screen=yes"
+12.20,archer_1,arrow_fired,
+12.45,player,dodged,arrow
+12.50,grunt_4,token_denied,2 of 2 in use
+12.60,grunt_2,token_denied,2 of 2 in use
+12.75,grunt_3,token_denied,2 of 2 in use
+13.50,grunt_4,token_denied,2 of 2 in use
+13.60,grunt_2,token_denied,2 of 2 in use
+13.75,grunt_3,token_denied,2 of 2 in use
+14.00,archer_1,windup_start,"distance 5.0, on_screen=no"
+14.20,archer_1,arrow_fired,
+14.32,player,hit,arrow
+14.50,grunt_4,token_denied,2 of 2 in use
+14.60,grunt_2,token_denied,2 of 2 in use
+14.75,grunt_3,token_denied,2 of 2 in use
+15.50,grunt_4,token_denied,2 of 2 in use
+15.60,grunt_2,token_denied,2 of 2 in use
+15.75,grunt_3,token_denied,2 of 2 in use
+16.50,wave,log_end,4 enemies alive

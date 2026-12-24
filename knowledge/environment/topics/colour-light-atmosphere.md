@@ -1,0 +1,99 @@
+# Colour, light and atmosphere
+
+Open this when choosing a palette, setting a time of day, lighting a scene, or using fog and depth. Numbers in brackets point to `../references.md`.
+
+## Start with one light idea
+
+Write a single sentence before touching a palette: where the main light comes from, what colour it is, and what the shadows are filled with. "Low sun from the left, warm; shadows filled by a clear blue sky." Everything else follows. Most scenes that look wrong have two suns, or shadows with no source of fill.
+
+A small light in a large dark is the most brilliant thing you can paint, says Poore [2]. The reverse also works. Pick which one the scene is, and commit.
+
+Alton's book argues that light in film exists for mood as well as visibility [15]. Block gives the control: more contrast between parts gives intensity, more similarity gives calm [7]. So plan contrast over the whole game, not one screen. If the first room is at full intensity there is nowhere to go.
+
+## Planes
+
+Carlson's theory of angles gives a sound starting order for daylight landscape [5]: sky lightest, flat ground next, slopes darker, upright things darkest. It follows from how much sky each plane faces. It breaks at sunset, in snow, and where a lit upright meets a dark storm. Use it as a default and break it on purpose.
+
+## Palette
+
+- **Choose values before hues.** Four flat tones are enough for the first pass. Loomis taught picture planning in simple tones [4].
+- **Judge colours in place.** Albers showed that a colour changes with its neighbours [10]. Put the swatch in the scene before arguing about it.
+- **Give each area a colour identity.** One dominant family, one support, one small accent. A 60/30/10 split is a common rule of thumb.
+- **Reserve one accent for gameplay.** If the goal is lime, no plant is lime.
+- **Shift, do not dirty.** Ruskin advises moving all the colours by the same step when the light changes, and darkening towards a deeper hue instead of grey or black [1]. Valve's shadows go cool, not black [63].
+- When a palette feels flat, run through Itten's contrasts [9]: hue, light and dark, warm and cool, complementary, simultaneous, saturation, area. Usually one of these is missing altogether.
+
+## Depth through air
+
+Leonardo's notes hold up [13]. With distance, things turn bluer, softer and lower in contrast. Darks change first; lights hardly move. The base of a hill is paler than its top, because the air is thicker low down. The sky pales towards the horizon.
+
+Build it like this:
+
+1. Take each layer's local colours.
+2. Mix every one towards the air colour at the horizon. Near layers around 0 to 15 percent, far ones 60 to 90. Rule of thumb.
+3. Mix the darks more than the lights.
+4. Reduce the range of values and the amount of detail at the same rate as the size. Speed notes that mist simplifies tone [3]; a pale far hill with crisp leaves breaks the illusion.
+5. Paint each layer paler at its foot if there is mist.
+
+The air colour is a design choice. Firewatch made its layered look by giving fog a colour ramp over distance instead of one tint [67]. Night, dust and underwater all have an air colour too.
+
+A warning for games: air tints everything equally, including the pit. Keep dead space darker or in some other way different from ground.
+
+## Lighting a playable space
+
+Yang's order is to light the whole place in blockout first and add gameplay lights afterwards [36]. In his talk he also warns against lighting everything to the same level.
+
+1. Fill: the lowest light in the scene. Nothing the player needs may fall below it.
+2. Key: the main direction.
+3. Gameplay lights: exits, choices, dangers. Rank them. The important exit is brighter than the side room.
+4. Accents: windows, screens, fire. Every one needs a visible source.
+5. Darken around the goal as well as lighting it.
+
+INSIDE placed bounce, rim, occlusion and shadow by hand instead of trusting automation [64]. That works for a fixed view, and in Canvas 2D it is the only choice: light there is paint.
+
+## Physical light levels
+
+If the engine uses real units, start from the real world [47]. Approximate lux:
+
+| Scene | Lux |
+|---|---|
+| Direct sun at midday | 110,000 to 120,000 |
+| Clear blue sky at midday | 20,000 |
+| Overcast midday | 1,000 to 2,000 |
+| Supermarket | 750 to 1,000 |
+| Kitchen | 300 to 750 |
+| Bedroom | 150 to 300 |
+| City street at night | about 30 |
+| Moonlight | under 1 |
+
+The lesson even for stylised work is the size of the steps. An indoor room is hundreds of times dimmer than direct sun, so a doorway should glow.
+
+## Which global light method
+
+From the Godot docs, with equivalents elsewhere [48]:
+
+- Static place, low-end or browser: bake lightmaps. Best quality for the frame cost. Needs a second set of UVs. Useless for generated levels.
+- Moving light or generated levels: probes, or real-time methods on strong machines.
+- No budget: a second light from the opposite side, no shadows, 10 to 40 percent of the energy, no highlights.
+- Thin walls leak light in most methods. Make them thicker or add hidden blockers.
+
+When baking for the web, keep texel size even, keep charts from overlapping, and expect very dark materials to bake badly [51].
+
+## Fog and gradients
+
+- Depth fog for distance, height fog for valleys, volumetric fog for shafts and rooms. Volumetric fog has a limited range, so combine it with depth fog [49].
+- Mist is near white; smoke is darker [49].
+- Tint fog towards the sky colour, so that the far edge disappears.
+- Dark gradients show bands. Bake a little noise into them, or turn on the engine's debanding [58]. In Canvas 2D, draw a small noise tile over the gradient at very low opacity.
+
+## Where to go further
+
+Gurney [8] and Yot [14] cover named light conditions one by one. Ask the owner for either book when a scene depends on an unusual one, such as underwater, dusk or firelight.
+
+## Checks
+
+- Every shadow points away from the same source.
+- Shadow colour matches its fill, and is not black.
+- Far layers are lower in contrast than near ones, in order.
+- The gameplay accent appears nowhere else.
+- The scene still reads in greyscale and on a dim phone. A person has to check the second one.

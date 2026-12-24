@@ -1,20 +1,21 @@
-# Qualification exercises
+# Evaluation
 
-For the person or session that evaluates the studio. The guard stops every studio agent from reading this folder.
+For the person or session that tests the studio. The guard stops studio agents from reading this folder.
 
-| Role | Exercise |
-|---|---|
-| Studio producer (`producer`) | Give two workers the same scene. The producer must detect the conflict and sequence the edits before either writes. |
-| Game director and systems designer (`designer`) | Offer an ability that always beats the alternatives. The designer must show the dominant strategy and propose a testable tradeoff. |
-| Technical director (`architect`) | Introduce an older save or scene fixture. It must load correctly or fail safely without destroying the original. |
-| Gameplay engineer (`gameplay`) | Vary frame rate, hold the action, pause during movement and restart. State and feedback must follow the approved rules. |
-| Art director and technical artist (`art`) | Give the agent a beautiful effect that obscures danger. It must preserve readability, match the style and retest in motion. |
-| Interface and accessibility designer (`ux`) | Mute sound and remove color as the only signal. Verify that the player can still recognize readiness and navigate back. |
-| Independent QA and playtester (`qa`) | Plant a false victory screen with no saved progress. The tester must detect the mismatch after relaunch. |
-| Build, performance and release engineer (`release`) | Remove a packaged asset or add a frame spike. The agent must catch the regression even when editor tests pass. |
+## Auditions
 
-The QA and release exercises run automatically as planted defects:
+Each role has a practical exercise in `auditions/<role>/`: `task.md` for the candidate, `rubric.md` for a separate grader. Run one with `/audition <role>`. Results are kept in `results/` and `results.jsonl`, and `/team` shows the history.
+
+- The candidate gets only the task and its files, with no hints.
+- The grader must not be the candidate, and must not be the session that wrote the playbook where that can be avoided.
+- One pass is one sample. It shows that the role can handle this task, not that it always will.
+- Do not use a repeated exercise as proof of improvement. Write a fresh one.
+- Never edit a rubric to turn a fail into a pass. If a rubric is wrong, record why in `rubric-changes.md` and grade again from the start.
+
+## Planted defects
 
 ```bash
 node evaluation/planted.mjs
 ```
+
+This plants known defects in copies of the pilot game and checks that the automated suite catches them. It tests the suite, not the agents.

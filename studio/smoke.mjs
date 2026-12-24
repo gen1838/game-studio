@@ -5,6 +5,8 @@ import { launchClean, untilReady } from '../tests/lib.mjs';
 
 const [file, out] = process.argv.slice(2);
 const FRAME_BUDGET_MS = 16.67;
+// A steady miss fails the package. Single slow frames are recorded, because this machine is not a player's device.
+const MEDIAN_LIMIT_MS = FRAME_BUDGET_MS * 1.25;
 const game = await launchClean(file, { width: 1280, height: 720 });
 try {
   const page = await game.open();
@@ -36,4 +38,5 @@ try {
   writeFileSync(`${out}/smoke.json`, JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result));
   if (!cleared || game.errors.length) { console.error('FAIL  the packaged game could not be finished'); process.exitCode = 1; }
+  if (result.frame_ms_median > MEDIAN_LIMIT_MS) { console.error(`FAIL  median frame ${result.frame_ms_median} ms is over the ${MEDIAN_LIMIT_MS.toFixed(1)} ms limit`); process.exitCode = 1; }
 } finally { await game.close(); }

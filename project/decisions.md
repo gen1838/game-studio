@@ -10,3 +10,7 @@
 | D6 | The dash has a short grace period of 10 ticks after leaving a ledge | A press that looks on time should not be lost | Designer |
 | D7 | Add A10, A11 and U4 after QA's first review | QA found a late dash that always failed and a held gamepad button that cancelled a pause. The first suite missed both | Producer |
 | D8 | Add A12 and U5 after QA's second review | All checks passed, yet releasing a held Space closed the pause and failure menus | Producer |
+| D9 | All 21 roles are active, with a new environment artist. Characters and environments are separate | The owner asked for every agent, and a dedicated environment artist | Owner |
+| D10 | Lessons start on trial and need a second, different case to be confirmed | Research in `knowledge/LEARNING.md` found that untested notes do not improve results | Owner |
+| D11 | A role that fails a QA review owes a lesson before its next ticket | It makes learning part of the job instead of a good intention | Owner |
+| D12 | Release notes live in `project/releases/` | The old folder sat inside the protected packages, so the release role could not write them | Owner |

@@ -1,0 +1,16 @@
+{
+  "menu.start": {"text":"Start","changed":"r3","max":10,"note":"Main menu button"},
+  "menu.continue": {"text":"Continue","changed":"r3","max":14,"note":"Main menu button"},
+  "menu.settings": {"text":"Settings","changed":"r3","max":14,"note":"Main menu button"},
+  "settings.reset": {"text":"Reset all","changed":"r5","max":16,"note":"Button in settings. Erases all saved progress"},
+  "settings.sound": {"text":"Sound: {state}","changed":"r5","max":20,"note":"state is settings.on or settings.off"},
+  "settings.on": {"text":"on","changed":"r5","max":8,"note":"After \"Sound:\""},
+  "settings.off": {"text":"off","changed":"r5","max":8,"note":"After \"Sound:\""},
+  "hud.paused": {"text":"Paused","changed":"r4","max":12,"note":"Large text while the game is paused"},
+  "hud.shards": {"one":"{count} shard","other":"{count} shards","changed":"r7","max":18,"note":"Glass pieces the player collects. Shown during play"},
+  "hint.dash": {"text":"Press Q to dash over the gap","changed":"r12","max":48,"note":"Hint in room 2, next to a gap in the floor"},
+  "finish.title": {"text":"Room cleared!","changed":"r4","max":22,"note":"Title after a room"},
+  "finish.time": {"text":"Finished in {time}. Best: {best}","changed":"r8","max":48,"note":"Both values are seconds"},
+  "finish.saved": {"text":"Progress saved","changed":"r8","max":30,"note":"Small text under the time"},
+  "finish.notsaved": {"text":"Your progress could not be saved on this device.","changed":"r10","max":80,"note":"Shown when the browser refuses to save"}
+}

@@ -37,6 +37,8 @@ Claude Code asks before an agent runs a command. For a command you trust, such a
 
 ## The team
 
+All 21 agents are set up and switched on.
+
 | Worker | Agents | What they own |
 |---|---|---|
 | Studio lead | `producer`, `designer` | Milestones, tickets, rules and scope |
@@ -44,14 +46,38 @@ Claude Code asks before an agent runs a command. For a command you trust, such a
 | Gameplay engineer | `gameplay` | Movement, input, simulation, saving |
 | Player experience | `art`, `ux` | Drawing, menus, cues, accessibility |
 | Independent QA | `qa` | Plays each build and gives the verdict |
+| World and look | `environment`, `levels`, `characters`, `animation`, `procgen` | Places, routes, characters, movement, generated content |
+| Sound and story | `audio`, `narrative` | Cues, music, dialogue, quests |
+| Systems | `npc`, `networking`, `economy` | Enemy behaviour, multiplayer, balance |
+| Players and launch | `research`, `localization`, `publishing` | Playtests, languages, store pages and patches |
 
-Twelve specialists are written and switched off: `levels`, `audio`, `animation`, `characters`, `narrative`, `npc`, `networking`, `economy`, `procgen`, `research`, `localization` and `publishing`. Turn one on when a project needs it:
+An agent costs nothing until it is given work, so use only the ones a project needs. To change what a role says or may edit, change `studio/roster.json`, then run `node studio/studio.mjs sync`.
 
-```bash
-node studio/studio.mjs activate levels
-```
+## How the agents know their craft, and keep improving
 
-To change what a role says or may edit, change `studio/roster.json`, then run `node studio/studio.mjs sync`.
+Every role has a folder in `knowledge/`:
+
+- `playbook.md`: how leading practitioners work, with principles, steps, checks and sources. The agent reads it before every task.
+- `topics/`: deeper notes, opened when a task needs them.
+- `references.md`: every source, marked READ (opened), PARTIAL (excerpt or summary) or KNOWN (cited from general knowledge). No agent has read every book in its field, and these labels say so.
+- `lessons.jsonl`: what the role learned from its own work.
+
+An AI model does not learn between sessions by itself. These files are its memory, and the studio makes using them part of each job:
+
+1. **Before work,** the agent reads its playbook and current lessons.
+2. **After work,** it compares the result with its quality checks and records a lesson if it has evidence for one.
+3. **A lesson starts on trial.** It is confirmed only after it holds up on a second, different case. Wrong ones are retired, never deleted.
+4. **A role that fails a QA review owes a lesson** before it can start another ticket.
+5. **Only you approve changes to a playbook.** Lessons that try to loosen the studio's rules are refused.
+
+| Type this | What happens |
+|---|---|
+| `/study environment how to light interiors` | The agent researches a question and proposes playbook changes for you |
+| `/retro DASH_01` | Turns what happened on a ticket into lessons |
+| `/audition environment` | Tests a role on a hidden exercise with a separate grader |
+| `/team` | Shows each role's test history and lessons |
+
+Study happens when you ask for it. `knowledge/LEARNING.md` explains the research behind this method.
 
 ## How a ticket moves
 
@@ -83,8 +109,9 @@ To change what a role says or may edit, change `studio/roster.json`, then run `n
 | `tests/acceptance/` | Protected checks. Only you approve changes |
 | `tests/qa/` | QA scripts, evidence and reports |
 | `builds/`, `evidence/`, `release/` | Candidates, proof and packaged games |
-| `studio/` | Roster, permission guard and ticket runner |
-| `evaluation/` | Exercises that test the studio. Hidden from the agents |
+| `knowledge/` | Each role's playbook, sources, lessons and study notes |
+| `studio/` | Roster, permission guard, lessons and ticket runner |
+| `evaluation/` | Auditions, planted defects and results. Hidden from the agents |
 
 ## Check the studio itself
 

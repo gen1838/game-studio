@@ -1,0 +1,109 @@
+# Nature and weathering
+
+Open this for rock, terrain, water, plants, dirt, rust and age. Numbers in brackets point to `../references.md`. The rock and weathering notes follow Norton's textbook, which is old but sound on how rocks look as they break down [25].
+
+## Rock: find the blocks
+
+Rock comes in blocks because it is cut by beds (layers) and joints (cracks across the layers) [25]. Draw those two sets of lines first and the cliff is half finished. Keep the angle of the beds the same over the whole area unless something folded it.
+
+| Rock | Shape it takes | What falls off it |
+|---|---|---|
+| Sandstone | Stepped cliffs, rounded edges | Loose sand |
+| Limestone | Pits, widened joints, caves | Little; red clay stays behind |
+| Shale | Slopes, not cliffs | Flakes, then clay |
+| Granite | Rounded masses, boulders | Coarse grit, then clay |
+
+Hard beds make cliffs, soft beds make slopes. Alternate them and you get the stepped canyon shape. A hard cap over soft rock leaves flat-topped mesas and pillars.
+
+Climate picks the breakage [25]. Frost and dry cold split rock into sharp rubble. Warmth and damp rot it chemically, so forms go round and soil gets deep. Sharp screes beside deep jungle soil is a contradiction.
+
+Corners go before edges, and edges before faces, because more sides are open to attack. That gives the order for wear on any object: corner, edge, face.
+
+## Ground and slopes
+
+- Fallen rock piles against the cliff foot at a steady slope unless a stream carries it off. Coarse, angular pieces hold a steeper slope than fine, round ones [25].
+- Soil is thin on steep slopes and thick at the bottom. On a hillside it collects on the uphill side of walls.
+- Rivers cut a steep bank on the outside of a bend and leave a shallow one inside. Ruskin saw it while drawing, and notes that the big arch of a bridge belongs on the deep side [1].
+- Water settles level. All marks from one flood, tide or pool line up at one height, whatever the props around them are doing.
+
+This order works for building terrain: large landform, rock beds, water route, scree and soil, plants, paths, buildings. Each step must respect the one before. Paths avoid steep ground, and settlements sit where water and flat land meet.
+
+## Plants: gesture before leaves
+
+Leonardo's notes give the skeleton [13]:
+
+- All the branches at one height, put together, are about as thick as the trunk below.
+- Upper branches rise at a sharp angle; lower and older ones open out and droop.
+- Twigs turn up at their ends to find light.
+- More growth on the sunny side.
+- Bumps on a trunk mark lost branches.
+
+Sort species by outline. Conifers make a pointed cone with rings of branches; oak and walnut make a dome. Hallé and colleagues classify tropical trees by growth plan, which is the same idea taken further [26].
+
+Poore points out that a mile away a tree is a mass and not leaves [2]. So:
+
+- Near: gesture, clumps, a few clear leaves at the edge.
+- Middle: clumps with light on top and dark beneath.
+- Far: one shape, one tone, plus sky holes.
+
+A small set goes a long way. Firewatch used 23 hand-made trees about 4,600 times [67]. Rotation, scale, grouping and coloured fog did the rest. Choose silhouettes that differ strongly before making a second version of anything.
+
+## Placing plants
+
+Ask what each plant needs: light, water, soil, shelter, and freedom from feet and teeth. Then write rules. Engines scatter by height, slope and ground material [43], and Guerrilla had artists write placement rules for whole regions [70].
+
+A starting set, all rules of thumb:
+
+- Trees: slope under 35 degrees, away from the main path, clusters of 3 to 9 with gaps.
+- Bushes at the edge of tree groups, where light comes in.
+- Grass on open ground under 30 degrees, thin on the paths, long against walls where nobody walks.
+- Ferns and moss in shade and damp.
+- Rock where the slope is too steep for soil.
+
+Then break the rules by hand near the player's route: clear sightlines, frame the exit, hide seams. Never hide a hazard or an edge in grass.
+
+## Weathering: follow the water
+
+Mostafavi and Leatherbarrow treat weathering as the building carrying on after the builders leave [22]. The details of a building steer the water. So trace it:
+
+1. Where does rain land? Tops, sills, ledges.
+2. Where does it run? From the ends of sills, below pipes, down joints.
+3. Where does it sit? Foot of the wall, flat roofs, inside corners.
+4. What does it carry? Rust from iron, green from copper, soot, lime.
+
+Then dirt:
+
+- Stains run down, start at a source and fade.
+- Dust settles on upward faces. Faces under a deep ledge stay cleaner or darker, depending on whether rain washes them.
+- Splash dirties the first half metre of a wall. Rule of thumb.
+- Hands polish rails and door edges. Feet dish the middle of steps.
+- Damp at the ground eats soft stone into an undercut [25].
+- Moss and lichen like damp, shade and rough surfaces. Do not paint moss on "the north side" by habit; put it where it stays wet.
+
+Metal: paint fails at edges, scratches and joints first. Then rust bleeds down.
+
+Wood: end grain goes first, then the side that faces the weather. It greys in sun and rots where it touches ground.
+
+Wet surfaces look darker and shinier. The Terrain3D docs give a recipe for ground: darken the colour and lower roughness by about 30 percent [46]. Puddles sit in low spots, not at random.
+
+## Age as a budget
+
+Decide one number per area: years since care stopped. Hold every surface to it.
+
+- 1 year: dust, weeds in cracks, faded paper.
+- 10 years: peeling paint, saplings, broken panes, rust streaks.
+- 50 years: roofs down, trees inside, metal thin.
+
+These are rules of thumb and depend on climate. The point is agreement. A crisp paper sign in a room with a tree through the floor means that somebody came back. Say that only if you mean it.
+
+## In a 2D browser game
+
+Everything above survives as silhouette and tone. Give rock layers one tilt. Darken cracks, lighten top planes. Draw three trees and reuse them at two sizes. Put drips under the ledges. Animate only a few items, slowly, and stop them when reduced motion is on.
+
+## Checks
+
+- Rock beds share one tilt. Rubble matches the cliff above.
+- Water marks from one event are level.
+- Every stain has a source above it.
+- Plants stand where they could live, and paths are free of them.
+- All surfaces agree on the same age.

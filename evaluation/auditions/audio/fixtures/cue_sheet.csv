@@ -1,0 +1,11 @@
+event,file,bus,length_ms,gain_db,priority,max_instances,cooldown_ms
+knight_step,sfx_knight_step_01.ogg,effects,150,-14,4,,
+rat_step,sfx_rat_step_01.ogg,effects,250,-16,4,,
+sword_swing,sfx_sword_swing_01.ogg,effects,300,-10,3,,
+sword_hit,sfx_sword_hit_01.ogg,effects,400,-7,2,,
+rat_death,sfx_rat_death_01.ogg,effects,700,-8,3,,
+guard_windup,sfx_guard_windup_01.ogg,effects,900,-6,1,,
+parry_success,sfx_parry_success_01.ogg,effects,500,-6,1,,
+armour_cracked,sfx_armour_cracked_01.ogg,effects,600,-5,1,,
+gear_pickup,sfx_gear_pickup_01.ogg,effects,350,-6,3,,
+door_open,sfx_door_open_01.ogg,effects,1200,-8,2,,

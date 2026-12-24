@@ -1,0 +1,31 @@
+# Animation and effects references
+
+Read on 2026-12-24. The session's network allowed code hosts but refused most studio, magazine and video sites. Official documentation was read from its public source files. Talks, studio articles and PDFs were seen only as search excerpts and are labelled PARTIAL.
+
+The Sakurai entries are a third party's paraphrased notes on his video series *Masahiro Sakurai on Creating Games* (2022 to 2024). The notes were read in full. The videos were not watched, so check the video before you rest a big decision on one.
+
+1. flossbud (notes) on Masahiro Sakurai, *Breaking down attack animations*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/036-breaking-down-attack-animations.md . The four parts of an attack and the values to hand an animator. `READ`
+2. flossbud (notes) on Sakurai, *Making lead-ins instant and impactful*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/049-making-lead-ins-instant-and-impactful.md . Show the press at once and let the wind-up carry weight. `READ`
+3. flossbud (notes) on Sakurai, *Follow-throughs make the impact*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/077-follow-throughs-make-the-impact.md . Where in the clip the hit falls, and why recovery sells force. `READ`
+4. flossbud (notes) on Sakurai, *Eight hit stop techniques* and *Stop for big moments*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/047-eight-hit-stop-techniques.md , https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/003-stop-for-big-moments.md . How to freeze and shake without touching the hit area. `READ`
+5. flossbud (notes) on Sakurai, *Learn to count frames* and *Frame rate*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/076-learn-to-count-frames.md , https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/005-frame-rates.md . Exact timings in specifications, and game speed kept apart from drawing rate. `READ`
+6. flossbud (notes) on Sakurai, *Damage animations*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/142-damage-animations.md . Extreme first pose, and a small set of reactions by height and strength. `READ`
+7. flossbud (notes) on Sakurai, *Animation blending*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/194-animation-blending.md . Long blends remove impact. `READ`
+8. flossbud (notes) on Sakurai, *Screen shake*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/103-screen-shake.md . A few patterns that decay, used with restraint. `READ`
+9. flossbud (notes) on Sakurai, *Visual effects in slow motion*, *Making effects the right size*, *The limitations of particle effects* and *Let your characters shine*. https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/079-visual-effects-in-slow-motion.md , https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/201-making-effects-the-right-size.md , https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/244-the-limitations-of-particle-effects.md , https://github.com/flossbud/sakurai-game-design/blob/main/episodes/notes/035-let-your-characters-shine.md . Effects that support the pose. `READ`
+10. MDN, *Window: requestAnimationFrame()*. https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame . Use the timestamp, or motion runs faster on fast screens. `READ`
+11. Godot contributors, *Fixing jitter, stutter and input lag* and *Physics interpolation: introduction*. https://docs.godotengine.org/en/stable/tutorials/rendering/jitter_stutter.html , https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html . Tick rate against screen rate, and the delay interpolation adds. `READ`
+12. Godot contributors, *Using AnimationTree*. https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html . Transition modes, sync, one-shot actions and root motion. `READ`
+13. Godot contributors, *Retargeting 3D skeletons*. https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html . Match names and rest poses, scale travel by hip height. `READ`
+14. Roblox, *Animation events*. https://create.roblox.com/docs/animation/events . Named markers for sound and effects. `READ`
+15. Roblox, *Particle emitters*. https://create.roblox.com/docs/effects/particle-emitters . Particle count, screen size and flipbooks on weak devices. `READ`
+16. Roblox, *Skin a humanoid model*. https://create.roblox.com/docs/art/modeling/skin-a-humanoid-model . Pose the joint while painting weights. `READ`
+17. W3C, *Understanding Animation from Interactions* and *Three Flashes or Below Threshold* (WCAG 2.2), and MDN, *prefers-reduced-motion*. https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html , https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html , https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion . Motion and flash safety. `READ`
+18. Jonathan Cooper, *Game Anim: Video Game Animation Explained*. The working book on game animation. Published excerpt on the 12 principles only. `PARTIAL`
+19. Mariel Cartwright, *Fluid and Powerful Animation Within Frame Restrictions*, GDC 2014. Strong keys and uneven holds with few drawings. Session summary and slide excerpts. `PARTIAL`
+20. Thomas Vasseur, *Art design deep dive: using a 3D pipeline for 2D animation in Dead Cells*, Game Developer, 2018. Key poses first, retime in minutes, hot colours for threats. Excerpts. `PARTIAL`
+21. *Anatomy of an Enemy Attack in Dark Souls 3*, Game Developer. One writer's own frame counts, not the studio's figures. Excerpts. `PARTIAL`
+22. Junya C. Motomura, *Guilty Gear Xrd's Art Style: the X factor between 2D and 3D*, GDC 2015. Held poses and per-pose shape changes in 3D. Summary. `PARTIAL`
+23. Riot Games, *League of Legends VFX Style Guide*, 2017. Value, colour, shape and timing serve gameplay. Excerpts. `PARTIAL`
+24. Richard Williams, *The Animator's Survival Kit*. Standard text on timing, spacing and walks. `KNOWN`
+25. Steve Swink, *Game Feel*, 2008. Standard text on control and response. `KNOWN`

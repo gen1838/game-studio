@@ -1,0 +1,16 @@
+{
+  "start_coins": 40,
+  "cleared_run": { "coins": 20, "moths": 5, "repair_cost": 20 },
+  "failed_run": { "coins": 0, "moths": 2, "repair_cost": 50 },
+  "moth_values": [
+    { "coins": 10, "chance_percent": 70 },
+    { "coins": 20, "chance_percent": 20 },
+    { "coins": 50, "chance_percent": 10 }
+  ],
+  "shop": {
+    "net":   { "price": 120, "levels": 5, "extra_moths_per_cleared_run": 5 },
+    "charm": { "price": 200, "levels": 1, "extra_coins_per_cleared_run": 20 },
+    "lamp":  { "price": 240, "levels": 1, "extra_coins_per_cleared_run": 10 },
+    "paint": { "price": 50, "levels": 4 }
+  }
+}

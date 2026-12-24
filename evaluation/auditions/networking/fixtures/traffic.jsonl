@@ -1,0 +1,17 @@
+{"now":1000,"call":"connect","connId":"c1","token":"tok-ana"}
+{"now":1200,"call":"connect","connId":"c2","token":"tok-ben"}
+{"now":2000,"call":"message","connId":"c1","text":"{\"t\":\"input\",\"seq\":1,\"dx\":1,\"dy\":0}"}
+{"now":2050,"call":"message","connId":"c1","text":"{\"t\":\"input\",\"seq\":2,\"dx\":1,\"dy\":0}"}
+{"now":3000,"call":"message","connId":"c1","text":"{\"t\":\"buy\",\"reqId\":\"r1\",\"item\":\"rope\"}"}
+{"now":3400,"call":"message","connId":"c2","text":"{\"t\":\"buy\",\"reqId\":\"r1\",\"item\":\"lantern\"}"}
+{"now":5000,"call":"message","connId":"c1","text":"{\"t\":\"buy\",\"reqId\":\"r2\",\"item\":\"map\"}"}
+{"now":6900,"call":"connect","connId":"c3","token":"tok-ana"}
+{"now":6950,"call":"message","connId":"c3","text":"{\"t\":\"buy\",\"reqId\":\"r2\",\"item\":\"map\"}"}
+{"now":9000,"call":"message","connId":"c2","text":"{\"t\":\"buy\",\"reqId\":\"r2\",\"item\":\"lantern\"}"}
+{"now":12000,"call":"message","connId":"c3","text":"{\"t\":\"buy\",\"reqId\":\"r3\",\"item\":\"lantern\"}"}
+{"now":21000,"call":"disconnect","connId":"c1"}
+{"now":24000,"call":"message","connId":"c2","text":"{\"t\":\"buy\",\"reqId\":\"r3\",\"item\":\"rope\"}"}
+{"now":25000,"call":"disconnect","connId":"c2"}
+{"now":52000,"call":"message","connId":"c3","text":"{\"t\":\"input\",\"seq\":3,\"dx\":0,\"dy\":1}"}
+{"now":57000,"call":"connect","connId":"c4","token":"tok-ben"}
+{"now":57100,"call":"message","connId":"c4","text":"{\"t\":\"buy\",\"reqId\":\"r3\",\"item\":\"rope\"}"}

@@ -1,0 +1,10 @@
+path,size_kb,note
+index.html,14,starts js/main.js
+js/main.js,412,loads the images and the three sounds below as audio/hop.ogg audio/ready.ogg audio/fall.ogg
+css/style.css,18,
+img/rooms.png,2140,
+img/lantern.png,310,
+audio/hop.ogg,96,
+audio/Ready.ogg,88,
+audio/fall.ogg,104,
+music/theme.ogg,5230,

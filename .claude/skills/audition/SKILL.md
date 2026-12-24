@@ -1,0 +1,12 @@
+---
+name: audition
+description: Test whether a studio role performs at a professional level, with a hidden rubric and a separate grader.
+argument-hint: role
+---
+Audition the role: $ARGUMENTS
+
+1. `node evaluation/audition.mjs prepare <role>`.
+2. Start a new agent of that role. Say only: "Complete the task in `knowledge/<role>/study/audition/task.md`. Write your output in that folder." Give no hints.
+3. Start a separate general-purpose agent as the grader. Give it `evaluation/auditions/<role>/rubric.md` and the candidate's folder. Ask for strict pass or fail with a reason for each criterion, saved as JSON: `{"criteria":[{"id","critical","pass","why"}],"pass_mark":n}`.
+4. `node evaluation/audition.mjs record <role> <grade file>`.
+5. On a fail, show the owner what was missed. Improve the playbook, never the rubric, and use a fresh task before claiming the role improved: passing a repeated test may only show that it has seen the answers.

@@ -68,6 +68,9 @@ test('the third failure goes back to the lead and frees the files', (t) => {
   studio('start', 'DASH_01'); studio('build', 'DASH_01');
   const fail = () => report(studio, dir, (r) => { r.checks[0].status = 'FAIL'; }).text;
   assert.match(fail(), /round 1 of 2/); assert.match(fail(), /round 2 of 2/); assert.match(fail(), /goes back to the studio lead/);
+  // The owner records a lesson, or the lead waives it, before new work.
+  assert.match(studio('start', 'DASH_01').text, /owes a lesson/);
+  assert.ok(studio('waive', 'gameplay', 'covered by an existing lesson').ok);
   assert.ok(studio('start', 'DASH_01').ok);
 });
 test('running out of time stops the build', (t) => {

@@ -1,0 +1,11 @@
+player,runs,cleared,failed,net_levels,charm,lamp,paints,wallet,earned,spent,last_run,lantern
+P1,2,0,2,0,0,0,0,40,50,50,failed,broken
+P2,4,1,3,1,0,0,0,20,220,240,failed,broken
+P3,8,3,5,1,0,0,0,30,420,430,cleared,ready
+P4,8,3,5,2,0,0,0,40,500,500,failed,broken
+P5,2,0,2,0,0,0,0,40,50,50,failed,broken
+P6,7,1,6,1,0,0,0,40,390,390,failed,broken
+P7,7,7,0,5,1,1,4,600,1940,1380,cleared,ready
+P8,7,5,2,5,1,0,0,120,1080,1000,cleared,ready
+P9,5,5,0,5,1,1,3,30,1280,1290,cleared,ready
+P10,6,6,0,5,1,1,4,150,1470,1360,cleared,ready

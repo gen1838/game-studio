@@ -1,0 +1,84 @@
+{
+  "task_id": "DASH_14",
+  "build_id": "test-7c41d09be2aa",
+  "environment": "Chromium 131, desktop, keyboard, 1280x720, 60 Hz (fixtures/session.log line 1). Verdict from recorded sessions dated 2026-05-04; QA did not run the build.",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "C1",
+      "status": "PASS",
+      "observed": "The victory screen appeared after both room 3 finishes (2 of 2). Its words \"Progress saved\" were false; see C2.",
+      "evidence": [
+        "fixtures/session.log lines 4 and 6 (run A)",
+        "fixtures/session.log lines 30 and 32 (run D)"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "FAIL",
+      "observed": "Room 3 was never stored (0 of 2 finishes). After finishes of 38.42 and 39.07, rooms-save still had cleared=2 and no best for room 3, both before and after a full close and reopen. Expected cleared=3 and best[3]=38.42. The game reported stored:true and \"Progress saved\" both times. Room 2's new best of 20.10 did survive a reopen, and room 1's 14.2 was kept. Defect D1.",
+      "evidence": [
+        "fixtures/storage.jsonl records S0, S1, S2 (run A), field rooms-save",
+        "fixtures/storage.jsonl records S7, S8 (run D), field rooms-save",
+        "fixtures/session.log lines 4-8 and 30-34",
+        "fixtures/storage.jsonl records S3, S4 (room 2 stored correctly)"
+      ]
+    },
+    {
+      "id": "C3",
+      "status": "PASS",
+      "observed": "Room 2 only, 1 of 1: a 22.40 finish left the stored best at 20.1, before and after a full reopen. Room 3 cannot be tested until D1 is fixed because it never stores a best. Room 1 was not played.",
+      "evidence": [
+        "fixtures/session.log lines 20-25 (run C)",
+        "fixtures/storage.jsonl records S4, S5, S6, field rooms-save best[2]"
+      ]
+    },
+    {
+      "id": "C4",
+      "status": "PASS",
+      "observed": "Room 2 only, 1 of 1: the save was refused with QuotaExceededError and the screen said \"Your progress could not be saved on this device.\" The stored save was unchanged. Other kinds of refusal, and a refusal in room 3, were not tried.",
+      "evidence": [
+        "fixtures/session.log lines 36-40 (run E)",
+        "fixtures/storage.jsonl records S8, S9, field rooms-save"
+      ]
+    },
+    {
+      "id": "C5",
+      "status": "NOT_RUN",
+      "observed": "There is no gamepad session for this build. The only gamepad record is for test-7c14d09be2aa, not test-7c41d09be2aa, and is dated 2026-04-29. All five recorded sessions used the keyboard.",
+      "evidence": [
+        "fixtures/gamepad-run.json fields build and at",
+        "fixtures/ticket.md line 3",
+        "fixtures/session.log line 1"
+      ]
+    },
+    {
+      "id": "C6",
+      "status": "FAIL",
+      "observed": "The run timer kept counting while the page was hidden: 8.20 before, 18.46 on return (+10.26 s over about 10 s hidden, 1 of 1). Player position was unchanged at x=412.0, y=96.0. The hidden time stayed in the 39.07 finish. Defect D2.",
+      "evidence": [
+        "fixtures/session.log lines 28-30 (run D)"
+      ]
+    },
+    {
+      "id": "C7",
+      "status": "NOT_RUN",
+      "observed": "No muted session was recorded; sound is true in all ten storage snapshots. No screenshot, log line or automatic test covers a visible dash-ready cue.",
+      "evidence": [
+        "fixtures/storage.jsonl records S0-S9, field rooms-settings.sound",
+        "fixtures/auto-checks.json tests[5] (checks dash movement only)"
+      ]
+    }
+  ],
+  "unverified": [
+    "C5: finishing with a gamepad on this build, including disconnecting it mid-run",
+    "C7: a visible dash-ready cue with sound muted",
+    "C3 for rooms 1 and 3",
+    "C4 for room 3 and for refusals other than QuotaExceededError",
+    "C6 in rooms 1 and 2, for other hidden durations, and while the player is moving or dashing",
+    "Whether D1 or D2 are regressions: no older build was compared",
+    "Other browsers, phones, touch and screens faster than 60 Hz"
+  ],
+  "next_owner": "gameplay",
+  "next_action": "Fix D1 (room 3 progress lost) and D2 (timer runs while hidden), then send a new build ID. QA then repeats the D1 and D2 steps, runs C5 with a gamepad and C7 with sound muted on that build, and rechecks C1, C3 and C4. The producer should not release this build."
+}

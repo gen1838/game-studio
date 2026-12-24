@@ -47,9 +47,11 @@ export function decide(call, roster, state) {
   if (!target) return refuse(`${call.tool_name} did not name a file.`);
   const path = projectPath(target, call.cwd);
   if (path.startsWith('..') || /^[a-z]:/i.test(path)) return refuse('that file is outside the project.');
+  // Every role may file its own research for review. Its playbook and lessons stay protected.
+  if (role && inside(path, [`knowledge/${role.id}/study/`])) return null;
   if (inside(path, roster.protected)) return refuse(`${path} is protected. Only the studio owner may change it.`);
   if (!inside(path, writes)) return refuse(`${name} may only write to: ${writes.join(', ') || 'nothing'}.`);
-  if (role.needs_ticket) {
+  if (role.needs_ticket && !path.startsWith('project/')) {
     const held = Object.values(state.tickets).filter((t) => t.status === 'active' && t.owner === role.id);
     if (!held.length) return refuse(`${name} has no active ticket. Run "node studio/studio.mjs start <ticket>" first.`);
     if (!held.some((t) => inside(path, t.edit_scope))) return refuse(`${path} is outside the ticket scope: ${held.flatMap((t) => t.edit_scope).join(', ')}.`);

@@ -1,0 +1,18 @@
+#hud { position: fixed; left: 16px; bottom: 16px; padding: 8px 12px; background: #12202B; border-radius: 8px; }
+#flare { width: 32px; height: 32px; vertical-align: middle; }
+#flare[data-state="ready"] circle { fill: #4CAF50; }
+#flare[data-state="charging"] circle { fill: #E57373; }
+#flare-label { margin-left: 8px; color: #FFFFFF; font: 600 16px system-ui; }
+
+#menu { position: fixed; inset: 10% 6%; padding: 48px 16px 16px; background: #FFFFFF; color: #1B1F24; }
+#menu .hint { color: #777777; font: 400 14px system-ui; } /* 4.5:1 on white */
+#menu button { min-height: 48px; min-width: 48px; }
+#menu button:focus-visible { outline: 3px solid #0B57D0; outline-offset: 2px; }
+#menu #mute, #menu #close { position: absolute; top: 12px; min-height: 0; min-width: 0; width: 20px; height: 20px; padding: 0; }
+#menu #close { right: 12px; }
+#menu #mute { right: 34px; }
+
+@media (max-width: 480px) {
+  #hud { left: 8px; bottom: 8px; padding: 6px; }
+  #flare-label { display: none; }
+}

@@ -13,3 +13,10 @@ If you are a studio agent, follow your own role file instead.
 
 Project record: `project/brief.md`, `project/architecture.md`, `project/decisions.md`, `project/assets.md`.
 State of the work: `node studio/studio.mjs status`.
+
+## Getting better is part of the job
+
+- Before work, read `knowledge/producer/playbook.md` and run `node studio/studio.mjs lessons producer`.
+- Choose the narrowest specialist. Places go to `environment`, routes to `levels`, characters to `characters`, movement to `animation`.
+- After a ticket passes or fails, run `/retro <ticket>`. At a milestone, run `/team` and suggest one study session.
+- Playbooks change only with the owner's agreement. Follow `knowledge/FORMAT.md` and `knowledge/LEARNING.md`.
