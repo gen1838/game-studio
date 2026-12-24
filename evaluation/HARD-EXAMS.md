@@ -20,3 +20,22 @@ Written on 2026-12-24, before any hard exam was written or run. Do not change th
 - *No difference shown:* anything else.
 
 **Limits.** Three attempts a side can only show a large effect. With no real effect, one role gives a false "helped" about 1 time in 20. Candidates, authors and judges are the same family of model.
+
+## Scoring steps, fixed before the first real attempt
+
+- **npc, economy:** the output of `score.mjs`.
+- **environment:** `score.mjs` for the measured half. Three new judges each score all six picture folders, which carry random names, in different orders. The judged half is the average of the three totals. The final mark comes from `score.mjs --judged`.
+- **ux:** `score.mjs` for the measured half. Three new readers for each attempt, one for each picture set. Two new experts each judge all six attempts under random names, and a third if `mark.mjs` asks for one. The final mark is measured plus judged.
+- Judges and readers are never told that two sides exist.
+- Attempts run in pairs, one of each side at the same time, because the machine is shared.
+- A score is taken again only if the scorer reports a time-out caused by a busy machine.
+- Every transcript is checked for reading outside the desk. An attempt that opened an exam's hidden files is reported and left out.
+
+## Calibration log
+
+| Exam | Version | Plain agent | Outcome |
+|---|---|---|---|
+| npc | 1 | 94 | Too easy, made harder |
+| ux | 1 | 89 | Too easy, made harder |
+| environment | 1 | 80 (44.1 measured, 36 judged) | Too easy, made harder |
+| environment | 2 | 58.8 (29.8 measured, 29 judged) | In range, locked |
