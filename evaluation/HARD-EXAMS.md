@@ -118,7 +118,20 @@ Averages: 73.8 with notes, 69.0 without, a gap of 4.8. The rule asks for all thr
 | 94d1e7 | plain | 40.9 |
 | 0dab69 | notes | 36.5 |
 
-Averages: 54.2 with notes, 46.0 without, a gap of 8.2. The gap is large enough, but the lowest score of all is an attempt with notes, so the rule is not met. In four of the six designs the scorer's regular all-round player does worse than a one-trade player. This was checked: the brief tells candidates how those players buy tools, and two designs handled them well, so it is a weakness of the designs. In this exam the attempts with notes also took longer (46 minutes on average against 37) and used about a third more tokens.
+Averages: 54.2 with notes, 46.0 without, a gap of 8.2. The gap is large enough, but the lowest score of all is an attempt with notes, so the rule is not met. In four of the six designs the scorer's regular all-round player does worse than a one-trade player; see the correction below. In this exam the attempts with notes also took longer (46 minutes on average against 37) and used about a third more tokens.
+
+**Correction, made the same day.** This section first said that the weak all-round player was purely a fault of the designs. That was wrong. The scorer's players save their energy for a bigger job and leave with it unspent, and the brief never tells the candidates. It hit both sides alike, but some designs far harder than others. As a check, the six designs were scored again with players who use spare energy on the next best job:
+
+| Attempt | Side | Recorded score | With spare energy used |
+|---|---|---|---|
+| de14ba | notes | 68.7 | 67.9 |
+| b29ba8 | notes | 57.3 | 73.5 |
+| 0dab69 | notes | 36.5 | 70.8 |
+| a42f57 | plain | 54.9 | 74.7 |
+| ae010d | plain | 42.1 | 74.8 |
+| 94d1e7 | plain | 40.9 | 63.2 |
+
+The averages become 70.7 with notes and 70.9 without. The recorded scores and the verdict stand, because the scorer was fixed beforehand and both readings say "no difference shown". But the gap of 8.2 is not evidence for the notes. This exam must state the habit in its brief before it is used again.
 
 ### All four exams
 
@@ -127,9 +140,9 @@ Averages: 54.2 with notes, 46.0 without, a gap of 8.2. The gap is large enough, 
 | Environment | 66.8 | 64.5 | +2.3 | No difference shown |
 | Interface | 66.6 | 66.1 | +0.5 | No difference shown |
 | NPC | 73.8 | 69.0 | +4.8 | No difference shown |
-| Economy | 54.2 | 46.0 | +8.2 | No difference shown |
+| Economy | 54.2 | 46.0 | +8.2 (-0.2 in the check above) | No difference shown |
 
-**A look after the fact, not part of the rule.** All four gaps lean towards the notes, by 4.0 points on average. Shuffling the labels within each exam gives an average gap at least this large, in either direction, about 20% of the time. So a small benefit is possible, and chance explains the scores well enough. There is no sign of harm.
+**A look after the fact, not part of the rule.** With the corrected economy scores the gaps average 1.9 points towards the notes. Shuffling the labels within each exam gives an average gap at least this large, in either direction, about 35% of the time. That is no evidence of a benefit. (With the recorded economy scores the figures were 4.0 points and 20%.) There is no sign of harm either.
 
 **Mistakes that both sides made.** These are what the notes failed to prevent:
 - *Environment:* steam that looks like solid white blocks; a night scene that is only the day scene darkened.

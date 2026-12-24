@@ -29,9 +29,9 @@ Four harder exams followed the same day, each taken three times with a role's no
 | Environment | 66.8 | 64.5 | +2.3 |
 | Interface | 66.6 | 66.1 | +0.5 |
 | NPC | 73.8 | 69.0 | +4.8 |
-| Economy | 54.2 | 46.0 | +8.2 |
+| Economy | 54.2 | 46.0 | +8.2, or -0.2 once a hidden habit of the scorer's players is removed |
 
-- All four lean towards the notes, but gaps like these come up by chance about one time in five. A small benefit is possible. A large one is unlikely in these four roles.
+- With that correction the gaps average 1.9 points, well within chance. A large benefit is unlikely in these four roles.
 - The other 17 roles have not been tested this way.
 - Three attempts a side can only show a large effect, and candidates, authors and judges are the same family of model.
 - Method, every score and the mistakes both sides made: `HARD-EXAMS.md` and `hard-results/`.

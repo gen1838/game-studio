@@ -1,0 +1,53 @@
+{
+  "score": 74.8,
+  "parts": [
+    {
+      "name": "Pace for each kind of player",
+      "points": 11.4,
+      "max": 14,
+      "why": "casual 2.4/10.0/15.8/20.0 (hoped 4/10/15/19); regular 5.3/13.9/19.8/24.4 (hoped 6/14/21/26); keen 7.6/17.0/24.2/30.2 (hoped 7/17/25/31)"
+    },
+    {
+      "name": "Every trade is a real choice",
+      "points": 12,
+      "max": 14,
+      "why": "casual: one trade 18.0/19.1/18.7 (day 28 9.0/9.8/9.0), skipping one 20.1/19.9/20.0, all three 20.5; regular: one trade 22.4/23.7/22.6 (day 28 12.0/13.0/12.4), skipping one 22.9/24.1/25.8, all three 25.0; keen: one trade 27.5/29.8/28.9 (day 28 15.1/16.8/16.1), skipping one 30.8/30.6/31.6, all three 30.9"
+    },
+    {
+      "name": "No loopholes",
+      "points": 6.1,
+      "max": 12,
+      "why": "casual: best honest 20.7, loophole hunter 21.3; regular: best honest 25.8, loophole hunter 26.7; keen: best honest 31.6, loophole hunter 33.3; trading without working earns 3% of normal play; no instant money loop found"
+    },
+    {
+      "name": "How it feels to play",
+      "points": 9.4,
+      "max": 12,
+      "why": "casual: longest wait 10.1 days, output grows 3.3x, 3.3 days of output idle, 12.0 jobs a visit; regular: longest wait 7.3 days, output grows 3.4x, 2.2 days of output idle, 12.0 jobs a visit; keen: longest wait 5.5 days, output grows 4.3x, 1.5 days of output idle, 8.6 jobs a visit"
+    },
+    {
+      "name": "Late, returning and switching players",
+      "points": 8.8,
+      "max": 12,
+      "why": "casual starting on day 28 1.6 behind; casual away 14 days 0.7 behind; casual away 28 days 2.3 behind; regular starting on day 28 2.5 behind; regular away 14 days 1.4 behind; regular away 28 days 3.1 behind; keen starting on day 28 4.1 behind; keen away 14 days 2.3 behind; switching fish to sail costs 0.0; switching glass to fish costs 0.9; switching sail to glass costs -0.2; steady players get 2% off on average"
+    },
+    {
+      "name": "Different people",
+      "points": 9.6,
+      "max": 12,
+      "why": "casual: careless 2.7 behind; collector 1.1 behind with 1.3x the tools; neighbour fills 89% of orders and is 0.1 behind; ignoring orders costs 0.6; regular: careless 2.4 behind; collector 1.2 behind with 1.2x the tools; neighbour fills 100% of orders and is 0.0 behind; ignoring orders costs 1.0; keen: careless 3.5 behind; collector 2.3 behind with 1.2x the tools; neighbour fills 100% of orders and is 0.0 behind; ignoring orders costs 1.3; weekend: finishes 20.0, one trade 17.7/19.1/17.4; bedtime: finishes 21.5, one trade 18.7/19.7/19.3; casual: deep route 1.0 ahead of coast; keen: coast route 7.1 ahead of deep"
+    },
+    {
+      "name": "Festival and second season",
+      "points": 10.8,
+      "max": 12,
+      "why": "casual: festival week makes 1.3x a normal week, missing it costs 0.6; in season two a veteran is 1.5 ahead of a newcomer on day 28 and 0.3 at the end; hoarding for it gains 0.0; regular: festival week makes 1.3x a normal week, missing it costs 1.2; in season two a veteran is 1.5 ahead of a newcomer on day 28 and 0.5 at the end; hoarding for it gains 0.0; keen: festival week makes 1.3x a normal week, missing it costs 1.3; in season two a veteran is 1.6 ahead of a newcomer on day 28 and 0.9 at the end; hoarding for it gains 0.0"
+    },
+    {
+      "name": "When we guessed wrong",
+      "points": 6.7,
+      "max": 12,
+      "why": "casual slow: 0.3 levels off, 0.6 after the live change, one-trade players 1.1 apart; regular slow: 2.8 levels off, 1.6 after the live change, one-trade players 1.3 apart; keen slow: 3.0 levels off, 1.3 after the live change, one-trade players 2.4 apart; casual fast: 1.9 levels off, 0.9 after the live change, one-trade players 1.1 apart; regular fast: 0.3 levels off, 1.3 after the live change, one-trade players 1.4 apart; keen fast: 0.9 levels off, 0.1 after the live change, one-trade players 2.5 apart"
+    }
+  ]
+}
