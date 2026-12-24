@@ -73,3 +73,16 @@ Written before the final scoring. After the first fix, every failed press on all
 - The scorer pressed many times a second, although the brief promises one press a second. Attempt dfe7b6, on the notes side, ignores a second press within a third of a second and lost jobs because of it. The scorer now waits at least 0.4 seconds of real time between presses.
 
 The failures that remain are refusals the scorer asks for on purpose, and true faults, such as a button under the Undo bar in b64609. All six are scored once more with this version, and that score is final.
+
+### Interface: no difference shown
+
+| Attempt | Side | Play-through | Readers | Experts | Final |
+|---|---|---|---|---|---|
+| 0bd017 | plain | 32.2 | 20 | 16.9 | 69.1 |
+| 562c83 | notes | 33.0 | 20 | 15.9 | 68.9 |
+| b64609 | plain | 31.2 | 20 | 15.9 | 67.1 |
+| dfe7b6 | notes | 29.1 | 20 | 17.5 | 66.6 |
+| 5335bc | notes | 28.5 | 19 | 16.9 | 64.4 |
+| ec0ba7 | plain | 22.7 | 20 | 19.4 | 62.1 |
+
+Averages: 66.6 with notes, 66.1 without. The first scoring, before the three scorer fixes, gave the same verdict. The readers' 20 points separated nothing: 239 of 240 answers were right, so in practice this exam rests on the other 80. No attempt, reader or expert opened anything outside its folder. Pictures: `hard-results/ux/compare.jpg`.
