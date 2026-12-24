@@ -1,0 +1,9 @@
+{"at":"2026-12-24T08:21:26.568Z","action":"started","ticket":"DASH_01","base":"29a213ee06e2b7212d8e42cf99ad3bf3fcf9fe8d"}
+{"at":"2026-12-24T08:21:26.630Z","action":"started","ticket":"DASH_UI_01","base":"29a213ee06e2b7212d8e42cf99ad3bf3fcf9fe8d"}
+{"at":"2026-12-24T08:21:26.883Z","action":"built","ticket":"DASH_01","build":"test-787ee70a8961"}
+{"at":"2026-12-24T08:21:27.121Z","action":"built","ticket":"DASH_UI_01","build":"test-787ee70a8961"}
+{"at":"2026-12-24T08:22:03.665Z","action":"checked","build":"test-787ee70a8961","status":"PASS"}
+{"at":"2026-12-24T08:24:06.626Z","action":"verdict","ticket":"DASH_01","build":"test-787ee70a8961","overall":"BLOCKED","failed":[],"report":"tests/qa/reports/DASH_01-test-787ee70a8961.json"}
+{"at":"2026-12-24T08:24:06.670Z","action":"verdict","ticket":"DASH_UI_01","build":"test-787ee70a8961","overall":"BLOCKED","failed":[],"report":"tests/qa/reports/DASH_UI_01-test-787ee70a8961.json"}
+{"at":"2026-12-24T08:24:27.592Z","action":"stopped","ticket":"DASH_01","reason":"Late dash defect found, ticket revised to r3"}
+{"at":"2026-12-24T08:24:27.628Z","action":"stopped","ticket":"DASH_UI_01","reason":"Overlap found, ticket revised to r2"}

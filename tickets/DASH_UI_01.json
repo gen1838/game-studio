@@ -1,6 +1,6 @@
 {
   "task_id": "DASH_UI_01",
-  "revision": "r1",
+  "revision": "r2",
   "goal": "Show when the dash is ready without relying on sound or colour.",
   "owner": "ux",
   "reviewer": "qa",
@@ -58,6 +58,12 @@
       "given": "A standard gamepad",
       "when": "Start, dash, pause, resume and restart",
       "then": "Every step works without touching the keyboard."
+    },
+    {
+      "id": "U4",
+      "given": "A 640 by 360 screen, and a 360 by 640 screen at 200% text size",
+      "when": "Play, then pause",
+      "then": "The dash icon, its label, the Pause button and the menu never overlap."
     }
   ],
   "required_evidence": [

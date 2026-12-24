@@ -1,6 +1,6 @@
 {
   "task_id": "DASH_01",
-  "revision": "r2",
+  "revision": "r3",
   "goal": "Cross a gap with one dash and learn when the next dash is ready.",
   "owner": "gameplay",
   "reviewer": "qa",
@@ -83,6 +83,18 @@
       "given": "A finished room",
       "when": "Close the game and open it again",
       "then": "The best time is still there. An older save loads. An unreadable save is copied aside."
+    },
+    {
+      "id": "A10",
+      "given": "The player has just walked off the first ledge",
+      "when": "Press dash 1, 5 and 10 ticks after leaving it",
+      "then": "The dash starts from ledge height, crosses the gap and lands on the island. At 11 ticks the press is rejected and the charge is kept."
+    },
+    {
+      "id": "A11",
+      "given": "A gamepad button held down during play",
+      "when": "The window loses focus",
+      "then": "The game pauses and stays paused until a button is released and pressed again."
     }
   ],
   "required_evidence": [

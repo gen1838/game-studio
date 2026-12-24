@@ -8,3 +8,4 @@
 | D4 | Release review runs as a separate role with no write access to code | The technical lead would otherwise approve their own shared systems | Owner |
 | D5 | One agent file per role, grouped into five workers | Permissions differ by role, so they need separate files | Producer |
 | D6 | The dash has a short grace period of 10 ticks after leaving a ledge | A press that looks on time should not be lost | Designer |
+| D7 | Add A10, A11 and U4 after QA's first review | QA found a late dash that always failed and a held gamepad button that cancelled a pause. The first suite missed both | Producer |

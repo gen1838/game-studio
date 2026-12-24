@@ -220,10 +220,45 @@ check('A9', 'Progress survives a relaunch', async (page, game) => {
   return `best time ${time} s shown after relaunch, older save loads, unreadable save kept aside`;
 });
 
+check('A10', 'A slightly late dash still crosses', async (page) => {
+  await begin(page);
+  for (const [late, crosses] of [[1, true], [5, true], [10, true], [11, false]]) {
+    await page.keyboard.press('KeyR');
+    await page.evaluate((n) => { globalThis.__studio.events.length = 0; globalThis.__studio.dashAfterLedge = n; }, late);
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => globalThis.__studio.events.some((e) => ['landed', 'fell'].includes(e.type)), null, { polling: 5, timeout: 8000 });
+    await page.keyboard.up('ArrowRight');
+    const log = await events(page);
+    const landed = of(log, 'landed')[0]?.solid === 'island';
+    need(landed === crosses, `${late} ticks late: ${landed ? 'crossed' : 'fell'}, expected ${crosses ? 'to cross' : 'to fall'}`);
+    if (!crosses) need(of(log, 'dash_rejected').length === 1 && (await state(page)).dash.ready, 'the late press was not rejected with the charge kept');
+    if ((await state(page)).phase === 'fallen') await page.waitForTimeout(50);
+  }
+  return 'presses 1, 5 and 10 ticks after the ledge cross the gap, 11 ticks is rejected with the charge kept';
+});
+
+check('A11', 'Losing focus with a held gamepad button', async (page, game) => {
+  await game.ctx.addInitScript(() => {
+    globalThis.pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) };
+    navigator.getGamepads = () => [globalThis.pad];
+  });
+  await page.reload();
+  const button = (i, pressed) => page.evaluate(([b, v]) => { globalThis.pad.buttons[b].pressed = v; }, [i, pressed]);
+  await button(0, true); await untilPhase(page, 'playing'); await untilTick(page, 20);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.waitForTimeout(300);
+  need((await state(page)).phase === 'paused', 'the held button resumed the game by itself');
+  await button(0, false); await page.waitForTimeout(80); await button(0, true);
+  await untilPhase(page, 'playing');
+  await button(0, false); await page.waitForTimeout(80); await button(0, true); await page.waitForTimeout(80);
+  need(of(await events(page), 'dash_started').length === 1, 'the gamepad dash did not work after resuming');
+  return 'stays paused while held, a fresh press resumes, the next one dashes';
+});
+
 // Every check has its own browser and profile, so they can run side by side.
 const worker = async () => { while (queue.length) await runCheck(...queue.shift()); };
 await Promise.all(Array.from({ length: Math.max(1, Math.min(4, availableParallelism())) }, worker));
-checks.sort((a, b) => a.id.localeCompare(b.id));
+checks.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 const fails = checks.filter((c) => c.status !== 'PASS').length;
 writeFileSync(join(out, 'acceptance.json'), JSON.stringify({ build_id: buildId, environment: `Chromium via Playwright, ${process.platform}`, status: fails ? 'FAIL' : 'PASS', checks }, null, 2) + '\n');
 process.exit(fails ? 1 : 0);

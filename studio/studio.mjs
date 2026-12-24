@@ -102,14 +102,15 @@ const commands = {
     const run = current(id), t = json(ticketFile(id));
     const minutes = (Date.now() - Date.parse(run.started_at)) / 60000;
     if (minutes > t.budget.minutes) escalate(id, `${minutes.toFixed(0)} minutes used of ${t.budget.minutes}`);
-    // Work by roles that never touch the product, plus files reserved by an active ticket.
-    const allowed = ['project/', 'tickets/', 'tests/qa/', 'release/', 'evidence/', 'builds/', 'studio/state/', ...active().flatMap(([, a]) => a.edit_scope)];
-    const stray = changedSince(run.base).filter((p) => !inside(p, allowed));
+    // Product files and the checks that judge them may only change under an active ticket.
+    const guarded = ['game/', 'tests/acceptance/', 'tests/lib.mjs', 'tests/developer/'];
+    const reserved = active().flatMap(([, a]) => a.edit_scope);
+    const stray = changedSince(run.base).filter((p) => inside(p, guarded) && !inside(p, reserved));
     if (stray.length) stop('Changed outside every reserved scope: ' + stray.join(', '));
     node(['--test', '--test-reporter=dot', ...readdirSync('tests/developer').filter((f) => f.endsWith('.test.mjs')).map((f) => 'tests/developer/' + f)]);
     const tmp = 'builds/next.html';
     const build = execFileSync(process.execPath, ['game/build.mjs', 'test', tmp], { encoding: 'utf8' }).trim();
-    save(`builds/${build}/manifest.json`, { build_id: build, ticket: id, ticket_revision: t.revision, base: run.base, head: git('rev-parse', 'HEAD'), changed_files: changedSince(run.base).filter((p) => inside(p, run.edit_scope)), node: process.version, built_at: new Date().toISOString() });
+    save(`builds/${build}/manifest.json`, { build_id: build, tickets: Object.fromEntries(active().filter(([k, a]) => k === id || a.builds.includes(build)).map(([k, a]) => [k, a.revision])), base: run.base, head: git('rev-parse', 'HEAD'), changed_files: changedSince(run.base).filter((p) => inside(p, run.edit_scope)), node: process.version, built_at: new Date().toISOString() });
     writeFileSync(`builds/${build}/index.html`, readFileSync(tmp));
     rmSync(tmp);
     if (!run.builds.includes(build)) run.builds.push(build);

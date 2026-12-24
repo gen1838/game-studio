@@ -17,6 +17,11 @@ export function installTestHook(sim, rules, buildId) {
   };
   return {
     beforeTick() {
+      // Presses the real dash key a set number of ticks after walking off a ledge.
+      if (globalThis.__studio.dashAfterLedge && sim.player.airTicks === globalThis.__studio.dashAfterLedge) {
+        globalThis.__studio.dashAfterLedge = 0;
+        for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { code: 'Space', bubbles: true, cancelable: true }));
+      }
       const next = sim.tick + 1;
       for (let i = planned.length - 1; i >= 0; i--) {
         if (planned[i].tick !== next) continue;

@@ -1,0 +1,40 @@
+{
+  "tickets": {
+    "DASH_01": {
+      "status": "stopped",
+      "revision": "r2",
+      "owner": "gameplay",
+      "reviewer": "qa",
+      "edit_scope": [
+        "game/src/player/",
+        "game/src/world/",
+        "game/src/shell/",
+        "tests/developer/"
+      ],
+      "base": "29a213ee06e2b7212d8e42cf99ad3bf3fcf9fe8d",
+      "started_at": "2026-12-24T08:21:26.568Z",
+      "repairs": 0,
+      "builds": [
+        "test-787ee70a8961"
+      ]
+    },
+    "DASH_UI_01": {
+      "status": "stopped",
+      "revision": "r1",
+      "owner": "ux",
+      "reviewer": "qa",
+      "edit_scope": [
+        "game/src/ui/",
+        "game/src/audio/",
+        "game/index.html",
+        "game/style.css"
+      ],
+      "base": "29a213ee06e2b7212d8e42cf99ad3bf3fcf9fe8d",
+      "started_at": "2026-12-24T08:21:26.629Z",
+      "repairs": 0,
+      "builds": [
+        "test-787ee70a8961"
+      ]
+    }
+  }
+}
