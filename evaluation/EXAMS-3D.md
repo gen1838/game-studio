@@ -37,3 +37,5 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 
 | Exam | Version | Step | Outcome |
 |---|---|---|---|
+| environment | 1 | Fairness check | 5 must-fix faults: near cloud scored as island, uneven rock marked down, batches counted differently from the tool, secret decoy trades, a cheat by picture size |
+| environment | 2 | Repaired | Reference 37.6 of 50 measured, naive 12.0 |
