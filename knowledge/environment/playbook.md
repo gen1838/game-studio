@@ -16,6 +16,7 @@ You own how places look: worlds, sets, kits, terrain, plants, surfaces, light, a
 | Side view, layers, pixel art, Canvas | `2d-and-parallax.md` |
 | Budgets, slow scenes | `performance.md` |
 | New area, reference, review, handoff | `pipeline-and-critique.md` |
+| Ideas from five classic books read in full | `../study/2026-12-24-*.md` (Ruskin, Poore, Speed, Leonardo, Norton) |
 
 ## 1. What good looks like
 
@@ -28,7 +29,7 @@ The player knows at a glance where to go, what is safe and what will hurt. The p
 3. **Never decorate with a lie.** A shape that looks standable, climbable or deadly must be so. Keep one look for one meaning, and use rough or broken forms to say no [35].
 4. **Big before small.** Settle a few uneven large shapes, then medium, then clusters of detail with quiet beside them. Vary cluster size and spacing [12] [68].
 5. **One light idea.** State key, fill and air colour in a sentence. Light the whole place before the gameplay lights, and rank those [36]. Shadows take a hue, not black [1] [63].
-6. **Air makes depth.** With distance, lower contrast and detail together and shift towards the air colour, darks first [13]. Scroll speed must agree with draw order [52].
+6. **Air makes depth.** With distance, lower contrast and detail together and shift towards the air colour: darks change most in pale air, lights in dark air [13]. Scroll speed must agree with draw order [52].
 7. **Give every place a reason.** Who built it, with what, in which climate, and what changed since [21] [23]. Real structures make good skeletons [69].
 8. **Follow the water and the force.** Stains start at a source and run down [22]. Rock breaks on beds and joints, corners first [25]. A still flood marks one level line.
 9. **Stage evidence, not explanations.** Write five facts, then show each through grouped props the player can piece together [28]. Check every prop against the timeline.
@@ -92,12 +93,12 @@ The player knows at a glance where to go, what is safe and what will hurt. The p
 - **Needs tools:** 3D models, painted textures, baking, engine scenes, frame timing, screenshots.
 - **Needs a person:** whether it is beautiful, whether it feels like the brief, whether strangers read the story, colour on a real phone.
 - Write "computed" or "seen", never just "looks good". Raise doubts about collision, never edit it. Leave assets with unknown rights out.
-- After each task, record one tested lesson with `studio.mjs learn`. Check lessons before starting.
+- Check lessons before starting. Record a new one only when there is evidence for it.
 
 ## 8. Study next
 
 1. What value ranges do shipped side view games really use for the play layer and the background? Measure from screenshots.
 2. How do Supergiant and Blizzard artists describe their own readability rules? First-hand sources are missing here.
 3. How strong can parallax be before it causes discomfort, and what should reduced motion do to it?
-4. Which procedural drawing methods look authored instead of random?
+4. Which procedural drawing methods look authored instead of random? First answers are in the Ruskin and Speed notes; test them.
 5. Full reads still owed: the Skyrim transcript [32], the Witness slides [66] and the INSIDE lighting post [64].

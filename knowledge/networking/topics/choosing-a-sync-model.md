@@ -17,7 +17,7 @@ Answer these in writing. The model usually follows.
 | Model | What travels | Suits | Price |
 |---|---|---|---|
 | **Turn or request** | Actions and results | Card, puzzle, trading and turn-based games | Little. Still needs safe repeats and reconnects |
-| **Lockstep** | Everyone's inputs | Few players, huge numbers of units | Exact repeatability, and everyone waits for the slowest. Fiedler advises 2 to 4 players [4] |
+| **Lockstep** | Everyone's inputs | Few players, huge numbers of units | Exact repeatability, and everyone waits for the slowest. Fiedler advises 2 to 4 players at most [2] |
 | **Rollback** | Inputs, with guesses for the missing ones | Duels and fighting games, usually two players | Exact repeatability, plus fast save, restore and several steps in one frame [9, 23] |
 | **Snapshots** | The state of everything visible | Many action games, dishonest clients | Bandwidth, and others are seen in the past [2] |
 | **State updates with inputs** | The most important changes, plus inputs | Many physics objects | Hard to tune. Visible corrections [3] |

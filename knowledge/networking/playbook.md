@@ -10,7 +10,7 @@ Players feel that they act at once, and everyone agrees on what happened. The se
 
 1. **The server owns the result.** Clients send intent: this input, this purchase. The server checks and decides. For each feature ask whether the server must be able to correct it; if so, it owns it. [1, 11]
 2. **Choose the synchronisation model from the game, first.** Player count, pace, physics and what cheating would ruin decide it. Changing it later touches everything. See `topics/choosing-a-sync-model.md`. [2, 4, 24]
-3. **Predict yourself, draw others slightly in the past.** Run the same step function on client and server for your own player. When a server state arrives, rewind to it and replay the inputs it has not seen. Correct the state at once and smooth only the picture. [1, 3, 8]
+3. **Predict yourself, draw others slightly in the past.** Run the same step function on client and server for your own player. When a server state arrives, rewind to it and replay the inputs it has not seen. Correct the state at once and smooth only the picture. [1, 3, 8, 21]
 4. **Set the drawing delay from the send rate.** Fiedler used three send intervals plus jitter, to survive two lost packets in a row: about 350 ms at 10 packets a second, 150 at 30. Send more often to lower it. [2]
 5. **Treat every message as hostile.** Check size, type, range, sender and rate before use. Clamping is not enough, since a missing or wrong value can turn into "not a number" and spread. Limit speed and actions by server time, not by messages received. [10, 12]
 6. **Make every action safe to repeat.** Clients retry when an answer is lost. Give each action an id made once per click. Store the result under player and id, together with the change itself, and send the same result again. A new id for each retry defeats this. [19, 20]
@@ -23,14 +23,14 @@ Players feel that they act at once, and everyone agrees on what happened. The se
 
 ## 3. Workflow
 
-1. **Ask whether multiplayer is needed.** Output: the experience it adds, player count, session length, monthly server cost. Move on with the owner's yes.
+1. **Ask whether multiplayer is needed.** Output: the experience it adds, player count, session length, monthly server cost. [18] Move on with the owner's yes.
 2. **Classify the mechanics.** For each: who decides, how fast it must feel, what a cheat gains. Output: an authority table.
 3. **Pick the model and transport.** Output: a decision record with the rejected option and the bandwidth estimate.
-4. **Prototype two clients with bad network simulation on.** Output: the core action at 150 ms and 2% loss. Move on when it is still playable. The studio handbook asks for networking in the first prototype.
+4. **Prototype two clients with bad network simulation on.** Output: the core action at 150 ms and 2% loss. [6, 16] Move on when it is still playable. The studio handbook asks for networking in the first prototype.
 5. **Write the protocol.** Messages, fields, units, limits, ids, errors, version. Replay a recorded session by hand to find gaps. Output: a contract that both sides can test.
 6. **Build the server logic without sockets.** Pass in messages and time. Output: a room that runs a recorded session in a test.
 7. **Attack it.** Duplicates, reordering, silence, floods, wrong types, two sockets for one player. Output: results with coins, items and seats counted before and after.
-8. **Add storage.** One transaction for the check and the change, a ledger of changes, a tested restore. Output: schema, migration, rollback plan.
+8. **Add storage.** One transaction for the check and the change, a ledger of changes, a tested restore. [25] Output: schema, migration, rollback plan.
 9. **Load test and observe.** Output: tick time at full rooms, bandwidth, reconnect success, correction rate.
 10. **Hand off.** Output: revision, results, limits, and a runbook for stopping, draining and restoring.
 

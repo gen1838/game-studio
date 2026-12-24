@@ -31,7 +31,8 @@ Three changes cause most damage:
    - **Older:** migrate one version at a time, with a pure function for each step, then check the result.
    - **Current:** check ranges and use it.
    - **Newer:** this is good data from a later build. Do not migrate, trim or replace it. Ask the player to update, or play without saving.
-6. Return the save with a status. The interface needs to say something different for "new", "migrated", "damaged" and "newer".
+6. Restore owners before the things that refer to them, or links between saved objects break. [11]
+7. Return the save with a status. The interface needs to say something different for "new", "migrated", "damaged" and "newer".
 
 A migration should be repeatable: loading twice gives the same answer. Factorio's team treats save and load in a stricter way, as steps that must cause no observable change in the simulation. [17]
 

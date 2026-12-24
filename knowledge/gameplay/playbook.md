@@ -17,7 +17,7 @@ The player presses, and the game does what they meant, every time, on every mach
 7. **Accept first, celebrate second.** Publish an event when the rule accepts the action; art, sound and interface react to it. A refused press may give a quiet "not yet", never the success effect. Collect events after every step, not once per frame. [5]
 8. **Restart by building a new state.** Resetting fields one by one always misses one. Make one function that creates the starting state, and use it for first start and restart. The physical key is not part of the run: remember if it is still held.
 9. **Design interruption, not just action.** For each action, write what happens on pause, lost focus, death, a cutscene, a lost gamepad and the opposite input. Notice key releases even while paused.
-10. **Collide so fast things cannot pass through.** Compare the largest move per tick with the thinnest collider. If the move is larger, sweep, split the step or thicken the wall. [7, 19]
+10. **Collide so fast things cannot pass through.** Compare the largest move per tick with the thinnest collider. If the move is larger, sweep, split the step or thicken the wall. [7, 8, 19]
 11. **Tune from what the designer can see.** Ask for jump height and time to the top, then derive: gravity = 2h / t², launch speed = 2h / t. Check the result in the real step, because common integration falls short. [15]
 12. **Smooth the picture, not the rules.** Draw between the last two states so movement looks even at any refresh rate. Reset the previous state after a teleport or restart, or the player streaks across the screen. [1, 6]
 13. **Test rules by machine, feel by hand.** Machines check limits, sequences and frame rates. Only play tells you if it is good. [2, 17]

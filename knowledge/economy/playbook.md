@@ -60,7 +60,7 @@ A strong economy designer can say where every coin comes from, where it goes and
 - **Balanced flows or generous flows.** Roblox aims for sources close to sinks [2]; Cook favours sinks somewhat larger than sources [17]. *Choose:* near balance for lasting or shared economies. A short single-player game may run a surplus if it ends before coins lose meaning.
 - **Capped or endless sinks.** One-off purchases are satisfying but run out and demand more content [17]. Endless sinks last but can feel like tax. *Choose:* one-off for games with an ending; repeatable for games without one.
 - **Pure chance or controlled chance.** Independent rolls are simple and honest; shuffle bags smooth streaks [11] but change what the stated odds mean. *Choose:* smoothing when a streak would stop progress, and say so.
-- **Model or market.** Pecorella notes that idle game maths gives only a rough feel of play [18]. *Choose:* model to reject bad options, play to choose between good ones.
+- **Model or market.** A formula shows the shape of growth but not how it feels to play (studio view). *Choose:* model to reject bad options, play to choose between good ones.
 
 ## 7. Working as an agent
 

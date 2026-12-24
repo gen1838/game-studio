@@ -17,7 +17,7 @@ Numbers match `playbook.md`. READ means the page, document or source file was op
 13. **Maddy Thorson, "Celeste & Forgiveness".** https://maddymakesgames.com/articles/celeste_and_forgiveness/ The designer's list of hidden help for the player. `PARTIAL` (summaries)
 14. **Maddy Thorson, "Celeste and TowerFall Physics".** https://maddymakesgames.com/articles/celeste_and_towerfall_physics/ Whole-pixel movement with actors and solids. `PARTIAL` (summaries)
 15. **Kyle Pittman, "Math for Game Programmers: Building a Better Jump", GDC 2016.** https://www.gdcvault.com/play/1023148 Build a jump from height and time instead of raw gravity. `PARTIAL` (abstract and summaries)
-16. **Steve Swink, *Game Feel*, 2008.** Real-time control, response time and polish as one subject. `PARTIAL` (excerpts and reviews)
+16. **Steve Swink, *Game Feel*, 2008.** Background reading: real-time control, response time and polish as one subject. `PARTIAL` (excerpts and reviews)
 17. **Robert Masella, Rare, "Automated Testing of Gameplay Features in Sea of Thieves", GDC 2019.** https://www.gdcvault.com/play/1026366 Large-scale automated testing of gameplay rules. `PARTIAL` (abstract and summaries)
 18. **Jared Cone, Psyonix, "It IS Rocket Science! The Physics of Rocket League Detailed", GDC 2018.** https://www.gdcvault.com/play/1024972 A fixed 120 Hz physics step in a shipped action game. `PARTIAL` (summaries)
 19. **Christer Ericson, *Real-Time Collision Detection*, 2004.** Standard reference for swept tests and collision geometry. `KNOWN`

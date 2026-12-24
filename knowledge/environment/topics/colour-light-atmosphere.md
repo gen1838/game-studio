@@ -6,7 +6,7 @@ Open this when choosing a palette, setting a time of day, lighting a scene, or u
 
 Write a single sentence before touching a palette: where the main light comes from, what colour it is, and what the shadows are filled with. "Low sun from the left, warm; shadows filled by a clear blue sky." Everything else follows. Most scenes that look wrong have two suns, or shadows with no source of fill.
 
-A small light in a large dark is the most brilliant thing you can paint, says Poore [2]. The reverse also works. Pick which one the scene is, and commit.
+A small light in a large dark looks brighter than a large light with a little dark, says Poore [2]. His strongest device is a series of gradations that brings the lightest light against the deepest dark. The reverse also works. Pick which one the scene is, and commit.
 
 Alton's book argues that light in film exists for mood as well as visibility [15]. Block gives the control: more contrast between parts gives intensity, more similarity gives calm [7]. So plan contrast over the whole game, not one screen. If the first room is at full intensity there is nowhere to go.
 
@@ -16,12 +16,12 @@ Carlson's theory of angles gives a sound starting order for daylight landscape [
 
 ## Palette
 
-- **Choose values before hues.** Four flat tones are enough for the first pass. Loomis taught picture planning in simple tones [4].
+- **Choose values before hues.** Four flat tones are enough for the first pass. Loomis taught picture planning in simple tones [4]. Then trade variety against contrast: scenery close in value can hold many shapes and strong hues, while a wide value range needs a few simple masses [3].
 - **Judge colours in place.** Albers showed that a colour changes with its neighbours [10]. Put the swatch in the scene before arguing about it.
 - **Give each area a colour identity.** One dominant family, one support, one small accent. A 60/30/10 split is a common rule of thumb.
 - **Reserve one accent for gameplay.** If the goal is lime, no plant is lime.
 - **Shift, do not dirty.** Ruskin advises moving all the colours by the same step when the light changes, and darkening towards a deeper hue instead of grey or black [1]. Valve's shadows go cool, not black [63].
-- When a palette feels flat, run through Itten's contrasts [9]: hue, light and dark, warm and cool, complementary, simultaneous, saturation, area. Usually one of these is missing altogether.
+- When a palette feels flat, first check that large natural areas shift in both lightness and purity across their width [1]. Then run through Itten's contrasts [9]: hue, light and dark, warm and cool, complementary, simultaneous, saturation, area. Usually one of these is missing altogether.
 
 ## Depth through air
 
@@ -30,8 +30,8 @@ Leonardo's notes hold up [13]. With distance, things turn bluer, softer and lowe
 Build it like this:
 
 1. Take each layer's local colours.
-2. Mix every one towards the air colour at the horizon. Near layers around 0 to 15 percent, far ones 60 to 90. Rule of thumb.
-3. Mix the darks more than the lights.
+2. Give each layer a distance `d` (play layer 1, scroll factor `1/d`). Mix all its colours towards the air colour by the same `1 - exp(-k(d - 1))`, with `k` set so that the farthest lands at 60 to 90 percent.
+3. Do not mix darks extra. In pale air they already move most; in dark air the lights do.
 4. Reduce the range of values and the amount of detail at the same rate as the size. Speed notes that mist simplifies tone [3]; a pale far hill with crisp leaves breaks the illusion.
 5. Paint each layer paler at its foot if there is mist.
 

@@ -44,7 +44,7 @@ The player always has a reason to act and something they can do next. Choices ar
 | Honest choices | The choice text predicts the kind of result. No choice kills or closes a path without warning |
 | Hints are true | Every instruction matches current rules and controls |
 | Choice count | About three to five at once. Rule of thumb [18] |
-| Lines | One idea each; fits the box at 200% text; about 40 characters a subtitle line [22] |
+| Lines | One idea each; fits the box at 200% text; at most 38 characters a subtitle line [22] |
 | Coverage | Share of lines seen in random runs, with unseen lines explained [10] |
 
 Checking the *pair* of node and state matters. A drawing of the graph can look connected while the flags make a node impossible. Method: `topics/state-and-testing.md`.

@@ -24,7 +24,7 @@ How to test it:
 - Convert the mock-up to greyscale. Rank 1 and 2 must still separate.
 - Compute the contrast ratio between each gameplay colour and the colour touching it. Use 3:1 as a floor. This is borrowed from web accessibility rules for graphics needed for understanding [37], not a game standard, but it is easy to measure and gives an argument an end.
 - Test against the worst background the object can cross, not the average one.
-- If the palette cannot move, add a light or dark edge line. Only the colour that touches the background counts.
+- If the palette cannot move, add a light or dark edge line. Or give the object both a white and a black part, and keep what passes behind it between `#5a5a5a` and `#949494` in brightness. Only the colour that touches the background counts.
 
 Contrast ratio is `(L1 + 0.05) / (L2 + 0.05)`, lighter over darker, where `L = 0.2126 R + 0.7152 G + 0.0722 B` on linear values. Convert each sRGB channel first; averaging raw hex values gives a wrong answer.
 
@@ -39,9 +39,9 @@ Ruskin's list from 1857 still works as a checklist [1].
 - **Interchange.** Let a dark shape cross into light and turn light against dark. A trunk that is dark on sky and pale on hillside stays visible all the way down.
 - **Breadth.** Keep light with light and dark with dark. Scattered patches kill a scene.
 
-Poore adds the route through the picture [2]: give the eye a way in, a path that bends, one main stop, and avoid a barrier running straight across the foreground. Two exits of equal pull is a fault.
+Poore adds entry and exit [2]: keep the foreground unbarred, give one main stop, and avoid two exits of equal pull. Eye tracking gives his planned eye path only mixed support, so rely on ranked focal points and test the route with players.
 
-Speed's advice on edges needs care [3]. He notes that painters often put their sharpest accents on minor things. That suits a canvas. In a game, spend sharp edges on gameplay first.
+Speed's advice on edges needs care [3]. He notes that painters often put their sharpest accents on minor things. That suits a canvas. In a game, spend sharp edges on gameplay first. In scenery, vary them: let an outline melt into its neighbour in some places and firm up in others.
 
 ## Big, medium, small
 

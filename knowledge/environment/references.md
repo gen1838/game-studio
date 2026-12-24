@@ -1,18 +1,18 @@
 # References: environment artist
 
-Seventy sources, grouped by subject and numbered to match the playbook and topic files. Labels follow `knowledge/FORMAT.md`.
+Seventy-one sources, grouped by subject and numbered to match the playbook and topic files. Labels follow `knowledge/FORMAT.md`.
 
 - `READ`: the page or named section was opened and read.
 - `PARTIAL`: only a chapter, excerpt, abstract, contents page, review or talk summary was read. The note says which.
 - `KNOWN`: cited from general knowledge, not opened.
 
-No role can have read every book in this field, and this one has not. Most talks and articles below are `PARTIAL` because their sites could not be opened from the research session; only search extracts were seen. Check the original before leaning on a detail.
+No role can have read every book in this field, and this one has not. Five classic books were read in full (1, 2, 3, 25 and 71), because they are out of copyright. Modern books still in copyright were not. Most talks and articles below are `PARTIAL` because their sites could not be opened from the research session; only search extracts were seen. Check the original before leaning on a detail.
 
 ## Composition, value and colour
 
-1. John Ruskin, *The Elements of Drawing*, 1857. [Project Gutenberg 30325](https://www.gutenberg.org/ebooks/30325). Laws of composition: one principal feature, repetition, continuity, contrast, interchange of light and dark, breadth. `PARTIAL` (most of Letter III read in the original)
-2. Henry Rankin Poore, *Pictorial Composition and the Critical Judgment of Pictures*, 1903. [Project Gutenberg 26638](https://www.gutenberg.org/ebooks/26638). How the eye enters, travels and leaves a picture; a working checklist for judging one. `PARTIAL` (chapters on entrance, light and shade, and criticism read)
-3. Harold Speed, *The Practice and Science of Drawing*, 1913. [Project Gutenberg 14264](https://www.gutenberg.org/ebooks/14264). Tone values and edge variety. `PARTIAL` (those chapters read)
+1. John Ruskin, *The Elements of Drawing*, 1857. [Project Gutenberg 30325](https://www.gutenberg.org/ebooks/30325). Laws of composition: one principal feature, repetition, continuity, contrast, interchange of light and dark, breadth. `READ` (whole text, 24 December 2026; the plates are missing from the text file). Notes in `study/2026-12-24-ruskin.md`
+2. Henry Rankin Poore, *Pictorial Composition and the Critical Judgment of Pictures*, 1903. [Project Gutenberg 26638](https://www.gutenberg.org/ebooks/26638). How the eye enters, travels and leaves a picture; a working checklist for judging one. `READ` (whole text, 24 December 2026; the plates are missing from the text file). Notes in `study/2026-12-24-poore.md`
+3. Harold Speed, *The Practice and Science of Drawing*, 1913. [Project Gutenberg 14264](https://www.gutenberg.org/ebooks/14264). Tone values and edge variety. `READ` (whole text, 24 December 2026; the plates are missing from the text file). Notes in `study/2026-12-24-speed.md`
 4. Andrew Loomis, *Creative Illustration*, 1947. Planning a picture in a few flat tones before detail. `KNOWN`
 5. John F. Carlson, *Carlson's Guide to Landscape Painting*, first issued 1929 under another title. The theory of angles: sky lightest, then ground, slopes, uprights. `PARTIAL` (several teachers' summaries)
 6. Marcos Mateu-Mestre, *Framed Ink*, 2010. [Publisher](https://designstudiopress.com/products/framed-ink). Composing shots so that light and shape serve the story. `PARTIAL` (publisher page and reviews)
@@ -35,7 +35,7 @@ No role can have read every book in this field, and this one has not. Most talks
 17. Christopher Alexander, Sara Ishikawa, Murray Silverstein and others, *A Pattern Language*, 1977. 253 linked patterns from region down to window seat; good for plausible lived-in layouts. `PARTIAL` (reviews and a [user's guide](https://www.gsd.harvard.edu/?p=2449690))
 18. Kevin Lynch, *The Image of the City*, 1960. Paths, edges, districts, nodes and landmarks: how people hold a place in mind. `PARTIAL` (summaries)
 19. Jay Appleton, *The Experience of Landscape*, 1975. Prospect, refuge and hazard. `PARTIAL` (abstracts and summaries)
-20. Annemarie Dosen and Michael Ostwald, conference paper on evidence for prospect and refuge, 2015. [PDF](https://archscience.org/wp-content/uploads/2015/12/017_Dosen_Ostwald_ASA2015.pdf). In one group of seven studies, six supported prospect and five refuge, so treat the idea as useful, not proven. `PARTIAL` (extract)
+20. Annemarie Dosen and Michael Ostwald, *Measuring the Impact of Openness, Enclosure, Mystery and Complexity: A Meta-analysis of the Results*, 2015. [PDF](https://archscience.org/wp-content/uploads/2015/12/017_Dosen_Ostwald_ASA2015.pdf). In one group of seven studies, six supported prospect and five refuge, so treat the idea as useful, not proven. `PARTIAL` (extract)
 21. Stewart Brand, *How Buildings Learn*, 1994. Site, structure, skin, services, space plan and stuff change at different speeds. `PARTIAL` (summaries)
 22. Mohsen Mostafavi and David Leatherbarrow, *On Weathering: The Life of Buildings in Time*, 1993. [MIT Press](https://mitpress.mit.edu/9780262631440/on-weathering/). Details of a building steer water and so its stains. `PARTIAL` (publisher page and reviews)
 23. Vitruvius, *The Ten Books on Architecture*, tr. Morris Hicky Morgan, 1914. [Project Gutenberg 20239](https://www.gutenberg.org/ebooks/20239). Climate should shape a house. The racial theory in the same chapter is worthless. `PARTIAL` (Book VI, chapter 1 read)
@@ -43,7 +43,7 @@ No role can have read every book in this field, and this one has not. Most talks
 
 ## Geology, botany and weathering
 
-25. William Harmon Norton, *The Elements of Geology*, 1905. [Project Gutenberg 4204](https://www.gutenberg.org/ebooks/4204). How each rock breaks, rounds, stains and piles up. Old, but this descriptive part still holds. `PARTIAL` (chapter on weathering read)
+25. William Harmon Norton, *The Elements of Geology*, 1905. [Project Gutenberg 4204](https://www.gutenberg.org/ebooks/4204). How each rock breaks, rounds, stains and piles up. Old, but this descriptive part still holds. `READ` (whole text, 24 December 2026; the plates are missing from the text file). Notes in `study/2026-12-24-geology.md`
 26. Francis Hallé, Roelof Oldeman and Barry Tomlinson, *Tropical Trees and Forests*, 1978. Classifies trees by growth plan instead of leaf. `KNOWN`
 
 ## Environmental storytelling and theme parks
@@ -59,7 +59,7 @@ No role can have read every book in this field, and this one has not. Most talks
 32. Joel Burgess and Nathan Purkeypile, *Skyrim's Modular Approach to Level Design*, GDC 2013. [Transcript](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html), [article](https://www.gamedeveloper.com/design/skyrim-s-modular-approach-to-level-design). Footprints, kits, art fatigue, small team at large scale. `PARTIAL` (extracts)
 33. Joel Burgess and Nathan Purkeypile, *Fallout 4's Modular Level Design*, GDC 2016. [GDC Vault](https://www.gdcvault.com/play/1023202). Passes and dependencies between art and design. `PARTIAL` (abstract and notes)
 34. Robert Yang and contributors, *The Level Design Book*, ongoing. [Environment art](https://book.leveldesignbook.com/process/env-art), [blockout](https://book.leveldesignbook.com/process/blockout). Set dress in clusters; all environment art affects readability; sceptical of leading lines. `PARTIAL` (extracts)
-35. David Shaver, *Invisible Intuition: Blockmesh and Lighting Tips to Guide Players*, GDC 2018. [Slides](http://davidshaver.net/DShaver_Invisible_Intuition_GDC2018.pdf). Affordance, and denying it. `PARTIAL` (extracts)
+35. David Shaver, *Invisible Intuition: Blockmesh and Lighting Tips to Guide Players and Set the Mood*, GDC 2018. [Slides](http://davidshaver.net/DShaver_Invisible_Intuition_GDC2018.pdf). Affordance, and denying it. `PARTIAL` (extracts)
 36. Robert Yang, *How to Light a Level*, GDC 2018. [Slides](https://media.gdcvault.com/gdc2018/presentations/Yang_Robert_LevelDesignWorkshop.pdf). Light the whole place first, then the gameplay. `PARTIAL` (extracts)
 37. W3C, *Web Content Accessibility Guidelines 2.2*, criterion 1.4.11 Non-text Contrast, with its "Understanding" page. [Page](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Graphics needed for understanding reach at least 3:1 against what touches them. Written for web interfaces; borrowed here as a floor for gameplay art. `READ`
 38. Adam Connor and Aaron Irizarry, *Discussing Design*, 2015. [Publisher](https://www.oreilly.com/library/view/discussing-design/9781491902394/). Critique measures work against its goals; a reaction does not. `PARTIAL` (publisher extracts)
@@ -110,6 +110,7 @@ No role can have read every book in this field, and this one has not. Most talks
 68. Anthony Vaccaro, *Environment Art Tips*, 80 Level (Naughty Dog). [Article](https://80.lv/articles/environment-art-tips-from-anthony-vaccaro). Vary the size and spacing of detail clusters; art serves design. `PARTIAL` (extracts)
 69. *Dark Souls Design Works* interview with Hidetaka Miyazaki and FromSoftware artists, fan translation. [Translation](https://darksouls.wiki.fextralife.com/Dark+Souls+1+-+Design+Works+Interview). Layout first, one feeling per area, real buildings as models. `PARTIAL` (extracts; unofficial translation)
 70. Jaap van Muijden, *GPU-Based Run-Time Procedural Placement in Horizon: Zero Dawn*, GDC 2017 (Guerrilla). [GDC Vault](https://gdcvault.com/play/1024700/GPU-Based-Run-Time-Procedural). Artists write placement rules; the system fills the world. `PARTIAL` (abstract and summaries)
+71. Leonardo da Vinci, *A Treatise on Painting*, trans. John Francis Rigaud. [Project Gutenberg 46915](https://www.gutenberg.org/ebooks/46915). Distance, air, light, reflections and foliage, from observation. `READ` (whole text, 24 December 2026; the plates are missing from the text file). Notes in `study/2026-12-24-leonardo.md`
 
 ## Named in the brief but not used
 

@@ -36,7 +36,7 @@ A flash is a rise and fall in brightness, or the reverse. The web guideline coun
 
 - Slide a one-second window along the timeline. Do not divide the total by the length.
 - Add up separate effects that flash close together.
-- For the area, the guideline's working figure is 341 by 256 CSS pixels, about 87,000 square pixels, at a common viewing distance.
+- For the area, the limit is 25% of any 341 by 256 CSS pixel area, about 21,800 square pixels, at a common viewing distance.
 - A full-screen pulse is always large. Prefer one slow swell to any repeated flash.
 - This is a screening calculation. A real capture and a proper analysis tool are stronger evidence, and neither promises safety for every person.
 

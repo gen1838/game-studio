@@ -6,7 +6,7 @@ Access labels are explained in `knowledge/FORMAT.md`. MDN, web.dev, Godot, W3C a
 2. MDN, *Audio for Web games*. https://developer.mozilla.org/docs/Games/Techniques/Audio_for_Web_Games. Mobile limits, priming, layered tracks, starting on the beat. `READ`
 3. Boris Smus, *Developing game audio with the Web Audio API*, 2012. https://web.dev/articles/webaudio-games. Intensity layers, crossfades, pools with random pitch, clipping, tab visibility. `READ`
 4. Chris Wilson, *A tale of two clocks*, 2013. https://web.dev/articles/audio-scheduling. A 25 ms timer with a 100 ms look ahead on the audio clock. `READ`
-5. Zeb Goddard, *Case study: HTML5 Fieldrunners*, 2012. https://web.dev/articles/webaudio-fieldrunners. A shipped port: bus graph, one-shot sources, rapid repeats, and pausing that relied on a browser bug. `READ`
+5. Zeb Goddard, *Case Study - A Tale of an HTML5 Game with Web Audio*, 2012. https://web.dev/articles/webaudio-fieldrunners. A shipped port: bus graph, one-shot sources, rapid repeats, and pausing that relied on a browser bug. `READ`
 6. W3C, *Web Audio API* specification, `DynamicsCompressorNode` section. https://webaudio.github.io/web-audio-api/#DynamicsCompressorNode. Defaults, curve and the make-up gain formula. `READ` (that section only)
 7. Godot, *Audio buses*. https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html. Decibels, bus layout, master under 0 dB. Its "half as loud" for 6 dB is really half the amplitude. `READ`
 8. Godot, *Audio streams*. https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html. Random choice, pitch and level in the engine; limits on the web. `READ`

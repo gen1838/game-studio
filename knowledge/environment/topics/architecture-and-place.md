@@ -40,7 +40,7 @@ Set architectural sizes from the game's metrics, not from life. Real corridors f
 
 ## Prospect and refuge
 
-Appleton proposed that people like places where they can see without being seen, with some signs of danger [19]. Evidence is mixed: in one group of seven studies, six supported prospect and five refuge [20]. It is still a handy design tool. Totten turns it into types of space [24]:
+Appleton proposed that people like places where they can see without being seen, with some signs of danger [19]. Evidence is mixed: one review counted more studies supporting prospect than refuge, a tally we could not confirm [20]. It is still a handy design tool. Totten turns it into types of space [24]:
 
 - **Narrow space** makes the player feel exposed or trapped.
 - **Intimate space** is sized to their reach, so they feel in control.

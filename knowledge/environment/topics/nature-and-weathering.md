@@ -15,7 +15,7 @@ Rock comes in blocks because it is cut by beds (layers) and joints (cracks acros
 
 Hard beds make cliffs, soft beds make slopes. Alternate them and you get the stepped canyon shape. A hard cap over soft rock leaves flat-topped mesas and pillars.
 
-Climate picks the breakage [25]. Frost and dry cold split rock into sharp rubble. Warmth and damp rot it chemically, so forms go round and soil gets deep. Sharp screes beside deep jungle soil is a contradiction.
+Climate picks the breakage [25]. Frost splits rock where there is water to freeze, and strong daily heating cracks bare dry rock. Both leave sharp rubble. Warmth and damp rot it chemically, so forms go round and soil gets deep. Sharp screes beside deep jungle soil is a contradiction.
 
 Corners go before edges, and edges before faces, because more sides are open to attack. That gives the order for wear on any object: corner, edge, face.
 
@@ -26,7 +26,7 @@ Corners go before edges, and edges before faces, because more sides are open to 
 - Rivers cut a steep bank on the outside of a bend and leave a shallow one inside. Ruskin saw it while drawing, and notes that the big arch of a bridge belongs on the deep side [1].
 - Water settles level. All marks from one flood, tide or pool line up at one height, whatever the props around them are doing.
 
-This order works for building terrain: large landform, rock beds, water route, scree and soil, plants, paths, buildings. Each step must respect the one before. Paths avoid steep ground, and settlements sit where water and flat land meet.
+This order works for building terrain: main force (river, ice, wind, sea or volcano), large landform, rock beds, water route, scree and soil, plants, paths, buildings. Each step must respect the one before. Paths avoid steep ground, and settlements sit where water and flat land meet.
 
 ## Plants: gesture before leaves
 
@@ -44,7 +44,7 @@ Poore points out that a mile away a tree is a mass and not leaves [2]. So:
 
 - Near: gesture, clumps, a few clear leaves at the edge.
 - Middle: clumps with light on top and dark beneath.
-- Far: one shape, one tone, plus sky holes.
+- Far: one shape with a softened edge and a slight light-to-dark shift, plus sky holes. Use one flat tone only if the style is flat [1].
 
 A small set goes a long way. Firewatch used 23 hand-made trees about 4,600 times [67]. Rotation, scale, grouping and coloured fog did the rest. Choose silhouettes that differ strongly before making a second version of anything.
 
@@ -102,7 +102,7 @@ Everything above survives as silhouette and tone. Give rock layers one tilt. Dar
 
 ## Checks
 
-- Rock beds share one tilt. Rubble matches the cliff above.
+- Rock beds share one tilt and match across gaps, unless a planned fold or fault explains the change. Rubble matches the cliff above, and is missing where water or wind clears it.
 - Water marks from one event are level.
 - Every stain has a source above it.
 - Plants stand where they could live, and paths are free of them.

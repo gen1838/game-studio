@@ -23,4 +23,4 @@ Numbers match `playbook.md`. READ means the page or document was opened and read
 19. **Riot Games, "VALORANT's 128-Tick Servers", 2020.** https://technology.riotgames.com/news/valorants-128-tick-servers A frame budget set from the business need and divided by system. `PARTIAL` (summaries)
 20. **John Ousterhout, *A Philosophy of Software Design*, 2018.** https://web.stanford.edu/~ouster/cgi-bin/book.php Deep modules and designing twice. `PARTIAL` (reviews and talk summary)
 21. **Mark Cerny, "Method", D.I.C.E. 2002.** Pre-production exists to remove unknowns, ending in a playable of publishable quality. `PARTIAL` (summaries)
-22. **Jason Gregory, *Game Engine Architecture*.** https://www.gameenginebook.com/ The standard map of engine subsystems. `KNOWN`
+22. **Jason Gregory, *Game Engine Architecture*.** https://www.gameenginebook.com/ Background reading: the standard map of engine subsystems. `KNOWN`

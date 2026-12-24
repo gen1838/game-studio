@@ -20,7 +20,7 @@ These come from Celeste's published player code. [2] They suit a fast, precise p
 
 | Help | Value | At 60 ticks a second |
 |---|---|---|
-| Jump after leaving a ledge | 0.1 s | 6 |
+| Jump after leaving a ledge | 0.1 s | 6 nominal, about 5 accepted |
 | Jump held for extra height | up to 0.2 s | 12 |
 | Keep speed after touching a wall | 0.06 s | 3.6 |
 | Lighter gravity near the top while jump is held | half, below 40 px/s | |
@@ -30,7 +30,7 @@ These come from Celeste's published player code. [2] They suit a fast, precise p
 | Freeze when a dash starts | 0.05 s | 3 |
 | Dash length and cooldown | 0.15 s and 0.2 s | 9 and 12 |
 
-Articles often give the ledge grace as 5 frames, while the released source says 0.1 s, or 6 frames. Trust source code over summaries, and say which you used. The length of Celeste's early-press memory is not in the published file, so do not quote one.
+The source sets 0.1 s, nominally 6 frames, but Celeste lowers the timer before it tests the jump, so about 5 airborne frames accept it. Count accepted ticks, not just the constant. The length of Celeste's early-press memory is not in the published file, so do not quote one.
 
 ## Adding a window
 

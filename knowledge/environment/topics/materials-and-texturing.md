@@ -62,7 +62,7 @@ Default order for a building: tiling for the walls, one trim sheet for everythin
 
 ## Trim sheets
 
-Insomniac used one standard trim layout for all of Sunset Overdrive's materials [44]. Horizontal strips, each roughly twice the height of the last, with 45 degree bevels baked into the normal map along the strip edges. Because the layout never changes, a model can swap from brick to steel with no new UVs.
+Insomniac used one standard trim layout for all of Sunset Overdrive's materials [44]. Horizontal strips, each taller than the last, with 45 degree bevels baked into the normal map along the strip edges. Because the layout never changes, a model can swap from brick to steel with no new UVs.
 
 To plan one:
 

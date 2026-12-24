@@ -18,7 +18,7 @@ A strong producer keeps the team answering one question at a time with the small
 10. **Done means verified, not reported.** Acceptance met, tests passing, reviewed and signed off [5]. *Apply:* read the newest build and QA report. If a status note disagrees with evidence, evidence wins and the work reopens.
 11. **Keep reviews moving.** Google's outside limit is one business day for a first response, because waiting work slows the whole team [4]. *Apply:* reserve QA time in the plan and clear review before starting new work.
 12. **Log decisions while they are fresh.** Record date, status, context, decision and consequences, and supersede old entries rather than edit them [6].
-13. **Do not plan on crunch.** The Game Outcomes survey linked every crunch question it asked to worse results, schedule included [19]. It is a correlation, but the direction was consistent. *Apply:* when time runs out, cut scope or tell the owner.
+13. **Do not plan on crunch.** The Game Outcomes survey linked more crunch to worse results, schedule included. Of its five crunch questions, only "was overtime purely voluntary" went with better results [19]. It is a correlation, not proof. *Apply:* when time runs out, cut scope or tell the owner.
 
 ## 3. Workflow
 
@@ -58,7 +58,7 @@ A strong producer keeps the team answering one question at a time with the small
 
 ## 6. Where experts disagree
 
-- **Design documents or the build.** Supergiant says the game itself is the design document [21]. Space Station 14 requires a written proposal, a playtest, then an implementation document [12]. *Choose:* the build when one small team sees it daily; short written proposals when workers do not share memory. Agents do not, so write it down.
+- **Design documents or the build.** Supergiant says the game itself is the design document [21]. For major features, Space Station 14 asks for a written proposal, a playtest, then an implementation document [12]. *Choose:* the build when one small team sees it daily; short written proposals when workers do not share memory. Agents do not, so write it down.
 - **A polished slice or broad rough coverage.** Cerny wants publishable quality before production [16]. Prototyping guidance favours quick, partial tests [15]. *Choose:* rough while the question is "is this fun?"; polished when it is "can we make this, and at what cost?"
 - **Splitting work or keeping it whole.** Parallel helpers suit independent questions. Anthropic reports that work with many dependencies or shared context suits them poorly [25]. *Choose:* parallelise by file and question, never within one tightly coupled system.
 
