@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underglow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="pin">
+    <div id="oxy"></div>
+    <div id="alarm"></div>
+    <button id="act" type="button" data-pad-jump="3" data-key-jump="a"></button>
+    <button id="alt" type="button"></button>
+    <button id="un" type="button" hidden></button>
+  </header>
+  <div id="body">
+    <main id="main">
+      <div id="bays"></div>
+      <div id="tools"></div>
+      <div id="orders"></div>
+      <div id="crew"></div>
+      <div id="log"></div>
+      <div id="hints" aria-hidden="true"></div>
+    </main>
+    <div id="panel" role="dialog" hidden></div>
+  </div>
+</div>
+<div id="toast" data-readout="message" role="status" hidden></div>
+<div id="say" class="sr" aria-live="assertive"></div>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
