@@ -46,11 +46,22 @@ Poore points out that a mile away a tree is a mass and not leaves [2]. So:
 - Middle: clumps with light on top and dark beneath.
 - Far: one shape with a softened edge and a slight light-to-dark shift, plus sky holes. Use one flat tone only if the style is flat [1].
 
-A small set goes a long way. Firewatch used 23 hand-made trees about 4,600 times [67]. Rotation, scale, grouping and coloured fog did the rest. Choose silhouettes that differ strongly before making a second version of anything.
+A small set goes a long way. Firewatch had 23 hand-made trees, and only 14 of them were used all over the map [67]. Make one variant, plant a test forest with it, and only then make a second [84].
+
+For skylines and tree lines, draw one uneven envelope curve. Let about half of the tops touch it and drop the rest below [1].
 
 ## Placing plants
 
-Ask what each plant needs: light, water, soil, shelter, and freedom from feet and teeth. Then write rules. Engines scatter by height, slope and ground material [43], and Guerrilla had artists write placement rules for whole regions [70].
+Ask what each plant needs: light, water, soil, shelter, and freedom from feet and teeth. Then write rules; most engines can already scatter by height, slope and ground material [43]. Far Cry 5's method is the clearest published one [75], and it fits in a page of code:
+
+1. Fix the order: water, roads, cliffs, then plants. Each step hands a mask to the next.
+2. Score every spot for each species, from slope, height, water flow, shade and sun.
+3. The species with the highest score takes the spot and clears a radius round it.
+4. Size follows score, and distance from the forest edge: small and young at the edge, tall inside.
+5. The winner changes the ground under it: needles, roots, shade plants.
+6. Same seed, same forest.
+
+Their art direction wanted dense forest, but animals and enemies could not move in it. They shipped the greatest density that play allowed [75]. Agree that number with level design first.
 
 A starting set, all rules of thumb:
 
@@ -59,6 +70,8 @@ A starting set, all rules of thumb:
 - Grass on open ground under 30 degrees, thin on the paths, long against walls where nobody walks.
 - Ferns and moss in shade and damp.
 - Rock where the slope is too steep for soil.
+
+**To look like a forest** [84]: cluster boldly and leave parts nearly bare. Put saplings and shrubs at the feet of big trees. Add dead, fallen and leaning trees and stumps; they are cheaper too. Spend detail on trunk bases at eye level. Use ferns and shrubs on the floor more than tall grass.
 
 Then break the rules by hand near the player's route: clear sightlines, frame the exit, hide seams. Never hide a hazard or an edge in grass.
 
@@ -76,7 +89,7 @@ Then dirt:
 - Stains run down, start at a source and fade.
 - Dust settles on upward faces. Faces under a deep ledge stay cleaner or darker, depending on whether rain washes them.
 - Splash dirties the first half metre of a wall. Rule of thumb.
-- Hands polish rails and door edges. Feet dish the middle of steps.
+- Hands polish rails and door edges. Feet dish the middle of steps. Picture one user, then put the damage where they touch, kick and spill [88].
 - Damp at the ground eats soft stone into an undercut [25].
 - Moss and lichen like damp, shade and rough surfaces. Do not paint moss on "the north side" by habit; put it where it stays wet.
 

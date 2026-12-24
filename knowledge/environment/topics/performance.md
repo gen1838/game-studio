@@ -43,7 +43,8 @@ Then change one thing and measure again. Record device, resolution, scene and ca
 
 - **LOD.** Simplify when the change is about a pixel on screen. That is Godot's default, chosen so that nobody notices [57].
 - **Merge far things.** Many meshes near, one simple mesh far [57].
-- **Cheapen materials** in the distance: drop the normal map, drop shadows [57].
+- **Cheapen materials** in the distance: drop the normal map, drop shadows [57]. Saints Row 2 dropped features at 30, 60 and 90 metres; the normal map was missed least [73].
+- **Match the outline.** Its low-detail city popped because the far silhouettes differed from the near ones [73]. Simplify inside the outline, never the outline.
 - **Margins.** Leave a gap between the switch-in and switch-out distances, or objects flicker at the border [57].
 - Triangles smaller than a pixel cost a lot and add nothing [56].
 
@@ -82,20 +83,31 @@ Quick sum: width x height x 4, plus a third with mip levels.
 - Baked light is cheapest at run time and best looking for static places. Indirect light is soft, so its map can be coarse [48].
 - Bake at low resolution while the design moves, and once properly at the end.
 - Fake where it is fair: a soft blob under objects, a second dim light for bounce [48].
+- Fewer, larger lights. One badly set-up scene in Rift Apart spent 25.6 ms on light against a budget of about 8 [77].
 - Decals cost by the screen area they cover. Keep them small and few [50].
 
 ## Foliage
 
 The worst case: thin, transparent, moving and numerous.
 
-- Clump the grass. Fewer and wider clusters, more ground colour showing through a matched tint.
-- Tint grass to the ground below it, so that thin coverage still looks full.
+- Clump the grass. Fewer and wider clusters, more ground colour showing through.
+- Tint grass to the ground below it, stronger towards the base and with distance. The Witcher 3 did this from one colour map [76]. Thin coverage then still looks full.
 - Fade density with distance, not height.
 - Drop shadows from far plants first.
-- Keep wind in the vertex stage and stop it in the distance.
+- Keep wind in the vertex stage and fade it with distance. Three levels are enough: whole tree by height, branch by distance from the trunk, leaf by distance from the branch [74].
+- Leaf cards thin out as mip levels shrink. Adjust the alpha so that coverage stays the same [74]. Firewatch lowered the cutoff with distance, for a fuller, more stylised tree [67].
+- Not every trunk needs a canopy. Use dead trees and bare trunks inside a dense wood [84].
 - Look straight down and along the ground when testing. The low view stacks the most layers.
 
-This list is common practice, not sourced figures.
+Triangles per detail level in shipped games, near to far, for scale only:
+
+| Game | Asset | Steps |
+|---|---|---|
+| Horizon Zero Dawn [74] | Tree | about 10,000, 2,600, 1,200, 200, 12 |
+| Horizon Zero Dawn [74] | Plant | about 2,000, 800, 140, 8 |
+| Firewatch [67] | Pine | 2,484, 1,461, 1,117, 739, 4 |
+
+Lines without a number are common practice.
 
 ## Canvas 2D
 

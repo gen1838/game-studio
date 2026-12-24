@@ -1,6 +1,6 @@
 # Metrics and reachability
 
-Read this before setting any distance, or when reviewing a level someone else measured. The method is the studio's own, built from sources in `../references.md`. The sample numbers are invented and were checked by script.
+Read this before setting any distance, or when reviewing a level someone else measured. The method is the studio's own, built from sources in `../references.md`. The sample numbers are invented and were checked by script. Fights, hazards and rhythm are in `encounters-and-pacing.md`; order of work and testing are in `passes-and-playtests.md`.
 
 ## 1. Get the real reach
 
@@ -20,6 +20,10 @@ Example with `v = 6`, `j = 11`, `g = 27.5`. The top of the jump is 2.2.
 A gap of 4 is comfortable on the flat, tight one unit up and impossible one and a half units up.
 
 Use the formula for a first pass only. Shipped controllers do not follow it: Celeste changes gravity near the top of the jump, lets a held button extend the rise and forgives late jumps by 0.1 s [2]. Step size matters too. With the common "add gravity, then move" update, the same jump peaks at about 2.02 at 30 steps a second, 2.11 at 60 and 2.15 at 120, not 2.2. So the trustworthy sheet comes from **running the game's own movement rules** over a grid of heights and recording the furthest landing.
+
+**Keep it true after tuning.** Psychonauts 2's editor ran the real jump code to draw the arc, so a change to the jump updated every preview [14]. Do the same: generate the sheet by script from the rules module, and never copy numbers into a level note. Build one test room (a "metrics zoo") with every gap, ledge and corridor size labelled, and walk it after each change to movement.
+
+Know which kind of number you hold. **Player metrics** are measured from the code. **Building metrics**, such as corridor width, are your decision; a common starting point is a corridor at least twice the player's width [14].
 
 Also record:
 
@@ -54,7 +58,7 @@ If the game removes objects, such as crumbling floors, breakable walls or limite
 
 Write a table with one row per required move: place, direction, width, height, real reach, share used, landing length, what is below. Sort by share used. Mark the top three for a human to try first. Then list stuck states, or say how many states were searched and that none was stuck. Say which rules were simulated and which were assumed.
 
-A completed search proves the level is **possible**. A bot that plays levels, as in the Mario AI Framework [23], can prove the same for harder cases. Neither shows that the jump reads well, that players find the route or that it feels fair. Send those questions to a playtest.
+A completed search proves the level is **possible**. A bot that plays levels, as in the Mario AI Framework [23], can prove the same for harder cases. Skilled jumps near the limit belong off the main path, since most players lack perfect timing [14]. Neither search nor bot shows that the jump reads well, that players find the route or that it feels fair. Send those questions to a playtest.
 
 ## 5. Browser notes
 

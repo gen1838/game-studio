@@ -19,6 +19,10 @@ Open this when starting a new area, gathering reference, planning the passes, or
 
 Two points matter most. Level design owns the blockout, and art starts for real when play is proven. Vaccaro calls blocking out one of the most important steps, and wants art that helps the design [68]. Also, finish one corner early. A slice reveals the true cost while changes are cheap.
 
+**When grey boxes cannot answer.** Firewatch is about walking and talking in a beautiful wood. Its grey boxes could not show whether a walk was the right length or worth taking, so the team built a finished slice first. That took 15 months of a two-year plan [67]. If the feeling is the question, make a tiny finished slice at once.
+
+**Measure before you promise.** On Saints Row 2, one demo area ran 150 percent over budget. The team then reviewed 400 city blocks in three days to get an honest schedule, and cut unique buildings per chunk from 20 to 30 down to 12 to 13 [73].
+
 Fallout 4's team used repeated passes over the whole game instead of finishing rooms one at a time [33]. For anything with more than a few rooms, do the same.
 
 ## Reference
@@ -55,12 +59,15 @@ Write it after the slice. Keep to things that can be checked:
 - Texel density or pixel size.
 - How light and age are shown.
 - Three "do" and three "do not" examples.
+- One sentence of direction that can settle a cut. Darkest Dungeon's art director kept a short document for this, and used it to refuse good ideas that did not fit [78].
+
+Keep one test map with every asset side by side. Differences in palette, outline and detail show at once [34].
 
 ## Set dressing order
 
 Big to small, every time: large masses, structure, large props, light, medium props in clusters, small props, decals, particles. After each step, look at the thumbnail. If a step made it worse, take it out before the next one.
 
-Stop when removing things improves the picture as often as adding. Antonio's account of The Witness is mainly about taking away [66].
+Stop when removing things improves the picture as often as adding. Antonio's account of The Witness is mainly about taking away: what is the least you can draw that still tells players what this is [91]?
 
 ## Critique
 
@@ -79,7 +86,7 @@ Order by damage: play first, then light and value, then large shapes, then story
 
 **Receiving.** Write down the problem, not the fix. Several people naming different fixes in one spot have found one real problem. Look for the common cause, which is usually one level bigger than the comment.
 
-**Self review tricks.** Flip the image. Shrink it. Remove colour. Leave it for a day. Cover each element and see whether it matters. Compare with the brief, not with yesterday's version.
+**Self review.** Flip the image. Shrink it. Remove colour. Cover each element and see whether it matters. Judge textures in the level, not in a viewer [87]. Bring the whole area to about half finished before polishing any part [34]. Compare with the brief, not with yesterday's version.
 
 ## Working with other roles
 

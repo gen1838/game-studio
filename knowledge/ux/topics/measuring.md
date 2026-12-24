@@ -33,6 +33,8 @@ Pixel sizes in console guidance assume a 1080p frame. They do not carry over by 
 
 Rule of thumb: body text at 16 CSS px, nothing below 12. Then check at 200% browser text size.
 
+For speech and sound text, see `subtitles-and-captions.md`.
+
 ## Touch targets
 
 - Take the hit area, not the drawing.

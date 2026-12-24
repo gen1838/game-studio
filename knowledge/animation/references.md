@@ -1,6 +1,6 @@
 # Animation and effects references
 
-Read on 2026-12-24. The session's network allowed code hosts but refused most studio, magazine and video sites. Official documentation was read from its public source files. Talks, studio articles and PDFs were seen only as search excerpts and are labelled PARTIAL.
+Read on 2026-12-24. The session's network allowed code hosts but refused most studio, magazine and video sites. Official documentation was read from its public source files. Talks, studio articles and PDFs were seen only as search excerpts and are labelled PARTIAL. GDC Vault and Game Developer were opened later that day: 18, 20, 21 and 26 to 32 were read there. For slides, the slides were read and the talk was not heard. Riot's sites stayed closed.
 
 The Sakurai entries are a third party's paraphrased notes on his video series *Masahiro Sakurai on Creating Games* (2022 to 2024). The notes were read in full. The videos were not watched, so check the video before you rest a big decision on one.
 
@@ -21,11 +21,18 @@ The Sakurai entries are a third party's paraphrased notes on his video series *M
 15. Roblox, *Particle emitters*. https://create.roblox.com/docs/effects/particle-emitters . Particle count, screen size and flipbooks on weak devices. `READ`
 16. Roblox, *Skin a humanoid model*. https://create.roblox.com/docs/art/modeling/skin-a-humanoid-model . Pose the joint while painting weights. `READ`
 17. W3C, *Understanding Animation from Interactions* and *Three Flashes or Below Threshold* (WCAG 2.2), and MDN, *prefers-reduced-motion*. https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html , https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html , https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion . Motion and flash safety. `READ`
-18. Jonathan Cooper, *Game Anim: Video Game Animation Explained*. The working book on game animation. Published excerpt on the 12 principles only. `PARTIAL`
-19. Mariel Cartwright, *Fluid and Powerful Animation Within Frame Restrictions*, GDC 2014. Strong keys and uneven holds with few drawings. Session summary and slide excerpts. `PARTIAL`
-20. Thomas Vasseur, *Art design deep dive: using a 3D pipeline for 2D animation in Dead Cells*, Game Developer, 2018. Key poses first, retime in minutes, hot colours for threats. Excerpts. `PARTIAL`
-21. *Anatomy of an Enemy Attack in Dark Souls 3*, Game Developer. One writer's own frame counts, not the studio's figures. Excerpts. `PARTIAL`
-22. Junya C. Motomura, *Guilty Gear Xrd's Art Style: the X factor between 2D and 3D*, GDC 2015. Held poses and per-pose shape changes in 3D. Summary. `PARTIAL`
+18. Jonathan Cooper, *Game Anim: Video Game Animation Explained*, chapter 3 excerpt, *The 12 principles of animation in video games*, Game Developer, 2019. https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games . Where film rules bend for play: short wind-up, long follow-through. `READ` (this excerpt only; the book was not opened)
+19. Mariel Cartwright, *Fluid and Powerful Animation Within Frame Restrictions*, GDC 2014. https://gdcvault.com/play/1020575 . Strong keys and uneven holds with few drawings. Session summary. Her slides from the same year are at 26. `PARTIAL`
+20. Thomas Vasseur, *Art design deep dive: using a 3D pipeline for 2D animation in Dead Cells*, Game Developer, 2018. https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i- . Fewest key poses first, extra frames only beside a key, retimes in minutes, flicker left unsolved. `READ`
+21. Jerry Zhang, *Anatomy of an Enemy Attack in Dark Souls 3*, Game Developer, 2022. https://www.gamedeveloper.com/game-platforms/anatomy-of-an-enemy-attack-in-dark-souls-3 . Five phases with one writer's own timings, not the studio's figures. `READ`
+22. Junya C. Motomura, *Guilty Gear Xrd's Art Style: the X factor between 2D and 3D*, GDC 2015. https://gdcvault.com/play/1022031 . Held poses and per-pose shape changes in 3D. Summary. `PARTIAL`
 23. Riot Games, *League of Legends VFX Style Guide*, 2017. Value, colour, shape and timing serve gameplay. Excerpts. `PARTIAL`
 24. Richard Williams, *The Animator's Survival Kit*. Standard text on timing, spacing and walks. `KNOWN`
 25. Steve Swink, *Game Feel*, 2008. Standard text on control and response. `KNOWN`
+26. Mariel Cartwright, *Powerful and Effective Animation for 2D/3D Games*, GDC China 2014, slides. https://media.gdcvault.com/gdcchina14/presentations/833784_MarielCartwright_PowerfulAndEffective_EN.pdf . Parts of an attack, where in-betweens go, and before and after repairs from Skullgirls. `READ`
+27. Tyriq Plummer, *2D Animation in Games: A Primer*, GDC 2021, slides. https://media.gdcvault.com/GDC+2021/GDC+2021+-+2d+Animation+Primer.pdf . Variable frame lengths, when a smear helps, what to hand to the engine. `READ`
+28. Mike Jungbluth, *Animating an Agent of Mayhem*, GDC 2017, slides with notes. https://media.gdcvault.com/gdc2017/Presentations/Jungbluth_AnimatingAgentMayhem.pdf . Shared movement numbers, weight shown only in the drawing, jump curve repaired after tests. `READ`
+29. Christopher Totten, *12 principles for game animation*, Game Developer, 2021. https://www.gamedeveloper.com/game-platforms/12-principles-for-game-animation . A 2D platformer's fixes for wind-up and follow-through. `READ`
+30. Mike Birkhead, *Boss Design: Tips From a Combat Designer*, Game Developer, 2011. https://www.gamedeveloper.com/design/opinion-boss-design---tips-from-a-combat-designer . Tells that do not overlap, and tell and opening lengths from experience. `READ`
+31. Peyman Massoudi, *The Challenge of Having Both Responsiveness and Naturalness in Game Animation*, Game Developer, 2015. https://www.gamedeveloper.com/design/the-challenge-of-having-both-responsiveness-and-naturalness-in-game-animation . Turns, landings and cancels in a side-view action platformer. `READ`
+32. John Lally, *Giving Life to Ratchet & Clank*, Game Developer, 2003. https://www.gamedeveloper.com/programming/giving-life-to-ratchet-clank-enabling-complex-character-animations-by-streamlining-processes . Block prototypes and a walk ruler. Old tools, useful method. `READ`

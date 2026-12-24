@@ -6,9 +6,11 @@ Open this when choosing a palette, setting a time of day, lighting a scene, or u
 
 Write a single sentence before touching a palette: where the main light comes from, what colour it is, and what the shadows are filled with. "Low sun from the left, warm; shadows filled by a clear blue sky." Everything else follows. Most scenes that look wrong have two suns, or shadows with no source of fill.
 
-A small light in a large dark looks brighter than a large light with a little dark, says Poore [2]. His strongest device is a series of gradations that brings the lightest light against the deepest dark. The reverse also works. Pick which one the scene is, and commit.
+A small light in a large dark looks brighter than a large light with a little dark, says Poore [2]. His strongest device is a series of gradations that brings the lightest light against the deepest dark.
 
-Alton's book argues that light in film exists for mood as well as visibility [15]. Block gives the control: more contrast between parts gives intensity, more similarity gives calm [7]. So plan contrast over the whole game, not one screen. If the first room is at full intensity there is nowhere to go.
+Then pick one tone plan per area. Poore's plates show six [2]: light and dark split on a diagonal; light ringed by dark; dark ringed by light; a slide from dark to light; mostly grey with small black and white; black against white with grey around. Neighbouring areas should differ.
+
+More contrast between parts gives intensity, more similarity gives calm [7]. Plan it over the whole game. If the first room is at full intensity there is nowhere to go.
 
 ## Planes
 
@@ -20,6 +22,7 @@ Carlson's theory of angles gives a sound starting order for daylight landscape [
 - **Judge colours in place.** Albers showed that a colour changes with its neighbours [10]. Put the swatch in the scene before arguing about it.
 - **Give each area a colour identity.** One dominant family, one support, one small accent. A 60/30/10 split is a common rule of thumb.
 - **Reserve one accent for gameplay.** If the goal is lime, no plant is lime.
+- **Do not paint an area in one hue.** Rift Apart's lava cave matched its red concept art, and players could not find the way. The fix was to knock out a wall and let in sky light of another colour [77].
 - **Shift, do not dirty.** Ruskin advises moving all the colours by the same step when the light changes, and darkening towards a deeper hue instead of grey or black [1]. Valve's shadows go cool, not black [63].
 - When a palette feels flat, first check that large natural areas shift in both lightness and purity across their width [1]. Then run through Itten's contrasts [9]: hue, light and dark, warm and cool, complementary, simultaneous, saturation, area. Usually one of these is missing altogether.
 
@@ -35,19 +38,23 @@ Build it like this:
 4. Reduce the range of values and the amount of detail at the same rate as the size. Speed notes that mist simplifies tone [3]; a pale far hill with crisp leaves breaks the illusion.
 5. Paint each layer paler at its foot if there is mist.
 
-The air colour is a design choice. Firewatch made its layered look by giving fog a colour ramp over distance instead of one tint [67]. Night, dust and underwater all have an air colour too.
+The air colour is a design choice. Firewatch's fog is reported to change colour with distance instead of using one tint; the slides we read do not cover it [67]. Night, dust and underwater all have an air colour too.
 
 A warning for games: air tints everything equally, including the pit. Keep dead space darker or in some other way different from ground.
 
 ## Lighting a playable space
 
-Yang's order is to light the whole place in blockout first and add gameplay lights afterwards [36]. In his talk he also warns against lighting everything to the same level.
+Yang's order: light the whole place in blockout first, then exits and the main path, then set pieces, then iterate and stop [36]. He builds a hierarchy, so the important exit gets more light. When in doubt, add fill, and use few lights.
+
+Insomniac's order for Rift Apart [77]: lock exposure, set key and sky, then bounce and reflections, then placed lights, then post effects last. Changing an early step undoes the later ones.
 
 1. Fill: the lowest light in the scene. Nothing the player needs may fall below it.
-2. Key: the main direction.
+2. Key: the main direction. Insomniac photographed a grey card on a sunny afternoon and found sun to shade at about 3:1 [77]. Start there for a clear day.
 3. Gameplay lights: exits, choices, dangers. Rank them. The important exit is brighter than the side room.
-4. Accents: windows, screens, fire. Every one needs a visible source.
-5. Darken around the goal as well as lighting it.
+4. Accents: windows, screens, fire. Every one needs a believable source.
+5. Darken around the goal as well as lighting it. Give the exit light a different hue from its surroundings [77].
+
+**Too bright or too flat?** Remove lights before adding any. Three to five large lights are easier to control than ten to fifteen [77]. Games add light, so scenes drift towards over-lit [85]. On wet floors, keep direct light low and let the reflections draw the silhouettes [86]. Keep fights brighter than the walk between them [85].
 
 INSIDE placed bounce, rim, occlusion and shadow by hand instead of trusting automation [64]. That works for a fixed view, and in Canvas 2D it is the only choice: light there is paint.
 
@@ -85,10 +92,6 @@ When baking for the web, keep texel size even, keep charts from overlapping, and
 - Mist is near white; smoke is darker [49].
 - Tint fog towards the sky colour, so that the far edge disappears.
 - Dark gradients show bands. Bake a little noise into them, or turn on the engine's debanding [58]. In Canvas 2D, draw a small noise tile over the gradient at very low opacity.
-
-## Where to go further
-
-Gurney [8] and Yot [14] cover named light conditions one by one. Ask the owner for either book when a scene depends on an unusual one, such as underwater, dusk or firelight.
 
 ## Checks
 

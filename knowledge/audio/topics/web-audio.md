@@ -16,6 +16,8 @@ ui      ─ gain ┘
 
 Set volume on the bus, never on each sound. Mute is the master at 0. Ramp over about 20 ms to avoid a click (a rule of thumb). Once you use ramps on a gain, keep using them: scheduled changes override plain `.value` writes [1].
 
+**Volume sliders.** Hearing is not linear, so a slider wired straight to gain does nearly all its work at one end. Map it over 40 dB instead [27]: `gain = 0.01 × 100 ^ slider`, for a slider from 0 to 1. Half way gives 0.1, which is -20 dB. At 0 the formula still leaves -40 dB, so treat 0 as mute.
+
 ## Playing
 
 Sources are used once. Make a new oscillator or buffer source for each play, and share the decoded buffer [5]. Exponential ramps cannot reach zero, so end at a small value such as 0.0001 and then stop the source.
@@ -71,7 +73,7 @@ The current specification draft describes a setting for make-up gain. Do not rel
 
 ## Loudness
 
-Loudness meters work on 400 ms blocks [22], so a reading for a 90 ms footstep means little. Set single cues by role and by ear, and measure loudness over a long stretch of real play. No agreed target for browser games was found. Console figures (-24 at home, -18 on portable [17]) are a sensible reference, not a rule.
+Loudness meters work on 400 ms blocks [22], so a reading for a 90 ms footstep means little. Set single cues by role and by ear, and measure loudness over a long stretch of real play. No agreed target for browser games was found. Console figures (-23 or -24 at home, -18 on portable [17][26]) are a sensible reference, not a rule. More in `mix-and-priority.md`.
 
 ## Tests worth having
 

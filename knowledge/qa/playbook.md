@@ -57,7 +57,7 @@ Strong QA reports on a build, not on a code change. They play as the player woul
 
 - **Automate or play by hand?** Rare and Mojang put most effort into fast mid level tests [16][21]. Pocket Gems got more from people with goals [18]. Choose automation for rules, saves and stable systems; choose sessions for new or changing features.
 - **Rerun flakes or block on them?** Large teams retry and quarantine to keep work moving [16][23]. Small suites should block: with few tests, each one matters. If you quarantine, name an owner and a date.
-- **How many playtesters?** For finding problems, published advice sits around three to ten; for measuring opinion, nearer 100 [20]. As a rule of thumb, start with about five and repeat after fixes.
+- **How many playtesters?** One working researcher's figures: 6 to find problems, 12 to understand players, 100 to measure, for each kind of player and each round [20]. Start with about six, so that one no-show still leaves five, and repeat after fixes.
 - **Think aloud or silent play?** Talking explains confusion but may break immersion. Rule of thumb: think aloud for menus and tutorials; silent observation, then questions, for feel and pacing.
 
 ## Working as an agent

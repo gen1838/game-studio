@@ -41,7 +41,8 @@ Base colour and emissive are sRGB. Normal, roughness, metallic, occlusion and he
 
 Texel density is how many texture pixels cover a metre. What matters is that things seen side by side carry a similar amount of information.
 
-- Baselines used by practitioners: about 512 pixels per metre for third person and 1,024 for first person [45]. These are habits, not standards.
+- First person: about 1,024 pixels per metre. Several artists name this figure (often written 10.24 px/cm) [95].
+- Third person: no agreement. One artist gives 350 and another 512 [95]. Both are habits, not standards. Set yours from the next line.
 - Work back from the screen. Object height in screen pixels at the closest normal view, divided by its height in metres, is all the density that can show. More is wasted.
 - Keep it even. Break the rule on purpose for things seen very close, or lower it for backs, tops and undersides [39].
 - In 2D the same law applies: do not mix assets painted at different scales. Doubled pixels next to single ones look like a mistake.
@@ -62,7 +63,7 @@ Default order for a building: tiling for the walls, one trim sheet for everythin
 
 ## Trim sheets
 
-Insomniac used one standard trim layout for all of Sunset Overdrive's materials [44]. Horizontal strips, each taller than the last, with 45 degree bevels baked into the normal map along the strip edges. Because the layout never changes, a model can swap from brick to steel with no new UVs.
+Insomniac used one standard trim layout across Sunset Overdrive's materials [44]. Horizontal strips run from very thin to tall, with one last row of small parts such as caps, bolts and vents. The normal map carries a 45 degree bevel along every strip edge, which makes low-poly corners look rounded. Because the layout never changes, a building swaps material with no new UVs. Each material also has a plain tiling version for the areas between edges.
 
 To plan one:
 
@@ -84,8 +85,8 @@ In practice: one small unique colour map over the whole area, plus a few tiling 
 - Let slope and height choose the first pass of textures, and paint by hand only where the result fails [46].
 - Paint broad areas in one material, then spray the edges [46].
 - Blend materials with height, so that sand fills the cracks before covering the stones. This needs height maps centred at the middle value [46].
-- Tint in soft grey, green and brown across large areas to break repetition [46].
-- Use few materials per area. Four is plenty. Rule of thumb.
+- Use few materials per area. Four is plenty. Rule of thumb. Blizzard artists give the reason: too many materials become noise. Their temple had two main ones and two for trims [93].
+- The Witcher 3's painters set two materials at once, rock below and soil or snow above, and a slope limit chose between them. Blend sharply for sand, snow and grass, softly for mud [76].
 - Look at it from the player's height. Repeats that shout from the air may be invisible from the ground, and the other way round.
 
 ## Stylised surfaces
@@ -93,13 +94,14 @@ In practice: one small unique colour map over the whole area, plus a few tiling 
 Stylised does not mean less thought. It means choosing which facts to keep.
 
 - Keep the large shape, one edge treatment and one kind of wear. Drop the rest.
+- Merge small features into fewer, larger ones: four small nails become two fat ones [94]. Arkane's artists also removed fine noise and worked in medium-size detail [88].
 - Decide how light is shown: painted into the texture or left to the engine. Do not mix.
 - Valve painted world textures loosely, with visible brushwork and little fine noise, so characters stayed clear [63].
 - Write the style as numbers: how many tones, edge width in pixels, contrast range, saturation range.
 
 ## Wear, in order
 
-Base material, making marks, large colour variation, edge wear, cavity dirt, stains that run with gravity, dust on top, unique story damage. Turn each layer off once. If nobody misses it, delete it. See `nature-and-weathering.md` for where each belongs.
+Base material, making marks, large colour variation, edge wear, cavity dirt, stains that run with gravity, dust on top, unique story damage. Turn each layer off once. If nobody misses it, delete it. Paint out edge wear that a generator put everywhere, and leave some parts calm [88]. For clean but used, change only the roughness [88]. See `nature-and-weathering.md` for where each belongs.
 
 ## Checks
 

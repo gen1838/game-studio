@@ -40,13 +40,13 @@ Set architectural sizes from the game's metrics, not from life. Real corridors f
 
 ## Prospect and refuge
 
-Appleton proposed that people like places where they can see without being seen, with some signs of danger [19]. Evidence is mixed: one review counted more studies supporting prospect than refuge, a tally we could not confirm [20]. It is still a handy design tool. Totten turns it into types of space [24]:
+Appleton proposed that people like places where they can see without being seen, with some signs of danger [19]. Evidence is mixed: one review counted more studies supporting prospect than refuge, a tally we could not confirm [20]. The Level Design Book rejects the theory outright [34]. Do not claim that it predicts what players feel. Its vocabulary is still handy. Totten turns it into types of space [24]:
 
 - **Narrow space** makes the player feel exposed or trapped.
 - **Intimate space** is sized to their reach, so they feel in control.
 - **Prospect space** is wide and open. Good for a view, tense when enemies can see too.
 
-Alternate them. A low passage makes the hall behind it larger. Give the player a refuge just before a view, so that they stop where the composition works.
+Alternate them. A low passage makes the hall behind it larger; Carson and Recktenwald both build on that squeeze and release [27] [89]. Give the player a refuge just before a view, so that they stop where the composition works.
 
 ## Finding the way
 
@@ -60,7 +60,7 @@ Lynch asked how people remember a city and found five parts [18]:
 | Nodes | Squares, junctions | Open the space; put the choice in view |
 | Landmarks | Towers, statues, trees | Visible from several paths; unique outline |
 
-Test: after one look at a screenshot, could someone say which district it is? If not, two districts share too much.
+Test: after one look at a screenshot, could someone say which district it is? If not, two districts share too much. Reused buildings are best told apart by signs and shopfronts: see `signs-and-districts.md`.
 
 ## Buildings over time
 

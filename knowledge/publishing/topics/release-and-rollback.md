@@ -72,7 +72,7 @@ Newest first, with date and version. Group by Added, Changed, Fixed and Removed 
 - **Weak:** "Refactor cooldown handler, misc fixes."
 - **Strong:** "Fixed: releasing Space no longer closes the pause menu."
 
-Name known problems. Link the notes to the build where the platform allows it. If you withdraw a release, leave it in the list and mark it as withdrawn.
+Name known problems. If you withdraw a release, leave it in the list and mark it as withdrawn.
 
 ## Browser specifics
 

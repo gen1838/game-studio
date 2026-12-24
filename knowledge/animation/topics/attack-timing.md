@@ -31,10 +31,14 @@ These numbers show the method. They are not recommended values.
 
 - **Ready pose.** Where the move starts from. The first pose of the strike must differ from it in outline.
 - **Wind-up.** Arrive in it instantly. Drift slightly while it holds, so it stays alive.
-- **Strike.** One or two drawings. The change is large and quick, and a smear or trail covers the distance.
-- **Follow-through.** The body carries past the target and shows the cost. Heavy moves spend most of their length here.
+- **Strike.** One or two drawings. The change is large and quick, and a smear or trail covers the distance. Use a smear only where the eye loses the motion. An unneeded one makes the move feel slower [27].
+- **Follow-through.** The body carries past the target and shows the cost. Heavy moves spend most of their length here. Go one frame past the final pose, then settle [26].
 
-Give the animator four things: the ready pose, the contact pose, the contact time and the time control returns. Everything else is craft.
+For the fastest player attack, draw the follow-through only: the first frame is already the end of the swing. Let the swing effect be a separate object that outlives the pose, so control can return early [29].
+
+Give the animator four things: the ready pose, the contact pose, the contact time and the time control returns. Mark that last time inside the clip, so the rest plays only when the player presses nothing [18].
+
+**Spend few drawings.** Put in-betweens close to a key, before or after it, never evenly between two keys [20][26]. Too many is the usual mistake [27]. Two Skullgirls repairs show the scale: a 45-frame punch went to 29, and a 21-frame fall lost six and gained punch [26]. Cut first at the start of the move. Your player must allow a different length for each drawing. Let arms, head and cloth arrive a frame apart, because everything landing together looks false [18][26].
 
 ## 3. Enemy tells
 
@@ -50,6 +54,21 @@ If the sum fails, try these in order:
 2. Make the first pose larger and more different.
 3. Add a sound at the first frame.
 4. Ask the designer for a longer tell, with the sum attached.
+
+**One worked example.** A player's study of Dark Souls 3 splits an attack into opening pose, signal, attack, end pose and return [21]. His own measurements and estimates, not the studio's:
+
+| Part | Length | Why |
+|---|---|---|
+| Signal + attack | 340 ms or more, longer for a new move | Time to see, choose and press |
+| Hit window | 2 to 4 frames | Short, so the hit area is drawn larger than the weapon |
+| End pose used as bait | 240 ms or more | Long enough to tempt a wrong press |
+| End pose before an opening | 170 ms or more | The player confirms the attack is over |
+
+The opening pose is not part of the 340 ms. The game goes below it for a few moves, and he says players cannot react to those in time.
+
+**Tells must not overlap.** Two attacks that both begin with the right claw look the same from the corner of the eye, and so do two similar sounds. Compare the first poses of all attacks side by side as black shapes. A combat designer at Vigil adds two rules from experience: 1 to 1.5 seconds suits a big boss tell, since past 2 seconds players start counting, and an opening should fit one full combo plus the run to reach the boss [30].
+
+**Large hit areas.** A fast swing can jump past a target between two frames. Dark Souls 3 enlarges the area several times, and that costs clarity [21]. Prefer a swept check between the old and new position, which keeps the true shape. The swept check is this studio's advice.
 
 Players react faster to a tell they know than to a new one, and slower when several things happen at once. So test the first meeting and the busiest fight, not only the practice room. Do not quote one universal reaction time. Write the team's own number and update it from play.
 
@@ -85,4 +104,4 @@ A loop that covers 1.5 units in 0.5 seconds moves at 3.0 units a second. If the 
 
 These catch drift, not bad taste. Watch each move at full speed, then at quarter speed, with effects on and off.
 
-Sources: playbook references 1 to 12, 14 and 21. The hit stop input rule and the walk rate limit are working advice from this studio, not findings from a source.
+Sources: playbook references 1 to 12, 14, 18, 20, 21, 26, 27, 29 and 30. The hit stop input rule and the walk rate limit are working advice from this studio, not findings from a source.

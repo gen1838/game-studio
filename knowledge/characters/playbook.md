@@ -64,7 +64,7 @@ When repairing a bad model, work in the same order: scale, origin, rest pose, me
 ## Where experts disagree
 
 - **Realistic or exaggerated bodies.** Realism helps story close-ups. Exaggeration reads better at distance [1]. Choose by camera distance and number on screen.
-- **Hand pixels or 3D turned into sprites.** Hand work gives control of each pixel. 3D makes many frames and costumes cheaper, with flicker to clean up [22]. Choose by the number of frames and variants.
+- **Hand pixels or 3D turned into sprites.** Hand work gives control of each pixel. 3D makes many frames and costumes cheaper, but small details flicker, and cleaning frames by hand would cancel the saving [22]. Choose by the number of frames and variants.
 - **One mesh or modular parts.** Modular parts give variety and add draw calls and licence tracking [15]. Use one mesh for leads and parts for crowds.
 - **Symmetry.** It is cheaper and mirrors well. Asymmetry gives character and causes flip problems [4].
 

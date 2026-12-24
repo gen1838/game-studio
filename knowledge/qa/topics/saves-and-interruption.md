@@ -35,6 +35,9 @@ The third and fifth rows look the same to a player and need different owners. Th
 - **Settings and progress together.** Changing one must not reset the other.
 - **Older save version.** Load a real file from each supported version. Failed migration belongs with data loss in severity [2].
 - **Newer save version.** An older build meets a newer save after a rollback. It must refuse politely and leave the file unharmed.
+- **Patch on a live game.** Load saves made by the *released* build, taken in many places, including mid-action. Shadow Tactics broke saves in its first patch. Two harmless-looking edits did it: removing an asset a level no longer used, and code changes that renamed what a running script was saved under. The studio then made the build itself fail on such changes, and that stopped a bad patch more than once [32]. Santa Monica Studio added a save suite only after late changes began to break them [27].
+- **Content added later.** The Walking Dead's rewind feature was built before most episodes existed, so nobody could test the cases that later wiped saves [34]. When new content lands, rerun the save cases on it.
+- **Autosave during change.** The Blockheads saved constantly from a second thread, and mismatched pieces corrupted worlds [34]. Save while many things move, then check that the parts agree with each other.
 - **Damaged save.** Cut the text in half, change a type, use an empty string. The game must start, and the original must be kept or copied.
 - **Write refused.** Storage full or blocked. The write throws in browsers, so the code needs a guard [9]. The player must learn that progress was not kept.
 - **Two tabs.** The last writer may erase the other's progress. Agree what should happen before you call it a defect.

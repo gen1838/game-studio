@@ -1,6 +1,6 @@
 # Level design references
 
-The research tools could open pages published on GitHub and MDN sources. Most talk, magazine and book sites could not be opened, so those are marked `PARTIAL` from search excerpts. Check them again before quoting. Long files of which only the relevant parts were read are also marked `PARTIAL`, with the part named.
+Items marked `PARTIAL` were seen as search excerpts, or only the part named was read. Check them again before quoting. Slides marked `READ` were read in full; the spoken talks were not heard.
 
 1. SuperTux team, **Level Design guidelines**, project wiki. https://github.com/SuperTux/supertux/wiki/Level-Design `READ` Concrete platformer rules on length, checkpoints, safe starts, enemy counts and fair drops.
 2. Maddy Thorson and Noel Berry, **Celeste `Player.cs`**, 2018. https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs `PARTIAL` (constants and movement code) Shipped movement constants and the forgiveness built into them.
@@ -15,14 +15,20 @@ The research tools could open pages published on GitHub and MDN sources. Most ta
 11. osu! community, **Modding**. https://github.com/ppy/osu-wiki/blob/master/wiki/Modding/en.md `READ` Review format: what, why, how to fix, exact place.
 12. osu! community, **Beatmap ranking procedure**. https://github.com/ppy/osu-wiki/blob/master/wiki/Beatmap_ranking_procedure/en.md `READ` Independent approvals that reset when the map changes.
 13. MDN, **Tiles and tilemaps overview**. https://developer.mozilla.org/en-US/docs/Games/Techniques/Tilemaps `READ` Separate visual and logic grids for browser levels, and drawing only what is visible.
-14. Robert Yang and others, **The Level Design Book**. https://book.leveldesignbook.com `PARTIAL` Beats, blockout, metrics, encounter goals. The best next thing to read in full.
-15. Joel Burgess, **Iterative Level Design Process**, GDC 2014. http://blog.joelburgess.com/2014/07/gdc-2014-transcript-iterative-level.html `PARTIAL` Bethesda's passes, taken across all levels before going deeper.
-16. Christian Nutt with Koichi Hayashida, **The secret to Mario level design**, 2012. https://www.gamedeveloper.com/design/the-secret-to-i-mario-i-level-design `PARTIAL` The four step structure from the director.
-17. Dan Taylor, **Ten Principles for Good Level Design**, GDC 2013. https://archive.org/details/GDC2013Taylor_20151117 `PARTIAL` A baseline checklist, offered as a start and not a law.
+14. Robert Yang and others, **The Level Design Book**. https://book.leveldesignbook.com `READ` (pages on pacing, encounters, metrics, blockout, playtesting, wayfinding) Beats, blockout, metrics, encounter goals. Its wayfinding percentages are the authors' own unscientific guesses.
+15. Joel Burgess, **The Iterative Level Design Process which helped us ship Fallout 3 & Skyrim**, GDC 2014 slides. https://media.gdcvault.com/GDC2014/Presentations/Burgess_Joel_How_We_Used.pdf `READ` Bethesda's passes, taken across all levels before going deeper, and what each pass must leave out.
+16. Christian Nutt with Koichi Hayashida, **The secret to Mario level design**, 2012. https://www.gamedeveloper.com/design/the-secret-to-i-mario-i-level-design `READ` The four step structure from the director.
+17. Dan Taylor, **Ten Principles of Good Level Design**, parts 1 and 2, 2013. https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1- and https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-2- `READ` A baseline checklist, offered as a start and not a law.
 18. Andrew Yoder, **The Door Problem of Combat Design**, 2019. https://andrewyoderdesign.blog/2019/08/04/the-door-problem-of-combat-design/ `PARTIAL` Why fights settle in doorways.
-19. Mike Ambinder, **Valve's Approach to Playtesting**, GDC 2009. `PARTIAL` Designs as guesses, tests as experiments, narrow questions.
-20. Maddy Thorson, **Designing Celeste**, GDC 2017. https://gdcvault.com/play/1024307 `PARTIAL` Each room as a small complete story.
-21. Mike Stout, **Trinity series on enemy setups**, Game Developer. `PARTIAL` Combining enemy roles into setups and chaining them.
-22. Mike Booth, **The AI Systems of Left 4 Dead**, 2009. `PARTIAL` Build up, peak, fade, relax.
+19. Mike Ambinder, **Valve's Approach to Playtesting**, GDC 2009 slides. https://media.gdcvault.com/gdc09/slides/GDC09_Ambinder_ValvesApproach.pdf `READ` Designs as guesses, tests as experiments, questions set beforehand.
+20. Maddy Thorson, **Designing Celeste**, GDC 2017. https://gdcvault.com/play/1024307 `PARTIAL` (talk page) Over 300 stages: tools, arranging maps and telling story through them. An earlier note here, that each room is a small complete story, is not on the page and is unconfirmed.
+21. Mike Stout, **Trinity**, part 1 and part 5 on setups, 2015. https://www.gamedeveloper.com/design/trinity-a-game-design-methodology-part-1- and https://www.gamedeveloper.com/design/trinity-part-5-setups `READ` (those two parts) Enemies ask questions; terrain changes the best answer; setups grow from simple to combined.
+22. Mike Booth, **The AI Systems of Left 4 Dead**, 2009. Listed at https://www.valvesoftware.com/en/publications `PARTIAL` (extracts; the file did not open) Build up, peak, fade, relax.
 23. Ahmed Khalifa and others, **Mario AI Framework README**. https://github.com/amidos2006/Mario-AI-Framework `READ` Agents that play levels, usable as a completion check.
 24. Christopher Totten, **An Architectural Approach to Level Design**. `KNOWN` Standard book on space and sight lines. Not opened.
+25. Joel Burgess, Matthew Scott and Lee Perry, **Level Design Fundamentals and Techniques: Pacing**, GDC China 2014 slides. https://www.gdcvault.com/play/1022451 `READ` (section 3) Pacing as activity, intensity and duration, with a cure for each kind of fatigue.
+26. Ahmed Khalifa, Fernando de Mesentier Silva and Julian Togelius, **Level Design Patterns in 2D Games**, 2019. https://www.gamedeveloper.com/design/level-design-patterns-in-2d-games `READ` Six patterns seen across more than 30 games: guidance, safe zone, foreshadowing, layering, branching, pace breaking.
+27. Jason Mojica, **Designing Highly Replayable Stealth Levels for Payday 2**, 80 Level, 2018. https://80.lv/articles/designing-highly-replayable-stealth-levels-for-payday-2 `READ` One small level by two people in six weeks: acting out objectives, what to randomise, patrol overlap.
+28. Adriaan de Jongh, **Playtesting: Avoiding Evil Data**, GDC 2017 slides. https://media.gdcvault.com/gdc2017/Presentations/deJongh_PlaytestingAvoidingEvilData.pdf `READ` What makes a test misleading, and how to make tests cheap enough to run often.
+29. Mike Stout, **Enemy Attacks and Telegraphing**, 2015. https://www.gamedeveloper.com/design/enemy-attacks-and-telegraphing `READ` Clear single attacks; difficulty from overlapping them.
+30. Taha Rasouli, **1, 2, 3, Action! Inspiring Level Design Pacing from Music**, GDC 2022 slides. https://www.gdcvault.com/play/1027548 `READ` A rhythm for single-screen action levels with few inputs.

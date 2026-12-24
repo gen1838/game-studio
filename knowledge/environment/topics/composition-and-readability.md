@@ -51,30 +51,33 @@ Blevins sorts shapes into primary, secondary and tertiary, and favours uneven sp
 - Check that it reads at thumbnail size, around 160 pixels wide. Rule of thumb.
 - Put small detail in clusters with quiet areas between. Vary both the size of the clusters and the distance between them; Vaccaro warns that even clumps turn into another kind of noise [68].
 - Keep the quiet area next to the focal point, not far from it.
-
-The Level Design Book gives the same advice for props: group related details so that they read as one thing [34].
+- Put about 70 percent of the detail in 30 percent of the space. Two artists give this split separately [82] [83]. Rule of thumb.
+- Merge props into one shape by overlapping them, one light and one dark [2].
+- Where lines cross awkwardly, cover the crossing with a mass in the same layer [3].
+- A focal point can be empty. A dark plain gap in a busy coral wall draws the eye because it is the quiet part [68].
 
 ## Guiding without shouting
 
 - A tall draw at the end of a view pulls people forward. Theme parks depend on it [31].
 - Light, movement and openings attract. Rough, spiky or broken forms say "not here" [35].
+- Dressing can carry the rule. In The Last of Us Part II, dense ivy marks a closed building and cleared ivy an open one [34]. It works only if it is never broken.
 - Use one visual language for one meaning. If a pale lip means "you can stand here", nothing else may have a pale lip.
 - Decoration that looks useful is a bug. A ledge with no collision, at jump height, with the platform colour, will kill the player and they will be right to blame the game.
 
 Painted markers on climbable edges split opinion. One side says they rescue players from cluttered scenes; the other says they are proof that the clutter came first ([summary](https://en.wikipedia.org/wiki/Yellow_paint_debate)). Fix the clutter, then test. If players still miss the route, mark it.
 
-The Level Design Book is also wary of leading lines and shot composition as cures for layout problems [34]. A camera the player controls will not hold a composition. Compose for the places where the player must stop or arrive: doors, ledges, the top of a climb.
+**Leading lines are disputed.** The Level Design Book calls them, and shot composition, a fallacy: a player's camera holds no frame, and eye tracking does not show gaze being led that way [34]. Vaccaro of Naughty Dog uses them in open areas anyway, with river flow and rock angles, but beside a landmark that stays in view [68]. Follow the common ground: build sightlines, openings and a visible landmark first, and treat lines as a bonus. Compose for places where the player must stop, arrive or choose: doors, ledges, forks [82].
+
+**Make paths honest.** If it looks walkable, let them walk it. If not, make that obvious [92]. Naughty Dog also keeps destinations and touchable areas clean of clutter [89].
 
 ## Fixed camera and side view
 
 Here you control the frame, so use it. Playdead tuned light and detail for a known camera, scaling both by distance and by importance [64]. For side view:
 
-- Hold the play band to a value range nothing else uses.
+- Hold the play band to a value range nothing else uses. `2d-and-parallax.md` gives Dead Cells' reading order.
 - Keep background contrast low behind the band and let it rise above and below.
 - Compose at the frames that matter: start, first jump, hazard, goal.
 - Check the narrowest and the widest supported view. Composition that works at 16:9 may lose its landmark in a tall phone view.
-
-For staged stills and cut scenes, Mateu-Mestre [6] is the book to ask for: it plans light and shape from the story point of each shot.
 
 ## Quick review
 

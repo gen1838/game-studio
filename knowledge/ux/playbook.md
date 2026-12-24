@@ -16,7 +16,7 @@ The player always knows what they can do, what just happened and how to go back.
 8. **Answer every input at once.** Around 0.1 s is the usual limit for feeling immediate. Rejected actions need an answer too, one that differs from success [23][25].
 9. **Offer options, and offer them before play.** Remapping, separate volumes, subtitles, text size, reduced motion. Holds need a press or toggle alternative. Save the settings [7][17][19].
 10. **Keep flashing and big motion out by default.** Turning a flash off after it has hurt someone is too late. Honor the reduced motion setting for anything not essential [5][13][16].
-11. **Prototype cheaply, and expect to throw most of it away.** Bungie's Destiny interface went through many discarded versions [22]. Test paper or gray boxes before polish.
+11. **Prototype cheaply, and expect to throw most of it away.** Deathloop reworked how it teaches the game after each round of player tests, and each fix exposed the next problem [29]. Test paper or gray boxes before polish.
 12. **Fix, then retest, between players.** In the RITE method, when the problem and its fix are both clear, the team changes it before the next player [21]. Small rounds beat one big late test [20][24].
 
 ## Workflow
@@ -39,7 +39,7 @@ The player always knows what they can do, what just happened and how to go back.
 | Text over a moving scene | Measure the worst background, or add a solid plate | [17] |
 | Touch target | At least 24x24 CSS px, or 24 px circles that do not overlap; aim for 48 | [4][14] |
 | Text height | About 26 px at 1080p on a TV, 18 px on a PC | Guidance, not law [12][17] |
-| Subtitles | About 40 characters a line, two lines, speaker named | Sources give 38 to 40 [7][17][18] |
+| Subtitles | About 40 characters a line, two lines, speaker named | Sources give 37 to 40 [7][17][18][28] |
 | Flashing | Never above 3 in one second | [5][7][13] |
 | Back | Every screen returns to play on each input | [8][17] |
 

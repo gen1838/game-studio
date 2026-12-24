@@ -38,8 +38,12 @@ Repeating images must be at least as wide as the view, and need more copies when
 
 ## Keep the play band clear
 
-- Give the play layer the sharpest edges, the strongest contrast and the highest saturation. Lower all three behind it.
-- Reviews of Hollow Knight point out that its middle layer holds the strongest contrast and thickest outlines, with foreground shapes often near black ([one analysis](https://medium.com/3d-environmental-art/the-art-of-hollow-knight-f4c05dda3882), not the studio's own account). Team Cherry built this from flat painted pieces stacked in a 3D scene [65].
+- Give the play layer the sharpest edges and the strongest contrast. Lower both behind it.
+- **Reading order from Dead Cells' own artist** [79]. First, ground against background: the greatest contrast on screen, with background colours melting into each other. Second, ladders and platforms: in between. Third, enemies and shots: the highest saturation, contrast and brightness. The game stays colourful, by saturating midtones.
+- Give each recurring object a fixed setting, such as a stone ring behind it or flags on both sides, so players learn it at a glance [79].
+- Apotheon started from two-colour Greek pottery and had to loosen it: backgrounds were faded, far layers added, and one colour reserved for each kind of thing (enemy red, player green, money yellow) [81].
+- If sprites are lit in the engine, paint them less saturated than you want. Light brightens them [80].
+- Hollow Knight does it with flat painted pieces stacked in a 3D scene [65].
 - Foreground pieces: dark, soft, few, and never over a landing, hazard or decision point.
 - No platform-like horizontal line with the platform's edge colour in any other layer. No long ridge or roof line level with a platform top or the player's head, at any camera position; move it or cross it with another shape.
 - Check each gameplay colour against the brightest and the darkest thing that can pass behind it while scrolling. Parallax means that the background at a given spot changes with the camera.
@@ -67,9 +71,12 @@ When there are no image files, the artist writes functions. Good practice:
 - Seed the random generator, so that every load shows the same place.
 - Draw each static layer once to an offscreen canvas, then only copy it [61].
 - Keep a palette object and a layer table at the top of the file. No colour literals in drawing code.
-- Use a few shape functions with parameters: `ridge(seed, height, roughness)`, `building(width, floors, lit)`. Vary the inputs, not the code, and take their ranges from real references. Give each family one shared rule (growth point, bed tilt or enclosing outline) and each member its own seeded deviation [1]. Build natural curves from uneven, flatter runs instead of circle arcs, and space natural pieces unevenly [3].
+- Use a few shape functions with parameters: `ridge(seed, height, roughness)`, `building(width, floors, lit)`. Vary the inputs, not the code, and take their ranges from real references. Give each family one shared rule (growth point, bed tilt or enclosing outline) and each member its own seeded deviation [1]. Build natural curves from uneven, flatter runs instead of circle arcs: the last sixth should turn at least five times as much as the first. Space natural pieces in tight pairs and wide gaps, the widest at least three times the narrowest. Both numbers are ours, measured from plates in [1] and [3].
 - Fix the big shapes by hand. Leave only small detail to chance. Random skylines have no focal point.
 - Add a debug mode that shows one layer at a time, greyscale, and collision outlines.
+
+- For more areas from the same art, draw backgrounds in grey and colour them through a gradient map. Dead Cells recoloured a whole level this way when it looked too like its neighbour [79].
+- In generated levels, decorate by rule: a torch beside a door or alcove, never at a random spot [79].
 
 ## Speed on canvas
 
@@ -78,6 +85,8 @@ From MDN [61]: prerender what repeats, avoid fractional coordinates, avoid scali
 Decoded images take width x height x 4 bytes whatever the file size. A 3,840 x 1,080 layer is about 16.6 MB. Five of those is 83 MB, which is a lot for a phone tab. Store soft far layers at half size and scale up: a quarter of the memory, and they were meant to be soft.
 
 ## Motion
+
+To show a place changing, swap layers and leave the collision alone. Tails of Iron rebuilds its kingdom this way, and shows bosses in the background before you meet them [80].
 
 Slow movement gives life: drifting cloud, a swinging sign, a light that breathes. Keep amplitude low and periods out of step. Honour the reduced motion setting: stop ambient loops, and consider reducing parallax. The scene must still read when everything is frozen.
 

@@ -17,15 +17,18 @@
 
 | Rule | Official page | How checked |
 |---|---|---|
-| Fee of USD 100 a product, returned after USD 1,000 adjusted gross revenue | https://partner.steamgames.com/doc/gettingstarted/appfee [29] | Extract |
-| Waiting period between paying and releasing | https://partner.steamgames.com/steamdirect | **Conflict:** the English extract said 21 days, the Spanish one 30. Plan for 30 and confirm |
-| Coming Soon page public for at least two weeks before release | https://partner.steamgames.com/doc/store/coming_soon | Extract |
-| Page and build reviewed separately. Usually 3 to 5 business days each. Submit at least 7 before you need it | https://partner.steamgames.com/doc/store/review_process | Extract |
-| At least five gameplay screenshots. No awards, review scores or discount text on base capsules | https://partner.steamgames.com/doc/store/assets/rules | Extract |
-| Next Fest needs a public page and playable demo. Each game takes part once | https://partner.steamgames.com/doc/marketing/upcoming_events | Extract |
-| No discount for 30 days after release, a price rise or another discount. Launch discount is the exception: 7 to 14 days and at most 40% | https://partner.steamgames.com/doc/marketing/discounts [28] | Extract |
-| AI: declare pre-generated and live-generated content. Press reported in January 2026 that behind-the-scenes efficiency tools are not the target | https://partner.steamgames.com/doc/gettingstarted/contentsurvey [27] | Extract and press |
-| Setting a build live on the default branch is done by hand and needs an extra confirmation. An earlier build can be set live again | https://partner.steamgames.com/doc/store/application/builds [30] | Extract |
+| Fee of USD 100 a product. Not refundable, but recouped after USD 1,000 adjusted gross revenue | https://partner.steamgames.com/doc/gettingstarted/appfee [29] | Opened |
+| Waiting period between paying and releasing | https://partner.steamgames.com/steamdirect | Opened. 21 days after paying the fee. Identity and tax checks can take 15 to 30 days, so plan for 30 |
+| Coming Soon page public for at least two weeks before release. A person presses the release button; nothing goes live by itself | https://partner.steamgames.com/doc/store/coming_soon and `/store/releasing` [5] | Opened |
+| Page reviewed first, then the build. Usually 3 to 5 business days each. Submit at least 7 before you need it, and more in late 2026: press reports longer queues | https://partner.steamgames.com/doc/store/review_process [2] | Opened |
+| Every listed feature, platform and language is checked in the build. Captions and subtitles are different claims. Cloud saves are tried on two computers. Launch the build through Steam yourself within the 7 days before submitting | Same page | Opened |
+| At least five screenshots and at least one trailer marked as gameplay | Same page | Opened |
+| Base capsules: art, name and official subtitle only. Short-lived text goes in an Artwork Override, up to 14 days | https://partner.steamgames.com/doc/store/assets/rules [4] | Opened |
+| No prices, dates, links or fake Steam buttons in the description. No request for reviews inside the game | `/store/page/description` [3], `/store/reviews` [40] | Opened |
+| **Next Fest, February 2027: cancelled.** Next is 14 to 21 June 2027. Register by 25 April; demo and page ready by 10 May for the press preview; everything in review by 24 May. The game must release after the fest. Each game takes part once | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 [16][42] | Opened |
+| No discount for 30 days after release, a price rise or another discount. Launch discount: 7 to 14 days, 10 to 40%, set before release. The four seasonal sales ignore the wait after another discount, but not the waits after release or a price rise. Changing the price in any currency counts | https://partner.steamgames.com/doc/marketing/discounts [28] | Opened |
+| AI: declare content made with AI that ships and that players see or hear, such as art, sound, story and translation. Live-generated content also needs its safeguards described. Efficiency tools behind the scenes are not the focus | https://partner.steamgames.com/doc/gettingstarted/contentsurvey [27] | Opened |
+| The default branch is set live by hand. For a released game this needs a code from a phone or authenticator, so that person must be free on the day. Recent builds stay in the list to be set live, but the page does not describe rollback: rehearse it | https://partner.steamgames.com/doc/store/application/builds [30] | Opened |
 
 ## Google Play and Android
 

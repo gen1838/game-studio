@@ -1,6 +1,6 @@
 # State ledgers and walking the story
 
-Read this when a story has flags, items, loops or more than one ending. Reference numbers are those in `references.md`.
+Read this when a story has flags, items, loops or more than one ending. Deciding how many branches to have comes first: `choices-on-a-budget.md`. Reference numbers are those in `references.md`.
 
 ## The ledger
 
@@ -16,6 +16,9 @@ Rules:
 - Name the fact, not the scene: `bridge_is_down`, not `scene_4_done`.
 - Prefer one state with several values to several flags that must not be true together. `tam = alive, hurt, dead` cannot contradict itself. Two flags can.
 - Name a shared condition once [8]. If three scenes ask "can the player cross?", they ask the same function.
+- Sort facts into three kinds, because each goes wrong differently [9]: **world** (what is open, held, present), **knowledge** (what the player has learned) and **recent past** (what just happened). Most repeated or tone-deaf lines are a missing "recent past" check.
+- Give each fact a scope: this object, this scene, this day or the whole game [27]. A fact with a small scope cannot leak into a later chapter.
+- Track little for the whole game. 80 Days kept a handful of stats and traits from city to city and let everything else stay inside its episode, so scenes could be written in any order [29].
 - A flag may go back to false. List those first, because they are how two needed flags come to exclude each other.
 
 ## Walking every state
@@ -46,6 +49,12 @@ Question 3 matters most in hubs. A player who can go round for ever is as stuck 
 Report the **shortest path** to each failure as the list of choices to press. Anyone can then repeat it.
 
 If numbers or many flags make too many states, cap the numbers, walk one chapter from each possible starting state, and add random runs. ChoiceScript does both kinds: one tool forces every line, the other plays at random with a seed [3][10]. Print the seed, so that a failure can be repeated.
+
+Random runs are a poor copy of a person, and they check neither meaning nor what is really in the 3D world [9]. Use them to find stuck states, never to judge a story.
+
+**Save the choices, not only the state.** 80 Days shipped after seven or eight friends had tested it, and players were soon stuck in two places. The team could find the faults only because each report carried a save with every choice made so far [29]. Put that list in our bug reports from the first build.
+
+**Test leaving halfway.** Firewatch lets players interrupt. Its worst faults came from conversations cut off before their last line, which left a fact wrong or controls switched off [27]. For every scene that sets something at the end, stop it after each line and ask what is now false. Better: let the scene own its state, and clear it however the scene ends.
 
 ## Doing it without a script
 
@@ -79,6 +88,6 @@ A clean walk proves that the story can be finished, not that it is worth finishi
 When content is picked by conditions rather than drawn as a graph:
 
 - Keep one line with no conditions for each situation, so there is always something to say.
-- Choose the most specific match, then the least recently used [7][12].
+- Choose the most specific match, then the least recently used [7][12]. Counting conditions was the best score Valve found [12]. How the line then behaves in play: `lines-in-play.md`.
 - Test with sample worlds: write 10 to 20 typical states, and record which line each one picks. Changes in that list show what a new line has stolen.
 - Track lines that never win. They are unreachable content, although nothing is broken.

@@ -6,7 +6,7 @@ Open this when a place has to say something: who lived here, what happened, what
 
 Smith and Worch describe staging a space with details that add up to a meaningful whole, which the player works out [28]. The player is active. If a sign explains it, that is text. If the player says "oh, they were barricading from the inside", that is environmental storytelling.
 
-Carson brought the idea from theme parks: the space itself carries the story, and visitors arrive with expectations you can use [27]. Jenkins sorts the ways space can do it [29]:
+Carson brought the idea from theme parks: the space itself carries the story, and visitors arrive with expectations you can use. A player should be able to answer "where am I?" within 15 seconds, and then "what am I to this place?" [27]. Jenkins sorts the ways space can do it [29]:
 
 - **Evocative:** borrows a world people already know. A lighthouse, a fairground.
 - **Enacted:** the player's movement is the story. Climbing towards the storm.
@@ -25,7 +25,7 @@ Write the facts before placing props. Five lines are enough:
 4. **Who.** One person or group, with one want.
 5. **After.** Who has been here since? Often nobody.
 
-Then list evidence for each fact. Ask what the event would have touched, moved, broken, wetted or burned, and what it could not have. Keep the facts in the handoff. The writer, level designer and tester need them.
+Dress in that order too: what was always there, then the state of the world, then the story [83]. Then list evidence for each fact. Ask what the event would have touched, moved, broken, wetted or burned, and what it could not have. Keep the facts in the handoff. The writer, level designer and tester need them.
 
 ## Evidence hierarchy
 
@@ -65,7 +65,9 @@ Run a timeline check: for each prop, was it there before, during or after the ev
 ## Say it without words
 
 - **Contrast with normal.** Show the normal version once, so the broken one means something.
-- **Absence.** Clean rectangles where pictures hung. Empty hooks.
+- **Absence.** Clean rectangles where pictures hung. Empty hooks. Torn paper showing an older pattern [87].
+- **A trail.** Marks of someone who came this way before you, found one after another [27].
+- **Return.** Bring the player back to a place that has changed [27].
 - **Direction.** Things fall away from a blast, lie along a current, and drop towards an exit when people run.
 - **Repetition, then a break.** Nine shut doors and one open.
 - **Scale.** What did they make big? What did they hide?
@@ -76,18 +78,18 @@ FromSoftware gave each area a tone the player should feel; Miyazaki wanted Bligh
 
 Story can teach as well. Place a harmless version of a hazard before the real one: old thorns behind a fence, then thorns on the route. A body beside a trap says "trap" without text. The view from the start can show the goal, so the journey has a shape. Rogers' lesson from Disneyland is to give people something tall to walk towards [31].
 
-Hench's book [30] is the longer account from inside the same park design tradition.
-
 ## Respect the game
 
-- Detail costs attention. Put the richest scenes where the player is safe and still: rests, ends, behind the gate. Never on a landing spot.
+- Detail costs attention. Put the richest scenes where the player is safe and still: rests, ends, behind the gate. Never on a landing spot. Keep decoration where you want people to go; one lit prop beats a full room [27].
+- Do not put story into a generic prop. Arkane found that once dozens are placed it turns into noise. Give generic props mild dirt, and spend days on the few hero ones [87].
+- Do not tell the same thing in every area [87].
 - If a prop looks usable, it should be, or it should lose the look.
 - Do not break the visual language for a joke. If red means danger, the family's red carpet is another colour.
-- Reused props wear out. Burgess describes how the same rock or tapestry, met again and again, breaks belief [32]. Do not repeat a unique object. Two identical "one of a kind" paintings kill both.
+- Reused props wear out. The same rock or tapestry, met again and again, breaks belief [32]. Two identical "one of a kind" paintings kill both.
 
 ## Sensitive material
 
-Violence, faith, real disasters and real cultures need a reason and a check. Do not use symbols or scripts whose meaning you do not know. Flag them for the writer and the owner. Never put real people, brands or private details in a scene.
+Violence, faith, real disasters and real cultures need a reason and a check. Do not use symbols or scripts whose meaning you do not know. Flag them for the writer and the owner. Never put real people, brands or private details in a scene. For invented shops and signs, see `signs-and-districts.md`.
 
 ## In a small 2D game
 

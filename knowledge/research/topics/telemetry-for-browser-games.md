@@ -51,11 +51,16 @@ Players close the tab, so the final events are the easiest to lose, and players 
 5. For an A/B test, does the split match the plan? With a planned 50/50 split, 1,000 against 1,150 gives p of about 0.001 (own calculation), which means the assignment or logging is broken. Do not explain it away.
 6. Are quitters in the base? Report starters, reached, failed, cleared.
 
-Then look at a chart for each step (a funnel) before any average. Use medians for times, since a few idle tabs ruin a mean.
+Then look at a chart for each step (a funnel) before any average. Use medians and the full spread. In Emily Greer's worked example, one big spender makes the averages differ by 42% while the medians are equal [30].
 
 ## Reading results honestly
 
 - Players who used a feature and stayed longer do not prove that the feature keeps players. Keen players use more of everything. The Project Gotham Racing 4 study found such patterns and suggested design changes [12]. Treat ideas like these as hypotheses to test.
+- **Split by when people arrived.** The keenest players come first, and people who start on a Saturday differ from those who start on a Tuesday. Compare the same week and the same day after starting, never "before the patch" with "after" [30].
+- **Split new from old players.** The same change can please one and annoy the other, and the average hides both [30].
+- **Watch the thing you want, not the step before it.** A simpler shop raised the share of buyers by 9% and cut income by 11% [30].
+- **Do not carry a result to another platform.** A version that won by 47% on one lost badly on another [30].
+- Most tests show no clear change [30]. Report that as a result.
 - Small games rarely have the traffic for A/B tests. A move from 40% to 42% needs about 9,500 players in each group (own calculation: two sided 5% test, 80% power). Below that, fix problems you can see.
 - One segment in twenty will look significant by chance at the usual 5% level [11]. Decide segments before looking.
 - An early jump may be curiosity. Check whether it holds on later days and visits [11][20].

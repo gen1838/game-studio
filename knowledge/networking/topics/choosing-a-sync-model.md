@@ -32,6 +32,8 @@ Most small browser games with live movement fit this mix: **the server decides, 
 
 Example: 12 bytes + 8 players x 24 bytes = 204 bytes. At 20 a second one client receives 4,080 bytes, or 32.6 kbit/s. A full room sends eight times that: 261 kbit/s. If every player sees every other, room traffic grows with the square of the player count. Doubling to 16 players gives 63.4 kbit/s for each client, and 1,014 kbit/s for the room.
 
+Count the wrapping. For a 52 byte state message, one author found that 34 bytes were headers [30]. Send several changes in one message instead of one message each.
+
 Reduce it in this order: do not send what the player cannot see, send distant things less often, send only changes, then pack numbers into fewer bits.
 
 **Drawing delay.** Fiedler's method, on a connection that loses packets [2]:
@@ -50,9 +52,20 @@ On WebSocket a lost packet does not leave a gap. It holds everything back, then 
 
 Lockstep and rollback need every machine to reach the same result, to the last bit. That rules out reading the clock, unseeded random numbers, state outside the saved copy, and iteration in an unstable order. Decimal arithmetic can differ between compilers and processors. In browsers, basic arithmetic is specified exactly, but functions such as `Math.sin` may differ between engines. Use tables, or whole numbers, for anything that affects the result.
 
+Two teams on what it cost them:
+
+- **Realms of Ruin** (Pollard) chose whole-number arithmetic and accepted the slowdown, since four platforms meant several compilers. The build refuses decimal types inside the simulation. Each random draw is seeded by its subject, so the order of systems does not matter. Order of arguments and unused bytes in memory also caused trouble. A tool that shows the difference between two saved states was needed from the start [28].
+- **KungFu Kickball** (Wallerstein, alone): most of the work was finding fields that nobody had added to the saved state. He is proud of it, and says his next game will not be online [29]. Count that when a small team asks for rollback.
+
 Test it from the first day: save, run, restore, run again and compare, on every frame. [9]
 
 Drawing from snapshots needs none of this. Prediction needs only near agreement, because the server corrects it.
+
+## When friends may own things
+
+In a cooperative game with many loose objects, let each player own what they touch until it rests again, then hand it back. Ties go to the lowest player number. No delay on contact and no server to pay, but any player can cheat, so never use it for rivals [31]. Joining late is the hard part. Send the most important objects first: raise each object's priority every tick, send the highest, set those to zero [31].
+
+Ownership per player fails when characters push each other. KungFu Kickball's first version did this, and two screens showed two different fights [29].
 
 ## Transport in browsers
 

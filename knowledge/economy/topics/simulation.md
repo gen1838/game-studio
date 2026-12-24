@@ -1,6 +1,6 @@
 # Simulating a small economy
 
-Read this before setting or changing prices, rewards, costs or odds.
+Read this before setting or changing prices, rewards, costs or odds. To choose a price or a sink, start with `prices-and-sinks.md`; for anything rolled, `chance-and-drops.md`.
 
 ## Three models, in this order
 
@@ -35,6 +35,18 @@ That last one surprises people. With a 1 percent drop, 37 percent of players sti
 ## Growth check
 
 If each purchase raises income, compare how price and income grow. Kongregate's idle game articles describe the usual shape: prices grow exponentially while production grows more slowly, so progress eventually stalls and needs a new layer [18]. As a yardstick, a price rising 7 percent per level doubles about every 10 levels; at 15 percent, about every 5. If price is flat and income climbs, progress runs away.
+
+For prices that multiply, with first price `b`, growth `r` and `k` already owned [18]:
+
+- **Cost of the next `n`** = `b * r^k * (r^n - 1) / (r - 1)`
+- **Most you can buy with `c` coins** = `floor( log( c*(r-1)/(b*r^k) + 1 ) / log(r) )`
+
+With `b = 4`, `r = 1.07`, `k = 10`: five more cost 45.25, and 100 coins buy nine.
+
+To model a good player, buy whichever item has the best extra income for its price each time [18]. Then read the order it bought in:
+
+- **Always the newest item?** There is no decision, only a queue. Bonuses at set amounts owned (10, 25, 50) can bring old items back into the running [18].
+- **An old, tiny item is "best"?** Players will ignore it, because they cannot feel the gain [18]. Best on paper is not what people do, so run a "buys what looks biggest" player too.
 
 ## Worked example: averages that hide a dead end
 

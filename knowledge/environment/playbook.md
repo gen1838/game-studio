@@ -34,7 +34,7 @@ The player knows at a glance where to go, what is safe and what will hurt. The p
 8. **Follow the water and the force.** Stains start at a source and run down [22]. Rock breaks on beds and joints, corners first [25]. A still flood marks one level line.
 9. **Stage evidence, not explanations.** Write five facts, then show each through grouped props the player can piece together [28]. Check every prop against the timeline.
 10. **Lock the grid.** Each kit piece claims a box that is a whole multiple of the base unit, with one pivot rule. Late changes break finished layouts [32].
-11. **Keep repeated pieces plain.** Players spot repeated features, not repeated walls. Get variety from layout, light, props and decals first [32].
+11. **Keep repeated pieces plain.** Players spot repeated clutter first, then repeated architecture. Get variety from layout, light, props and decals first [32].
 12. **Texture evenly and honestly.** Similar detail density side by side [39]. In physical materials, keep light out of base colour and stay in the safe range [40].
 13. **Design for the budget.** Break long views, share materials, limit transparent layers [56] [57]. Decide it in blockout.
 14. **Remove until it hurts.** 23 trees made Firewatch's forest [67]. If a piece is not missed, delete it.
