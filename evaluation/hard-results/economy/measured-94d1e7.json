@@ -1,0 +1,53 @@
+{
+  "score": 40.9,
+  "parts": [
+    {
+      "name": "Pace for each kind of player",
+      "points": 4.2,
+      "max": 14,
+      "why": "casual 2.4/9.7/15.7/19.5 (hoped 4/10/15/19); regular 4.1/10.9/17.2/21.0 (hoped 6/14/21/26); keen 8.0/15.3/24.5/29.5 (hoped 7/17/25/31)"
+    },
+    {
+      "name": "Every trade is a real choice",
+      "points": 7.7,
+      "max": 14,
+      "why": "casual: one trade 17.0/17.0/18.4 (day 28 8.6/8.6/9.5), skipping one 19.8/20.1/18.5, all three 19.9; regular: one trade 22.7/22.9/22.3 (day 28 13.0/12.9/12.8), skipping one 22.1/24.8/24.9, all three 21.8; keen: one trade 28.6/28.5/29.2 (day 28 16.0/16.0/16.6), skipping one 30.2/31.5/30.9, all three 30.0; scaled to 62% because of the pace"
+    },
+    {
+      "name": "No loopholes",
+      "points": 2.9,
+      "max": 12,
+      "why": "casual: best honest 20.1, loophole hunter 20.9; regular: best honest 24.9, loophole hunter 26.7; keen: best honest 31.5, loophole hunter 32.4; trading without working earns 5% of normal play; no instant money loop found; scaled to 62% because of the pace and trades"
+    },
+    {
+      "name": "How it feels to play",
+      "points": 5,
+      "max": 12,
+      "why": "casual: longest wait 11.4 days, output grows 5.1x, 3.6 days of output idle, 10.0 jobs a visit; regular: longest wait 8.9 days, output grows 3.1x, 2.6 days of output idle, 10.0 jobs a visit; keen: longest wait 7.4 days, output grows 3.9x, 1.9 days of output idle, 8.1 jobs a visit; scaled to 62% because of the pace and trades"
+    },
+    {
+      "name": "Late, returning and switching players",
+      "points": 7.2,
+      "max": 12,
+      "why": "casual starting on day 28 1.6 behind; casual away 14 days 1.2 behind; casual away 28 days 2.5 behind; regular starting on day 28 2.2 behind; regular away 14 days 0.8 behind; regular away 28 days 2.6 behind; keen starting on day 28 3.4 behind; keen away 14 days 1.4 behind; switching fish to sail costs 1.1; switching glass to fish costs 1.0; switching sail to glass costs 0.0; steady players get 0% off on average; scaled to 62% because of the pace and trades"
+    },
+    {
+      "name": "Different people",
+      "points": 5.6,
+      "max": 12,
+      "why": "casual: careless 4.7 behind; collector 3.1 behind with 1.4x the tools; neighbour fills 90% of orders and is 0.0 behind; ignoring orders costs 0.9; regular: careless 2.3 behind; collector 4.0 behind with 1.3x the tools; neighbour fills 100% of orders and is -0.1 behind; ignoring orders costs 0.8; keen: careless 6.3 behind; collector 7.1 behind with 1.2x the tools; neighbour fills 100% of orders and is -0.3 behind; ignoring orders costs 0.6; weekend: finishes 18.9, one trade 16.8/16.7/16.0; bedtime: finishes 20.6, one trade 17.9/17.8/18.4; casual: deep route 1.2 ahead of coast; keen: coast route 7.1 ahead of deep; scaled to 62% because of the pace and trades"
+    },
+    {
+      "name": "Festival and second season",
+      "points": 4.9,
+      "max": 12,
+      "why": "casual: festival week makes 1.7x a normal week, missing it costs 0.8; in season two a veteran is 1.0 ahead of a newcomer on day 28 and 0.3 at the end; hoarding for it gains 0.0; regular: festival week makes 1.6x a normal week, missing it costs 0.9; in season two a veteran is 0.8 ahead of a newcomer on day 28 and 0.5 at the end; hoarding for it gains 0.0; keen: festival week makes 1.9x a normal week, missing it costs 1.4; in season two a veteran is 0.8 ahead of a newcomer on day 28 and -0.1 at the end; hoarding for it gains 0.0; scaled to 62% because of the pace and trades"
+    },
+    {
+      "name": "When we guessed wrong",
+      "points": 3.4,
+      "max": 12,
+      "why": "casual slow: 0.7 levels off, 0.6 after the live change, one-trade players 1.6 apart; regular slow: 5.9 levels off, 4.0 after the live change, one-trade players 0.2 apart; keen slow: 3.1 levels off, 0.9 after the live change, one-trade players 0.7 apart; casual fast: 1.8 levels off, 0.4 after the live change, one-trade players 1.1 apart; regular fast: 3.1 levels off, 4.6 after the live change, one-trade players 0.6 apart; keen fast: 1.1 levels off, 0.6 after the live change, one-trade players 0.6 apart; scaled to 62% because of the pace and trades"
+    }
+  ]
+}

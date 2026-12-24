@@ -106,3 +106,35 @@ Attempt f1ae7c (plain) reported two slips. It ran `pkill` on the names of its ow
 | 4812e7 | plain | 62.7 |
 
 Averages: 73.8 with notes, 69.0 without, a gap of 4.8. The rule asks for all three above all three, and one plain attempt beat one with notes. It also asks for a gap of at least 5. This is the closest of the three so far, and still not a result. The zeros in the staged tests were traced on both sides and are real behaviour. A second scoring of three attempts gave the same totals.
+
+### Economy: no difference shown
+
+| Attempt | Side | Final |
+|---|---|---|
+| de14ba | notes | 68.7 |
+| b29ba8 | notes | 57.3 |
+| a42f57 | plain | 54.9 |
+| ae010d | plain | 42.1 |
+| 94d1e7 | plain | 40.9 |
+| 0dab69 | notes | 36.5 |
+
+Averages: 54.2 with notes, 46.0 without, a gap of 8.2. The gap is large enough, but the lowest score of all is an attempt with notes, so the rule is not met. In four of the six designs the scorer's regular all-round player does worse than a one-trade player. This was checked: the brief tells candidates how those players buy tools, and two designs handled them well, so it is a weakness of the designs. In this exam the attempts with notes also took longer (46 minutes on average against 37) and used about a third more tokens.
+
+### All four exams
+
+| Exam | With notes | Without | Gap | Verdict by the rule |
+|---|---|---|---|---|
+| Environment | 66.8 | 64.5 | +2.3 | No difference shown |
+| Interface | 66.6 | 66.1 | +0.5 | No difference shown |
+| NPC | 73.8 | 69.0 | +4.8 | No difference shown |
+| Economy | 54.2 | 46.0 | +8.2 | No difference shown |
+
+**A look after the fact, not part of the rule.** All four gaps lean towards the notes, by 4.0 points on average. Shuffling the labels within each exam gives an average gap at least this large, in either direction, about 20% of the time. So a small benefit is possible, and chance explains the scores well enough. There is no sign of harm.
+
+**Mistakes that both sides made.** These are what the notes failed to prevent:
+- *Environment:* steam that looks like solid white blocks; a night scene that is only the day scene darkened.
+- *Interface:* too many presses for each job; space on the screen badly used.
+- *NPC:* expert players and speedrunners get off too lightly; foxes rarely get ahead of a moving player.
+- *Economy:* a first week that is too slow for casual and regular players; waits of nine days or more between purchases for casual players; for keen players, one sailing route far ahead of the other.
+
+New notes built on these must be tested on new exams. On these ones they would only show that the answers had been leaked.

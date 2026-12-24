@@ -18,14 +18,24 @@ Run one with `/audition <role>`. Results are kept in `results/` and `results.jso
 - After a blind exam, add the general lesson to a playbook if it is worth it, never the exam's own case or figures.
 - Never edit a rubric to turn a fail into a pass. If a rubric is wrong, record why in `rubric-changes.md` and grade again from the start.
 
-## Do the playbooks help? Not shown yet
+## Do the playbooks help? Not shown
 
-On 2026-12-24 all 21 roles passed their first blind exam (mostly 8/8, lowest 6/8). Four of those exams were also given to a plain agent with no playbook: environment, npc, economy and ux. It scored 8/8 on all four, the same as the trained roles. Its work and grades are in `controls/`.
+On 2026-12-24 all 21 roles passed their first blind exam (mostly 8/8, lowest 6/8). A plain agent with no playbook then scored 8/8 on the four exams it was given, so those were too easy to tell the two apart.
 
-- So a pass shows that a role is competent at that task. It does not show that the playbook made the difference.
-- These exams are too easy to tell the two apart. They also give all the facts on paper, so they do not test looking at a picture, long projects or work between roles.
-- Four exams, run once each, is a small sample. All candidates and graders use the same family of model.
-- Next: write harder exams, and always run a plain agent beside the trained one. Cut any part of a playbook that never changes a result.
+Four harder exams followed the same day, each taken three times with a role's notes and three times without. The rule was fixed beforehand. **No exam showed a difference.**
+
+| Exam | With notes | Without | Gap |
+|---|---|---|---|
+| Environment | 66.8 | 64.5 | +2.3 |
+| Interface | 66.6 | 66.1 | +0.5 |
+| NPC | 73.8 | 69.0 | +4.8 |
+| Economy | 54.2 | 46.0 | +8.2 |
+
+- All four lean towards the notes, but gaps like these come up by chance about one time in five. A small benefit is possible. A large one is unlikely in these four roles.
+- The other 17 roles have not been tested this way.
+- Three attempts a side can only show a large effect, and candidates, authors and judges are the same family of model.
+- Method, every score and the mistakes both sides made: `HARD-EXAMS.md` and `hard-results/`.
+- Next, if the owner agrees: shorter notes about specific mistakes, tested on new exams.
 
 ## Planted defects
 
