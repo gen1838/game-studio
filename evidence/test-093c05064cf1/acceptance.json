@@ -57,7 +57,7 @@
       "id": "A6",
       "title": "Finish the room by ordinary play",
       "status": "PASS",
-      "observed": "crossed both gaps and reached the door in 3.25 s with the keyboard",
+      "observed": "crossed both gaps and reached the door in 3.16 s with the keyboard",
       "evidence": [
         "A6.png",
         "A6.json",
@@ -88,7 +88,7 @@
       "id": "A9",
       "title": "Progress survives a relaunch",
       "status": "PASS",
-      "observed": "best time 3.27 s shown after relaunch, older save loads, unreadable save kept aside",
+      "observed": "best time 3.14 s shown after relaunch, older save loads, unreadable save kept aside",
       "evidence": [
         "A9.png",
         "A9.json"

@@ -142,11 +142,11 @@ check('A6', 'Finish the room by ordinary play', async (page) => {
   need(gaps.every((g) => Math.abs(g - GAP) < 0.01), `gaps are ${gaps.map((g) => g.toFixed(2))}, expected 2.4`);
   await begin(page);
   await page.keyboard.down('ArrowRight');
-  await untilX(page, 6.6); await page.keyboard.press('Space');
+  await untilX(page, 6.15); await page.keyboard.press('Space');
   await untilX(page, 10.4); await page.keyboard.up('ArrowRight');
   await untilReady(page);
   await page.keyboard.down('ArrowRight');
-  await untilX(page, 12.3); await page.keyboard.press('Space');
+  await untilX(page, 11.8); await page.keyboard.press('Space');
   await untilPhase(page, 'cleared');
   const log = await events(page);
   need(of(log, 'landed').map((e) => e.solid).join() === 'island,goal', 'did not land on the island and then the goal');
@@ -198,9 +198,9 @@ check('A9', 'Progress survives a relaunch', async (page, game) => {
   await page.evaluate(() => localStorage.clear());
   await begin(page);
   await page.keyboard.down('ArrowRight');
-  await untilX(page, 6.6); await page.keyboard.press('Space');
+  await untilX(page, 6.15); await page.keyboard.press('Space');
   await untilX(page, 10.4); await page.keyboard.up('ArrowRight'); await untilReady(page);
-  await page.keyboard.down('ArrowRight'); await untilX(page, 12.3); await page.keyboard.press('Space');
+  await page.keyboard.down('ArrowRight'); await untilX(page, 11.8); await page.keyboard.press('Space');
   await untilPhase(page, 'cleared');
   const time = of(await events(page), 'cleared')[0].time.toFixed(2);
   const again = await game.open();

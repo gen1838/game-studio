@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Dash</title>
+<meta name="claude:search" content="One Dash is a tiny one-room platform game. You walk a small pixel creature along moonlit blue platforms and use a single dash to cross two gaps and reach a door. Plays with keyboard, gamepad or touch, and remembers your best time.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>:root{color-scheme:dark;--ink:#f4f7ff;--night:#0b1530;--lime:#d3f85f;--soft:#c3cffa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:1rem/1.5 'Space Grotesk',system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#room{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:700 1.0625rem/1.2 'Space Grotesk',system-ui,sans-serif;min-height:48px;padding:.7em 1.4em;border:0;border-radius:6px;background:var(--lime);color:var(--night);cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #7f97ee}
+
+/* The bar and the menu share one grid, so they cannot overlap. The menu sits beside the bar, or below it on narrow screens. */
+body{display:grid;grid-template:minmax(0,1fr)/minmax(min-content,1fr) minmax(0,27rem) minmax(0,1fr);column-gap:16px;align-items:start;padding:0 max(16px,3vw)}
+#bar{position:relative;grid-area:1/1;margin-top:max(14px,2.5vw);min-height:56px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 16px}
+body[data-phase=playing] #bar{grid-column:1/-1}
+#dash{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.125rem;white-space:nowrap}
+#dash svg{flex:none;width:56px;height:56px;overflow:visible}
+.track,#fill{fill:none;stroke-width:6}
+.track{stroke:#4b62ad}
+#fill{stroke:var(--soft);stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%}
+.arrow{fill:var(--lime)}
+#dash[data-ready=true] :is(.track,#fill),#dash[data-ready=false] .arrow{display:none}
+#dash[data-ready=true]{color:var(--lime)}
+#dash[data-ready=false]{color:var(--soft)}
+#pause{margin-left:auto;background:#0b1530b3;color:var(--ink)}
+
+#menu{--top:clamp(12px,11vh,88px);position:relative;grid-area:1/2;justify-self:center;margin-top:var(--top);width:min(27rem,100%);max-height:calc(100% - var(--top) - 12px);overflow-y:auto;padding:clamp(18px,3vw,30px);background:#0b1530f0;border-radius:10px;display:flex;flex-wrap:wrap;gap:12px}
+#menu h1{margin:0;width:100%;font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+#menu p{margin:0 0 6px;width:100%;font-size:1.125rem;color:var(--soft)}
+#menu dl{width:100%;margin:8px 0 0;display:grid;gap:4px;font-size:.9375rem}
+#menu dl div{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:12px}
+dt{font-weight:700}dd{margin:0;color:var(--soft)}
+body:not([data-phase=playing]) :is(#dash,#pause,#touch){display:none}
+body[data-phase=paused] #dash{display:flex}
+
+#touch{position:fixed;inset:auto 0 0;padding:16px;display:none;gap:12px}
+#touch button{min-width:72px;min-height:72px;background:#0b1530cc;color:var(--ink);box-shadow:inset 0 0 0 2px #7f97ee;touch-action:none;font-size:min(1.0625rem,22px)}
+#touch #touch-dash{margin-left:auto;min-width:104px;background:var(--lime);color:var(--night)}
+@media(pointer:coarse){#touch{display:flex}#pause{min-width:72px}}
+body[data-device=touch] #touch{display:flex}
+@media(max-height:460px){#menu{padding:14px 16px;gap:8px 12px}#menu h1{font-size:min(2rem,34px)}#menu p{margin:0;font-size:min(1.125rem,20px)}#menu dl{margin:0;gap:0}#menu button{padding:.5em 1.2em}body[data-phase=paused] #menu dl{display:none}}
+@media(max-width:700px) and (orientation:portrait){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}#menu{--top:12px;grid-area:2/1}}
+</style>
+</head>
+<body data-phase="title" data-device="keyboard">
+<canvas id="room" role="img" aria-label="A small creature on a platform, with two gaps between it and a door on the right"></canvas>
+
+<div id="bar">
+  <div id="dash" data-ready="true">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="track" cx="24" cy="24" r="19"/>
+      <circle id="fill" cx="24" cy="24" r="19" pathLength="100"/>
+      <path class="arrow" d="M3 16 H23 V5 L46 24 L23 43 V32 H3 Z"/>
+    </svg>
+    <span id="dash-label" role="status">Dash ready</span>
+  </div>
+  <button id="pause" type="button">Pause</button>
+</div>
+
+<div id="touch">
+  <button id="touch-left" type="button" aria-label="Walk left">&#9664;</button>
+  <button id="touch-right" type="button" aria-label="Walk right">&#9654;</button>
+  <button id="touch-dash" type="button">Dash</button>
+</div>
+
+<main id="menu">
+  <h1 id="heading">One Dash</h1>
+  <p id="text">Reach the door.</p>
+  <button id="main" type="button">Play</button>
+  <button id="again" class="quiet" type="button" hidden>Restart the room</button>
+  <button id="sound" class="quiet" type="button">Turn sound off</button>
+  <dl id="controls">
+    <div><dt>Walk</dt><dd>Arrow keys, A and D, or left stick</dd></div>
+    <div><dt>Dash</dt><dd>Space, Shift or X, or gamepad A</dd></div>
+    <div><dt>Pause</dt><dd>Esc or P, or gamepad Start</dd></div>
+    <div><dt>Restart</dt><dd>R, or gamepad Back</dd></div>
+  </dl>
+</main>
+<script>{
+globalThis.BUILD_ID = 'production-94850cef7eb2';
+globalThis.DASH_RULES = {"id":"DASH_RULES","version":1,"owner":"designer","ticks_per_second":120,"dash":{"range_world_units":3,"range_tolerance":0.05,"duration_ticks":24,"cooldown_ticks":120,"cooldown_starts":"on acceptance","gravity_during_dash":false,"hold_repeats":false,"queue_early_input":false,"ledge_grace_ticks":10,"wall_contact":"stop, keep the charge spent"},"player":{"width":0.8,"height":1,"walk_speed":4.5,"gravity":34,"max_fall_speed":18},"pause_freezes_timer":true,"restart_ready":true,"room":{"start_x":2.6,"gap_width":2.4,"fail_y":-4,"door_x":18.6,"solids":[{"id":"wall_left","x":0,"y":0,"w":0.5,"h":6},{"id":"start","x":0,"y":-6,"w":7,"h":6},{"id":"island","x":9.4,"y":-6,"w":3.2,"h":6},{"id":"goal","x":15,"y":-6,"w":5,"h":6},{"id":"wall_right","x":19.5,"y":0,"w":0.5,"h":6}]}};
+const { newDash, dashReady, tryDash, dashStep, endDash, tickCooldown } = (() => {
+// The dash. It owns the cooldown: every readiness cue reads dash.cooldownTicks.
+function newDash() {
+  return { cooldownTicks: 0, activeTicks: 0, dir: 1, travelled: 0 };
+}
+
+function dashReady(dash) {
+  return dash.cooldownTicks === 0;
+}
+
+// Called once per accepted-or-rejected press. Nothing is queued.
+function tryDash(dash, player, rules, emit) {
+  if (dash.cooldownTicks > 0) return emit('dash_rejected', { reason: 'recharging' });
+  if (!player.grounded && player.airTicks > rules.dash.ledge_grace_ticks) {
+    return emit('dash_rejected', { reason: 'airborne' });
+  }
+  dash.cooldownTicks = rules.dash.cooldown_ticks;
+  dash.activeTicks = rules.dash.duration_ticks;
+  dash.dir = player.dir;
+  dash.travelled = 0;
+  player.vy = 0;
+  // A late dash starts from the ledge just left, so the short fall cannot clip the far side.
+  if (!player.grounded) player.y = player.ledgeY;
+  emit('dash_started', { x: player.x, dir: dash.dir });
+}
+
+// Returns the horizontal distance the dash wants to move this tick.
+function dashStep(dash, rules) {
+  return (dash.dir * rules.dash.range_world_units) / rules.dash.duration_ticks;
+}
+
+function endDash(dash, player, reason, emit) {
+  dash.activeTicks = 0;
+  emit('dash_ended', { x: player.x, reason });
+}
+
+function tickCooldown(dash, emit) {
+  if (dash.cooldownTicks === 0) return;
+  dash.cooldownTicks -= 1;
+  if (dash.cooldownTicks === 0) emit('dash_ready', {});
+}
+
+return { newDash, dashReady, tryDash, dashStep, endDash, tickCooldown };
+})();
+const { newPlayer, stepPlayer } = (() => {
+
+function newPlayer(rules) {
+  return { x: rules.room.start_x, y: 0, ledgeY: 0, vy: 0, dir: 1, grounded: true, airTicks: 0, moving: false };
+}
+
+const EPS = 1e-9;
+
+// x is the player's centre and y is the feet.
+function hits(player, solid, rules) {
+  const half = rules.player.width / 2;
+  return player.x + half > solid.x + EPS && player.x - half < solid.x + solid.w - EPS &&
+    player.y + rules.player.height > solid.y + EPS && player.y < solid.y + solid.h - EPS;
+}
+
+function moveX(player, dx, rules) {
+  player.x += dx;
+  const half = rules.player.width / 2;
+  for (const s of rules.room.solids) {
+    if (!hits(player, s, rules)) continue;
+    player.x = dx > 0 ? s.x - half : s.x + s.w + half;
+    return true;
+  }
+  return false;
+}
+
+function moveY(player, dy, rules) {
+  player.y += dy;
+  for (const s of rules.room.solids) {
+    if (!hits(player, s, rules)) continue;
+    player.y = dy <= 0 ? s.y + s.h : s.y - rules.player.height;
+    return s;
+  }
+  return null;
+}
+
+function stepPlayer(player, dash, input, rules, emit) {
+  const dt = 1 / rules.ticks_per_second;
+  if (dash.activeTicks === 0 && input.move !== 0) player.dir = Math.sign(input.move);
+  if (input.dashPressed) tryDash(dash, player, rules, emit);
+
+  if (dash.activeTicks > 0) {
+    const blocked = moveX(player, dashStep(dash, rules), rules);
+    dash.activeTicks -= 1;
+    player.grounded = false;
+    player.moving = true;
+    if (blocked) endDash(dash, player, 'wall', emit);
+    else if (dash.activeTicks === 0) endDash(dash, player, 'complete', emit);
+    if (dash.activeTicks > 0) return;
+  } else {
+    player.moving = input.move !== 0;
+    if (input.move) moveX(player, input.move * rules.player.walk_speed * dt, rules);
+  }
+
+  const wasGrounded = player.grounded;
+  player.vy = Math.max(player.vy - rules.player.gravity * dt, -rules.player.max_fall_speed);
+  const floor = moveY(player, player.vy * dt, rules);
+  player.grounded = Boolean(floor);
+  if (floor) {
+    if (!wasGrounded) emit('landed', { x: player.x, solid: floor.id });
+    player.vy = 0;
+    player.ledgeY = player.y;
+    player.airTicks = 0;
+  } else player.airTicks += 1;
+}
+
+return { newPlayer, stepPlayer };
+})();
+const { createSim } = (() => {
+
+// The whole game state. It only advances through tick(), so frame rate cannot change the rules.
+function createSim(rules, onEvent = () => {}) {
+  const sim = { phase: 'title', tick: 0, attempt: 0, player: newPlayer(rules), dash: newDash() };
+  const emit = (type, data) => onEvent({ type, tick: sim.tick, ...data });
+
+  sim.start = () => {
+    sim.tick = 0;
+    sim.attempt += 1;
+    sim.player = newPlayer(rules);
+    sim.dash = newDash();
+    sim.phase = 'playing';
+    emit('run_started', { attempt: sim.attempt });
+  };
+  sim.pause = () => { if (sim.phase === 'playing') sim.phase = 'paused'; };
+  sim.resume = () => { if (sim.phase === 'paused') sim.phase = 'playing'; };
+  sim.toTitle = () => { sim.phase = 'title'; sim.attempt = 0; sim.player = newPlayer(rules); sim.dash = newDash(); };
+  sim.ready = () => dashReady(sim.dash);
+  sim.time = () => sim.tick / rules.ticks_per_second;
+
+  sim.step = (input) => {
+    if (sim.phase !== 'playing') return;
+    sim.tick += 1;
+    tickCooldown(sim.dash, emit);
+    stepPlayer(sim.player, sim.dash, input, rules, emit);
+    if (sim.player.y < rules.room.fail_y) {
+      sim.phase = 'fallen';
+      emit('fell', { x: sim.player.x });
+    } else if (sim.player.grounded && sim.player.x >= rules.room.door_x - 0.3) {
+      sim.phase = 'cleared';
+      emit('cleared', { time: sim.time() });
+    }
+  };
+  return sim;
+}
+
+return { createSim };
+})();
+const { createClock } = (() => {
+// Converts frame times into whole simulation ticks, so 30, 60 and 144 FPS play the same.
+function createClock(ticksPerSecond) {
+  const tickMs = 1000 / ticksPerSecond;
+  let carry = 0;
+  return {
+    ticksFor(frameMs) {
+      carry += Math.min(frameMs, 100);
+      const ticks = Math.floor(carry / tickMs + 1e-6);
+      carry = Math.max(0, carry - ticks * tickMs);
+      return ticks;
+    },
+    reset() { carry = 0; },
+  };
+}
+
+return { createClock };
+})();
+const { createView } = (() => {
+// Draws the room. Reads simulation state and events, and never changes either.
+const BODY = [
+  '..######..',
+  '.########.',
+  '##########',
+  '#####..###',
+  '#####..###',
+  '##########',
+  '##########',
+  '.########.',
+];
+const scatter = (i) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
+const LIME = '#d3f85f';
+const SPENT = '#9db4ff';
+
+function createView(canvas, rules) {
+  const g = canvas.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, U = 40, camX = 0, ground = 0;
+  let trail = [], dust = [], readyPulse = 0;
+
+  function resize() {
+    const box = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    W = box.width; H = box.height;
+    canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    U = Math.max(Math.min(W / 20, H / 8), 30);
+    ground = Math.round(H * 0.66);
+  }
+
+  const sx = (x) => (x - camX) * U;
+  const sy = (y) => ground - y * U;
+
+  function onEvent(e) {
+    if (e.type === 'run_started') { trail = []; dust = []; readyPulse = 0; }
+    if (e.type === 'dash_ready') readyPulse = 1;
+    if (calm.matches) return;
+    if (e.type === 'dash_started' || e.type === 'landed') {
+      for (let i = 0; i < 7; i++) dust.push({ x: e.x, y: 0.05, vx: (i - 3) * 0.5 - (e.dir ?? 0) * 2, vy: 0.6 + (i % 3) * 0.5, life: 1 });
+    }
+  }
+
+  function sky(t) {
+    const grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#0b1530'); grad.addColorStop(0.62, '#1d3173'); grad.addColorStop(1, '#0b1530');
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    const r = Math.min(W, H) * 0.17;
+    const mx = W * 0.7 - camX * U * 0.05, my = H * 0.27;
+    g.fillStyle = '#31489a'; g.beginPath(); g.arc(mx, my, r * 1.35, 0, 7); g.fill();
+    g.fillStyle = '#c9d5ff'; g.beginPath(); g.arc(mx, my, r, 0, 7); g.fill();
+    g.fillStyle = '#a9baf5';
+    for (const [dx, dy, s] of [[-0.35, -0.2, 0.2], [0.3, 0.32, 0.26], [0.12, -0.5, 0.12]]) {
+      g.beginPath(); g.arc(mx + dx * r, my + dy * r, s * r, 0, 7); g.fill();
+    }
+    for (let i = 0; i < 46; i++) {
+      const x = scatter(i) * W, y = scatter(i + 99) * H * 0.55;
+      if (Math.hypot(x - mx, y - my) < r * 1.5) continue;
+      g.fillStyle = i % 5 ? '#6f86cf' : '#e7edff';
+      const size = i % 5 ? 2 : 3;
+      g.fillRect(x, y, size, size);
+    }
+    for (const [depth, color, base, step] of [[0.12, '#24397f', 0.42, 1.9], [0.3, '#182a62', 0.26, 2.6]]) {
+      g.fillStyle = color;
+      for (let i = -2; i < 22; i++) {
+        const h = (1.1 + ((i * 7 + 21) % 5) * 0.42) * U * (1 + base);
+        g.fillRect(i * step * U - camX * U * depth, ground - h * 0.8, step * U * 0.78, H);
+      }
+    }
+    // Everything below the ledge line falls into darkness, so a gap never looks like ground.
+    const pit = g.createLinearGradient(0, ground - U * 0.5, 0, ground + U * 0.7);
+    pit.addColorStop(0, '#070d2000'); pit.addColorStop(1, '#070d20');
+    g.fillStyle = pit; g.fillRect(0, ground - U * 0.5, W, H);
+  }
+
+  function solids() {
+    for (const s of rules.room.solids) {
+      const x = sx(s.x), w = s.w * U;
+      if (s.y >= 0) {
+        g.fillStyle = '#2445b8'; g.fillRect(x, sy(s.h), w, s.h * U);
+        g.fillStyle = '#4c6fe6'; g.fillRect(s.x === 0 ? x + w - 4 : x, sy(s.h), 4, s.h * U);
+        continue;
+      }
+      const y = sy(0), depth = H - y;
+      const face = g.createLinearGradient(0, y, 0, H);
+      face.addColorStop(0, '#2c50d4'); face.addColorStop(1, '#122158');
+      g.fillStyle = face; g.fillRect(x, y, w, depth);
+      g.fillStyle = '#1e3a9f';
+      for (let row = 0; row * 0.7 * U < depth; row++) {
+        for (let c = 0; c + 0.8 < s.w; c++) if ((c * 3 + row * 5) % 4 === 0) g.fillRect(x + (c + 0.12) * U, y + (0.4 + row * 0.7) * U, U * 0.62, U * 0.3);
+      }
+      g.fillStyle = '#93abff'; g.fillRect(x, y, w, Math.max(4, U * 0.12));
+      g.fillStyle = '#e7edff'; g.fillRect(x, y, U * 0.16, Math.max(4, U * 0.12)); g.fillRect(x + w - U * 0.16, y, U * 0.16, Math.max(4, U * 0.12));
+    }
+  }
+
+  function door(cleared) {
+    const x = sx(rules.room.door_x), w = U * 1.05, h = U * 1.7, y = sy(0);
+    g.fillStyle = '#ffffff14'; g.beginPath(); g.arc(x, y - h * 0.5, U * 1.5, 0, 7); g.fill();
+    g.fillStyle = '#f4f7ff'; g.fillRect(x - w / 2 - 4, y - h - 4, w + 8, h + 4);
+    g.fillStyle = cleared ? LIME : '#0f1d3a'; g.fillRect(x - w / 2, y - h, w, h);
+    g.fillStyle = cleared ? '#0f1d3a' : LIME;
+    g.beginPath(); g.moveTo(x - w * 0.18, y - h * 0.72); g.lineTo(x + w * 0.26, y - h * 0.5); g.lineTo(x - w * 0.18, y - h * 0.28); g.fill();
+  }
+
+  // Ready: lime, ears up. Spent: pale blue, ears down. Shape and colour both change.
+  function creature(px, py, dir, ready, t, moving, stretch, alpha = 1) {
+    const w = rules.player.width * U * stretch, h = rules.player.height * U * 0.8 / Math.sqrt(stretch);
+    const cell = w / 10, row = h / BODY.length, legs = rules.player.height * U * 0.2;
+    const left = sx(px) - w / 2, top = sy(py) - h - legs * 0.9;
+    g.globalAlpha = alpha;
+    g.fillStyle = ready ? LIME : SPENT;
+    BODY.forEach((line, r) => {
+      for (let c = 0; c < 10; c++) if (line[dir > 0 ? c : 9 - c] === '#') {
+        const x0 = Math.round(left + c * cell), y0 = Math.round(top + r * row);
+        g.fillRect(x0, y0, Math.round(left + (c + 1) * cell) - x0, Math.round(top + (r + 1) * row) - y0);
+      }
+    });
+    if (ready) { g.fillRect(left + cell, top - row * 2, cell * 2, row * 2.2); g.fillRect(left + cell * 7, top - row * 2, cell * 2, row * 2.2); }
+    else { g.fillRect(left - cell, top + row, cell * 2, row * 1.5); g.fillRect(left + cell * 9, top + row, cell * 2, row * 1.5); }
+    const swing = moving && !calm.matches ? Math.sin(t / 45) * legs * 0.45 : 0;
+    g.fillRect(left + cell * 1.5, top + h - 1, cell * 2.4, legs * 0.95 - Math.max(0, swing));
+    g.fillRect(left + cell * 6.1, top + h - 1, cell * 2.4, legs * 0.95 - Math.max(0, -swing));
+    if (alpha === 1) {
+      const blink = t % 3400 < 110;
+      const eye = left + (dir > 0 ? 5 : 3) * cell;
+      g.fillStyle = '#0b1530'; g.fillRect(eye, top + row * (blink ? 4 : 3), cell * 2, row * (blink ? 0.6 : 2));
+    }
+    g.globalAlpha = 1;
+  }
+
+  function draw(sim, t, dt) {
+    const p = sim.player, dashing = sim.dash.activeTicks > 0;
+    const view = W / U;
+    const want = Math.max(0, Math.min(20 - view, p.x - view * 0.42));
+    camX = view >= 20 ? (20 - view) / 2 : sim.tick < 2 || calm.matches ? want : camX + (want - camX) * Math.min(1, dt * 9);
+    sky(t); solids(); door(sim.phase === 'cleared');
+    if (dashing && !calm.matches) trail.push({ x: p.x, y: p.y, life: 1 });
+    // The trail stays behind the player, so it never covers the landing edge ahead.
+    for (const s of trail) { s.life -= dt * 5; if (s.life > 0) creature(s.x, s.y, sim.dash.dir, false, t, false, 1.1, s.life * 0.22); }
+    trail = trail.filter((s) => s.life > 0);
+    g.fillStyle = '#dfe6ff';
+    for (const d of dust) { d.life -= dt * 3; d.x += d.vx * dt; d.y += d.vy * dt; if (d.life > 0) g.fillRect(sx(d.x), sy(d.y), U * 0.1 * d.life + 1, U * 0.1 * d.life + 1); }
+    dust = dust.filter((d) => d.life > 0);
+    if (readyPulse > 0) {
+      readyPulse -= dt * 2.6;
+      g.strokeStyle = LIME; g.lineWidth = 3; g.globalAlpha = Math.max(0, readyPulse);
+      const r = U * (calm.matches ? 0.95 : 0.7 + (1 - readyPulse) * 0.7);
+      g.beginPath(); g.arc(sx(p.x), sy(p.y + 0.5), r, 0, 7); g.stroke(); g.globalAlpha = 1;
+    }
+    creature(p.x, p.y, p.dir, sim.ready(), t, p.moving && !dashing && sim.phase === 'playing', dashing && !calm.matches ? 1.3 : 1);
+  }
+
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  return { draw, onEvent };
+}
+
+return { createView };
+})();
+const { createHud } = (() => {
+// Interface. It reads the simulation's own cooldown and keeps no timer.
+const $ = (id) => document.getElementById(id);
+const COPY = {
+  title: { title: 'One Dash', text: 'Reach the door.', main: 'Play' },
+  paused: { title: 'Paused', text: 'The dash waits with you.', main: 'Resume' },
+  fallen: { title: 'You fell', text: 'Back to the start, and try again.', main: 'Try again' },
+  cleared: { title: 'You made it', text: '', main: 'Play again' },
+};
+const seconds = (t) => t.toFixed(2) + ' s';
+
+function createHud(rules, actions) {
+  let shownPhase = null, shownReady = null;
+  $('main').onclick = actions.main;
+  $('again').onclick = actions.restart;
+  $('sound').onclick = actions.mute;
+  $('pause').onclick = actions.pause;
+
+  function setMuted(muted) {
+    $('sound').textContent = muted ? 'Turn sound on' : 'Turn sound off';
+  }
+
+  function render(sim, save, stored, device) {
+    const left = sim.dash.cooldownTicks, ready = left === 0;
+    if (ready !== shownReady) {
+      shownReady = ready;
+      $('dash').dataset.ready = ready;
+      $('dash-label').textContent = ready ? 'Dash ready' : 'Recharging';
+    }
+    $('fill').style.strokeDashoffset = ready ? 0 : 100 * (left / rules.dash.cooldown_ticks);
+    document.body.dataset.device = device;
+    if (sim.phase === shownPhase) return;
+    shownPhase = sim.phase;
+    document.body.dataset.phase = sim.phase;
+    const copy = COPY[sim.phase];
+    $('menu').hidden = !copy;
+    if (!copy) { document.activeElement?.blur?.(); return; }
+    $('heading').textContent = copy.title;
+    $('main').textContent = copy.main;
+    $('again').hidden = sim.phase !== 'paused';
+    $('controls').hidden = sim.phase === 'cleared' || sim.phase === 'fallen';
+    let text = copy.text;
+    if (sim.phase === 'cleared') {
+      text = `${seconds(sim.time())} on attempt ${sim.attempt}. Best time ${seconds(save.best)}.`;
+      if (!stored) text += ' This browser would not save it.';
+    }
+    if (sim.phase === 'title' && save.cleared) text += ` Best time ${seconds(save.best)}.`;
+    $('text').textContent = text;
+    $('main').focus({ preventScroll: true });
+  }
+  return { render, setMuted };
+}
+
+return { createHud };
+})();
+const { createAudio } = (() => {
+// Every cue is synthesised here, so there are no audio files or licences to track.
+const CUES = {
+  dash_started: [[520, 180, 0.13, 'sawtooth', 0.05]],
+  dash_rejected: [[150, 120, 0.09, 'square', 0.04]],
+  dash_ready: [[620, 620, 0.07, 'triangle', 0.12], [930, 930, 0.1, 'triangle', 0.12, 0.07]],
+  landed: [[130, 70, 0.08, 'sine', 0.16]],
+  fell: [[320, 60, 0.45, 'triangle', 0.12]],
+  cleared: [[523, 523, 0.12, 'triangle', 0.12], [659, 659, 0.12, 'triangle', 0.12, 0.11], [784, 784, 0.3, 'triangle', 0.12, 0.22]],
+};
+
+function createAudio(muted) {
+  let ctx = null;
+  return {
+    muted,
+    unlock() {
+      try { ctx ??= new AudioContext(); ctx.resume(); } catch { ctx = null; }
+    },
+    play(type) {
+      if (this.muted || !ctx || !CUES[type]) return;
+      for (const [from, to, length, wave, volume, delay = 0] of CUES[type]) {
+        const t = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(from, t);
+        osc.frequency.exponentialRampToValueAtTime(to, t + length);
+        gain.gain.setValueAtTime(volume, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + length);
+      }
+    },
+  };
+}
+
+return { createAudio };
+})();
+const { createInput } = (() => {
+// Turns keyboard, gamepad and touch into { move, dashPressed } plus menu actions.
+// A dash needs a fresh press: holding, key repeat and presses made before a run starts never count.
+const KEYS = {
+  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+  Space: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash', KeyX: 'dash',
+  Escape: 'pause', KeyP: 'pause', KeyR: 'restart', KeyM: 'mute', Enter: 'confirm',
+};
+const PAD = { 0: 'dash', 2: 'dash', 9: 'pause', 8: 'restart', 14: 'left', 15: 'right' };
+
+function createInput(target, onAction) {
+  const held = new Set();
+  // Gamepad actions ignored after releaseAll until they are seen released.
+  const padBlocked = new Set();
+  let dashPressed = false;
+  let device = 'keyboard';
+  const press = (source, action) => {
+    const id = source + ':' + action;
+    if (held.has(id)) return;
+    held.add(id);
+    // onAction returns true when a menu used the press, so it must not also dash.
+    if (onAction(action, source)) return;
+    if (action === 'dash') dashPressed = true;
+  };
+  const release = (source, action) => held.delete(source + ':' + action);
+  const down = (action) => [...held].some((id) => id.endsWith(':' + action));
+
+  target.addEventListener('keydown', (e) => {
+    const action = KEYS[e.code];
+    if (!action || e.ctrlKey || e.metaKey || e.altKey) return;
+    // A key held since before a menu opened must not press the menu's button.
+    if (e.repeat) return e.preventDefault();
+    // Let focused buttons handle their own Enter and Space.
+    if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
+    e.preventDefault();
+    device = 'keyboard';
+    press(e.code, action);
+  });
+  target.addEventListener('keyup', (e) => {
+    const action = KEYS[e.code];
+    if (action) release(e.code, action);
+  });
+
+  function bindTouch(button, action) {
+    const off = () => release('touch', action);
+    button.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      device = 'touch';
+      button.setPointerCapture?.(e.pointerId);
+      press('touch', action);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, off);
+  }
+
+  // Movement may resume while held. Everything else needs a fresh press.
+  function blockPad() {
+    for (const action of Object.values(PAD)) if (action !== 'left' && action !== 'right') padBlocked.add(action);
+  }
+
+  let hadPad = false;
+  function pollPad() {
+    const pad = [...(navigator.getGamepads?.() ?? [])].find((p) => p?.connected);
+    if (!pad) {
+      if (hadPad) { for (const action of Object.values(PAD)) release('pad', action); blockPad(); }
+      hadPad = false;
+      return;
+    }
+    hadPad = true;
+    const now = new Set();
+    for (const [index, action] of Object.entries(PAD)) if (pad.buttons[index]?.pressed) now.add(action);
+    if (pad.axes[0] < -0.4) now.add('left');
+    if (pad.axes[0] > 0.4) now.add('right');
+    for (const action of new Set(Object.values(PAD))) {
+      if (!now.has(action)) { padBlocked.delete(action); release('pad', action); }
+      else if (!padBlocked.has(action)) { device = 'gamepad'; press('pad', action); }
+    }
+  }
+
+  return {
+    bindTouch, pollPad,
+    device: () => device,
+    read() {
+      const input = { move: (down('right') ? 1 : 0) - (down('left') ? 1 : 0), dashPressed };
+      dashPressed = false;
+      return input;
+    },
+    clearPending() { dashPressed = false; },
+    releaseAll() {
+      held.clear();
+      dashPressed = false;
+      blockPad();
+    },
+  };
+}
+
+return { createInput };
+})();
+const { loadSave, recordClear } = (() => {
+// Saved progress: { v: 1, cleared, best }. Unreadable data is copied aside, never destroyed.
+const KEY = 'one-dash-save';
+const EMPTY = { v: 1, cleared: false, best: null };
+
+function loadSave(store) {
+  let raw = null;
+  try { raw = store?.getItem(KEY) ?? null; } catch { return { ...EMPTY }; }
+  if (raw === null) return { ...EMPTY };
+  try {
+    const data = JSON.parse(raw);
+    // Version 0 stored only the best time as a number.
+    if (typeof data === 'number' && data > 0) return { v: 1, cleared: true, best: data };
+    const bestOk = data?.best === null || (typeof data?.best === 'number' && data.best > 0);
+    if (data?.v === 1 && typeof data.cleared === 'boolean' && bestOk) return { v: 1, cleared: data.cleared, best: data.best };
+  } catch { /* handled below */ }
+  try { store.setItem(KEY + '-unreadable', raw); } catch { /* storage is full or blocked */ }
+  return { ...EMPTY };
+}
+
+// Returns the new save and whether it was really stored.
+function recordClear(store, save, time) {
+  const next = { v: 1, cleared: true, best: save.best === null ? time : Math.min(save.best, time) };
+  try {
+    store.setItem(KEY, JSON.stringify(next));
+    return { save: next, stored: store.getItem(KEY) === JSON.stringify(next) };
+  } catch { return { save: next, stored: false }; }
+}
+
+return { loadSave, recordClear };
+})();
+
+const rules = globalThis.DASH_RULES;
+let store = null;
+try { store = localStorage; } catch { /* private mode: play without saving */ }
+
+let save = loadSave(store);
+let stored = true;
+let hook = null;
+const audio = createAudio(readMuted());
+
+function readMuted() { try { return store?.getItem('one-dash-muted') === '1'; } catch { return false; } }
+
+const sim = createSim(rules, (e) => {
+  audio.play(e.type);
+  view.onEvent(e);
+  hook?.onEvent(e);
+  if (e.type === 'cleared') ({ save, stored } = recordClear(store, save, e.time));
+});
+const view = createView(document.getElementById('room'), rules);
+const clock = createClock(rules.ticks_per_second);
+
+function start() {
+  if (sim.phase === 'cleared') sim.attempt = 0;
+  sim.start();
+  input.clearPending();
+  clock.reset();
+}
+function mute() {
+  audio.muted = !audio.muted;
+  try { store?.setItem('one-dash-muted', audio.muted ? '1' : '0'); } catch { /* not saved */ }
+  hud.setMuted(audio.muted);
+}
+function mainAction() {
+  audio.unlock();
+  if (sim.phase === 'paused') { sim.resume(); input.clearPending(); clock.reset(); } else if (sim.phase !== 'playing') start();
+}
+
+const hud = createHud(rules, { main: mainAction, restart: start, mute, pause: () => sim.pause() });
+hud.setMuted(audio.muted);
+
+const input = createInput(window, (action, source) => {
+  audio.unlock();
+  if (action === 'mute') { mute(); return true; }
+  if (sim.phase === 'playing') {
+    if (action === 'pause') { sim.pause(); return true; }
+    if (action === 'restart') { start(); return true; }
+    return false;
+  }
+  // Shift also moves focus backwards with Tab, so in menus it does nothing.
+  if (String(source).startsWith('Shift')) return true;
+  if (action === 'dash' || action === 'confirm') { mainAction(); return true; }
+  if (action === 'pause' && sim.phase === 'paused') { mainAction(); return true; }
+  if (action === 'restart' && sim.phase !== 'title') { start(); return true; }
+  return false;
+});
+for (const action of ['left', 'right', 'dash']) input.bindTouch(document.getElementById('touch-' + action), action);
+const leave = () => { input.releaseAll(); sim.pause(); };
+window.addEventListener('blur', leave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
+
+
+
+let last = performance.now();
+function frame(now) {
+  const elapsed = now - last;
+  last = now;
+  input.pollPad();
+  if (sim.phase === 'playing') {
+    for (let n = clock.ticksFor(elapsed); n > 0 && sim.phase === 'playing'; n--) {
+      hook?.beforeTick();
+      sim.step(input.read());
+      hook?.afterTick();
+    }
+  }
+  view.draw(sim, now, Math.min(elapsed, 100) / 1000);
+  hud.render(sim, save, stored, input.device());
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+}</script>
+</body>
+</html>

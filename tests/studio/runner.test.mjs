@@ -22,9 +22,9 @@ function report(s, dir, change = () => {}) {
   const id = JSON.parse(readFileSync(join(dir, 'studio/state/state.json'))).tickets.DASH_01.builds.at(-1);
   mkdirSync(join(dir, `evidence/${id}`), { recursive: true }); mkdirSync(join(dir, 'tests/qa/reports'), { recursive: true });
   writeFileSync(join(dir, `evidence/${id}/a.png`), 'x');
-  const ids = JSON.parse(readFileSync(join(dir, 'tickets/DASH_01.json'))).acceptance.map((a) => a.id);
+  const ticket = JSON.parse(readFileSync(join(dir, 'tickets/DASH_01.json'))), ids = ticket.acceptance.map((a) => a.id);
   const suite = { checks: ids.map((i) => ({ id: i, status: 'PASS' })) };
-  const r = { task_id: 'DASH_01', revision: 'r2', role: 'qa', build_id: id, checks: ids.map((i) => ({ id: i, status: 'PASS', observed: 'seen', evidence: [`evidence/${id}/a.png`] })) };
+  const r = { task_id: 'DASH_01', revision: ticket.revision, role: 'qa', build_id: id, checks: ids.map((i) => ({ id: i, status: 'PASS', observed: 'seen', evidence: [`evidence/${id}/a.png`] })) };
   change(r, suite);
   writeFileSync(join(dir, `evidence/${id}/acceptance.json`), JSON.stringify(suite));
   writeFileSync(join(dir, 'tests/qa/reports/r.json'), JSON.stringify(r));
@@ -54,7 +54,7 @@ test('a build stops when someone changed a file outside scope', (t) => {
 test('verdicts need every check, real evidence and the protected suite', (t) => {
   const { dir, studio } = copy(t);
   studio('start', 'DASH_01'); assert.ok(studio('build', 'DASH_01').ok);
-  assert.match(report(studio, dir, (r) => r.checks.pop()).text, /A9 is missing/);
+  assert.match(report(studio, dir, (r) => r.checks.shift()).text, /A1 is missing/);
   assert.match(report(studio, dir, (r) => { r.checks[0].evidence = ['evidence/none.png']; }).text, /needs an observation and evidence/);
   assert.match(report(studio, dir, (r) => { r.build_id = 'test-000000000000'; }).text, /latest build/);
   assert.match(report(studio, dir, (r) => { r.role = 'gameplay'; }).text, /must come from qa/);
