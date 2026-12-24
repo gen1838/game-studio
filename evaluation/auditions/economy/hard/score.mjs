@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { season, validate, GOODS, TOOLS, DAYS, FESTIVAL } from './scoring/sim.mjs';
 import { planner, careless, away, FISH, GLASS, SAIL, NO_FISH, NO_GLASS, NO_SAIL } from './scoring/players.mjs';
 
-const SEEDS = [7101, 7202, 7303, 7404];
+const SEEDS = [7101, 7202, 7303, 7404, 7505, 7606, 7707, 7808];
 const HABIT = ['casual', 'regular', 'keen'];
 const PACE = { casual: [4, 10, 15, 19], regular: [6, 14, 21, 26], keen: [7, 17, 25, 31] };
 const CHECK_DAYS = [7, 28, 56, 84];

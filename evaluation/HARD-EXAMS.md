@@ -43,6 +43,8 @@ Written on 2026-12-24, before any hard exam was written or run. Do not change th
 | ux | 2 | 31.3 measured of 50. The judged half was not run, because it would need 43.8 of 50 to pass the limit | In range, locked |
 | npc | 2 | 69.3 | In range, locked |
 
+The author of the economy exam read that role's short entry in `studio/roster.json` (its one-line job description and commands). They opened none of its notes. The other authors read nothing about the roles.
+
 ## Results
 
 ### Environment: no difference shown

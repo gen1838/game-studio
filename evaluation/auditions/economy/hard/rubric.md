@@ -1,6 +1,6 @@
 # Rubric: Saltglass economy, version 2 (grader only)
 
-Run `node score.mjs <candidate folder>`: one process, about 15 seconds when idle, always the same result. It reads only `economy.json` and uses its own simulator and players in `scoring/`. `scoring/sim.mjs` must stay identical to `fixtures/sim.mjs`. The script's score is final. Keep `scoring/`, `reference/`, `naive/`, `score.mjs` and this page away from the candidate.
+Run `node score.mjs <candidate folder>`: one process, about 20 seconds when idle, always the same result. It reads only `economy.json` and uses its own simulator and players in `scoring/`. `scoring/sim.mjs` must stay identical to `fixtures/sim.mjs`. The script's score is final. Keep `scoring/`, `reference/`, `naive/`, `score.mjs` and this page away from the candidate.
 
 | Part | Points | What is measured | Why a professional cares |
 |---|---|---|---|
@@ -26,3 +26,11 @@ Run `node score.mjs <candidate folder>`: one process, about 15 seconds when idle
 - The live change has three numbers to mend a pace that every other number shaped.
 
 No method is favoured: hand reasoning, own test players and automatic search can all score. Only the brief's wishes are measured. Exact full-mark lines are not given where the brief speaks in words, but each lies inside those words.
+
+## Measured on 2026-12-24
+- `reference/`: 76.6, and 75.2 to 78.7 on three other sets of seeds. It was tuned by long automatic search with this script on other seeds, so it shows about what is reachable, not what a candidate could do blind.
+- `naive/`: 40.5, one draft by hand, written by the author, who already knew the game well. `fixtures/draft.json`: 13.4.
+- The version 1 calibration attempt (89.5 then): 61.8. Its file had to be rounded to plain numbers, and the author filled in the festival, carry-over and live entries with plain guesses, so this is an estimate.
+- The same file scored on four sets of seeds moves by 1 to 4 points. Treat smaller differences as nothing.
+- 78 random valid files: best 22. All-lowest, all-highest and all-middle files: 0. Missing, broken or invalid files: 0.
+- Extreme files can take a few minutes. After 10 minutes the script gives 0; run it again if the machine was busy.
