@@ -39,3 +39,7 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 |---|---|---|---|
 | environment | 1 | Fairness check | 5 must-fix faults: near cloud scored as island, uneven rock marked down, batches counted differently from the tool, secret decoy trades, a cheat by picture size |
 | environment | 2 | Repaired | Reference 37.6 of 50 measured, naive 12.0 |
+| environment | 2 | Plain agent, three judges | 76.7: too easy (over 75). Back to the author |
+| npc | 1 | Fairness check | Foes who flee win "close fights" (+16); hidden aim help for the player (5 to 7 points); players' habits not as described; too much luck |
+| ux | 1 | Fairness check | 6 must-fix faults, among them a false zero for a late start and half marks for easing by the game's clock |
+| ux | 2 | Repaired | Reference 49.7 of 60 measured, naive 9.2, sample 0. Marks 2.4 times too large lose only 2.6, so that is left to the judges |
