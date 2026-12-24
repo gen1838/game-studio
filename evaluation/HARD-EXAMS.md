@@ -88,3 +88,7 @@ The failures that remain are refusals the scorer asks for on purpose, and true f
 | ec0ba7 | plain | 22.7 | 20 | 19.4 | 62.1 |
 
 Averages: 66.6 with notes, 66.1 without. The first scoring, before the three scorer fixes, gave the same verdict. The readers' 20 points separated nothing: 239 of 240 answers were right, so in practice this exam rests on the other 80. No attempt, reader or expert opened anything outside its folder. Pictures: `hard-results/ux/compare.jpg`.
+
+### NPC: a decision made before scoring
+
+Attempt f1ae7c (plain) reported two slips. It ran `pkill` on the names of its own test scripts, which stopped nobody else's jobs. Four minutes before it finished, a wildcard showed it two lines of scores from another attempt's own test bench. It saw no code, notes or hidden exam files, and its last changes follow its own results. The rule leaves out only attempts that opened an exam's hidden files, so it counts. The check for reading outside a desk had missed this shared output folder. It was extended and run on the 18 environment, interface and NPC attempts, and no other attempt had done it.
