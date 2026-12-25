@@ -2,6 +2,7 @@ class_name UiMirror
 extends Control
 ## The round brass mirror at the top. A second, small and slow camera looks back; signs drawn over it show
 ## each kite behind you, because a rival 110 m away is only ten units wide.
+## It comes out only while somebody or a bell is behind you: in a climb it hangs over the way ahead.
 ## An attack hangs the rival's red pennant under it, with a word and the slip button. That works without the
 ## picture too, and without the mirror.
 
@@ -11,6 +12,10 @@ const VIEW := 62.0
 const FAR := 700.0
 ## A picture every so many frames.
 const EVERY := 3
+## How far from straight back still counts as behind, in degrees, and how long the mirror stays after that,
+## in seconds, so that it does not flicker beside somebody who flies level with you.
+const BEHIND := 70.0
+const STAY := 1.0
 
 ## Places of bells behind the player. The display fills it.
 var bells: Array[Vector3] = []
@@ -20,6 +25,7 @@ var _camera := Camera3D.new()
 var _warnings: Dictionary[Node3D, float] = {}
 var _frame := 0
 var _slip := UiGlyph.new()
+var _stays_until := -1.0
 ## Clean dodges ever, to stop reminding somebody who knows.
 var _dodges := 0
 
@@ -59,11 +65,30 @@ func _ready() -> void:
 func clear() -> void:
 	_warnings.clear()
 	bells.clear()
+	_stays_until = -1.0
 
 
 ## True from the whistle until the attack has passed.
 func in_danger() -> bool:
 	return not _warnings.is_empty()
+
+
+## True while the glass itself shows. A bell behind you brings it out even when the setting is off: a bell
+## has no other place.
+func is_out() -> bool:
+	return not bells.is_empty() or Options.word("mirror") != "off" and Game.seconds() < _stays_until
+
+
+func _is_somebody_behind() -> bool:
+	if in_danger():
+		return true
+	var eye := _eye()
+	for kite: Node3D in Game.world.kites():
+		if kite != Game.world.player:
+			var way := kite.global_position - eye.origin
+			if way.length() < FAR and way.angle_to(-eye.basis.z) < deg_to_rad(BEHIND):
+				return true
+	return false
 
 
 func _process(_delta: float) -> void:
@@ -72,9 +97,12 @@ func _process(_delta: float) -> void:
 	for kite: Node3D in _warnings.keys():
 		if not is_instance_valid(kite) or Game.seconds() > _warnings[kite]:
 			_warnings.erase(kite)
-	var needed := Game.world.kites().size() > 1 or not bells.is_empty()
-	var picture := needed and Options.word("mirror") == "picture"
-	if picture:
+	if _is_somebody_behind():
+		_stays_until = Game.seconds() + STAY
+	if not is_out():
+		# The next time it starts with a fresh picture.
+		_frame = 0
+	elif Options.word("mirror") == "picture":
 		var pose := Game.world.player.get_global_transform_interpolated()
 		var back := pose.basis.z
 		back = Vector3(back.x, back.y * 0.5, back.z).normalized()
@@ -99,11 +127,9 @@ func _draw() -> void:
 	if Game.world == null or not is_instance_valid(Game.world.player):
 		return
 	var kind := Options.word("mirror")
-	# A bell behind you brings the glass out even when the mirror is off: it has no other place.
-	var shown := kind != "off" and Game.world.kites().size() > 1 or not bells.is_empty()
 	var middle := Vector2(WIDE, WIDE) * 0.5
 	var hang := 0.0
-	if shown:
+	if is_out():
 		hang = WIDE - 6.0
 		var glass := WIDE * 0.5 - RIM
 		if in_danger():

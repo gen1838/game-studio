@@ -1,6 +1,8 @@
 class_name UiFaces
 extends RefCounted
 ## Portraits, names and box colours of the people, from faces/faces.json and story/names.json.
+## People with a small part are in neither: they have a name and no portrait, and nothing may leave a hole
+## where a portrait would be. Ask `picture(who) != null` before making room for one.
 
 const FILE := "res://faces/faces.json"
 ## The part of a portrait that holds the head, for small pictures, as shares of its width and height.
@@ -8,6 +10,7 @@ const FILE := "res://faces/faces.json"
 const HEAD := [0.19, 0.08, 0.65, 0.52]
 
 static var _people: Dictionary = {}
+static var _names: Dictionary = {}
 ## Kept, because a picture that nobody holds is gone before it is drawn.
 static var _pictures: Dictionary[String, Texture2D] = {}
 
@@ -15,14 +18,19 @@ static var _pictures: Dictionary[String, Texture2D] = {}
 func _init() -> void:
 	if _people.is_empty() and FileAccess.file_exists(FILE):
 		_people = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+	if _names.is_empty() and FileAccess.file_exists(Words.NAMES):
+		_names = JSON.parse_string(FileAccess.get_file_as_string(Words.NAMES))
 
 
 func has(who: String) -> bool:
 	return _people.has(who)
 
 
+## "book" is a page and not a person, so it has no name.
 func name_of(who: String) -> String:
-	return Words.fill("{%s}" % who) if has(who) else who.capitalize()
+	if who == "book":
+		return ""
+	return Words.fill("{%s}" % who) if _names.has(who) else who.capitalize()
 
 
 func colour_of(who: String) -> Color:
@@ -58,3 +66,4 @@ func draw_head(on: CanvasItem, who: String, frame: Rect2) -> void:
 static func forget() -> void:
 	_pictures.clear()
 	_people.clear()
+	_names.clear()

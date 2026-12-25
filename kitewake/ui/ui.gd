@@ -9,6 +9,8 @@ extends CanvasLayer
 ## - Air line: Events.line_spoken(who, key or words). A "must" line waits for the end of an attack.
 ## - Danger: Events.attack_warned opens it; attack_dodged, kite_opened or the volley's time closes it.
 ## - Bell: Events.bell_answered(kite, place, false_bell), sent when the player would hear it.
+## - Choice: "choice" in a flight's file, see flight_list.gd. The answer to the story's only one is
+##   Game.progress["flags"]["bell_at"], "doorstep" or "sunday"; missing means not asked yet.
 ## - Crossbow: "crossbow": false in a flight's file hides the aim. "order", "title", "about", "story" in a
 ##   flight's file: see flight_list.gd. Signatures: Game.progress["flags"]["signatures"], a list of people.
 ## - Settings: Options.num("mouse_speed"), Options.on("reduce_motion"); every key is in options.gd.
@@ -88,7 +90,7 @@ func _enter(phase: StringName, from: StringName = &"") -> void:
 			var flown := UiFlights.called(Game.flight)
 			_open_harbour()
 			if from == Game.FLYING and not flown.is_empty() and UiFlights.won(flown) and not _asked:
-				_talk(UiFlights.talk(flown, true), func() -> void: _close())
+				_talk(UiFlights.talk(flown, true), func() -> void: _ask(UiFlights.question(flown), func() -> void: pass))
 	_show_pointer(phase)
 
 
@@ -154,7 +156,7 @@ func _open_title() -> void:
 
 func _open_pause() -> void:
 	var pause := UiPause.new()
-	pause.goal = display.prompt.words
+	pause.goal = display.prompt.goal
 	pause.wants.connect(_do)
 	_open(pause)
 
@@ -173,25 +175,48 @@ func _open_flights() -> void:
 	_open(list)
 
 
-## Talk before the flight, then the flight.
+## A question left open, the talk before the flight, then the flight.
 func _fly(flight: Dictionary) -> void:
 	var start := func() -> void: Game.start_flight(flight["name"])
 	var talk := UiFlights.talk(flight, false)
-	if talk.is_empty():
-		start.call()
-		return
-	if Game.phase == Game.TITLE:
+	var question := UiFlights.open_question(flight)
+	if Game.phase == Game.TITLE and not (talk.is_empty() and question.is_empty()):
 		_go(Game.to_harbour)
-	_talk(talk, start)
+	_ask(question, func() -> void: _talk(talk, start))
 
 
+## Plays a talk, closes it and goes on. Without lines it goes on at once.
 func _talk(keys: Array[String], then: Callable) -> void:
 	if keys.is_empty():
+		then.call()
 		return
 	var talk := UiTalk.new()
 	_open(talk)
-	talk.finished.connect(then, CONNECT_ONE_SHOT)
+	talk.finished.connect(func() -> void:
+		_close()
+		then.call(), CONNECT_ONE_SHOT)
 	talk.begin(keys)
+
+
+## A scene that ends in a question: its talk, the buttons over it, and the talk that belongs to the answer.
+## "Back" at the question leads into the talk again.
+func _ask(question: Dictionary, then: Callable) -> void:
+	if question.is_empty():
+		then.call()
+		return
+	var talk := UiTalk.new()
+	_open(talk)
+	talk.finished.connect(func() -> void:
+		var choice := UiChoice.new()
+		choice.question = question
+		choice.chosen.connect(func(answer: Dictionary) -> void:
+			Game.progress["flags"][question["flag"]] = answer["value"]
+			Game.save()
+			_close()
+			_close()
+			_talk(UiFlights.scene(answer["then"]), then), CONNECT_ONE_SHOT)
+		_open(choice))
+	talk.begin(UiFlights.scene(question["story"]))
 
 
 func _go(call_game: Callable) -> void:

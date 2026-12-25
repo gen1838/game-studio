@@ -5,6 +5,7 @@ extends RefCounted
 ## sentence, words or key), "story" (start of its lines' keys, such as "a1_f3"). Talk before a flight is
 ## every harbour or letter line in front of its first air line, and talk after it every one behind.
 ## "before" and "after" (lists of keys) replace that.
+## "choice": a scene after this flight that ends in a question; see `question`.
 
 const FOLDER := "res://flights"
 ## The flight without a goal, for trying things out. Belongs to gameplay.
@@ -55,6 +56,33 @@ static func words(flight: Dictionary, field: String) -> String:
 	if text.is_empty() and field == "title":
 		text = str(flight["name"]).capitalize()
 	return Words.text(text) if Words.has(text) else Words.fill(text)
+
+
+## The question that has to be answered before this flight: one from an earlier flight that is won, whose
+## answer is still missing, because the player left the game in between. Empty if there is none.
+static func open_question(flight: Dictionary, among := all()) -> Dictionary:
+	for earlier: Dictionary in among:
+		if earlier["order"] < flight["order"] and won(earlier) and not question(earlier).is_empty():
+			if not Game.progress.get("flags", {}).has(question(earlier)["flag"]):
+				return question(earlier)
+	return {}
+
+
+## {"story": start of its lines' keys, "flag": where the answer is saved, "asks": key of the question over the
+## buttons (may be missing), "answers": [{"value": what is saved, "button": key, "then": start of the lines that follow}]}.
+## The words under a button have the button's key and "_hint".
+static func question(flight: Dictionary) -> Dictionary:
+	var found: Variant = flight.get("choice", {})
+	return found if found is Dictionary else {}
+
+
+## The lines of a scene that is no flight.
+static func scene(start: String) -> Array[String]:
+	var keys: Array[String] = []
+	for key: String in Words.keys():
+		if key.begins_with(start + "_") and str(Words.line(key).get("where", "")) in ["harbour", "letter"]:
+			keys.append(key)
+	return keys
 
 
 static func talk(flight: Dictionary, after: bool) -> Array[String]:

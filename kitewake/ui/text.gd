@@ -22,6 +22,7 @@ const WORDS := {
 	"controls": "Controls",
 
 	"choose": "Choose",
+	"decide": "Decide",
 	"change": "Change",
 	"for_pad": "Gamepad",
 	"for_keys": "Keyboard and mouse",

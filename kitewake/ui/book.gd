@@ -85,6 +85,8 @@ class _Line:
 			under.append(Vector2(wide * i / 8.0, high + 4.0 + sin(i * 1.7) * 2.5))
 		draw_polyline(under, UiLook.CALM, 2.5, true)
 		draw_set_transform(Vector2.ZERO)
+		if faces.picture(who) == null:
+			return
 		var frame := Rect2(size.x - 52.0, foot - size.y + 12.0, 46.0, size.y - 16.0)
 		draw_rect(frame, faces.colour_of(who))
 		faces.draw_head(self, who, frame)

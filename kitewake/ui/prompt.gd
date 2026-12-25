@@ -10,6 +10,8 @@ const DONE_SECONDS := 0.7
 
 var words := ""
 var action: StringName = &""
+## The last words without a button, for the pause menu: a hint about a button does not replace the goal.
+var goal := ""
 
 var _glyph := UiGlyph.new()
 var _until := -1.0
@@ -49,6 +51,8 @@ func show_line(text: String, with_action: StringName) -> void:
 	_until = -1.0 if not action.is_empty() else Game.seconds() + GOAL_SECONDS
 	_glyph.tall = 36.0 * lerpf(1.0, UiLook.text_scale, 0.6)
 	_glyph.action = action
+	if action.is_empty():
+		goal = words
 	visible = action.is_empty() or Options.on("help_prompts")
 
 
@@ -58,6 +62,7 @@ func _goal(key: String) -> void:
 			_finish()
 		else:
 			clear()
+			goal = ""
 		return
 	var entry := Words.line(key) if Words.has(key) else {"text": Words.fill(key)}
 	show_line(entry["text"], StringName(str(entry.get("action", ""))))

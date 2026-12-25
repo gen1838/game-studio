@@ -46,6 +46,7 @@ func clear() -> void:
 	_rings.clear()
 	mirror.clear()
 	prompt.clear()
+	prompt.goal = ""
 	air_line.clear()
 
 

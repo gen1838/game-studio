@@ -76,7 +76,7 @@ func place(foot: Vector2, room: float) -> void:
 		return
 	var font := UiLook.font()
 	var high := UiLook.size(UiLook.BODY + 1)
-	var face := 74.0
+	var face := _face_room()
 	var wide := minf(maxf(font.get_string_size(_now["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0, _name_width()), room - face - 40.0)
 	var tall := font.get_multiline_string_size(_now["text"], HORIZONTAL_ALIGNMENT_LEFT, wide, high).y
 	size = Vector2(wide + face + 40.0, tall + _name_height() + 20.0)
@@ -86,6 +86,11 @@ func place(foot: Vector2, room: float) -> void:
 
 func _in_danger() -> bool:
 	return danger.is_valid() and danger.call()
+
+
+## Width kept for the portrait. Nothing for somebody who has none.
+func _face_room() -> float:
+	return 74.0 if _faces.picture(_now["who"]) != null else 4.0
 
 
 func _name_height() -> float:
@@ -102,10 +107,11 @@ func _draw() -> void:
 	var font := UiLook.font()
 	var high := UiLook.size(UiLook.BODY + 1)
 	draw_style_box(UiPaper.tag(UiLook.PLATE, 7), Rect2(Vector2.ZERO, size))
-	var frame := Rect2(10.0, 9.0, 66.0, size.y - 18.0)
-	draw_rect(frame, _faces.colour_of(_now["who"]))
-	_faces.draw_head(self, _now["who"], frame)
-	draw_rect(frame, UiLook.INK, false, 3.0)
-	var x := 90.0
+	if _faces.picture(_now["who"]) != null:
+		var frame := Rect2(10.0, 9.0, 66.0, size.y - 18.0)
+		draw_rect(frame, _faces.colour_of(_now["who"]))
+		_faces.draw_head(self, _now["who"], frame)
+		draw_rect(frame, UiLook.INK, false, 3.0)
+	var x := _face_room() + 16.0
 	UiLook.letters(self, _faces.name_of(_now["who"]), Vector2(x, 10.0), _name_height(), UiLook.DANGER)
 	draw_multiline_string(font, Vector2(x, 12.0 + _name_height() + font.get_ascent(high)), _now["text"], HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 16.0, high, -1, UiLook.INK)
