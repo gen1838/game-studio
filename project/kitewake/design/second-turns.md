@@ -9,7 +9,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | | First | Returns changed | New decision | Pieces | Checkpoint | Min |
 |---|---|---|---|---|---|---|
 | **2** | Climb with empty boxes | Down with full ones: above 32 m/s the honey runs, and warm air holds you up | Lose height steeply with wings spread, or go the long way? | Carry | Top hives | 1 |
-| **3** | Slip and shoot | He stays high, and whistles once you are within 40 m of his height, or after 30 s | Chase steeply and stall, or climb in warm air and have a dive ready? | Climb, fight | Half hull | 4 |
+| **3** | Slip and shoot | He stays 90 m above. Climb to within 40 m and he must attack without a dive: he is then open for 6 s, dodge or not. Do not climb, and he dives after 15 s | Chase steeply and stall, or climb in warm air and have a dive ready? | Climb, fight | Half hull | 4 |
 | **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
 | **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake near the stall, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
 | **10** | Avoid the double flicker | Two choices too far off to tell, but the false bell moves between rings | Go at once, or ring twice and compare? | Ring | Fourth choice | 3 |

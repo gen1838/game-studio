@@ -10,6 +10,7 @@ File names: `<what>-<style or version>-<gemini|chatgpt>.png`, for example `tam-A
 
 - **2026-12-25: the characters are anime-like.** Of the three anime looks below, the owner has not chosen one yet.
 - **2026-12-25: Tam is a ginger.**
+- **2026-12-25: steampunk details in the world:** copper, brass, steam, gears, pipes and clockwork on buildings, harbours and tools. The kites stay without engines, because diving for speed is the game.
 - **2026-12-25: for the buildings, the owner likes the animated film look best** of four houses (animated film, painted, realistic, anime). **Not final:** the concept pictures are still being made, so no building is modelled yet.
 
 **The three anime looks.** Put one of these in place of the sentence that starts with "Style:", and begin the prompt with it.
@@ -38,7 +39,7 @@ Run all six in both apps. Paste one at a time, in a new chat.
 
 ### 1D, 1E, 1F. Doorstep's harbour house, the same three styles
 
-> Building design for an original video game, single building on a plain light grey background, seen from slightly above at a three-quarter angle. A harbour keeper's house on a small, windy floating island. Two storeys, thick lime-washed stone walls with worn corners, a steep golden thatched roof tied down with ropes and stone weights against the wind, blue wooden shutters and door, an outside stone staircase, a small timber balcony with a winch and pulley for hauling cargo, a brass bell under its own little roof, blue beehives along one wall. Built by hand over many generations, slightly crooked, lived in, solid. No machines, no electricity. Style: STYLE. Whole building visible, clear silhouette. No text, no people. Original design, not based on any existing game or film.
+> Building design for an original video game, single building on a plain light grey background, seen from slightly above at a three-quarter angle. A harbour keeper's house on a small, windy floating island. Two storeys, thick lime-washed stone walls with worn corners, a steep golden thatched roof tied down with ropes and stone weights against the wind, blue wooden shutters and door, an outside stone staircase, a small timber balcony with a winch and pulley for hauling cargo, a brass bell under its own little roof, blue beehives along one wall. Built by hand over many generations, slightly crooked, lived in, solid. A few handmade steampunk details that look repaired many times: a small copper boiler against the wall with a riveted pipe and a wisp of steam, a brass pressure gauge, a gear-driven winch. The house comes first, the machinery second. No electricity. Style: STYLE. Whole building visible, clear silhouette. No text, no people. Original design, not based on any existing game or film.
 
 Replace STYLE with:
 - **D:** high-quality stylised 3D animated film environment, chunky readable shapes, soft bevelled edges, believable stone, wood and thatch, soft warm light
@@ -78,7 +79,7 @@ Attach the approved picture of the pilot and begin with:
 
 Attach the approved harbour house and begin with:
 
-> Same art style, light, background and level of detail as the attached picture. Structure from the same world, plain light grey background, three-quarter view from slightly above, whole object visible, no people, no text, original design.
+> Same art style, light, background and level of detail as the attached picture. Structure from the same world, with a few handmade steampunk details in copper and brass (steam pipe, gauge, gears), plain light grey background, three-quarter view from slightly above, whole object visible, no people, no text, original design.
 
 - **Doorstep:** small terraced cottage; long zigzag stone staircase with low white walls; timber landing deck on braces with lanterns; tall wooden bell frame with a brass bell; rim wall of white stones.
 - **Shrug:** low, round-shouldered stone farmhouse with a turf roof; fairground stage for prize vegetables.
