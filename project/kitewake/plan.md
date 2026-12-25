@@ -1,6 +1,6 @@
 # Kitewake: plan for the first playable
 
-**Status: waiting for the owner's approval. Nothing is built yet.** Written 2026-12-25 by the studio lead.
+**Status: approved by the owner on 2026-12-25. Nothing is built yet.** The work happens on the owner's main PC: see `start-on-pc.md`.
 
 **Promise to the player.** You fly a small kite of cloth and wood between floating islands, and win fights by reading the wind and the other pilot.
 
@@ -64,7 +64,6 @@ Nothing here is needed before step 3, and nothing is paid or published without t
 
 ## Needed from the owner
 
-1. A yes to this plan.
-2. A computer to play on, Windows if possible, and about ten minutes at the end of steps 1 and 2. A gamepad helps.
+About ten minutes of play on the main PC at the end of steps 1 and 2. A gamepad helps.
 
 One Dash stays as it is.
