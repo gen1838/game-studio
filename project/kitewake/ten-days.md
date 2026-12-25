@@ -32,7 +32,7 @@ Second portrait expressions; mast swings; wake shaking; twelve followers become 
 
 ## Already cut
 
-Optional flights, languages other than English, Linux and Steam Deck, open world.
+Optional flights, kite parts to buy, languages other than English, Linux and Steam Deck, open world.
 
 ## Honest risks
 

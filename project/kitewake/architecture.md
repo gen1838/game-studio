@@ -33,7 +33,7 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
 - **`Air.sample(position) -> Air`** with `lift` in m/s up, `wind` as Vector3 and `cloud` from 0 to 1. The sky scene answers through `sample_air(position, out)`.
 - **Save.** `user://save.json`, version 1: `flights`, `flags`, `settings`. A damaged or newer file is copied aside before anything is written.
 - **`FlightModel`** (plain class, no scene). `step(input, air, delta)` changes `position`, `velocity`, `basis`, `speed`, `stalled`. Runs without a screen, thousands of steps a second.
-- **`KiteInput`**. `steer: Vector2` (x right, y up), `spread: float`, `slip: Vector2`, `fire`, `bell`, `line: bool`. Player, rivals and followers all fly the same kite through it. Nobody cheats.
+- **`KiteInput`**. `steer: Vector2` (x right, y up), `spread: float`, `slip: Vector2`, `fire`, `bell`, `line: bool`. Player, rivals and followers all fly the same kite through it. Nobody cheats, with one agreed exception: a rival gets extra pull while he climbs and gets into position. It never touches his aim, his warning or his opening.
 - **`Kite`** scene. Holds a `FlightModel`, hull, spring and a `pilot` whose `think(kite, delta)` returns a `KiteInput` each tick.
 - **Names and lines** come from `story/`. A name is written `{doorstep}` in a line and replaced from `names.json`.
 
