@@ -54,3 +54,4 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | ux | 2 | Attempt ffb303, noted before scoring | It opened the system's font folders outside its desk and copied two fonts, then deleted the copies and said so. Nothing about the exam or the notes is there, and three other agents listed the installed fonts too. It counts |
 | environment | 4 | Repaired | Enemy tried in six places; the tool counts as the scorer does. Of 50 measured: first candidate's answer 22.3, reference 19.0, naive 9.3, sample 3.0 |
 | economy | 2 | Plain agent | 72.4. **Locked**, hash `566397fdd590a1e2` |
+| environment | 4 | New plain agent, three judges | 44.2 (measured 9.3 of 50, judged 34.9 of 50). All news, trades, fortunes and elders read correctly by all three. **Locked**, hash `8741cf6b66518043` |
