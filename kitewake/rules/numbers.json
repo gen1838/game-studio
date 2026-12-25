@@ -285,7 +285,7 @@
     "reading_minutes": { "value": 33, "unit": "minutes in harbours", "try": [25, 45], "from": "plan", "reason": "The finished text" },
     "retry_minutes": { "value": 35, "unit": "minutes", "try": [15, 70], "from": "plan", "reason": "Guess: lost fights 20, falls and missed landings 15" },
     "main_total": { "value": 198, "unit": "minutes (3.3 hours)", "try": [148, 293], "from": "plan", "reason": "130 + 33 + 35. The owner asked for 5 to 7 hours" },
-    "added_total": { "value": 275, "unit": "minutes (4.6 hours)", "try": [205, 385], "from": "plan", "reason": "198 + 47 for second turns + 30 for the post, the two additions the lead decided to build. The drowned street would add 12" },
+    "added_total": { "value": 251, "unit": "minutes (4.2 hours)", "try": [190, 385], "from": "plan", "reason": "198 + 23 for second turns + 30 for the post, the two additions the lead decided to build. 274 if the turns last as long as planned; the only one measured took half. The drowned street would add 12" },
     "fallback_total": { "value": 90, "unit": "minutes (1.5 hours)", "try": [70, 135], "from": "plan", "reason": "The 13 flights built first, 85 of the table's 190 minutes. Far below the owner's floor, so only the owner may choose it" }
   }
 }

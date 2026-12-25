@@ -8,7 +8,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 
 | | First | Returns changed | New decision | Pieces | Checkpoint | Min |
 |---|---|---|---|---|---|---|
-| **2** | Climb with empty boxes | Down with full ones: above 32 m/s the honey runs, and warm air holds you up | Lose height steeply with wings spread, or go the long way? | Carry | Top hives | 2 |
+| **2** | Climb with empty boxes | Down with full ones: above 32 m/s the honey runs, and warm air holds you up | Lose height steeply with wings spread, or go the long way? | Carry | Top hives | 1 |
 | **3** | Slip and shoot | He stays high, and whistles once you are within 40 m of his height, or after 30 s | Chase steeply and stall, or climb in warm air and have a dive ready? | Climb, fight | Half hull | 4 |
 | **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
 | **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake near the stall, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
@@ -25,7 +25,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
 | **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
 
-**47 minutes:** 27 in flights 2 to 14, 20 after.
+**46 minutes at most:** 26 in flights 2 to 14, 20 after. **Measured so far, flight 2 only** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. If the others shrink like that, the sum is about 23. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 
