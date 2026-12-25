@@ -6,7 +6,7 @@ By `art`. Open `new-designs/tam-final-gemini.png` and `house-final-gemini.png` f
 
 - **Vertex colours.** One attribute `Color`, face corner, byte colour, lit tone from the table. No gradients or painted shade. Material white; export vertex colours (Blender: `Active`).
 - Pictures only here: Tam's face (material `face`, 512 x 512), and one tiling picture each for house `roof` (straw strokes) and `wall` (patches, stains, cracks), at most 1024 x 1024. Those two: near white, two or three flat tones, hard edges, no shade, strokes 3 cm or wider.
-- House materials: `wall`, `roof`, `trim` white, tinted by the island. Lit windows `lamp`. Rest `paint`.
+- House materials: `wall`, `roof`, `trim` white, tinted by the island. Lit windows `lamp`. Rest `paint`. Only on the main house of each island (one more draw): `worn`, pale worn plaster with its own picture of at most 1024 x 512, which the island's colours do not tint; never put `worn` in an island's colours.
 
 |Tam|Lit|House|Lit|
 |---|---|---|---|
@@ -52,3 +52,8 @@ Metres, true size, transforms applied, facing -Y in Blender, glTF with +Y up.
 - **House:** origin in the middle of the base at ground level.
 - **Tam:** `look/models/tam_pilot.glb`, already in flying pose, no armature. Origin between the hips. Objects `pilot`, `head` (origin at the neck), `scarf`, `bell` (origin where it hangs). Empties `grip_l`, `grip_r` in the hands.
 - **Scarf:** straight back from the nape, 2.6 m, 24 cuts, closed, one tail. The game moves it.
+
+## Rivals' kites far away
+
+- Wings mostly one large, light, plain colour; no small patterns. Dark edge at most 0.3 m (`RIVAL_OUTLINE`), or it covers the cloth. The pennant never gets smaller: 25 pixels at 260 m is close to the limit.
+- The heron's and Vesna's kites (she keeps 200 to 260 m in flights 16 and 18): photograph them unmarked before the real rock of their flight, 1080p, at 200 and 260 m. Somebody other than the maker, not told where to look, has to find the kite. Only if that fails: faint wing-tip streaks from effects, beyond about 180 m and without pennant or strokes.

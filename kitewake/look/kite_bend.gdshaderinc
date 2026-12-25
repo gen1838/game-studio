@@ -10,6 +10,7 @@ uniform vec4 bones[12];                 // frame, body, head, bell: 3 rows each
 uniform vec4 chain[48];                 // xyz place, w twist
 uniform vec4 legs = vec4(0.0);          // sideways, down, apart, kick (metres at the feet)
 uniform float half_span = 4.0;
+uniform float size = 1.0;              // KiteMesh.SIZE: metres below were chosen for 1
 uniform vec4 give = vec4(1.0);          // flex, fold, warp, billow
 uniform vec4 air = vec4(1.0, 0.0, 0.0, 0.0);   // load, bank, fold, spread
 uniform vec4 state = vec4(0.0);         // stall, clock, ripple, hurt
@@ -25,7 +26,7 @@ float billow(float c, float bay, float loose) {
 	float slack = 0.35 + 0.65 * open;
 	float ripple = state.z * c * c * slack * sin(c * 7.0 - state.y * 19.0 + bay * 2.3);
 	float luff = state.x * 0.24 * c * slack * (sin(c * 4.0 - state.y * 27.0 + bay * 3.7) + 0.5 * sin(state.y * 41.0 + bay * 9.0 + c * 6.0));
-	return (lift + ripple + luff) * loose;
+	return (lift + ripple + luff) * loose * size;
 }
 
 vec3 bone_point(int b, vec3 p) {
@@ -70,7 +71,7 @@ vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool i
 			}
 		}
 		if (loose < 0.0) {
-			at += vec3(-sign(s) * 0.05, -0.02, 0.09) * -loose * (0.25 + 1.3 * max(air.y * sign(s), 0.0) + state.x);
+			at += vec3(-sign(s) * 0.05, -0.02, 0.09) * -loose * size * (0.25 + 1.3 * max(air.y * sign(s), 0.0) + state.x);
 		}
 		// The frame: tips rise with load, sweep back in a dive, wings warp in a turn.
 		float flex = (air.x - 1.0) * 0.105 - state.x * 0.2;
@@ -78,7 +79,7 @@ vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool i
 		at.z += give.y * half_span * (air.z * 0.42 * a * a - air.w * 0.07 * a);
 		at.y += give.y * air.z * half_span * 0.05 * a * a;
 		at.x *= 1.0 - give.y * (air.z * 0.17 * a);
-		at.y += give.z * (c - 0.35) * (air.y * s * 0.55 - air.w * c * 0.4);
+		at.y += size * give.z * (c - 0.35) * (air.y * s * 0.55 - air.w * c * 0.4);
 	} else {
 		int first = int(own.x + 0.5);
 		float t = max(own.y, 0.0);
@@ -96,7 +97,8 @@ vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool i
 		vec3 rest = 2.0 * (p0 - p1) + way0 + way1;
 		vec3 along = normalize(way0 + f * (2.0 * bow + f * 3.0 * rest));
 		float turn = mix(chain[first + i].w, chain[first + i + 1].w, f);
-		vec3 across = normalize(cross(vec3(0.0, 1.0, 0.0), along) + vec3(1e-4, 0.0, 0.0));
+		// Measured from the kite's side, not from above: a tail that hangs straight down would flip over there.
+		vec3 across = normalize(vec3(1.0, 0.0, 0.0) - along * along.x + vec3(0.0, 1e-4, 0.0));
 		vec3 up = cross(along, across);
 		vec3 wide = across * cos(turn) + up * sin(turn);
 		vec3 high = cross(along, wide);

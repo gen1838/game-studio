@@ -36,6 +36,10 @@ const FAR := 60.0
 const FAR_PILOT := 150.0
 ## Metres up to which outline and inner lines are drawn.
 const OUTLINE_UNTIL := 300.0
+## A rival's wings keep a dark edge far away, at most this many metres thick: 2 pixels at 120 m, 1 at 260 m. Thicker,
+## it covers the cloth, and against dark rock the pale cloth is what shows.
+const RIVAL_OUTLINE := 0.3
+const RIVAL_OUTLINE_UNTIL := 500.0
 const LINES_UNTIL := 60.0
 ## Beyond this the tails are pulled only every fourth tick.
 const FAR_LINKS := 120.0
@@ -154,13 +158,21 @@ func _show(from: KiteMesh, begin: float, end: float) -> void:
 		paint.set_shader_parameter(&"paint", from.textures[i] if from.textures[i] != null else _white_picture())
 		paint.set_shader_parameter(&"grain", _grain_picture())
 		paint.set_shader_parameter(&"half_span", from.half_span)
+		paint.set_shader_parameter(&"size", KiteMesh.SIZE)
 		shown.set_surface_override_material(i, paint)
 		_paints.append(paint)
 	add_child(shown)
 	_shown.append(shown)
-	_ink(from.outline, preload("res://look/kite_ink.gdshader"), OUTLINE_UNTIL, from, begin, end)
+	var rival := person != "tam"
+	_ink(from.outline, preload("res://look/kite_ink.gdshader"), RIVAL_OUTLINE_UNTIL if rival else OUTLINE_UNTIL, from, begin, end)
+	if rival and from.outline != null:
+		_paints.back().set_shader_parameter(&"cap_wing", RIVAL_OUTLINE)
 	if from.lines != null and begin < LINES_UNTIL:
-		_ink(from.lines, preload("res://look/kite_line.gdshader"), LINES_UNTIL, from, begin, end)
+		_ink(from.lines, preload("res://look/kite_line.gdshader"), RIVAL_OUTLINE_UNTIL if rival else LINES_UNTIL, from, begin, end)
+		if rival:
+			_paints.back().set_shader_parameter(&"until", LINES_UNTIL)
+			_paints.back().set_shader_parameter(&"until_wing", RIVAL_OUTLINE_UNTIL)
+			_paints.back().set_shader_parameter(&"cap_wing", RIVAL_OUTLINE)
 
 
 func _ink(mesh: ArrayMesh, shader: Shader, until: float, from: KiteMesh, begin: float, end: float) -> void:
@@ -169,6 +181,7 @@ func _ink(mesh: ArrayMesh, shader: Shader, until: float, from: KiteMesh, begin: 
 	paint.set_shader_parameter(&"until", until)
 	paint.set_shader_parameter(&"grain", _grain_picture())
 	paint.set_shader_parameter(&"half_span", from.half_span)
+	paint.set_shader_parameter(&"size", KiteMesh.SIZE)
 	var shown := MeshInstance3D.new()
 	shown.mesh = mesh
 	shown.material_override = paint

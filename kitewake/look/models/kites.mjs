@@ -142,11 +142,11 @@ function build(plan) {
     for (const t of [0.38, 0.62, 0.85]) lash(frame, mirror(lift(outer(t), 0.03), side), mirror(sub(outer(t + 0.02), outer(t)), side), 0.037 - 0.015 * t, t === 0.38 ? 0.09 : 0.035);
     lash(frame, mirror(lift(inner(0.55), 0.03), side), mirror(sub(inner(0.57), inner(0.55)), side), 0.045, 0.05);
     // The slack line from the knuckles to the keel.
-    bar(frame, row(8, (t) => { const q = mix(lift(K, 0.09), [0, 1.0, 0.07], t); return mirror([q[0], Math.max(q[1] - 0.24 * 4 * t * (1 - t), sail(q[0], q[2])[1] + 0.045 + 0.03 * Math.sin(Math.PI * t)), q[2]], side); }), 0.012, d.rope, 4);
+    bar(frame, row(8, (t) => { const q = mix(lift(K, 0.09), [0.03, 0.985, 0.07], t); return mirror([q[0], Math.max(q[1] - 0.24 * 4 * t * (1 - t), sail(q[0], q[2])[1] + 0.045 + 0.03 * Math.sin(Math.PI * t)), q[2]], side); }), 0.012, d.rope, 4);
   }
   const keel = [add(d.nose, [0, 0.08, -0.16]), add(d.nose, [0, 0.07, 0]), [0, 0.97, 0.07], add(d.tail, [0, 0.12, 0]), add(d.tail, [0, 0.1, 0.85])];
   bar(frame, keel, (t) => 0.044 - 0.01 * t, d.wood, 7);
-  lash(frame, keel[1], [0, -0.1, 1], 0.05, 0.06); lash(frame, keel[1], [1, 0, 0], 0.05, 0.06); lash(frame, keel[2], [0, -0.1, 1], 0.05, 0.04); lash(frame, add(keel[3], [0, 0, 0.3]), [0, 0, 1], 0.045, 0.04);
+  lash(frame, keel[1], [0, -0.1, 1], 0.05, 0.06); lash(frame, keel[1], [1, 0, 0], 0.05, 0.06); lash(frame, keel[2], [0, -0.1, 1], 0.056, 0.055); lash(frame, add(keel[3], [0, 0, 0.3]), [0, 0, 1], 0.045, 0.04);
 
   // ---- V-tail: two struts from the keel, cloth between them, a streamer on each.
   const still = () => [0, 0.35], root = add(d.tail, [0, 0.14, -0.02]), hub = add(d.tail, [0, 0.05, 0.66]), ends = [-1, 1].map((s) => add(d.tail, [s * 0.34, 0.12, 1.01]));

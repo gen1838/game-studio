@@ -5,10 +5,14 @@ extends RefCounted
 
 enum Bone { FRAME, BODY, HEAD, BELL }
 
+## Size of every kite against its file; people keep their own. 1.0 is the old size, with Tam's wings 6.8 m wide.
+const SIZE := 2.0 / 3.0
 const MAX_LINKS := 47
 ## Parts that belong to the pilot and not to the kite.
 const PERSON: Array[String] = ["pilot", "head", "scarf"]
+## Metres from link to link of a scarf, and of a tail, which is narrower and bends more sharply.
 const LINK := 0.36
+const LINK_TAIL := 0.14
 ## Thickness of ink on a pilot and on the head, as a share of the kite's.
 const FINE := 0.6
 const FINE_HEAD := 0.45
@@ -39,6 +43,8 @@ var problems: PackedStringArray = []
 
 var _links := 0
 var _turn := Transform3D.IDENTITY
+## Set while a kite's own file is read: brings a pilot in that file, unscaled, to the scaled bar.
+var _aboard: Variant = null
 var _root: Node3D
 var _grip := Vector3.INF
 
@@ -62,6 +68,7 @@ static func of(path: String, pilot_path := "", far := false) -> KiteMesh:
 func _init(root: Node3D, pilot: Node3D = null, far := false) -> void:
 	_root = root
 	var parts := _parts_of(root)
+	_turn = Transform3D(Basis.from_scale(Vector3.ONE * SIZE), Vector3.ZERO)
 	_find_places(parts, pilot == null)
 	var groups: Dictionary = {}
 	for part in parts:
@@ -84,6 +91,7 @@ func _parts_of(root: Node3D, far := false) -> Array[MeshInstance3D]:
 func _seat(pilot: Node3D, groups: Dictionary, far: bool) -> void:
 	var bar := Vector3(0.0, _grip.y, _grip.z) if _grip != Vector3.INF else pilot_at
 	_root = pilot
+	_aboard = null
 	_turn = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
 	var left := _mark("grip_l", Vector3.INF)
 	var right := _mark("grip_r", Vector3.INF)
@@ -113,8 +121,15 @@ func _find_places(parts: Array[MeshInstance3D], manned: bool) -> void:
 			problems.append("part %s is missing" % wanted)
 	for part in parts:
 		if _is(part, "wing_l") and (_place(part) * part.get_aabb()).get_center().x > 0.0:
-			_turn = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+			_turn = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * SIZE), Vector3.ZERO)
 			break
+	_grip = _mark("grip", Vector3.INF)
+	var move := Vector3.ZERO
+	if _grip != Vector3.INF:
+		move = Vector3(0.0, _grip.y, _grip.z) * (1.0 - 1.0 / SIZE)
+		if manned:
+			_grip = _grip / SIZE + move
+	_aboard = Transform3D(_turn.basis.orthonormalized(), move)
 	half_span = 0.5
 	var wing_box := AABB()
 	for part in parts:
@@ -132,10 +147,9 @@ func _find_places(parts: Array[MeshInstance3D], manned: bool) -> void:
 		elif _is(part, "bell"):
 			bell_at = _place(part).origin
 	mast_at = _mark("mast", Vector3(0.0, wing_box.get_center().y + 0.4, wing_box.get_center().z))
-	_grip = _mark("grip", Vector3.INF)
 	tips = [_mark("tip_l", Vector3(-half_span, wing_box.get_center().y, wing_box.get_center().z)), _mark("tip_r", Vector3(half_span, wing_box.get_center().y, wing_box.get_center().z))]
-	if half_span < 1.5 or half_span > 8.0:
-		problems.append("the wings reach %.1f m from the middle, expected 2 to 6" % half_span)
+	if half_span < 1.2 or half_span > 6.0:
+		problems.append("the wings reach %.1f m from the middle, expected 1.5 to 5" % half_span)
 
 
 func _is(node: Node, part: String) -> bool:
@@ -159,6 +173,8 @@ func _place(node: Node3D) -> Transform3D:
 		if at == _root:
 			break
 		at = at.get_parent()
+	if _aboard != null and PERSON.any(func(name: String) -> bool: return _is(node, name)):
+		return (_aboard as Transform3D) * place
 	return _turn * place
 
 
@@ -405,13 +421,13 @@ func _tie_chain(part: MeshInstance3D, points: PackedVector3Array, normals: Packe
 	var length := 0.1
 	for p in points:
 		length = maxf(length, (p - at).dot(along))
-	var count := mini(clampi(int(length / LINK) + 1, 4, 14), MAX_LINKS - _links)
+	var worn := _is(part, "scarf")
+	var count := mini(clampi(int(length / (LINK if worn else LINK_TAIL)) + 1, 4, 14 if worn else 12), MAX_LINKS - _links)
 	if count < 3:
 		problems.append("%s: too many scarves and tails, 47 links in all" % part.name)
 		return _tie_bone(Bone.BODY, points, ties)
-	var worn := _is(part, "scarf")
 	chains.append({"first": _links, "count": count, "at": at, "bone": Bone.BODY if worn else Bone.FRAME, "length": length, "direction": along,
-		"heavy": _note(part, "heavy", 0.03 if worn else 0.35), "wave": _note(part, "wave", 0.24 if worn else 0.14), "aside": _note(part, "aside", 0.4 if worn else 0.0)})
+		"heavy": _note(part, "heavy", 0.03 if worn else 0.35), "wave": _note(part, "wave", 0.24) if worn else _note(part, "wave", 0.14) * SIZE, "aside": _note(part, "aside", 0.4 if worn else 0.0)})
 	var across := Vector3.UP.cross(along)
 	across = across.normalized() if across.length() > 0.05 else Vector3.RIGHT
 	var up := along.cross(across)

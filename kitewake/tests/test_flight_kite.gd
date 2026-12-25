@@ -328,3 +328,64 @@ func test_the_kite_does_not_hide_the_aim(t: Check) -> void:
 ## In shares of the picture's height.
 func _on_screen(at: Vector3, tall: float) -> Vector2:
 	return Vector2(at.x, at.y) / maxf(-at.z, 0.1) / tall
+
+
+## Everything of the kite and of Tam but scarf and tails is in the picture: slow and fast, up, level and in every dive.
+func test_tam_is_whole_in_the_picture(t: Check) -> void:
+	var kite := Pilots.start(Still.new(), {"position": [0, 1500, 0]})
+	await t.ticks(2)
+	var look := kite.get_node(^"Look") as KiteModel
+	var to := kite.global_transform.affine_inverse() * look.global_transform
+	var points := PackedVector3Array()
+	for i in look.kite.mesh.get_surface_count():
+		var drawn := look.kite.mesh.surface_get_arrays(i)
+		for k in drawn[Mesh.ARRAY_VERTEX].size():
+			# 2 marks a scarf or a tail.
+			if drawn[Mesh.ARRAY_TEX_UV2][k].x < 1.5:
+				points.append(to * drawn[Mesh.ARRAY_VERTEX][k])
+	t.ok(points.size() > 300, "a kite of %d corners" % points.size())
+	var view := ChaseCamera.new()
+	view.target = kite
+	Game.world.add_child(view)
+	for speed: float in [16.0, 30.0, 55.0]:
+		for pitch: float in [40.0, 20.0, 0.0, -10.0, -20.0, -35.0, -50.0, -70.0]:
+			Game.world.put(kite, {"position": [0, 1500, 0], "pitch": pitch, "speed": speed})
+			view._follow(0.0)
+			var seen := view.global_transform.affine_inverse() * kite.global_transform
+			var tall := tan(deg_to_rad(view.fov) * 0.5) * 2.0
+			var low := 0.0
+			for point: Vector3 in points:
+				low = minf(low, _on_screen(seen * point, tall).y)
+			t.ok(low > -0.48, "nose %.0f, %.0f m/s: lowest place %.0f %% of the way down" % [pitch, speed, 50.0 - low * 100.0])
+
+
+## The kite glides to its lower place on the screen and back when a dive begins and ends.
+func test_a_dive_begins_and_ends_without_a_jerk(t: Check) -> void:
+	for speed: float in [20.0, 45.0]:
+		var pilot := Nose.new()
+		var kite := Pilots.start(pilot, {"position": [0, 1500, 0], "speed": speed})
+		await t.ticks(40)
+		for nose: float in [-50.0, 10.0]:
+			pilot.nose = nose
+			var place := 0.0
+			var step := 0.0
+			var worst := 0.0
+			for i in 120:
+				await t.ticks(1)
+				var view: Camera3D = Game.world.camera
+				var now := _on_screen(view.global_transform.affine_inverse() * kite.global_position, tan(deg_to_rad(view.fov) * 0.5) * 2.0).y
+				if i > 1:
+					worst = maxf(worst, absf(now - place - step))
+				step = now - place
+				place = now
+			t.ok(worst < 0.006, "from %.0f m/s to nose %.0f: the kite's way on the screen changes by %.2f %% of its height in a tick at most" % [speed, nose, worst * 100.0])
+
+
+class Nose:
+	extends RefCounted
+	var nose := 0.0
+
+	func think(kite: Node3D, _delta: float) -> KiteInput:
+		var asked := KiteInput.new()
+		asked.steer.y = clampf((deg_to_rad(nose) - (kite.get(&"model") as FlightModel).pitch) * 5.0, -1.0, 1.0)
+		return asked
