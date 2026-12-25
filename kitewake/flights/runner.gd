@@ -51,6 +51,11 @@ func _ready() -> void:
 	facts.player = _world.player
 	facts.bout = FlightBout.new(_world.player)
 	facts.bells = FlightBells.new(flight.get("bells", []), _world, _world.player)
+	if flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] == "hook"):
+		var loads := FlightLoads.new()
+		loads.facts = facts
+		_world.add_child.call_deferred(loads)
+		tree_exiting.connect(loads.queue_free)
 	_lines = flight.get("lines", [])
 	for line: Dictionary in _lines:
 		_musts.append(_must(line))
@@ -236,6 +241,12 @@ func _finish() -> void:
 			Game.progress["flags"][Game.flight + "_first_down"] = facts.landed[0]
 		_note_time()
 		sign_book(flight.get("signs", []))
+		for list: String in facts.posted:
+			var doors: Array = Game.progress["flags"].get(list, [])
+			for door: String in facts.posted[list]:
+				if door not in doors:
+					doors.append(door)
+			Game.progress["flags"][list] = doors
 		Game.finish_flight(true)
 
 
@@ -444,7 +455,7 @@ func _speak(of_the_fall := false) -> void:
 		if line.has("group") and line["group"] in _groups or _times.get(key, 0) >= int(line.get("most", 1000)):
 			continue
 		# Chatter waits for nobody: if somebody is talking, its moment has passed.
-		if facts.seconds < _voice_free and (not _musts[i] or facts.said.has(key)):
+		if facts.seconds < _voice_free and (not _musts[i] or facts.said.has(key)) and not _cuts(line):
 			continue
 		if facts.is_true(line["when"]):
 			_say(key, line)
@@ -466,10 +477,15 @@ func _say(key: String, line: Dictionary) -> void:
 		Events.goal_changed.emit("[%s]" % line["button"])
 	if line.has("group"):
 		_groups.append(line["group"])
-	_voice_free = maxf(_voice_free, facts.seconds) + reading_seconds(text)
+	_voice_free = (facts.seconds if _cuts(line) else maxf(_voice_free, facts.seconds)) + reading_seconds(text)
 	facts.said[key] = _voice_free
 	_times[key] = _times.get(key, 0) + 1
 	Events.line_spoken.emit(who, words)
+
+
+## A line with "cuts": true in the story takes the word from whoever is talking, and from all who wait.
+static func _cuts(line: Dictionary) -> bool:
+	return line.has("say") and Words.line(line["say"]).get("cuts", false)
 
 
 static func _must(line: Dictionary) -> bool:

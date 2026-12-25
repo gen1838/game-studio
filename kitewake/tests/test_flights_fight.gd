@@ -27,9 +27,11 @@ func test_table(t: Check) -> void:
 	for number in range(int(asked[3]), int(asked[4]) + 1):
 		var trace := Trace.new()
 		trace.gentle = asked.size() > 5
+		trace.listen(true)
 		var how := await Pilots.fly(t, asked[0], Pilots.fighter(asked[1], asked[2] == "climbs", number), 600.0, 1000, trace.look)
+		trace.listen(false)
 		print("TABLE ", JSON.stringify({"who": " ".join(asked.slice(0, 3) + asked.slice(5)), "seed": number, "ended": how["ended"], "seconds": roundf(how["seconds"]),
-				"steps": how["steps"], "falls": how["falls"], "second": trace.tell()}))
+				"steps": how["steps"], "falls": how["falls"], "stop": trace.stop, "fell": trace.fell, "second": trace.tell()}))
 
 
 ## Where the time of the second half goes.
@@ -58,6 +60,58 @@ class Trace:
 	var _quiet := 0.0
 	var _set := false
 	var _was := 0
+	## The moment of the stop at half hull, first time only: seconds until line 200, until he is no longer open,
+	## the player's shots after a tick, and bolts of the player that hit him within 3 s and took nothing.
+	var stop: Dictionary = {}
+	var _stopped_for := -1.0
+	var _hull_was := 0.0
+	## Each fall of the player: [step, seconds in the step, reason, whether he was stalled in the 4 s before,
+	## hits by the rival in this attempt].
+	var fell: Array = []
+	var _stalled_ago := INF
+	var _hits := 0
+	var _in_step := 0.0
+	var _step := ""
+
+	func listen(on: bool) -> void:
+		for pair: Array in [[Events.kite_fell, _on_fell], [Events.bolt_hit, _on_hit], [Events.kite_stalled, _on_stalled]]:
+			if on:
+				(pair[0] as Signal).connect(pair[1])
+			else:
+				(pair[0] as Signal).disconnect(pair[1])
+
+	func _on_stalled(kite: Node3D) -> void:
+		if kite == Game.world.player:
+			_stalled_ago = 0.0
+
+	func _on_fell(kite: Node3D, reason: String) -> void:
+		if kite == Game.world.player:
+			fell.append([_step, roundf(_in_step), reason, _stalled_ago < 4.0, _hits])
+			_hits = 0
+			_in_step = 0.0
+
+	func _on_hit(kite: Node3D, _by: Node3D, _damage: float, _at: Vector3) -> void:
+		if kite == Game.world.player:
+			_hits += 1
+		elif _stopped_for >= 0.0 and _stopped_for < 3.0 and float(kite.get(&"hull")) >= _hull_was:
+			stop["useless_hits"] = stop.get("useless_hits", 0) + 1
+
+	func _look_at_stop(facts: FlightFacts) -> void:
+		_stalled_ago += DT
+		_in_step = _in_step + DT if facts.step == _step else 0.0
+		_step = facts.step
+		var he: Node3D = facts.kites["barnaby"]
+		if _stopped_for < 0.0:
+			if facts.step != "high":
+				return
+			_stopped_for = 0.0
+			_hull_was = float(he.get(&"hull"))
+			stop = {"hull": _hull_was, "shots": facts.player.get(&"shots"), "state": facts.pilots["barnaby"].state}
+		_stopped_for += DT
+		if not stop.has("line") and facts.said.has("a1_f3_200"):
+			stop["line"] = snappedf(_stopped_for, 0.1)
+		if not stop.has("closed") and not facts.is_true({"open": "barnaby"}):
+			stop["closed"] = snappedf(_stopped_for, 0.1)
 
 	func look() -> void:
 		if gentle and not _set:
@@ -66,6 +120,8 @@ class Trace:
 			Options.put("help_damage", 0.5)
 			Options.put("help_aim", true)
 		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
+		if facts != null and Game.phase == Game.FLYING:
+			_look_at_stop(facts)
 		if facts == null or facts.step != "high" or Game.phase != Game.FLYING:
 			return
 		var pilot: Rival = facts.pilots["barnaby"]
@@ -134,4 +190,30 @@ func test_two_losses_earn_the_offer(t: Check) -> void:
 		await t.ticks(5)
 	t.ok(counts.due, "the second loss earns the offer")
 	Game.pause_without_focus = focus
+	Game.to_harbour()
+
+
+## Simulated players hardly ever slip too early or too late, so nobody heard these two lines in 40 fights.
+func test_early_and_late_have_a_word(t: Check) -> void:
+	for early: bool in [true, false]:
+		Pilots.start("first_whistle")
+		await t.ticks(5)
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		var player := Game.world.player
+		var rival: Node3D = facts.kites["barnaby"]
+		for key: String in ["a1_f3_110", "a1_f3_120"]:
+			facts.said[key] = 0.0
+		if early:
+			Events.kite_slipped.emit(player, Vector2.RIGHT)
+			await t.ticks(20)
+		Events.attack_warned.emit(rival, player)
+		await t.ticks(5)
+		if not early:
+			Events.kite_slipped.emit(player, Vector2.RIGHT)
+		for hit in 4:
+			Events.bolt_hit.emit(player, rival, 0.0, player.position)
+		Events.attack_ended.emit(rival)
+		await t.ticks(3)
+		var word := "a1_f3_160" if early else "a1_f3_170"
+		t.ok(facts.said.has(word), "%s is said" % word)
 	Game.to_harbour()

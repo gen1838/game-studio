@@ -60,6 +60,16 @@
     "wren_warning": { "value": 1.2, "unit": "s", "reason": "npc simulation: from so near a bolt hit 1.4 s after the pennant with 0.9; no other rival is under 1.67" },
     "wren_nearest": { "value": 75, "unit": "m", "reason": "attack_distance_min for wren_distance 90" }
   },
+  "vesna": {
+    "eye": { "value": 1, "unit": "s over which she evens out your turn", "reason": "As the heron" },
+    "shot_every": { "value": 7, "unit": "s from one shot to the next whistle", "reason": "Guess. The time to reach the next rock" },
+    "shot_nearest": { "value": 50, "unit": "m: nearer she only flies", "reason": "Guess. 1.7 s from whistle to hit" },
+    "shot_reach": { "value": 275, "unit": "m the bolt may have to fly", "reason": "It drops after 285" },
+    "cross": { "value": 40, "unit": "degrees, as raider.heron_cross", "reason": "npc simulation: 4.1 hull per shot although you turned the other way" },
+    "no_choice": { "value": 20, "unit": "s since her last shot, then from any side", "reason": "Guess" },
+    "keeps_height": { "value": 100, "unit": "m above or below her before she follows", "reason": "Level with you at all times, nobody could ever dive at her" },
+    "catch_up_speed": { "value": 45, "unit": "m/s while you are further than her distance", "reason": "Guess. Or whoever flies away has peace" }
+  },
   "patrol": {
     "sweep": { "value": 90, "unit": "degrees from side to side", "reason": "numbers.json, lamp_turn: sweeps 90 degrees in 6 s" },
     "listens": { "value": 8, "unit": "s in which the lamp turns to a bell and stays there", "reason": "Guess" },

@@ -44,11 +44,13 @@ func islands() -> Dictionary:
 
 
 func _find_islands() -> void:
+	# An unfinished flight keeps its new islands to itself, until they are baked and move to map.json.
+	var known: Dictionary = _shared.get("islands", {}).merged(flight.get("new_islands", {}))
 	for id: String in flight.get("islands", []):
-		if not _shared.get("islands", {}).has(id):
+		if not known.has(id):
 			_miss(id)
 			continue
-		var island: Dictionary = _shared["islands"][id].duplicate(true)
+		var island: Dictionary = known[id].duplicate(true)
 		island.merge(flight.get("changes", {}).get(id, {}), true)
 		_islands[id] = island
 

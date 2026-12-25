@@ -18,10 +18,6 @@ const PLACES := {
 
 var bird := "gannet"
 
-## How you turn, in radians a second to the right, evened out over `heron_eye` seconds. Fixed with the pennant.
-var _your_turn := 0.0
-var _your_last_way := Vector3.ZERO
-
 
 func _init() -> void:
 	super()
@@ -49,8 +45,7 @@ func _impatient() -> bool:
 
 func _begin(kite: Node3D, model: FlightModel) -> void:
 	super(kite, model)
-	_your_turn = 0.0
-	_your_last_way = Vector3.ZERO
+	_forget_turn()
 
 
 ## Not while you cross his line of sight: there a turn only takes you towards him or away, and would be no answer.
@@ -70,27 +65,13 @@ func _pass() -> Vector3:
 	return super()
 
 
+## How you turn is fixed with the pennant.
 func _look(delta: float) -> void:
 	super(delta)
-	if bird != "heron" or state in ATTACKING:
-		return
-	var way := _flat(_your_velocity)
-	if _your_last_way != Vector3.ZERO:
-		var turn := _your_last_way.signed_angle_to(way, Vector3.DOWN) / delta
-		_your_turn += (turn - _your_turn) * minf(delta / number(&"eye"), 1.0)
-	_your_last_way = way
+	if bird == "heron" and state not in ATTACKING:
+		_watch_turn(delta)
 
 
 ## Along the circle you are flying, as long as the bolt needs.
 func _lead() -> Vector3:
-	if bird != "heron" or absf(_your_turn) < 0.02:
-		return super()
-	var level := Vector3(_your_velocity.x, 0.0, _your_velocity.z)
-	var right := level.cross(Vector3.UP)
-	var meet := _you
-	var seconds := _distance / Rules.num("player_arms.bolt_speed")
-	for i in 3:
-		var turned := _your_turn * seconds
-		meet = _you + (level * sin(turned) + right * (1.0 - cos(turned))) / _your_turn + Vector3.UP * _your_velocity.y * seconds
-		seconds = meet.distance_to(_at) / Rules.num("player_arms.bolt_speed")
-	return (meet - _at).normalized()
+	return (_meet_round() - _at).normalized() if bird == "heron" else super()

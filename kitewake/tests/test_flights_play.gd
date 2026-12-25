@@ -90,3 +90,18 @@ func _finished(t: Check, how: Dictionary, called: String) -> void:
 	print("FLOWN %s %s: %.0f s, steps at %s, landed %s, rival waited %.0f, falls %d, spilt %d, missed decks %d, knocks %d, stalls %d" % [
 			facts.map.flight["title"], called, how["seconds"], how["steps"], facts.landed, how["waited"], how["falls"], facts.spilt, facts.overshot, facts.bumps, facts.stalls])
 	t.ok(how["ended"], "%s finishes, but stopped after %.0f s in step \"%s\"" % [called, how["seconds"], facts.step])
+
+
+## The save file notes how long the flight took, also when somebody fell on the way.
+func test_the_time_is_noted(t: Check) -> void:
+	var fell := [false]
+	var watch := func() -> void:
+		if not fell[0] and Game.phase == Game.FLYING and Game.seconds() > 20.0:
+			fell[0] = true
+			(Game.world.player as Kite).lose_hull(1000.0, "rock")
+	var how := await Pilots.fly(t, "first_whistle", Pilots.fighter("beginner", true, 1), 600.0, 1000, watch)
+	var flown: Array = Game.progress["flags"].get("flown", [])
+	t.ok(how["ended"] and flown.size() == 1, "one flight, one note")
+	if flown.size() == 1:
+		t.equal([flown[0]["flight"], int(flown[0]["falls"])], ["first_whistle", how["falls"]], "which, and how many falls")
+		t.ok(absf(flown[0]["seconds"] - how["seconds"]) < 5.0, "all of it: %.0f s noted, %.0f flown" % [flown[0]["seconds"], how["seconds"]])

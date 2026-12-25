@@ -13,7 +13,7 @@ Metres and seconds. A position is `[east, up, along the lane]`; up counts from t
 | `start` | Position, `yaw`, `pitch`, `speed` |
 | `air` | `warm`: a column `at [x, z]` up to `top`, optional `radius` and `lift`. `sink`: a box `at`, `size`. `cloud`: an egg `at`, `size`, with an optional `hole` of the same form, clear inside. `shows` says how the player can see it. `after` and `until` name the step with which it begins or ends |
 | `kites`, `race_to` | Other pilots. A `racer` flies his `path`: `fly` to a point, `circle` a column up `to` a height, `land` on a deck. `from` names the step with which he joins; that step needs a checkpoint. `target` names the kite he shoots at, else the player. `"introduces_himself": false`: his first volley does not go wide |
-| `steps` | What the player does, in order. `piece` is one of `goto`, `round`, `race`, `climb`, `land`, `carry`, `fight`, `until`, `ring`, `search`, `lead`; each is explained in `pieces/<name>.gd`. `goal` and `hint` are keys of lines. `button` puts the right key or gamepad button before the hint: `steer`, `spread`, `slip`, `bell`, `line`, `fire`. `hint_when`: a condition for the hint, else it follows the goal. `time_of_day`: the sun moves to this hour. `checkpoint` is where a fall brings you back; its `kites` say where the others begin again. `others`: what other kites do from this step on, a new `path`, another `pilot`, or `{"leaves": true}`. `music`: a piece from `sound/mix.json`, `""` for silence, `"auto"` to give the choice back. `rings`: a bell that rings once by itself |
+| `steps` | What the player does, in order. `piece` is one of `goto`, `round`, `race`, `climb`, `land`, `carry`, `fight`, `until`, `ring`, `search`, `lead`, `hook`, `post`; each is explained in `pieces/<name>.gd`. `goal` and `hint` are keys of lines. `button` puts the right key or gamepad button before the hint: `steer`, `spread`, `slip`, `bell`, `line`, `fire`. `hint_when`: a condition for the hint, else it follows the goal. `time_of_day`: the sun moves to this hour. `checkpoint` is where a fall brings you back; its `kites` say where the others begin again. `others`: what other kites do from this step on, a new `path`, another `pilot`, or `{"leaves": true}`. `music`: a piece from `sound/mix.json`, `""` for silence, `"auto"` to give the choice back. `rings`: a bell that rings once by itself |
 | `lines` | `say` a key from `story/lines.json` `when` something is true. `button`: shows this key or gamepad button beside it. `repeat`: again after so many seconds, and `most`: at most so often. `group`: only the first of its group. `words` with `who` instead of `say`: words not in the story's file yet |
 | `crossbow` | `false` when nobody shoots: hides shots and the aim ring |
 | `failed` | Optional list of `{"when": ..., "then": "checkpoint"}` or `"end"` |
@@ -26,7 +26,7 @@ Metres and seconds. A position is `[east, up, along the lane]`; up counts from t
 
 **When.** Every field must hold; a list means any one of them. All words are explained at the top of `facts.gd`.
 
-A line marked "must" in the story waits its turn. Any other is dropped when somebody is already talking.
+A line marked "must" in the story waits its turn. Any other is dropped when somebody is already talking. One with `"cuts": true` in the story takes the word at once, and whoever talked or waited is silent.
 
 **The sky** (`sky/README.md`) shows what stands here and in `map.json`. After a change of an island's shape, bake it: `node kitewake/sky/make/bake.mjs`. `plain_sky.gd` shows the same in plain shapes if `sky/` is missing.
 
