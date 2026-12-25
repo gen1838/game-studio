@@ -25,11 +25,12 @@ By `props`, 2026-12-25. Models: `kitewake/props/`. Scripts: `kitewake/props/make
 | Its vegetables; dry stalks; cloth | | 2,114; 364; 1,136 | Cloth |
 | Sunday's rows a, b, c | up to 2.6 wide | 596; 468; 452 | |
 | Great bell with steam hammer, Halfloaf | 15.6 x 12.5 x 8.6 | 7,236 | Hammer, rod |
+| Ladle's yard; ingots and scrap; three rows | 13.5 x 2.4 x 11.7 | 1,608; 1,948; 284–892 | None |
 | Crate with shoes; goose's crate | 1.3, cloth 3.4 wide | 1,812; about 1,900 | Cloth; goose, 3 poses |
 
 Each yard, row and light is one draw before ink.
 
-Pictures: [machines beside the chosen shapes](kitewake/machines-beside-chosen.png), [everything new](kitewake/new-since-copper-wheel.png), [Shrug's yard](kitewake/shrug-yard-beside-approved.png), [Shrug's rows](kitewake/shrug-rows.png), [Sunday's yard](kitewake/sunday-yard-beside-approved.png), [crates](kitewake/crates.png), [island colours](kitewake/island-colours.png), [great bell](kitewake/great-bell.png).
+Pictures: [machines beside the chosen shapes](kitewake/machines-beside-chosen.png), [everything new](kitewake/new-since-copper-wheel.png), [Shrug's yard](kitewake/shrug-yard-beside-approved.png), [Shrug's rows](kitewake/shrug-rows.png), [Sunday's yard](kitewake/sunday-yard-beside-approved.png), [crates](kitewake/crates.png), [island colours](kitewake/island-colours.png), [great bell](kitewake/great-bell.png), [Ladle's yard](kitewake/ladle-yard.png).
 
 **Goose:** the owner chose A, white, on 25 December, from [three](kitewake/goose-to-choose.png). About twice life size.
 
@@ -50,7 +51,8 @@ Files in `kitewake/waiting/` go in with their `pieces-entries`.
 | What | Who | Day |
 |---|---|---|
 | Handle bells: new clapper waits for its place in the list | environment | 26 Dec |
-| Ladle's foundry yard | props | 26 Dec |
+| Great bell: owner chooses from [six](kitewake/great-bell-six.png) | owner | open |
+| Mind the Goat's yard | props | 26 Dec |
 | Goose's wings hard to read beyond 40 m | props, levels | with flight 8 |
 | Machines and yards not yet seen on their islands | environment | with the islands |
 | Speed on the owner's PC | qa | 1 Jan |

@@ -1,0 +1,115 @@
+{
+ "about": "By props, ninth list: the yard of Ladle's foundry. ladle_yard and ladle_yard_ingots take the place and turn of ladle_house, same origin. ladle_yard always stands. ladle_yard_ingots (four stacks, and a heap of pans and cracked bells in front) stands in flights 5 to 20; from 21 on it is gone, because all of it is in the great bell. The heap needs level ground up to 10.5 m in front of the house's origin, 3.8 to 6.9 m to its right. Rows: origin on the ground at the wall, front to +Z, within 1.3 m of the wall; set them beside the door, not in front of it.",
+ "ladle_yard": {
+  "file": "res://props/ladle_yard.glb",
+  "size": [
+   13.5,
+   2.4,
+   11.7
+  ],
+  "solid": true,
+  "triangles": 1608,
+  "boxes": [
+   [
+    [
+     3.43,
+     1.2,
+     7.28
+    ],
+    [
+     1.35,
+     2.4,
+     1.3
+    ]
+   ],
+   [
+    [
+     -4.4,
+     0.6,
+     5.48
+    ],
+    [
+     1.35,
+     1.2,
+     1.1
+    ]
+   ],
+   [
+    [
+     5.35,
+     0.5,
+     0.33
+    ],
+    [
+     0.9,
+     1,
+     1.6
+    ]
+   ],
+   [
+    [
+     4.9,
+     0.4,
+     -2.97
+    ],
+    [
+     0.9,
+     0.8,
+     1.3
+    ]
+   ],
+   [
+    [
+     7.75,
+     0.33,
+     0.93
+    ],
+    [
+     1.1,
+     0.65,
+     1.9
+    ]
+   ]
+  ]
+ },
+ "ladle_yard_ingots": {
+  "file": "res://props/ladle_yard_ingots.glb",
+  "size": [
+   4.5,
+   0.9,
+   8.6
+  ],
+  "solid": false,
+  "triangles": 1948
+ },
+ "ladle_row_a": {
+  "file": "res://props/ladle_row_a.glb",
+  "size": [
+   2.3,
+   1.1,
+   0.9
+  ],
+  "solid": false,
+  "triangles": 892
+ },
+ "ladle_row_b": {
+  "file": "res://props/ladle_row_b.glb",
+  "size": [
+   2.2,
+   1.1,
+   0.8
+  ],
+  "solid": false,
+  "triangles": 284
+ },
+ "ladle_row_c": {
+  "file": "res://props/ladle_row_c.glb",
+  "size": [
+   2.3,
+   1.1,
+   0.9
+  ],
+  "solid": false,
+  "triangles": 550
+ }
+}
