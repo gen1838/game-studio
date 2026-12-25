@@ -15,3 +15,4 @@
 | D11 | A role that fails a QA review owes a lesson before its next ticket | It makes learning part of the job instead of a good intention | Owner |
 | D12 | Release notes live in `project/releases/` | The old folder sat inside the protected packages, so the release role could not write them | Owner |
 | D13 | Every future blind exam also runs a plain agent with no playbook | On the first four comparisons both scored 8/8, so a pass alone does not show that the notes help | Owner |
+| D14 | *Kitewake* will be made in Godot and sold on Steam first | The owner chose Steam over the browser. The plan in `project/kitewake/plan.md` still needs approval | Owner |
