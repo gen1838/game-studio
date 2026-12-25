@@ -7,7 +7,7 @@ for q in('tam','tam-game'):
 sys.path.insert(1,os.path.join(HERE,'..'))
 import shape as S,headshape as H,facepaint as F,crewhair
 from shape import nrm,sm,ring,loft,part,ribbon,rowedges,chainw,X,Y,Z
-C=S.COL;C.update(hair='#dcaa52',skin='#f3b494',jacket='#365943',jacketB='#3b5f49',trouser='#6d5139',leather='#5f4132',belt='#54362a',shirt='#efe2c8',shirtB='#e8dabd',red='#b93a2f',redB='#a5322a',gold='#d0a144',goldB='#b98b34',blue='#3d5f9c',yellow='#dcb040',white='#f4eedd',sole='#3f342b',brass='#b8914a')
+C=S.COL;C.update(hair='#dcaa52',skin='#f3b494',jacket='#365943',jacketB='#3b5f49',trouser='#6d5139',leather='#5f4132',belt='#54362a',shirt='#efe2c8',shirtB='#e8dabd',red='#b93a2f',redB='#a5322a',gold='#d0a144',goldB='#a57f3a',blue='#3d5f9c',yellow='#dcb040',white='#f4eedd',sole='#3f342b',brass='#b8914a')
 H.HAIR2='#c58d3a';S.FOLD='#58402d'
 TJ={k:v.copy() for k,v in S.J.items()};TH=S.HEAD.copy()
 # ---------------------------------------------------------------- his joints
@@ -42,26 +42,38 @@ def vest():
             for i in range(m):
                 w,f,b=(np.interp(zz[i],q[:,0],q[:,k]) for k in(1,2,3));t=2*np.pi*j/n;e=2/2.5;R[i,j]=(np.sign(np.sin(t))*abs(np.sin(t))**e*w,.004-abs(np.cos(t))**e*f,zz[i])
         if y<0: g_=np.exp(-((abs(x)-.066)/.046)**2);R[0,j,2]-=.062*g_;R[0,j,1]-=.012;R[1,j,2]-=.030*g_;R[1,j,1]-=.006
-    V,F0=loft(R);c=[]
+    inn=R[0]*[.86,.86,0]+[0,0,1.012];R=np.concatenate([inn[None],R]);V,F0=loft(R);c=[C['jacketB']]*n;F1=F0[n:]
     for i in range(m-1):
         for j in range(n):
-            x=V[list(F0[i*n+j])].mean(0);c.append(C['skin'] if i>=vr+1 and x[1]<0 and abs(x[0])<.062 else C['shirt'] if i>=vr and x[1]<0 and abs(x[0])<.135 else C['jacket'] if j<n/2 else C['jacketB'])
-    part('pilot','vest',V,F0,c+[C['jacket'],C['shirt']],S.torsow(V),S=rowedges(0,n))
+            x=V[list(F1[i*n+j])].mean(0);c.append(C['skin'] if i>=vr+1 and x[1]<0 and abs(x[0])<.062 else C['shirt'] if i>=vr and x[1]<0 and abs(x[0])<.135 else C['jacket'] if j<n/2 else C['jacketB'])
+    part('pilot','vest',V,F0,c+[C['jacket'],C['shirt']],S.torsow(V),S=rowedges(1,n))
     disc=lambda x,z,r,h,col,k=10,name='button':flat(name,(x,float(torso_y(x,z,True)),z),r,h,col,k)
     for z in(1.215,1.150,1.085,1.020): disc(.012,z,.0085,.006,C['goldB'],6)
     for x in(-1,1):
-        q=[(x*(.105+.055*t),1.062+.010*t) for t in(0,.5,1)];ribbon('pocket',[(a,float(torso_y(a,z,True))+.001,z) for a,z in q],[(x*.5,-1,0)]*3,.022,.004,C['jacket'],S.torsow)
+        q=[(x*(.098+.068*t),1.036+.010*t) for t in(0,.5,1)];ribbon('pocket',[(a,float(torso_y(a,z,True))+.001,z) for a,z in q],[(x*.5,-1,0)]*3,.022,.004,C['jacket'],S.torsow)
 def flat(name,c,r,h,col,k=10,n=None,W=None,obj='pilot',ry_=1.):
     """a round thing lying on the chest"""
     c=np.asarray(c,float);n=nrm(np.array([c[0]*2.2,-1,(c[2]-1.2)*.5]) if n is None else n);u=nrm(np.cross(Z,n));v=np.cross(n,u);R=[ring(c+n*q,u,v,r*f,r*f,r*f*ry_,r*f*ry_,k,2) for q,f in((-.004,1.),(h*.7,1.),(h,.86))];V,F_=loft(R);return part(obj,name,V,F_,col,S.torsow(V) if W is None else W,S=rowedges(1,k))
+DK=dict(blue='#2f4c82',red='#932a22',yellow='#bd9230')
 def strip(c,dx,L,w,col,off=.004,name='ribbon'):
     x,z=c;q=[(x+dx*t,z-L*t) for t in(0,.5,1)];ribbon(name,[(a,float(torso_y(a,b,True))-.001,b) for a,b in q],[(x*2.2,-1,0)]*3,w,off,col,S.torsow)
+def striped(c,dx,L,w,cols,off=.004,notch=0.):
+    """a hanging ribbon with painted stripes; notch: swallow tail"""
+    x,z=c;m=len(cols);u=np.linspace(-1,1,m+1);R=[]
+    for t in(0,.5,1):
+        cx,cz=x+dx*t,z-L*t;P=[]
+        for v in u: a=cx+v*w/2;b=cz+(notch*(1-abs(v))*1.6 if t==1 else 0);P.append((a,float(torso_y(a,b,True))-off,b))
+        P+=[(a,y+off+.003,b) for a,y,b in P[::-1]];R.append(P)
+    V,F_=loft(np.array(R));k=2*(m+1);C_=[C[cols[i%k]] if i<2*k and i%k<m else C[cols[0]] for i in range(len(F_))]
+    part('pilot','ribbon',V,F_,C_,S.torsow(V),S=[(i*k+j,(i+1)*k+j) for i in(0,1) for j in(0,m)]+[(2*k+j,2*k+j+1) for j in range(m)],A=None)
+def pleats(q,r,a,k=24):
+    q=np.array(q,float);n=nrm(np.array([q[0]*2.2,-1,(q[2]-1.2)*.5]));u=nrm(np.cross(Z,n));v=np.cross(n,u);t=np.arange(k)*2*np.pi/k;w=1-.07*(np.arange(k)%2);R=[q+n*h+np.outer(np.cos(t)*w*f*r,u)+np.outer(np.sin(t)*w*f*r,v) for h,f in((-.006,.97),(.004,1.),(.010,.50))];V,F_=loft(np.array(R));return part('pilot','rosette',V,F_,[C[a] if i>=2*k or (i%k)//2%2 else DK[a] for i in range(len(F_))],S.torsow(V),A=np.zeros(len(V)))
 def medals():
-    for x,z,r,a,b in((-.142,1.300,.036,'blue','blue'),(.138,1.292,.038,'red','red'),(.088,1.140,.033,'yellow','yellow')):      # rosettes
-        for dx in(-.017,.017): strip((x+dx*.5,z-r*.6),dx,.085,.020,C[b])
-        q=(x,float(torso_y(x,z,True))-.004,z);p=flat('rosette',q,r,.010,C[a],20);v=p['V'];cc=np.array(q);k=np.arange(len(v))%2;p['V']=cc+(v-cc)*(1-.05*k)[:,None];flat('rosette',np.array(q)+[x*.02,-.008,0],r*.55,.006,C['gold'],10)
-    for x,z,a in((-.098,1.262,'red'),(.082,1.268,'blue'),(-.122,1.150,'yellow'),(.148,1.150,'red')):
-        ribbon('bar',[(x+q,float(torso_y(x+q,z,True))-.001,z) for q in(-.014,.014)],[(x*2.2,-1,0)]*2,.007,.008,C['gold'],S.torsow);strip((x,z-.004),0,.030,.022,C[a],.004);flat('medal',(x,float(torso_y(x,z-.047,True))-.002,z-.047),.0155,.006,C['gold'],8)
+    for x,z,r,a,b in((-.150,1.308,.038,'blue',('blue',)),(.150,1.302,.044,'red',('red','yellow','red')),(.088,1.140,.035,'yellow',('yellow','gold','yellow'))):      # rosettes
+        for dx in(-.017,.017): striped((x+dx*.6,z-r*.6),dx,.088,.024,b,notch=.012)
+        q=(x,float(torso_y(x,z,True))-.004,z);p=pleats(q,r,a);flat('rosette',np.array(q)+[x*.02,-.008,0],r*.55,.006,C['gold'],10)
+    for x,z,a in((-.112,1.222,('red','yellow','red')),(.092,1.236,('blue','white','red','white','blue')),(-.120,1.134,('blue','yellow','blue')),(.152,1.150,('red','white','red','white','red'))):
+        ribbon('bar',[(x+q,float(torso_y(x+q,z,True))-.001,z) for q in(-.014,.014)],[(x*2.2,-1,0)]*2,.007,.008,C['gold'],S.torsow);striped((x,z-.004),0,.032,.028,a);flat('medal',(x,float(torso_y(x,z-.047,True))-.002,z-.047),.0155,.006,C['gold'],8)
     flat('badge',(.158,float(torso_y(.158,1.368,True)),1.368),.013,.006,C['goldB'],8)
 def arms():
     for s,x in(('Left',1),('Right',-1)):
@@ -94,12 +106,21 @@ def belt():
     n=28;P=ring((0,.004,.930),X,Y,.222,.222,.166,.150,n,2.5);W=lambda V:{'Hips':np.ones(len(V))};ribbon('belt',P,P-[0,.004,.934],.056,.010,C['belt'],W,closed=True);y=.004-.166-.008;S.buckle((.030,y,.926),(0,-1,0),Z,.076,.070,{'Hips':1.},col='brass',t=.008);ribbon('belt',[(.030,y-.002,.926),(.060,y+.001,.926)],[(0,-1,0)]*2,.010,.007,C['brass'],W)
 def neck():
     # open collar
-    t=np.radians(np.linspace(36,324,17));r=np.array([.094,.092]);r=r+np.outer(np.abs(np.linspace(-1,1,17))**4,[.010,.022]);P=np.stack([np.sin(t)*r[:,0],.010-np.cos(t)*r[:,1],1.452+.020*(1+np.cos(t+np.pi))/2-.020*np.abs(np.linspace(-1,1,17))**3],1);nn=np.stack([np.sin(t),-np.cos(t),np.full(17,.95)],1);w=np.interp(np.abs(np.linspace(-1,1,17)),[0,.60,.82,.90,1],[.046,.064,.100,.092,.020]);ribbon('collar',P,nn,w,.010,C['shirt'],lambda V:{'UpperChest':np.full(len(V),.8),'Neck':np.full(len(V),.2)})
+    d=np.array([33,40,48,58,72,90,115,145,180.]);d=np.concatenate([d,360-d[-2::-1]]);t=np.radians(d);e=np.minimum(d,360-d);R=[]
+    for q,k in zip(t,e):
+        i=np.array([np.sin(q)*.092,.010-np.cos(q)*(.092 if k<90 else .088),np.interp(k,[33,60,100,180],[1.424,1.450,1.474,1.492])]);r=np.interp(k,[33,40,48,60,90,180],[.205,.196,.178,.160,.142,.132]);z=np.interp(k,[33,40,48,58,72,90,180],[1.338,1.366,1.398,1.432,1.458,1.462,1.456])
+        x=np.sin(q)*r;y=.010-np.cos(q)*np.interp(k,[33,90,180],[.12,.13,.128])
+        if k<80: y=min(y,float(torso_y(x,z,True))-.018);i[1]=min(i[1],float(torso_y(i[0],i[2],True))-.012)
+        o=np.array([x,y,z]);m=(i+o)/2+np.array([np.sin(q)*.006,-np.cos(q)*.012,.012]);u=np.array([0,0,-.008]);R.append([i,m,o,o+u*.8+[0,.004*np.cos(q),0],m+u,i+u])
+    V,F_=loft(np.array(R));k=6;part('pilot','collar',V,F_,C['shirt'],{'UpperChest':np.full(len(V),.85),'Neck':np.full(len(V),.15)},S=[(i*k+2,(i+1)*k+2) for i in range(len(R)-1)]+[(a_,b_) for r_ in(0,len(R)-1) for a_,b_ in((r_*k,r_*k+1),(r_*k+1,r_*k+2))])
     # red neckerchief: ring, knot, two ends
-    n=20;a=np.linspace(0,2*np.pi,n,endpoint=False);P=np.stack([np.sin(a)*(.096-.016*(np.cos(a)<.3)),.004-np.cos(a)*(.098-.030*(np.cos(a)<0)+.020*(np.cos(a)>0)*np.cos(a)),1.440-.060*np.clip(np.cos(a),0,1)**1.6+.018*np.clip(-np.cos(a),0,1)],1);nn=np.stack([np.sin(a),-np.cos(a),np.full(n,.3)],1);W=lambda V:{'UpperChest':np.ones(len(V))};ribbon('scarfband',P,nn,.040,.016,C['red'],W,closed=True,sharp=False)
-    k=P[0]+[0,-.022,-.012];R=[ring(k+Z*q,X,Y,r,r,r*.8,r*.8,12,2.3) for q,r in((-.028,.012),(-.018,.022),(0,.025),(.018,.022),(.028,.012))];V,F_=loft(R);part('pilot','knot',V,F_,C['red'],{'UpperChest':1.})
-    for x in(-1,1):
-        t=np.linspace(0,1,7);xx=x*(.010+.052*t**.8);zz=k[2]-.012-.130*t;yy=np.minimum(torso_y(xx,zz,True)-.012,k[1]+.004+.03*t);ribbon('end',np.stack([xx,yy,zz],1),[(x*.25,-1,.1)]*7,np.interp(t,[0,.25,.6,.85,1],[.022,.046,.058,.036,.005]),.011,C['red'],W,sharp=False)
+    n=20;a=np.linspace(0,2*np.pi,n,endpoint=False);P=np.stack([np.sin(a)*(.096-.016*(np.cos(a)<.3)),.004-np.cos(a)*(.098-.030*(np.cos(a)<0)+.034*(np.cos(a)>0)*np.cos(a)),1.440-.060*np.clip(np.cos(a),0,1)**1.6+.018*np.clip(-np.cos(a),0,1)],1);nn=np.stack([np.sin(a),-np.cos(a),np.full(n,.3)],1);W=lambda V:{'UpperChest':np.ones(len(V))};ribbon('scarfband',P,nn,.040,.016,C['red'],W,closed=True,sharp=False)
+    ribbon('fold',P[[1,2,3,4]]+nrm(nn[[1,2,3,4]])*.012+[0,0,-.006],nn[[1,2,3,4]],[.006,.012,.014,.004],.006,C['redB'],W,sharp=False);ribbon('fold',P[[-1,-2,-3,-4]]+nrm(nn[[-1,-2,-3,-4]])*.012+[0,0,.004],nn[[-1,-2,-3,-4]],[.006,.012,.014,.004],.006,C['redB'],W,sharp=False)
+    k=P[0]+[0,-.022,-.014];R=[ring(k+Z*q+X*q*.12,X,Y,r,r,r*.80,r*.80,10,2.5) for q,r in((-.031,.012),(-.022,.022),(-.004,.026),(.014,.024),(.027,.014))];V,F_=loft(R);part('pilot','knot',V,F_,[C['red'] if i%10 not in(1,2,8) else C['redB'] for i in range(len(F_))],{'UpperChest':1.},A=np.zeros(len(V)))
+    v=np.linspace(-1,1,7);a_=v*1.25;q=np.stack([k[0]+np.sin(a_)*.027,k[1]-np.cos(a_)*.0215,k[2]+.004+.013*v],1);ribbon('wrap',q,np.stack([np.sin(a_),-np.cos(a_),0*v],1),[.020,.026,.029,.030,.029,.025,.018],.006,C['red'],W)
+    for x,L_ in((-1,.150),(1,.168)):
+        t=np.array([0,.12,.25,.40,.55,.72,.88,1]);xx=x*(.008+.054*t**.8);zz=k[2]-.014-L_*t;yy=np.minimum(torso_y(xx,zz,True)-.012,k[1]+.006+.03*t);p=np.stack([xx,yy,zz],1);nx=[(x*.25,-1,.1)]*8;ribbon('end',p,nx,np.interp(t,[0,.2,.55,1],[.022,.042,.066,.003]),.011,C['red'],W,sharp=False)
+        ribbon('fold',p[:5]+[x*.004,-.010,0],nx[:5],[.006,.013,.014,.009,.002],.005,C['redB'],W,sharp=False)
 def watch():
     """hangs from his right hand; the chain is fixed to the vest"""
     s='Right';h=J[s+'Hand'];f=nrm(J[s+'Fingers1']-h);p=nrm(np.cross(f,[0,1.,0]));p=p if p[2]<0 else -p;fr=np.cross(f,p);c=h+f*.085+p*.050;W={s+'Hand':1.}
@@ -135,6 +156,10 @@ def head():
     L([(6,30),(-2,44),(-15,57),(-31,67)],.034,.016,.012,curl=.012,k=10);L([(4,32),(10,47),(19,59),(17,70)],.027,.013,.016,curl=-.006,k=9);L([(-16,34),(-28,48),(-46,60)],.028,.012,.016,curl=-.010,k=8);L([(20,38),(31,49),(44,57)],.024,.010,.014,curl=.008,k=7)
     # sideburns: on the skin, from the temple in front of the ear down the jaw, narrowing to a point on the cheek
     for x in(-1,1): L([(x*65,68),(x*67,90),(x*62,112),(x*44,127)],.060,.010,.005,on='skin',root=.5,full=.5,tip=.12);L([(x*75,80),(x*75,104),(x*68,126)],.036,.010,.016,on='skin',k=7);L([(x*69,92),(x*66,112),(x*54,129)],.040,.011,.014,on='skin',k=7)
+    tufts(h)
+def tufts(h):
+    for x in(-1,1):
+        for P,w,li,c in(([(66,98),(74,112),(84,120)],.030,.020,.010),([(63,108),(69,122),(78,131)],.030,.022,.010),([(56,114),(59,128),(66,140)],.028,.020,.010),([(46,118),(46,130),(50,140)],.024,.012,.008),([(70,86),(78,98),(87,104)],.022,.012,.006)): h.lock([(x*a,b) for a,b in P],w,.010,li,curl=x*c,on='skin',k=6,root=.8,full=.3)
 def build():
     S.parts.clear();legs();boots();belt();vest();medals();arms();hands();neck();watch();head();S.parts[:]=[p for p in S.parts if not p.get('drop')];return S.parts
 # ---------------------------------------------------------------- face pictures: measures in his own millimetres
@@ -158,7 +183,7 @@ def faces():
         for s in(-1,1): eye(im,s,s*44,147,1. if kind=='calm' else 1.22,8.2 if kind=='calm' else 6.0)
         d=ImageDraw.Draw(im);h=0 if kind=='calm' else 6
         for s in(-1,1):   # worried: high in the middle
-            q=[(s*15,181+h),(s*30,181+h),(s*49,172+h*.6),(s*70,159+h*.3)];st(d,q,[7,13.,11.5,3.5],(138,82,34));st(d,q,[4.6,10.4,9.,1.6],(206,146,58));st(d,[(s*9,182+h),(s*11,172+h)],[.4,1.4],LINE)
+            q=[(s*13,191+h),(s*27,187+h),(s*47,174+h*.6),(s*71,156+h*.3)];st(d,q,[7,13.,11.5,3.5],(138,82,34));st(d,q,[4.6,10.4,9.,1.6],(206,146,58));st(d,[(s*6,188+h),(s*8,177+h),(s*7,170+h)],[.4,1.6,.5],LINE);st(d,[(s*8,203+h),(s*18,206+h),(s*28,203+h)],[.4,1.3,.4],LINE)
         for x,z in((60,196),(76,137)): q=sp([(x,z+9),(x+4,z),(x,z-5),(x-4,z),(x,z+9)]);d.polygon(P(q),fill=(238,240,240));st(d,[(x,z+9),(x+4,z),(x,z-5),(x-4,z),(x,z+9)],[.6,1.2,1.3,1.2,.6],(120,110,112))
         if kind=='calm':
             g_=lambda q:[(x*1.13,66+(z-66)*1.18) for x,z in q];sp0=sp;st0=st;sp=lambda q:sp0(g_(q));st=lambda d,q,*k:st0(d,g_(q),*k)

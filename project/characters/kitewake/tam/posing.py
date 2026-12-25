@@ -36,17 +36,18 @@ def afraid():
     limb(D,A,root,'RightUpperLeg','RightLowerLeg','RightFoot',(-.115,.100,.105),(-.1,-1,0));limb(D,A,root,'LeftUpperLeg','LeftLowerLeg','LeftFoot',(.092,-.070,.105),(-.1,-1,0))
     limb(D,A,root,'RightUpperArm','RightLowerArm','RightHand',(-.085,-.265,1.165),(-1,.1,-.9));limb(D,A,root,'LeftUpperArm','LeftLowerArm','LeftHand',(.080,-.285,1.130),(1,.1,-.9))
     hand(A,'Right',(.42,-.12,.9),(.55,1,.0));hand(A,'Left',(-.42,-.12,.9),(-.55,1,.0));curl(D,'Right',45,60,20,20);curl(D,'Left',50,62,20,20);return D,A,root
+DROP=(.208,.050)   # her shoulders: behind the bar, below it
 GRIP=.50   # half the distance between the hands on the bar
 def hang():
-    """under the kite: body 45 degrees up from level, hands forward on the bar, legs trailing"""
-    B=rx(45);D={'Hips':B,'Spine':rx(-3),'Chest':rx(-4),'UpperChest':rx(-3),'Neck':rx(-14),'Head':rx(-24),'LeftShoulder':rz(-10)@ry(-6),'RightShoulder':rz(10)@ry(6),'Satchel':rx(-22)@rz(-0)};A={};root=J['Hips']-B@J['Hips']*1.
+    """under the kite: arms bent, body tipped forward 36 degrees, legs trailing"""
+    B=rx(36);D={'Hips':B,'Spine':rx(-3),'Chest':rx(-4),'UpperChest':rx(-3),'Neck':rx(-16),'Head':rx(-14),'LeftShoulder':rz(-10)@ry(-6),'RightShoulder':rz(10)@ry(6),'Satchel':rx(-22)@rz(-0)};A={};root=J['Hips']-B@J['Hips']*1.
     root=np.zeros(3)
     R,T=fk(D,A,root);h=R['Hips']@J['Hips']+T['Hips']
     for s,x in(('Left',1),('Right',-1)):
-        sh=R[s+'UpperArm']@J[s+'UpperArm']+T[s+'UpperArm'];limb(D,A,root,s+'UpperArm',s+'LowerArm',s+'Hand',(x*GRIP,sh[1]-.255,sh[2]-.050),(x*.8,.2,-1))
+        sh=R[s+'UpperArm']@J[s+'UpperArm']+T[s+'UpperArm'];limb(D,A,root,s+'UpperArm',s+'LowerArm',s+'Hand',(x*(GRIP+.0045),sh[1]-DROP[0],sh[2]+DROP[1]),(x*.30,.45,-1))
         hand(A,s,(x*-.05,-1,.25),(0,-.25,-1));curl(D,s,72,78,30,30)
         kn=(x*.125,h[1]+.335,h[2]-.165);D[s+'UpperLeg']=np.eye(3)
-        limb(D,A,root,s+'UpperLeg',s+'LowerLeg',s+'Foot',(x*(.120+.02*(x>0)),h[1]+.575,h[2]-.390+.05*(x>0)),(x*.15,-.2,-1));A[s+'Foot']=A[s+'LowerLeg']@rx(38);A[s+'Toes']=A[s+'Foot']@rx(6)
+        limb(D,A,root,s+'UpperLeg',s+'LowerLeg',s+'Foot',(x*(.120+.02*(x>0)),h[1]+.610,h[2]-.325+.05*(x>0)),(x*.15,-.2,-1));A[s+'Foot']=A[s+'LowerLeg']@rx(38);A[s+'Toes']=A[s+'Foot']@rx(6)
     return D,A,root
 def bones(p): D,A,root=p;return fk(D,A,root)
 def skin(p,R,T,V=None):
