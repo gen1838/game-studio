@@ -1,6 +1,6 @@
 # Kitewake: story and characters
 
-By `narrative`, revised 2026-12-25. **Decided by the owner:** flying and fighting among floating islands; a main story of 5 to 7 hours. **Proposed:** everything else. No player has read it.
+By `narrative`, revised 2026-12-25. **Decided by the owner:** flying and fighting among floating islands; the 28 flights by 4 January, then two more chapters before the Steam release (D31). **Proposed:** everything else. No player has read it.
 
 ## 1. The story
 
@@ -98,7 +98,7 @@ She is named, not made by the player: the story turns on her mistake.
 
 ## 5. The plot
 
-Twenty-eight flights and three short ones (10b, 18b, 22b). About 4.6 hours for an average player: the designer's estimate in `project/kitewake/length.md`, not measured. Numbers follow `project/levels/kitewake.md`.
+Twenty-eight flights and three short ones (10b, 18b, 22b). About 3.7 hours for an average player, and about 5 with the two later chapters (`project/kitewake/two-chapters.md`, not in this plot yet). Both are the designer's estimates in `project/kitewake/length.md`; no person has played it. Numbers follow `project/levels/kitewake.md`.
 
 The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
@@ -159,7 +159,7 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
 ## 8. Cuts and decisions
 
-**Cut in this order:** flight 13, flight 9 (Gran's and Hob's letters go with it), the choice (the bell goes to Sunday), then 21, 10, 20. The story is already estimated under 5 hours, so every cut needs your agreement. **Never cut:** the opening race, Barnaby in cloud, Jory's fall, the seven doors, the slow crossing.
+**Cut in this order:** flight 13, flight 9 (Gran's and Hob's letters go with it), the choice (the bell goes to Sunday), then 21, 10, 20. When time is short, you choose between a cut and a later date (D32), so nothing goes without your agreement. **Never cut:** the opening race, Barnaby in cloud, Jory's fall, the seven doors, the slow crossing.
 
 **Your decisions:**
 1. **Play as Tam, or make your own pilot?** I recommend Tam.
