@@ -15,8 +15,8 @@ The back follows `house-back-gemini.png`; where pictures differ, the final one w
 - Origin in the middle of the base at ground level. The door side is -Y in Blender, +Z in Godot. Metres.
 - Village houses keep the place, size and door side of the stand-ins in `kitewake/sky/kit.gd`. Bases go 8 m down, for slopes.
 - Materials: `wall`, `roof`, `trim` take the island's colour, `paint` has its own vertex colours. `plaster.png` (5 m) and `thatch.png` (4 m) tile and are inside each glb. Import them with mipmaps.
-- Left out for the prop artist, marked with empties: `boiler` and `boiler_pipe` (same point), `winch`, `winch_drum`, `winch_crank`, `hoist_rope`, `bell`, `weather_vane`, `beehive_1` to `5`, `rope_fence_1` to `6`, `barrel`, `rope_coil` (its peg on the wall), and `lantern_light` for a light. `house_tall` has `boiler` and `pipe`.
-- Different from the back picture on purpose: no woodpile (wood is never burnt here), and the two shuttered windows are lower and sit higher, because the roof of the side room is as high as in the final picture.
+- Left out for the prop artist, marked with empties: `boiler` and `boiler_pipe` (same point), `winch`, `winch_drum`, `winch_crank`, `hoist_rope`, `bell`, `bell_clapper`, `weather_vane`, `weather_vane_arrow`, `beehive_1` to `5`, `house_fence` (one file for all posts, ropes and nets, at the origin of the house), and along the back wall `woodpile`, `rope_coil` (the hanging and the lying coil are one file) and `barrel`, and `lantern_light` for a light. `house_tall` has `boiler` and `pipe`.
+- Different from the back picture on purpose: the two shuttered windows are lower and sit higher, because the roof of the side room is as high as in the final picture.
 
 ## Make them again
 

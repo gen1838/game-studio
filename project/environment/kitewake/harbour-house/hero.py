@@ -236,9 +236,8 @@ def doorstep(h):
     h.hull([V(-3.49+a*x,-.02-b*y,z) for a,b,z in ((.92,.62,-.3),(.90,.60,.07),(.84,.55,.10)) for x,y in ((-1,0),(1,0),(1,.75),(.7,1),(-.75,1),(-1,.7))],STEP)
 def marks(h):
     doorstep(h)
-    M=h.mark; M('boiler',(-.95,-.75,0)); M('boiler_pipe',(-.95,-.75,0)); M('winch',(1.85,7.75,3.18)); M('winch_drum',(1.85,7.75,3.73)); M('winch_crank',(2.2325,7.75,3.8325)); M('barrel',(-6.55,6.75,0)); M('rope_coil',(-W-.04,7.35,1.75)); M('hoist_rope',(2.63,8.72,5.76)); M('bell',(-2.68,-.56,7.12)); M('lantern_light',(.27,4.52,5.30)); M('weather_vane',(XR,11.0,10.34))
+    M=h.mark; M('boiler',(-.95,-.75,0)); M('boiler_pipe',(-.95,-.75,0)); M('winch',(1.85,7.75,3.18)); M('winch_drum',(1.85,7.75,3.73)); M('winch_crank',(2.2325,7.75,3.8325)); M('woodpile',(-W,9.80,0),-math.pi/2); M('rope_coil',(-W,7.55,0),-math.pi/2); M('barrel',(-6.21,6.29,0)); M('hoist_rope',(2.63,8.72,5.76)); M('bell',(-2.45,-.56,7.12)); M('bell_clapper',(-2.45,-.56,6.88)); M('lantern_light',(.27,4.52,5.30)); M('weather_vane',(XR,11.0,10.34)); M('weather_vane_arrow',(XR,11.0,11.61),math.radians(129)); M('house_fence',ORIGIN)
     for i in range(5): M('beehive_%d'%(i+1),(ox(1.75+i*1.42)+.62,1.75+i*1.42,0),math.pi/2)
-    for i,p in enumerate(((-8.9,-1.6),(-8.6,1.2),(-5.0,-3.6),(-4.3,-3.3),(1.6,12.8),(3.6,11.2))): M('rope_fence_%d'%(i+1),(p[0],p[1],0))
 def far():
     h=House(4); o=h.prism([(-W,-2),(0,-2),(0,E),(XR,HH),(-W,E)],'y',0,L,WALL); main_roof(h,True); lbox(h,'g',-4.94,-2.48,-.1,.10,4.28,5.68,TRIM); lbox(h,'g',-4.08,-3.12,-.1,.13,4.36,5.60,GLASS); lbox(h,'g',-1.46,-.92,-.1,.06,4.84,5.62,GLASS); lbox(h,'g',-4.45,-2.95,-.1,.12,5.70,5.90,WOOD)
     lbox(h,'s',1.1,3.92,-.1,.10,4.28,5.70,TRIM); lbox(h,'s',1.9,3.0,-.1,.13,4.36,5.62,GLASS); lbox(h,'s',5.1,6.46,-.1,.06,3.34,5.70,TRIM); lbox(h,'s',8.6,9.2,-.1,.06,4.9,5.72,GLASS); lbox(h,'s',1.6,3.35,-.1,.12,5.72,5.93,WOOD); lbox(h,'s',4.88,7.02,-.1,.10,5.71,5.93,WOOD)
