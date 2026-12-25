@@ -5,6 +5,7 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled, blend_mix, 
 #include "res://sky/shaders/world.gdshaderinc"
 #include "res://look/anime.gdshaderinc"
 #include "res://look/anime_move.gdshaderinc"
+#include "res://look/anime_motion.gdshaderinc"
 
 uniform float px = 2.0;
 uniform float cap = 0.12;
@@ -14,7 +15,7 @@ varying vec3 wp;
 varying float strong;
 
 void vertex() {
-	an_move(VERTEX, NORMAL);
+	an_move(VERTEX, NORMAL, true);
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 at = (VIEW_MATRIX * vec4(wp, 1.0)).xyz;
 	vec3 way = normalize(mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * NORMAL);

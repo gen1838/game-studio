@@ -2,7 +2,7 @@
 // kite_mesh.gd works out what every corner needs:
 //   UV2.x kind: 0 follows bones, 1 wing or frame, 2 hangs on a chain (scarf, tail). UV2.y kind 2: the last link
 //   CUSTOM0 kind 0: bone, second bone, share of the second, share of the legs' swing
-//           kind 1: span -1..1, depth 0..1 from front to back, bay, looseness (0 wood, 1 cloth)
+//           kind 1: span -1..1, depth 0..1 from front to back, bay, looseness (0 wood, 1 cloth, below 0 a rope)
 //           kind 2: first link, place along the chain, across, up
 //   CUSTOM1 kind 1: the wing's own up direction, depth in metres
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable, hint_default_white;
@@ -68,6 +68,9 @@ vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool i
 				float face = dot(normal, up) < 0.0 ? -1.0 : 1.0;
 				normal = normalize(normal - face * (back * clamp(dc / max(top.w, 0.3), -0.8, 0.8) + side * clamp(db * sign(s) * 0.8, -0.8, 0.8)));
 			}
+		}
+		if (loose < 0.0) {
+			at += vec3(-sign(s) * 0.05, -0.02, 0.09) * -loose * (0.25 + 1.3 * max(air.y * sign(s), 0.0) + state.x);
 		}
 		// The frame: tips rise with load, sweep back in a dive, wings warp in a turn.
 		float flex = (air.x - 1.0) * 0.105 - state.x * 0.2;

@@ -19,11 +19,16 @@ extends Node3D
 ##   head             Optional, but without it the pilot never looks round. Origin at the neck.
 ##   scarf, tail      Modelled straight, from the origin at the tied end to the free end. About 14 cuts. scarf_2 ...
 ##   bell             Origin where it hangs.
+##   rope             Thin ropes: finer ink. In the second UV map x is how far that place may hang through, 0 to 1.
 ##   anything else    Wood and lines. Bends with the wings.
 ##   Empties          grip (a hand on the bar), mast (foot of the pennant), tip_l, tip_r (wing tips, for streaks).
 ## Kite under 6,000 triangles, pilot under 20,000, one picture for all parts if possible: each is one draw call.
+## Second UV map, if there is one: x counts the bays, whole numbers on a batten; y 0 at the front edge, 1 at the back
+## edge. Wood with it bends together with the cloth it lies on. kites.mjs writes all this for kites built like Tam's.
 ## Custom properties, if exported: loose 0..1, bays (wing); heavy, wave, aside (scarf, tail).
 
+## Cloth of each finished kite: main and second colour. Every new kite adds its line, taken from its picture.
+const CLOTHS := {"tam": ["#f9ebd1", "#e7814a"], "stand_in": ["#7e8a96", "#603c2a"]}
 const FOLDER := "res://look/models/"
 const STAND_IN := "res://look/models/stand_in.glb"
 const FAR := 60.0
@@ -129,6 +134,13 @@ func setup(person_id: String) -> void:
 	_make_pennant()
 	set_hurt(_hurt)
 	pose(34.0, 0.0, 1.0, false, 0.0, 0.0)
+
+
+## Main and second colour of the cloth as seen on the screen, for scraps that fly off. People without a kite of
+## their own yet give the grey one's.
+func cloth_colors() -> Array[Color]:
+	var pair: Array = CLOTHS.get(person, CLOTHS["stand_in"])
+	return [Color.html(pair[0]), Color.html(pair[1])]
 
 
 func _show(from: KiteMesh, begin: float, end: float) -> void:

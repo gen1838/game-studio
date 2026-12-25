@@ -8,19 +8,20 @@ import { fileURLToPath } from 'node:url';
 
 const DESIGNS = {
   tam: {
-    cloth: '#f5e7cc', tip: '#e6824a', patch: '#dcc5a3', gusset: '#dbc09c', seam: '#7d6248',
-    wood: '#936c52', batten: '#a67f62', rope: '#bda183', brass: '#c9a05a', iron: '#77797a', stock: '#8a5f44', streamer: '#ecdfc4',
-    size: [0.89, 0.95], // width and depth, times everything below: measured against Tam in the picture
+    cloth: '#fff4dc', tip: '#e6824a', patch: '#dcc5a3', gusset: '#dbc09c', fold: '#ecd9b6', seam: '#7d6248',
+    wood: '#a87856', batten: '#a5785a', rope: '#bda183', brass: '#dcae5c', lip: '#b98a42', iron: '#77797a', stock: '#8a5f44', streamer: '#f8ebd0',
+    // Places are read off the approved picture through its own camera (the two mirrored halves give the depth).
+    size: [1, 1], // width and depth, times everything below
     // Leading edge: middle, raised knuckle, pointed tip, and what bends the timber between them.
-    nose: [0, 0.98, -0.95], sag: [0.95, 0.93, -1.2], knuckle: [1.65, 1.5, -1.4], bow: [3.15, 1.62, -1.2], end: [4.15, 0.6, 0.3],
+    nose: [0, 0.93, -0.45], sag: [0.6, 1.035, -0.34], knuckle: [1.2, 1.11, -0.62], bow: [2.4, 1.13, -0.41], end: [3.36, 0.82, 0.2],
     // Where the battens end at the back edge, from the tip inwards, and the middle of that edge.
-    battens: [[3.42, 0.82, 0.62], [2.62, 0.74, 1.05], [1.74, 0.64, 1.14], [0.86, 0.55, 1.08]], tail: [0, 0.56, 0.92], scallop: 0.16,
+    battens: [[2.67, 0.77, 0.21], [1.96, 0.745, 0.28], [1.2, 0.7, 0.325], [0.67, 0.78, 0.57]], tail: [0, 0.8, 0.82], scallop: 0.1,
     // Patches: [side, x, z, half width, half depth, turn]. Seams: [side, x, z, x, z, ...].
-    patches: [[-1, 2.95, 0.42, 0.2, 0.16, 0.2], [1, 2.05, -0.12, 0.25, 0.2, -0.35]],
-    seams: [[-1, 2.72, -0.9, 2.3, -0.15, 1.9, 0.0], [-1, 1.85, -0.35, 1.2, 0.0, 0.5, -0.05, 0, 0.1], [-1, 0.75, -1.05, 0.45, 0.1, 0.12, 0.9],
-      [1, 0.7, -1.05, 0.42, 0.0, 0.1, 0.9], [1, 2.9, -0.85, 2.45, -0.3, 1.75, 0.35, 0.9, 0.15, 0.1, 0.25], [1, 1.5, -1.0, 1.3, 0.2, 1.3, 1.0]],
+    patches: [[-1, 2.24, 0.06, 0.12, 0.08, -0.25], [1, 1.12, 0.06, 0.23, 0.12, -0.33]],
+    seams: [[-1, 2.32, -0.37, 1.99, -0.29, 1.61, -0.18], [-1, 1.18, -0.14, 0.84, 0.02, 0.47, 0.24, 0.02, 0.5], [-1, 0.39, -0.4, 0.35, 0.12, 0.29, 0.62],
+      [1, 0.39, -0.37, 0.41, 0.1, 0.52, 0.45, 0.6, 0.6], [1, 1.08, -0.33, 0.69, 0.1, 0.23, 0.48, 0.05, 0.6], [1, 2.3, -0.31, 2.08, -0.24, 1.75, -0.13, 1.26, -0.1]],
     // The hands are 1 m apart on this bar.
-    bar: { y: -0.5, z: -0.2, half: 0.78, sail: 1.0 },
+    bar: { y: -0.47, z: -0.2, half: 0.78, sail: 1.0, bow: -0.28 },
   },
 };
 
@@ -63,7 +64,7 @@ function build(plan) {
   const zAt = (line, x) => { for (let i = 1; i < line.length; i++) if (line[i][0] >= x) { const a = line[i - 1], b = line[i], w = b[0] - a[0]; return w < 1e-6 ? b[2] : a[2] + (b[2] - a[2]) * Math.max(0, (x - a[0]) / w); } return line.at(-1)[2]; };
   const depth = (p) => { const x = Math.abs(p[0]), a = zAt(front, x), b = zAt(back, x), c = Math.min(1, Math.max(0, (p[2] - a) / Math.max(b - a, 0.05)));
     // Where the wing is short it twists less, or the tips would fold up in a turn. 0.35 stands still.
-    return 0.35 + (c - 0.35) * Math.min(1, Math.max(b - a, 0) / 1.4); };
+    return 0.35 + (c - 0.35) * Math.min(1, Math.max(b - a, 0) / 1.1); };
 
   // ---- Making solids
   const WHITE = [0.5, 0.996];
@@ -93,33 +94,33 @@ function build(plan) {
     });
     quads(p, rings, color, false, undefined, tie); cap(p, rings[0].slice().reverse(), color, tie); cap(p, rings[last], color, tie);
   };
-  const box = (p, at, x, y, z, color, tie) => { // half sizes as three ways
-    for (const [a, b, c] of [[x, y, z], [y, z, x], [z, x, y]]) for (const s of [1, -1]) {
-      const m = add(at, c, s), u = a.map((v) => v * s); quads(p, [[add(add(m, u, -1), b, -1), add(add(m, u, -1), b)], [add(add(m, u), b, -1), add(add(m, u), b)]], color, true, undefined, tie);
-    }
-  };
   const mirror = (q, side) => [q[0] * side, q[1], q[2]];
   // Two turns of rope round a spot of a bar.
   const lash = (p, at, along, radius, wide = 0.05) => bar(p, row(4, (t) => add(at, unit(along), (t - 0.5) * 2 * wide)), (t) => radius + (Math.round(t * 4) % 2 ? 0.012 : 0.002), d.rope, 6);
 
   // ---- Cloth
-  const picture = { x: 4.3, z0: -1.55, z1: 1.35 };
-  const R = 7, T = 4;
+  const picture = { x: 3.5, z0: -0.75, z1: 0.85 };
+  const R = 6, T = 6;
   for (const side of [-1, 1]) {
-    const wing = part(side < 0 ? 'wing_l' : 'wing_r', [0, 0, 0], { loose: 1 });
+    const wing = part(side < 0 ? 'wing_l' : 'wing_r', [0, 0, 0], { loose: 0.6 });
     const spot = (q) => [(Math.abs(q[0]) + 0.05) / picture.x, ((q[2] - picture.z0) / (picture.z1 - picture.z0) + (side < 0 ? 0 : 1)) * 0.495];
     // One surface over all sectors, so that light runs on across them. j counts round the knuckle.
     const grid = row(R, (r) => sectors.flatMap((s, k) => row(T, (t) => on(s, r, t)).slice(k ? 1 : 0)));
     const near = (q) => { const x = unit(sub(b4, K)), v = sub(q, K), k = v.reduce((s, w, i) => s + w * x[i], 0); return len(sub(v, x.map((w) => w * k))); };
-    const tie = (q, i, j) => { const bay = j / T; return [bay <= 4 ? bay : 4 + 0.5 * Math.min(1, near(grid[i][j]) / 0.45, Math.abs(q[0]) / 0.45), depth(q)]; };
+    // The shader lifts the cloth by 1 - |2 * bay - 1| ** 3. Written so, it leaves a batten gently and does not swallow it.
+    const soft = (t) => { const rest = Math.cos(Math.PI * t) ** 2 / 2; return t < 0.5 ? 0.5 - (2 * rest) ** (1 / 3) / 2 : 0.5 + (2 * rest) ** (1 / 3) / 2; };
+    const tie = (q, i, j) => { const bay = j / T, k = Math.floor(bay); return [bay <= 4 ? k + soft(bay - k) : 4 + soft(0.5 * Math.min(1, near(grid[i][j]) / 0.6, Math.abs(q[0]) / 0.5)), depth(q)]; };
     const put = (up) => grid.map((r) => r.map((q) => mirror(add(q, [0, up, 0]), side)));
-    quads(wing, put(0.008), '#ffffff', side < 0, spot, tie);
-    quads(wing, put(-0.008), '#ffffff', side > 0, spot, tie);
+    quads(wing, put(0.008), '#ffffff', side > 0, spot, tie);
+    quads(wing, put(-0.008), '#ffffff', side < 0, spot, tie);
     // The hem closes the back edge, the front edge and the middle.
     const rim = [...row(R, (r) => r).map((_, i) => [i, 0]), ...grid[R].map((_, j) => [R, j]).slice(1), ...row(R, (r) => r).map((_, i) => [R - i, grid[0].length - 1]).slice(1)];
     const hem = rim.map(([i, j]) => [0.008, -0.008].map((up) => mirror(add(grid[i][j], [0, up, 0]), side)));
     quads(wing, hem, '#ffffff', side < 0, spot, (q, k) => tie(q, ...rim[k]));
   }
+
+  // The sail's own height at a place.
+  const sail = (x, zz) => { let best = null; for (const s of sectors) for (let r = 0; r <= 1; r += 0.05) for (let t = 0; t <= 1; t += 0.1) { const q = on(s, r, t), w = Math.hypot(q[0] - x, q[2] - zz); if (!best || w < best[0]) best = [w, q]; } return best[1]; };
 
   // ---- Timber
   const frame = part('frame');
@@ -129,72 +130,82 @@ function build(plan) {
     lead.push(add(lead.at(-1), unit(sub(lead.at(-1), lead.at(-2))), 0.16));
     out.unshift(add(out[0], unit(sub(out[0], out[1])), 0.16));
     out.push(add(out.at(-1), unit(sub(out.at(-1), out.at(-2))), 0.07));
-    bar(frame, lead.map((q) => mirror(q, side)), 0.052, d.wood, 7);
-    bar(frame, out.map((q) => mirror(q, side)), (t) => 0.05 - 0.024 * t, d.wood, 7);
+    bar(frame, lead.map((q) => mirror(q, side)), 0.036, d.wood, 7);
+    bar(frame, out.map((q) => mirror(q, side)), (t) => 0.036 - 0.016 * t, d.wood, 7);
     for (const b of d.battens) {
       const way = unit(sub(b, K));
-      bar(frame, row(6, (t) => mirror(lift(mix(K, add(b, way, 0.07), t), 0.042), side)), (t) => 0.028 - 0.008 * t, d.batten, 5);
-      lash(frame, mirror(lift(mix(K, b, 0.56), 0.032), side), mirror(way, side), 0.03, 0.028);
+      bar(frame, row(4, (t) => mirror(lift(mix(K, add(b, way, 0.07), t), 0.042), side)), (t) => 0.02 - 0.006 * t, d.batten, 5);
+      lash(frame, mirror(lift(mix(K, b, 0.56), 0.032), side), mirror(way, side), 0.025, 0.026);
     }
-    lash(frame, mirror(lift(K, 0.045), side), [1, 0.1 * side, 0], 0.075, 0.09);
-    lash(frame, mirror(lift(K, 0.045), side), [0.1, 0, 1], 0.07, 0.07);
-    for (const t of [0.3, 0.55, 0.8]) lash(frame, mirror(lift(outer(t), 0.03), side), mirror(sub(outer(t + 0.02), outer(t)), side), 0.05 - 0.02 * t, t === 0.3 ? 0.13 : 0.05);
-    lash(frame, mirror(lift(inner(0.55), 0.03), side), mirror(sub(inner(0.57), inner(0.55)), side), 0.055, 0.06);
+    lash(frame, mirror(lift(K, 0.045), side), [1, 0.1 * side, 0], 0.05, 0.06);
+    lash(frame, mirror(lift(K, 0.045), side), [0.1, 0, 1], 0.046, 0.05);
+    for (const t of [0.38, 0.62, 0.85]) lash(frame, mirror(lift(outer(t), 0.03), side), mirror(sub(outer(t + 0.02), outer(t)), side), 0.037 - 0.015 * t, t === 0.38 ? 0.09 : 0.035);
+    lash(frame, mirror(lift(inner(0.55), 0.03), side), mirror(sub(inner(0.57), inner(0.55)), side), 0.045, 0.05);
     // The slack line from the knuckles to the keel.
-    bar(frame, row(8, (t) => { const q = mix(lift(K, 0.09), [0, 0.98, -0.3], t); return mirror([q[0], q[1] - 0.24 * 4 * t * (1 - t) * 0.5, q[2]], side); }), 0.012, d.rope, 4, () => [0, 0.3]);
+    bar(frame, row(8, (t) => { const q = mix(lift(K, 0.09), [0, 1.0, 0.07], t); return mirror([q[0], Math.max(q[1] - 0.24 * 4 * t * (1 - t), sail(q[0], q[2])[1] + 0.045 + 0.03 * Math.sin(Math.PI * t)), q[2]], side); }), 0.012, d.rope, 4);
   }
-  const keel = [add(d.nose, [0, 0.06, -0.24]), add(d.nose, [0, 0.07, 0]), [0, 0.86, -0.2], add(d.tail, [0, 0.07, 0]), add(d.tail, [0, 0.03, 0.8])];
-  bar(frame, keel, (t) => 0.056 - 0.012 * t, d.wood, 7);
-  lash(frame, keel[1], [0, -0.1, 1], 0.066, 0.1); lash(frame, keel[1], [1, 0, 0], 0.066, 0.1); lash(frame, keel[2], [0, -0.2, 1], 0.058, 0.05);
+  const keel = [add(d.nose, [0, 0.08, -0.16]), add(d.nose, [0, 0.07, 0]), [0, 0.97, 0.07], add(d.tail, [0, 0.12, 0]), add(d.tail, [0, 0.1, 0.85])];
+  bar(frame, keel, (t) => 0.044 - 0.01 * t, d.wood, 7);
+  lash(frame, keel[1], [0, -0.1, 1], 0.05, 0.06); lash(frame, keel[1], [1, 0, 0], 0.05, 0.06); lash(frame, keel[2], [0, -0.1, 1], 0.05, 0.04); lash(frame, add(keel[3], [0, 0, 0.3]), [0, 0, 1], 0.045, 0.04);
 
   // ---- V-tail: two struts from the keel, cloth between them, a streamer on each.
-  const still = () => [0, 0.35], root = add(d.tail, [0, 0.1, -0.12]), hub = add(d.tail, [0, 0.045, 0.62]), ends = [-1, 1].map((s) => add(d.tail, [s * 0.62, 0.3, 0.98]));
+  const still = () => [0, 0.35], root = add(d.tail, [0, 0.14, -0.02]), hub = add(d.tail, [0, 0.05, 0.66]), ends = [-1, 1].map((s) => add(d.tail, [s * 0.34, 0.12, 1.01]));
   const fan = part('fin');
   ends.forEach((end, i) => {
     const s = i ? 1 : -1, from = add(root, [s * 0.1, 0, 0]);
-    bar(frame, [add(from, unit(sub(from, end)), 0.1), mix(from, end, 0.5), add(end, unit(sub(end, from)), 0.08)], 0.036, d.wood, 6, still);
-    lash(frame, from, sub(end, from), 0.044, 0.05); lash(frame, end, sub(end, from), 0.042, 0.05);
-    const rows = row(4, (r) => row(3, (t) => { const q = mix(mix(from, end, r), mix(from, hub, r), t); return add(q, unit(sub(from, q)), 0.16 * r * 4 * t * (1 - t)); }));
+    bar(frame, [add(from, unit(sub(from, end)), 0.1), mix(from, end, 0.5), add(end, unit(sub(end, from)), 0.08)], 0.027, d.wood, 6, still);
+    lash(frame, from, sub(end, from), 0.037, 0.04); lash(frame, end, sub(end, from), 0.035, 0.045);
+    const rows = row(4, (r) => row(3, (t) => { const q = mix(mix(from, end, r), mix(from, hub, r), t); return add(q, unit(sub(from, q)), 0.06 * r * 4 * t * (1 - t)); }));
     const put = (up) => rows.map((r) => r.map((q) => add(q, [0, up, 0])));
-    quads(fan, put(0.008), d.cloth, i === 0, undefined, still); quads(fan, put(-0.008), d.cloth, i === 1, undefined, still);
+    quads(fan, put(0.008), d.cloth, i === 1, undefined, still); quads(fan, put(-0.008), d.cloth, i === 0, undefined, still);
     const rim = [...rows.map((r) => r[0]), ...rows[4].slice(1), ...rows.map((r) => r[3]).reverse().slice(1)];
     quads(fan, rim.map((q) => [add(q, [0, 0.008, 0]), add(q, [0, -0.008, 0])]), d.cloth, i === 0, undefined, still);
-    const streamer = part(i ? 'tail_2' : 'tail', end, { heavy: 0.08, wave: 0.16, aside: s * 0.1 });
-    const wide = (t) => 0.05 + 0.1 * Math.min(1, t * 3), n = 14, L = 2.5;
+    const streamer = part(i ? 'tail_2' : 'tail', end, { heavy: -0.17, wave: 0.1, aside: s * 0.06 + 0.1 });
+    const wide = (t) => 0.03 + 0.055 * Math.min(1, t * 3), n = 14, L = 1.65;
     const cut = (up) => row(n, (t) => [-1, 0, 1].map((k) => add(end, [k * wide(t), up, 0.06 + t * L + (t === 1 ? (k ? 0.13 : -0.05) : 0)])));
     const over = cut(0.008), under = cut(-0.008);
     quads(streamer, over, d.streamer); quads(streamer, under, d.streamer, true);
     const edge = [...over.map((r, k) => [r[0], under[k][0]]), [over[n][1], under[n][1]], ...over.map((r, k) => [r[2], under[k][2]]).reverse(), [over[0][1], under[0][1]], [over[0][0], under[0][0]]];
-    quads(streamer, edge, d.streamer);
+    quads(streamer, edge, d.streamer, true);
   });
 
   // ---- Control bar on ropes, bell, crossbow
-  const { y, z, half } = d.bar, hung = part('bar');
+  const { y, z, half } = d.bar, hung = part('bar'), ropes = part('rope');
+  // Three strands twisted, a knot at both ends. First number of the tie: how far it may hang through, see _ties.
+  const cord = (low, top, side) => {
+    const n = 7, along = unit(sub(top, low)), right = unit(cross(along, [0, 0, 1])), up = cross(right, along);
+    const tie = (t) => [Math.sin(Math.PI * t), 0.35 + (depth(top) - 0.35) * t], ring = (t) => row(3, (k) => { const a = (k + t * 3) * 2 * Math.PI, p = mix(low, top, t); return add(add(p, right, Math.cos(a) * 0.0085), up, Math.sin(a) * 0.0085); });
+    const rings = row(n, ring); quads(ropes, rings, d.rope, false, undefined, (q, i) => tie(i / n));
+    cap(ropes, rings[0].slice().reverse(), d.rope, () => tie(0)); cap(ropes, rings[n], d.rope, () => tie(1));
+    for (const t of [0.045, 0.94]) bar(ropes, [-0.022, 0, 0.022].map((h) => add(mix(low, top, t), along, h)), (k) => (k === 0.5 ? 0.021 : 0.008), d.rope, 5, () => tie(t));
+  };
   bar(hung, [[-half, y, z], [-half / 2, y, z], [half / 2, y, z], [half, y, z]], 0.032, d.wood, 7, still);
-  const sail = (x, zz) => { let best = null; for (const s of sectors) for (let r = 0; r <= 1; r += 0.05) for (let t = 0; t <= 1; t += 0.1) { const q = on(s, r, t), w = Math.hypot(q[0] - x, q[2] - zz); if (!best || w < best[0]) best = [w, q]; } return best[1]; };
   for (const side of [-1, 1]) {
     const hand = [side * (half - 0.1), y, z];
-    for (const [x, zz, from] of [[d.bar.sail + 0.25, -0.75, 0], [d.bar.sail - 0.35, 0.35, 0.03], [0.3, -0.7, -0.3]]) {
+    for (const [x, zz, from] of [[d.bar.sail + 0.35, 0.1, 0], [d.bar.sail - 0.4, 0.3, 0.03], [0.35, -0.3, -0.06]]) {
       const top = mirror(sail(x, zz), side), low = add(hand, [-side * Math.abs(from), 0, 0]);
-      bar(hung, [low, mix(low, top, 0.5), top], 0.012, d.rope, 4, (q, i) => [0, i < 2 ? 0.35 : depth(top)]);
+      cord(low, top, side);
     }
     lash(hung, hand, [1, 0, 0], 0.036, 0.045);
   }
-  const hook = [-0.42, sail(0.42, -0.55)[1] - 0.12, -0.55], bell = part('bell', hook);
-  const turned = (p, at, shape, color, n = 10) => { const rings = shape.map(([h, r]) => row(n, (t) => add(at, [Math.cos(t * 2 * Math.PI) * r, h, -Math.sin(t * 2 * Math.PI) * r]))); quads(p, rings, color, true); };
-  bar(bell, [add(hook, [0, 0.13, 0]), hook], 0.014, d.rope, 4);
-  turned(bell, hook, [[0.02, 0.001], [0.01, 0.03], [-0.03, 0.055], [-0.13, 0.08], [-0.19, 0.125], [-0.215, 0.125], [-0.2, 0.09], [-0.14, 0.001]], d.brass);
-  const bow = part('crossbow'), at = (x, yy, zz) => [x, y + 0.075 + yy, z + zz];
-  const slab = (c, w, h, l, color) => box(bow, c, [w, 0, 0], [0, h, 0], [0, 0, l], color, still);
-  slab(at(0, 0, -0.2), 0.03, 0.032, 0.36, d.stock); slab(at(0, -0.045, 0.22), 0.026, 0.055, 0.1, d.stock); // stock and butt
+  const hook = [-0.5, sail(0.5, 0.35)[1] - 0.29, 0.35], bell = part('bell', hook);
+  const turned = (p, at, shape, color, n = 10) => { const rings = shape.map(([h, r]) => row(n, (t) => add(at, [Math.cos(t * 2 * Math.PI) * r, h, -Math.sin(t * 2 * Math.PI) * r]))); quads(p, rings, color); };
+  bar(bell, [add(hook, [0, 0.28, 0]), hook], 0.009, d.rope, 4);
+  // Crown, waist and a wide lip in a darker brass, dark inside, with a clapper that shows below.
+  turned(bell, hook, [[0.015, 0], [0.005, 0.03], [-0.018, 0.058], [-0.06, 0.068], [-0.12, 0.077], [-0.127, 0.079], [-0.165, 0.105], [-0.178, 0.105], [-0.17, 0.085], [-0.1, 0]],
+    [d.brass, d.brass, d.brass, d.brass, d.brass, d.lip, d.lip, d.lip, d.lip, d.lip], 12);
+  bar(bell, [add(hook, [0, -0.12, 0]), add(hook, [0, -0.18, 0]), add(hook, [0, -0.215, 0])], (t) => [0.008, 0.03, 0.02][Math.round(t * 2)], d.lip, 6);
+  const bow = part('crossbow'), at = (x, yy, zz) => [x + d.bar.bow, y + 0.075 + yy, z + zz];
+  // The stock, and a butt that drops behind the bar like a rifle's. It lies beside her head, not in front of it.
+  bar(bow, [at(0, 0, -0.56), at(0, 0, -0.3), at(0, 0, 0.0), at(0, -0.045, 0.1), at(0, -0.09, 0.2)], (t) => [0.028, 0.034, 0.036, 0.034, 0.05][Math.round(t * 4)], d.stock, 6, still);
   bar(bow, row(8, (t) => { const s = t * 2 - 1; return at(s * 0.42, 0.012, -0.5 + 0.17 * s * s); }), (t) => 0.024 - 0.012 * Math.abs(t * 2 - 1), d.iron, 5, still);
   for (const s of [-1, 1]) bar(bow, [at(s * 0.42, 0.012, -0.33), at(0, 0.04, -0.12)], 0.007, d.rope, 3, still);
-  bar(bow, [at(0, 0.05, -0.12), at(0, 0.05, -0.62)], 0.01, d.batten, 4, still);
-  bar(bow, [at(0, 0.05, -0.6), at(0, 0.05, -0.64), at(0, 0.05, -0.73)], (t) => [0.012, 0.03, 0.002][Math.round(t * 2)], d.iron, 4, still);
+  bar(bow, [at(0, 0.05, -0.12), at(0, 0.05, -0.57)], 0.01, d.batten, 4, still);
+  bar(bow, [at(0, 0.05, -0.55), at(0, 0.05, -0.58), at(0, 0.05, -0.67)], (t) => [0.012, 0.03, 0.002][Math.round(t * 2)], d.iron, 4, still);
   const gear = (c, r, teeth) => { const ring = (k) => row(teeth * 4, (t) => { const n = Math.round(t * teeth * 4) % 4, q = n < 2 ? r : r * 0.78; const a = t * 2 * Math.PI; return add(c, [k * 0.014, Math.sin(a) * q, Math.cos(a) * q]); });
-    const a = ring(-1), b = ring(1); quads(bow, [b, a], d.brass, true, undefined, still); cap(bow, a.slice(), d.brass, still); cap(bow, b.slice().reverse(), d.brass, still);
+    const a = ring(-1), b = ring(1); quads(bow, [b, a], d.brass, true, undefined, still); cap(bow, a.slice().reverse(), d.brass, still); cap(bow, b, d.brass, still);
     bar(bow, [add(c, [-0.024, 0, 0]), add(c, [0.024, 0, 0])], r * 0.3, d.iron, 6, still); };
-  for (const s of [-1, 1]) { gear(at(s * 0.052, 0.045, -0.02), 0.075, 9); gear(at(s * 0.055, -0.005, -0.15), 0.05, 7); }
+  for (const s of [-1, 1]) { gear(at(s * 0.052, 0.045, -0.02), 0.065, 9); gear(at(s * 0.055, -0.005, -0.14), 0.045, 7); }
   const marks = { grip: [0.5, y, z], mast: [0, 1.0, -0.4], tip_l: mirror(d.end, -1), tip_r: d.end };
   return { parts, marks, face, png: paint(d, sectors, on, picture) };
 }
@@ -210,25 +221,33 @@ function paint(d, sectors, on, view) {
   const smooth = (p) => p.flatMap((b, i) => { if (!i) return [b]; const a = p[i - 1], u = p[i - 2] ?? a, v = p[i + 1] ?? b; return [0.25, 0.5, 0.75, 1].map((t) => [0, 1].map((k) => 0.5 * (2 * a[k] + (b[k] - u[k]) * t + (2 * u[k] - 5 * a[k] + 4 * b[k] - v[k]) * t * t + (3 * a[k] - u[k] - 3 * b[k] + v[k]) * t ** 3))); });
   const K = [d.knuckle[0], d.knuckle[2]], plan = (q) => [q[0], q[2]];
   // The orange tip starts a little inside the first batten's end and runs up to the front edge.
-  const tipLine = [plan(on(sectors[0], 0.66, 0)), plan(on(sectors[0], 0.8, 0.5)), plan(d.battens[0])], tip = line(smooth(tipLine));
+  const tipLine = [plan(on(sectors[0], 0.63, 0)), plan(on(sectors[0], 0.8, 0.5)), plan(d.battens[0])], tip = line(smooth(tipLine));
   const beyond = (x, z) => { let s = 9, side = 0; for (const [a, b] of tip) { const w = off([[a, b, 0, Math.hypot(b[0] - a[0], b[1] - a[1])]], x, z)[0]; if (w < s) { s = w; side = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]); } } return side < 0; };
+  // Cloth pulls towards the ends of the battens, and away from the knuckle.
+  const turn = ([x, z], a) => [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)];
+  const folds = d.battens.flatMap((b, i) => [[-0.3, 0.42], [0.24, 0.55], [0.5, 0.3]].slice(i % 2, 2 + i % 2).map(([a, l]) => { const e = plan(b), v = turn(unit([K[0] - e[0], K[1] - e[1]]), a); return [[e[0] + v[0] * 0.05, e[1] + v[1] * 0.05], [e[0] + v[0] * l, e[1] + v[1] * l], 0.028]; }));
+  for (const [a, l] of [[0.5, 0.95], [1.05, 0.8], [1.5, 1.0], [2.05, 0.85], [2.75, 1.0]]) { const v = [Math.cos(a), Math.sin(a)]; folds.push([[K[0] + v[0] * 0.3, K[1] + v[1] * 0.3], [K[0] + v[0] * l, K[1] + v[1] * l], 0.045]); }
   for (const side of [-1, 1]) {
     const seams = d.seams.filter((s) => s[0] === side).map((s) => line(smooth(Array.from({ length: (s.length - 1) / 2 }, (_, i) => [s[1 + i * 2], s[2 + i * 2]]))));
     const patches = d.patches.filter((p) => p[0] === side);
     for (let y = 0; y < half; y++) for (let px = 0; px < W; px++) {
       const x = (px + 0.5) / W * view.x - 0.05, z = view.z0 + (y + 0.5) / half * (view.z1 - view.z0);
       let c = cloth;
-      const stitched = (lines, rail = 0.007) => { const [w, run] = off(lines, x, z); const k = run % 0.1; if (w < rail || (w < 0.034 && k < 0.016)) c = seam; };
+      const stitched = (lines, rail = 0.0045) => { const [w, run] = off(lines, x, z); const k = run % 0.066; if (w < rail || (w < 0.02 && run > 0.02 && k < 0.009)) c = seam; };
+      for (const [a, b, w] of folds) { // drawn folds: long thin wedges
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / (l * l), away = Math.abs((x - a[0]) * (b[1] - a[1]) - (z - a[1]) * (b[0] - a[0])) / l;
+        if (k > 0 && k < 1 && away < w * (1 - k)) c = rgb(d.fold);
+      }
       for (const s of seams) stitched(s);
       const far = Math.hypot(x - K[0], z - K[1]), way = Math.atan2(z - K[1], x - K[0]), ring = 0.44 + 0.05 * Math.cos(way * 7);
       if (far < ring) c = rgb(d.gusset);
       for (const [, cx, cz, w, h, turn] of patches) {
         const u = (x - cx) * Math.cos(turn) + (z - cz) * Math.sin(turn), v = (z - cz) * Math.cos(turn) - (x - cx) * Math.sin(turn), in_ = Math.max(Math.abs(u) - w, Math.abs(v) - h);
         if (in_ < 0) c = rgb(d.patch);
-        if (Math.abs(in_) < 0.007 || (Math.abs(in_) < 0.03 && ((Math.abs(u) > w - 0.03 ? v : u) + 9) % 0.09 < 0.016)) c = seam;
+        if (Math.abs(in_) < 0.0045 || (Math.abs(in_) < 0.013 && ((Math.abs(u) > w - 0.013 ? v : u) + 9) % 0.045 < 0.008)) c = seam;
       }
       if (beyond(x, z)) c = rgb(d.tip);
-      stitched(tip, 0.008);
+      stitched(tip, 0.005);
       const k = ((side < 0 ? 0 : half) + y) * (W * 3 + 1) + 1 + px * 3;
       raw[k] = c[0]; raw[k + 1] = c[1]; raw[k + 2] = c[2];
     }

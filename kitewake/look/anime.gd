@@ -57,7 +57,7 @@ static func dress(node: GeometryInstance3D, until := INK_UNTIL) -> void:
 		paint.set_shader_parameter(&"until", until)
 		var body := mesh.surface_get_material(0) as ShaderMaterial
 		if body != null:
-			for moves: StringName in [&"spin", &"breath", &"ticks"]:
+			for moves: StringName in [&"spin", &"breath", &"ticks", &"swing", &"wave"]:
 				paint.set_shader_parameter(moves, body.get_shader_parameter(moves))
 		shown.material_override = paint
 		shown.layers = node.layers
@@ -66,6 +66,11 @@ static func dress(node: GeometryInstance3D, until := INK_UNTIL) -> void:
 		shown.visibility_range_end = until + mesh.get_aabb().size.length() if many == null else 0.0
 		shown.name = "Outline" if i == 0 else "Lines"
 		node.add_child(shown)
+
+
+## What to give `wave` and `swing`: a third with the setting "Less motion", as it is when the island is built.
+static func calm(amount: float) -> float:
+	return amount * 0.33 if Options.on("reduce_motion") else amount
 
 
 ## [outline, inner lines] of a painted mesh, all its materials in one. Either may be null.

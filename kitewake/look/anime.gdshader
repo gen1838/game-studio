@@ -5,6 +5,7 @@ render_mode cull_disabled, ambient_light_disabled, fog_disabled;
 #include "res://sky/shaders/world.gdshaderinc"
 #include "res://look/anime.gdshaderinc"
 #include "res://look/anime_move.gdshaderinc"
+#include "res://look/anime_motion.gdshaderinc"
 
 uniform sampler2D picture : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;
 uniform vec4 tint : source_color = vec4(1.0);
@@ -18,7 +19,7 @@ varying vec3 given;
 varying float clear;
 
 void vertex() {
-	an_move(VERTEX, NORMAL);
+	an_move(VERTEX, NORMAL, false);
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
