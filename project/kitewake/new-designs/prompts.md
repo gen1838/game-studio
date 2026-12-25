@@ -6,13 +6,27 @@ Order: 1. choose a style. 2. All characters and kites. 3. Buildings. 4. Turnarou
 
 File names: `<what>-<style or version>-<gemini|chatgpt>.png`, for example `tam-A-gemini.png`, in this folder.
 
+## What the owner has decided
+
+- **2026-12-25: the characters are anime-like.** Of the three anime looks below, the owner has not chosen one yet.
+- **2026-12-25: Tam is a ginger.**
+- The look of the buildings is still open.
+
+**The three anime looks.** Put one of these in place of the sentence that starts with "Style:", and begin the prompt with it.
+
+1. **TV anime:** modern Japanese TV anime, simplified anime face, large shining eyes, tiny nose, thin even line art, flat two-tone cel colours, no hatching, no texture, not a western comic.
+2. **Animated film:** a frame from a hand-drawn Japanese animated film, simplified anime face, large eyes, small nose, thin soft lines, gentle watercolour texture, warm natural colours, simple soft shadows, not a western comic.
+3. **3D anime game:** a fully rendered 3D model, like an in-engine screenshot from a Japanese anime-style 3D video game, rounded volumes, smooth toon shading, soft rim light, anime face with large bright eyes and tiny nose, not a flat drawing, no ink outlines, no painting.
+
 ## Round 1: choose a style
+
+*1A to 1C were made before the anime decision and are kept for comparison.*
 
 Run all six in both apps. Paste one at a time, in a new chat.
 
 ### 1A. Tam, animated film look
 
-> Full-body character design for an original video game, on a plain light grey background. Tamsin, a 19-year-old post pilot from a village on a floating island. Dark brown skin, short black windswept curls held back by a cream cloth headband, freckles, confident half-smile. Slim and athletic. She wears a fitted dark teal quilted flying jacket with a stand-up collar, sturdy trousers, worn leather boots, fingerless gloves, a very long orange scarf blowing to one side, and a brown leather post satchel that is slightly too big for her. A small brass bell hangs from the collar. Style: high-quality stylised 3D animated film character, appealing natural proportions, expressive face, believable cloth and leather, soft warm studio light, clean silhouette. Relaxed standing pose, full figure visible from head to boots. No text, no logo, no extra characters, no weapons. Original design, not based on any existing character.
+> Full-body character design for an original video game, on a plain light grey background. Tamsin, a 19-year-old post pilot from a village on a floating island. A natural redhead: bright ginger hair in short windswept curls held back by a cream cloth headband, fair skin, lots of freckles, ginger eyebrows, green eyes, confident half-smile. Slim and athletic, young adult proportions. She wears a fitted dark teal quilted flying jacket with a stand-up collar, sturdy trousers, worn leather boots, fingerless gloves, a very long orange scarf blowing to one side, and a brown leather post satchel that is slightly too big for her. A small brass bell hangs from the collar. Style: high-quality stylised 3D animated film character, appealing natural proportions, expressive face, believable cloth and leather, soft warm studio light, clean silhouette. Relaxed standing pose, full figure visible from head to boots. No text, no logo, no extra characters, no weapons. Original design, not based on any existing character.
 
 ### 1B. Tam, painted adventure look
 
