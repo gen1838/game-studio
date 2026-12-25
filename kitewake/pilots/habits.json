@@ -52,8 +52,9 @@
     "lure_near": { "value": 130, "unit": "m from his cracked bell: there he strikes first", "reason": "Guess" },
     "lure_every": { "value": 6, "unit": "s between two strokes of the bell nobody asked for", "reason": "Guess" },
     "lure_patience": { "value": 12, "unit": "s in hiding while you keep away, then he comes out", "reason": "Longer, and a fight has 60 s of silence" },
+    "lure_alone": { "value": 5, "unit": "s in hiding when you are too far to hear his bell", "reason": "npc simulation: else whoever flies straight away has 76 s of peace" },
     "seen_first": { "value": 3.5, "unit": "s from leaving his cloud to his whistle, at least", "reason": "Story: at least three seconds, for a line" },
-    "run_speed": { "value": 56, "unit": "m/s, once his last bolt has left", "reason": "npc simulation: at fergus.dive_speed 45 he failed to pass in 59 of 71 attacks" },
+    "run_speed": { "value": 56, "unit": "m/s, once his last bolt has left, and while you are further than dive_from", "reason": "npc simulation: at fergus.dive_speed 45 he failed to pass in 59 of 71 attacks" },
     "run_pull": { "value": 8, "unit": "m/s2 until then", "reason": "npc simulation" },
     "hide_radius": { "value": 45, "unit": "m, circling in his cloud", "reason": "Guess" }
   },
