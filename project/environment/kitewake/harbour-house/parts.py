@@ -5,7 +5,8 @@ from mathutils import Vector, Matrix
 from mathutils.geometry import tessellate_polygon
 WALL='wall:#ffffff'; STAIN='wall:#f1e7d3'; ROOF='roof:#ffffff'; TRIM='trim:#ffffff'; DOOR='trim:#e4e8ec'
 STONE='paint:#d5cdb9'; STEP='paint:#d9d3c4'; WOOD='paint:#7c6955'; WOODL='paint:#8d7860'; ROPE='paint:#a8925f'; IRON='paint:#575352'; GLASS='paint:#5d6b78'; WEIGHT='paint:#a9a59c'; LAMP='lamp:#ffe2a0'
-PICTURES=os.path.dirname(os.path.abspath(__file__)) # folder of plaster.png and thatch.png
+PICTURES=os.path.dirname(os.path.abspath(__file__)) # folder of the pictures
+FILES={'wall':'plaster.png','roof':'thatch.png','worn':'worn.png'}
 V=lambda *a: np.array(a,float)
 def stone_n(faces,c):
     faces=[V(*f) for f in faces]; c=V(*c)
@@ -68,15 +69,15 @@ class House:
             t=np.pi*j/(rings+1)
             for i in range(n): a=2*np.pi*(i+.5*(j%2))/n; k=1+drop*math.cos(t)*-1; pts.append(c0+r*V(math.cos(a)*math.sin(t)*k,math.sin(a)*math.sin(t)*k,math.cos(t)))
         return s.hull(pts,c,None,lambda p,fn:(p-c0)/(r*r))
-    def carve(s,o,cuts):
-        """cut closed recesses into a solid. cuts: solids whose colours show inside the recess"""
+    def carve(s,o,cuts,op='DIFFERENCE'):
+        """cut closed recesses into a solid. cuts: solids whose colours show inside the recess. op='UNION' welds them on instead"""
         def ob(q):
             me=bpy.data.meshes.new('t'); names=sorted(set(q['c'])); me.from_pydata([tuple(p) for p in q['v']],[],q['f'])
             for n in names: me.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
             me.polygons.foreach_set('material_index',[names.index(n) for n in q['c']]); me.update(); x=bpy.data.objects.new('t',me); bpy.context.scene.collection.objects.link(x); return x
         a=ob(o); 
         for q in cuts:
-            b=ob(q); m=a.modifiers.new('b','BOOLEAN'); m.operation='DIFFERENCE'; m.solver='EXACT'; m.object=b; m.material_mode='TRANSFER'
+            b=ob(q); m=a.modifiers.new('b','BOOLEAN'); m.operation=op; m.solver='EXACT'; m.object=b; m.material_mode='TRANSFER'
             s.solids=[x for x in s.solids if x is not q]
         dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(a.evaluated_get(dg)); o['v']=np.array([w.co[:] for w in me.vertices]); o['f']=[list(p.vertices) for p in me.polygons]; o['c']=[me.materials[p.material_index].name for p in me.polygons]
         for x in [x for x in bpy.context.scene.collection.objects if x.name.split('.')[0]=='t']: bpy.data.objects.remove(x)
@@ -150,7 +151,7 @@ class House:
         for m in used:
             x=bpy.data.materials.get(m) or bpy.data.materials.new(m); x.use_nodes=True; b=x.node_tree.nodes.get('Principled BSDF'); b.inputs['Base Color'].default_value=(1,1,1,1); b.inputs['Roughness'].default_value=1; b.inputs['Metallic'].default_value=0
             if m=='lamp': b.inputs['Emission Color'].default_value=(1,.76,.4,1); b.inputs['Emission Strength'].default_value=1
-            f=os.path.join(PICTURES,{'wall':'plaster.png','roof':'thatch.png','worn':'worn.png'}.get(m,'-'))
+            f=os.path.join(PICTURES,FILES.get(m,'-'))
             if os.path.exists(f) and not name.startswith('far_') and not b.inputs['Base Color'].is_linked: t=x.node_tree.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f,check_existing=True); x.node_tree.links.new(t.outputs[0],b.inputs['Base Color'])
             me.materials.append(x)
         me.polygons.foreach_set('material_index',[used.index(c.split(':')[0]) for c in cs])
