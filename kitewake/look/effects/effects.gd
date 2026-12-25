@@ -1,14 +1,16 @@
 class_name Effects
 extends Node3D
 ## Everything the wind and the fight leave in the air. World adds look/effects.tscn; it listens to Events and
-## never changes the game. Also reachable by hand: `bolts.fire`, `scraps.burst`, `streaks.start`, `bells.ring`.
+## never changes the game. Also reachable by hand: `bolts.fire`, `marks.burst`, `streaks.start`, `bells.ring`.
 ## From anywhere: `Effects.great_bell(place)` in the same moment as Sound.ring("bell_great", place).
 ## A kite's looks (its child "Look") are told about damage, the warning and the bell when they can answer.
 
 static var _it: Effects = null
 
 var bolts := BoltsLook.new()
-var scraps := ScrapsLook.new()
+var marks := MarksLook.new()
+## The same: art's viewer calls it by this name.
+var scraps := marks
 var streaks := StreaksLook.new()
 var speed_lines := SpeedLines.new()
 var bells := BellGlow.new()
@@ -37,7 +39,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for part: Node in [bolts, scraps, streaks, speed_lines, bells, cloud_light, seeds, leaves]:
+	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves]:
 		add_child(part)
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
@@ -51,6 +53,11 @@ func _ready() -> void:
 	# Each warning has exactly one end, also when he breaks off, falls or is removed. No seconds are counted here.
 	_hear(events, &"attack_warned", func(kite: Node3D, _target: Node3D) -> void: _warn(kite, true))
 	_hear(events, &"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
+	_hear(events, &"kite_opened", func(kite: Node3D, _most: float) -> void: marks.open(kite))
+	_hear(events, &"kite_closed", func(kite: Node3D) -> void: marks.close(kite))
+	_hear(events, &"kite_fell", func(kite: Node3D, _reason: String) -> void: marks.fall(kite, _sea()))
+	_hear(events, &"landed", func(kite: Node3D, speed: float) -> void: _on_deck(kite, inverse_lerp(6.0, 24.0, speed)))
+	_hear(events, &"took_off", func(kite: Node3D) -> void: _on_deck(kite, 0.25))
 	_hear(events, &"kite_removed", _on_kite_removed)
 	_hear(events, &"flight_started", func(_flight: String, _seed: int) -> void: clear())
 	# The settings can only change while the game is not flying.
@@ -72,10 +79,12 @@ func _read_settings() -> void:
 	SteamLook.be_calm(calm)
 	SeedsLook.be_calm(calm)
 	speed_lines.be_calm(calm)
+	marks.be_calm(calm)
 
 
 func clear() -> void:
 	bolts.clear()
+	marks.clear()
 	streaks.clear()
 	bells.clear()
 	cloud_light.clear()
@@ -120,7 +129,18 @@ func _on_bolt_fired(kite: Node3D, at: Vector3, velocity: Vector3) -> void:
 func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, at: Vector3) -> void:
 	bolts.stop(at, by)
 	var carried: Variant = kite.get(&"velocity") if is_instance_valid(kite) else null
-	scraps.burst(at, carried if carried is Vector3 else Vector3.ZERO)
+	var open: bool = is_instance_valid(kite) and kite.has_method(&"is_open") and kite.call(&"is_open")
+	marks.burst(at, carried if carried is Vector3 else Vector3.ZERO, MarksLook.CLOTH_A, MarksLook.CLOTH_B, open)
+
+
+func _on_deck(kite: Node3D, strength: float) -> void:
+	var speed: Variant = kite.get(&"velocity")
+	marks.dust(kite.global_position + Vector3.DOWN * 1.3, speed if speed is Vector3 else -kite.global_basis.z, clampf(strength, 0.0, 1.0))
+
+
+func _sea() -> float:
+	var world := _world()
+	return world.get(&"sea_level") if world != null else -100000.0
 
 
 func _on_bell_rung(kite: Node3D, at: Vector3) -> void:

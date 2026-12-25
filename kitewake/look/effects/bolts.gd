@@ -8,24 +8,16 @@ const MOST := 96
 ## {"at": start, "speed": velocity, "age", "hostile", "by"}
 var _flying: Array[Dictionary] = []
 var _many: MultiMesh
+var _shown: MultiMeshInstance3D
 
 
 func _ready() -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-		st.set_uv(corner)
-		st.set_uv2(Vector2(1, 0))
-		st.add_vertex(Vector3(corner.x, corner.y, 0))
-	for side: Vector3 in [Vector3.RIGHT, Vector3.UP]:
-		for p: Vector3 in [side, -side, Vector3(0, 0, 1)]:
-			st.set_uv(Vector2.ZERO)
-			st.set_uv2(Vector2.ZERO)
-			st.add_vertex(p)
-	var shown := EffectShapes.crowd(st.commit(), MOST, EffectShapes.paint(SHADER), RandomNumberGenerator.new())
+	var shown := EffectShapes.crowd(EffectShapes.card(), MOST, EffectShapes.paint(SHADER), RandomNumberGenerator.new())
 	shown.custom_aabb = AABB(Vector3.ONE * -9000.0, Vector3.ONE * 18000.0)
 	_many = shown.multimesh
 	_many.visible_instance_count = 0
+	shown.visible = false
+	_shown = shown
 	add_child(shown)
 
 
@@ -59,6 +51,7 @@ func _process(delta: float) -> void:
 		if _flying[i]["age"] > _flying[i]["life"]:
 			_flying.remove_at(i)
 	_many.visible_instance_count = _flying.size()
+	_shown.visible = not _flying.is_empty()
 	for i in _flying.size():
 		var bolt := _flying[i]
 		var speed: Vector3 = bolt["speed"]
