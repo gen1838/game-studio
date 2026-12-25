@@ -192,12 +192,17 @@ func steer(hand: Vector2, moved: Vector2, model: FlightModel, delta: float) -> V
 	return shaped
 
 
-## A key is all or nothing, so time makes the steps: it builds up, and lets go twice as fast. The nose builds
-## up more slowly than the turn. Slow, near the stall, the up key pulls only part of the stick.
+## A key is all or nothing, so time makes the steps: it builds up, and lets go twice as fast. The nose gets a
+## gentle part of the stick as quickly as a turn, and the rest only while the key stays down. Slow, near the
+## stall, the up key pulls less.
 func _shape_keys(hand: Vector2, model: FlightModel, delta: float) -> Vector2:
-	var ramp := Vector2(delta / Feel.num("pilot.key_ramp"), delta / Feel.num("pilot.key_ramp_nose"))
-	_keys.x = move_toward(_keys.x, hand.x, ramp.x * (2.0 if absf(hand.x) < absf(_keys.x) else 1.0))
-	_keys.y = move_toward(_keys.y, hand.y, ramp.y * (2.0 if absf(hand.y) < absf(_keys.y) else 1.0))
+	var ramp := delta / Feel.num("pilot.key_ramp")
+	_keys.x = move_toward(_keys.x, hand.x, ramp * (2.0 if absf(hand.x) < absf(_keys.x) else 1.0))
+	var first := Feel.num("pilot.key_first")
+	var step := ramp * 2.0
+	if hand.y != 0.0 and _keys.y * hand.y >= 0.0:
+		step = ramp * first if absf(_keys.y) < first else delta * (1.0 - first) / Feel.num("pilot.key_ramp_nose")
+	_keys.y = move_toward(_keys.y, hand.y, step)
 	var shaped := _keys.limit_length(1.0)
 	if shaped.y > 0.0 and not model.landed:
 		var quick := inverse_lerp(Rules.num("flight.landing_speed_max"), Rules.num("flight.best_turn_speed"), model.speed)

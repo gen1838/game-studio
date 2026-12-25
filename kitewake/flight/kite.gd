@@ -146,11 +146,11 @@ func _sink() -> KiteInput:
 	return wish
 
 
-## Near enough counts as down (land.forgive_height), without a jump in the picture: for a kite that is
-## landing, slow and with open wings, the air carries it over the edge of a deck it would just miss, and
-## settles it when it floats just above one. Metres a second upwards.
+## Slow enough and near enough counts as down (land.forgive_height), without a jump in the picture: the air
+## carries a kite at landing speed over the edge of a deck it would just miss, and settles it when it floats
+## just above one. Metres a second upwards.
 func _deck_help() -> float:
-	if fallen or model.landed or model.stalled or asked.spread < 0.5 or model.speed > Rules.num("flight.landing_speed_max"):
+	if fallen or model.landed or model.stalled or model.speed > Rules.num("flight.landing_speed_max"):
 		return 0.0
 	var near := Rules.num("land.forgive_height")
 	var foot := model.position + Vector3.DOWN * RADIUS

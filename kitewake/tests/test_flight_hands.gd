@@ -231,6 +231,43 @@ func _frames(t: Check, rate: int) -> void:
 
 
 ## The events a real mouse and a real gamepad send, all the way to the kite's path.
+## Arrow keys: a tap is a small step, a key held down is the full stick, slow flight softens the up key only,
+## and with open wings and no key the kite settles into a landing glide without a stall.
+func test_keys_have_gentle_steps(t: Check) -> void:
+	var pilot := PlayerPilot.new()
+	pilot.device = PlayerPilot.KEYS
+	var m := FlightModel.new()
+	m.speed = Rules.num("flight.best_turn_speed")
+	var up := Vector2(0.0, 1.0)
+	var most := 0.0
+	for i in 6:
+		most = maxf(most, pilot.steer(up, Vector2.ZERO, m, 1.0 / 60.0).y)
+	t.ok(most > 0.0 and most < 0.3, "a tap of 0.1 s pulls %.2f of the stick" % most)
+	for i in 60:
+		most = pilot.steer(up, Vector2.ZERO, m, 1.0 / 60.0).y
+	t.near(most, 1.0, 0.001, "held for a second it is all of it")
+	m.speed = Rules.num("flight.landing_speed_max")
+	t.near(pilot.steer(up, Vector2.ZERO, m, 1.0 / 60.0).y, Feel.num("pilot.key_slow_up"), 0.001, "less when slow")
+	for i in 90:
+		most = pilot.steer(-up, Vector2.ZERO, m, 1.0 / 60.0).y
+	t.near(most, -1.0, 0.001, "down is never held back")
+	pilot.free()
+
+	pilot = PlayerPilot.new()
+	pilot.device = PlayerPilot.KEYS
+	m = FlightModel.new()
+	m.speed = 30.0
+	var asked := KiteInput.new()
+	asked.spread = 1.0
+	var stalled := false
+	for i in 60 * 10:
+		asked.steer = pilot.steer(Vector2.ZERO, Vector2.ZERO, m, 1.0 / 60.0)
+		m.step(asked, Air.new(), 1.0 / 60.0)
+		stalled = stalled or m.stalled
+	t.ok(not stalled and m.speed < Rules.num("flight.landing_speed_max"), "hands off, wings open: %.1f m/s, nose %.0f" % [m.speed, rad_to_deg(m.pitch)])
+	pilot.free()
+
+
 func test_real_mouse_and_gamepad_steer(t: Check) -> void:
 	Game.progress["settings"] = {}
 	Game.start_flight("first_flight", 1)

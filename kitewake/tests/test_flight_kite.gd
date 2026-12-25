@@ -194,8 +194,8 @@ func test_deck(t: Check) -> void:
 	Events.landed.disconnect(listen)
 
 
-## land.forgive_height: slow, wings open, and a little too low or too high is a landing. Too fast or far
-## too low is not, and nobody is pulled down who only flies past.
+## land.forgive_height: slow, and a little too low or too high, is a landing. Far too low is not, and nobody
+## is pulled down who is only flying past.
 func test_near_enough_is_down(t: Check) -> void:
 	var pilot := Still.new()
 	var kite := Pilots.start(pilot)
@@ -209,13 +209,13 @@ func test_near_enough_is_down(t: Check) -> void:
 	var before := Air.source
 	Air.source = null
 	var edge := Rules.num("flight.deck_length") * 0.5
-	# Height of the kite's lowest point over the deck 25 m before its edge, wings, landing wanted.
-	for case: Array in [[-1.8, 1.0, true], [-0.5, 1.0, true], [1.5, 1.0, true], [-4.5, 1.0, false], [1.0, 0.0, false]]:
+	# Height of the kite's lowest point over the deck 25 m before its edge, wings, landing wanted, speed.
+	for case: Array in [[-1.8, 1.0, true, 19.0], [-0.5, 1.0, true, 19.0], [1.5, 1.0, true, 19.0], [-1.5, 0.0, true, 17.0], [-4.5, 1.0, false, 19.0], [1.0, 0.0, false, 28.0]]:
 		told["landed"] = 0
 		pilot.asked.spread = case[1]
 		var over: float = case[0]
 		var from := deck + way * (edge + 25.0) + Vector3.UP * (over + Kite.RADIUS)
-		Game.world.put(kite, {"position": [from.x, from.y, from.z], "yaw": yaw, "speed": 19.0})
+		Game.world.put(kite, {"position": [from.x, from.y, from.z], "yaw": yaw, "speed": case[3]})
 		var steepest := 0.0
 		var last := kite.position.y
 		for i in 60 * 4:
