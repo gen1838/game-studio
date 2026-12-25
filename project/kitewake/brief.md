@@ -7,7 +7,7 @@ Every role reads this before working on Kitewake. Written by the studio lead, 20
 - A third-person 3D game of flight and combat among floating islands.
 - Made in Godot 4.8, sold on Steam for Windows first. Gamepad, and keyboard with mouse.
 - Flying is built and tested before anything else (`plan.md`).
-- No spending, no bought assets. Everything is made by the studio.
+- No spending, no bought assets. Characters, kites and buildings are designed with the owner's Gemini and ChatGPT apps, approved by the owner, then modelled in Blender by the studio.
 
 ## Starting point: the setting
 

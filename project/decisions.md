@@ -20,3 +20,4 @@
 | D16 | Kitewake's story lasts 5 to 7 hours, optional flights are cut, and the game is finished in ten days, by 4 January 2027 | The owner set the length and the date. Steam's own waits come after it. Plan: `project/kitewake/ten-days.md` | Owner |
 | D17 | The build starts in the cloud now, and the main PC is for playing. This replaces D15 | The owner wants work to start at once, and this cloud session cannot reach the PC | Owner |
 | D18 | The island and surname "Nearly" become "Doorstep". Names are kept in one file | The owner asked for a new name. The lead chose it, and the owner may change it | Owner |
+| D19 | The first characters, kites and buildings of Kitewake are rejected. New designs come from the image models in Gemini and ChatGPT, need the owner's approval, and are then modelled in Blender | The owner did not like the look. The rejected pictures stay in the game only as stand-ins. Prompts: `project/kitewake/new-designs/prompts.md` | Owner |
