@@ -16,7 +16,7 @@ Islands float above a sea of cloud. People live on them, trade between them and 
 - **Flight.** Diving gains speed, climbing costs it. Warm air rises in columns and lifts a kite. The lee side of an island drags it down. Too slow, and a kite stalls and falls until it dives.
 - **Combat.** Short fights in open air. Kites fire bolts forward and can throw a grapple line. Cloud hides a kite. The sun behind a kite dazzles whoever looks at it.
 - **Home.** Between flights a pilot lands at a harbour island, repairs, refits and takes on work.
-- **Mood.** High, bright, windy and handmade. Danger comes from height, weather and other pilots. No machines beyond winches, springs and simple clockwork.
+- **Mood.** High, bright, windy and handmade. Danger comes from height, weather and other pilots. Steampunk details (D24): copper boilers, steam pipes, gauges, gears and clockwork in the harbours, houses and tools, always handmade and often repaired. The kites have no engines.
 - **Numbers used so far.** A flight lasts 4 to 8 minutes. The game was assumed to last about 12 hours. Nobody has tested either.
 
 ## Ideas already written for the setting (use, change or drop)
