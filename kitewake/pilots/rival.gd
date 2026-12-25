@@ -151,6 +151,7 @@ var _turned_at := -INF
 var _bell_at := Vector3.INF
 var _bell_until := -INF
 
+var _looks_round_until := -INF
 var _home := Vector3.ZERO
 ## Somebody has just hit him out of the sun.
 var _surprised := false
@@ -158,6 +159,9 @@ var _dazzled_at := -INF
 ## When the one he fights was last in the sun for him.
 var _in_sun_at := -INF
 var _can_be_dazzled := true
+var _open_when_busy := false
+var _busy := false
+var _struck_while_busy := 0
 
 # What he sees in this tick.
 var _at := Vector3.ZERO
@@ -183,11 +187,12 @@ func _init() -> void:
 	Events.bolt_hit.connect(_on_bolt_hit)
 	Events.kite_fell.connect(_on_kite_fell)
 	Events.bell_rung.connect(_on_bell_rung)
+	Events.attack_warned.connect(_on_attack_warned)
 
 
 ## What the flight's file says about this kite. Every part is optional:
 ## {"habit": "waits_above", "habit_at": 0.5, "place": [x, y, z], "start_hull": 0.5, "target": "barnaby",
-## "friend": true, "introduces_himself": false, "surprise": false}
+## "friend": true, "introduces_himself": false, "surprise": false, "busy_is_open": true}
 func setup(entry: Dictionary) -> void:
 	target_name = str(entry.get("target", ""))
 	friend = bool(entry.get("friend", false))
@@ -198,7 +203,8 @@ func setup(entry: Dictionary) -> void:
 		habit = &""
 	habit_at = float(entry.get("habit_at", 1.0))
 	start_hull = float(entry.get("start_hull", 1.0))
-	_can_be_dazzled = _knows_surprise(entry)
+	_can_be_dazzled = _knows(entry, "surprise", &"surprise_from_flight")
+	_open_when_busy = Rules.num("fight.busy_is_open") != 0.0 and _knows(entry, "busy_is_open", &"busy_from_flight")
 	if entry.has("place"):
 		place = Vector3(entry["place"][0], entry["place"][1], entry["place"][2])
 	if habit in [COMES_TO_BELL, GUARDS] and not place.is_finite():
@@ -266,6 +272,7 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 	_judge()
 
 	var wish := _choose(delta)
+	_mind_your_bolts()
 	if state in REPOSITIONING:
 		wish = _weave(wish)
 	if state not in ATTACKING:
@@ -355,6 +362,8 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 	_surprised = false
 	_dazzled_at = -INF
 	_in_sun_at = -INF
+	_looks_round_until = -INF
+	_busy = false
 	_turn_ahead = habit_at < start_hull and Rules.num("first_rival.habit_ends_opening") != 0.0
 	hull_floor = number(&"hull") * habit_at if _turn_ahead else 0.0
 	_wide = introduces_himself
@@ -882,6 +891,7 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3) 
 		bolt_landed()
 	elif kite == _kite and is_instance_valid(by):
 		struck_from(by.position, by == target)
+		_count_while_busy(by)
 
 
 ## Not while he attacks you, not while he is open already, and not again and again. The hit itself still counts
@@ -899,20 +909,53 @@ func is_in_sun(place_seen: Vector3, eye: Vector3) -> bool:
 	return sun.y > 0.0 and rad_to_deg(sun.angle_to(place_seen - eye)) < Rules.num("later.sun_angle")
 
 
-## The rule comes with flight 6. A flight or a kite may say {"surprise": true} or false itself.
-func _knows_surprise(entry: Dictionary) -> bool:
-	if entry.has("surprise"):
-		return bool(entry["surprise"])
+## Some rules begin with a flight. A flight or a kite may say {"surprise": true} or false itself.
+func _knows(entry: Dictionary, rule: String, from_flight: StringName) -> bool:
+	if entry.has(rule):
+		return bool(entry[rule])
 	if Game.world == null:
 		return true
 	var flight: Dictionary = Game.world.flight
-	return bool(flight.get("surprise", float(flight.get("order", 0)) >= number(&"surprise_from_flight")))
+	return bool(flight.get(rule, float(flight.get("order", 0)) >= number(from_flight)))
+
+
+## While he attacks somebody else he is open to you, from his dive until he has passed. His pennant stays up: it is
+## not for you.
+func _mind_your_bolts() -> void:
+	var busy := _open_when_busy and not friend and Game.world != null and target != Game.world.player \
+			and state in [DIVE, WARN, VOLLEY, PASS]
+	if busy and not open:
+		_struck_while_busy = 0 if not _busy else _struck_while_busy
+		open = true
+		if _kite.is_inside_tree():
+			Events.kite_opened.emit(_kite, number(&"dive_time"))
+	elif _busy and not busy and not (state == LEAVE and _clean):
+		_close()
+	_busy = busy
+
+
+## Enough hits before his volley, and he lets the other go.
+func _count_while_busy(by: Node3D) -> void:
+	if not _busy or state not in [DIVE, WARN] or Game.world == null or by != Game.world.player:
+		return
+	_struck_while_busy += 1
+	if _struck_while_busy >= int(Rules.num("fight.drive_off_hits")):
+		_busy = false
+		_end_attack()
+		_warned_at = _time
+		_go(GAIN, "driven off")
 
 
 func _on_kite_fell(kite: Node3D, _reason: String) -> void:
 	if _kite != null and kite == _kite:
 		_end_attack()
 		_go(FALL, "shot down")
+
+
+## Somebody else than the one he fights whistles at him: he looks round for who it was, and does not weave.
+func _on_attack_warned(kite: Node3D, whom: Node3D) -> void:
+	if _kite != null and whom == _kite and kite != target:
+		_looks_round_until = _time + number(&"looks_round")
 
 
 func _on_bell_rung(kite: Node3D, at: Vector3) -> void:
@@ -967,7 +1010,7 @@ func _pointed_at(wish: Vector3) -> bool:
 
 ## He weaves when aimed at, and never while open: straight flight means shoot now.
 func _weave(wish: Vector3) -> Vector3:
-	if state == DIVE or state == FLY_BY or (state == FRONT and not _drawing_off):
+	if _time < _looks_round_until or state == DIVE or state == FLY_BY or (state == FRONT and not _drawing_off):
 		return wish
 	if _distance > number(&"weave_if_nearer") or _off_nose > number(&"weave_if_nose_within"):
 		return wish

@@ -19,6 +19,8 @@ const FLYING := &"flying"
 const LOOKING := &"looking"
 const CAUGHT := &"caught"
 const LAND := 1
+## Metres between two looks for cloud along the light. Thinner cloud does not hide.
+const CLOUD_STEP := 10.0
 
 var state: StringName = FLYING
 ## 0 unseen, 1 caught.
@@ -91,13 +93,33 @@ func is_lit(at: Vector3) -> bool:
 	var to := at - _kite.position
 	if not looking_now or to.length() > lamp_reach or rad_to_deg(lamp_way.angle_to(to)) > lamp_angle:
 		return false
-	for part: float in [0.2, 0.4, 0.6, 0.8, 1.0]:
-		if Air.sample(_kite.position + to * part).cloud > 0.5:
-			return false
-	if not _kite.is_inside_tree():
-		return true
-	var ray := PhysicsRayQueryParameters3D.create(_kite.position, at, LAND)
-	return _kite.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+	return reach_along(to, to.length()) >= to.length() - 0.5
+
+
+## Metres from his place that the light goes this way, at most `far` or lamp_reach: until cloud or rock stops it.
+## The picture of the light asks here too, so that it never shows anything else than the rule.
+func reach_along(way: Vector3, far := INF) -> float:
+	var from := _kite.position
+	var along := way.normalized()
+	var reach := minf(far, lamp_reach)
+	if _kite.is_inside_tree():
+		var hit := _kite.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + along * reach, LAND))
+		if not hit.is_empty():
+			reach = from.distance_to(hit["position"])
+	var clear := 0.0
+	while clear < reach:
+		var next := minf(clear + CLOUD_STEP, reach)
+		if Air.sample(from + along * next).cloud > 0.5:
+			# Where exactly it begins.
+			for i in 4:
+				var middle := (clear + next) * 0.5
+				if Air.sample(from + along * middle).cloud > 0.5:
+					next = middle
+				else:
+					clear = middle
+			return clear
+		clear = next
+	return reach
 
 
 func _begin(kite: Node3D, model: FlightModel) -> void:

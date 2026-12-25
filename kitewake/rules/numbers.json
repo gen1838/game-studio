@@ -137,7 +137,7 @@
     "distance": { "value": [200, 260], "unit": "m she keeps from you", "try": "within 285, the reach of a bolt", "from": "flight 16", "reason": "A bolt takes 1.3 to 1.7 s, so 2.7 s or more from whistle to hit" },
     "bolt_damage": { "value": 20, "unit": "hull, one bolt", "try": [15, 25], "from": "flight 16", "reason": "Five mistakes end you" },
     "back_away_speed": { "value": 34, "unit": "m/s", "try": [28, 34], "from": "flight 18", "reason": "Only a dive catches her: height is money again" },
-    "mistake_time": { "value": 1.5, "unit": "s straight and open, after each shot", "try": [1, 2.5], "from": "flight 18", "reason": "She dips her wings to apologise" },
+    "mistake_time": { "value": 2.5, "unit": "s straight and open, after each shot", "try": [2, 3.5], "from": "flight 18", "reason": "She dips her wings to apologise, and slows to 20 m/s. Was 1.5: slipping beginners won 0 of 6. With 2.5: clumsy 3, beginner 6, expert 6 of 6 (npc simulation, open sky, no rocks, few fights)" },
     "half_hull_gap": { "value": 1.5, "unit": "s between two shots", "try": [1.5, 2.5], "from": "flight 18", "reason": "Longer than the 1.2 s wait between slips" },
     "guard_every": { "value": 5, "unit": "s between her shots for you", "try": [4, 7], "from": "flight 16", "reason": "Guess" },
     "guard_cone": { "value": 30, "unit": "degrees from her nose", "try": [20, 40], "from": "flight 16", "reason": "Guess. Lead raiders into this and she shoots them" }

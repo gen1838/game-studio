@@ -6,7 +6,7 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
 |---|---|---|
 | `rival` | The first rival | see below |
 | `barnaby` | Attacks out of the sun, rolls, shuns cloud | |
-| `vesna` | Flight 4: like `rival`, not showing off. Her long shots of 16 and 18 are not built | |
+| `vesna` | Flight 4: like `rival`, not showing off. With `long_shots` (16, 18): one bolt from 200 to 260 m, aimed where your turn takes you, then she apologises, straight and open. From half hull two shots, open only if both miss. As a `friend` she flies beside you and shoots raiders in front of her | `long_shots`; `place`: stays there until you are within 200 m |
 | `fergus` | Hides in the nearest cloud with a false bell; from half hull comes to yours. States `hide`, `comes_out` | |
 | `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird` |
 | `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost` | `behind`, `reach`, `torn` |
@@ -20,6 +20,7 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
 - `target` is the player, unless the flight names another kite: `"target": "barnaby"`. `"friend": true` fights the player's enemies. `"introduces_himself": false` leaves out the showing off.
 - **Taking turns:** rivals with the same target raise one pennant at a time, `fight.next_warning` after the last volley, never while one of them is open. The last one lets the others go first.
 - **Out of the sun** (from flight 6, or `"surprise": true`): whoever hits him with the sun behind dazzles him. State `dazzled`, open for `later.surprise_open_time`. The flight sets `sun` on every pilot.
+- **Busy is open** (from flight 16, or `"busy_is_open": true`): whoever attacks somebody else than the player is open to the player, from his dive until he has passed. Two hits before his volley, and he breaks off: `state_changed(…, "gain", "driven off")`. His `target_name` may be changed at any time, "" is the player.
 - **Second turn:** with `habit_at` below his start hull his hull stops there once (`hull_floor`), the opening ends and he climbs away.
 - `warm_air` is the flight's whole "air". `waits_above` uses its warm columns, Fergus its clouds.
 

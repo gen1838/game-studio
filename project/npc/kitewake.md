@@ -18,7 +18,7 @@ All use the same warning. What changes is the thinking around it.
 | | Barnaby | Vesna | Fergus | Maud |
 |---|---|---|---|---|
 | **Comes** | From the sun, 150 m above you | Level, stays 200 to 260 m away | Out of cloud, 80 to 100 m away | Same height, straight, unhurried |
-| **Warns** | 1.3 s, a showy whistle | 1.4 s, two short notes, like "sor-ry" | 1.1 s, the cloud glows red first | 0.9 s, one plain note |
+| **Warns** | 1.3 s, a showy whistle | 1.4 s, the ordinary attack whistle. Her two short notes, like "sor-ry", are only for you as her friend (16) | 1.1 s, the cloud glows red first | 0.9 s, one plain note |
 | **Attacks** | 4 bolts of 8, at 60 m/s | 1 bolt of 20 | 3 bolts of 10, at 45 m/s | 3 bolts of 12, only when you are below 24 m/s or beneath her |
 | **Leaves** | Down past you, then climbs | Backs away at 34 m/s | Into the nearest cloud, within 5 s | By the shortest way to warm air |
 | **If chased** | Rolls, dives, never enters cloud | Keeps her distance, will not turn her back | Hides, rings a false bell | Does not weave. Simply climbs better |

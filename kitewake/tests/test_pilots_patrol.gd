@@ -195,3 +195,60 @@ func _hold(at: Vector3, kite: Node3D) -> void:
 	kite.model.position = at
 	kite.position = at
 	kite.model.speed = 26.0
+
+
+## Rock hides you as cloud does, and only while it is between. The light ends where the rock begins.
+func test_rock(t: Check) -> void:
+	for case: Array in [["rock between", -75.0, 0.0, false], ["rock beside", -75.0, 60.0, true], ["rock behind you", -200.0, 0.0, true]]:
+		var you := Vector3(0.0, HIGH, -150.0)
+		var him := _start({}, you)
+		var rock := StaticBody3D.new()
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		(shape.shape as BoxShape3D).size = Vector3(40.0, 40.0, 10.0)
+		rock.add_child(shape)
+		rock.collision_layer = Patrol.LAND
+		Game.world.add_child(rock)
+		rock.global_position = Vector3(case[2], HIGH, case[1])
+		var kite := Game.world.kites()[1]
+		for i in 60 * 2:
+			await t.tree.physics_frame
+			_hold(Vector3(0.0, HIGH, 0.0), kite)
+			_hold(you, Game.world.player)
+			him._turned = 0.0
+		t.equal(him.state == Patrol.CAUGHT or him.sees > 0.5, case[3], "%s: seen %.2f, %s" % [case[0], him.sees, him.state])
+		var reach := him.reach_along(Vector3.FORWARD)
+		t.near(reach, -case[1] - 5.0 if case[2] == 0.0 else him.lamp_reach, 1.0, "%s: how far the light goes" % case[0])
+		Game.to_title()
+
+
+## A small cloud hides you wherever it is between the two, and the light ends at its edge.
+func test_small_cloud(t: Check) -> void:
+	var him := _start({}, Vector3(0.0, HIGH, -200.0))
+	await t.ticks(2)
+	var kite := Game.world.kites()[1]
+	_hold(Vector3(0.0, HIGH, 0.0), kite)
+	him.lamp_way = Vector3.FORWARD
+	var puff := Puff.new()
+	Air.source = puff
+	var missed: Array[float] = []
+	for from in range(10, 185, 7):
+		puff.from = from
+		if him.is_lit(Vector3(0.0, HIGH, -200.0)) or absf(him.reach_along(Vector3.FORWARD) - from) > 1.0:
+			missed.append(from)
+	t.equal(missed, [] as Array[float], "12 m of cloud hides, wherever it begins")
+	var before := Time.get_ticks_usec()
+	for i in 170:
+		him.reach_along(Vector3.FORWARD.rotated(Vector3.UP, i * 0.001))
+	print("NOTE 170 looks along the light, one second of drawing: %.1f ms" % ((Time.get_ticks_usec() - before) / 1000.0))
+	Air.source = null
+	puff.free()
+	Game.to_title()
+
+
+class Puff:
+	extends Node
+	var from := 0.0
+
+	func sample_air(at: Vector3, out: Air) -> void:
+		out.cloud = 1.0 if -at.z >= from and -at.z <= from + 12.0 else 0.0

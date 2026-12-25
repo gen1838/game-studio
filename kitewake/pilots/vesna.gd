@@ -10,12 +10,12 @@ extends Rival
 ##   In `leave` she apologises: straight on and open, whether she hit or not. From half her hull she does not:
 ##   two shots, each with its whistle, and she is open only if both missed. She whistles only when she sees you, but
 ##   then shoots, also if rock has come between. {"place": [x, y, z]}: she stays there until you come near.
-## - For you (16, "friend"): she flies beside you and shoots whoever comes into the cone ahead of her. Whoever
-##   leaves it before the shot is spared.
+## - For you (16, "friend"): she flies beside you and whistles at whoever comes into the cone ahead of her. Whoever
+##   gets well out of her sight before the shot is spared.
 ## Numbers: group `vesna`, then pilots/habits.json, then `first_rival`.
 
 const OWN: Array[StringName] = [&"warning_time", &"bolt_damage", &"eye", &"shot_every", &"shot_nearest", &"shot_reach", &"catch_up_speed",
-		&"cross", &"no_choice", &"keeps_height"]
+		&"cross", &"no_choice", &"keeps_height", &"apology_speed", &"loses_sight"]
 
 var long_shots := false
 
@@ -23,6 +23,7 @@ var _shot_at := -INF
 ## When the bolts on their way will have reached you or passed.
 var _out: Array[float] = []
 var _missed := 0
+var _saw_him_at := -INF
 ## The course she holds while she lines up, shoots and apologises.
 var _line := Vector3.FORWARD
 var _second := false
@@ -51,6 +52,7 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 	super(kite, model)
 	_forget_turn()
 	_shot_at = -INF
+	_saw_him_at = -INF
 	_out.clear()
 	_missed = 0
 	_second = false
@@ -58,10 +60,11 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 
 func think(kite: Node3D, delta: float) -> KiteInput:
 	if long_shots and friend and _kite != null and state not in ATTACKING:
-		var next := _in_her_cone()
+		var next := _nearest_her_nose()
 		if next != target:
 			target = next
 			_forget_turn()
+			_saw_him_at = _time
 	var asked := super(kite, delta)
 	if long_shots and friend and Game.world != null and Game.world.player != null and _speed < number(&"catch_up_speed") \
 			and _at.distance_to(Game.world.player.position) > number(&"friend_beside") * 2.0:
@@ -123,9 +126,11 @@ func _bolt_way() -> float:
 
 
 ## While you circle across her line of sight, the other way round only takes you along the line, and into the bolt.
-## So she waits a moment for the circle to come round.
+## So she waits a moment for the circle to come round. For you she only waits until she has seen how he turns.
 func _can_answer() -> bool:
-	return friend or absf(_your_turn) < 0.1 or minf(_off_nose, _off_tail) < number(&"cross") \
+	if friend:
+		return _time - _saw_him_at > number(&"eye") and _off_her_nose(_you) < Rules.num("vesna.guard_cone")
+	return absf(_your_turn) < 0.1 or minf(_off_nose, _off_tail) < number(&"cross") \
 			or _time - maxf(_shot_at, 0.0) > number(&"no_choice")
 
 
@@ -133,21 +138,25 @@ func _at_her_place() -> bool:
 	return place.is_finite() and habit == &"" and _distance > float(Rules.list("vesna.distance")[0])
 
 
-## Nearest to her nose of all she could hit.
-func _in_her_cone() -> Node3D:
+## Nearest to her nose. She watches him also outside her cone, to know how he turns, but whistles only inside.
+func _nearest_her_nose() -> Node3D:
 	var best: Node3D = null
-	var least := Rules.num("vesna.guard_cone")
+	var least := INF
 	if Game.world == null:
 		return null
 	for kite: Node3D in Game.world.kites():
 		if kite == _kite or not kite.call(&"is_foe") or kite.position.distance_to(_kite.position) > number(&"shot_reach"):
 			continue
-		var off := rad_to_deg((-_kite.basis.z).angle_to(kite.position - _kite.position))
 		# She does not change her mind for a small difference.
-		if off < Rules.num("vesna.guard_cone") and off - (10.0 if kite == target else 0.0) < least:
-			least = off - (10.0 if kite == target else 0.0)
+		var off := _off_her_nose(kite.position) - (10.0 if kite == target else 0.0)
+		if off < least:
+			least = off
 			best = kite
 	return best
+
+
+func _off_her_nose(at: Vector3) -> float:
+	return rad_to_deg((-_kite.basis.z).angle_to(at - _kite.position))
 
 
 ## Would a bolt reach you, after the warning and with both of you flying on?
@@ -171,7 +180,7 @@ func _lead() -> Vector3:
 func _warn() -> Vector3:
 	if not long_shots:
 		return super()
-	if friend and rad_to_deg(_ahead.angle_to(_to)) > Rules.num("vesna.guard_cone") + 10.0:
+	if friend and _off_her_nose(_you) > number(&"loses_sight"):
 		_end_attack()
 		_go(GAIN, "he left her sight")
 		return _without_target()
@@ -219,6 +228,8 @@ func _leave(delta: float) -> Vector3:
 	if _since > Rules.num("vesna.mistake_time"):
 		_end_attack()
 		_go(GAIN, "back to business")
+	# Wings spread: she loses speed, and whoever flies at her comes near.
+	_spread = 1.0 if _speed > number(&"apology_speed") else 0.0
 	return _line
 
 
