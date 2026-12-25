@@ -1,39 +1,40 @@
 # Kitewake: props
 
-By `props`, 2026-12-25. Jobs 1 and 2 are done. Job 3 and the order for the island machines follow here.
+By `props`, 2026-12-25. Models: `kitewake/props/`. Scripts: `kitewake/props/make/`. One material each, no pictures.
 
-![Beside the approved picture](kitewake/house-objects-beside-approved.png)
+## Built
 
-| File in `kitewake/props/` | Size, m (w x h x d) | Triangles, near | Moves |
+| Object | Size, m (w x h x d) | Triangles | Moves |
 |---|---|---|---|
-| `boiler.glb` | 1.42 x 2.22 x 0.89 | 1,958 | `needle`: 120 degrees left is empty |
-| `boiler_pipe.glb` | 1.24 x 1.13 x 1.72 | 544 | |
-| `winch.glb` | 0.82 x 0.72 x 1.98 | 156 | |
-| `winch_drum.glb` | 0.64 x 0.64 x 1.93 | 904 | On Z |
-| `winch_crank.glb` | 0.39 x 0.42 x 0.55 | 160 | On Z, 16/6 as fast as the drum, the other way |
-| `hoist_rope.glb` | 0.96 x 3.72 x 1.06 | 380 | |
+| Boiler, house pipe | 1.42 x 2.22 x 0.89 | 1,958 + 544 | Needle |
+| Hand winch, rope | 0.82 x 0.86 x 2.0 | 1,220 + 380 | Drum; crank 16/6 as fast, other way |
+| House bell | 0.67 x 0.72 x 0.67 | 472 | Clapper, on Z |
+| Beehive | 0.86 x 1.15 x 0.65 | 180 | |
+| Weather vane | 0.94 x 1.76 x 0.93 | 236 | Arrow, upright |
+| House fence with nets | 1.4 high | about 2,500 | |
+| Woodpile, ropes, barrel | 1.78, 1.12, 0.91 wide | 836, 1,248, 444 | |
+| Copper wheel | 14 x 14 x 3.9 | 2,964 | On Z, 0.04 |
+| Its gear | 4.45 wide | 300 | On Z, -0.14 |
+| Wooden wheel, gear | 13.6 wide | 2,488 + 340 | The same |
 
-One material each, no pictures. All but the crank hold a `far_` part. The gauge's middle is at 1.86 m, just above the head of a 1.70 m person.
+Pictures: [house](kitewake/house-objects-beside-approved.png), [small things](kitewake/small-things-beside-approved.png), [back wall](kitewake/back-wall-beside-drawing.png), [copper wheel on Doorstep](kitewake/copper-wheel-on-doorstep.png), [both wheels](kitewake/harbour-wheels.png).
 
-## Places on the harbour house
+**Waiting** in `kitewake/waiting/`, because the game would load them at once: `wheel`, `harbour_winch`, `drum`, `hive`. Move them when `sky/pieces.json` has the new places.
 
-In the builder's own numbers (`hero.py`, Z up), all with yaw 0:
+**Checked:** every part closed except the nets; teeth never cross; winch turns free. **Not done:** `far_` parts on screen, cost in the full game, clapper against bell, an independent look.
 
-| Thing | Now | Please |
-|---|---|---|
-| Boiler and its pipe, same point | -0.95, -1.05, 0 | -0.95, **-0.75**, 0 |
-| Winch | 1.95, 7.2, 3.18 | **1.85, 7.75**, 3.18 |
-| Drum | | winch + 0, 0, 0.55 |
-| Crank | | winch + 0.3825, 0, 0.6525 |
-| Hoist rope | 2.63, 8.72, 5.76 | the same |
+## Proposed order for the islands
 
-Pipe and rope only fit at these places. Steam leaves the boiler at its empty, `vent`.
+1. **Drum, hive, wooden wheel, harbour frame:** built. They stand on most islands.
+2. **Potters' wheel and pots, Shrug:** their size is agreed.
+3. **Great bell, its frame, the handle bells:** the house bell's shape, larger.
+4. **Crane and Mind the Goat's hand winch:** from parts I have.
+5. **Clock, Sunday:** the only thing moving there, so seen most.
+6. **Hoist, Doorstep:** no drum, one long green pipe.
+7. **Belt house, Shrug:** twelve drums.
+8. **Furnace and bellows, Ladle:** one design, chosen together.
+9. **The Tally, Halfloaf:** last; that island is not in the game yet.
 
-## Checked
+## For the owner
 
-- **Read from the files:** sizes, triangles, every part closed, no face inwards.
-- **Computed on the real models, every 15 degrees of a full turn:** crank and drum touch only their own bearings and never each other. The crank stays 12 cm clear of the balcony and of the hoist rope. Gear teeth never cross in 60 steps.
-- **Seen in the engine:** needle, drum and crank turned to a second position about their own axles.
-- **Not done:** `far_` parts on screen, cost in the full game, a stranger's opinion.
-
-Scripts: `kitewake/props/make/`. `view.mjs` makes pictures, `check.mjs` reads the files.
+Numbers 5 to 9 wait for a choice: [six machines, three shapes each](kitewake/machines-to-choose.png).

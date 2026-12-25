@@ -21,7 +21,8 @@ CRANK_AXLE = AXLE + Vector((APART * math.cos(LEAN), 0, APART * math.sin(LEAN)))
 LARGE_TURN = math.degrees(LEAN) + 180 / LARGE  # a gap of the large gear meets a tooth of the small one
 SMALL_TURN = math.degrees(LEAN) + 180
 REST = math.radians(-50)
-GEAR_Y = 0.67            # its +Y side; it is 0.07 thick
+GEAR_Y = 0.55            # its +Y side; it is 0.07 thick
+GOLD = "#d3b56f"         # brass a step lighter than on the boiler, so that the small gear reads as brass
 ROPE_R = 0.215
 # From the winch's origin to where the block hangs, for the places in project/props/kitewake.md.
 HOIST = Vector((2.63 - 1.85, 8.72 - 7.75, 5.76 - 3.18))
@@ -36,17 +37,17 @@ def frame():
     m = Model()
     top = [(0.12 * math.cos(math.radians(a)), 0.55 + 0.12 * math.sin(math.radians(a))) for a in (20, 55, 90, 125, 160)]
     side = [(0.32, 0.0), (0.32, 0.06), *top, (-0.32, 0.06), (-0.32, 0.0)]
-    for y in (-0.99, 0.80):
+    for y in (-0.99, 0.68):
         m.plate(side, 0.06, WOOD, across((0, y, 0)), [[(-0.15, 0.09), (0.15, 0.09), (0.0, 0.38)]], soft_round=40)
     for x in (-0.235, 0.235):
-        m.box((x - 0.05, -1.12, 0.004), (x + 0.05, 0.86, 0.075), WOOD_LIGHT)
+        m.box((x - 0.05, -1.12, 0.004), (x + 0.05, 0.74, 0.075), WOOD_LIGHT)
     # The arm that carries the crank's axle.
-    y, c = 0.77, CRANK_AXLE
+    y, c = 0.65, CRANK_AXLE
     m.beam((0.05, y, 0.52), (c.x + 0.05, y, c.z + 0.012), 0.055, 0.11, WOOD)
     # The pawl and its foot.
     y = GEAR_Y - 0.035
     m.box((0.27, y - 0.05, 0.002), (0.50, y + 0.05, 0.06), WOOD_LIGHT)
-    m.beam((0.44, y, 0.05), (0.245, y, 0.325), 0.055, 0.055, BRASS, (0, 1, 0), 0.6)
+    m.beam((0.44, y, 0.05), (0.245, y, 0.325), 0.055, 0.055, GOLD, (0, 1, 0), 0.6)
     return m
 
 
@@ -54,16 +55,16 @@ def drum():
     """Origin on the axle, level with the middle of the base."""
     m = Model()
     boards = [WOOD_LIGHT, WOOD, other(WOOD_LIGHT, -7)]  # three boards show that it turns
-    m.rod((0, -1.09, 0), (0, 0.84, 0), 0.04, 8, IRON)
+    m.rod((0, -1.09, 0), (0, 0.72, 0), 0.04, 8, IRON)
     m.boards(0.27, 0.045, boards, across((0, -0.915, 0)))
-    m.boards(0.235, 0.045, boards, across((0, 0.55, 0)))  # smaller, so that the brass shows
-    m.rod((0, -0.93, 0), (0, 0.52, 0), 0.17, 12, WOOD)
+    m.boards(0.235, 0.045, boards, across((0, 0.43, 0)))  # smaller, so that the brass shows
+    m.rod((0, -0.93, 0), (0, 0.40, 0), 0.17, 12, WOOD)
     # Eleven turns of rope in two hardly different colours, so that the game draws a line between turns.
-    turns, first, last = 11, -0.913, 0.24
+    turns, first, last = 11, -0.913, 0.22
     step = (last - first) / turns
     outline = [(0, first)] + [(ROPE_R, first + step * i) for i in range(turns + 1)] + [(0, last)]
     m.lathe(outline, 14, [ROPE] + [ROPE if i % 2 else other(ROPE, 9) for i in range(turns)] + [ROPE], turned("Y"))
-    m.plate(gear(LARGE, MODULE, LARGE_TURN), 0.07, BRASS, across((0, GEAR_Y, 0)), [circle(0.13, 16)], quiet=True)
+    m.plate(gear(LARGE, MODULE, LARGE_TURN), 0.07, GOLD, across((0, GEAR_Y, 0)), [circle(0.13, 16)], quiet=True)
     m.boards(0.135, 0.094, boards, across((0, GEAR_Y + 0.012, 0)))
     return m
 
@@ -72,10 +73,10 @@ def crank():
     """Origin on its own axle. At rest the arm points outwards and down."""
     m = Model()
     m.plate(gear(SMALL, MODULE, SMALL_TURN), 0.09, WOOD_LIGHT, across((0, GEAR_Y + 0.01, 0)), quiet=True)
-    m.rod((0, 0.55, 0), (0, 0.95, 0), 0.035, 8, IRON)
+    m.rod((0, 0.43, 0), (0, 0.83, 0), 0.035, 8, IRON)
     way = Vector((math.cos(REST), 0, math.sin(REST)))
-    m.beam(way * -0.05 + Vector((0, 0.90, 0)), way * 0.34 + Vector((0, 0.90, 0)), 0.05, 0.075, WOOD_LIGHT, way.cross(Vector((0, 1, 0))))
-    m.rod(way * 0.30 + Vector((0, 0.86, 0)), way * 0.30 + Vector((0, 1.10, 0)), 0.036, 8, WOOD_LIGHT)
+    m.beam(way * -0.05 + Vector((0, 0.78, 0)), way * 0.34 + Vector((0, 0.78, 0)), 0.05, 0.075, WOOD_LIGHT, way.cross(Vector((0, 1, 0))))
+    m.rod(way * 0.30 + Vector((0, 0.74, 0)), way * 0.30 + Vector((0, 1.10, 0)), 0.036, 8, WOOD_LIGHT)
     return m
 
 
@@ -113,16 +114,16 @@ def hoist():
 
 def far():
     m = Model()
-    for y in (-1.02, 0.77):
+    for y in (-1.02, 0.65):
         m.plate([(-0.32, 0), (0.32, 0), (0, 0.72)], 0.06, WOOD, across((0, y + 0.03, 0)))
-    m.box((-0.285, -1.12, 0.004), (0.285, 0.86, 0.075), WOOD_LIGHT)
+    m.box((-0.285, -1.12, 0.004), (0.285, 0.74, 0.075), WOOD_LIGHT)
     return m
 
 
 def far_drum():
     m = Model()
-    m.rod((0, -0.93, 0), (0, 0.5, 0), 0.24, 6, ROPE)
-    m.rod((0, 0.6, 0), (0, 0.67, 0), 0.3, 8, BRASS)
+    m.rod((0, -0.93, 0), (0, 0.38, 0), 0.24, 6, ROPE)
+    m.rod((0, 0.48, 0), (0, 0.55, 0), 0.3, 8, GOLD)
     return m
 
 

@@ -32,12 +32,14 @@ func _ready() -> void:
 	camera.make_current()
 	if wish.get("ground", false):
 		_ground()
-	for thing: Dictionary in wish["things"]:
+	if wish.has("island"):
+		_island(wish["island"])
+	for thing: Dictionary in wish.get("things", []):
 		_thing(thing)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var empty := _drawn()
-	print("empty: %d draw calls, %d triangles" % [empty[0], empty[1]] if wish["things"].is_empty() else "")
+	print("empty: %d draw calls, %d triangles" % [empty[0], empty[1]] if wish.get("things", []).is_empty() and not wish.has("island") else "")
 	for shot: Dictionary in wish["shots"]:
 		_turn(shot.get("turn", {}))
 		camera.fov = shot.get("fov", 60.0)
@@ -101,3 +103,31 @@ func _ground() -> void:
 	shown.mesh = AnimeLook.painted(sheet)
 	shown.layers = SkyLight.LAND_LAYER
 	add_child(shown)
+
+
+## A finished island of the map, at its place. "swap": {"wheel": {"as": "wheel_copper", "file": .., "spin": ..,
+## "on": "harbour_winch", "at": [[x, y, z], ..]}} shows another model for a thing, at places given from another thing.
+## Only in this copy: sky/pieces.json stays as it is. What a kite can hit is not changed.
+func _island(wish: Dictionary) -> void:
+	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://flights/map.json"))
+	var place: Dictionary = map["islands"][wish["id"]]
+	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://sky/pieces.json"))
+	SkyPieces.use_list(list)
+	var baked := SkyIsland.finished(wish["id"], place)
+	print("placed: ", baked.pieces.keys())
+	var swap: Dictionary = wish.get("swap", {})
+	for called: String in swap:
+		var one: Dictionary = swap[called]
+		var about: Dictionary = list.get(called, {}).duplicate(true)
+		about.merge({"file": "res://props/" + one["file"], "spin": one.get("spin", 0.0)}, true)
+		list[one["as"]] = about
+		var places: Array[Transform3D] = []
+		for on: Transform3D in baked.pieces[one["on"]]:
+			for at: Array in one["at"]:
+				places.append(on * Transform3D(Basis.IDENTITY, _vec(at)))
+		baked.pieces.erase(called)
+		baked.pieces[one["as"]] = places
+	SkyPieces.use_list(list)
+	for on: Transform3D in baked.pieces["harbour_winch"]:
+		print("harbour winch at ", IslandMaker.middle(place) + on.origin, " looks along ", on.basis.z)
+	add_child(SkyIsland.make(wish["id"], place, true))

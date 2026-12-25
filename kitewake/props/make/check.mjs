@@ -49,7 +49,7 @@ for (const name of names) {
     }
     if (open || inside) bad++;
     const size = high.map((x, k) => (x - low[k]).toFixed(2));
-    console.log(`  ${node.name}: ${triangles} triangles, ${corners} corners, ${parts} parts, size ${size.join(' x ')} (width, height, depth), from ${low.map((x) => x.toFixed(2)).join(', ')}, origin at ${at.join(', ')}${open ? `  !! ${open} edges without two faces` : ''}${inside ? `  !! ${inside} faces against their normal` : ''}`);
+    console.log(`  ${node.name}: ${triangles} triangles, ${corners} corners, ${parts} parts, size ${size.join(' x ')} (width, height, depth), from ${low.map((x) => x.toFixed(2)).join(', ')}, origin at ${at.join(', ')}${open && !node.name.endsWith('_mesh') ? `  !! ${open} edges without two faces` : ''}${inside ? `  !! ${inside} faces against their normal` : ''}`);
   }
 }
 process.exit(bad ? 1 : 0);
