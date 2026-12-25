@@ -301,10 +301,6 @@ func deck(l: float, w: float) -> void:
 		beam(Vector3(w * 0.46, -0.7, z), Vector3(-w * 0.5 - 7.0, -19.0, z * 0.8), 0.75, WOOD)
 		beam(Vector3(0.0, -0.7, z), Vector3(-w * 0.5 - 6.0, -11.0, z * 0.85), 0.6, WOOD)
 		beam(Vector3(-w * 0.5 - 8.0, -0.9, z), Vector3(w * 0.5, -0.9, z), 0.5, WOOD)
-	for z: float in [-l * 0.5, -l * 0.17, l * 0.17, l * 0.5]:
-		var p := Vector3(-w * 0.5 - 0.3, 0.0, z)
-		beam(p, p + Vector3(0, 2.6, 0), 0.22, WOOD)
-		lamp(at(p + Vector3(0, 3.1, 0)), 0.62)
 	for i in 5: # a gangway to the land
 		box(at(Vector3(-w * 0.5 - 1.6 - i * 2.8, -0.55 - i * 0.12, 4.0)), Vector3(2.6, 0.4, 7.0), vary(WOODL, 0.12))
 

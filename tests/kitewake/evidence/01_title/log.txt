@@ -1,0 +1,46 @@
+   0.02 BUILD kite-a885a62bd590 size (1280, 720)
+   0.05 TEXT+ Fly   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Settings   <@Button@21>
+   0.05 TEXT+ Leave the game   <@Button@22>
+   0.05 TEXT+ Choose   <@Label@24>
+   2.02 PICTURE title  wall 3 s
+   2.12 EVENT kite_added player
+   2.12 EVENT kite_added barnaby
+   2.12 EVENT phase_changed title flying
+   2.12 EVENT flight_started the_letter 1
+   2.12 EVENT goal_changed a1_f1_goal
+   2.13 WARN Kite tam: part pilot is missing (res://look/kite_model.gd:111 setup)
+   2.15 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   2.15 TEXT- Fly
+   2.15 TEXT- Practise flying
+   2.15 TEXT- Settings
+   2.15 TEXT- Leave the game
+   2.15 TEXT- Choose
+   2.50 STATE flying pos=(0,280,2547) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2502) v=34 hull=100.00 []
+   3.00 STATE flying pos=(0,280,2530) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2485) v=34 hull=100.00 []
+   3.50 STATE flying pos=(0,280,2513) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2468) v=34 hull=100.00 []
+   3.67 PICTURE after_enter  wall 19 s
+   4.00 STATE flying pos=(0,280,2496) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2451) v=34 hull=100.00 []
+   4.50 STATE flying pos=(0,280,2479) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2434) v=34 hull=100.00 []
+   5.00 STATE flying pos=(0,280,2462) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2417) v=34 hull=100.00 []
+   5.12 EVENT line_spoken barnaby a1_f1_010
+   5.20 AIR barnaby: First to Doorstep wins!
+   5.50 STATE flying pos=(0,280,2445) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2400) v=34 hull=100.00 []
+   6.00 STATE flying pos=(0,280,2428) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2383) v=34 hull=100.00 []
+   6.50 STATE flying pos=(0,280,2411) v=34.0 hull=100.00 flags=[] | barnaby (21,284,2366) v=34 hull=100.00 []
+   7.00 STATE flying pos=(0,280,2394) v=34.0 hull=100.00 flags=[] | barnaby (21,283,2349) v=34 hull=100.00 []
+   7.50 STATE flying pos=(0,280,2377) v=34.0 hull=100.00 flags=[] | barnaby (21,283,2332) v=34 hull=100.00 []
+   7.80 AIR (gone)
+   8.00 STATE flying pos=(0,280,2360) v=34.0 hull=100.00 flags=[] | barnaby (20,283,2315) v=34 hull=100.00 []
+   8.02 EVENT line_spoken tam a1_f1_020
+   8.10 AIR tam: What does the winner get?
+   8.20 TEXT- Race Barnaby to Doorstep
+   8.50 STATE flying pos=(0,280,2343) v=34.0 hull=100.00 flags=[] | barnaby (20,283,2297) v=34 hull=100.00 []
+   8.62 EVENT goal_changed [steer] Dive for speed. Circle where the seeds rise.
+   8.65 TEXT+ Dive for speed. Circle where the seeds rise.   <@Control@11>
+   9.00 STATE flying pos=(0,280,2326) v=34.0 hull=100.00 flags=[] | barnaby (20,283,2280) v=34 hull=100.00 []
+   9.50 STATE flying pos=(0,280,2309) v=34.0 hull=100.00 flags=[] | barnaby (19,283,2263) v=34 hull=100.00 []
+   9.68 PICTURE after_enter_6s  wall 30 s
+   9.68 SAVE FILE 
+   9.68 END errors=1

@@ -11,7 +11,7 @@ Made after `project/kitewake/new-designs/tam-turnaround-gemini.png` (front, side
 | `heads-beside-turnaround.png` | Heads only: pictures above, model below. Front, side, back, three-quarter |
 | `tam_face_calm.png`, `_grin`, `_afraid` | 512 x 512 face pictures. Swap the picture of material `face` to change her expression |
 
-18,218 triangles near, 1,487 far. The hair is one body with big masses, 12 locks round the face and 26 small curl tips on the outline (the lead lifted the 18-lock rule for Tam).
+18,866 triangles near, 1,481 far. She wears a leather harness and hangs under kite 1 with bent arms (`under-kite-1.png`, from the viewer of the game). The hair follows the real skull (`../crewhair.py`): one body, broad locks and curl ends; the headband lies on it. A further pass on volume and curls is ordered.
 
 Measured against the turnaround: head to body, shoulders, sleeves, chest, waist, hem, hips, legs, boots and the scarf round the neck are within 3 percent. Her curls follow the outline of the picture, not each curl.
 

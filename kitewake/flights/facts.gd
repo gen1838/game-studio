@@ -32,6 +32,10 @@ extends RefCounted
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
+## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
+##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
+##   posted: the letter from that door was delivered
+##   threw: how the last throw missed, "far" or "fast", for a moment after it
 ## A list of conditions means: any one of them.
 
 const PLAYER := "player"
@@ -62,6 +66,14 @@ var fell := ""
 var sun := Vector3.ZERO
 var stalls := 0
 var falls := 0
+## Crates and other loads, by name: {"at": Vector3, "hooked": bool, "gone": bool, "sinking": bool}. The piece
+## "hook" moves them, `loads.gd` shows them.
+var loads: Dictionary = {}
+## Letters delivered, by the list in the save file: {"post_sent": ["sten"]}.
+var posted: Dictionary = {}
+var flinched_at := -INF
+var threw := ""
+var threw_at := -INF
 ## Seconds spent in another kite's wake.
 var in_wake := 0.0
 ## Seconds spent in each column and cloud.
@@ -131,7 +143,7 @@ func inside(id: String) -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "time_in": time_in.duplicate()}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "time_in": time_in.duplicate()}
 
 
 func recall(kept: Dictionary) -> void:
@@ -143,7 +155,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -259,6 +271,18 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return is_here(when["kite"]) and kites[when["kite"]].position.y - player.position.y <= value
 		"stalled":
 			return bout.stalled_within(value)
+		"hooked":
+			return loads.get(value, {}).get("hooked", false)
+		"sinking":
+			return loads.values().any(func(load: Dictionary) -> bool: return load["sinking"]) == value
+		"crate_near":
+			return loads.values().any(func(load: Dictionary) -> bool: return not load["hooked"] and load["at"].distance_to(player.position) <= value)
+		"posted":
+			return posted.values().any(func(doors: Array) -> bool: return value in doors)
+		"flinched":
+			return seconds - flinched_at <= value
+		"threw":
+			return threw == value and seconds - threw_at <= 1.0
 		"wait", "within", "kite":
 			return true
 	push_error("Flight: no condition is called \"%s\"" % field)

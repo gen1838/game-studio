@@ -57,7 +57,9 @@ func _ready() -> void:
 	_root.add_child(_rate)
 	Events.phase_changed.connect(_phase_changed)
 	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: _names_before = UiBook.signatures().size())
-	Events.attack_warned.connect(func(_kite: Node3D, target: Node3D) -> void: _shake(target, 0.7, 0.3, 0.35))
+	Events.attack_warned.connect(func(kite: Node3D, target: Node3D) -> void:
+		if UiMirror.is_here(kite):
+			_shake(target, 0.7, 0.3, 0.35))
 	Events.bolt_hit.connect(func(kite: Node3D, _by: Node3D, _damage: float, _at: Vector3) -> void: _shake(kite, 0.2, 0.8, 0.15))
 	Events.kite_stalled.connect(func(kite: Node3D) -> void: _shake(kite, 0.5, 0.1, 0.4))
 	_enter(Game.phase)

@@ -6,7 +6,7 @@ extends Node3D
 const LAND := 1
 ## Beyond this many metres the rock with a fifth of the triangles is drawn, and small things are left out.
 const FAR := 750.0
-const THINGS_FAR := 1300.0
+const THINGS_FAR := SkyPieces.THINGS_FAR
 ## Vents of machines are at least this big, those of houses are smaller.
 const MACHINE := 1.4
 ## How far the wind may take steam, and metres it keeps away from warm air.
@@ -79,7 +79,7 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 	var style := IslandMaker.style_of(id)
 	var own := IslandMaker.read(IslandMaker.STYLE % id)
 	var colours: Dictionary = style["dark"] if place.get("colour", "") == "dark" and not own.has("colours") else style["colours"]
-	var paint := SkyLight.paint("rock", id)
+	var paint := SkyLight.paint("res://look/land.gdshader", id)
 	for called: String in ["rock_a", "rock_b", "crack", "grass_a", "grass_b"]:
 		paint.set_shader_parameter(called, Color.html(colours[called]))
 	paint.set_shader_parameter("band", style.get("band", 0.05))
@@ -95,7 +95,10 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		skin["rim"] = Color.html(colours["rim"])
 		paint.set_shader_parameter("lime", skin["rim"])
 	var alive: bool = place.get("state", style.get("state", "alive")) != "closed"
+	var joined := SkyPieces.join(baked.pieces, skin, alive, self)
 	for called: String in baked.pieces:
+		if called in joined:
+			continue
 		for node in SkyPieces.show(called, baked.pieces[called], skin, alive, steam):
 			node.layers = SkyLight.LAND_LAYER
 			add_child(node)

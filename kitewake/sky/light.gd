@@ -43,7 +43,7 @@ static func paint(called: String, own := "") -> ShaderMaterial:
 	var id := called + ":" + own
 	if not _paints.has(id):
 		var made := ShaderMaterial.new()
-		made.shader = load("res://sky/shaders/%s.gdshader" % called)
+		made.shader = load(called if called.begins_with("res://") else "res://sky/shaders/%s.gdshader" % called)
 		_paints[id] = made
 	return _paints[id]
 

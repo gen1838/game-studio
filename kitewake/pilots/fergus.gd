@@ -121,12 +121,6 @@ func _pass() -> Vector3:
 	return super()
 
 
-## A stronger wind for him, never while he warns or shoots.
-func _run(delta: float) -> void:
-	if _speed < number(&"run_speed"):
-		_model.speed += number(&"run_pull") * delta
-
-
 ## If you have earned an opening he flies straight on until it is over, like everybody. If not, home at once.
 func _leave(delta: float) -> Vector3:
 	var wish := super(delta)

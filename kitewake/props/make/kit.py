@@ -19,6 +19,10 @@ COPPER, BRASS, WOOD, HIVE, STONE, CREAM = "#af7e5d", "#c3a668", "#7c6955", "#7ea
 IRON, ROPE = "#575352", "#93805c"  # as on the harbour house
 WOOD_LIGHT, COPPER_DEEP, INKY = "#8d7860", "#5e4334", "#38352f"
 
+# A colour may name its material, one of those in look-anime.md: "lamp:#f3e2c0" shines, "roof:#ffffff" takes the island's
+# roof colour, "wall:#ffffff" its wall colour. Everything else is `paint`. Each material costs a draw, so add none.
+HONEY = "#d2b272"
+
 SHARP = 35.0  # a ring whose outline bends more than this many degrees is an edge
 
 
@@ -89,7 +93,7 @@ class Model:
                 middle, rim = (rows[k][0], rows[(k + 1) % n]) if r0 <= 1e-6 else (rows[(k + 1) % n][0], rows[k])
                 keep = [q for q, f in enumerate(faces) if middle not in f]
                 faces, colours = [faces[q] for q in keep], [colours[q] for q in keep]
-                faces.append(rim if r0 <= 1e-6 else rim[::-1])
+                faces.append(rim[::-1] if r0 <= 1e-6 else rim)        # wound like its neighbours: outward
                 colours.append(given[k])
         for k in range(n):
             if not ring and k in (0, n - 1):
@@ -329,22 +333,27 @@ class Model:
             mesh.attributes.remove(paints)
         mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
         shade = mesh.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
-        values = []
+        values, others = [], []
         for f, source in zip(mesh.polygons, which):
-            rgb = [int(colours[source][i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            own, _, hexed = colours[source].rpartition(":")
+            if own and own not in others:
+                others.append(own)
+            f.material_index = others.index(own) + 1 if own else 0
+            rgb = [int(hexed[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             for v in f.vertices:
                 values += [*rgb, 0.0 if v in quiet else 1.0]
         shade.data.foreach_set("color_srgb", values)
         mesh.color_attributes.active_color = shade
         mesh.color_attributes.render_color_index = 0
-        paint = bpy.data.materials.get(material) or bpy.data.materials.new(material)
-        paint.use_nodes = True
-        paint.use_backface_culling = True
-        node = paint.node_tree.nodes.get("Principled BSDF")
-        node.inputs["Base Color"].default_value = (1, 1, 1, 1)
-        node.inputs["Roughness"].default_value = 1.0
-        node.inputs["Metallic"].default_value = 0.0
-        mesh.materials.append(paint)
+        for called in [material] + others:
+            paint = bpy.data.materials.get(called) or bpy.data.materials.new(called)
+            paint.use_nodes = True
+            paint.use_backface_culling = True
+            node = paint.node_tree.nodes.get("Principled BSDF")
+            node.inputs["Base Color"].default_value = (1, 1, 1, 1)
+            node.inputs["Roughness"].default_value = 1.0
+            node.inputs["Metallic"].default_value = 0.0
+            mesh.materials.append(paint)
         mesh.update()
         made = bpy.data.objects.new(name, mesh)
         made.location = origin

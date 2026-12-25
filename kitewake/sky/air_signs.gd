@@ -1,15 +1,9 @@
 class_name AirSigns
 extends MultiMeshInstance3D
-## What shows moving air: seeds rising in a spiral, leaves torn off an island falling, snow and rain round the
+## What shows moving air, other than warm air (look/effects): leaves torn off an island falling, snow and rain round the
 ## camera. The shader moves them with game time, so a replay looks the same. One draw call each.
 
 enum { RISING, FALLING, ROUND_CAMERA }
-
-
-static func warm(at: Vector3, radius: float, height: float, lift: float, count: int) -> AirSigns:
-	var signs := _make(RISING, count, Vector3(radius, height, radius), Vector3(0.0, lift, 0.0), Vector2(4.6, 0.95), "#ffd873", "#fffbea")
-	signs.position = at
-	return signs
 
 
 static func sinking(at: Vector3, box: Vector3, fall: float) -> AirSigns:

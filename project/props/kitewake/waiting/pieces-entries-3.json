@@ -1,0 +1,565 @@
+{
+ "about": "By props, third list: Ladle's furnace with bellows, and Halfloaf's Tally. Change the list and move the .glb files in one step.",
+ "furnace": {
+  "file": "res://props/furnace.glb",
+  "size": [
+   18.47,
+   27.95,
+   15.97
+  ],
+  "solid": true,
+  "triangles": 1994,
+  "boxes": [
+   [
+    [
+     0.0,
+     1.45,
+     0.0
+    ],
+    [
+     16.8,
+     10.9,
+     14.2
+    ]
+   ],
+   [
+    [
+     0.0,
+     7.95,
+     0.0
+    ],
+    [
+     5.2,
+     2.1,
+     5.2
+    ]
+   ],
+   [
+    [
+     -7.45,
+     7.95,
+     -6.15
+    ],
+    [
+     1.4,
+     2.1,
+     1.4
+    ]
+   ],
+   [
+    [
+     -7.45,
+     7.95,
+     6.15
+    ],
+    [
+     1.4,
+     2.1,
+     1.4
+    ]
+   ],
+   [
+    [
+     7.45,
+     7.95,
+     -6.15
+    ],
+    [
+     1.4,
+     2.1,
+     1.4
+    ]
+   ],
+   [
+    [
+     7.45,
+     7.95,
+     6.15
+    ],
+    [
+     1.4,
+     2.1,
+     1.4
+    ]
+   ],
+   [
+    [
+     0.0,
+     10.025,
+     0.0
+    ],
+    [
+     16.141,
+     2.25,
+     13.881
+    ]
+   ],
+   [
+    [
+     0.0,
+     12.275,
+     0.0
+    ],
+    [
+     12.402,
+     2.25,
+     10.666
+    ]
+   ],
+   [
+    [
+     0.0,
+     14.525,
+     0.0
+    ],
+    [
+     9.005,
+     2.25,
+     7.744
+    ]
+   ],
+   [
+    [
+     0.0,
+     16.775,
+     0.0
+    ],
+    [
+     5.779,
+     2.25,
+     4.97
+    ]
+   ],
+   [
+    [
+     0.0,
+     22.95,
+     0.0
+    ],
+    [
+     4,
+     10.1,
+     4
+    ]
+   ]
+  ],
+  "vents": [
+   [
+    0,
+    28.2,
+    0,
+    2.4,
+    "pipe"
+   ]
+  ],
+  "parts": [
+   {
+    "what": "furnace_fire",
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "what": "bellows",
+    "at": [
+     -18,
+     0,
+     0
+    ]
+   }
+  ],
+  "was": "same place and front. The mouth is 4.8 m wide"
+ },
+ "furnace_fire": {
+  "file": "res://props/furnace_fire.glb",
+  "size": [
+   5.12,
+   4.38,
+   2.42
+  ],
+  "solid": false,
+  "triangles": 624,
+  "breath": 0.08,
+  "clockwork": true,
+  "was": "new. Take it away when the fire is out (flight 22). It needs no steam"
+ },
+ "bellows": {
+  "file": "res://props/bellows.glb",
+  "size": [
+   17.98,
+   12.94,
+   9.4
+  ],
+  "solid": true,
+  "triangles": 1204,
+  "boxes": [
+   [
+    [
+     0.0,
+     -1.5,
+     0.0
+    ],
+    [
+     16.4,
+     5,
+     9.4
+    ]
+   ],
+   [
+    [
+     0.0,
+     6.55,
+     1.5
+    ],
+    [
+     1.5,
+     11.1,
+     2.8
+    ]
+   ],
+   [
+    [
+     0.0,
+     3.25,
+     1.2
+    ],
+    [
+     14.8,
+     4.5,
+     6.0
+    ]
+   ],
+   [
+    [
+     0.0,
+     11.0,
+     1.2
+    ],
+    [
+     8.6,
+     3.2,
+     0.9
+    ]
+   ],
+   [
+    [
+     0.0,
+     2.75,
+     -3.35
+    ],
+    [
+     6.2,
+     3.5,
+     1.5
+    ]
+   ],
+   [
+    [
+     0.0,
+     10.9,
+     3.5
+    ],
+    [
+     2.4,
+     2.6,
+     1.2
+    ]
+   ]
+  ],
+  "parts": [
+   {
+    "what": "bellows_lung",
+    "at": [
+     4.2,
+     1,
+     1.2
+    ]
+   },
+   {
+    "what": "bellows_lung_back",
+    "at": [
+     -4.2,
+     1,
+     1.2
+    ]
+   },
+   {
+    "what": "bellows_beam",
+    "at": [
+     0,
+     11,
+     1.2
+    ]
+   },
+   {
+    "what": "drum",
+    "at": [
+     -2.3,
+     1,
+     -3.35
+    ]
+   },
+   {
+    "what": "drum",
+    "at": [
+     0,
+     1,
+     -3.35
+    ]
+   },
+   {
+    "what": "drum",
+    "at": [
+     2.3,
+     1,
+     -3.35
+    ]
+   }
+  ],
+  "was": "16.4 wide, 9.4 deep, 13 high. Needs level ground from x -8.2 to 9.8 of its own; the foot goes 8 m down. Air pipe to the oven at 0.5 m"
+ },
+ "bellows_lung": {
+  "file": "res://props/bellows_lung.glb",
+  "size": [
+   6.1,
+   5.33,
+   6.1
+  ],
+  "solid": false,
+  "triangles": 412,
+  "breath": 0.33
+ },
+ "bellows_lung_back": {
+  "file": "res://props/bellows_lung.glb",
+  "size": [
+   6.1,
+   5.33,
+   6.1
+  ],
+  "solid": false,
+  "triangles": 412,
+  "breath": -0.33,
+  "was": "the same file as bellows_lung: breathes out while the other breathes in"
+ },
+ "bellows_beam": {
+  "file": "res://props/bellows_beam.glb",
+  "size": [
+   8.68,
+   4.26,
+   1.04
+  ],
+  "solid": false,
+  "triangles": 884,
+  "swing": 0.05627,
+  "was": "this number fits breath 0.33 exactly: change both or none"
+ },
+ "tally": {
+  "file": "res://props/tally.glb",
+  "size": [
+   20.06,
+   14.24,
+   5.2
+  ],
+  "solid": true,
+  "triangles": 2778,
+  "boxes": [
+   [
+    [
+     0.0,
+     -1.825,
+     0.0
+    ],
+    [
+     18.6,
+     4.35,
+     3.9
+    ]
+   ],
+   [
+    [
+     0.0,
+     6.175,
+     0.0
+    ],
+    [
+     18.4,
+     11.65,
+     1.9
+    ]
+   ],
+   [
+    [
+     -8.55,
+     5.875,
+     0.0
+    ],
+    [
+     1.3,
+     11.05,
+     3.6
+    ]
+   ],
+   [
+    [
+     8.55,
+     5.875,
+     0.0
+    ],
+    [
+     1.3,
+     11.05,
+     3.6
+    ]
+   ],
+   [
+    [
+     0.0,
+     12.3,
+     0.0
+    ],
+    [
+     20,
+     0.8,
+     4.9
+    ]
+   ],
+   [
+    [
+     0.0,
+     13.4,
+     0.0
+    ],
+    [
+     12,
+     1.4,
+     4.9
+    ]
+   ]
+  ],
+  "parts": [
+   {
+    "what": "tally_drive",
+    "at": [
+     4.548,
+     0,
+     1.124
+    ]
+   }
+  ],
+  "was": "new, for Halfloaf. Both faces can be read. Numbers: middles at x -3.3, 0, 3.3 and y 8.9 (kites out), 4.1 (kites home), z 0. The story code places tally_0 to tally_9 there"
+ },
+ "tally_drive": {
+  "file": "res://props/tally_drive.glb",
+  "size": [
+   1.24,
+   10.3,
+   1.23
+  ],
+  "solid": false,
+  "triangles": 412,
+  "was": "turns round the game's Y, 2.2 times as fast as the last number and the other way"
+ },
+ "tally_0": {
+  "file": "res://props/tally_0.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 628,
+  "was": "each number turns round the game's Y through its middle: half a turn for one kite. Both sides show the same digit, so change the model at the quarter turn, when it stands edge-on"
+ },
+ "tally_1": {
+  "file": "res://props/tally_1.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 580
+ },
+ "tally_2": {
+  "file": "res://props/tally_2.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 636
+ },
+ "tally_3": {
+  "file": "res://props/tally_3.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 636
+ },
+ "tally_4": {
+  "file": "res://props/tally_4.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 612
+ },
+ "tally_5": {
+  "file": "res://props/tally_5.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 620
+ },
+ "tally_6": {
+  "file": "res://props/tally_6.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 668
+ },
+ "tally_7": {
+  "file": "res://props/tally_7.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 556
+ },
+ "tally_8": {
+  "file": "res://props/tally_8.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 748
+ },
+ "tally_9": {
+  "file": "res://props/tally_9.glb",
+  "size": [
+   2.5,
+   4.53,
+   2.49
+  ],
+  "solid": false,
+  "triangles": 668
+ }
+}

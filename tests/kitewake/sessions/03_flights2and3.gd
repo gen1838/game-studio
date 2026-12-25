@@ -1,0 +1,60 @@
+extends Node
+## A second evening: "Fly on" with the save of session 02. Flight 2 with the arrow keys, flight 3 with the mouse.
+var d: Node
+func shots(name: String, every: float, count: int) -> void:
+	for i: int in count:
+		await d.wait(every)
+		if not (Game.phase in [&"flying", &"down"]): return
+		await d.snap("%s_%02d" % [name, i])
+func play() -> void:
+	await d.wait(1.0)
+	await d.snap("title_with_save")
+	await d.tap(KEY_ENTER)
+	await d.wait(1.0)
+	await d.click_on("Fly on")
+	await d.wait(1.0)
+	await d.read_talk("talk2a")
+	await d.until(d.flying, 10)
+	d.style = "keys"
+	await d.wait(3.0)
+	await d.snap("f2_start")
+	await d.circle(Vector3(60, 0, -230), 174, 90)
+	await d.snap("f2_first_top")
+	await d.go(Vector3(-160, 178, -330), 45, 40)
+	await d.snap("f2_washing")
+	await d.circle(Vector3(-160, 0, -330), 237, 120, 28)
+	await d.snap("f2_washing_top")
+	await d.go(Vector3(-430, 230, -70), 45, 40)
+	await d.snap("f2_dark")
+	await d.circle(Vector3(-430, 0, -70), 287, 120, 28)
+	await d.snap("f2_dark_top")
+	await d.go(Vector3(-150, 280, 0), 24, 60)
+	await d.wait(0.5)
+	await d.snap("f2_hives")
+	await d.go(Vector3(-60, 240, 200), 40, 60, 5, 28)
+	await d.snap("f2_down")
+	await d.go(Vector3(0, 185, 260), 30, 60, 5, 28)
+	await d.snap("f2_deck")
+	await d.land(Vector3(0, 150, 0))
+	await d.snap("f2_landed")
+	if not await d.until(func() -> bool: return Game.phase == &"harbour", 20):
+		d.note("FLIGHT 2 NOT FINISHED"); return
+	d.let_go()
+	await d.wait(1.0)
+	await d.read_talk("talk2b")
+	await d.wait(1.0)
+	await d.snap("harbour2")
+	await d.click_on("Fly on")
+	await d.wait(1.0)
+	await d.read_talk("talk3a")
+	await d.until(d.flying, 10)
+	d.style = "mouse"
+	shots("f3", 9.0, 30)
+	await d.fight("climb", 400, 0.5, true, [Vector3(40, 0, 1140), Vector3(40, 0, 800), Vector3(360, 0, 1240), Vector3(-280, 0, 1240), Vector3(-280, 0, 760), Vector3(120, 0, 1600)])
+	await d.wait(1.0)
+	await d.read_talk("talk3b")
+	await d.wait(1.0)
+	await d.snap("harbour3")
+	await d.click_on("The lane book")
+	await d.wait(1.0)
+	await d.snap("book")

@@ -8,7 +8,9 @@ const MAP := "res://flights/map.json"
 const STYLE := "res://sky/islands/%s.json"
 const BAKED := "res://sky/baked/%s.res"
 ## Count up when the code of this file, RockShape, RockMesher or SkyKit changes what an island looks like.
-const VERSION := 8
+const VERSION := 9
+## Count up when RockShape, SkyMountain or RockMesher changes: only then is unchanged rock shaped again.
+const ROCK_VERSION := 1
 ## Height of a step in metres.
 const STEP := 0.18
 const LIFE := ["washing", "pennant", "person", "cargo", "bell"]
@@ -20,6 +22,7 @@ var _style: Dictionary
 var _place: Dictionary
 var _kit := SkyKit.new()
 var _alive := true
+var _walks: PackedVector3Array = []
 
 
 # Reading
@@ -83,12 +86,25 @@ static func _list(at: Vector3) -> Array:
 
 # Making
 
-func make(id: String, place: Dictionary, quick := false) -> BakedIsland:
+func make(id: String, place: Dictionary, quick := false, before: BakedIsland = null) -> BakedIsland:
 	_style = style_of(id)
 	_place = local(place)
 	_alive = place.get("state", _style.get("state", "alive")) != "closed"
 	out.key = key(id, place)
-	rock = RockShape.new({"shape": _shape(), "limewash": _style.get("limewash", []), "grass_above": _style.get("grass_above", -4.0)})
+	var plan := {"shape": _shape(), "limewash": _style.get("limewash", []), "grass_above": _style.get("grass_above", -4.0), "spots": _style.get("spots", [])}
+	rock = RockShape.new(plan)
+	out.rock_key = JSON.stringify([ROCK_VERSION, plan, _style.get("cell"), _style.get("triangles"), _place["radius"], _place["depth"], quick], "", true).md5_text()
+	if before != null and before.rock_key == out.rock_key:
+		out.near_rock = before.near_rock
+		out.far_rock = before.far_rock
+		out.land = before.land
+	else:
+		_shape_rock(quick)
+	_place_things()
+	return out
+
+
+func _shape_rock(quick: bool) -> void:
 	var from := Vector3.INF
 	var to := -Vector3.INF
 	for box: AABB in _bounds():
@@ -96,17 +112,32 @@ func make(id: String, place: Dictionary, quick := false) -> BakedIsland:
 		to = to.max(box.end)
 	var wide := maxf(to.x - from.x, to.z - from.z)
 	var cell: float = _style.get("cell", clampf(wide / 105.0, 1.3, 2.7)) * (2.0 if quick else 1.0)
-	out.near_rock = RockMesher.new().build(rock.sdf, rock.tint, from, to, cell)
-	out.far_rock = out.near_rock if quick else RockMesher.new().build(rock.sdf, rock.tint, from, to, cell * 2.2)
+	var light: Array = _style.get("triangles", []) # near and far: cut with sharp edges, then made lighter
+	var mesher := RockMesher.new()
+	mesher.sharp = not light.is_empty() and not quick
+	out.near_rock = mesher.build(rock.sdf, rock.tint, from, to, cell)
+	if mesher.sharp:
+		var full := out.near_rock
+		out.near_rock = RockMesher.lighter(full, light[0])
+		out.far_rock = RockMesher.lighter(full, light[1])
+	else:
+		out.far_rock = out.near_rock if quick else RockMesher.new().build(rock.sdf, rock.tint, from, to, cell * 2.2)
 	out.land = ConcavePolygonShape3D.new()
 	out.land.backface_collision = true
 	out.land.set_faces(out.near_rock.get_faces())
+
+
+func _place_things() -> void:
 	_props(int(_style.get("seed", 1)))
+	if _style.has("masonry"):
+		_masonry(_style["masonry"])
+	for last: Dictionary in _style.get("last", []): # what grows beside walls and paths
+		_kit.r.seed = 5
+		_prop(last)
 	for called: String in out.pieces:
 		out.measures[called] = SkyPieces.measure(called)
 	out.things = _kit.s.mesh() if _kit.s.v.size() > 0 else null
 	out.cloth = _kit.c.mesh() if _kit.c.v.size() > 0 else null
-	return out
 
 
 ## The map's plain shapes as rock, a little inside them, so that a way that is free on the map stays free.
@@ -179,7 +210,8 @@ func piece(called: String, at: Transform3D, steam := true) -> void:
 		for vent: Array in about.get("vents", []):
 			out.vents.append([at * RockShape.v3(vent), float(vent[3]) * size.x, vent[4] if vent.size() > 4 else "chimney"])
 	for part: Dictionary in about.get("parts", []):
-		piece(part["what"], at * _kit.at(RockShape.v3(part["at"]), part.get("yaw", 0.0), part.get("size", 1.0)), steam)
+		var on := _kit.at(RockShape.v3(part["at"]), part.get("yaw", 0.0), part.get("size", 1.0))
+		piece(part["what"], at * (on * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO) if part.get("lay", false) else on), steam)
 
 
 ## Doorstep's honey hoist: a cable with a box car from the foot of the first hill to its hives. Rows of houses
@@ -195,7 +227,7 @@ func _hoist(p: Dictionary) -> void:
 	_thing("hoist_house", foot, PI * 0.5 - angle, {})
 	piece("hoist_head", _kit.at(head, PI * 0.5 - angle))
 	var side := Vector3(-way.z, 0.0, way.x)
-	var from := foot + Vector3(0.0, 13.0, 0.0)
+	var from := foot - way * 9.25 + Vector3(0.0, 8.45, 0.0)
 	var to := head + Vector3(0.0, 7.0, 0.0)
 	for i in 21:
 		var on := from.lerp(to, i / 20.0)
@@ -207,10 +239,7 @@ func _hoist(p: Dictionary) -> void:
 			_kit.beam(on - side * 2.6, on + side * 2.6, 0.5, SkyKit.WOOD)
 	for q: float in [-1.4, 1.4]:
 		_kit.beam(from + side * q, to + side * q, 0.3, Color(0.25, 0.2, 0.2))
-	var car := _kit.at(from.lerp(to, float(p["car"])) + side * 1.4, PI * 0.5 - angle)
-	_kit.beam(car.origin, car * Vector3(0.0, -2.2, 0.0), 0.3, SkyKit.BRASS)
-	_kit.box(car * _kit.at(Vector3(0.0, -7.0, 0.0)), Vector3(5.2, 4.6, 5.2), Color.html("#c3a668"))
-	_kit.box(car * _kit.at(Vector3(0.0, -2.5, 0.0)), Vector3(5.8, 0.5, 5.8), SkyKit.COPPER)
+	piece("hoist_car", _kit.at(from.lerp(to, float(p["car"])) + side * 1.4, PI * 0.5 - angle))
 	# Its steam comes from the harbour's spring through one long pipe, which is green: nobody scrapes it any more.
 	var a := Vector2(p["pipe"][0], p["pipe"][1])
 	var b := Vector2(foot.x, foot.z) + Vector2(side.x, side.z) * -7.0
@@ -224,7 +253,7 @@ func _hoist(p: Dictionary) -> void:
 		var out_way := Vector3(on.x, 0.0, on.y).normalized() * 3.0
 		_kit.steps_at.append(at + out_way)
 		_kit.steps_at.append(at - out_way)
-	line.append(foot + Vector3(0.0, 3.0, 0.0))
+	line.append(foot - side * 7.2 + Vector3(0.0, 1.5, 0.0))
 	_kit.pipe(line, 0.38, SkyKit.GREEN_COPPER)
 
 
@@ -244,12 +273,12 @@ func _belt(p: Dictionary) -> void:
 	var row := _kit.at(start, yaw)
 	for i in count:
 		var x := (i + 1.6) * from.distance_to(to) / count
-		piece("potter_wheel", row * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(x, 1.5, 0.0)))
-		_kit.rod(row * Vector3(x, -4.0, 0.0), row * Vector3(x, 1.4, 0.0), 0.6, 0.5, SkyKit.STONE, 7)
+		piece("potter_wheel", row * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(x, 0.6, 0.0)))
+		_kit.rod(row * Vector3(x, -4.0, 0.0), row * Vector3(x, 0.5, 0.0), 0.6, 0.5, SkyKit.STONE, 7)
 		piece("pots", row * _kit.at(Vector3(x, 0.0, 4.4)))
 	var end := (count + 0.6) * from.distance_to(to) / count
-	for z: float in [-1.6, 1.6]: # the belt runs along both sides of every wheel
-		_kit.beam(row * Vector3(0.0, 1.5, z), row * Vector3(end + 1.5, 1.5, z), 0.4, Color(0.36, 0.2, 0.13))
+	for z: float in [-1.4, 1.4]: # the belt runs along both sides of every wheel
+		_kit.beam(row * Vector3(1.6, 0.6, z), row * Vector3(end + 1.5, 0.6, z), 0.4, Color(0.36, 0.2, 0.13))
 
 
 func _props(seed_number: int) -> void:
@@ -299,6 +328,26 @@ func _prop(p: Dictionary) -> void:
 					_kit.creeper(edge + away * 0.5, away, _span(p["size"], 8.0), _colour(p.get("colour"), Color(0.3, 0.42, 0.22)))
 		"rim":
 			_rim(p)
+		"path":
+			_path(p["through"].map(func(on: Array) -> Vector2: return RockShape.v2(on)), p.get("wide", 2.2), 6.0)
+		"cistern":
+			_cistern(_spot(p), p["size"])
+		"spring": # the vent in its cleft
+			var at := _spot(p)
+			_kit.houses.append(at)
+			if _alive:
+				out.vents.append([at, float(p["size"]), "pipe"])
+		"roots":
+			for i in int(p["count"]):
+				_root(_kit.r.randf() * TAU, _kit.r.randf_range(p["y"][0], p["y"][1]), _span(p["size"], 6.0))
+		"lip":
+			_lip(p)
+		"tufts": # they grow where nobody walks and no goat reaches: beside paths and walls
+			for i in range(0, _walks.size(), int(p.get("every", 3))):
+				var from := _walks[i] + Vector3(_kit.r.randf_range(-2.4, 2.4), 0.0, _kit.r.randf_range(-2.4, 2.4))
+				var y := rock.ground(from.x, from.z, from.y + 1.5)
+				if absf(y - from.y) < 0.5:
+					_kit.tuft(Vector3(from.x, y - 0.05, from.z), _span(p["size"], 0.9), _colour(p.get("colour"), Color(0.5, 0.57, 0.31)))
 		"bell":
 			var at := _kit.at(_spot(p), p.get("yaw", 0.0))
 			_bell_frame(at, p["size"], true)
@@ -357,7 +406,7 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 		"goat":
 			_kit.goat(at - Vector3(0, 0.1, 0), yaw, size)
 		"pennant":
-			_kit.pennant(at, size, size * 0.95, _colour(p.get("colour"), Color(0.9, 0.7, 0.2)), Color.html("#f8efd9"))
+			piece("wind_flag", _kit.at(at, -0.245, size / 13.0))
 		"person":
 			_kit.person(at, yaw, _colour(p.get("colour"), Color(0.3, 0.4, 0.5)), p.get("wave", false))
 		_:
@@ -369,8 +418,7 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 func _rows(p: Dictionary) -> void:
 	var hill := rock.prims_of("hill")[int(p.get("hill", 0))]
 	for level: float in p["levels"]:
-		var y := hill.lv[int(level)]
-		var radius := hill.smooth_r(y)
+		var radius := hill.smooth_r(hill.lv[int(level)])
 		var angle: float = p["from_angle"]
 		var run := 0
 		var gap := 0
@@ -384,27 +432,49 @@ func _rows(p: Dictionary) -> void:
 				run = 0
 				gap = _kit.r.randi_range(1, int(p.get("holes", 5)))
 			var at := _on_ledge(hill, int(level), angle, p.get("in", 0.5))
-			if absf(at.y - y - hill.at.y) > 3.5 or _kit.near_house(at, p.get("clear", 6.2)) or _kit.near_step(at, p.get("from_steps", 3.4)) or (p["what"] == "house" and _in_lane(at)):
+			if hill.cliffs and p["what"] == "house" and level > 0.0: # its back stands against the rock, its front clear of the edge
+				var room := hill.reach(angle, hill.floor_at(int(level), angle)) - _wall_at(hill, int(level), angle)
+				if is_nan(room) or room < 7.4:
+					continue
+				var o := hill.axis(at.y)
+				var out_by := _wall_at(hill, int(level), angle) + 3.9
+				at = Vector3(o.x + cos(angle) * out_by, at.y, o.y + sin(angle) * out_by)
+				at.y = rock.ground(at.x, at.z, at.y + 3.0)
+			if absf(at.y - hill.floor_at(int(level), angle) - hill.at.y) > (1.0 if hill.cliffs else 3.5) or is_nan(at.y) or (hill.cliffs and hill.cliffs.bare(angle) > 0.0) or _kit.near_house(at, p.get("clear", 6.2)) or _kit.near_step(at, p.get("from_steps", 3.4)) or (p["what"] == "house" and _in_lane(at)):
 				continue
 			_thing(p["what"], at, -angle + PI / 2.0, p)
 
 
 func _scatter(p: Dictionary) -> void:
 	var made := 0
-	for i in int(p["count"]) * 14:
+	var left := 0
+	var tries := 0
+	var last := Vector3.ZERO
+	for i in int(p["count"]) * (60 if p.has("group") else 14):
 		if made >= p["count"]:
 			break
 		var x := _kit.r.randf_range(p["x"][0], p["x"][1])
 		var z := _kit.r.randf_range(p["z"][0], p["z"][1])
+		if left > 0 and tries < 40: # neighbours build close together
+			tries += 1
+			x = last.x + _kit.r.randf_range(-15.0, 15.0)
+			z = last.z + _kit.r.randf_range(-15.0, 15.0)
+			if x < p["x"][0] or x > p["x"][1] or z < p["z"][0] or z > p["z"][1]:
+				continue
+		elif left > 0:
+			left = 0
 		var y := rock.ground(x, z, p["y"][1] + 4.0)
 		var at := Vector3(x, y, z)
-		if y < p["y"][0] or y > p["y"][1] or _kit.near_house(at, p.get("clear", 5.0)) or _kit.near_step(at, 4.0) or _near_deck(at, 6.0) or (p["what"] == "house" and _in_lane(at)):
+		if y < p["y"][0] or y > p["y"][1] or _kit.near_house(at, p.get("apart", 30.0) if p.has("group") and left == 0 and made > 0 else p.get("clear", 5.0)) or _kit.near_step(at, 4.0) or _near_deck(at, 6.0) or (p["what"] == "house" and _in_lane(at)):
 			continue
 		var slope := absf(rock.ground(x + 1.5, z, y + 4.0) - y) + absf(rock.ground(x, z + 1.5, y + 4.0) - y)
 		if slope > p.get("slope", 2.0):
 			continue
 		_thing(p["what"], at, p.get("yaw", _kit.r.randf_range(-0.4, 0.4) if p["what"] == "house" else _kit.r.randf() * TAU), p)
 		made += 1
+		tries = 0
+		last = at
+		left = left - 1 if left > 0 else int(p.get("group", 1)) - 1
 
 
 ## Knee-high limewashed stones: the pale line that shows where an island ends.
@@ -430,6 +500,8 @@ func _deck(deck: Dictionary, bell: Dictionary) -> void:
 	var x := _kit.at(at, yaw if land_on_left else yaw + PI)
 	x = x * Transform3D(Basis.from_scale(Vector3(size.x / 30.0, 1.0, size.z / 60.0)), Vector3.ZERO)
 	built("deck", x)
+	for z: float in [-30.0, -10.2, 10.2, 30.0]:
+		built("deck_lantern", x.orthonormalized() * _kit.at(Vector3(-0.51 * size.x, 0.0, z * size.z / 60.0)))
 	var side := x.orthonormalized()
 	var edge := -size.x * 0.5
 	var ground := func(px: float, pz: float) -> Vector3:
@@ -438,7 +510,7 @@ func _deck(deck: Dictionary, bell: Dictionary) -> void:
 	# The harbour's winch lifts kites and cargo. Its wheel faces those who come in, well beside their way.
 	var near := 1.0 if land_on_left else -1.0
 	var foot: Vector3 = ground.call(edge - 17.0 - (0.0 if land_on_left else 6.0), 25.0 * near)
-	piece("harbour_winch", _kit.at(Vector3(foot.x, minf(foot.y, at.y - 1.0), foot.z), yaw))
+	piece(_style.get("winch", "harbour_winch"), _kit.at(Vector3(foot.x, minf(foot.y, at.y - 1.0), foot.z), yaw))
 	if bell.is_empty():
 		_bell_frame(_kit.at(ground.call(edge - 13.0, -15.0), side.basis.get_euler().y + 0.25), 11.0, _alive)
 	else:
@@ -457,13 +529,44 @@ func _deck(deck: Dictionary, bell: Dictionary) -> void:
 func _bell_frame(at: Transform3D, high: float, bell: bool) -> void:
 	built("bell_frame", at.scaled_local(Vector3.ONE * high / 10.0))
 	if bell:
-		built("bell", (at * _kit.at(Vector3(0.0, high * 0.96, 0.0))).scaled_local(Vector3.ONE * high * 0.1))
+		piece("bell", (at * _kit.at(Vector3(0.0, high * 0.96, 0.0))).scaled_local(Vector3.ONE * high * 0.1))
 
 
 ## A zigzag stair with exactly p.count steps up the first hill.
 func _steps(p: Dictionary) -> void:
 	var hill := rock.prim("hill")
-	_stair(p, 0.0, func(y: float) -> Vector2: return hill.axis(y), func(_turn: float, y: float) -> float: return hill.smooth_r(y))
+	if hill.cliffs:
+		_cut_steps(hill, int(p["count"]))
+		return
+	_stair(p, 0.0, func(y: float) -> Vector2: return hill.axis(y), func(turn: float, y: float) -> float: return hill.reach(turn, y))
+
+
+## The same number of steps in flights that lie in their own cuts in the rock, from terrace to terrace. Paths join them.
+func _cut_steps(hill: RockShape.Prim, total: int) -> void:
+	var climb := 0.0
+	for flight: Array in hill.cliffs.flights:
+		var rise := hill.cliffs.rise(hill.lv, flight)
+		climb += rise.y - rise.x
+	var done := 0
+	var sum := 0.0
+	for flight: Array in hill.cliffs.flights:
+		var rise := hill.cliffs.rise(hill.lv, flight)
+		sum += rise.y - rise.x
+		var count := roundi(total * sum / climb) - done
+		done += count
+		var way := signf(angle_difference(flight[1], flight[2]))
+		for i in count:
+			var share := (i + 0.5) / count
+			var angle: float = lerpf(flight[1], flight[1] + angle_difference(flight[1], flight[2]), share)
+			var y := lerpf(rise.x, rise.y, (i + 1.0) / count)
+			var o := hill.axis(y)
+			var radius := hill.reach(angle, rise.y) - 0.7
+			var at := Vector3(o.x + cos(angle) * radius, y, o.y + sin(angle) * radius)
+			var tread := _kit.at(at, -angle + PI / 2.0).scaled_local(Vector3(radius * absf(angle_difference(flight[1], flight[2])) / count * 1.06 / 0.5, 1.0, 1.0))
+			tread.basis.x.y = way * maxf((rise.y - rise.x) / count - STEP, 0.0) / 0.5 * -1.0
+			built("stair_step", tread)
+			if i % 4 == 0 or i == count - 1:
+				_kit.steps_at.append(at)
 
 
 ## A stair cut into the cliff, from a street below the island up to its rim.
@@ -495,7 +598,7 @@ func _stair(p: Dictionary, from: float, middle: Callable, radius_at: Callable) -
 			var turn := angle + side * wide * (i + 0.5) / count
 			var middle_at: Vector2 = middle.call(y)
 			var bare: float = radius_at.call(turn, y)
-			var at := Vector3(middle_at.x + cos(turn) * (bare + 2.2), y, middle_at.y + sin(turn) * (bare + 2.2))
+			var at := Vector3(middle_at.x + cos(turn) * (bare + 0.9), y, middle_at.y + sin(turn) * (bare + 0.9))
 			var tread := _kit.at(at, -turn + PI / 2.0).scaled_local(Vector3(bare * wide / count * 1.06 / 0.5, 1.0, 1.0))
 			tread.basis.x.y = -side * maxf(rise - STEP, 0.0) / 0.5
 			built("stair_step", tread)
@@ -506,8 +609,8 @@ func _stair(p: Dictionary, from: float, middle: Callable, radius_at: Callable) -
 		var o: Vector2 = middle.call(y)
 		var r: float = radius_at.call(angle, y) + 0.6
 		var landing := _kit.at(Vector3(o.x + cos(angle) * r, y - 8.0, o.y + sin(angle) * r), -angle + PI / 2.0)
-		_kit.box(landing, Vector3(6.4, 7.8, 7.4), stone)
-		_kit.box(landing * _kit.at(Vector3(0.0, 7.75, 0.0)), Vector3(6.8, 0.35, 7.8), stone.lightened(0.18))
+		_kit.box(landing, Vector3(1.3, 7.8, 1.4), stone, 2.5) # it sits on the rock like a corbel
+		_kit.box(landing * _kit.at(Vector3(0.0, 7.75, 0.0)), Vector3(3.6, 0.35, 3.9), stone.lightened(0.18))
 
 
 ## Bells of falling size on a beam, for a tune.
@@ -537,6 +640,192 @@ func _racks(p: Dictionary) -> void:
 			_kit.c.quad(Vector3(x, high - 1.0, z - 8.0), Vector3(x, high - 1.0, z + 9.0), Vector3(x + 2.5, low, z + 8.0), Vector3(x + 2.0, low + (0.0 if _alive else 5.0), z - 8.0), _colour(p["colours"], Color.RED))
 
 
+## Dry-stone walls hold up a terrace wherever something stands on it, and rubble lies under the bare cliffs.
+func _masonry(p: Dictionary) -> void:
+	var hill := rock.prim("hill")
+	_kit.r.seed = 77
+	var stones: Array = p["stones"].map(func(one: String) -> Color: return Color.html(one))
+	var stands: Array[Vector3] = []
+	for called: String in out.pieces:
+		if called.begins_with("house") or called == "hive":
+			for at: Transform3D in out.pieces[called]:
+				stands.append(at.origin)
+	for level in range(1, hill.lv.size()):
+		var count := int(TAU * hill.smooth_r(hill.lv[level]) / 2.3)
+		var line: Array[Vector3] = []
+		for i in count + 1:
+			var angle := TAU * i / count
+			var way := Vector2.from_angle(angle)
+			var y := hill.floor_at(level, angle)
+			if is_nan(y) or hill.cliffs.bare(angle) > 0.0:
+				line.append(Vector3.INF)
+				continue
+			var o := hill.axis(y)
+			var radius := hill.reach(angle, y)
+			var r := radius + 5.0
+			while r > radius - 7.0 and rock.sdf(Vector3(o.x + way.x * r, y - 0.7, o.y + way.y * r)) > 0.0:
+				r -= 0.25
+			var at := Vector3(o.x + way.x * (r + 0.25), y, o.y + way.y * (r + 0.25))
+			var wanted := r > radius - 5.0 and not _kit.near_step(at, 0.0) and stands.any(func(one: Vector3) -> bool: return absf(one.y - y) < 2.5 and Vector2(one.x - at.x, one.z - at.z).length() < 11.0)
+			line.append(at if wanted else Vector3.INF)
+		var way: Array[Vector3] = []
+		for i in count + 1: # people walk between the wall and the doors
+			if line[i] != Vector3.INF and i < count:
+				var inwards := Vector3(hill.at.x, 0.0, hill.at.z) - Vector3(line[i].x, 0.0, line[i].z)
+				var on := line[i] + inwards.normalized() * 1.7
+				way.append(Vector3(on.x, rock.ground(on.x, on.z, line[i].y + 1.0), on.z))
+			else:
+				if way.size() > 2:
+					_walk(way, 1.5)
+				way = []
+		for i in count:
+			var a := line[i]
+			var b := line[i + 1]
+			if a == Vector3.INF or b == Vector3.INF or a.distance_to(b) > 4.0 or absf(a.y - b.y) > 0.5:
+				continue
+			for course in 3:
+				_wall_stone(a, b, a.y - 2.3 + course * 1.0, 1.0, 0.5 if course % 2 == 1 else 0.0, stones)
+	for i in int(p.get("rubble", 0)):
+		var angle := _kit.r.randf_range(p["from"], p["to"])
+		var foot: float = p["feet"][_kit.r.randi() % p["feet"].size()]
+		var o := hill.axis(foot)
+		var way := Vector2.from_angle(angle)
+		var r := hill.reach(angle, foot) + 4.0
+		while r > 6.0 and rock.sdf(Vector3(o.x + way.x * r, foot + 5.0, o.y + way.y * r)) > 0.0:
+			r -= 0.5
+		r += _kit.r.randf_range(1.0, 9.0)
+		var x := o.x + way.x * r
+		var z := o.y + way.y * r
+		var y := rock.ground(x, z, foot + 9.0)
+		var size := _kit.r.randf_range(0.9, 1.7) * (2.0 if _kit.r.randf() < 0.2 else 1.0)
+		if y < foot - 2.0 or _kit.near_step(Vector3(x, y, z), 3.0) or _kit.near_house(Vector3(x, y, z), 7.0):
+			continue
+		var turn := Basis.from_euler(Vector3(_kit.r.randf_range(-0.35, 0.35), _kit.r.randf() * TAU, _kit.r.randf_range(-0.35, 0.35)))
+		_kit.box(Transform3D(turn, Vector3(x, y - size * 0.35, z)), Vector3(size * 1.5, size, size * 1.1), stones[_kit.r.randi() % stones.size()], 0.8, size * 0.1)
+
+
+## One stone's width of a course, front and top only. Every second course is cut in the middle, as a mason does.
+func _wall_stone(a: Vector3, b: Vector3, y: float, high: float, shift: float, stones: Array) -> void:
+	var out_way := Vector3(b.z - a.z, 0.0, a.x - b.x).normalized()
+	if out_way.dot(a - Vector3(_place["hills"][0]["at"][0], a.y, 0.0)) < 0.0:
+		out_way = -out_way
+	for part: Vector2 in ([Vector2(0.0, 1.0)] if shift == 0.0 else [Vector2(0.0, 0.5), Vector2(0.5, 1.0)]):
+		var forth := out_way * _kit.r.randf_range(0.2, 0.5)
+		var p := a.lerp(b, part.x + 0.02) + forth
+		var q := a.lerp(b, part.y - 0.02) + forth
+		p.y = y
+		q.y = y
+		var up := Vector3.UP * (high * _kit.r.randf_range(0.88, 0.96))
+		var back := -out_way * 1.1
+		var colour: Color = stones[_kit.r.randi() % stones.size()]
+		_kit.s.quad(p, q, q + up, p + up, colour)
+		_kit.s.quad(p + up, q + up, q + up + back, p + up + back, colour.lightened(0.12))
+
+
+## A worn way: trodden earth with a ragged edge and a flat stone here and there. Things keep clear of it.
+func _path(through: Array, wide: float, from: float) -> void:
+	var line: Array[Vector3] = []
+	for i in through.size() - 1:
+		var a: Vector2 = through[i]
+		var b: Vector2 = through[i + 1]
+		var count := maxi(int(a.distance_to(b) / 2.0), 1)
+		for k in count + (1 if i == through.size() - 2 else 0):
+			var on := a.lerp(b, float(k) / count)
+			line.append(Vector3(on.x, rock.ground(on.x, on.y, from), on.y))
+	_walk(line, wide)
+
+
+func _walk(line: Array[Vector3], wide: float) -> void:
+	var earth := Color.html(_style.get("masonry", {}).get("earth", "#cbb38a"))
+	var left: Array[Vector3] = []
+	var right: Array[Vector3] = []
+	for i in line.size():
+		var way := line[mini(i + 1, line.size() - 1)] - line[maxi(i - 1, 0)]
+		var side := Vector3(-way.z, 0.0, way.x).normalized() * wide * 0.5
+		left.append(line[i] - side * _kit.r.randf_range(0.75, 1.2) + Vector3.UP * 0.09)
+		right.append(line[i] + side * _kit.r.randf_range(0.75, 1.2) + Vector3.UP * 0.09)
+		_walks.append(line[i])
+		if i % 2 == 0:
+			_kit.steps_at.append(line[i])
+	for i in line.size() - 1:
+		if absf(line[i].y - line[i + 1].y) > 1.2:
+			continue
+		_kit.s.quad(right[i], right[i + 1], left[i + 1], left[i], earth)
+		if _kit.r.randf() < 0.45:
+			var at := line[i].lerp(line[i + 1], 0.5) + Vector3(_kit.r.randf_range(-0.4, 0.4), -0.1, _kit.r.randf_range(-0.4, 0.4))
+			_kit.box(_kit.at(at, _kit.r.randf() * TAU), Vector3(_kit.r.randf_range(0.7, 1.3), 0.24, _kit.r.randf_range(0.6, 0.9)), SkyKit.STONE.lightened(0.25), 0.85, 0.08)
+
+
+## A round stone tank at a gully's foot: what rain leaves behind.
+func _cistern(at: Vector3, size: float) -> void:
+	_kit.houses.append(at)
+	for i in 14:
+		var angle := TAU * i / 14.0
+		var on := at + Vector3(cos(angle), 0.0, sin(angle)) * size
+		_kit.box(_kit.at(on + Vector3.DOWN, -angle + PI / 2.0), Vector3(TAU * size / 14.0 * 0.96, 2.3, 0.8), _kit.vary(SkyKit.STONE.lightened(0.12), 0.1), 0.94)
+	for i in 14:
+		var a := TAU * i / 14.0
+		var b := TAU * (i + 1) / 14.0
+		_kit.s.tri(at + Vector3(0.0, 0.9, 0.0), at + Vector3(cos(a) * size, 0.9, sin(a) * size), at + Vector3(cos(b) * size, 0.9, sin(b) * size), Color.html("#7fb0b4"))
+	out.solids.append([_kit.at(at + Vector3.UP * 0.3), Vector3(size * 1.8, 2.0, size * 1.8)])
+
+
+## Heather and trees reach through the soil and hang out below the rim.
+func _root(angle: float, y: float, long: float) -> void:
+	var away := Vector3(cos(angle), 0.0, sin(angle))
+	var side := Vector3(-away.z, 0.0, away.x)
+	var at := rock.edge(angle, y, _reach()) - away * 0.8
+	if Vector2(at.x, at.z).length() < 8.0:
+		return
+	var bark := Color.html("#6f5642")
+	for branch in 3:
+		var from := at
+		var thick := 0.3 - branch * 0.07
+		for i in 3:
+			var to := from + (away * (0.9 - i * 0.6) + Vector3.DOWN * (0.5 + i * 0.35) + side * _kit.r.randf_range(-0.6, 0.6) + side * (branch - 1) * 0.5) * long * 0.28
+			_kit.rod(from, to, thick, thick * 0.62, bark, 4)
+			from = to
+			thick *= 0.62
+
+
+## Turf that hangs over the rim in ragged blades.
+func _lip(p: Dictionary) -> void:
+	var grass := Color.html(_style["colours"]["grass_a"])
+	var angle := 0.0
+	var low := 0.3
+	while angle < TAU:
+		var a := rock.edge(angle, -1.6, _reach())
+		var step := 1.7 / maxf(Vector2(a.x, a.z).length(), 10.0)
+		var b := rock.edge(angle + step, -1.6, _reach())
+		var away := Vector3(cos(angle), 0.0, sin(angle))
+		angle += step
+		if a.distance_to(b) > 3.5 or _near_deck(a, 1.0) or _kit.near_step(a, 1.0):
+			continue
+		var back_a := a - away * 2.2
+		var back_b := b - away * 2.2
+		back_a.y = rock.ground(back_a.x, back_a.z, 3.0) + 0.06
+		back_b.y = rock.ground(back_b.x, back_b.z, 3.0) + 0.06
+		if minf(back_a.y, back_b.y) < -3.0:
+			continue
+		var out_a := a + away * 0.7
+		var out_b := b + away * 0.7
+		out_a.y = back_a.y - 0.45
+		out_b.y = back_b.y - 0.45
+		var from := _kit.s.n.size()
+		_kit.s.quad(back_b, back_a, out_a, out_b, grass)
+		var hem := _kit.r.randf_range(0.15, 0.5) # an uneven hem, and a few long tongues over it
+		var low_a := out_a + Vector3.DOWN * low
+		low = hem
+		var low_b := out_b + Vector3.DOWN * hem
+		_kit.s.quad(out_b, out_a, low_a, low_b, grass.darkened(0.06))
+		var cut := _kit.r.randf_range(0.3, 0.7)
+		var long := _kit.r.randf_range(p["size"][0], p["size"][1]) * (1.0 if _kit.r.randf() < 0.35 else 0.4)
+		_kit.s.tri(low_a.lerp(low_b, cut), low_a, low_a.lerp(low_b, cut * 0.4) + Vector3.DOWN * long, grass.darkened(0.06))
+		_kit.s.tri(low_b, low_a.lerp(low_b, cut), low_a.lerp(low_b, 0.5 + cut * 0.4) + Vector3.DOWN * long * _kit.r.randf_range(0.3, 0.9), grass.darkened(0.06))
+		for i in range(from, _kit.s.n.size()): # it takes the light of the turf above
+			_kit.s.n[i] = Vector3.UP
+
+
 # Small help
 
 func _reach() -> float:
@@ -560,16 +849,34 @@ func _in_lane(at: Vector3) -> bool:
 		var out: float = absf(off.z) - deck["length"] * 0.5
 		if absf(off.x) < 24.0 and out < (190.0 if off.z > 0.0 else 100.0) and off.y + 16.0 > maxf(out, 0.0) * 0.12:
 			return true
+	for view: Array in _style.get("views", []): # what the approach must see: [from x, z, to x, z, half width]
+		var on := Vector2(at.x, at.z)
+		if Geometry2D.get_closest_point_to_segment(on, Vector2(view[0], view[1]), Vector2(view[2], view[3])).distance_to(on) < view[4]:
+			return true
 	return false
 
 
 func _on_ledge(hill: RockShape.Prim, level: int, angle: float, share: float) -> Vector3:
-	var y := hill.lv[level]
-	var next := hill.lv[level + 1] if level + 1 < hill.lv.size() else hill.h
+	var y := hill.floor_at(level, angle)
+	if is_nan(y):
+		return Vector3(0.0, NAN, 0.0)
+	var next := hill.h
+	for i in range(hill.lv.size() - 1, level, -1):
+		if not is_nan(hill.floor_at(i, angle)):
+			next = hill.floor_at(i, angle)
 	var o := hill.axis(y)
-	var r := lerpf(hill.smooth_r(y), hill.smooth_r(next), share)
+	var r := lerpf(hill.reach(angle, y), hill.reach(angle, next), share)
 	var at := Vector2(o.x + cos(angle) * r, o.y + sin(angle) * r)
 	return Vector3(at.x, rock.ground(at.x, at.y, y + hill.at.y + 5.0), at.y)
+
+
+## How far out the rock above a terrace begins.
+func _wall_at(hill: RockShape.Prim, level: int, angle: float) -> float:
+	for i in range(level + 1, hill.lv.size()):
+		var high := hill.floor_at(i, angle)
+		if not is_nan(high):
+			return hill.reach(angle, high)
+	return hill.r1
 
 
 ## [x, z] stands on the rock, [x, y, z] is exact.

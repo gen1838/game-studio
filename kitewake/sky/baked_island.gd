@@ -3,6 +3,8 @@ extends Resource
 ## One finished island as sky/make/bake.mjs saved it in sky/baked/. Its middle is at zero.
 
 ## What it was made from. If the map or the style has changed since, IslandMaker.key() differs.
+## What its rock was shaped from: while this stays the same, only the things on it are placed anew.
+@export var rock_key := ""
 @export var key := ""
 @export var near_rock: ArrayMesh
 @export var far_rock: ArrayMesh

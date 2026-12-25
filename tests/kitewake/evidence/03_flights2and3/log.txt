@@ -1,0 +1,216 @@
+   0.02 BUILD kite-a885a62bd590 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Choose a flight   <@Button@21>
+   0.05 TEXT+ Settings   <@Button@22>
+   0.05 TEXT+ Leave the game   <@Button@23>
+   0.05 TEXT+ Choose   <@Label@25>
+   1.02 PICTURE title_with_save  wall 2 s
+   1.12 EVENT phase_changed title harbour
+   1.15 TEXT+ Harbour   <@Control@83>
+   1.15 TEXT+ Next   <@Label@85>
+   1.15 TEXT+ Pasco's Stairs   <@Control@86>
+   1.15 TEXT+ Carry the honey boxes up to the top hives.   <@Label@87>
+   1.15 TEXT+ The lane book   <@Button@90>
+   1.15 TEXT+ Title screen   <@Button@94>
+   1.15 TEXT- Leave the game
+   1.15 TEXT- Choose
+   2.40 TEXT+ Skip the talk   <@Button@98>
+   2.40 TEXT+ Back   <@Button@99>
+   2.40 TEXT- Harbour
+   2.40 TEXT- Pasco's Stairs
+   2.40 TEXT- Carry the honey boxes up to the top hives.
+   2.40 TEXT- Fly on
+   2.40 TEXT- The lane book
+   2.40 TEXT- Choose a flight
+   2.40 TEXT- Practise flying
+   2.40 TEXT- Settings
+   2.40 TEXT- Title screen
+   2.40 TALK pasco: The hoist's still cold, love. Before you save us all, would you run these boxes up to the top hives?
+   5.95 PICTURE talk2a_00  wall 4 s
+   6.10 TALK tam: That's two hundred and twelve steps.
+   8.70 PICTURE talk2a_01  wall 4 s
+   8.90 TALK pasco: I know how many it is.
+  11.45 PICTURE talk2a_02  wall 5 s
+  11.60 TALK tam: You do this every day?
+  14.20 PICTURE talk2a_03  wall 5 s
+  14.40 TALK pasco: Twice. Three times if I forget my hat.
+  16.95 PICTURE talk2a_04  wall 6 s
+  17.10 TALK pasco: Don't haul the kite up. Find where the air's going up already, and sit in it.
+  19.70 PICTURE talk2a_05  wall 7 s
+  19.80 EVENT kite_added player
+  19.80 EVENT phase_changed harbour flying
+  19.80 EVENT flight_started pascos_stairs 1
+  19.80 EVENT goal_changed a1_f2_goal
+  19.82 WARN Kite tam: part pilot is missing (res://look/kite_model.gd:111 setup)
+  19.85 TEXT+ Reach the top hives   <@Control@11>
+  19.85 TEXT- Skip the talk
+  19.85 TEXT- Back
+  19.85 TEXT- Next
+  20.00 STATE flying pos=(0,159,-50) v=27.0 hull=100.00 flags=[]
+  20.50 STATE flying pos=(0,159,-64) v=27.0 hull=100.00 flags=[]
+  21.00 STATE flying pos=(0,160,-77) v=27.3 hull=100.00 flags=[]
+  21.30 EVENT line_spoken pasco a1_f2_100
+  21.40 AIR pasco: First one's easy. Look for seeds.
+  21.50 STATE flying pos=(0,160,-91) v=27.5 hull=100.00 flags=[]
+  22.00 STATE flying pos=(0,160,-105) v=27.9 hull=100.00 flags=[]
+  22.50 STATE flying pos=(0,160,-119) v=28.2 hull=100.00 flags=[]
+  22.95 PICTURE f2_start  wall 18 s
+  23.00 STATE flying pos=(-0,160,-133) v=28.5 hull=100.00 flags=[]
+  23.50 STATE flying pos=(-2,160,-147) v=28.4 hull=100.00 flags=[]
+  24.00 STATE flying pos=(-5,160,-161) v=28.4 hull=100.00 flags=[]
+  24.50 STATE flying pos=(-5,160,-175) v=28.7 hull=100.00 flags=[]
+  24.70 AIR (gone)
+  25.00 STATE flying pos=(-5,160,-190) v=28.9 hull=100.00 flags=[]
+  25.50 STATE flying pos=(-2,160,-204) v=28.9 hull=100.00 flags=[]
+  25.85 TEXT- Reach the top hives
+  26.00 STATE flying pos=(3,160,-217) v=28.9 hull=100.00 flags=[]
+  26.30 EVENT goal_changed a1_f2_hint
+  26.35 TEXT+ Warm air lifts you. Stay inside it.   <@Control@11>
+  26.50 STATE flying pos=(11,162,-229) v=28.8 hull=100.00 flags=[]
+  27.00 STATE flying pos=(20,166,-241) v=29.1 hull=100.00 flags=[]
+  27.50 STATE flying pos=(29,170,-252) v=29.4 hull=100.00 flags=[]
+  27.70 EVENT gate_passed player 0
+  27.70 EVENT line_spoken pasco a1_f2_130
+  27.80 AIR pasco: Whose washing is blowing upwards?
+  27.97 PICTURE f2_first_top  wall 23 s
+  28.00 STATE flying pos=(40,174,-262) v=28.5 hull=100.00 flags=[]
+  28.50 STATE flying pos=(53,178,-266) v=28.2 hull=100.00 flags=[]
+  29.00 STATE flying pos=(64,180,-274) v=26.8 hull=100.00 flags=[]
+  29.50 STATE flying pos=(68,181,-286) v=25.2 hull=100.00 flags=[]
+  30.00 STATE flying pos=(65,181,-298) v=23.7 hull=100.00 flags=[]
+  30.50 STATE flying pos=(57,181,-306) v=22.3 hull=100.00 flags=[]
+  31.00 STATE flying pos=(47,181,-309) v=21.1 hull=100.00 flags=[]
+  31.10 AIR (gone)
+  31.50 STATE flying pos=(37,180,-309) v=21.9 hull=100.00 flags=[]
+  32.00 STATE flying pos=(25,179,-309) v=22.9 hull=100.00 flags=[]
+  32.35 TEXT- Warm air lifts you. Stay inside it.
+  32.50 STATE flying pos=(14,179,-309) v=23.7 hull=100.00 flags=[]
+  33.00 STATE flying pos=(2,178,-309) v=24.3 hull=100.00 flags=[]
+  33.50 STATE flying pos=(-11,178,-309) v=24.9 hull=100.00 flags=[]
+  34.00 STATE flying pos=(-23,178,-309) v=25.4 hull=100.00 flags=[]
+  34.50 STATE flying pos=(-36,178,-310) v=25.9 hull=100.00 flags=[]
+  35.00 STATE flying pos=(-49,178,-311) v=26.3 hull=100.00 flags=[]
+  35.50 STATE flying pos=(-62,178,-313) v=26.8 hull=100.00 flags=[]
+  36.00 STATE flying pos=(-76,178,-314) v=27.2 hull=100.00 flags=[]
+  36.50 STATE flying pos=(-89,178,-315) v=27.6 hull=100.00 flags=[]
+  37.00 STATE flying pos=(-103,178,-317) v=27.9 hull=100.00 flags=[]
+  37.22 EVENT line_spoken tam a1_f2_140
+  37.30 AIR tam: Those are your drawers, Pasco.
+  37.50 STATE flying pos=(-117,179,-318) v=28.2 hull=100.00 flags=[]
+  37.52 PICTURE f2_washing  wall 29 s
+  38.00 STATE flying pos=(-131,181,-320) v=28.1 hull=100.00 flags=[]
+  38.50 STATE flying pos=(-144,184,-316) v=26.6 hull=100.00 flags=[]
+  39.00 STATE flying pos=(-152,186,-306) v=25.9 hull=100.00 flags=[]
+  39.50 STATE flying pos=(-161,189,-298) v=24.9 hull=100.00 flags=[]
+  40.00 STATE flying pos=(-173,191,-295) v=23.5 hull=100.00 flags=[]
+  40.40 AIR (gone)
+  40.50 STATE flying pos=(-184,194,-298) v=22.1 hull=100.00 flags=[]
+  40.58 EVENT line_spoken pasco a1_f2_150
+  40.70 AIR pasco: Aren't they doing well.
+  41.00 STATE flying pos=(-191,196,-305) v=20.7 hull=100.00 flags=[]
+  41.50 STATE flying pos=(-195,199,-315) v=19.4 hull=100.00 flags=[]
+  42.00 STATE flying pos=(-195,201,-324) v=19.8 hull=100.00 flags=[]
+  42.50 STATE flying pos=(-195,204,-334) v=19.7 hull=100.00 flags=[]
+  42.73 EVENT line_spoken pasco a1_f2_160
+  43.00 STATE flying pos=(-191,206,-343) v=19.3 hull=100.00 flags=[]
+  43.30 AIR (gone)
+  43.50 STATE flying pos=(-186,209,-351) v=19.3 hull=100.00 flags=[]
+  43.60 AIR pasco: Tam? About these stairs.
+  44.00 STATE flying pos=(-179,211,-357) v=18.6 hull=100.00 flags=[]
+  44.50 STATE flying pos=(-171,214,-362) v=18.5 hull=100.00 flags=[]
+  45.00 STATE flying pos=(-162,216,-363) v=17.5 hull=100.00 flags=[]
+  45.50 STATE flying pos=(-153,219,-362) v=17.8 hull=100.00 flags=[]
+  46.00 STATE flying pos=(-145,221,-359) v=16.8 hull=100.00 flags=[]
+  46.30 AIR (gone)
+  46.43 EVENT line_spoken tam a1_f2_170
+  46.50 AIR tam: What about them?
+  46.50 STATE flying pos=(-138,224,-355) v=16.8 hull=100.00 flags=[]
+  47.00 STATE flying pos=(-133,226,-349) v=16.2 hull=100.00 flags=[]
+  47.50 STATE flying pos=(-129,229,-342) v=15.1 hull=100.00 flags=[]
+  48.00 STATE flying pos=(-127,231,-334) v=15.4 hull=100.00 flags=[]
+  48.50 STATE flying pos=(-127,234,-327) v=14.6 hull=100.00 flags=[]
+  48.53 EVENT gate_passed player 1
+  48.70 AIR (gone)
+  48.78 EVENT kite_stalled player
+  49.00 STATE flying pos=(-129,236,-320) v=14.7 hull=100.00 flags=["stalled"]
+  49.50 STATE flying pos=(-131,233,-314) v=18.7 hull=100.00 flags=["stalled"]
+  49.63 EVENT kite_recovered player
+  50.00 STATE flying pos=(-135,227,-310) v=23.1 hull=100.00 flags=[]
+  50.50 STATE flying pos=(-141,221,-304) v=26.2 hull=100.00 flags=[]
+  51.00 STATE flying pos=(-152,218,-298) v=27.0 hull=100.00 flags=[]
+  51.50 STATE flying pos=(-165,219,-298) v=26.4 hull=100.00 flags=[]
+  51.87 EVENT line_spoken pasco a1_f2_180
+  51.90 AIR pasco: They're very well made.
+  52.00 STATE flying pos=(-177,223,-302) v=25.4 hull=100.00 flags=[]
+  52.50 STATE flying pos=(-186,226,-311) v=25.1 hull=100.00 flags=[]
+  53.00 STATE flying pos=(-192,228,-322) v=23.9 hull=100.00 flags=[]
+  53.50 STATE flying pos=(-193,231,-333) v=23.6 hull=100.00 flags=[]
+  54.00 STATE flying pos=(-190,233,-345) v=22.7 hull=100.00 flags=[]
+  54.50 STATE flying pos=(-183,236,-353) v=22.3 hull=100.00 flags=[]
+  54.60 AIR (gone)
+  54.73 PICTURE f2_washing_top  wall 38 s
+  54.77 EVENT line_spoken pasco a1_f2_190
+  54.80 AIR pasco: Last one's shy. Dark rock, full sun.
+  55.00 STATE flying pos=(-174,238,-360) v=21.7 hull=100.00 flags=[]
+  55.50 STATE flying pos=(-164,240,-362) v=20.7 hull=100.00 flags=[]
+  56.00 STATE flying pos=(-154,241,-360) v=19.9 hull=100.00 flags=[]
+  56.50 STATE flying pos=(-146,242,-354) v=18.9 hull=100.00 flags=[]
+  57.00 STATE flying pos=(-141,243,-346) v=18.0 hull=100.00 flags=[]
+  57.50 STATE flying pos=(-140,243,-338) v=17.1 hull=100.00 flags=[]
+  58.00 STATE flying pos=(-142,244,-330) v=16.2 hull=100.00 flags=[]
+  58.40 AIR (gone)
+  58.50 STATE flying pos=(-145,244,-323) v=15.4 hull=100.00 flags=[]
+  59.00 STATE flying pos=(-151,245,-317) v=15.7 hull=100.00 flags=[]
+  59.50 STATE flying pos=(-157,245,-312) v=16.8 hull=100.00 flags=[]
+  60.00 STATE flying pos=(-163,245,-306) v=17.9 hull=100.00 flags=[]
+  60.50 STATE flying pos=(-169,245,-299) v=18.9 hull=100.00 flags=[]
+  61.00 STATE flying pos=(-177,245,-293) v=19.9 hull=100.00 flags=[]
+  61.50 STATE flying pos=(-184,245,-286) v=20.9 hull=100.00 flags=[]
+  62.00 STATE flying pos=(-192,245,-278) v=21.8 hull=100.00 flags=[]
+  62.50 STATE flying pos=(-200,244,-271) v=22.7 hull=100.00 flags=[]
+  63.00 STATE flying pos=(-208,244,-263) v=23.5 hull=100.00 flags=[]
+  63.50 STATE flying pos=(-217,243,-254) v=24.1 hull=100.00 flags=[]
+  64.00 STATE flying pos=(-226,243,-246) v=24.7 hull=100.00 flags=[]
+  64.50 STATE flying pos=(-235,243,-237) v=25.2 hull=100.00 flags=[]
+  65.00 STATE flying pos=(-244,243,-229) v=25.7 hull=100.00 flags=[]
+  65.50 STATE flying pos=(-253,243,-220) v=26.2 hull=100.00 flags=[]
+  66.00 STATE flying pos=(-263,243,-211) v=26.7 hull=100.00 flags=[]
+  66.50 STATE flying pos=(-273,243,-201) v=27.1 hull=100.00 flags=[]
+  67.00 STATE flying pos=(-283,243,-192) v=27.5 hull=100.00 flags=[]
+  67.50 STATE flying pos=(-293,243,-182) v=27.8 hull=100.00 flags=[]
+  68.00 STATE flying pos=(-303,243,-173) v=28.2 hull=100.00 flags=[]
+  68.50 STATE flying pos=(-313,243,-163) v=28.5 hull=100.00 flags=[]
+  69.00 STATE flying pos=(-323,243,-153) v=28.9 hull=100.00 flags=[]
+  69.50 STATE flying pos=(-334,243,-143) v=29.3 hull=100.00 flags=[]
+  70.00 STATE flying pos=(-345,242,-133) v=29.7 hull=100.00 flags=[]
+  70.50 STATE flying pos=(-355,242,-123) v=30.1 hull=100.00 flags=[]
+  71.00 STATE flying pos=(-367,241,-112) v=30.5 hull=100.00 flags=[]
+  71.50 STATE flying pos=(-379,240,-103) v=31.0 hull=100.00 flags=[]
+  71.62 EVENT line_spoken tam a1_f2_200
+  71.70 AIR tam: Got you.
+  72.00 STATE flying pos=(-391,241,-94) v=31.6 hull=100.00 flags=[]
+  72.08 PICTURE f2_dark  wall 49 s
+  72.50 STATE flying pos=(-403,242,-84) v=31.8 hull=100.00 flags=[]
+  73.00 STATE flying pos=(-410,247,-70) v=30.0 hull=100.00 flags=[]
+  73.50 AIR (gone)
+  73.50 STATE flying pos=(-407,251,-56) v=29.2 hull=100.00 flags=[]
+  74.00 STATE flying pos=(-409,255,-42) v=27.7 hull=100.00 flags=[]
+  74.50 STATE flying pos=(-418,260,-32) v=26.1 hull=100.00 flags=[]
+  75.00 STATE flying pos=(-430,264,-29) v=24.6 hull=100.00 flags=[]
+  75.50 STATE flying pos=(-442,268,-33) v=23.1 hull=100.00 flags=[]
+  76.00 STATE flying pos=(-450,272,-41) v=23.3 hull=100.00 flags=[]
+  76.50 STATE flying pos=(-458,276,-49) v=23.1 hull=100.00 flags=[]
+  77.00 STATE flying pos=(-462,280,-60) v=22.8 hull=100.00 flags=[]
+  77.42 EVENT gate_passed player 2
+  77.50 STATE flying pos=(-464,284,-71) v=22.3 hull=100.00 flags=[]
+  77.93 PICTURE f2_dark_top  wall 54 s
+  78.00 STATE flying pos=(-461,288,-82) v=21.8 hull=100.00 flags=[]
+  78.50 STATE flying pos=(-455,290,-91) v=21.6 hull=100.00 flags=[]
+  79.00 STATE flying pos=(-447,292,-98) v=20.8 hull=100.00 flags=[]
+  79.50 STATE flying pos=(-437,293,-100) v=19.8 hull=100.00 flags=[]
+  80.00 STATE flying pos=(-428,294,-98) v=19.2 hull=100.00 flags=[]
+  80.50 STATE flying pos=(-419,295,-94) v=20.2 hull=100.00 flags=[]
+  81.00 STATE flying pos=(-409,295,-90) v=21.2 hull=100.00 flags=[]
+  81.50 STATE flying pos=(-399,296,-86) v=22.1 hull=100.00 flags=[]
+  82.00 STATE flying pos=(-389,296,-82) v=22.9 hull=100.00 flags=[]

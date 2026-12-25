@@ -32,6 +32,18 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Danger:** the crest is windiest. Cloud takes the lower street in 24.
 - **Built with** its own stone and lime, straw from Halfloaf (p), short beams.
 - **You see:** hives beside heather, flags pointing out over the deck, a dead hoist, a patched copper wheel with one round, hive-blue plate (n).
+- **Why the hill looks as it does (p):**
+  - Ledges and undercuts: hard beds stand out, soft ones are worn back.
+  - Large blocks: the rock breaks along its joints; what fell lies below as rubble.
+  - Bare crest and shoulder, inland: there the wind takes all soil. The beds dip towards the harbour.
+  - Terraces, harbour side: cut level because flat ground is scarce, held by dry-stone walls only where something stands.
+  - Broad terrace at 60 m: a soft bed was thick here, so it holds the most level ground.
+  - Naked face in front: hard rock that nobody could cut. It parts the terraces, so their heights differ.
+  - Stairs in the rock: each flight was cut from its terrace up to the next, and paths join them past the doors.
+  - Gullies: rain runs there; one fills the cistern.
+  - Cleft behind the harbour: the spring. Its lime whitens the rock, its water darkens it.
+  - Quarry, inland: flat cut faces, because the houses' stone came from there.
+  - Hanging blocks and roots below the rim: soft beds fell out first; heather reaches through.
 
 ### Shrug: clay, tiles, pumpkins
 

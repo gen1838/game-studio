@@ -19,9 +19,12 @@ extends Node3D
 ##   head             Optional, but without it the pilot never looks round. Origin at the neck.
 ##   scarf, tail      Modelled straight, from the origin at the tied end to the free end. About 14 cuts. scarf_2 ...
 ##   bell             Origin where it hangs.
+##   rope             Thin ropes: finer ink. In the second UV map x is how far that place may hang through, 0 to 1.
 ##   anything else    Wood and lines. Bends with the wings.
 ##   Empties          grip (a hand on the bar), mast (foot of the pennant), tip_l, tip_r (wing tips, for streaks).
 ## Kite under 6,000 triangles, pilot under 20,000, one picture for all parts if possible: each is one draw call.
+## Second UV map, if there is one: x counts the bays, whole numbers on a batten; y 0 at the front edge, 1 at the back
+## edge. Wood with it bends together with the cloth it lies on. kites.mjs writes all this for kites built like Tam's.
 ## Custom properties, if exported: loose 0..1, bays (wing); heavy, wave, aside (scarf, tail).
 
 const FOLDER := "res://look/models/"

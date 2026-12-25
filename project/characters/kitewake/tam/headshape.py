@@ -1,6 +1,9 @@
 """Tam's head: face, ears, neck, hair locks, headband. Local space: chin at z=0, moved by HEAD."""
 import numpy as np
+import os,sys
+sys.path.insert(1,os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
 from shape import *
+import crewhair
 HW={'Head':1.}
 def jaw(x): return np.interp(np.abs(x),[0,.008,.020,.038,.054,.066],[0,.0025,.0085,.0185,.030,.043])
 def face():
@@ -47,15 +50,32 @@ def ear(s):
     for k,h in((.80,-.022),(1.,.004),(1.02,.010),(.80,.012),(.55,.005),(.30,.004)): R.append([c+b*x*k+Z*z*k+o*(h+.006*(x/.018)) for x,z in P])
     V,F=loft(np.array(R));part('head','ear',V+HEAD,F,COL['skin'],HW,S=rowedges(3,10))
 # ---------------------------------------------------------------- hair
-HC=np.array([0,.004,.158]);HR=np.array([.099,.112,.114])
-CC=np.array([0,.022,.126])          # the cloud of hair, measured in the turnaround: an egg, widest at the ears
-RX,RF,RB,RT,RL=.141,.146,.148,.147,.112
+HAIR2='#ab5131';HAIR3='#d87c50';HAIRD='#bd5e39'
+CC=np.array([0,.022,.126]);RX,RF,RB,RT,RL=.146,.146,.150,.147,.142          # the cloud of hair, measured in the turnaround: an egg, widest at the ears
+BANDW=[(0,33),(30,38),(54,50),(72,66),(86,84),(98,99)]                       # where the headband runs, front to behind the ears: th, ph
+K=None
+def egg(d):
+    """distance from K's centre to the cloud"""
+    lo,hi=np.full(len(d),.02),np.full(len(d),.30)
+    for _ in range(22):
+        m=(lo+hi)/2;q=K.c+d*m[:,None]-CC;f=(q[:,0]/RX)**2+(q[:,1]/np.where(q[:,1]<0,RF,RB))**2+(q[:,2]/np.where(q[:,2]>0,RT,RL))**2;lo=np.where(f<1,m,lo);hi=np.where(f<1,hi,m)
+    return lo
+def full(d):
+    """0 before and under the headband, 1 behind it: there the hair swells out"""
+    return np.maximum(sm((.825*d[:,1]+.565*d[:,2]-.024-.10)/.20),sm((np.abs(np.degrees(np.arctan2(d[:,0],-d[:,1])))-99)/13))
+def grow():
+    """the scalp hair on the finished skull, filled up to the cloud"""
+    global K
+    sk=[p for p in parts if p['name']=='skull'][-1]
+    K=crewhair.Hair(sk['V']-HEAD,sk['F'],[(0,54),(24,56),(44,62),(60,74),(72,84),(84,86),(98,100),(112,124),(135,140),(180,146)],0.,centre=(0,.012,.128),dark=HAIRD,light=HAIR3,fat=lambda d:.016+(np.maximum(egg(d)-K.skin(d)-.004,.014)-.016)*full(d),edge=9)
 def hull(th,ph,o=0.):
-    """a place on the cloud. th: degrees round from the front to her left. ph: degrees down from the crown. o: metres above it"""
-    t,p=np.radians(th),np.radians(ph);d=np.stack([np.sin(t)*np.sin(p),-np.cos(t)*np.sin(p),np.cos(p)],-1);r=np.stack([np.full(d.shape[:-1],RX),np.where(d[...,1]<0,RF,RB),np.where(d[...,2]>0,RT,RL)],-1);n=nrm(d/r);return CC+d*r+n*np.asarray(o)[...,None],n
-def backy(x,z,o=0.):
-    """the cloud's back surface at (x, z above the chin)"""
-    dz=np.asarray(z)-CC[2];return CC[1]+RB*np.sqrt(np.clip(1-(np.asarray(x)/RX)**2-(dz/np.where(dz>0,RT,RL))**2,.02,1))+o
+    """a place on the hair. th: degrees round from the front to her left. ph: degrees down from the crown. o: metres above it"""
+    th,ph=np.broadcast_arrays(np.asarray(th,float),np.asarray(ph,float));d=K.dir(th,ph);p=K.surf(d);n=nrm((p-CC)/np.stack([np.full(len(p),RX),np.where(p[:,1]<CC[1],RF,RB),np.where(p[:,2]>CC[2],RT,RL)],1)**2);return p+n*np.broadcast_to(np.asarray(o,float),th.shape)[:,None],n
+def tone(F,m,dark):
+    """second tone on the under side of a lock, a light one on its bend"""
+    c=[];k=max(max(f) for f in F)//m
+    for f in F: q={i%m for i in f};u=np.mean([i//m for i in f])/k;c.append(COL['hair'] if len(f)!=4 else HAIR2 if len(q&set(dark))==2 and u>.2 else HAIR3 if 1 in q and (0 in q or 2 in q) and .22<u<.5 else COL['hair'])
+    return c
 def rot(v,ax,a):
     c,s=np.cos(a),np.sin(a);return v*c+np.cross(ax,v)*s+ax*(ax@v)*(1-c)
 def lock(c,w,hook=120,hl=.07,tw=.3,t=.52,K0=8,K1=8,root=.55,sway=0.,wave=.0,fork=None):
@@ -70,62 +90,38 @@ def lock(c,w,hook=120,hl=.07,tw=.3,t=.52,K0=8,K1=8,root=.55,sway=0.,wave=.0,fork
     tn=nrm(np.gradient(p,axis=0));N_=nrm(N_-tn*(N_*tn).sum(1,keepdims=True));sd=np.cross(tn,N_);q=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]);q/=q[-1]
     W_=w*np.interp(q,[0,.15,.38,.55,.70,.84,.94,1],[root,.86,1.,.90,.66,.36,.14,.03]);an=np.linspace(0,2*np.pi,6,endpoint=False)+np.pi/2
     R=[p[i]+np.outer(np.cos(an),sd[i])*W_[i]/2+np.outer(np.sin(an)*np.where(np.sin(an)>0,1.,.75),N_[i])*W_[i]*t/2 for i in range(len(p))]
-    V,F=loft(R);part('head','lock',V+HEAD,F,COL['hair'],HW,A=np.zeros(len(V)))   # no inner lines in the hair
-HAIR2='#ab5131'
-BANDW=[(0,31),(34,37),(58,50),(77,67),(90,86),(100,102)]      # where the headband runs, front to behind the ears
-# big masses behind the band, each like a roof tile: th, ph, turn of its length, half length, half width (radians)
-MASS=[(-125,24,30,.55,.36),(60,14,-50,.50,.34),(175,34,10,.55,.40),(118,44,-15,.50,.34),(-104,52,15,.46,.32),(-146,62,12,.46,.34),(150,66,-14,.46,.34),(182,76,-6,.42,.32),(100,76,-10,.44,.30),(-118,84,8,.42,.30),(124,96,-12,.42,.30),(-98,106,10,.42,.28),(-152,108,12,.42,.32),(102,116,-8,.42,.28),(154,116,-10,.42,.32),(-126,126,8,.40,.30),(180,128,4,.40,.30),(130,134,-8,.36,.28)]
-def lump(d):
-    """how far the masses rise above the cloud, for directions d"""
-    o=np.zeros(d.shape[0])
-    for th,ph,turn,L,W in MASS:
-        t,p,g=np.radians([th,ph,turn]);c=np.array([np.sin(t)*np.sin(p),-np.cos(t)*np.sin(p),np.cos(p)]);down=np.array([np.sin(t)*np.cos(p),-np.cos(t)*np.cos(p),-np.sin(p)]);side=np.array([np.cos(t),np.sin(t),0])
-        q=d-c;u=(q@(down*np.cos(g)+side*np.sin(g)))/L;v=(q@(side*np.cos(g)-down*np.sin(g)))/W;o=np.maximum(o,(.75+.45*u)*np.sqrt(np.clip(1-u*u-v*v,0,1)))
-    return o*.026
-def cap():
-    """one body of hair with big masses, behind the band; under it in front"""
-    n=36;R=[];t=np.arange(n)*360/n;a=np.where(t>180,360-t,t);b=np.interp(a,*np.array(BANDW).T)
-    for p in(6,16,27,38,49,60,71,82,93,104,115,126,137,148,158):
-        r=np.radians(p);T_=np.radians(t);d=np.stack([np.sin(T_)*np.sin(r),-np.cos(T_)*np.sin(r),np.full(n,np.cos(r))],1);behind=np.where(a>102,1.,sm((b-p-3)/9));o=-.022+behind*(.012+lump(d));pt,_=hull(t,np.full(n,float(p)),o);f=np.cos(T_);low=sm((p-46)/22)*(1-behind);pt[:,1]+=sm((f-.22)/.40)*low*.062;pt[:,0]*=1-.18*sm((.030-pt[:,1])/.060)*low;R.append(pt)
-    V,F=loft(R)
-    # the second tone, as drawn: under the masses and at the nape
-    C=[];d_=nrm((V-CC)/[RX,RB,RL]);l=lump(nrm(V-CC))/.026
-    for f in F:
-        c=V[list(f)].mean(0);C.append(HAIR2 if len(f)==4 and c[1]>.0 and (c[2]<.050+.030*l[list(f)].mean()) else COL['hair'])
-    part('head','cap',V+HEAD,F,C,HW,A=np.zeros(len(V)))
-def tip(th,ph,go,L=.066,w=.034,hook=140,lean=20,tw=0.,o=-.004):
+    V,F=loft(R);part('head','lock',V+HEAD,F,tone(F,6,(3,4,5) if hook*tw>=0 else (4,5,0)),HW,A=np.zeros(len(V)))   # no inner lines in the hair
+def tip(th,ph,go,L=.066,w=.034,hook=140,lean=20,tw=0.,o=-.004,col=None):
     """a small curl on the outline. go: direction along the head, 0 down, 90 to her left. lean: degrees it stands off. hook: how far it bends away"""
     c,n=hull(np.array([float(th)]),np.array([float(ph)]),np.array([o]));c,n=c[0],n[0];r=np.radians(th);side=nrm(np.array([np.cos(r),np.sin(r),0]));side=nrm(side-n*(side@n));down=np.cross(n,side);down=-down if down[2]>0 and ph>20 else down;g,l=np.radians([go,lean])
     t=down*np.cos(g)+side*np.sin(g);ax=nrm(np.cross(t,n));t0=t*np.cos(l)+n*np.sin(l);n0=n*np.cos(l)-t*np.sin(l);k=np.radians(90*tw);bend=nrm(ax*np.cos(k)+n0*np.sin(k));m=7;p=[c-t0*.034-n*.006,c];N_=[n0,n0]
     for i in range(m-1): h=np.radians(hook)*((i+.5)/(m-1))**2.0;p.append(p[-1]+nrm(rot(t0,bend,h))*L/(m-1));N_.append(rot(n0,bend,h))
     p=np.array(p);N_=np.array(N_);tn=nrm(np.gradient(p,axis=0));N_=nrm(N_-tn*(N_*tn).sum(1,keepdims=True));sd=np.cross(tn,N_);W_=w*np.array([.9,1.,1.,.90,.72,.48,.24,.03]);an=np.linspace(0,2*np.pi,5,endpoint=False)+np.pi/2
-    V,F=loft([p[i]+np.outer(np.cos(an),sd[i])*W_[i]/2+np.outer(np.sin(an),N_[i])*W_[i]*.36 for i in range(len(p))]);part('head','tip',V+HEAD,F,COL['hair'],HW,A=np.zeros(len(V)))
+    V,F=loft([p[i]+np.outer(np.cos(an),sd[i])*W_[i]/2+np.outer(np.sin(an),N_[i])*W_[i]*.36 for i in range(len(p))]);part('head','tip',V+HEAD,F,col or COL['hair'],HW,A=np.zeros(len(V)))
 def hair():
-    """after the turnaround: big masses, a fringe parted a little to her left, side curls over cheeks and ears, small curl tips all round"""
-    cap();L=lock
-    L([(4,30,-.024),(-3,54,.003),(-12,73,.000)],.066,135,.056,-.9)
-    L([(-8,34,-.024),(-30,54,.001),(-37,75,.000)],.074,95,.042,.6)
-    L([(-32,42,-.022),(-58,66,.002),(-66,93,.002)],.080,120,.052,.35)
-    L([(12,34,-.024),(29,52,.001),(40,68,.001)],.066,130,.048,-.6)
-    L([(36,44,-.022),(60,66,.002),(67,93,.002)],.078,120,.052,-.35)
-    L([(8,34,-.026),(12,50,-.004),(17,60,-.001)],.050,120,.030,-.9,K0=6,K1=5)
-    for x in(-1,1):
-        L([(x*72,60,-.026),(x*64,92,-.020),(x*60,118,-.020)],.064,130,.050,x*-.35)
-        L([(x*88,92,-.026),(x*82,116,-.008),(x*78,134,-.004)],.060,140,.052,x*-.3,K0=7,K1=6)
-    # crown: one large flick, a smaller one the other way, one over the band
-    L([(118,30,-.026),(160,20,-.012),(214,18,-.003)],.050,165,.082,.06);L([(-120,34,-.026),(-152,26,-.012),(-200,24,-.003)],.044,160,.066,-.06)
+    """after the turnaround: fringe parted a little to her left, soft curls over the temples, ears free, curl ends all round. No lock crosses the band except one curl on top"""
+    grow();K.scalp(28,8);L=lock
+    L([(4,40,-.016),(-3,56,.010),(-13,73,.012)],.058,140,.052,-.9,t=.40);L([(-8,41,-.016),(-28,57,.008),(-37,77,.008)],.066,100,.044,.6,t=.40);L([(-30,47,-.016),(-52,64,.006),(-61,87,.006)],.066,125,.050,.35,t=.40)
+    L([(12,41,-.016),(27,54,.008),(37,68,.008)],.058,130,.044,-.6,t=.40);L([(32,47,-.016),(53,64,.006),(61,86,.006)],.064,125,.050,-.35,t=.40);L([(8,41,-.018),(12,52,.004),(17,61,.006)],.040,125,.028,-.9,K0=6,K1=5,t=.40)
+    for x in(-1,1): L([(x*62,70,-.014),(x*72,88,.002),(x*75,102,.002)],.034,130,.036,x*-.35,K0=6,K1=5,t=.40)
+    # behind the band: flat broad locks from the crown down to the bow
+    A=K.lock
+    U=[.45,.72,.92,1,1,.90,.62,.16];A([(180,18),(180,56),(181,95)],.118,.010,.004,k=9,prof=U,shine=None)
+    for x,j in((-1,0),(1,4)):
+        for P,w,li,c in(([(154,20),(140,52),(146,91+j)],.088,.005,-.014),([(120,26),(114,56),(121,90-j)],.080,.008,.016),([(88,30),(92,52),(106,80)],.066,.000,-.010),([(134,62),(127,86),(137,109+j)],.052,.014,.018)): A([(x*a,b) for a,b in P],w,.010,li,curl=x*c,k=8,prof=[.5,.8,.98,1,.86,.55,.08],shine=None)
+    for t,ph,ln,w in((180,108,36,.060),(156,107,30,.056),(204,107,30,.056)): A([(t,ph),(t+(3 if t<180 else -3),ph+ln*.5),(t-(5 if t<180 else -5),ph+ln)],w,.008,.012,curl=.014*(1 if t>180 else -1),k=7,col=HAIRD)
+    # crown: one large flick to her right, a smaller one to her left, one over the band
+    L([(118,30,-.012),(160,20,-.004),(214,18,.004)],.044,165,.082,.06,t=.42);L([(-120,34,-.012),(-152,26,-.004),(-200,24,.003)],.040,160,.066,-.06,t=.42);A([(60,14),(22,16),(6,28),(-6,41)],.026,.018,.018,curl=.016,k=8)
     for x,k in((-1,0),(1,1)):
         # the outline seen from the front and from behind: th, ph, direction, length, width, hook, lean
-        for th,ph,go,l,w,h,e in((112,22,-20,.074,.038,150,14),(100,42,6,.078,.044,125,8),(104,62,-6,.066,.040,150,10),(97,76,8,.082,.046,110,6),(106,92,-10,.064,.040,150,12),(99,106,6,.076,.044,120,8),(110,122,-8,.060,.038,150,10)): tip(x*(th+3*k),ph+6*k,x*go,l*(1-.08*k),w,h-12*k,e)
-        # the outline seen from the side; from behind they lie flat
-        for th,ph,go,l,w,h,e in((152,36,10,.070,.046,75,2),(168,62,-14,.076,.050,70,0),(142,76,16,.070,.048,85,2),(140,114,-6,.062,.044,95,4),(164,132,8,.050,.042,70,4)): tip(x*(th-6*k),ph+8*k,x*go,l,w,h,e,0,-.001)
+        for th,ph,go,l,w,h,e in((114,22,0,.074,.038,140,12),(106,44,30,.078,.044,112,6),(112,60,24,.068,.040,130,8),(110,76,34,.082,.046,100,5),(116,92,22,.066,.040,130,9),(116,106,28,.078,.044,110,7),(118,119,22,.060,.038,120,14)): tip(x*(th+3*k),ph+6*k,x*go,l*(1-.08*k),w,h-12*k,e,x*-.25)
+        for th,ph,go,l,w,h,e in((148,40,10,.066,.044,80,4),(142,78,16,.066,.046,88,4),(140,124,-6,.058,.042,95,6),(166,138,8,.046,.038,75,6)): tip(x*(th-5*k),ph+4*k,x*go,l,w,h,e,0,-.001,HAIRD if ph>100 else None)
 def band():
-    """cream cloth lying in the hair: over the crown, down behind the ears, a small bow low at the back"""
-    c=np.array([(a,p,o) for (a,p),o in zip(BANDW,(-.008,-.007,-.005,-.004,-.006,-.016))]+[(118,106,-.024),(138,99,-.004),(156,102,.009),(180,111,.008)],float);n=23;u=np.linspace(0,1,len(c));q=np.linspace(0,1,n)
-    h=np.stack([np.interp(q,u,c[:,k]) for k in range(3)],1)
-    for _ in range(2): h[1:-1]=.5*h[1:-1]+.25*(h[2:]+h[:-2])
-    h=np.vstack([h,(h[-2:0:-1])*[-1,1,1]]);p,N=hull(h[:,0],h[:,1],h[:,2]);a=np.abs(h[:,0]);w=np.interp(a,[0,60,110,135,152,168,180],[.025,.024,.018,.030,.030,.020,.014])
-    ribbon('band',p+HEAD,N,w,.009,COL['band'],HW,'head',closed=True,sharp=False)
-    k,nn=hull(180.,111.,.015);R=[ring(k+HEAD+X*x,Y,Z,r*.8,r*.8,r*1.1,r*1.1,8,2.3) for x,r in((-.013,.006),(-.009,.0115),(0,.0135),(.009,.0115),(.013,.006))];V,F=loft(R);part('head','knot',V,F,COL['band'],HW)
-    for s in(-1,1):   # two short tails, pointed like leaves
-        t=np.linspace(0,1,8);x=s*(.006+.032*t**.85);z=k[2]-.006-.058*t;y=np.interp(t,[0,1],[k[1]-.002,k[1]-.052]);q=np.stack([x,y,z],1)+HEAD;ribbon('end',q,[(s*.12,1,.0)]*8,np.interp(t,[0,.2,.5,.75,.92,1],[.011,.020,.029,.025,.012,.004]),.010,COL['band'],HW,'head')
+    """cream cloth lying on the hair: over the crown, down behind the ears, under the side hair, a small bow low at the back"""
+    c=np.array([(a,p,o) for (a,p),o in zip(BANDW,(.006,.006,.006,.006,.003,-.014))]+[(108,100,-.055),(124,96,-.030),(148,94,.012),(166,97,.014),(180,99,.014)],float);n=26;u=np.linspace(0,1,len(c));q=np.linspace(0,1,n);h=np.stack([np.interp(q,u,c[:,k]) for k in range(3)],1);h[1:-1]=.5*h[1:-1]+.25*(h[2:]+h[:-2])
+    h=np.vstack([h,(h[-2:0:-1])*[-1,1,1]]);p,N=hull(*h.T);a=np.abs(h[:,0]);w=np.interp(a,[0,40,80,110,135,152,170,180],[.034,.033,.027,.020,.030,.032,.020,.014])
+    ribbon('band',p+HEAD,N,w,.008,COL['band'],HW,'head',closed=True,sharp=False)
+    k=hull([180.],[99.],[.019])[0][0];R=[ring(k+HEAD+X*x,Y,Z,r*.8,r*.8,r*1.1,r*1.1,8,2.3) for x,r in((-.014,.006),(-.010,.0120),(0,.0145),(.010,.0120),(.014,.006))];V,F=loft(R);part('head','knot',V,F,COL['band'],HW)
+    for s in(-1,1):   # two tails, pointed like leaves: they hang from the knot and rest on the hair
+        v=np.linspace(0,1,8);r=hull(180-s*(2+13*v**.85),101+32*v,np.full(8,.009))[0];x=r[:,0];z=k[2]-.008-.080*v;y=.0*(k[1]-.004)+1.*np.interp(-z,-r[:,2],r[:,1]);y[0]=k[1]-.004;q=np.stack([x,y,z],1);q[1:-1]=.5*q[1:-1]+.25*(q[2:]+q[:-2])
+        ribbon('end',q+HEAD,[(-s*.12*0+x_*1.5,1,-.15) for x_ in x],np.interp(v,[0,.2,.5,.75,.92,1],[.011,.022,.033,.029,.014,.003]),.007,COL['band'],HW,'head')

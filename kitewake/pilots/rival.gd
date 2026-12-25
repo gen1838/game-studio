@@ -676,6 +676,12 @@ func _pass() -> Vector3:
 	return (_you + _your_velocity * 0.5 + Vector3.UP * number(&"pass_above") - _at).normalized()
 
 
+## A stronger wind, for those who would else not come past you: never while he warns or shoots.
+func _run(delta: float) -> void:
+	if _speed < number(&"run_speed"):
+		_model.speed += number(&"run_pull") * delta
+
+
 func _leave(delta: float) -> Vector3:
 	if _off_nose < number(&"opening_view_angle"):
 		_seen_open += delta

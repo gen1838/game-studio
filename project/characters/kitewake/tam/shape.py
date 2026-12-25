@@ -233,6 +233,19 @@ def bell():
     for x in(-1,1):
         p=np.array([[x*.055,-.112,1.296],[x*.034,-.132,1.268],[x*.009+.002,-.150,1.242]]);ribbon('cord',p,[(0,-1,.2)]*3,.0075,.007,COL['dark'])
 BAG=dict(c=np.array([.190,-.138,.806]),n=nrm(np.array([.50,-.86,.05])),w=.200,h=.215,d=.078)
+def harness():
+    """leather straps she hangs in: waist, two over the shoulders that cross on the back, one round each thigh"""
+    L=COL['leather'];zw=1.035;t=np.linspace(0,2*np.pi,22,endpoint=False);w=np.interp(zw,[r[0] for r in JACKET],[r[1] for r in JACKET]);e=2/2.5
+    x=np.sign(np.sin(t))*np.abs(np.sin(t))**e*w;c=-np.cos(t);q=np.array(JACKET);f,b=(np.interp(zw,q[:,0],q[:,k]) for k in(2,3));y=.004+np.sign(c)*np.abs(c)**e*np.where(c<0,f,b);P=np.stack([x,y,np.full(22,zw)],1);nn=P-[0,.004,zw]
+    ribbon('harness',P+nrm(nn)*.003,nn,.036,.010,L,closed=True)
+    for s,x in(('Left',1),('Right',-1)):
+        ty=lambda a,z,f:float(torso_y(a,z,f));Q=[(x*a,ty(a,z,1)-.004,z) for a,z in((.070,1.035),(.074,1.120),(.080,1.200),(.084,1.255))]+[(x*.088,-.066,1.303),(x*.088,-.012,1.328),(x*.084,.046,1.310)]+[(x*a,ty(a,z,0)+.005,z) for a,z in((.066,1.262),(.030,1.205),(-.012,1.140),(-.050,1.075),(-.070,1.035))]
+        Q=np.array(Q);d=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))]);u=np.linspace(0,d[-1],17);Q=np.stack([np.interp(u,d,Q[:,k]) for k in range(3)],1);Q[1:-1]=.5*Q[1:-1]+.25*(Q[2:]+Q[:-2])
+        m=np.stack([Q[:,0]*.25,Q[:,1]-.004,np.where(Q[:,2]>1.25,(Q[:,2]-1.21)*1.6,0)],1);ribbon('harness',Q+nrm(m)*.004,m,.032,.010,L)
+        # thigh: a little outside the trousers
+        zt=.742;n=14;t=np.linspace(0,2*np.pi,n,endpoint=False);cx=x*.0915;P=np.stack([cx+np.sin(t)*.090,-.006-np.cos(t)*.112,zt+x*np.sin(t)*.022],1);nn=np.stack([np.sin(t),-np.cos(t),0*t],1)
+        ribbon('harness',P,nn,.034,.009,L,lambda V:{s+'UpperLeg':np.ones(len(V))},closed=True)
+        buckle(np.array([cx+x*.045,.100,zt+.010]),(x*.42,1,0),(0,0,1),.040,.036,{s+'UpperLeg':1.},t=.012)
 def satchel():
     B=BAG;c,n=B['c'],B['n'];up=nrm(np.array([.10,.05,1.]));up=nrm(up-n*(up@n));sd=nrm(np.cross(up,n));w,h,d=B['w'],B['h'],B['d'];W={'Satchel':1.};lea=COL['leather'];m=20
     # body: rings from back to front
