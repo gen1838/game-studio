@@ -1,0 +1,111 @@
+class_name UiAirLine
+extends Control
+## Words shouted in the air: one line at a time, low on the screen. A whistle takes it away until the attack
+## has passed. Lines marked "must" in the story wait for that; the rest is dropped.
+
+const GAP := 0.25
+
+## Set by ui.gd: answers whether an attack is under way.
+var danger := Callable()
+## True while something more urgent needs the place. The line then waits with its time standing still.
+var held := false
+
+var _waiting: Array[Dictionary] = []
+var _now: Dictionary = {}
+var _until := 0.0
+var _seen := 0.0
+var _faces: UiFaces = null
+
+
+func _ready() -> void:
+	mouse_filter = MOUSE_FILTER_IGNORE
+	visible = false
+	_faces = UiFaces.new()
+	Events.line_spoken.connect(say)
+
+
+func clear() -> void:
+	_seen = 0.0
+	_until = 0.0
+	_waiting.clear()
+	_now = {}
+	visible = false
+
+
+## `text` is a key of the story's lines, or finished words.
+func say(speaker: String, text: String) -> void:
+	var entry := Words.line(text) if Words.has(text) else {"who": speaker, "text": text}
+	var must: bool = entry.get("must", str(entry.get("note", "")).contains("must"))
+	if str(entry["who"]).is_empty():
+		entry["who"] = speaker
+	entry["must"] = must
+	if _in_danger() and not must:
+		return
+	_waiting.append(entry)
+	# Chatter never makes the plot late: of the lines that wait, only the newest that is no must stays.
+	var spare := _waiting.filter(func(line: Dictionary) -> bool: return not line["must"])
+	while spare.size() > 1:
+		_waiting.erase(spare.pop_front())
+
+
+## Reading time, from the number of letters.
+static func seconds_for(text: String) -> float:
+	return clampf(1.1 + text.length() / 15.0, 1.8, 6.0)
+
+
+func room_kept() -> float:
+	return size.y + 10.0 if visible else 0.0
+
+
+func place(foot: Vector2, room: float) -> void:
+	if held:
+		_until += Game.seconds() - _seen
+	_seen = Game.seconds()
+	if _in_danger():
+		if not _now.is_empty() and _now["must"]:
+			_waiting.push_front(_now)
+		_now = {}
+		_until = -1.0
+		_waiting = _waiting.filter(func(line: Dictionary) -> bool: return line["must"])
+	elif Game.seconds() > _until + (GAP if not _now.is_empty() else 0.0):
+		_now = {} if _waiting.is_empty() else _waiting.pop_front()
+		if not _now.is_empty():
+			_until = Game.seconds() + seconds_for(_now["text"])
+	visible = not _now.is_empty() and Game.seconds() <= _until and not held
+	if not visible:
+		return
+	var font := UiLook.font()
+	var high := UiLook.size(UiLook.BODY + 1)
+	var face := 74.0
+	var wide := minf(maxf(font.get_string_size(_now["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0, _name_width()), room - face - 40.0)
+	var tall := font.get_multiline_string_size(_now["text"], HORIZONTAL_ALIGNMENT_LEFT, wide, high).y
+	size = Vector2(wide + face + 40.0, tall + _name_height() + 20.0)
+	position = (foot - Vector2(size.x * 0.5, size.y)).round()
+	queue_redraw()
+
+
+func _in_danger() -> bool:
+	return danger.is_valid() and danger.call()
+
+
+func _name_height() -> float:
+	return 17.0 * UiLook.text_scale
+
+
+func _name_width() -> float:
+	return UiLook.letters_width(_faces.name_of(_now["who"]), _name_height())
+
+
+func _draw() -> void:
+	if _now.is_empty():
+		return
+	var font := UiLook.font()
+	var high := UiLook.size(UiLook.BODY + 1)
+	draw_style_box(UiPaper.tag(UiLook.PLATE, 7), Rect2(Vector2.ZERO, size))
+	var frame := Rect2(10.0, 9.0, 66.0, size.y - 18.0)
+	draw_rect(frame, _faces.colour_of(_now["who"]))
+	_faces.draw_head(self, _now["who"], frame)
+	draw_rect(frame, UiLook.INK, false, 3.0)
+	var x := 90.0
+	UiLook.letters(self, _faces.name_of(_now["who"]), Vector2(x, 10.0), _name_height(), UiLook.DANGER)
+	draw_multiline_string(font, Vector2(x, 12.0 + _name_height() + font.get_ascent(high)), _now["text"], HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 16.0, high, -1, UiLook.INK)

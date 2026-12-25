@@ -1,0 +1,307 @@
+class_name UiDisplay
+extends Control
+## The in-flight display. Shows only what the kites and the rules say; it owns no state of the game.
+## Left plate: speed and height. Right plate: kite and shots, only when there is shooting, or you are hurt.
+## Middle: stall, aim, the mark on an open rival, and rings where a bell answers.
+
+const ROW := 30.0
+## Speeds shown on the bar, in m/s.
+const BAR_FROM := 6.0
+const BAR_TO := 66.0
+const BELL_SECONDS := 1.4
+
+var mirror := UiMirror.new()
+var prompt := UiPrompt.new()
+var air_line := UiAirLine.new()
+
+var _stalled := false
+var _open_rivals: Dictionary[Node3D, float] = {}
+## Bells just heard. Each: {"at": Vector3, "from": seconds, "false": bool}.
+var _rings: Array[Dictionary] = []
+## Lower edge of the banner and the prompt.
+var _banner_foot := 600.0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	for part: Control in [mirror, prompt, air_line]:
+		add_child(part)
+	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: clear())
+	Events.kite_stalled.connect(func(kite: Node3D) -> void: _stalled = _stalled or _is_player(kite))
+	Events.kite_recovered.connect(func(kite: Node3D) -> void: _stalled = _stalled and not _is_player(kite))
+	Events.kite_opened.connect(func(kite: Node3D, seconds: float) -> void:
+		if not _is_player(kite):
+			_open_rivals[kite] = Game.seconds() + seconds)
+	Events.kite_closed.connect(func(kite: Node3D) -> void: _open_rivals.erase(kite))
+	Events.kite_removed.connect(func(kite: Node3D) -> void: _open_rivals.erase(kite))
+	Events.bell_answered.connect(func(_kite: Node3D, at: Vector3, false_bell: bool) -> void:
+		if Options.on("sound_signs"):
+			_rings.append({"at": at, "from": Game.seconds(), "false": false_bell}))
+
+
+func clear() -> void:
+	_stalled = false
+	_open_rivals.clear()
+	_rings.clear()
+	mirror.clear()
+	prompt.clear()
+	air_line.clear()
+
+
+## Distance of the plates from the left and right edge. On very wide screens they come in towards the eye.
+func edge() -> float:
+	return maxf(UiLook.MARGIN, (size.x - 1500.0) * 0.5)
+
+
+## Size of the two plates in the lower corners. The words between them must fit the space that is left.
+func plate_size() -> Vector2:
+	var step := ROW * UiLook.text_scale
+	return Vector2(30.0 + 214.0 * lerpf(1.0, UiLook.text_scale, 0.85), step * 2.0 + 18.0)
+
+
+func _is_player(kite: Node3D) -> bool:
+	return Game.world != null and kite == Game.world.player
+
+
+func _process(_delta: float) -> void:
+	if not visible or Game.world == null or not is_instance_valid(Game.world.player):
+		return
+	for i: int in range(_rings.size() - 1, -1, -1):
+		if Game.seconds() - _rings[i]["from"] > BELL_SECONDS:
+			_rings.remove_at(i)
+	var plate := plate_size()
+	var room := size.x - 2.0 * (plate.x + edge() + 14.0)
+	var base := size.y - UiLook.MARGIN
+	if room < 400.0:
+		# A narrow screen: the middle goes above the plates and may be as wide as it needs.
+		room = size.x - 2.0 * UiLook.MARGIN
+		base -= plate.y + 10.0
+	var stalled := _is_stalled(Game.world.player)
+	room = minf(room, 780.0 * UiLook.text_scale)
+	air_line.held = stalled
+	air_line.place(Vector2(size.x * 0.5, base), room)
+	_banner_foot = base
+	if air_line.visible and UiLook.text_scale > 1.2:
+		# Two large pieces above each other would hide the kite, so the prompt goes to the left.
+		prompt.place(Vector2(edge(), base - plate.y - 10.0), plate.x, true)
+	else:
+		prompt.place(Vector2(size.x * 0.5, base - air_line.room_kept()), room)
+	# A stall takes the prompt's place: one thing at a time.
+	prompt.modulate.a = 0.0 if stalled else 1.0
+	mirror.position = Vector2((size.x - mirror.size.x) * 0.5, 12.0)
+	queue_redraw()
+
+
+func _draw() -> void:
+	if Game.world == null or not is_instance_valid(Game.world.player):
+		return
+	var kite := Game.world.player
+	_draw_rings()
+	_draw_rivals(kite)
+	_draw_left(kite)
+	if _is_armed() or _number(kite, "hull") < Rules.num("player_kite.hull"):
+		_draw_right(kite)
+	if _is_stalled(kite) and Game.phase != Game.DOWN:
+		_banner(Vector2(size.x * 0.5, _banner_foot), UiText.of("stall"), UiText.of("stall_help"))
+	elif Game.phase == Game.DOWN:
+		_banner(Vector2(size.x * 0.5, size.y * 0.42), UiText.of("down"), UiText.of("down_help"), UiLook.CALM)
+
+
+func _is_stalled(kite: Node3D) -> bool:
+	return "stalled" in _flags(kite) or _stalled
+
+
+## A flight's file may say "crossbow": true or false. Otherwise: whenever somebody else is in the air.
+func _is_armed() -> bool:
+	return Game.world.flight.get("crossbow", Game.world.kites().size() > 1)
+
+
+func _flags(kite: Node3D) -> Array:
+	return kite.call(&"flags") if kite.has_method(&"flags") else []
+
+
+func _number(kite: Node3D, field: StringName) -> float:
+	var found: Variant = kite.get(field)
+	return float(found) if found is float or found is int else 0.0
+
+
+# Plates
+
+func _draw_left(kite: Node3D) -> void:
+	var plate := plate_size()
+	var box := Rect2(Vector2(edge(), size.y - UiLook.MARGIN - plate.y), plate)
+	draw_style_box(UiPaper.tag(UiLook.PLATE, 3), box)
+	var step := ROW * UiLook.text_scale
+	var speed := _number(kite, &"speed")
+	var stall := Rules.num("flight.stall_speed")
+	var landed := "landed" in _flags(kite)
+	var slow := not landed and (speed < stall + 3.0 or _is_stalled(kite))
+	var at := box.position + Vector2(15.0, 9.0)
+	var bar := _row(at, step, plate.x, UiText.of("slow" if slow else "speed"), str(roundi(speed)), slow)
+	_bar_line(bar)
+	var zone := Rect2(bar.position, Vector2(_on_bar(bar, stall) - bar.position.x, bar.size.y))
+	draw_rect(zone, Color(UiLook.DANGER, 0.9))
+	for x: float in range(int(zone.position.x) + 2, int(zone.end.x), 7):
+		draw_line(Vector2(x, zone.end.y), Vector2(minf(x + 7.0, zone.end.x), zone.position.y), UiLook.PLATE, 2.0, true)
+	var asked: Variant = kite.get(&"asked")
+	if asked is KiteInput and asked.spread > 0.1:
+		# While the wings are open: the fastest speed that still lands.
+		var land := _on_bar(bar, Rules.num("flight.landing_speed_max"))
+		draw_line(Vector2(land, bar.position.y - 6.0), Vector2(land, bar.end.y + 5.0), UiLook.INK, 3.0, true)
+		draw_line(Vector2(land - 14.0, bar.end.y + 5.0), Vector2(land, bar.end.y + 5.0), UiLook.INK, 3.0, true)
+	_marker(Vector2(_on_bar(bar, speed), bar.get_center().y))
+
+	var above := kite.global_position.y - Game.world.sea_level
+	var low := above < 30.0 and not landed
+	bar = _row(at + Vector2(0.0, step), step, plate.x, UiText.of("low" if low else "height"), str(roundi(above)), low)
+	_bar_line(bar)
+	var puff := bar.size.y * (0.75 if not low else 1.1)
+	for i: int in 3:
+		var centre := Vector2(bar.position.x + 4.0 + i * puff * 0.95, bar.get_center().y + 1.0)
+		UiLook.piece(self, UiLook.ring(centre, Vector2(puff, puff) * (0.85 - i * 0.18), 14), UiLook.LIGHT, 2.0)
+	_marker(Vector2(lerpf(bar.position.x, bar.end.x, clampf(above / Rules.num("later.flying_room_start"), 0.0, 1.0)), bar.get_center().y))
+
+
+func _draw_right(kite: Node3D) -> void:
+	var plate := plate_size()
+	var box := Rect2(size - Vector2(edge(), UiLook.MARGIN) - plate, plate)
+	draw_style_box(UiPaper.tag(UiLook.PLATE, 4), box)
+	var step := ROW * UiLook.text_scale
+	var at := box.position + Vector2(15.0, 9.0)
+	var full := Rules.num("player_kite.hull")
+	var hull := _number(kite, &"hull")
+	var bar := _row(at, step, plate.x, UiText.of("kite"), str(ceili(maxf(hull, 0.0))), hull <= full * 0.34)
+	# Five patches of cloth. A lost one leaves an empty, stitched place.
+	var gap := 5.0
+	var wide := (bar.size.x - gap * 4.0) / 5.0
+	for i: int in 5:
+		var patch := Rect2(bar.position.x + i * (wide + gap), bar.position.y - 2.0, wide, bar.size.y + 4.0)
+		var part := clampf(hull / full * 5.0 - i, 0.0, 1.0)
+		draw_rect(patch, Color(UiLook.INK, 0.16))
+		if part > 0.02:
+			draw_rect(Rect2(patch.position, Vector2(patch.size.x * part, patch.size.y)), UiLook.DANGER if hull <= full * 0.34 else UiLook.FOCUS)
+		draw_rect(patch, UiLook.INK, false, 2.0)
+	var most := roundi(Rules.num("player_arms.spring_size"))
+	var shots := _number(kite, &"shots")
+	bar = _row(at + Vector2(0.0, step), step, plate.x, UiText.of("shots"), str(floori(shots)), shots < 1.0)
+	var pace := bar.size.x / most
+	for i: int in most:
+		var x := bar.position.x + (i + 0.5) * pace
+		var part := clampf(shots - i, 0.0, 1.0)
+		var top := Vector2(x, bar.position.y - 5.0)
+		var foot := Vector2(x, bar.end.y + 5.0)
+		draw_line(top, foot, Color(UiLook.INK, 0.3), 2.0, true)
+		if part > 0.02:
+			draw_line(foot, foot.lerp(top, part), UiLook.INK if part >= 1.0 else UiLook.METAL.darkened(0.25), 5.0, true)
+		if part >= 1.0:
+			draw_colored_polygon(PackedVector2Array([top + Vector2(-4.5, 3.0), top + Vector2(0, -4.0), top + Vector2(4.5, 3.0)]), UiLook.INK)
+
+
+## One row of a plate: name, number, and the space that is left for its picture.
+func _row(at: Vector2, step: float, wide: float, called: String, number: String, urgent: bool) -> Rect2:
+	var font := UiLook.font()
+	var high := UiLook.size(UiLook.SMALL)
+	var base := at.y + (step + font.get_ascent(high) - font.get_descent(high)) * 0.5
+	var name_wide := 62.0 * UiLook.text_scale
+	if urgent:
+		draw_rect(Rect2(at.x - 5.0, at.y + 2.0, name_wide + 4.0, step - 4.0), UiLook.DANGER)
+	draw_string(font, Vector2(at.x, base), called, HORIZONTAL_ALIGNMENT_LEFT, -1, high, UiLook.LIGHT if urgent else UiLook.INK)
+	var digits := step * 0.62
+	var number_wide := 52.0 * UiLook.text_scale
+	UiLook.letters(self, number, Vector2(at.x + name_wide + number_wide - UiLook.letters_width(number, digits) - 4.0, at.y + (step - digits) * 0.5), digits, UiLook.INK)
+	var from := at.x + name_wide + number_wide + 12.0
+	return Rect2(from, at.y + step * 0.5 - 5.0, at.x + wide - 32.0 - from, 10.0)
+
+
+func _bar_line(bar: Rect2) -> void:
+	var y := bar.get_center().y
+	draw_line(Vector2(bar.position.x, y), Vector2(bar.end.x, y), UiLook.INK, 3.0, true)
+	draw_line(Vector2(bar.end.x, y - 5.0), Vector2(bar.end.x, y + 5.0), UiLook.INK, 3.0, true)
+
+
+func _on_bar(bar: Rect2, speed: float) -> float:
+	return lerpf(bar.position.x, bar.end.x, clampf(inverse_lerp(BAR_FROM, BAR_TO, speed), 0.0, 1.0))
+
+
+## A small kite.
+func _marker(at: Vector2) -> void:
+	UiLook.piece(self, PackedVector2Array([at + Vector2(0, -11), at + Vector2(8, -2), at + Vector2(0, 11), at + Vector2(-8, -2)]), UiLook.FOCUS, 2.5)
+
+
+## Its lower edge is at `foot`.
+func _banner(foot: Vector2, big: String, small: String, colour := UiLook.DANGER) -> void:
+	var font := UiLook.font()
+	var letter := 34.0 * lerpf(1.0, UiLook.text_scale, 0.6)
+	var text := UiLook.size(UiLook.BODY)
+	var wide := maxf(UiLook.letters_width(big, letter), font.get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, text).x)
+	var tall := letter + font.get_height(text) + 30.0
+	var box := Rect2(foot - Vector2(wide * 0.5 + 24.0, tall), Vector2(wide + 48.0, tall))
+	var paper := UiPaper.tag(colour, 6)
+	paper.stitch = UiLook.PLATE
+	draw_style_box(paper, box)
+	UiLook.letters(self, big, Vector2(foot.x - UiLook.letters_width(big, letter) * 0.5, box.position.y + 18.0), letter, UiLook.LIGHT)
+	draw_string(font, Vector2(box.position.x, box.position.y + letter + 22.0 + font.get_ascent(text)), small, HORIZONTAL_ALIGNMENT_CENTER, box.size.x, text, UiLook.LIGHT)
+
+
+# Marks in the sky
+
+## Where the crossbow points, and four stitched corners round a rival that is open.
+func _draw_rivals(kite: Node3D) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or Game.phase == Game.DOWN or not _is_armed():
+		return
+	var pose := kite.get_global_transform_interpolated()
+	var ahead := pose.origin - pose.basis.z * 150.0
+	if not camera.is_position_behind(ahead):
+		var at := _to_screen(camera, ahead)
+		for paint: Array in [[UiLook.INK, 5.0], [UiLook.LIGHT, 2.0]]:
+			draw_arc(at, 15.0, 0.0, TAU, 32, paint[0], paint[1], true)
+			draw_circle(at, 1.0 + paint[1] * 0.5, paint[0], true, -1.0, true)
+	for rival: Node3D in _open_rivals:
+		if not is_instance_valid(rival) or Game.seconds() > _open_rivals[rival] + 0.1:
+			continue
+		var place := rival.get_global_transform_interpolated().origin
+		if camera.is_position_behind(place):
+			continue
+		var at := _to_screen(camera, place)
+		var far := camera.global_position.distance_to(place)
+		var half := clampf(size.y * 6.0 / (far * tan(deg_to_rad(camera.fov * 0.5)) * 2.0), 20.0, 150.0)
+		for paint: Array in [[UiLook.INK, 8.0], [UiLook.METAL, 4.0]]:
+			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				var tip := at + corner * half
+				draw_polyline(PackedVector2Array([tip - Vector2(corner.x * 12.0, 0), tip, tip - Vector2(0, corner.y * 12.0)]), paint[0], paint[1], true)
+		var words := UiText.of("open")
+		var high := UiLook.size(UiLook.SMALL)
+		var wide := UiLook.font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
+		draw_style_box(UiPaper.tag(UiLook.PLATE, 8), Rect2(at + Vector2(-wide * 0.5 - 9.0, half + 9.0), Vector2(wide + 18.0, high + 10.0)))
+		draw_string(UiLook.font(), at + Vector2(-wide * 0.5, half + 12.0 + high), words, HORIZONTAL_ALIGNMENT_LEFT, -1, high, UiLook.INK)
+
+
+## A bell, for players who do not hear it: rings round the place it came from, tighter when nearer.
+## A false bell comes in two halves. Behind the player the mirror shows it; beside the view, the edge does.
+func _draw_rings() -> void:
+	var camera := get_viewport().get_camera_3d()
+	var behind: Array[Vector3] = []
+	for ring: Dictionary in _rings:
+		var age: float = Game.seconds() - ring["from"]
+		var place: Vector3 = ring["at"]
+		if ring["false"] and age > 0.5 and age < 0.8:
+			continue
+		if camera == null or camera.is_position_behind(place):
+			behind.append(place)
+			continue
+		var at := _to_screen(camera, place)
+		at = at.clamp(Vector2.ZERO, size)
+		var far := camera.global_position.distance_to(place)
+		var wide := remap(clampf(far, 40.0, 400.0), 40.0, 400.0, 34.0, 190.0)
+		var strong := 1.0 - smoothstep(BELL_SECONDS * 0.7, BELL_SECONDS, age)
+		for i: int in 3:
+			var radius := wide * (0.5 + 0.25 * i)
+			draw_arc(at, radius, 0.0, TAU, 48, Color(UiLook.INK, 0.85 * strong), 7.0, true)
+			draw_arc(at, radius, 0.0, TAU, 48, Color(UiLook.METAL.lightened(0.25), strong), 3.5, true)
+	mirror.bells = behind
+
+
+func _to_screen(camera: Camera3D, place: Vector3) -> Vector2:
+	return camera.unproject_position(place)

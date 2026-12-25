@@ -1,0 +1,197 @@
+class_name UiMirror
+extends Control
+## The round brass mirror at the top. A second, small and slow camera looks back; signs drawn over it show
+## each kite behind you, because a rival 110 m away is only ten units wide.
+## An attack hangs the rival's red pennant under it, with a word and the slip button. That works without the
+## picture too, and without the mirror.
+
+const WIDE := 132.0
+const RIM := 9.0
+const VIEW := 62.0
+const FAR := 700.0
+## A picture every so many frames.
+const EVERY := 3
+
+## Places of bells behind the player. The display fills it.
+var bells: Array[Vector3] = []
+
+var _view := SubViewport.new()
+var _camera := Camera3D.new()
+var _warnings: Dictionary[Node3D, float] = {}
+var _frame := 0
+var _slip := UiGlyph.new()
+## Clean dodges ever, to stop reminding somebody who knows.
+var _dodges := 0
+
+
+func _ready() -> void:
+	mouse_filter = MOUSE_FILTER_IGNORE
+	size = Vector2(WIDE, WIDE)
+	_view.size = Vector2i(200, 200)
+	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_view.positional_shadow_atlas_size = 0
+	_view.msaa_3d = Viewport.MSAA_DISABLED
+	_view.mesh_lod_threshold = 6.0
+	_view.gui_disable_input = true
+	add_child(_view)
+	_camera.fov = VIEW
+	_camera.far = FAR
+	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	_view.add_child(_camera)
+	_slip.action = &"slip"
+	_slip.tall = 32.0
+	_slip.visible = false
+	add_child(_slip)
+	Events.attack_warned.connect(func(kite: Node3D, target: Node3D) -> void:
+		if Game.world != null and target == Game.world.player:
+			# Until the volley is over by the rules' own numbers; a dodge or a hit list ends it sooner.
+			_warnings[kite] = Game.seconds() + Rules.num("first_rival.warning_time") * Options.num("help_warning") + Rules.num("first_rival.volley_size") * Rules.num("first_rival.volley_gap") + 0.6)
+	Events.attack_dodged.connect(func(kite: Node3D, by: Node3D) -> void:
+		# Written either way round, the player is one of the two.
+		_warnings.erase(kite)
+		_warnings.erase(by)
+		_dodges += 1)
+	Events.kite_opened.connect(func(kite: Node3D, _seconds: float) -> void: _warnings.erase(kite))
+	Events.kite_removed.connect(func(kite: Node3D) -> void: _warnings.erase(kite))
+	Events.kite_fell.connect(func(_kite: Node3D, _reason: String) -> void: _warnings.clear())
+
+
+func clear() -> void:
+	_warnings.clear()
+	bells.clear()
+
+
+## True from the whistle until the attack has passed.
+func in_danger() -> bool:
+	return not _warnings.is_empty()
+
+
+func _process(_delta: float) -> void:
+	if not is_visible_in_tree() or Game.world == null or not is_instance_valid(Game.world.player):
+		return
+	for kite: Node3D in _warnings.keys():
+		if not is_instance_valid(kite) or Game.seconds() > _warnings[kite]:
+			_warnings.erase(kite)
+	var needed := Game.world.kites().size() > 1 or not bells.is_empty()
+	var picture := needed and Options.word("mirror") == "picture"
+	if picture:
+		var pose := Game.world.player.get_global_transform_interpolated()
+		var back := pose.basis.z
+		back = Vector3(back.x, back.y * 0.5, back.z).normalized()
+		_camera.look_at_from_position(pose.origin + back * 2.5 + Vector3.UP * 1.2, pose.origin + back * 20.0 + Vector3.UP * 1.2)
+		_frame += 1
+		if _frame % EVERY == 0 and Game.phase == Game.FLYING or _frame < EVERY:
+			_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_slip.visible = in_danger() and _teaches()
+	queue_redraw()
+
+
+func _teaches() -> bool:
+	match Options.word("help_slip"):
+		"always":
+			return true
+		"never":
+			return false
+	return _dodges < 3
+
+
+func _draw() -> void:
+	if Game.world == null or not is_instance_valid(Game.world.player):
+		return
+	var kind := Options.word("mirror")
+	# A bell behind you brings the glass out even when the mirror is off: it has no other place.
+	var shown := kind != "off" and Game.world.kites().size() > 1 or not bells.is_empty()
+	var middle := Vector2(WIDE, WIDE) * 0.5
+	var hang := 0.0
+	if shown:
+		hang = WIDE - 6.0
+		var glass := WIDE * 0.5 - RIM
+		if in_danger():
+			# The rim grows teeth: a change of shape, not only of colour.
+			var teeth := PackedVector2Array()
+			for i: int in 48:
+				teeth.append(middle + Vector2.from_angle(TAU * i / 48.0) * (WIDE * 0.5 + (9.0 if i % 2 == 0 else -1.0)))
+			UiLook.halo(self, teeth, 3.0)
+			UiLook.piece(self, teeth, UiLook.DANGER, 3.0)
+		if kind == "picture":
+			_draw_glass(middle, glass)
+		else:
+			draw_circle(middle, glass, UiLook.SKY, true, -1.0, true)
+		_draw_signs(middle, glass)
+		draw_arc(middle, glass + RIM * 0.5, 0.0, TAU, 64, UiLook.INK, RIM + 5.0, true)
+		draw_arc(middle, glass + RIM * 0.5, 0.0, TAU, 64, UiLook.METAL, RIM, true)
+		draw_arc(middle, glass + RIM * 0.62, PI * 1.1, PI * 1.6, 24, UiLook.PLATE, 2.0, true)
+	if in_danger():
+		_draw_warning(hang)
+
+
+## The picture, turned over left and right as in any mirror.
+func _draw_glass(middle: Vector2, radius: float) -> void:
+	var points := UiLook.ring(middle, Vector2(radius, radius) + Vector2.ONE, 40)
+	var places := PackedVector2Array()
+	for point: Vector2 in points:
+		var part := (point - middle) / (radius * 2.0)
+		places.append(Vector2(0.5 - part.x, 0.5 + part.y))
+	draw_colored_polygon(points, Color.WHITE, places, _view.get_texture())
+
+
+func _draw_signs(middle: Vector2, radius: float) -> void:
+	var eye := _eye()
+	for place: Vector3 in bells:
+		var at: Variant = _in_glass(eye, place, radius)
+		if at is Vector2:
+			var wide := remap(clampf(eye.origin.distance_to(place), 40.0, 400.0), 40.0, 400.0, 9.0, 30.0)
+			for part: float in [0.55, 1.0]:
+				draw_arc(middle + at, wide * part, 0.0, TAU, 24, UiLook.INK, 5.0, true)
+				draw_arc(middle + at, wide * part, 0.0, TAU, 24, UiLook.METAL.lightened(0.25), 2.5, true)
+	for kite: Node3D in Game.world.kites():
+		if kite == Game.world.player:
+			continue
+		var at: Variant = _in_glass(eye, kite.get_global_transform_interpolated().origin, radius)
+		if not at is Vector2:
+			continue
+		var spot: Vector2 = middle + at
+		if _warnings.has(kite):
+			UiLook.pennant(self, spot + Vector2(0, 5), 20.0, 30.0)
+		UiLook.piece(self, PackedVector2Array([spot + Vector2(-11, 0), spot + Vector2(0, -7), spot + Vector2(11, 0), spot + Vector2(0, 4)]), UiLook.PLATE, 2.5)
+
+
+## The whistle for the eye: the pennant, the word, and the button while it is being learned.
+func _draw_warning(top: float) -> void:
+	var middle := WIDE * 0.5
+	var letter := 24.0 * lerpf(1.0, UiLook.text_scale, 0.6)
+	var word := UiText.of("slip_now" if _slip.visible else "whistle")
+	var wide := UiLook.letters_width(word, letter)
+	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
+	var half := (wide + glyph) * 0.5 + 26.0
+	var tall := letter + 56.0
+	var shape := PackedVector2Array([
+		Vector2(middle - half, top), Vector2(middle + half, top - 2.0), Vector2(middle + half - 5.0, top + tall),
+		Vector2(middle, top + tall - 20.0), Vector2(middle - half + 4.0, top + tall + 1.0)])
+	UiLook.halo(self, shape, 4.0)
+	UiLook.piece(self, shape, UiLook.DANGER, 4.0)
+	UiLook.stitches(self, Vector2(middle - half + 12.0, top + 8.0), Vector2(middle + half - 12.0, top + 7.0), UiLook.PLATE)
+	var left := middle - (wide + glyph) * 0.5
+	if _slip.visible:
+		var plate := Rect2(left - 5.0, top + 14.0, glyph - 4.0, 40.0)
+		draw_rect(plate, UiLook.PLATE)
+		draw_rect(plate, UiLook.INK, false, 2.0)
+		_slip.position = Vector2(left, top + 18.0)
+	UiLook.letters(self, word, Vector2(left + glyph, top + 34.0 - letter * 0.5), letter, UiLook.LIGHT)
+
+
+func _eye() -> Transform3D:
+	var pose := Game.world.player.get_global_transform_interpolated()
+	var back := Vector3(pose.basis.z.x, pose.basis.z.y * 0.5, pose.basis.z.z).normalized()
+	return Transform3D(Basis.looking_at(back), pose.origin + back * 2.5 + Vector3.UP * 1.2)
+
+
+## Where a place appears in the glass, from its middle; null when it is not behind the player.
+func _in_glass(eye: Transform3D, place: Vector3, radius: float) -> Variant:
+	var seen := eye.affine_inverse() * place
+	if seen.z > -1.0:
+		return null
+	var share := tan(deg_to_rad(VIEW * 0.5))
+	var at := Vector2(-seen.x / -seen.z / share, -seen.y / -seen.z / share) * radius
+	# Beside the glass it stays at the rim, so that a warning always has a place.
+	return at.limit_length(radius - 6.0)
