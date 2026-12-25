@@ -2,21 +2,29 @@
 import { RULES as R, dot, sub, add, mul, len, unit, cross, clamp, angle, rockAt } from './sky.mjs';
 const DEG = Math.PI / 180;
 
+// Hands: what skill does, from 0 (a beginner) to 1 (an ace).
 // react: seconds between seeing and acting. aim: usual error in degrees. lead: how much of the needed lead they allow for.
-// heed: chance that they act on a warning they believe. dodge: how hard they break. reach: where they start to shoot.
-// flinch: chance that they break away when hit.
-// nerve: share of hull below which they look for cover. look: seconds they look ahead for rock. slow: speed they let themselves fall to.
-// shake: chance, each time they look back, that they break away from a foe on their tail. pick: whom they fight. keep: how long they stay with one foe.
+// dodge: how hard they break. look: seconds they look ahead for rock. slow: speed they let themselves fall to.
+export const hands = q => ({ react: 0.7 - 0.5 * q, aim: 3.4 - 2.4 * q, lead: 0.65 + 0.33 * q, dodge: 0.6 + 0.4 * q, look: 1.8 + q, slow: 16 + 5 * q });
+// Temper: habits, which go with any hands. skill: the hands usual for the kind, when nothing else is asked for.
+// heed: chance that they act on a warning they believe. flinch: chance that they break away when hit.
+// shake: chance, each time they look back, that they break away from a foe on their tail.
+// reach: where they start to shoot. nerve: share of hull below which they look for cover. pick: whom they fight. keep: how long they stay with one foe.
 export const KINDS = {
-  newcomer: { react: [0.55, 0.85], aim: [2.8, 4.0], lead: [0.5, 0.8], heed: 0.55, flinch: 0.35, dodge: 0.6, reach: 210, nerve: 0.35, look: 1.8, slow: 16, pick: 'nearest', keep: 0.5, shake: 0.35 },
-  brawler: { react: [0.3, 0.45], aim: [1.9, 2.8], lead: [0.8, 1.0], heed: 0.15, flinch: 0.45, dodge: 0.7, reach: 130, nerve: 0, look: 2.2, slow: 16, pick: 'stick', keep: 1, shake: 0.4 },
-  careful: { react: [0.3, 0.5], aim: [1.7, 2.5], lead: [0.8, 1.0], heed: 0.95, flinch: 0.9, dodge: 0.9, reach: 230, nerve: 0.65, look: 2.6, slow: 20, pick: 'alone', keep: 0.6, shake: 0.7 },
-  regular: { react: [0.28, 0.42], aim: [1.6, 2.4], lead: [0.85, 1.0], heed: 0.75, flinch: 0.8, dodge: 0.85, reach: 180, nerve: 0.35, look: 2.4, slow: 19, pick: 'handy', keep: 0.8, shake: 0.7 },
-  ace: { react: [0.16, 0.26], aim: [0.8, 1.3], lead: [0.95, 1.0], heed: 0.95, flinch: 0.9, dodge: 1.0, reach: 190, nerve: 0.25, look: 2.8, slow: 21, pick: 'threat', keep: 0.8, shake: 0.95 },
+  newcomer: { skill: 0, heed: 0.55, flinch: 0.35, shake: 0.35, reach: 210, nerve: 0.35, pick: 'nearest', keep: 0.5 },
+  brawler: { skill: 0.5, heed: 0.15, flinch: 0.45, shake: 0.4, reach: 130, nerve: 0, pick: 'stick', keep: 1 },
+  careful: { skill: 0.55, heed: 0.95, flinch: 0.9, shake: 0.7, reach: 230, nerve: 0.65, pick: 'alone', keep: 0.6 },
+  regular: { skill: 0.6, heed: 0.75, flinch: 0.8, shake: 0.7, reach: 180, nerve: 0.35, pick: 'handy', keep: 0.8 },
+  ace: { skill: 1, heed: 0.95, flinch: 0.9, shake: 0.95, reach: 190, nerve: 0.25, pick: 'threat', keep: 0.8 },
 };
+// Moods, from the moment the player first falls below half hull.
+const MOODS = { angry: { heed: 0, flinch: 0.15, nerve: 0 }, shaken: { heed: 1, flinch: 1, shake: 1 } };
 
-export function makePlayer(kind, r, sky, kite) {
-  const K = KINDS[kind], me0 = { react: r.range(...K.react), aim: r.range(...K.aim), lead: r.range(...K.lead) };
+// who: a kind ('ace'), or { kind, skill, mood }
+export function makePlayer(who, r, sky, kite) {
+  const { kind, skill = KINDS[kind].skill, mood = '' } = typeof who === 'string' ? { kind: who } : who;
+  let K = { ...KINDS[kind], ...hands(skill) }, moody = false;
+  const me0 = { react: K.react, aim: K.aim, lead: K.lead };
   const past = [], foes = {}; // what the player remembers of each foe
   let err = [0, 0], target = '', targetAt = -9, dodge = null, cover = null, coverRest = 0, startled = -9, shy = null, wander = null, lookBack = 0, lined = 0, patience = 7, out = null;
 
@@ -39,13 +47,14 @@ export function makePlayer(kind, r, sky, kite) {
 
   return { kind, breaking: () => !!dodge, think(s) {
     const t = s.t, me = s.me, pos = me.pos; past.push(s);
+    if (mood && !moody && me.hull < kite.full / 2) { moody = true; K = { ...K, ...MOODS[mood] }; if (mood === 'shaken') me0.aim *= 1.5; }
     while (past.length > 1 && past[1].t <= t - me0.react) past.shift();
     const view = past[0], lag = t - view.t;
     for (let i = 0; i < 2; i++) err[i] += (-err[i] * 0.12) + r.normal() * me0.aim * 0.45; // aim wanders about the true line
     // Remember what was seen.
     for (const o of view.seen) if (o.side === 'foe') {
       const f = foes[o.id] ||= { trust: 1, warned: -9 };
-      Object.assign(f, { id: o.id, pos: add(o.pos, o.vel, lag), vel: o.vel, dir: o.dir, hull: o.hull, at: t, warn: o.warn });
+      Object.assign(f, { barge: !!o.barge, id: o.id, pos: add(o.pos, o.vel, lag), vel: o.vel, dir: o.dir, hull: o.hull, at: t, warn: o.warn });
     }
     for (const w of view.heard) { const f = foes[w.id] ||= { trust: 1, warned: -9, at: -99, hull: 1, vel: [0, 0, 0], dir: mul(w.dir, -1) }; f.id = w.id; f.warn = true; f.heardAt = t; if (t - f.at > 1) { f.pos = add(pos, w.dir, 120); f.vel = me.vel; f.dir = mul(w.dir, -1); } }
     for (const f of Object.values(foes)) if (t - Math.max(f.at, f.heardAt || -99) > 0.25) f.warn = false;
@@ -61,7 +70,7 @@ export function makePlayer(kind, r, sky, kite) {
 
     if (!dodge && t > lookBack) { // someone on the tail?
       lookBack = t + r.range(0.8, 1.6);
-      const tail = Object.values(foes).find(f => { if (!f.pos || t - Math.max(f.at, f.heardAt || -99) > 5) return false; const now = add(f.pos, f.vel, t - f.at), v = sub(now, pos), d = len(v); return d < 130 && dot(v, me.dir) < -0.5 * d && dot(v, f.dir) < -0.5 * d; });
+      const tail = Object.values(foes).find(f => { if (f.barge || !f.pos || t - Math.max(f.at, f.heardAt || -99) > 5) return false; const now = add(f.pos, f.vel, t - f.at), v = sub(now, pos), d = len(v); return d < 130 && dot(v, me.dir) < -0.5 * d && dot(v, f.dir) < -0.5 * d; });
       if (tail && r() < K.shake) { dodge = begin(tail, t, me); dodge.brake = r() < 0.4 ? 1 : 0; }
     }
     const known = Object.values(foes).filter(f => f.pos && t - f.at < 6 && view.t >= 0).map(f => ({ ...f, now: add(f.pos, f.vel, t - f.at) }));
@@ -70,9 +79,13 @@ export function makePlayer(kind, r, sky, kite) {
     const seen = known.filter(f => t - f.at < 1.5);
     if (seen.length && (t - targetAt > 3 / (1.01 - K.keep * 0.9) / 3 || !seen.some(f => f.id === target))) {
       const cost = f => { const d = len(sub(f.now, pos)), a = angle(me.dir, unit(sub(f.now, pos)));
+        if (f.barge) { // a barge never shoots: who bothers with it, and when?
+          const near = Math.min(...seen.filter(o => !o.barge).map(o => len(sub(o.now, pos))), 1e4);
+          if (K.pick === 'stick') return 1e6; if (K.pick === 'alone') return near > 200 ? -1e3 : 1e6;
+          if (K.pick === 'handy') return d * 0.7 + a * 90 - 70; if (K.pick === 'threat') return d * 0.5 + a * 80 - 110; }
         if (K.pick === 'nearest') return d;
         if (K.pick === 'stick') return f.id === target ? -1 : d;
-        if (K.pick === 'alone') return d * 0.6 + a * 60 - Math.min(...known.filter(o => o !== f).map(o => len(sub(o.now, f.now))), 300) * 0.8;
+        if (K.pick === 'alone') return d * 0.6 + a * 60 - Math.min(...known.filter(o => o !== f && !o.barge).map(o => len(sub(o.now, f.now))), 300) * 0.8;
         if (K.pick === 'handy') return d * 0.7 + a * 90 - (1 - f.hull) * 60;
         return d * 0.5 + a * 80 - (1 - f.hull) * 120 - (f.warn ? 80 : 0) - (angle(f.dir, unit(sub(pos, f.now))) < 0.4 ? 60 : 0); };
       const best = seen.reduce((b, f) => { const c = cost(f); return c < b[0] ? [c, f] : b; }, [1e9, null])[1];
@@ -80,7 +93,7 @@ export function makePlayer(kind, r, sky, kite) {
     }
     const foe = known.find(f => f.id === target);
     // Cover, when hurt.
-    if (!cover && t > coverRest && me.hull / kite.full < K.nerve && known.some(f => len(sub(f.now, pos)) < 260)) {
+    if (!cover && t > coverRest && me.hull / kite.full < K.nerve && known.some(f => !f.barge && len(sub(f.now, pos)) < 260)) {
       const c = nearestOf(sky.clouds, pos, (c, p) => len(sub([c.x, c.y, c.z], p)) + 60 * angle(me.dir, unit(sub([c.x, c.y, c.z], p))));
       if (c && len(sub([c.x, c.y, c.z], pos)) < 420) cover = { c, until: t + r.range(9, 15), a: r.range(0, 6) };
     }
@@ -96,12 +109,12 @@ export function makePlayer(kind, r, sky, kite) {
       if (d < K.reach && t - foe.at < 0.8 && angle(me.dir, lead) < (R.swivel + 2) * DEG) fire = true;
       if (!want) {
         want = lead;
-        if (d < 30 || (shy && t < shy.until)) { if (!shy || t > shy.until) shy = { until: t + 0.9, dir: unit(add(cross(unit(to), [0, 1, 0]), [0, r.range(-0.4, 0.7), 0])) }; want = shy.dir; }
-        else if (d > 260 && kind === 'ace' && pos[1] < foe.now[1] + 40 && me.speed > 26) { // gain height first
+        if (d < (foe.barge ? 40 : 30) || (shy && t < shy.until)) { if (!shy || t > shy.until) shy = { until: t + 0.9, dir: unit(add(cross(unit(to), [0, 1, 0]), [0, r.range(-0.4, 0.7), 0])) }; want = shy.dir; }
+        else if (d > 260 && kind === 'ace' && !foe.barge && pos[1] < foe.now[1] + 40 && me.speed > 26) { // gain height first
           const c = nearestOf(sky.warm, pos, (c, p) => Math.hypot(c.x - p[0], c.z - p[2]));
           const h = c && Math.hypot(c.x - pos[0], c.z - pos[2]) < 200 ? unit([c.x - pos[0], 40, c.z - pos[2]]) : unit([to[0], Math.abs(d) * 0.25, to[2]]); want = h;
-        } else if (kind === 'careful' && d < 100 && angle(me.dir, lead) > 0.6) want = unit(add(cross(unit(to), [0, dot(cross(unit(to), [0, 1, 0]), me.dir) > 0 ? 1 : -1, 0]), me.dir, 0.5)); // keep off, sideways
-        if (d < 75 && angle(me.dir, foe.dir) < 0.6 && me.speed > 30) brake = 0.7;
+        } else if (kind === 'careful' && !foe.barge && d < 100 && angle(me.dir, lead) > 0.6) want = unit(add(cross(unit(to), [0, dot(cross(unit(to), [0, 1, 0]), me.dir) > 0 ? 1 : -1, 0]), me.dir, 0.5)); // keep off, sideways
+        if (d < 75 && !foe.barge && angle(me.dir, foe.dir) < 0.6 && me.speed > 30) brake = 0.7;
       }
     }
     // Nobody circles for ever: after 5 to 9 s close by with no one lined up, fly straight out for 3 s, then turn back in.
