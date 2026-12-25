@@ -31,6 +31,7 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
 - **An attack** begins with `Events.attack_warned(kite, target)` and is over with `Events.attack_ended(kite)`; `kite` is the attacker in both. Exactly one end for each warning.
   - The attacker's pilot sends both. The end comes when the last bolt can no longer hit, or as soon as he breaks off, falls, or his target falls or is gone. It comes before `attack_dodged` and `kite_opened`.
   - If he is taken out with `Game.world.remove_kite` during an attack, `World` sends the end for him, just before `kite_removed`.
+  - If a checkpoint puts him back with `Game.world.put` during an attack, his pilot sends the end on his next tick.
   - Restart, harbour and title clear every kite without `attack_ended` or `kite_removed`. Listeners forget their warnings on `flight_started` and when the phase becomes `harbour` or `title`, but not when it becomes `paused`.
   - Listeners: look (pennant down), sound (its warning is over), ui (mirror and warning). They show the warning until the end and count no seconds of their own, because the setting `help_warning` and each rival change the length.
 - **`Game`** (autoload). Phase (`title`, `harbour`, `flying`, `paused`, `down`), current flight, clock `seconds()`, chance `random("part")`, restart, `progress`, `save()` and `quit()`, which stops the sound before the program ends. Only `Game` writes the phase.

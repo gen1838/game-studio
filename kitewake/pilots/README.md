@@ -4,7 +4,7 @@
 
 ## What others can use
 
-- **Events:** `attack_warned(rival, target)` pennant up and whistle; `attack_dodged(target, rival)`; `kite_opened(rival, longest seconds)`; `kite_closed(rival)`. An opening ends with `kite_closed`: the seconds are only the longest it can last.
+- **Events:** `attack_warned(rival, target)` pennant up and whistle; `attack_ended(rival)` pennant down, once for each `attack_warned`; `attack_dodged(target, rival)`; `kite_opened(rival, longest seconds)`; `kite_closed(rival)`. An opening ends with `kite_closed`: the seconds are only the longest it can last.
 - **On the pilot** (`kite.pilot`): `state`, `open`, `head_on`, `aim`, and the signals `state_changed`, `warning_ended`, `volley_begun`, `passed`. Barnaby also `rolled`, `roll` (0 to 1, for turning his kite round itself) and `in_sun()`.
 - `target` is the player unless a flight sets another kite.
 

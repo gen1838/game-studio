@@ -15,7 +15,7 @@ extends RefCounted
 ## REPOSITIONING and only up to `dive_speed`. It never touches aim, warning or opening.
 ## All numbers: rules/numbers.json, group `first_rival`, then pilots/habits.json. See `number`.
 
-## For whoever wants more than Events tells. `warning_ended` comes with every end of a warning.
+## For whoever wants more than Events tells. `warning_ended` comes together with Events.attack_ended.
 signal state_changed(from: StringName, to: StringName, why: String)
 signal warning_ended()
 signal volley_begun()
@@ -187,6 +187,10 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 	_spread = 0.0
 	_fire = false
 	if not is_instance_valid(target):
+		# Also when the one he was attacking has been taken away.
+		_end_attack()
+		if state in ATTACKING or state == LEAVE:
+			_go(GAIN, "nobody left to attack")
 		target = Game.world.player if Game.world != null else null
 		if target == null:
 			return KiteInput.new()
@@ -599,6 +603,8 @@ func _lower_pennant() -> void:
 	if _pennant:
 		_pennant = false
 		warning_ended.emit()
+		if is_instance_valid(_kite) and _kite.is_inside_tree():
+			Events.attack_ended.emit(_kite)
 
 
 ## The only way out of an attack, however it ends.

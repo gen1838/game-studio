@@ -7,8 +7,8 @@ extends CanvasLayer
 ## - Prompt: Events.goal_changed(words or key). "[slip] when he whistles" shows that button until it is done;
 ##   without a button it is a goal and goes after six seconds. An empty text means done.
 ## - Air line: Events.line_spoken(who, key or words). A "must" line waits for the end of an attack.
-## - Danger: Events.attack_warned opens it; attack_dodged, kite_opened or the volley's time closes it. If the
-##   target is not the player, the attacker gets a mark with the target's name.
+## - Danger: from Events.attack_warned until attack_ended; the ui counts no time of its own. If the target is
+##   not the player, the attacker gets a mark with the target's name.
 ## - Bell: Events.bell_answered(kite, place, false_bell), or bell_rung by another kite, sent when the bell is
 ##   struck. The rings come when the sound arrives, with the pilot's name: a kite's meta "who", or a person's
 ##   name in the kite's name, as in sound/.

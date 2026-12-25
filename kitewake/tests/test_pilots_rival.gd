@@ -277,6 +277,10 @@ func test_events_in_the_game(t: Check) -> void:
 	var opened := func(kite: Node3D, seconds: float) -> void:
 		heard.append("opened")
 		kites.append(kite == rival and seconds > 0.0)
+	var ended := func(kite: Node3D) -> void:
+		heard.append("ended")
+		kites.append(kite == rival)
+	Events.attack_ended.connect(ended)
 	var closed := func(kite: Node3D) -> void:
 		heard.append("closed")
 		kites.append(kite == rival)
@@ -298,7 +302,7 @@ func test_events_in_the_game(t: Check) -> void:
 	you.slip = true
 	await _until(t, func() -> bool: return pilot.state == Rival.LEAVE, "wait 2")
 	await _until(t, func() -> bool: return pilot.state == Rival.GAIN, "wait 3")
-	t.equal(heard, ["warned", "dodged", "opened", "closed"] as Array[String], "a clean dodge")
+	t.equal(heard, ["warned", "ended", "dodged", "opened", "closed"] as Array[String], "a clean dodge")
 	t.ok(hits.size() <= 1, "%d bolts hit in spite of the slip" % hits.size())
 	heard.clear()
 	hits.clear()
@@ -306,7 +310,7 @@ func test_events_in_the_game(t: Check) -> void:
 	await _until(t, func() -> bool: return pilot.state == Rival.GAIN, "wait 5")
 	t.ok(hits.size() >= 4, "only %d of 5 bolts hit a kite that flies straight on" % hits.size())
 	t.equal(pilot.hits, hits.size(), "he counts his hits")
-	t.equal(heard, ["warned"] as Array[String], "so many hits are no clean dodge")
+	t.equal(heard, ["warned", "ended"] as Array[String], "so many hits are no clean dodge")
 	t.ok(false not in kites, "every event names the right kites")
 
 	# A restart from a checkpoint in the middle of an attack.
@@ -318,7 +322,9 @@ func test_events_in_the_game(t: Check) -> void:
 	t.near(rival.hull, Rules.num("first_rival.hull"), 0.0, "his hull after a restart")
 	t.ok(pilot.state in Rival.REPOSITIONING and not pilot.open, "a restart ends the attack")
 	await _until(t, func() -> bool: return pilot.state == Rival.WARN, "wait 7")
+	heard.clear()
 	rival.lose_hull(1000.0, "bolt")
+	t.equal(heard, ["ended"] as Array[String], "his fall ends his attack")
 	t.equal(pilot.state, Rival.FALL, "shot down")
 	var height := rival.position.y
 	await t.ticks(360)
@@ -326,11 +332,46 @@ func test_events_in_the_game(t: Check) -> void:
 	t.ok(rung[0] >= 2, "and rings: %d times in 6 s" % rung[0])
 	Events.bolt_hit.disconnect(hit)
 	Events.bell_rung.disconnect(bell)
+	Events.attack_ended.disconnect(ended)
 	Events.attack_warned.disconnect(warned)
 	Events.attack_dodged.disconnect(dodged)
 	Events.kite_opened.disconnect(opened)
 	Events.kite_closed.disconnect(closed)
 	Game.to_title()
+
+
+## Whom he attacks falls, or is taken out of the world, in the middle of the attack.
+func test_attack_ends_with_its_target(t: Check) -> void:
+	for removed: bool in [false, true]:
+		Game.start_flight("first_flight", 1)
+		var world := Game.world
+		world.put(world.player, {"position": [0, 1500, 0]})
+		world.player.pilot = Straight.new()
+		var friend := world.add_kite(&"friend", Straight.new(), {"position": [300, 1500, 0]})
+		var pilot := Rival.new()
+		pilot.introduces_himself = false
+		pilot.target = friend
+		var rival := world.add_kite(&"rival", pilot, {"position": [340, 1580, -120]})
+		var warned := [0]
+		var ended := [0]
+		var on_warned := func(kite: Node3D, target: Node3D) -> void: warned[0] += int(kite == rival and target == friend)
+		var on_ended := func(kite: Node3D) -> void: ended[0] += int(kite == rival)
+		Events.attack_warned.connect(on_warned)
+		Events.attack_ended.connect(on_ended)
+		await _until(t, func() -> bool: return pilot.state == Rival.VOLLEY, "wait for the volley")
+		t.equal([warned[0], ended[0]], [1, 0], "one attack, under way")
+		if removed:
+			world.remove_kite(friend)
+		else:
+			friend.lose_hull(1000.0, "bolt")
+		await t.ticks(4)
+		t.equal(ended[0], 1, "removed: %s, ends of the attack" % removed)
+		t.ok(pilot.state not in Rival.ATTACKING, "he stops")
+		await t.ticks(120)
+		t.equal(ended[0], warned[0], "removed: %s, one end for each attack" % removed)
+		Events.attack_warned.disconnect(on_warned)
+		Events.attack_ended.disconnect(on_ended)
+		Game.to_title()
 
 
 ## Real rock, felt with rays: a wall across his way to the player.

@@ -316,7 +316,7 @@ func _draw_friends_attackers() -> void:
 		var at := _to_screen(camera, place) - Vector2(0.0, above + 48.0)
 		at = at.clamp(Vector2(INSET, INSET), size - Vector2(INSET, INSET + 48.0))
 		UiLook.pennant(self, at, 30.0, 42.0)
-		UiLook.name_tag(self, mirror.others[kite]["words"], at - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0), _room())
+		UiLook.name_tag(self, mirror.others[kite], at - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0), _room())
 
 
 func _room() -> Rect2:

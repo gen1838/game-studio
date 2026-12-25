@@ -19,12 +19,13 @@ const STAY := 1.0
 
 ## Bells that sound behind the player: {"at": Vector3, "called": name or ""}. The display fills it.
 var bells: Array[Dictionary] = []
-## Attackers whose whistle is meant for a friend: {"until": seconds, "whom": the friend, "words": "Chasing Jory"}.
-var others: Dictionary[Node3D, Dictionary] = {}
+## Attackers whose whistle is meant for a friend, with the words for their mark: "Chasing Jory".
+var others: Dictionary[Node3D, String] = {}
 
 var _view := SubViewport.new()
 var _camera := Camera3D.new()
-var _warnings: Dictionary[Node3D, float] = {}
+## Attackers whose whistle is meant for the player.
+var _warnings: Dictionary[Node3D, bool] = {}
 var _frame := 0
 var _slip := UiGlyph.new()
 var _faces := UiFaces.new()
@@ -51,39 +52,25 @@ func _ready() -> void:
 	_slip.tall = 32.0
 	_slip.visible = false
 	add_child(_slip)
-	Events.attack_warned.connect(func(kite: Node3D, target: Node3D) -> void:
-		if Game.world == null or kite == Game.world.player:
-			return
-		# Until the volley is over by the rules' own numbers; a dodge or a hit list ends it sooner.
-		var until := Game.seconds() + Rules.num("first_rival.warning_time") * Options.num("help_warning") + Rules.num("first_rival.volley_size") * Rules.num("first_rival.volley_gap") + 0.6
-		others.erase(kite)
-		if target == Game.world.player:
-			_warnings[kite] = until
-		elif Options.on("sound_signs"):
-			var whom := _faces.who_flies(target)
-			others[kite] = {"until": until, "whom": target, "words": UiText.of("chasing") % (UiText.of("a_friend") if whom.is_empty() else _faces.name_of(whom))})
-	Events.attack_dodged.connect(func(kite: Node3D, by: Node3D) -> void:
-		# Written either way round, the attacker is one of the two.
-		for each: Node3D in [kite, by]:
-			_warnings.erase(each)
-			others.erase(each)
-		if Game.world != null and Game.world.player in [kite, by]:
-			_dodges += 1)
-	Events.kite_opened.connect(func(kite: Node3D, _seconds: float) -> void: _forget(kite))
-	Events.kite_removed.connect(_forget)
-	Events.kite_fell.connect(func(kite: Node3D, _reason: String) -> void:
-		_forget(kite)
+	Events.attack_warned.connect(_warn)
+	Events.attack_ended.connect(func(kite: Node3D) -> void:
+		_warnings.erase(kite)
+		others.erase(kite))
+	Events.attack_dodged.connect(func(kite: Node3D, _by: Node3D) -> void:
 		if Game.world != null and kite == Game.world.player:
-			_warnings.clear())
+			_dodges += 1)
 
 
-## This attack is over, or whoever it was meant for is gone.
-func _forget(kite: Node3D) -> void:
-	_warnings.erase(kite)
-	others.erase(kite)
-	for attacker: Node3D in others.keys():
-		if others[attacker]["whom"] == kite:
-			others.erase(attacker)
+## Shows until attack_ended, which comes exactly once for each attack. Only a restart, the harbour and the
+## title take kites away without it; then the display calls `clear`.
+func _warn(kite: Node3D, target: Node3D) -> void:
+	if Game.world == null or kite == Game.world.player:
+		return
+	if target == Game.world.player:
+		_warnings[kite] = true
+	elif Options.on("sound_signs"):
+		var whom := _faces.who_flies(target)
+		others[kite] = UiText.of("chasing") % (UiText.of("a_friend") if whom.is_empty() else _faces.name_of(whom))
 
 
 func clear() -> void:
@@ -119,12 +106,6 @@ func _is_behind(kite: Node3D) -> bool:
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree() or Game.world == null or not is_instance_valid(Game.world.player):
 		return
-	for kite: Node3D in _warnings.keys():
-		if not is_instance_valid(kite) or Game.seconds() > _warnings[kite]:
-			_warnings.erase(kite)
-	for kite: Node3D in others.keys():
-		if not is_instance_valid(kite) or Game.seconds() > others[kite]["until"]:
-			others.erase(kite)
 	if _is_somebody_behind():
 		_stays_until = Game.seconds() + STAY
 	if not is_out():
@@ -212,7 +193,7 @@ func _draw_signs(middle: Vector2, radius: float) -> void:
 		if _warnings.has(kite) or others.has(kite):
 			UiLook.pennant(self, spot + Vector2(0, 5), 20.0, 30.0)
 		if others.has(kite) and _is_behind(kite):
-			tags.append(_name_beside(others[kite]["words"], tags))
+			tags.append(_name_beside(others[kite], tags))
 		UiLook.piece(self, PackedVector2Array([spot + Vector2(-11, 0), spot + Vector2(0, -7), spot + Vector2(11, 0), spot + Vector2(0, 4)]), UiLook.PLATE, 2.5)
 
 

@@ -18,6 +18,8 @@ const CLIMB := &"climb"
 const CHASE := &"chase"
 ## Circles up in the nearest warm air between attacks. Needs a WarmSky.
 const WARM := &"warm"
+## m/s. A dive ends here: who dives longer cannot be passed, and gets no opening.
+const FAST_ENOUGH := 42.0
 
 
 ## Columns of warm air, one every 300 m, as strong and as wide as the rules say.
@@ -162,7 +164,8 @@ class Person:
 				var inwards := asin(35.0 / away) if away > 35.0 else PI / 2.0 + (35.0 - away) / 35.0
 				wish = Rival._pitched((off_middle / away).rotated(Vector3.UP, inwards), 0.0 if model.speed > 22.0 else -6.0)
 				gain = 3.0
-			if dives and _answered and under_fire and not passed and not rival.head_on and kite.position.y > 60.0:
+			if dives and _answered and under_fire and not passed and not rival.head_on and kite.position.y > 60.0 \
+					and model.speed < FAST_ENOUGH:
 				wish = Rival._pitched(wish, -35.0)
 				gain = 4.0
 		if wish.y > 0.0 and model.speed < (skill["spend"] if rival.state == Rival.LEAVE else skill["nose"]):

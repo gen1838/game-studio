@@ -17,7 +17,7 @@ func test_air_line_gives_way_to_a_warning(check: Check) -> void:
 	t.ok(display().mirror.in_danger(), "and hangs out the pennant")
 	Events.line_spoken.emit("barnaby", "plain")
 	await wait(3)
-	Events.attack_dodged.emit(Game.world.player, rival)
+	Events.attack_ended.emit(rival)
 	await wait(4)
 	t.ok(line.visible and line._now["text"] == WORDS["must"]["text"], "a line that must be heard comes back: %s" % line._now)
 	await wait(300)
@@ -25,8 +25,31 @@ func test_air_line_gives_way_to_a_warning(check: Check) -> void:
 	Events.attack_warned.emit(rival, Game.world.player)
 	await wait(3)
 	t.ok(display().mirror.in_danger(), "warned again")
-	await wait(240)
-	t.ok(not display().mirror.in_danger(), "a warning ends by itself")
+	await wait(600)
+	t.ok(display().mirror.in_danger(), "a warning lasts as long as the attack, however long that is")
+	Game.pause()
+	await wait(3)
+	Game.resume()
+	t.ok(display().mirror.in_danger(), "a pause does not end it")
+	Events.attack_ended.emit(rival)
+	t.ok(not display().mirror.in_danger(), "the end of the attack does")
+	await finish()
+
+
+func test_no_warning_is_left_behind(check: Check) -> void:
+	await begin(check)
+	for leave: Callable in [Game.restart, Game.to_harbour, Game.to_title]:
+		await fly_high()
+		var mirror := display().mirror
+		var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
+		var other := Game.world.add_kite(&"rival_2", null, {"position": [50, 900, 100]})
+		var friend := Game.world.add_kite(&"jory", null, {"position": [50, 900, 0]})
+		Events.attack_warned.emit(rival, Game.world.player)
+		Events.attack_warned.emit(other, friend)
+		t.ok(mirror.in_danger() and mirror.others.size() == 1, "two attacks")
+		leave.call()
+		t.ok(not mirror.in_danger() and mirror.others.is_empty(), "%s forgets both" % leave.get_method())
+		await wait(3)
 	await finish()
 
 
@@ -115,7 +138,7 @@ func test_mirror_only_with_somebody_behind(check: Check) -> void:
 	Events.attack_warned.emit(rival, me)
 	await _hold(rival, Vector3(0, 0, 900), 5)
 	t.ok(mirror.is_out(), "a whistle always brings it out")
-	Events.attack_dodged.emit(rival, me)
+	Events.attack_ended.emit(rival)
 	await _hold(rival, Vector3(0, 0, -150), 70)
 	t.ok(not mirror.is_out(), "gone again")
 	Options.put("mirror", "off")
