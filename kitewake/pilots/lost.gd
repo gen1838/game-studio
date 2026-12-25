@@ -4,6 +4,8 @@ extends Follower
 ## - CALLING: he circles his place and rings much too fast. When you ring he stops, listens and answers: after
 ##   2 s, then after 1, then at once, because he begins to trust you.
 ## - BOLTING: the first time you come near he takes fright and flees a short way, never out of the cloud.
+##   After that he comes a little way towards every ring of yours, and each time he counts from
+##   further off as found, so whoever keeps ringing has him in the end.
 ## - FOUND: you are beside him. From here the flight gives his kite to follower.gd, with a torn wing.
 ## Numbers: pilots/habits.json, group `lost`.
 
@@ -20,6 +22,10 @@ var _listens_until := -INF
 var _next_ring := 0.0
 var _bolted := false
 var _flee_until := -INF
+var _heard_at := Vector3.ZERO
+var _goes_until := -INF
+## Two who circle in white can miss each other for ever, so each ring near him makes this wider.
+var _found_near := 0.0
 var _flee_to := Vector3.ZERO
 
 
@@ -47,12 +53,14 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 	elif state == BOLTING and _time > _flee_until:
 		_middle = _kite.position
 		_go(CALLING, "out of breath")
-	elif state == CALLING and _bolted and far < _own(&"found_near"):
+	elif state == CALLING and _bolted and far < _found_near:
 		_go(FOUND, "you are beside him")
 	_ring_the_bell()
 	var asked := KiteInput.new()
 	if state == BOLTING:
 		_steer(asked, _flee_to - _kite.position, Rules.num("flight.level_speed"))
+	elif _time < _goes_until and Air.sample(_kite.position + (_heard_at - _kite.position).limit_length(40.0)).cloud > 0.5:
+		_steer(asked, _heard_at - _kite.position, Rules.num("later.follower_speed_alone"))
 	else:
 		_steer(asked, _circle(_middle, _own(&"radius")), Rules.num("later.follower_speed_alone"))
 	return asked
@@ -67,6 +75,8 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 	_listens_until = -INF
 	_next_ring = _own(&"ring_every")
 	_bolted = false
+	_goes_until = -INF
+	_found_near = _own(&"found_near")
 	answers = 0
 	_middle = place if place.is_finite() else kite.position
 	_go(CALLING, "a new start")
@@ -90,6 +100,17 @@ func _on_bell_rung(kite: Node3D, at: Vector3) -> void:
 		return
 	_answer_at = _time + maxf(_own(&"first_answer") - answers, 0.0)
 	_listens_until = _answer_at + _own(&"listens")
+	if _bolted and state == CALLING:
+		# Every ring brings him nearer, as long as there is cloud to hide in and nothing in the way.
+		if at.distance_to(_kite.position) < _own(&"found_most"):
+			_found_near = minf(_found_near + _own(&"found_wider"), _own(&"found_most"))
+		# At his own height: he shows where the cloud is still light, and does not sink with you.
+		at.y = _middle.y
+		var nearer := _middle.move_toward(at, _own(&"comes_nearer"))
+		if Air.sample(nearer).cloud > 0.5 and _is_free(_middle, nearer - _middle):
+			_middle = nearer
+		_heard_at = at
+		_goes_until = _time + _own(&"goes_for")
 
 
 ## Away from you, but only where the cloud still hides him and nothing is in the way.

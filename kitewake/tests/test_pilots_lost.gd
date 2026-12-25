@@ -114,6 +114,23 @@ func test_found_by_ear(t: Check) -> void:
 		_stop()
 
 
+## Levels saw it: somebody who only circles and rings, and does not look for him. He comes in the end.
+func test_ringing_brings_him(t: Check) -> void:
+	for off: Vector3 in [Vector3(90.0, 0.0, 80.0), Vector3(-140.0, -60.0, 0.0), Vector3(0.0, 40.0, 150.0)]:
+		var lost := _start(Still.new())
+		var world := Game.world
+		lost._bolted = true
+		world.put(world.player, {"position": [PLACE.x + off.x, PLACE.y + off.y, PLACE.z + off.z], "yaw": 0, "speed": 30})
+		var seconds := 0.0
+		while lost.state != Lost.FOUND and seconds < 120.0:
+			await t.tree.physics_frame
+			seconds += 1.0 / 60.0
+			if fmod(seconds, 4.0) < 1.0 / 60.0:
+				Events.bell_rung.emit(world.player, world.player.position)
+		t.ok(seconds < 60.0, "from %s away he is found after %.0f s" % [off, seconds])
+		_stop()
+
+
 ## Circles where he is.
 class Still:
 	extends RefCounted

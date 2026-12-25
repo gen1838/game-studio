@@ -87,6 +87,8 @@ var warm_air: Array = []
 var sun := Vector3.ZERO
 ## For Kite: bolts cannot take his hull below this.
 var hull_floor := 0.0
+## The others he takes turns with. Left empty: every Rival in the air.
+var company: Array[Rival] = []
 ## His own stream of chance. Left empty it comes from Game.
 var chance: RandomNumberGenerator = null
 ## Checks replace this with their own rock: (from, direction, metres) -> is it clear?
@@ -109,6 +111,7 @@ var _time := 0.0
 var _since := 0.0
 var _warned_at := -INF
 var _rested_at := 0.0
+var _volley_over_at := -INF
 var _bolts := 0
 var _wide := false
 var _judged := false
@@ -330,6 +333,7 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 		Events.hull_changed.emit(kite, number(&"hull") * start_hull)
 	_time = 0.0
 	_warned_at = -INF
+	_volley_over_at = -INF
 	_way_until = -INF
 	_you = Vector3.INF
 	_blind = false
@@ -467,6 +471,10 @@ func _gain() -> Vector3:
 
 
 func _get_behind(delta: float) -> Vector3:
+	var my_turn := _my_turn()
+	if not my_turn:
+		# Behind you and above, in the mirror. This time does not make him impatient.
+		_rested_at = _time
 	_faced = _faced + delta if _off_tail > number(&"front_near_tail") else maxf(0.0, _faced - delta)
 	if _time - _rested_at > number(&"front_wait") and _faced > number(&"front_after"):
 		_faced = 0.0
@@ -476,7 +484,7 @@ func _get_behind(delta: float) -> Vector3:
 		_drawing_off = true
 		_go(FRONT, "you keep turning away from his dives")
 	elif _time - _warned_at > number(&"again_after") and _distance > number(&"attack_distance_max") \
-			and _distance < number(&"dive_from") and _off_tail < number(&"attack_side") and _likes_the_place():
+			and _distance < number(&"dive_from") and _off_tail < number(&"attack_side") and _likes_the_place() and my_turn:
 		_go(DIVE, "behind you")
 	var wish := (_place_behind() - _at).normalized()
 	return _pitched(wish, minf(_pitch_of(wish), number(&"climb_out_angle") if _speed > number(&"climb_speed") else -3.0))
@@ -575,6 +583,8 @@ func _dive() -> Vector3:
 		_go(GAIN, "off your tail")
 	elif _since > number(&"dive_time"):
 		_go(GAIN, "cannot catch you")
+	elif not _my_turn():
+		_go(GAIN, "another was quicker")
 	elif behind and _distance <= number(&"attack_distance_max") and _pointed_at(wish) \
 			and _speed > _your_velocity.length() + number(&"warn_faster") and _may_attack():
 		_raise_pennant(false)
@@ -602,7 +612,7 @@ func _front() -> Vector3:
 		var up := _you.y + number(&"front_above") - _at.y - _speed * _ahead.y * 1.5
 		return _pitched(-_to, clampf(up * 0.4, -25.0, 20.0))
 	var wish := _to / _distance
-	if _distance < _front_least():
+	if _distance < _front_least() or not _my_turn():
 		_drawing_off = true
 		if _off_tail < number(&"front_near_tail") and not _impatient():
 			_go(GET_BEHIND, "you turned away")
@@ -645,6 +655,7 @@ func _volley(delta: float) -> Vector3:
 		_fire = true
 		_bolts += 1
 		if _bolts >= int(number(&"volley_size")):
+			_volley_over_at = _time
 			_go(PASS, "the last bolt has left")
 	return wish
 
@@ -729,7 +740,36 @@ func _raise_pennant(from_the_front: bool) -> void:
 ## An attack may not begin when he cannot see you, or when rock would spoil it.
 func _may_attack() -> bool:
 	var far := _speed * number(&"look_before_attack")
-	return not _blind and clear_way.call(_at, _to / _distance, _distance) and clear_way.call(_at, _ahead, far)
+	return not _blind and _my_turn() and clear_way.call(_at, _to / _distance, _distance) and clear_way.call(_at, _ahead, far)
+
+
+## Several rivals take turns: one pennant at a time, `fight.next_warning` seconds after another's volley, and never
+## while one of them is open, because you have earned that.
+func _my_turn() -> bool:
+	for other: Rival in _company():
+		if other == self or other.friend != friend or other.target != target or other.state == FALL:
+			continue
+		if other.state in ATTACKING or other.open or other.rested() < Rules.num("fight.next_warning"):
+			return false
+		# Whoever was last lets the others go first, for a while.
+		if rested() < number(&"turn_yields") and other.rested() > rested() and other.state in REPOSITIONING and other.state != WAIT:
+			return false
+	return true
+
+
+## Seconds since his last volley.
+func rested() -> float:
+	return _time - _volley_over_at
+
+
+func _company() -> Array[Rival]:
+	if not company.is_empty() or Game.world == null:
+		return company
+	var all: Array[Rival] = []
+	for kite: Node3D in Game.world.kites():
+		if kite.get(&"pilot") is Rival:
+			all.append(kite.get(&"pilot"))
+	return all
 
 
 ## A slip begun after the pennant fixes his aim. Read from the kite itself: a refused slip does nothing.
@@ -750,13 +790,18 @@ func _judge() -> void:
 		return
 	_judged = true
 	_lower_pennant()
-	_clean = hits <= int(Rules.num("dodge.clean_dodge_max_hits")) and (not _must_slip or aim_fixed)
+	_clean = hits <= _forgiven() and (not _must_slip or aim_fixed)
 	_wide = false
 	if _clean:
 		_give_shots()
 		if _kite.is_inside_tree():
 			Events.attack_dodged.emit(target, _kite)
 		_open_up(number(&"pass_time") + number(&"opening_max"))
+
+
+## One graze of a volley is forgiven. Of a single bolt there is nothing to forgive.
+func _forgiven() -> int:
+	return mini(int(Rules.num("dodge.clean_dodge_max_hits")), int(number(&"volley_size")) - 1)
 
 
 func _give_shots() -> void:
@@ -766,7 +811,7 @@ func _give_shots() -> void:
 ## Told by the crossbow through Events.bolt_hit. The checks call it themselves.
 func bolt_landed() -> void:
 	hits += 1
-	if _judged and _clean and state in [PASS, LEAVE] and hits > int(Rules.num("dodge.clean_dodge_max_hits")):
+	if _judged and _clean and state in [PASS, LEAVE] and hits > _forgiven():
 		_clean = false
 		if not _open_anyway():
 			_close()

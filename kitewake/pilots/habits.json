@@ -12,6 +12,7 @@
     "dazzled_again": { "value": 10, "unit": "s after one surprise out of the sun before the next", "reason": "Guess. Or whoever stays in the sun keeps him open for ever" },
     "sun_memory": { "value": 1.5, "unit": "s: a hit counts as out of the sun so long after you were in it", "reason": "npc simulation: at the moment of the hit alone the rule almost never came true, because he moves on while bolts fly" },
     "surprise_from_flight": { "value": 6, "unit": "number of the flight", "reason": "numbers.json, later: from flight 6. Flights 3 to 5 were measured without it" },
+    "turn_yields": { "value": 30, "unit": "s after his own volley in which he lets the others attack first", "reason": "npc simulation: without it a heron attacked five times for each time of the gannet" },
     "patience": { "value": 20, "unit": "s without an attack, then he attacks from any side", "reason": "Or who circles is never attacked: up to 150 s of silence" },
     "dive_time": { "value": 20, "unit": "s, then he breaks off", "reason": "With 15 he once gave up 1 m short, and 64 s went by without a pennant" },
     "judge_after": { "value": 0.8, "unit": "s after the last bolt, if you did not slip", "reason": "So long until the last bolt has passed" },
@@ -48,6 +49,11 @@
     "low_above": { "value": 50, "unit": "m above you, below half hull", "reason": "Guess. No more sun" },
     "cloud_look_ahead": { "value": 3, "unit": "s of flight he watches for cloud", "reason": "Guess. He brakes and goes round" }
   },
+  "raider": {
+    "heron_volley": { "value": 1, "unit": "bolts", "reason": "numbers.json: heron_damage, one bolt" },
+    "wren_warning": { "value": 1.2, "unit": "s", "reason": "npc simulation: from so near a bolt hit 1.4 s after the pennant with 0.9; no other rival is under 1.67" },
+    "wren_nearest": { "value": 75, "unit": "m", "reason": "attack_distance_min for wren_distance 90" }
+  },
   "fergus": {
     "lure_near": { "value": 130, "unit": "m from his cracked bell: there he strikes first", "reason": "Guess" },
     "lure_every": { "value": 6, "unit": "s between two strokes of the bell nobody asked for", "reason": "Guess" },
@@ -81,6 +87,10 @@
     "listens": { "value": 4, "unit": "s of silence after his answer", "reason": "Guess. So that his answer is heard as one" },
     "bolt_near": { "value": 90, "unit": "m from you", "reason": "Guess" },
     "bolt_time": { "value": 4, "unit": "s", "reason": "Guess. 130 m further: one more ring" },
+    "comes_nearer": { "value": 40, "unit": "m towards you for each ring he hears, after he has bolted", "reason": "levels: a searcher who circled where he had last heard him never found him" },
+    "found_wider": { "value": 20, "unit": "m more for each ring he hears within found_most, after he has bolted", "reason": "levels: 4 of 8 searchers by ear never found him in 120 s" },
+    "found_most": { "value": 130, "unit": "m", "reason": "levels. follower.gd pulls him in from there" },
+    "goes_for": { "value": 3, "unit": "s towards you after each ring", "reason": "Two circles round one middle can miss each other for ever" },
     "found_near": { "value": 45, "unit": "m from you", "reason": "Guess. A little more than lead.rejoin_distance, because you hardly see him" }
   }
 }
