@@ -32,23 +32,34 @@ await page.goto(`http://127.0.0.1:${server.address().port}/`);
 const built = await page.evaluate(async (layout) => {
   const THREE = await import('three');
   const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+  // Counts what WebGL is asked to draw for one picture, in update() and in the render that follows, shadows included.
+  // Many draws sent in one call are one draw call; every triangle counts.
+  const count = { on: false, calls: 0, triangles: 0 }, tri = (mode, n) => (mode === 4 ? n / 3 : mode === 5 || mode === 6 ? Math.max(0, n - 2) : 0);
+  const tap = (o, name, f) => { const real = o[name]; o[name] = function (...a) { if (count.on) { count.calls++; count.triangles += f(...a); } return real.apply(this, a); }; };
+  const GL = WebGL2RenderingContext.prototype, many = renderer.getContext().getExtension('WEBGL_multi_draw'), sum = (n, f) => { let t = 0; for (let i = 0; i < n; i++) t += f(i); return t; };
+  tap(GL, 'drawArrays', (m, s, n) => tri(m, n)); tap(GL, 'drawElements', (m, n) => tri(m, n)); tap(GL, 'drawRangeElements', (m, s, e, n) => tri(m, n));
+  tap(GL, 'drawArraysInstanced', (m, s, n, k) => tri(m, n) * k); tap(GL, 'drawElementsInstanced', (m, n, t, o, k) => tri(m, n) * k);
+  if (many) {
+    const M = Object.getPrototypeOf(many);
+    tap(M, 'multiDrawArraysWEBGL', (m, f, fo, c, co, n) => sum(n, (i) => tri(m, c[co + i]))); tap(M, 'multiDrawElementsWEBGL', (m, c, co, t, f, fo, n) => sum(n, (i) => tri(m, c[co + i])));
+    tap(M, 'multiDrawArraysInstancedWEBGL', (m, f, fo, c, co, k, ko, n) => sum(n, (i) => tri(m, c[co + i]) * k[ko + i])); tap(M, 'multiDrawElementsInstancedWEBGL', (m, c, co, t, f, fo, k, ko, n) => sum(n, (i) => tri(m, c[co + i]) * k[ko + i]));
+  }
   const { build } = await import('/place.js');
   const t = performance.now();
-  window.S = { THREE, renderer, place: await build({ THREE, renderer, layout }) };
+  window.S = { THREE, renderer, count, place: await build({ THREE, renderer, layout }) };
   return Math.round(performance.now() - t);
 }, JSON.parse(fs.readFileSync(layoutFile)));
 console.log(`built in ${built} ms`);
 for (const [out, from, to, seconds = '5', w = '1280', h = '720'] of jobs) {
   const r = await page.evaluate(({ from, to, seconds, w, h }) => {
-    const { THREE, renderer, place } = window.S;
+    const { THREE, renderer, count, place } = window.S;
     renderer.setPixelRatio(1); renderer.setSize(w, h, false);
     const camera = new THREE.PerspectiveCamera(50, w / h, 0.5, 6000);
     camera.position.fromArray(from); camera.lookAt(...to); camera.updateMatrixWorld();
-    place.update?.(seconds, camera);
-    const t = performance.now(); renderer.render(place.scene, camera); renderer.getContext().readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4));
+    count.calls = count.triangles = 0; count.on = true; place.update?.(seconds, camera);
+    const t = performance.now(); renderer.render(place.scene, camera); count.on = false; renderer.getContext().readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4));
     const ms = Math.round(performance.now() - t);
-    const i = renderer.info.render;
-    return { url: renderer.domElement.toDataURL('image/jpeg', 0.92), calls: i.calls, triangles: i.triangles, ms };
+    return { url: renderer.domElement.toDataURL('image/jpeg', 0.92), calls: count.calls, triangles: Math.round(count.triangles), ms };
   }, { from: from.split(',').map(Number), to: to.split(',').map(Number), seconds: +seconds, w: +w, h: +h });
   fs.writeFileSync(out, Buffer.from(r.url.split(',')[1], 'base64'));
   console.log(`${out}: ${r.calls} draw calls, ${r.triangles} triangles, drawn in ${r.ms} ms`);

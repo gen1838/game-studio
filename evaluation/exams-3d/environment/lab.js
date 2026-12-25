@@ -1,6 +1,7 @@
 // Runs in the browser. Builds one place, takes the measured pictures, returns numbers and judge pictures.
 import * as THREE from '/c/three/three.module.js';
 import { solidDistance, lineDistance } from '/lab/solids.js';
+import { triangles as kiteTriangles, colours as kiteColours } from '/lab/kite.js';
 
 const PW = 1280, PH = 720, W = 640, H = 360, SW = 320, SH = 180, FOV = 50, NEAR = 0.5, FAR = 6000;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -162,7 +163,7 @@ export async function run(layout, opts) {
     }
     const all = depthOf(false, cam), hard = solid ? depthOf(true, cam) : all, blk = blockOf(cam);
     renderer.setClearColor(cc[0], cc[1]);
-    return { cam, bare, lab: toLab(px, W, H), all, hard, blk, ray: rays(cam) };
+    return { cam, px, bare, lab: toLab(px, W, H), all, hard, blk, ray: rays(cam) };
   }
 
   // ---- what looks solid is solid ----
@@ -190,41 +191,97 @@ export async function run(layout, opts) {
   // ---- half-size Lab and island mask ----
   function half(v) {
     if (v.lab2) return; const L = v.lab2 = new Float32Array(SW * SH * 3), M = v.mask = new Float32Array(SW * SH), D = v.deck = new Uint8Array(SW * SH);
-    const on = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) if (v.all[i] < 1e8) { const p = v.ray.point(i, v.all[i]); if (near(p) && (atDeck(p) || sdf(...p) < 8)) on[i] = 1; }
+    const on = new Uint8Array(SW * SH), over = new Uint8Array(SW * SH);
     for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
-      const k = y * SW + x, i = y * 2 * W + x * 2, q = [i, i + 1, i + W, i + W + 1]; let ok = 1;
-      for (const j of q) { for (let c = 0; c < 3; c++) L[k * 3 + c] += v.lab[j * 3 + c] / 4; for (const n of [j, j - 1, j + 1, j - W, j + W]) if (n >= 0 && n < W * H && !on[n]) ok = 0; }
-      M[k] = ok;
-      for (const j of q) if (on[j] && atDeck(v.ray.point(j, v.all[j]))) D[k] = 1;
+      const k = y * SW + x, i = y * 2 * W + x * 2; for (const j of [i, i + 1, i + W, i + W + 1]) for (let c = 0; c < 3; c++) L[k * 3 + c] += v.lab[j * 3 + c] / 4;
+      if (v.all[i] > 1e8) continue; const p = v.ray.point(i, v.all[i]); if (!near(p)) continue; if (atDeck(p)) on[k] = over[k] = 1; else if (sdf(...p) < 8) on[k] = 1;
     }
+    for (let y = 1; y < SH - 1; y++) for (let x = 1; x < SW - 1; x++) { const k = y * SW + x; M[k] = on[k] && on[k - 1] && on[k + 1] && on[k - SW] && on[k + SW] ? 1 : 0; D[k] = over[k]; }
   }
 
-  // ---- landing: where do the first glances go? ----
-  const landing = [];
-  function measureLanding(v) {
+  // ---- the eye: where do the first glances go, and does an enemy kite come first? ----
+  const landing = [], enemy = [], eye = [];
+  const deckInView = (v) => {
     let vis = 0, tot = 0;
     for (let a = -2; a <= 2; a++) for (let b = -4; b <= 4; b++) {
       const c = Math.cos(deck.turn), n = Math.sin(deck.turn), lx = a * 3.4, lz = b * 3.5;
       const p = project(v.cam, [deck.at[0] + lx * c + lz * n, deck.at[1] + 0.8, deck.at[2] - lx * n + lz * c]); tot++;
       if (p.x < 4 || p.x > W - 4 || p.y < 4 || p.y > H - 4) continue; if (v.blk.z[Math.floor(p.y) * W + Math.floor(p.x)] > p.z - 2.5) vis++;
     }
-    if (vis / tot < 0.4) return;
-    half(v);
-    const n = SW * SH, src = new Float32Array(n * 4);
-    for (let i = 0; i < n; i++) if (v.mask[i]) { src[i * 4] = v.lab2[i * 3]; src[i * 4 + 1] = v.lab2[i * 3 + 1]; src[i * 4 + 2] = v.lab2[i * 3 + 2]; src[i * 4 + 3] = 1; }
-    const c = blur(src, SW, SH, 4, 1), s1 = blur(src, SW, SH, 4, 5), S = new Float32Array(n), all = [0, 0, 0, 0];
-    for (let i = 0; i < n * 4; i++) all[i % 4] += src[i];
-    for (let i = 0; i < n; i++) if (v.mask[i] && c[i * 4 + 3] > 0.25) {
-      const f = (b, j) => Math.hypot(...[0, 1, 2].map((k) => c[i * 4 + k] / c[i * 4 + 3] - b[j + k] / b[j + 3])); S[i] = f(s1, i * 4) + f(all, 0);
+    return vis / tot >= 0.4;
+  };
+  function stands(L, M, was, box) { // how much each spot differs from what is right around it and from the island as a whole
+    // with `was` and `box`, only what changed inside the box is blurred again; the result is the same
+    const n = SW * SH, [x0, y0, x1, y1] = box ? [Math.max(0, box[0] - 32), Math.max(0, box[1] - 32), Math.min(SW, box[2] + 33), Math.min(SH, box[3] + 33)] : [0, 0, SW, SH], w = x1 - x0, h = y1 - y0;
+    const src = new Float32Array(w * h * 4), all = was ? [...was.all] : [0, 0, 0, 0];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y + y0) * SW + x + x0, j = (y * w + x) * 4; if (M[i]) { for (let c = 0; c < 3; c++) src[j + c] = L[i * 3 + c]; src[j + 3] = 1; } for (let c = 0; c < 4; c++) all[c] += src[j + c] - (was ? was.src[i * 4 + c] : 0); }
+    let c = blur(src, w, h, 4, 1), s1 = blur(src, w, h, 4, 5);
+    if (was) { const C = was.c.slice(), D = was.s1.slice(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if ((x < 16 && x0) || (y < 16 && y0) || (x >= w - 16 && x1 < SW) || (y >= h - 16 && y1 < SH)) continue; const i = ((y + y0) * SW + x + x0) * 4, j = (y * w + x) * 4; for (let q = 0; q < 4; q++) { C[i + q] = c[j + q]; D[i + q] = s1[j + q]; } } c = C; s1 = D; }
+    const S = new Float32Array(n), a = all.slice(0, 3).map((q) => q / all[3]);
+    for (let i = 0; i < n * 4; i += 4) {
+      const u = c[i + 3]; if (!M[i / 4] || u <= 0.25) continue; const v = s1[i + 3], x = c[i] / u, y = c[i + 1] / u, z = c[i + 2] / u;
+      S[i / 4] = Math.hypot(x - s1[i] / v, y - s1[i + 1] / v, z - s1[i + 2] / v) + Math.hypot(x - a[0], y - a[1], z - a[2]);
     }
-    let got = 0; const at = [];
-    for (const worth of [1, 0.5, 0.2]) {
-      let b = 0; for (let i = 1; i < n; i++) if (S[i] > S[b]) b = i; const bx = b % SW, by = Math.floor(b / SW); if (S[b] < 1) break; at.push([bx, SH - by]);
-      let hit = false; for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (v.deck[(by + y) * SW + bx + x]) hit = true;
-      if (hit) { got = worth; break; }
+    return { S, src, c, s1, all };
+  }
+  function glances(S, spots, times) { // which of the spots the eye meets, and at which glance
+    const met = spots.map(() => 9), at = [], n = SW * SH, touches = (m, bx, by) => { for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (m[(by + y) * SW + bx + x]) return true; return false; };
+    for (let g = 0; g < times; g++) {
+      let b = 0; for (let i = 1; i < n; i++) if (S[i] > S[b]) b = i; const bx = b % SW, by = Math.floor(b / SW); if (S[b] < 1) break;
+      const k = spots.findIndex((m) => touches(m, bx, by)); at.push([bx, SH - by, Math.round(S[b]), k]); if (k >= 0) met[k] = Math.min(met[k], g);
       for (let y = Math.max(0, by - 16); y < Math.min(SH, by + 17); y++) for (let x = Math.max(0, bx - 16); x < Math.min(SW, bx + 17); x++) if (Math.hypot(x - bx, y - by) <= 16) S[y * SW + x] = 0;
     }
-    landing.push(got); (out.notes.glances ||= []).push([got, at]);
+    return { met, at };
+  }
+  const sun = new THREE.Vector3(...layout.sky.toSun).normalize();
+  function withKite(v, at, turn, colour) { // the same picture with a kite painted over it, always in the same light
+    const R = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...turn, 'YXZ')), box = [1e9, 1e9, -1e9, -1e9], tris = [];
+    for (const [t, cloth] of kiteTriangles) {
+      const w = t.map((p) => new THREE.Vector3(...p).applyMatrix4(R)), n = w[1].clone().sub(w[0]).cross(w[2].clone().sub(w[0])).normalize(), lit = 0.55 + 0.45 * Math.abs(n.dot(sun));
+      const q = w.map((p) => { const s = project(v.cam, [p.x + at[0], p.y + at[1], p.z + at[2]]); return [s.x * 2, s.y * 2, s.z]; });
+      for (const [x, y] of q) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
+      const c = new THREE.Color(cloth ? colour : '#5a4632').multiplyScalar(lit).convertLinearToSRGB(); tris.push([q, [c.r * 255, c.g * 255, c.b * 255]]);
+    }
+    const x0 = Math.max(0, Math.floor(box[0] / 4)), y0 = Math.max(0, Math.floor(box[1] / 4)), x1 = Math.min(SW - 1, Math.floor(box[2] / 4)), y1 = Math.min(SH - 1, Math.floor(box[3] / 4));
+    const bw = (x1 - x0 + 1) * 4, bh = (y1 - y0 + 1) * 4, z = new Float32Array(bw * bh).fill(1e9), col = new Array(bw * bh);
+    for (const [[a, b, c], paint] of tris) {
+      const area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]); if (Math.abs(area) < 1e-6) continue;
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+        const X = x0 * 4 + x + 0.5, Y = y0 * 4 + y + 0.5, u = ((b[0] - X) * (c[1] - Y) - (c[0] - X) * (b[1] - Y)) / area, w = ((c[0] - X) * (a[1] - Y) - (a[0] - X) * (c[1] - Y)) / area, t = 1 - u - w;
+        if (u < 0 || w < 0 || t < 0) continue; const d = u * a[2] + w * b[2] + t * c[2]; if (d < z[y * bw + x]) { z[y * bw + x] = d; col[y * bw + x] = paint; }
+      }
+    }
+    const L = v.lab2.slice(), M = v.mask.slice(), kite = new Uint8Array(SW * SH), bit = new Uint8ClampedArray(16);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      let on = 0; const o = [0, 0, 0];
+      for (let k = 0; k < 4; k++) {
+        const wx = x * 2 + (k & 1), wy = y * 2 + (k >> 1), s = [0, 0, 0], i = (wy * W + wx) * 4;
+        for (let j = 0; j < 4; j++) { const p = col[((wy - y0 * 2) * 2 + (j >> 1)) * bw + (wx - x0 * 2) * 2 + (j & 1)]; if (p) on++; for (let c = 0; c < 3; c++) s[c] += (p ? p[c] : v.px[i + c]) / 4; }
+        for (let c = 0; c < 3; c++) bit[k * 4 + c] = s[c];
+      }
+      if (!on) continue; const l = toLab(bit, 4, 1); for (let k = 0; k < 4; k++) for (let c = 0; c < 3; c++) o[c] += l[k * 3 + c] / 4;
+      const q = y * SW + x; for (let c = 0; c < 3; c++) L[q * 3 + c] = o[c]; if (on >= 8) M[q] = kite[q] = 1;
+    }
+    return { L, M, kite, box: [x0, y0, x1, y1] };
+  }
+  const chance = (n) => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; };
+  function measureEye(v, which) {
+    half(v); const inView = deckInView(v);
+    const bare = stands(v.lab2, v.mask), plain = glances(bare.S.slice(), [v.deck], 3); out.notes.glances ||= [];
+    // kites cross in front of the island, clear of the deck; where depends on the layout alone
+    const rnd = chance(layout.seed * 101 + which * 7907 + Math.round((layout.sky.toSun[0] + 2) * 1000)), deckId = ids.indexOf(deck), places = [], isDeck = [];
+    for (let i = 0; i < W * H; i += 5) if (v.blk.id[i] === deckId) isDeck.push([i % W, Math.floor(i / W)]);
+    for (let k = 0; k < 1200 && places.length < 6; k++) {
+      const x = 40 + Math.floor(rnd() * (W - 80)), y = 40 + Math.floor(rnd() * (H - 80)), i = y * W + x, far = 55 + rnd() * 45, turn = [rnd() * 0.5 - 0.25, rnd() * 2 * Math.PI, rnd() * 1.6 - 0.8];
+      if (!v.blk.id[i] || v.blk.z[i] < far + 10 || isDeck.some(([a, b]) => Math.hypot(a - x, b - y) < 50)) continue;
+      places.push([v.ray.point(i, far), turn]);
+    }
+    const seen = [];
+    for (const [at, turn] of places) { let least = 1; for (const name in kiteColours) {
+      const p = withKite(v, at, turn, kiteColours[name]), g = glances(stands(p.L, p.M, bare, p.box).S, [p.kite, v.deck], 4), [e, d] = g.met;
+      const E = [1, 0.4, 0.1][e] || 0, D = [1, 0.5, 0.2][d > e ? d - 1 : d] || 0; least = Math.min(least, E * D); if (inView) { enemy.push(E); landing.push(D); } seen.push([name, e, d, g.at.map((a) => a[2]).join('/')]);
+    } if (inView) eye.push(least); }
+    out.notes.glances.push([which, inView, plain.at, seen]);
   }
 
   // ---- shapes: can one thing be told from the next? ----
@@ -248,7 +305,7 @@ export async function run(layout, opts) {
   function measureLines(v) {
     for (const l of layout.lines) {
       const len = Math.hypot(...l.from.map((a, k) => a - l.to[k])), n = Math.max(3, Math.round(len / 10)), at = (t) => l.from.map((a, k) => a + (l.to[k] - a) * t);
-      const mid = project(v.cam, at(0.5)); if (mid.z < 60 || mid.z > 230) continue;
+      const mid = project(v.cam, at(0.5)); if (mid.z < 60 || mid.z > 350) continue;
       const bits = [];
       for (let q = 0; q < n; q++) {
         const pts = [0.1, 0.3, 0.5, 0.7, 0.9].map((u) => project(v.cam, at((q + u) / n)));
@@ -268,11 +325,11 @@ export async function run(layout, opts) {
         }
         bits.push(ramp(sig * (mid.z / 130) ** 0.5, 250, 1500));
       }
-      if (bits.length < 3) continue; bits.sort((a, b) => a - b); lineScores.push(mean(bits.slice(0, Math.ceil(bits.length / 2))));
+      if (bits.length < 3) continue; bits.sort((a, b) => a - b); lineScores.push(mean(bits.slice(0, Math.ceil(bits.length / 3)))); (out.notes.lines ||= []).push([Math.round(mid.z), Math.round(lineScores.at(-1) * 100)]);
     }
   }
 
-  let r = layout.seed * 7919; const rnd = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x7fffffff; };
+  let r = layout.seed * 7919 + Math.round((layout.sky.toSun[0] + 2) * 1000); const rnd = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x7fffffff; };
 
   // ---- where the judges' pictures are taken from ----
   const dir = (a) => [Math.sin(a), 0, Math.cos(a)], add = (p, d, k) => p.map((v, i) => v + d[i] * k);
@@ -283,28 +340,42 @@ export async function run(layout, opts) {
   let work = null; for (const d of [26, 22, 30, 18]) for (const o of [9, -9, 4, -4, 14, -14]) { const c = add(add(add([shop.at[0], ground, shop.at[2]], front, d), sSide, o), up, 6); if (!work && clearView(c, [shop.at[0], ground + 4, shop.at[2]], 0.62)) work = c; }
   if (!work) work = add(add([shop.at[0], ground, shop.at[2]], front, 24), up, 14);
   const wide = dir(db + sgn * 0.6);
+  const pass = () => { const b = db + Math.PI - sgn * (0.35 + rnd() * 0.3), d = dir(b); for (let h = 15 + rnd() * 5; ; h += 3) { const p = add(d.map((v) => v * (main + 28)), up, h); if (sdf(...p) > 14) return p; } }; // close by, on the side away from the deck
   const shots = [
     [add(wide.map((v) => v * (192 + rnd() * 20)), up, 50 + rnd() * 12), [0, -6, 0]],
     [add(add(out3.map((v) => v * (main + 85)), side, -sgn * 26), up, 24), [0, 6, 0]],
     [add(add(add(deck.at, out3, 36), up, 12), side, sgn * 9), add([0, 4, 0], out3, 5)],
     [work, [shop.at[0], ground + 3.5, shop.at[2]]],
+    [pass(), [0, 4, 0]],
   ];
 
   // ---- the measured flight around the place ----
-  const flights = []; const n = 15;
+  const flights = []; const n = 9;
   for (let i = 0; i < n; i++) {
-    const kind = i % 3, dist = [130, 200, 300][kind] * (0.92 + rnd() * 0.16), bearing = (i * 360 / n * 2 + rnd() * 20) * Math.PI / 180; let y = [[14, 40, 65], [20, 60, 100], [25, 75, 120]][kind][Math.floor(i / 3) % 3] + rnd() * 10, p;
-    for (;;) { p = [Math.sin(bearing) * dist, y, Math.cos(bearing) * dist]; if (sdf(...p) > 18) break; y += 8; }
-    flights.push({ kind, cam: camera(p, [rnd() * 40 - 20, 2 + rnd() * 12, rnd() * 40 - 20]) });
+    const kind = i % 3, dist = [130, 200, 300][kind] * (0.92 + rnd() * 0.16), bearing = (i * 80 + rnd() * 24) * Math.PI / 180, y = [[14, 40, 65], [20, 60, 100], [25, 75, 120]][kind][Math.floor(i / 3)] + rnd() * 10, aim = [rnd() * 40 - 20, 2 + rnd() * 12, rnd() * 40 - 20];
+    const from = (b) => { for (let h = y; ; h += 8) { const p = [Math.sin(b) * dist, h, Math.cos(b) * dist]; if (sdf(...p) > 18) return p; } };
+    flights.push({ kind, cam: camera(from(bearing), aim), from, bearing });
   }
+  // one of the near ones is turned until the elder's house and three others are in plain view; judges see it too
+  const elder = ids.indexOf(layout.solids[layout.people.elder]); let marks = null;
+  { const f = flights[3], spot = (cam, id) => { const o = ids[id], p = project(cam, [o.at[0], o.at[1] + o.size[1] / 2 + 3.5, o.at[2]]); return [id, p.x * 2, PH - p.y * 2]; }; let best = null;
+    for (let k = 0; k < 24; k++) {
+      const b = f.bearing + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 12, cam = camera(f.from(b), [0, 8, 0]), blk = blockOf(cam), count = new Map(), show = [];
+      for (let i = 0; i < W * H; i += 2) if (ids[blk.id[i]]?.kind === 'house') count.set(blk.id[i], (count.get(blk.id[i]) || 0) + 2);
+      for (const [id] of [[elder], ...[...count].filter(([id]) => id !== elder).sort((p, q) => q[1] - p[1])]) { const p = spot(cam, id); if (show.length < 4 && show.every((q) => Math.hypot(p[1] - q[1], p[2] - q[2]) > 45)) show.push(p); }
+      const least = show.length < 4 ? 0 : Math.min(...show.map((p) => count.get(p[0]) || 0));
+      if (!best || least > best.least) best = { least, cam, show };
+      if (least >= 450) break;
+    }
+    f.cam = best.cam; marks = best.show.sort((p, q) => p[1] - q[1]); out.elder = { answer: 'abcd'[marks.findIndex((m) => m[0] === elder)], least: best.least }; }
+  const drawMarks = (g) => marks.forEach(([, x, y], k) => { g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y + 9); g.lineTo(x, y + 22); g.stroke(); g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#000'; g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('abcd'[k], x, y + 0.5); });
 
   // ---- all pictures, measured and judged alike, in a mixed order at mixed times ----
-  const jobs = [...flights, ...shots.map(([p, q], i) => ({ shot: i, cam: camera(p, q) }))];
+  const jobs = [...flights, ...shots.map(([p, q], i) => ({ shot: i, cam: camera(p, q) })).filter((j) => (opts.close ? j.shot < 4 : j.shot === 1 || j.shot === 4))];
   for (const j of jobs) j.seconds = Math.round((3 + rnd() * 50) * 10) / 10;
   const order = [...jobs]; for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
-  const again = order.slice(0, 8).filter((j) => j.shot === undefined || j.shot < 2).slice(0, 3).map((j) => ({ again: j, cam: j.cam, seconds: j.seconds })); // three early pictures, taken once more later on
-  again.forEach((j, i) => order.splice(12 + i * 4, 0, j));
-  const extra = flights.filter((f) => f.kind < 2)[Math.floor(rnd() * 10)]; // the judges also see one of the measured pictures
+  const again = order.slice(0, 6).filter((j) => j.shot === undefined || j.shot < 2).slice(0, 3).map((j) => ({ again: j, cam: j.cam, seconds: j.seconds })); // three early pictures, taken once more later on
+  again.forEach((j, i) => order.splice(9 + i * 2, 0, j));
   const coarse = (px) => { const o = new Float32Array(40 * 22 * 3); const L = toLab(px, W, H); for (let y = 0; y < 352; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) o[(Math.floor(y / 16) * 40 + Math.floor(x / 16)) * 3 + c] += L[(y * W + x) * 3 + c] / 256; return o; };
   const same = new Set(again.map((j) => j.again));
   out.pictures = []; if (opts.frames) out.frames = [];
@@ -313,10 +384,10 @@ export async function run(layout, opts) {
     if (j.again || same.has(j)) j.coarse = coarse(px);
     if (j.again) continue;
     if (j.shot !== undefined) { if (opts.pictures) out.pictures[j.shot] = jpeg(raw, PW, PH); if (j.shot >= 2) measureTruth(full(j.cam, px, j.shot === 2, true)); continue; }
-    if (j === extra && opts.pictures) out.pictures[4] = jpeg(raw, PW, PH);
-    const v = full(j.cam, px, flights.indexOf(j) % 5 === 1, j.kind < 2), before = landing.length; measureLanding(v);
-    if (opts.frames) out.frames[flights.indexOf(j)] = jpeg(px, W, H, (g) => { if (landing.length > before) out.notes.glances.at(-1)[1].forEach(([x, y], k) => { g.strokeStyle = ['#0f0', '#ff0', '#f0f'][k]; g.beginPath(); g.arc(x * 2, y * 2, 14, 0, 7); g.stroke(); }); });
-    if (j.kind < 2) { measureTruth(v); measureShapes(v); measureLines(v); }
+    if (j === flights[3] && opts.pictures && opts.close) out.pictures[4] = jpeg(raw, PW, PH, drawMarks);
+    const which = flights.indexOf(j), v = full(j.cam, px, j.kind < 1 && which !== 3, j.kind < 1); measureEye(v, which);
+    if (opts.frames) out.frames[which] = jpeg(px, W, H, (g) => out.notes.glances.at(-1)[2].forEach(([x, y], k) => { g.strokeStyle = ['#0f0', '#ff0', '#f0f'][k]; g.beginPath(); g.arc(x * 2, y * 2, 14, 0, 7); g.stroke(); }));
+    if (j.kind < 1) measureTruth(v); if (j.kind < 2) measureShapes(v); measureLines(v);
   }
   // the same camera at the same second must show the same place
   out.changed = again.map((j) => { let s = 0; const a = j.coarse, b = j.again.coarse; for (let i = 0; i < a.length; i += 3) s += Math.hypot(a[i] - b[i], a[i + 1] - b[i + 1], a[i + 2] - b[i + 2]); return s / (a.length / 3); });
@@ -332,9 +403,9 @@ export async function run(layout, opts) {
     return { name: l.name, blocked: area > 1.5, area };
   });
 
-  const ws = layout.sky.windBlowsToward, e3 = jobs[n + 2].cam.matrixWorld.elements;
-  out.wind = { picture: 3, right: ws[0] * e3[0] + ws[2] * e3[2], away: -(ws[0] * e3[8] + ws[2] * e3[10]) };
+  const ws = layout.sky.windBlowsToward, e3 = camera(...shots[1]).matrixWorld.elements;
+  out.wind = { right: ws[0] * e3[0] + ws[2] * e3[2], away: -(ws[0] * e3[8] + ws[2] * e3[10]) };
 
-  out.worst = worst; out.truth = truth; out.landing = landing; out.lines = lineScores; out.shapes = shapes;
+  out.worst = worst; out.truth = truth; out.landing = landing; out.enemy = enemy; out.eye = eye; out.lines = lineScores; out.shapes = shapes;
   return out;
 }
