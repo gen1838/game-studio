@@ -308,10 +308,10 @@ export function place(from, to) {
   try { linkSync(from, to); } catch { copyFileSync(from, to); if (!windows) chmodSync(to, 0o755); }
 }
 
-// Starts a finished program. window: draw it (under xvfb where there is no screen).
-export async function runGame(ws, exe, args, { window = false, size = '1280x720', timeout = 300_000, home = join(ws.base, 'home'), fps = 60 } = {}) {
+// Starts a finished program. window: draw it (under xvfb where there is no screen). fps 0: in real time.
+export async function runGame(ws, exe, args, { window = false, size = '1280x720', timeout = 300_000, home = join(ws.base, 'home'), fps = 60, sound = false } = {}) {
   const [width, height] = size.split('x');
-  const own = ['--fixed-fps', String(fps), '--audio-driver', 'Dummy', ...(window ? ['--resolution', size] : ['--headless']), ...args];
+  const own = [...(fps ? ['--fixed-fps', String(fps)] : []), ...(sound ? [] : ['--audio-driver', 'Dummy']), ...(window ? ['--resolution', size] : ['--headless']), ...args];
   const hidden = window && !windows && !process.env.DISPLAY;
   // Everybody starts looking for a free screen at another number, because several may start at once.
   const [command, all] = hidden
@@ -325,7 +325,9 @@ export async function runGame(ws, exe, args, { window = false, size = '1280x720'
 
 const plainLines = (text) => text.split(/\r?\n/).map((line) => line.replace(/\x1b\[[0-9;]*m/g, '').trim());
 const isError = (line) => /^(SCRIPT ERROR|SHADER ERROR|ERROR|USER ERROR|USER SCRIPT ERROR):/.test(line);
-export const errorsIn = (text) => plainLines(text).filter((line, i, all) => isError(line) && all.indexOf(line) === i);
+// Warnings that mean something is drawn wrong or is not there. The first is only said by a run with a window.
+const isFault = (line) => /^(USER )?WARNING: .*(uses global parameter (texture )?'\w+', but it was removed|\bpart \S+ is missing)/.test(line);
+export const errorsIn = (text) => [...new Set(plainLines(text).filter((line) => isError(line) || isFault(line)))];
 
 const BROKEN = /Parse Error|Parse error|Compile Error|Failed to load|Failed loading|Failed to instantiate|Error importing|Cannot open file|Attempt to open script|Could not (load|preload|resolve|find|parse)|Preload file/;
 // Whose folder a file is in: ["ui/", "ux"]. A check belongs to the folder it is named after.

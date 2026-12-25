@@ -52,8 +52,11 @@ const names = [...files].flatMap(([path, bytes]) => {
   const file = path.match(/^tests\/(test_\w+\.gd)$/)?.[1];
   return file ? [...bytes.toString().matchAll(/^func (test_\w+)\(/gm)].map(([, name]) => `${file}:${name}`) : [];
 }).filter(wanted);
+// Functions called test_drawn_... need a window: without one nothing is drawn, and no material can be wrong.
+const drawn = names.filter((name) => name.includes(':test_drawn_'));
+for (const name of drawn) jobs.push({ time: known[name] ?? 20000, run: () => heavy(() => units([name], join(work, `home-${name.split(':')[1]}`), true)) });
 const parts = [];
-for (const name of names) {
+for (const name of names.filter((name) => !drawn.includes(name))) {
   const time = known[name] ?? 1500;
   if (!parts.length || parts.at(-1).time + time > PART) parts.push({ time: 0, names: [] });
   parts.at(-1).time += time;
@@ -74,11 +77,12 @@ console.log(`slowest: ${times.sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name
 console.log(`${failed ? `${failed} FAILED, ${passed} passed` : `all ${passed} passed`} in ${((Date.now() - start) / 1000).toFixed(0)} s`);
 process.exit(failed ? 1 : 0);
 
-async function units(list, home) {
+async function units(list, home, window = false) {
   // Physics keeps its 60 ticks. Only every fourth has a picture, which makes long flights twice as quick.
-  const run = await runGame(ws, test.exe, ['--', `--check=${list.join(',')}`], { home, fps: 15 });
+  const run = await runGame(ws, test.exe, ['--', `--check=${list.join(',')}`], { home, window, size: '640x360', fps: 15 });
   const lines = run.text.split(/\r?\n/);
   say(explain(run.text, ws));
+  if (window) say(lines.filter((line) => line.startsWith('PICTURE ')).join('\n'));
   // A failure is one FAIL line and the indented lines below it.
   lines.forEach((line, i) => {
     if (!line.startsWith('FAIL ')) return;

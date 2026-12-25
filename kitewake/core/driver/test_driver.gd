@@ -17,7 +17,9 @@ class Watch:
 	var errors: Array[String] = []
 
 	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _notify: bool, type: int, traces: Array[ScriptBacktrace]) -> void:
-		if type == ERROR_TYPE_WARNING:
+		# Of the warnings only those count that say something is drawn wrong or is not there. As in tools/lib.mjs.
+		var said := code + rationale
+		if type == ERROR_TYPE_WARNING and "but it was removed at some point" not in said and not ("part " in said and " is missing" in said):
 			return
 		var place := "%s:%d in %s" % [file, line, function]
 		for trace: ScriptBacktrace in traces:
@@ -67,6 +69,8 @@ func _ready() -> void:
 			_begin(argument.trim_prefix("--drive="))
 		elif argument.begins_with("--check"):
 			_check.call_deferred(argument.trim_prefix("--check").trim_prefix("="))
+		elif argument.begins_with("--measure="):
+			_measure.call_deferred(argument.trim_prefix("--measure="))
 
 
 func _begin(path: String) -> void:
@@ -256,6 +260,18 @@ func _plain(value: Variant) -> Variant:
 	if value is Node:
 		return str(value.name)
 	return value
+
+
+## Whole flights in real time, with the time of every picture: core/driver/frame_watch.gd, tools/measure.mjs.
+func _measure(file: String) -> void:
+	Game.pause_without_focus = false
+	Game.load_progress("")
+	var meter: Node = load("res://core/driver/frame_watch.gd").new()
+	add_child(meter)
+	await meter.call(&"run", file, load("res://tests/check.gd").new(get_tree(), watch))
+	for found: String in watch.take():
+		print("MEASURE said: %s" % found)
+	await Game.quit(0)
 
 
 func _check(part: String) -> void:
