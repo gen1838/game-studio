@@ -6,7 +6,7 @@ W,L=5.66,11.6; XR=-W/2; E,HH=6.9,9.7; SX=1.06
 def smooth(x,a,b): t=min(1,max(0,(x-a)/(b-a))); return t*t*(3-2*t)
 def top(a): return 10.32-SX*(math.sqrt(a*a+.0625)-.25)
 def slope(a): return SX*a/math.sqrt(a*a+.0625)
-PL=dict(g=(V(0,0,0),V(1,0,0),V(0,-1,0)),s=(V(0,0,0),V(0,1,0),V(1,0,0)),l=(V(-W,0,0),V(0,1,0),V(-1,0,0)),b=(V(0,L,0),V(1,0,0),V(0,1,0)),r=(V(0,.12,0),V(1,0,0),V(0,-1,0)),m=(V(1.2,0,0),V(0,1,0),V(1,0,0)))
+PL=dict(g=(V(0,0,0),V(1,0,0),V(0,-1,0)),s=(V(0,0,0),V(0,1,0),V(1,0,0)),l=(V(-W,0,0),V(0,1,0),V(-1,0,0)),b=(V(0,L,0),V(1,0,0),V(0,1,0)),r=(V(0,.12,0),V(1,0,0),V(0,-1,0)),m=(V(1.2,0,0),V(0,1,0),V(1,0,0)),o=(V(-7.98,0,0),V(0,1,0),V(-1,0,0)),e=(V(0,5.9,0),V(1,0,0),V(0,1,0)))
 def at(pl,u,n,z): O,U_,N=PL[pl]; return O+U_*u+N*n+V(0,0,z)
 def lbox(h,pl,u0,u1,n0,n1,z0,z1,c,quiet=None): return h.box(at(pl,u0,n0,z0),at(pl,u1,n1,z1),c,quiet)
 def cutter(h,pl,u0,u1,z0,z1,depth,back,arch=0):
@@ -18,16 +18,17 @@ def cutter(h,pl,u0,u1,z0,z1,depth,back,arch=0):
         p=o['v'][q]; k=np.cross(p[1]-p[0],p[2]-p[0]); o['f'][i]=q if k@(p.mean(0)-c0)>0 else q[::-1]
     return o
 def shutter(h,pl,u0,u1,z0,z1,side):
-    w=(u1-u0)/3
-    for i in range(3): lbox(h,pl,u0+w*i+.004,u0+w*(i+1)-.004,.02,.085+.012*(i==1),z0+.02*(i==1),z1-.015*(i%2),TRIM)
+    n=1 if pl=='l' else 3; w=(u1-u0)/n
+    for i in range(n): lbox(h,pl,u0+w*i+.004,u0+w*(i+1)-.004,.02,.085+.012*(i==1),z0+.02*(i==1),z1-.015*(i%2),TRIM)
     for z in (z0+.17,z1-.27): lbox(h,pl,u0+.04,u1-.04,.06,.135,z,z+.13,TRIM)
     a,b=(u0+.10,u1-.10) if side<0 else (u1-.10,u0+.10); h.beam(at(pl,a,.095,z0+.31),at(pl,b,.095,z1-.28),.11,.07,TRIM,up=PL[pl][2])
-def window(h,cuts,pl,u0,u1,z0,z1,cols,rows,shut=None,frame=None):
+def window(h,cuts,pl,u0,u1,z0,z1,cols,rows,shut=None,frame=None,trim=True):
     cuts.append(cutter(h,pl,u0,u1,z0,z1,.17,GLASS)); a,b=frame or (u0,u1); f=.09; q=(-.15,-.03)
     for x in (a,b-f): lbox(h,pl,x,x+f,*q,z0,z1,TRIM)
     for z in (z0,z1-f): lbox(h,pl,a+f,b-f,q[0],q[1]-.012,z,z+f,TRIM)
     for i in range(1,cols): x=a+(b-a)*i/cols; lbox(h,pl,x-.045,x+.045,q[0],q[1]-.006,z0+f,z1-f,TRIM)
     for i in range(1,rows): z=z0+(z1-z0)*i/rows; lbox(h,pl,a+f,b-f,q[0],q[1]-.024,z-.032,z+.032,TRIM)
+    if not trim: return
     g=.12 if not shut else .28
     lbox(h,pl,u0-g,u1+g+.02,-.1,.085,z1-.01,z1+.22,WOOD); h.slab(*PL[pl],u0-g,u1+g,z0-.20,z0+.02,.11,STONE,.03,.012,.2)
     if shut: shutter(h,pl,u0-shut-.01,u0-.01,z0-.03,z1+.02,-1); shutter(h,pl,u1+.01,u1+shut+.01,z0-.03,z1+.02,1)
@@ -45,7 +46,7 @@ def teeth(h,y0,y1,step,f,deep=(.10,.20)):
         out.append(f(y,d))
     return out
 def main_roof(h,far=False):
-    N=5 if far else 12; A=(.62,1.28,1.92,2.52,2.98); rows=[]
+    N=5 if far else 9; A=(.62,1.28,1.92,2.52,2.98); rows=[]
     def ends(a): return -.36-.26*min(1,a/2.6), L+.22+.16*min(1,a/2.6)
     def row(g,a,lift,tip,n=N):
         y0,y1=ends(a); R=[]; k=V(g*math.sin(math.atan(slope(a))),0,math.cos(math.atan(slope(a))))
@@ -58,7 +59,7 @@ def main_roof(h,far=False):
             # one course: a ragged lip that hangs over the next one; ink only where a cluster of straw ends is drawn
             d=V(g,0,-slope(a))/math.hypot(1,slope(a)); k=V(g*slope(a),0,1)/math.hypot(1,slope(a)); lo=row(g,a-.03,-.015,.0); y0,y1=ends(a)
             pt=lambda y_,out,l:V(XR+g*a,y_,top(a)+.045*math.sin(y_*1.3+a*2+g)+.03*math.sin(y_*2.7+a*4))+k*l+d*out; up=[(*pt(y0-h.u(-.03,.05),.05,-.05),0),(*pt(y1+h.u(-.03,.05),.05,-.05),0)]
-            for j,y_ in enumerate(np.linspace(y0+.35,y1-.35,14)): up.append((*pt(y_+h.u(-.2,.2),h.u(.06,.13) if j%2 else .02,.045),0))
+            for j,y_ in enumerate(np.linspace(y0+.35,y1-.35,9)): up.append((*pt(y_+h.u(-.2,.2),h.u(.06,.13) if j%2 else .02,.045),0))
             up.sort(key=lambda p:p[1]); S.append(up); S.append([(*p,0) for p in lo])
         S.append(row(g,3.30,.0,.02)); S.append(row(g,3.50,-.17,-.12,N if far else 24))
         y0,y1=ends(3); 
@@ -69,17 +70,17 @@ def main_roof(h,far=False):
     if far: und=[u(3.0,1,6.70,3),u(0,1,9.52,2),u(3.0,-1,6.70,3)]
     else: # locks hang from the lower edge of both ends
         und=[]
-        for q in list(np.linspace(3.1,.2,14))+list(-np.linspace(.2,3.1,14)):
-            g=1 if q>0 else -1; i=int(round((3.1-abs(q))/.223)); t=(.17 if i%2 else -.02)*h.u(.7,1.25); a=abs(q)+t*.75; z=9.50-abs(q)*.945-t*.85; m=9.52-abs(q)*.945; und.append([V(XR+g*a,-.42+h.u(-.04,.04),z),V(XR+q,.1,m),V(XR+q,L-.1,m),V(XR+g*a,L+.36+h.u(-.04,.04),z)])
+        for q in list(np.linspace(3.1,.2,12))+list(-np.linspace(.2,3.1,12)):
+            g=1 if q>0 else -1; i=int(round((3.1-abs(q))/.2636)); t=(.17 if i%2 else -.02)*h.u(.7,1.25); a=abs(q)+t*.75; z=9.50-abs(q)*.945-t*.85; m=9.52-abs(q)*.945; und.append([V(XR+g*a,-.42+h.u(-.04,.04),z),V(XR+q,.1,m),V(XR+q,L-.1,m),V(XR+g*a,L+.36+h.u(-.04,.04),z)])
     band={} if far else {**{len(lf)-2-i*2-1:ROOF for i in range(0)},**{len(lf)+1+2*i:ROOF for i in range(5)},**{len(lf)-2-2*i:ROOF for i in range(5)}}
     o=h.thatch(rows,und,under_roof,ROOF,None if far else (lambda p:True),band); o['xr']=XR
 def rope_over(h,yr,ye,far=False,left=None):
     r=.045
     for g,y1 in ((1,ye),(-1,ye+.35 if left is None else left)):
         P=[]
-        for a in (0,.35,.72,1.25,1.85,2.45,2.98,3.32,3.50): 
+        for a in (0,.72,1.85,2.98,3.50): 
             k=slope(a); n=V(g*k,0,1)/math.sqrt(1+k*k); z=top(a) if a<3.4 else top(3.5)-.17; P.append(V(XR+g*a,yr+(y1-yr)*a/3.5,z)+n*(.045+.03*(a in (.72,1.25))))
-        P+=[V(XR+g*3.60,y1,6.52),V(XR+g*3.58,y1,6.34)]; h.tube(P,r,ROPE,4); c=V(XR+g*3.58,y1,6.06); h.blob(c,(.19,.21,.29),WEIGHT,7,3,.22); h.blob(c+V(0,0,.27),(.075,.075,.06),ROPE,5,1)
+        P+=[V(XR+g*3.60,y1,6.52),V(XR+g*3.58,y1,6.34)]; h.tube(P,r,ROPE,4); c=V(XR+g*3.58,y1,6.06); h.blob(c,(.19,.21,.29),WEIGHT,6,2,.22); h.blob(c+V(0,0,.27),(.075,.075,.06),ROPE,5,1)
         # second strand from the ridge to the knot
         if g>0: h.tube([V(XR+g*a,yr+.30*(1-a/.75)+(y1-yr)*a/3.5,top(a)+.075) for a in (0,.38,.74)],r*.85,ROPE,4)
 def rope_along(h,g,a,y0,y1,n):
@@ -121,13 +122,13 @@ def hero():
         for sd in (-1,1):
             for off,wd in ((.00,.17),(.19,.15)): h.beam((XR+sd*.10,yb+g*(.17-off*.3),9.42-off*1.3),(XR+sd*(3.12-off*.3),yb+g*(.17-off*.3),6.60-off*1.0+.10),wd,.26 if off==0 else .16,WOODL if off==0 else WOOD,up=(0,1,0))
             for i,a in enumerate((.56,1.06,1.56,2.06,2.56)):
-                if g>0 and i%2: continue
-                z=9.52-SX*a*.94-.30; h.beam((XR+sd*a,yb-g*.12,z),(XR+sd*a,yb+g*(.50+.04*(i%2)),z),.23,.23,WOODL,sides=6)
+                z=9.52-SX*a*.94-.30; h.beam((XR+sd*a,yb-g*.12,z),(XR+sd*a,yb+g*(.50+.04*(i%2)),z),.23,.23,WOODL,sides=5 if g<0 else 4)
         h.beam((XR,yb-g*.1,9.20),(XR,yb+g*.62,9.20),.28,.30,WOODL,up=(0,0,1))
     main_roof(h)
-    for yr,ye in ((2.05,.48),(4.2,2.97),(8.65,7.46),(10.5,9.43)): rope_over(h,yr,ye,left=-.32 if ye<1 else None)
+    for yr,ye,lf in ((2.05,.48,1.80),(4.2,2.97,5.28),(8.65,7.46,7.50),(10.5,9.43,10.62)): rope_over(h,yr,ye,left=lf)
+    h.tube([V(XR-3.05,-.32,top(3.05)+.05),V(XR-3.52,-.34,top(3.5)-.10),V(XR-3.60,-.34,6.34)],.045,ROPE,4); h.blob((XR-3.58,-.34,6.06),(.19,.21,.29),WEIGHT,6,2,.22)
     h.tube([V(XR+a,6.2-a*.35,top(a)+.075) for a in (-.75,-.38,0,.38,.74,1.15)],.042,ROPE,4)
-    rope_along(h,1,.74,-.52,L+.45,13); rope_along(h,-1,.74,-.52,L+.45,9); rope_along(h,1,2.86,-.58,5.0,7); rope_along(h,1,2.86,6.6,L+.5,7); rope_along(h,-1,2.86,-.58,L+.5,8)
+    rope_along(h,1,.74,-.52,L+.45,9); rope_along(h,-1,.74,-.52,L+.45,7); rope_along(h,1,2.86,-.58,5.0,5); rope_along(h,1,2.86,6.6,L+.5,5); rope_along(h,-1,2.86,-.58,L+.5,6)
     for a,pts in ((.74,((2.05,.48),(4.2,2.97),(8.65,7.46),(10.5,9.43))),(2.86,((2.05,.48),(4.2,2.97),(8.65,7.46),(10.5,9.43)))):
         for yr,ye in pts: h.blob((XR+a,yr+(ye-yr)*a/3.5,top(a)+.11),(.12,.13,.10),ROPE,5,1)
     # chimney
@@ -145,7 +146,7 @@ def hero():
     for u0,u1,z0,z1 in ((-5.18,-4.66,3.14,3.37),(-4.92,-4.40,6.68,6.90),(-5.10,-4.68,6.26,6.45),(-4.52,-4.12,6.34,6.50),(-3.42,-2.90,8.40,8.70),(-4.98,-4.72,2.76,2.88)): h.slab(*PL['g'],u0,u1,z0,z1,.03)
     for u0,u1,z0,z1 in ((1.22,1.76,2.86,3.08),(6.96,7.28,4.88,5.22),(7.24,7.62,3.62,3.84),(.90,1.30,2.62,2.80)): h.slab(*PL['s'],u0,u1,z0,z1,.03)
     CF=(0,L,0)
-    for a,b,z0,z1 in ((.45,.5,3.6,3.95),(.6,.45,5.2,5.55),(.45,.4,1.0,1.4),(.5,.45,.2,.6)): h.corner(CF,(0,-1,0),(-1,0,0),a,b,z0,z1); h.corner((-W,L,0),(0,-1,0),(1,0,0),b,a,z0+.3,z1+.3)
+    for a,b,z0,z1 in ((.45,.5,3.6,3.95),(.6,.45,5.2,5.55)): h.corner(CF,(0,-1,0),(-1,0,0),a,b,z0,z1)
     stairs(h); balcony(h); side_room(h); back(h); lantern(h)
     marks(h); return h
 def ox(y): return 1.62-.42*min(1,max(0,(y-.12)/4.93))
@@ -187,22 +188,47 @@ def balcony(h):
     # the beam that carries the hoist
     y=8.72; h.box((.96,y-.10,3.30),(1.16,y+.10,6.02),WOOD); h.beam((1.10,y,5.80),(2.86,y,5.94),.19,.20,WOODL); h.beam((1.10,y,4.72),(2.40,y,5.86),.14,.15,WOOD,up=(0,1,0)); h.box((2.52,y-.13,5.76),(2.74,y+.13,6.04),IRON)
 def side_room(h):
-    x0,x1,y0,y1=-7.98,-W+.1,.12,5.2; z=lambda x:2.95+(x+7.98)*.65; body=h.prism([(x0,-2),(x1,-2),(x1,z(x1)+.25),(x0,z(x0)+.22)],'y',y0,y1,WALL); cuts=[]; body['q']=lambda p:p[0]<x0+.02
-    window(h,cuts,'r',-6.86,-6.30,1.66,2.38,1,2,None,(-6.74,-6.30)); h.carve(body,cuts)
+    x0,x1,y0,y1=-7.98,-W+.1,.12,5.9; z=lambda x:2.95+(x+7.98)*.65; body=h.prism([(x0,-2),(x1,-2),(x1,z(x1)+.25),(x0,z(x0)+.22)],'y',y0,y1,WALL); cuts=[]; body['q']=lambda p:p[0]<x0+.02
+    window(h,cuts,'r',-6.86,-6.30,1.66,2.38,1,2,None,(-6.74,-6.30)); window(h,cuts,'o',3.30,3.94,1.25,2.08,1,2,None,(3.42,3.94)); window(h,cuts,'e',-6.78,-6.22,1.50,2.16,1,2,None,(-6.78,-6.34),False); h.carve(body,cuts)
     n=V(-.65,0,1)/math.hypot(.65,1); s_=V(-1,0,-.65)/math.hypot(.65,1); t0=V(-W+.02,0,4.93); N_=6
     def row(t,l,tip,m=N_,k=0): 
         ya,yb=y0-.42-.10*t/3.6,y1+.4; return [t0+s_*t+V(0,ya+(yb-ya)*i/m,.03*math.sin(i*1.9+t*3))+n*(tip if i in (0,m) else l) for i in range(m+1)]
     rows=[row(0,0,0),row(.70,.03,.07),row(.76,0,.0),row(1.5,.03,.09),row(1.55,0,.02),row(2.1,.03,.05),row(2.9,.03,.08),row(2.95,0,.01),row(3.50,-.02,0),row(3.66,-.17,-.12,14),teeth(h,y0-.52,y1+.4,.235,lambda y,d:(t0+s_*3.62)*V(1,0,1)+V(.02,y,-.33-d))]
-    und=[[(t0+s_*3.3-n*.46)*V(1,0,1)+V(0,y,0) for y in (y0-.3,2.5,y1+.2)],[(t0-n*.5)*V(1,0,1)+V(0,y,0) for y in (y0-.3,2.5,y1+.2)]]
+    und=[[(t0+s_*3.3-n*.46)*V(1,0,1)+V(0,y,0) for y in (y0-.3,3,y1+.2)],[(t0-n*.5)*V(1,0,1)+V(0,y,0) for y in (y0-.3,3,y1+.2)]]
     h.thatch(rows,und,lambda p,fn:fn if abs(fn[1])>.75 else (-n if fn[2]<-.25 else n*(1-smooth(-p[0],8.45,8.75))+V(-1,0,.1)*smooth(-p[0],8.45,8.75)),ROOF,lambda p:True)
+    # ropes and stones hold this roof too
+    q=lambda t,y,l=.10:t0+s_*t+n*l+V(0,y,0)
+    for y in (1.75,4.75):
+        h.tube([q(.02,y-.1),q(1.4,y-.05),q(2.8,y),q(3.48,y,.04),(t0+s_*3.70)*V(1,0,1)+V(-.03,y,-.12),(t0+s_*3.68)*V(1,0,1)+V(-.03,y,-.42)],.042,ROPE,4); c=(t0+s_*3.68)*V(1,0,1)+V(-.03,y,-.66); h.blob(c,(.16,.18,.25),WEIGHT,6,2,.22)
+        for t in (1.1,2.6): h.blob(q(t,y-.03,.11),(.11,.12,.09),ROPE,5,1)
+    for t in (1.1,2.6): h.tube([q(t+.08,y0-.50,-.18),q(t,y0-.34,.08),q(t,3,.115),q(t,y1+.22,.08),q(t+.08,y1+.42,-.18)],.042,ROPE,4)
+    for y in (.75,2.45,4.0,5.45): h.beam((x0+.1,y,2.78),(x0-.36,y,2.56),.16,.16,WOODL)
+    for x in (-6.02,-6.82,-7.62): zz=4.18+(x+W)*.65; h.beam((x,y1-.1,zz),(x,y1+.32,zz),.20,.20,WOODL)
+    h.beam((-W-.02,y1+.10,4.30),(-8.40,y1+.10,2.53),.13,.20,WOOD,up=(0,1,0))
+    for a,b,z0,z1 in ((.42,.40,1.02,1.36),(.34,.52,.66,.98),(.60,.66,-.1,.62)): h.corner((x0,y1,0),(1,0,0),(0,-1,0),a,b,z0,z1)
+    for u0,u1,z0,z1 in ((1.05,1.45,.75,1.02),(4.45,4.85,.42,.66)): h.slab(*PL['o'],u0,u1,z0,z1)
     for yb in (y0-.12,): 
         h.beam((-W-.02,yb,4.33),(-8.42,yb,2.55),.15,.20,WOODL,up=(0,1,0)); h.beam((-W-.02,yb+.05,4.16),(-8.30,yb+.05,2.46),.12,.12,WOOD,up=(0,1,0))
-        for x in (-6.02,-6.82,-7.62): zz=4.20+(x+W)*.65-.02; h.beam((x,yb+.25,zz),(x,yb-.32,zz),.20,.20,WOODL,sides=6)
+        for x in (-6.02,-6.82,-7.62): zz=4.20+(x+W)*.65-.02; h.beam((x,yb+.25,zz),(x,yb-.32,zz),.20,.20,WOODL,sides=5)
     for a,b,z0,z1 in ((.42,.4,1.62,1.92),(.55,.45,1.26,1.58),(.40,.4,.62,.92),(.5,.4,-.05,.30)): h.corner((x0,y0,0),(1,0,0),(0,1,0),a,b,z0,z1)
     for u0,u1,z0,z1 in ((-6.9,-6.45,.52,.80),(-6.18,-5.72,.62,.86)): h.slab(*PL['r'],u0,u1,z0,z1,.03)
-def back(h): # nobody has drawn it: plain, from the same parts
-    b=h.solids[0]; cuts=[]; window(h,cuts,'b',-3.45,-2.25,4.3,5.66,2,3,.64); window(h,cuts,'b',-3.15,-2.5,1.5,2.4,1,2); window(h,cuts,'l',7.6,8.3,3.4,4.3,1,2); h.carve(b,cuts)
-    for u0,u1,z0,z1 in ((-4.9,-4.4,2.9,3.2),(-1.6,-1.1,6.6,6.85),(-1.3,-.7,1.1,1.4),(-3.1,-2.6,8.0,8.3)): h.slab(*PL['b'],u0,u1,z0,z1,.03)
+def back(h): # from house-back-gemini.png; that view was measured with the same camera, turned half round
+    b=h.solids[0]; cuts=[]
+    window(h,cuts,'b',-3.36,-2.74,7.17,7.98,1,2,None,(-3.36,-2.88)); window(h,cuts,'b',-1.96,-1.37,4.97,5.74,1,2,None,(-1.96,-1.50))
+    # both windows sit higher than drawn, so that the second one clears the roof of the side room
+    window(h,cuts,'l',8.60,9.84,5.10,6.04,2,2,.72,(8.76,9.84)); window(h,cuts,'l',2.94,4.18,5.10,6.04,2,2,.70,(3.10,4.18))
+    u0,u1=-4.22,-3.20; cuts.append(cutter(h,'b',u0,u1,.02,2.50,.24,DOOR)); lbox(h,'b',u0-.24,u1+.44,-.1,.09,2.50,2.76,WOOD)
+    for i in range(4): w=(u1-.10-u0)/4; lbox(h,'b',u0+w*i+.004,u0+w*(i+1)-.004,-.22,-.12+.012*(i%2),.03,2.49,TRIM)
+    for z in (.52,2.02): hinge(h,'b',u1-.80,z,.66,-.12)
+    h.blob(at('b',u0+.14,-.06,1.12),(.05,.05,.17),IRON,5,1); h.carve(b,cuts)
+    for s,u in ((-1,u0),(1,u1)):
+        z=.0
+        for hh,w in ((.66,.42),(.58,.30),(.54,.40),(.68,.30)): h.slab(*PL['b'],min(u-s*.02,u+s*w),max(u-s*.02,u+s*w),z+.01,z+hh-.01,.05,STONE,.06,.015,.08); z+=hh
+    h.box((u0-.12,L-.05,-.5),(u1+.12,L+.52,.02),STEP); h.box((u0-.28,L-.05,-.5),(u1+.28,L+.95,-.10),STEP)
+    C=(-W,L,0)
+    for a,b_,z0,z1 in ((.46,.42,4.90,5.30),(.24,.40,3.77,4.10),(.44,.56,3.28,3.73),(.30,.48,1.93,2.26),(.28,.36,1.60,1.89),(.50,.62,1.22,1.57),(.30,.40,.84,1.19),(.48,.56,-.1,.80)): h.corner(C,(1,0,0),(0,-1,0),a,b_,z0,z1)
+    for u0,u1,z0,z1 in ((-4.98,-4.55,4.32,4.55),(-1.05,-.62,6.56,6.80),(-1.10,-.74,3.36,3.56),(-1.30,-.90,3.10,3.28)): h.slab(*PL['b'],u0,u1,z0,z1)
+    for u0,u1,z0,z1 in ((10.35,10.85,3.02,3.26),(9.75,10.20,3.26,3.48),(9.72,10.35,1.60,1.92)): h.slab(*PL['l'],u0,u1,z0,z1)
 def lantern(h):
     y,z=4.52,5.22; h.box((-.02,y-.09,z+.02),(.05,y+.09,z+.44),IRON); h.beam((.02,y,z+.36),(.30,y,z+.44),.06,.06,IRON); c=V(.27,y,z)
     h.hull([c+V(a*x,a*y_,zz) for a,zz in ((.13,.24),(.05,.40)) for x in (-1,1) for y_ in (-1,1)],IRON); h.hull([c+V(a*x,a*y_,zz) for a,zz in ((.105,.24),(.075,-.08)) for x in (-1,1) for y_ in (-1,1)],'paint:#b9b7a6'); h.hull([c+V(a*x,a*y_,zz) for a,zz in ((.095,-.08),(.06,-.15)) for x in (-1,1) for y_ in (-1,1)],IRON)
@@ -210,7 +236,7 @@ def doorstep(h):
     h.hull([V(-3.49+a*x,-.02-b*y,z) for a,b,z in ((.92,.62,-.3),(.90,.60,.07),(.84,.55,.10)) for x,y in ((-1,0),(1,0),(1,.75),(.7,1),(-.75,1),(-1,.7))],STEP)
 def marks(h):
     doorstep(h)
-    M=h.mark; M('boiler',(-.95,-1.05,0)); M('pipe',(0,.45,2.95)); M('gauge',(-.35,-1.0,1.55)); M('winch',(1.95,7.2,3.18)); M('hoist_rope',(2.63,8.72,5.76)); M('bell',(-2.68,-.56,7.12)); M('lantern_light',(.27,4.52,5.30)); M('weather_vane',(XR,11.0,10.34))
+    M=h.mark; M('boiler',(-.95,-.75,0)); M('boiler_pipe',(-.95,-.75,0)); M('winch',(1.85,7.75,3.18)); M('winch_drum',(1.85,7.75,3.73)); M('winch_crank',(2.2325,7.75,3.8325)); M('barrel',(-6.55,6.75,0)); M('rope_coil',(-W-.04,7.35,1.75)); M('hoist_rope',(2.63,8.72,5.76)); M('bell',(-2.68,-.56,7.12)); M('lantern_light',(.27,4.52,5.30)); M('weather_vane',(XR,11.0,10.34))
     for i in range(5): M('beehive_%d'%(i+1),(ox(1.75+i*1.42)+.62,1.75+i*1.42,0),math.pi/2)
     for i,p in enumerate(((-8.9,-1.6),(-8.6,1.2),(-5.0,-3.6),(-4.3,-3.3),(1.6,12.8),(3.6,11.2))): M('rope_fence_%d'%(i+1),(p[0],p[1],0))
 def far():
@@ -224,7 +250,7 @@ def far():
     h.box((1.16,5.0,2.86),(2.56,9.12,3.2),WOOD); h.box((2.40,4.9,4.24),(2.54,9.2,4.40),WOOD); h.box((1.2,5.0,4.24),(2.38,5.12,4.40),WOOD)
     for y in (5.06,9.0): h.box((2.38,y,3.2),(2.52,y+.12,4.45),WOOD)
     h.beam((1.1,7.3,2.0),(2.4,7.3,2.95),.3,.3,WOOD,up=(0,1,0)); h.box((.96,8.62,3.3),(1.16,8.82,6.02),WOOD); h.beam((1.1,8.72,5.85),(2.86,8.72,5.94),.22,.22,WOOD)
-    z=lambda x:2.95+(x+7.98)*.65; h.prism([(-7.98,-2),(-W+.1,-2),(-W+.1,z(-W+.1)+.25),(-7.98,z(-7.98)+.22)],'y',.12,5.2,WALL); h.prism([(-W+.05,4.95),(-8.76,2.93),(-8.74,2.44),(-W+.05,4.42)],'y',-.4,5.6,ROOF); lbox(h,'r',-6.86,-6.30,-.1,.05,1.66,2.38,GLASS)
+    z=lambda x:2.95+(x+7.98)*.65; h.prism([(-7.98,-2),(-W+.1,-2),(-W+.1,z(-W+.1)+.25),(-7.98,z(-7.98)+.22)],'y',.12,5.9,WALL); h.prism([(-W+.05,4.95),(-8.76,2.93),(-8.74,2.44),(-W+.05,4.42)],'y',-.4,6.3,ROOF); lbox(h,'b',-4.22,-3.2,-.1,.06,0,2.5,TRIM); lbox(h,'l',7.88,10.56,-.1,.08,5.08,6.06,TRIM); lbox(h,'l',2.24,4.88,-.1,.08,5.08,6.06,TRIM); lbox(h,'r',-6.86,-6.30,-.1,.05,1.66,2.38,GLASS)
     h.hull([V(x,y,z) for x in (-3.55,-1.85) for y,z in ((.02,8.02),(-1.12,7.2),(-1.1,6.98),(.02,7.76))],ROOF)
     for yb,g in ((-.02,-1),): 
         for sd in (-1,1): h.beam((XR,yb+g*.17,9.30),(XR+sd*3.08,yb+g*.17,6.55),.3,.34,WOOD,up=(0,1,0))

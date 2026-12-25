@@ -1,5 +1,5 @@
 #!/bin/bash
-# view.sh a.glb[@x@y@z@degrees],b.glb out.png picture|x,y,z,tx,ty,tz,fov [near|far] [hour]     absolute paths
+# view.sh a.glb[@x@y@z@degrees],b.glb out.png picture|back|x,y,z,tx,ty,tz,fov [near|far] [hour]     absolute paths
 # Draws models in the game's own renderer. Copies what it needs from kitewake/ to WORK, so the game folder is not touched.
 H=$(cd "$(dirname "$0")" && pwd); K=$H/../../../../kitewake; W=${WORK:-/tmp/house-view}; T=$(node -p "require('$K/.tools/godot.json').templates"); E=$(node -p "require('$K/.tools/godot.json').editor")
 mkdir -p $W/look $W/sky/shaders $W/home; cp $K/look/anime* $K/look/ink.gdshader $K/look/ink_line.gdshader $W/look/; cp $K/sky/light.gd $K/sky/air_signs.gd $W/sky/; cp $K/sky/shaders/* $W/sky/shaders/; cp $H/game_view.gd $W/
