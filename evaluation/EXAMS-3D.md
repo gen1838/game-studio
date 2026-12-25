@@ -61,3 +61,4 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | economy | 2 | **All six attempts scored** | With notes 72.8, 72.7, 69.8 (average 71.8). Without 78.1, 74.9, 71.2 (average 74.7). **No difference shown.** Files in `3d-results/economy.json` |
 | npc | 3 | Made harder | Skill and temper vary separately, moods, late arrivals, a barge to escort; danger, fair warning and clean flying multiply the rest. Reference 42.4, naive 5.9; the first candidate's old answer 36.0 |
 | npc | 3 | Second fairness check | Foes could shoot their own side to fake a close fight (+2 to +5). One row was mostly luck. Both being repaired |
+| environment | 4 | **All six attempts scored** | With notes 60.0, 53.0, 48.9 (average 54.0). Without 58.7, 58.2, 52.4 (average 56.4). **No difference shown.** "Telling shapes apart" (16 points) gave every attempt 0 to 0.2, so it could not tell the sides apart. Files in `3d-results/environment.json` |
