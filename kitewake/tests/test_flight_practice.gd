@@ -7,9 +7,21 @@ const HEIGHT := "sky.second_island_height"
 
 func test_reader_finishes(t: Check) -> void:
 	var pilot := Pilots.Reader.new()
+	var goals: Array[String] = []
+	var listen := func(words: String) -> void: goals.append(words)
+	Events.goal_changed.connect(listen)
 	var told := await _course(t, pilot, 240.0)
+	Events.goal_changed.disconnect(listen)
 	t.ok(told["done"], "the pilot who reads the air: %s" % told)
 	t.equal(told["falls"], 0, "falls")
+	# The display shows the goals. The sky writes nothing itself, so nothing can cover it.
+	var wanted: Array[String] = []
+	var plan := PracticeCourse.new(Pilots.course().poles)
+	for stage in plan.poles.size() + 2:
+		plan.stage = stage
+		wanted.append(plan.text())
+	t.equal(goals, wanted, "each goal is told once, from the start to free flight")
+	t.equal(Game.world.sky.find_children("*", "CanvasLayer", true, false).size(), 0, "layers of its own")
 
 
 func test_beginner_finishes_with_every_device(t: Check) -> void:

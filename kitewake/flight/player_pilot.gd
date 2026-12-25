@@ -15,6 +15,9 @@ extends Node
 ## - Stick or keys released: the nose drifts back to level with a third of the stick, slowly enough to
 ##   hold a dive on purpose. The kite pays for that turn like any other.
 ##
+## - In somebody's wake "level" is a little nose down, so that the lift becomes speed and not height: whoever
+##   follows closely gets quicker without doing anything. Warm air still lifts, because there you want height.
+##
 ## - No press is lost on a slow computer. Events come once a frame, and a slow frame holds several ticks. A
 ##   click or key pressed and let go inside one frame is noted when its event comes, and then counts as held
 ##   for the ticks of one frame.
@@ -179,11 +182,11 @@ func steer(hand: Vector2, moved: Vector2, model: FlightModel, delta: float) -> V
 		return _steer_by_mouse(moved, model, delta)
 
 	var shaped := Vector2.ZERO
-	var rest := 0.0
+	var rest := level_nose(model)
 	if device == KEYS:
 		shaped = _shape_keys(hand, model, delta)
 		# Wings open and no key: down in a gentle glide, so that landing is steering and little else.
-		rest = -deg_to_rad(Feel.num("pilot.key_glide")) * model.spread
+		rest -= deg_to_rad(Feel.num("pilot.key_glide")) * model.spread
 	else:
 		_keys = Vector2.ZERO
 		shaped = shape_stick(hand, Options.num("stick_speed"))
@@ -229,6 +232,11 @@ static func curve(share: float) -> float:
 	return lerpf(share, share * share * share, Feel.num("pilot.curve"))
 
 
+## The nose that keeps the height, in radians: 0, or below it in somebody's wake.
+static func level_nose(model: FlightModel) -> float:
+	return -asin(clampf(model.wake / maxf(model.speed, 1.0), 0.0, 0.5))
+
+
 ## The gentle pull back to level, as a share of the stick.
 static func level_pull(pitch: float) -> float:
 	var off := clampf(-rad_to_deg(pitch) / Feel.num("pilot.level_angle"), -1.0, 1.0)
@@ -261,7 +269,7 @@ func _steer_by_mouse(moved: Vector2, model: FlightModel, delta: float) -> Vector
 			lean = move_toward(lean, 0.0, delta * 0.5)
 		if absf(rad_to_deg(aim_pitch)) < Feel.num("pilot.mouse_level"):
 			aim_pitch = move_toward(aim_pitch, 0.0, delta * 0.1)
-	var error := (aim_pitch - model.pitch) / deg_to_rad(Feel.num("pilot.mouse_gain"))
+	var error := (aim_pitch + level_nose(model) - model.pitch) / deg_to_rad(Feel.num("pilot.mouse_gain"))
 	return Vector2(signf(lean) * curve(absf(lean)), clampf(error, -1.0, 1.0)).limit_length(1.0)
 
 

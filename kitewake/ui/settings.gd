@@ -145,6 +145,10 @@ func _enter_rows(group: String) -> void:
 
 func _changed(key: String) -> void:
 	Options.apply(get_tree())
+	# "Gentle" moves other rows, and they move it.
+	for row: Node in _rows.get_children():
+		if row is UiRow:
+			row.refresh()
 	if key in ["window", "vsync"]:
 		Options.apply_window()
 	if key == "text_size":

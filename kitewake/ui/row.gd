@@ -49,6 +49,15 @@ func _common() -> void:
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
 	resized.connect(queue_redraw)
+	# Another row may have changed this value while the row was covered.
+	visibility_changed.connect(refresh)
+
+
+## Shows and says the value as it is now.
+func refresh() -> void:
+	if action.is_empty():
+		accessibility_name = "%s: %s" % [title(), shown()]
+	queue_redraw()
 
 
 func title() -> String:
@@ -89,8 +98,7 @@ func move(by: int, around: bool) -> void:
 func _put(value: Variant) -> void:
 	if value != Options.value(key):
 		Options.put(key, value)
-		accessibility_name = "%s: %s" % [title(), shown()]
-		queue_redraw()
+		refresh()
 		changed.emit(key)
 
 

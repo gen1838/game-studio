@@ -34,7 +34,6 @@ var _lee := Vector3.ZERO
 var _lee_size := Vector3(110.0, 120.0, 90.0)
 var _air := Environment.new()
 var _flags: Array[StandardMaterial3D] = []
-var _goal := Label.new()
 var _chance: RandomNumberGenerator
 
 
@@ -72,8 +71,9 @@ func setup(flight: Dictionary) -> void:
 	motes.lee_way = deck_way
 	motes.lee_size = _lee_size
 	add_child(motes)
-	_words()
-	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: _begin())
+	Events.flight_started.connect(func(_flight: String, _seed: int) -> void:
+		_begin()
+		Events.goal_changed.emit(course.text()))
 	_begin()
 
 
@@ -97,9 +97,10 @@ func _physics_process(_delta: float) -> void:
 	if course == null or not is_instance_valid(kite):
 		return
 	var model: FlightModel = kite.get(&"model")
-	if course.update(kite.global_position, model.landed, Game.seconds()) and course.stage <= _flags.size():
-		_flags[course.stage - 1].albedo_color = GOLD
-	_goal.text = course.text()
+	if course.update(kite.global_position, model.landed, Game.seconds()):
+		if course.stage <= _flags.size():
+			_flags[course.stage - 1].albedo_color = GOLD
+		Events.goal_changed.emit(course.text())
 
 
 func _process(_delta: float) -> void:
@@ -352,19 +353,6 @@ func _column_glow() -> void:
 	glow.position = column + Vector3.UP * tube.height * 0.5
 	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(glow)
-
-
-func _words() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	_goal.add_theme_color_override(&"font_color", Color(0.10, 0.16, 0.28))
-	_goal.add_theme_color_override(&"font_outline_color", Color(1.0, 1.0, 1.0, 0.75))
-	_goal.add_theme_constant_override(&"outline_size", 6)
-	_goal.add_theme_font_size_override(&"font_size", 24)
-	_goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_goal.anchor_right = 1.0
-	_goal.offset_top = 44.0
-	layer.add_child(_goal)
 
 
 func _triangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, colour: Color) -> void:

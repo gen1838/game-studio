@@ -6,6 +6,7 @@ extends RefCounted
 
 ## key: [group, name, default, choices, explanation]. Choices are [value, shown] pairs; numbers use [from, to, step].
 const ALL := {
+	"gentle": ["help", "Gentle", false, [], "Longer to dodge, half the damage and kinder aim, all at once. Off brings back what you had."],
 	"help_prompts": ["help", "Button prompts", true, [], "Names the button when something new comes up."],
 	"help_slip": ["help", "Slip reminder", "learning", [["learning", "Until learned"], ["always", "Always"], ["never", "Never"]], "Shows the slip button when a rival whistles behind you."],
 	"help_warning": ["help", "Time to dodge", 1.0, [[1.0, "Normal"], [1.5, "Longer"], [2.0, "Longest"]], "Time between the whistle and the first bolt."],
@@ -45,7 +46,40 @@ const KEY_ACTIONS: Array[StringName] = [&"slip", &"slip_up", &"slip_down", &"sli
 static var _original: Dictionary[StringName, Array] = {}
 
 
+## "gentle" is no setting of its own: it is on while these three help at least that much.
+static func gentle() -> Dictionary[String, Variant]:
+	return {"help_warning": Rules.num("difficulty.gentle_warning"), "help_damage": Rules.num("difficulty.gentle_damage"), "help_aim": Rules.num("difficulty.gentle_aim") > 0.0}
+
+
+static func _is_gentle() -> bool:
+	var least := gentle()
+	return num("help_warning") >= least["help_warning"] and num("help_damage") <= least["help_damage"] and (on("help_aim") or not least["help_aim"])
+
+
+## On never takes away help that somebody has set already, and off gives back exactly what was there.
+static func _put_gentle(to: bool) -> void:
+	if to == _is_gentle():
+		return
+	var kept: Dictionary = Game.progress["settings"]
+	var least := gentle()
+	if to:
+		var had := {}
+		for key: String in least:
+			had[key] = value(key)
+		kept["before_gentle"] = had
+		put("help_warning", maxf(num("help_warning"), least["help_warning"]))
+		put("help_damage", minf(num("help_damage"), least["help_damage"]))
+		put("help_aim", on("help_aim") or least["help_aim"])
+		return
+	var before: Variant = kept.get("before_gentle")
+	kept.erase("before_gentle")
+	for key: String in least:
+		put(key, before.get(key, ALL[key][2]) if before is Dictionary else ALL[key][2])
+
+
 static func value(key: String) -> Variant:
+	if key == "gentle":
+		return _is_gentle()
 	var standard: Variant = ALL[key][2]
 	var kept: Variant = Game.progress.get("settings", {}).get(key, standard)
 	if standard is float and kept is int:
@@ -66,6 +100,9 @@ static func word(key: String) -> String:
 
 
 static func put(key: String, to: Variant) -> void:
+	if key == "gentle":
+		_put_gentle(to)
+		return
 	var kept: Dictionary = Game.progress["settings"]
 	if to == ALL[key][2]:
 		kept.erase(key)

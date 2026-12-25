@@ -6,6 +6,7 @@ extends RefCounted
 ## every harbour or letter line in front of its first air line, and talk after it every one behind.
 ## "before" and "after" (lists of keys) replace that.
 ## "choice": a scene after this flight that ends in a question; see `question`.
+## "harbour": the island where it ends, an id of map.json; only needed if the last step names no harbour.
 
 const FOLDER := "res://flights"
 ## The flight without a goal, for trying things out. Belongs to gameplay.
@@ -49,6 +50,25 @@ static func called(name: String) -> Dictionary:
 		if flight["name"] == name:
 			return flight
 	return {}
+
+
+## The island in whose harbour this flight ends. Empty if its file does not say.
+static func island(flight: Dictionary) -> String:
+	if flight.has("harbour"):
+		return str(flight["harbour"])
+	var steps: Array = flight.get("steps", [])
+	var last: Dictionary = steps[-1] if not steps.is_empty() else {}
+	var place := str(last.get("on", last.get("place", "")))
+	return place.get_slice(".", 0) if place.ends_with(".harbour") else ""
+
+
+## The island where the story stands: the end of the last flight won whose file says so.
+static func island_now(among := all()) -> String:
+	var found := ""
+	for flight: Dictionary in among:
+		if won(flight) and not island(flight).is_empty():
+			found = island(flight)
+	return found
 
 
 static func words(flight: Dictionary, field: String) -> String:

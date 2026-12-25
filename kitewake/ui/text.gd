@@ -21,6 +21,13 @@ const WORDS := {
 	"harbour": "Harbour",
 	"controls": "Controls",
 
+	"gentle_asks": "How would you like the fighting from here?",
+	"gentle_note": "You can change your mind at any time, in the pause menu.",
+	"gentle_yes": "Gentle",
+	"gentle_yes_hint": "More time to dodge, half the damage, and your near misses hit.",
+	"gentle_no": "As it was",
+	"gentle_no_hint": "Nothing changes, and nobody asks again on this flight.",
+
 	"choose": "Choose",
 	"decide": "Decide",
 	"change": "Change",

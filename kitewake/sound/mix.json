@@ -98,7 +98,7 @@
     "cloud_cut": 850
   },
   "machines": {
-    "about": "Each island's own machine (project/story/kitewake.md, 2b), a quiet place sound. near and far in metres: full, and gone. under_bell: db taken while a bell or the whistle sounds. until: the last flight in which it runs. stops: its end is heard. valve: enough steam for a safety valve",
+    "about": "Each island's own machine (project/story/kitewake.md, 2b), a quiet place sound. near and far in metres: full, and gone. under_bell: db taken while a bell or the whistle sounds. until: the last flight in which it runs. again: the flight from which it runs once more. stops: its end is heard. valve: enough steam for a safety valve",
     "db": -8,
     "near": 25,
     "far": 240,
@@ -108,7 +108,7 @@
     "steam_every": [9, 22],
     "islands": {
       "doorstep": { "file": "machine_doorstep.ogg" },
-      "shrug": { "file": "machine_shrug.ogg", "until": 23 },
+      "shrug": { "file": "machine_shrug.ogg", "until": 14, "again": 28 },
       "sunday": { "file": "machine_sunday.ogg" },
       "ladle": { "file": "machine_ladle.ogg", "until": 22, "stops": true, "valve": true },
       "halfloaf": { "file": "machine_halfloaf.ogg", "valve": true },

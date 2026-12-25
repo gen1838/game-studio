@@ -12,6 +12,8 @@ const BELL_SECONDS := 1.4
 const SAME_BELL := 0.3
 ## Marks for something beside the picture stay this far inside it.
 const INSET := 46.0
+## Metres over a deck from which the kite's own shadow shows how to land. The goal then leaves the middle.
+const SHADOW_FROM := 30.0
 
 var mirror := UiMirror.new()
 var prompt := UiPrompt.new()
@@ -27,6 +29,8 @@ var _open_rivals: Dictionary[Node3D, float] = {}
 ## "kite": its instance, "struck": seconds}.
 var _rings: Array[Dictionary] = []
 var _faces := UiFaces.new()
+## True once the goal had to make room for the shadow, until it goes: it never jumps back and forth.
+var _aside := false
 ## Lower edge of the banner and the prompt.
 var _banner_foot := 600.0
 
@@ -95,6 +99,21 @@ func _is_player(kite: Node3D) -> bool:
 	return Game.world != null and kite == Game.world.player
 
 
+func _physics_process(_delta: float) -> void:
+	_aside = prompt.visible and (_aside or _is_over_deck())
+
+
+func _is_over_deck() -> bool:
+	if Game.phase != Game.FLYING or Game.world == null or not is_instance_valid(Game.world.player):
+		return false
+	var at := Game.world.player.global_position
+	var ray := PhysicsRayQueryParameters3D.create(at, at + Vector3.DOWN * SHADOW_FROM)
+	if Game.world.player is CollisionObject3D:
+		ray.exclude = [(Game.world.player as CollisionObject3D).get_rid()]
+	var ground: Object = Game.world.get_world_3d().direct_space_state.intersect_ray(ray).get("collider")
+	return ground is Node and (ground as Node).is_in_group(&"deck")
+
+
 func _process(_delta: float) -> void:
 	if not visible or Game.world == null or not is_instance_valid(Game.world.player):
 		return
@@ -113,8 +132,9 @@ func _process(_delta: float) -> void:
 	air_line.held = stalled
 	air_line.place(Vector2(size.x * 0.5, base), room)
 	_banner_foot = base
-	if air_line.visible and UiLook.text_scale > 1.2:
-		# Two large pieces above each other would hide the kite, so the prompt goes to the left.
+	if _aside or air_line.visible and UiLook.text_scale > 1.2:
+		# Left, over the plate: near a deck the shadow needs the middle, and two large pieces above each
+		# other would hide the kite.
 		prompt.place(Vector2(edge(), base - plate.y - 10.0), plate.x, true)
 	else:
 		prompt.place(Vector2(size.x * 0.5, base - air_line.room_kept()), room)
