@@ -31,6 +31,11 @@ func _ready() -> void:
 		var q := Array(a[2].split(",")).map(func(t: String) -> float: return float(t))
 		camera.look_at_from_position(Vector3(q[0], q[1], q[2]), Vector3(q[3], q[4], q[5]))
 		camera.fov = q[6]
+		if OS.get_environment("SUN") == "picture": # light of the approved pictures, for a door side turned to the left
+			around.background_mode = Environment.BG_COLOR
+			around.background_color = Color(0.86, 0.89, 0.91)
+			for sun: DirectionalLight3D in [light._land_sun, light._sun]:
+				sun.look_at_from_position(Vector3.ZERO, Vector3(-0.56, -0.73, 0.39))
 	camera.make_current()
 	var far := a.size() > 3 and a[3] == "far"
 	for one in a[0].split(","):
@@ -41,7 +46,7 @@ func _ready() -> void:
 	ground.mesh = disc
 	var paint := ShaderMaterial.new()
 	paint.shader = load("res://look/anime.gdshader")
-	paint.set_shader_parameter("tint", Color("#aeb769"))
+	paint.set_shader_parameter("tint", Color(_env("GROUND", "#aeb769")))
 	ground.material_override = paint
 	ground.position = Vector3(0.8, -1.53, 1.5) if a[2] != "back" else Vector3(-0.8, -1.53, -1.0)
 	ground.layers = 2
@@ -53,12 +58,17 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+func _env(what: String, normal: String) -> String:
+	return OS.get_environment(what) if OS.get_environment(what) else normal
+
+
 func _place(what: PackedStringArray, far: bool) -> void:
 	var state := GLTFState.new()
 	var doc := GLTFDocument.new()
 	if doc.append_from_file(what[0], state) != OK:
 		return
 	var root := doc.generate_scene(state)
+	var tint := _env("TINT", "#f7f4e8,#dfc387,#7ea4b8").split(",") # wall, roof, trim
 	add_child(root)
 	if what.size() > 4:
 		root.position = Vector3(float(what[1]), float(what[2]), float(what[3]))
@@ -68,7 +78,7 @@ func _place(what: PackedStringArray, far: bool) -> void:
 		if not node.visible:
 			continue
 		node.layers = 2
-		node.mesh = AnimeLook.painted(node.mesh, {"wall": Color("#f7f4e8"), "roof": Color("#dfc387"), "trim": Color("#7ea4b8")})
+		node.mesh = AnimeLook.painted(node.mesh, {"wall": Color(tint[0]), "roof": Color(tint[1]), "trim": Color(tint[2])})
 		var count := 0
 		for i in node.mesh.get_surface_count():
 			count += node.mesh.surface_get_array_index_len(i) / 3
