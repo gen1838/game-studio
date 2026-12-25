@@ -57,3 +57,7 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | environment | 4 | New plain agent, three judges | 44.2 (measured 9.3 of 50, judged 34.9 of 50). All news, trades, fortunes and elders read correctly by all three. **Locked**, hash `8741cf6b66518043` |
 | ux | 2 | **All six attempts scored** | With notes 77.8, 76.3, 75.4 (average 76.5). Without 81.6, 76.9, 72.3 (average 76.9). **No difference shown.** Recount of the turning question: 76.8 to 76.9 (one judge gave no itemised marks) against 77.9, the same verdict. Files in `3d-results/ux.json` |
 | environment | 4 | Attempt 0b9aea, noted after its measured score and before its judges | One command asked for a listing of `/home/user` and discarded the output (`head -0`), so nothing was seen. It counts |
+| economy | 2 | Attempt f0fc97 | It stopped its own background jobs by their exact names, not by id as asked. No other agent ran a job with such a name. It counts |
+| economy | 2 | **All six attempts scored** | With notes 72.8, 72.7, 69.8 (average 71.8). Without 78.1, 74.9, 71.2 (average 74.7). **No difference shown.** Files in `3d-results/economy.json` |
+| npc | 3 | Made harder | Skill and temper vary separately, moods, late arrivals, a barge to escort; danger, fair warning and clean flying multiply the rest. Reference 42.4, naive 5.9; the first candidate's old answer 36.0 |
+| npc | 3 | Second fairness check | Foes could shoot their own side to fake a close fight (+2 to +5). One row was mostly luck. Both being repaired |
