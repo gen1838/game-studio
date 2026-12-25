@@ -1,0 +1,11 @@
+{
+  "seed": 9,
+  "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f5edd9", "roof": "#ec9a3c", "trim": "#1a52a8"},
+  "props": [
+    {"type": "rim"},
+    {"type": "washing", "a": [-16, 7, -8], "b": [14, 7, -12], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"], "size": 2.8},
+    {"type": "washing", "a": [-14, 7, 12], "b": [16, 7, 8], "colours": ["#f7f0db", "#4080bf", "#f7cc66", "#eb7350"], "size": 2.8},
+    {"type": "scatter", "what": "bush", "count": 16, "x": [-26, 26], "z": [-26, 26], "y": [-3, 3], "slope": 2.6, "size": [1, 2], "colour": ["#8f5ca8", "#6b8c40"]},
+    {"type": "hanging", "count": 14, "y": [-12, -5], "size": [4, 10], "colour": ["#5d7d3f", "#4a6b3a"]}
+  ]
+}

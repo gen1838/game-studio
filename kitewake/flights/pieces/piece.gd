@@ -1,0 +1,62 @@
+class_name FlightPiece
+extends RefCounted
+## One thing the player does, made from a step of a flight's file. `tick` is called once a tick and says
+## DONE, FAILED or, while it goes on, nothing. New pieces: add a file here and its name to `ALL`.
+## Every step may also have "goal" and "hint" (keys of lines) and "checkpoint" (a place to begin again).
+
+const DONE := &"done"
+const FAILED := &"failed"
+
+## Name in the file: its script, and the fields it needs. An empty script is a piece nobody has made yet.
+const ALL := {
+	"goto": {"script": "res://flights/pieces/goto.gd", "needs": ["place"]},
+	"round": {"script": "res://flights/pieces/round.gd", "needs": ["place"]},
+	"race": {"script": "res://flights/pieces/race.gd", "needs": ["against", "place"]},
+	"climb": {"script": "res://flights/pieces/climb.gd", "needs": ["to"]},
+	"land": {"script": "res://flights/pieces/land.gd", "needs": ["on"]},
+	"carry": {"script": "res://flights/pieces/carry.gd", "needs": ["place"]},
+	"fight": {"script": "res://flights/pieces/fight.gd", "needs": ["against"]},
+	# Later: with sky's clouds and bells.
+	"ring": {"script": "", "needs": []},
+	"search": {"script": "", "needs": []},
+	# Later: with the npc role's followers.
+	"lead": {"script": "", "needs": []},
+	"follow": {"script": "", "needs": []},
+}
+
+var step: Dictionary = {}
+var facts: FlightFacts = null
+
+
+## A piece for a step, or null (and an error) when there is none of that name.
+static func make(for_step: Dictionary, with_facts: FlightFacts) -> FlightPiece:
+	var known: Dictionary = ALL.get(for_step.get("piece", ""), {})
+	if known.get("script", "").is_empty():
+		push_error("Flight: step \"%s\" wants the piece \"%s\", which does not exist yet" % [for_step.get("id", ""), for_step.get("piece", "")])
+		return null
+	var piece: FlightPiece = (load(known["script"]) as GDScript).new()
+	piece.step = for_step
+	piece.facts = with_facts
+	piece.begin()
+	return piece
+
+
+func begin() -> void:
+	pass
+
+
+func tick(_delta: float) -> StringName:
+	return &""
+
+
+## Where the player should be heading, for scripted pilots and whoever wants to show it.
+func target() -> Vector3:
+	return facts.map.place(step["place"])
+
+
+func player() -> Node3D:
+	return facts.player
+
+
+func away() -> float:
+	return player().position.distance_to(target())

@@ -1,0 +1,15 @@
+{
+  "about": "Every built thing by name. Put the model at 'file' and the game uses it in place of the stand-in; nothing else changes. Metres. Origin: middle of the base at ground level. In Blender Z is up and the front (door, open side) faces -Y; exported glTF then has Y up and the front on +Z. 'deck' is different: origin in the middle of its top, land on the -X side, kites land along its length; it is always 30 wide and 60 long, and its solid box comes from map.json. 'bell' hangs from its origin. 'stair_step' is stretched along X. 'size' is width, height, depth and is also what a kite can hit where 'solid' is true. Materials named wall, roof or trim take the island's colours. One picture or vertex colours; roughness and metal are ignored. 'far' is the distance in metres up to which small things are drawn.",
+  "house_small":  { "file": "res://sky/pieces/house_small.glb",  "size": [7, 9, 6.6],      "solid": true,  "triangles": 600 },
+  "house_tall":   { "file": "res://sky/pieces/house_tall.glb",   "size": [7, 13, 6.6],     "solid": true,  "triangles": 800 },
+  "house_stilts": { "file": "res://sky/pieces/house_stilts.glb", "size": [7, 9, 6.6],      "solid": true,  "triangles": 1000 },
+  "hall":         { "file": "res://sky/pieces/hall.glb",         "size": [24, 26, 38],     "solid": true,  "triangles": 2000 },
+  "tower":        { "file": "res://sky/pieces/tower.glb",        "size": [18, 40, 18],     "solid": true,  "triangles": 600 },
+  "deck":         { "file": "res://sky/pieces/deck.glb",         "size": [30, 20, 60],     "solid": true,  "triangles": 2500 },
+  "bell_frame":   { "file": "res://sky/pieces/bell_frame.glb",   "size": [10, 13, 6],      "solid": false, "triangles": 700 },
+  "bell":         { "file": "res://sky/pieces/bell.glb",         "size": [4, 4, 4],        "solid": false, "triangles": 400, "far": 900 },
+  "stair_step":   { "file": "res://sky/pieces/stair_step.glb",   "size": [0.5, 6, 5.9],    "solid": false, "triangles": 40 },
+  "rim_stone":    { "file": "res://sky/pieces/rim_stone.glb",    "size": [3.6, 1.9, 1.6],  "solid": false, "triangles": 60, "far": 900 },
+  "hive":         { "file": "res://sky/pieces/hive.glb",         "size": [1.9, 3, 1.7],    "solid": false, "triangles": 150, "far": 700 },
+  "crane":        { "file": "res://sky/pieces/crane.glb",        "size": [2, 10, 8],       "solid": false, "triangles": 400, "far": 700 }
+}

@@ -1,0 +1,10 @@
+{
+  "seed": 13,
+  "colours": {"rock_a": "#5d5a70", "rock_b": "#3f3c52", "crack": "#1f1c2e", "grass_a": "#5d5a70", "grass_b": "#46435a", "wall": "#cfc6c9", "roof": "#6a5a70", "trim": "#80606b"},
+  "columns": 0.7,
+  "root": {"rough": 5},
+  "limewash": [],
+  "grass_above": 500,
+  "extra": [{"kind": "hill", "at": [-4, -2, 3], "r": 26, "r1": 6, "h": 17, "pow": 0.9, "wobble": 0.2, "rough": 2.5, "bed": 8, "soft": 6}],
+  "props": []
+}

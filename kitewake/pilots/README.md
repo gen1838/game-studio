@@ -8,6 +8,19 @@
 - **On the pilot** (`kite.pilot`): `state`, `open`, `head_on`, `aim`, and the signals `state_changed`, `warning_ended`, `volley_begun`, `passed`. Barnaby also `rolled`, `roll` (0 to 1, for turning his kite round itself) and `in_sun()`.
 - `target` is the player unless a flight sets another kite.
 
+## Habits for second turns
+
+A flight switches one on by name. Whoever builds the kite calls `pilot.setup(entry)` with these fields, before the kite's first tick:
+
+| Field | Means |
+|---|---|
+| `habit` | `waits_above`: high behind you until you are within 40 m of his height, or for 30 s. `comes_to_bell`: silent at `place` until you ring within 400 m, then he comes; after 60 s he comes anyway. `guards`: round `place`, attacks within 220 m of it, turns back beyond 350 m; your bell draws him off for 15 s |
+| `habit_at` | From which share of his hull on: 0.5 is half hull. Without it from the start |
+| `place` | `[x, y, z]` in metres in the world, for the last two |
+| `start_hull` | Share of his hull after a checkpoint, such as 0.5 |
+
+`pilot.habit`, `habit_at` and `place` may also be changed during a fight. The numbers are in `habits.json`.
+
 ## How he works with flight/kite.gd
 
 - The kite shoots when he asks `fire`, along `bolt_direction()`, with `bolt_damage()`. Only his `target` can be hit.
@@ -18,4 +31,4 @@
 
 ## Checks
 
-`node kitewake/tools/test.mjs --own kitewake/pilots --only pilots`. The table of simulated players: `node kitewake/tests/pilots_duels.mjs 8`, add `beginner barnaby` for one player against Barnaby. The simulated players are guesses: they compare numbers, they do not say whether it is fun.
+`node kitewake/tools/test.mjs --own kitewake/pilots --only pilots`. The table of simulated players: `node kitewake/tests/pilots_duels.mjs 8`, add `beginner barnaby` for one player against Barnaby, or `"" waits_above` for flight 3's second turn. The simulated players are guesses: they compare numbers, they do not say whether it is fun.

@@ -1,0 +1,82 @@
+{
+  "order": 1,
+  "title": "The Letter",
+  "about": "Race {barnaby} home with the post.",
+  "story": "a1_f1",
+  "next": "pascos_stairs",
+  "sea_level": 0,
+  "time_of_day": 8,
+  "islands": ["sunday", "arch", "shrug", "doorstep", "doorstep_low"],
+  "start": {"position": [0, 280, 2560], "yaw": 0, "pitch": 0, "speed": 34},
+
+  "crossbow": false,
+
+  "air": [
+    {"id": "sunday_lee", "kind": "sink", "at": [0, 255, 1530], "size": [460, 170, 600], "sink": 8, "shows": "leaves falling behind the dark island",
+      "note": "Who stays high loses height here. Who dives under it, through the arch, keeps the speed. Without it, never diving was the quickest way home."},
+    {"id": "shrug_air", "kind": "warm", "at": [40, 1140], "top": 300, "shows": "many drifting seeds"},
+    {"id": "small_cloud", "kind": "cloud", "at": [10, 205, 600], "size": [260, 150, 320], "note": "9 seconds straight through. No rock inside."}
+  ],
+
+  "race_to": "doorstep.harbour",
+  "kites": [
+    {"id": "barnaby", "pilot": "racer", "patience": 40, "start": {"position": [24, 284, 2515], "yaw": 0, "speed": 34},
+      "path": [
+        {"name": "dark_island", "fly": [12, 282, 1880]},
+        {"name": "arch", "fly": [0, 95, 1540], "within": 18},
+        {"name": "bowl", "fly": [40, 215, 1140], "within": 60},
+        {"name": "warm_air", "circle": "shrug_air", "to": 222},
+        {"name": "pass", "fly": [40, 234, 950], "within": 50},
+        {"name": "wide", "fly": [270, 232, 610], "within": 60, "note": "round the cloud, always"},
+        {"name": "deck", "land": "doorstep.harbour", "side": 8}
+      ]}
+  ],
+
+  "steps": [
+    {"id": "dive", "piece": "race", "against": "barnaby", "place": "doorstep.harbour", "within": 1350, "goal": "a1_f1_goal", "hint": "a1_f1_hint", "button": "steer"},
+    {"id": "over", "piece": "race", "against": "barnaby", "place": "doorstep.harbour", "within": 430,
+      "checkpoint": {"position": [20, 215, 1420], "yaw": 0, "speed": 34}},
+    {"id": "land", "piece": "land", "on": "doorstep.harbour", "goal": "a1_f1_goal_2", "hint": "a1_f1_hint_2", "button": "spread",
+      "checkpoint": {"position": [0, 215, 420], "yaw": 0, "speed": 34}}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a1_f1_010", "when": {"at": 3}},
+    {"say": "a1_f1_020", "when": {"after": "a1_f1_010"}},
+    {"say": "a1_f1_030", "when": {"after": "a1_f1_020"}},
+    {"say": "a1_f1_040", "when": {"at": 12, "step": "dive"}},
+    {"say": "a1_f1_050", "when": {"after": "a1_f1_040", "step": "dive"}},
+    {"say": "a1_f1_060", "when": {"kite": "barnaby", "reached": "dark_island"}},
+    {"say": "a1_f1_070", "when": {"near": "arch_gate", "within": 60}},
+    {"say": "a1_f1_080", "when": {"near": "shrug_air", "within": 280}},
+    {"say": "a1_f1_090", "when": {"in": "shrug_air"}},
+    {"say": "a1_f1_100", "when": {"passed": "shrug_air", "within": 220, "never_in": "shrug_air", "below": 200}},
+    {"say": "a1_f1_110", "when": {"kite": "barnaby", "reached": "pass", "near": "small_cloud", "within": 480}},
+    {"say": "a1_f1_120", "when": {"after": "a1_f1_110"}},
+    {"say": "a1_f1_130", "when": {"in": "small_cloud"}},
+    {"say": "a1_f1_140", "when": {"step": "land"}},
+    {"say": "a1_f1_150", "when": {"near": "doorstep.harbour", "within": 95, "faster": 28}, "repeat": 8},
+    {"say": "a1_f1_160", "when": {"missed": 3}, "repeat": 6},
+    {"say": "a1_f1_170", "when": {"first_down": "player"}},
+    {"say": "a1_f1_180", "when": {"first_down": "barnaby"}},
+
+    {"note": "Why you won or lost: the first that is true. Proposed by levels, narrative decides and may move them to lines.json.",
+      "who": "barnaby", "words": "Through the cloud? In my ribbons?", "group": "why", "must": true,
+      "when": {"after": "a1_f1_170", "been_in": "small_cloud"}},
+    {"who": "barnaby", "words": "I stopped to enjoy the view.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_170", "at": 0}},
+    {"who": "barnaby", "words": "You missed the deck. The flat bit.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_180", "landed": "player", "overshot": 1}},
+    {"who": "barnaby", "words": "You stopped to hug a rock.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_180", "landed": "player", "bumps": 1}},
+    {"who": "barnaby", "words": "Nose too high. You ran out of wind.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_180", "landed": "player", "stalls": 2}},
+    {"who": "barnaby", "words": "You flew past the good air.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_180", "landed": "player", "never_in": "shrug_air"}},
+    {"who": "barnaby", "words": "The cloud was quicker. Don't ask me.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_180", "landed": "player", "never_in": "small_cloud"}},
+    {"who": "barnaby", "words": "You were slower. I counted.", "group": "why", "must": true,
+      "when": {"after": "a1_f1_180", "landed": "player"}}
+  ]
+}

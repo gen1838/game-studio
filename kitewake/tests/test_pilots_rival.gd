@@ -81,7 +81,9 @@ func _row(t: Check, line: String, who: String, plan: StringName, slips: bool, fi
 		duel.done()
 	if not gaps.is_empty():
 		t.ok(gaps.min() >= 10.0, "%s: two pennants within %.1f s" % [line, gaps.min()])
-	t.ok(quiet.max() < 60.0, "%s: %.0f s without a pennant" % [line, quiet.max()])
+	# A rival who waits above may use his waiting time on top.
+	var longest := 90.0 if OS.get_environment("KITEWAKE_DUELS_PILOT") == "waits_above" else 60.0
+	t.ok(quiet.max() < longest, "%s: %.0f s without a pennant" % [line, quiet.max()])
 	t.ok(first > 1.0, "%s: a bolt hit %.2f s after the pennant" % [line, first])
 	if not OS.get_environment("KITEWAKE_DUELS_STATES").is_empty():
 		print("     he stalled %.1f, %s" % [float(his_stalls) / fights, ", ".join(spent.keys().map(func(state: StringName) -> String: return "%s %.0f s" % [state, spent[state]]))])

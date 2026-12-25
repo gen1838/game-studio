@@ -1,0 +1,154 @@
+class_name LaneMap
+extends RefCounted
+## Answers "where is it?" for one flight: islands, decks, warm air, clouds and named places, from
+## flights/map.json and the flight's own file. The sky may use it too: `LaneMap.new(flight).islands()`.
+## Positions are world metres. Everything here is read only.
+
+const FILE := "res://flights/map.json"
+## The edge of a warm column fades from this share of its radius, and its top over this many metres.
+const EDGE := 0.8
+const FADE := 15.0
+
+static var _shared: Dictionary = {}
+
+var flight: Dictionary = {}
+## Names that were asked for and do not exist. The checks want this empty.
+var missing: Array[String] = []
+
+var _air: Dictionary[String, Dictionary] = {}
+var _airs: Array = []
+var _islands: Dictionary = {}
+var _decks: Dictionary = {}
+
+
+func _init(of_flight: Dictionary, shared: Dictionary = {}) -> void:
+	flight = of_flight
+	if not shared.is_empty():
+		_shared = shared
+	elif _shared.is_empty():
+		var found: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+		if found is Dictionary:
+			_shared = found
+		else:
+			push_error("LaneMap: %s is missing or is not JSON" % FILE)
+	for air: Dictionary in flight.get("air", []):
+		_air[air.get("id", "")] = air
+	_airs = _air.values()
+	_find_islands()
+	_find_decks()
+
+
+## The flight's islands by name. A flight may change any field of one under "changes".
+func islands() -> Dictionary:
+	return _islands
+
+
+func _find_islands() -> void:
+	for id: String in flight.get("islands", []):
+		if not _shared.get("islands", {}).has(id):
+			_miss(id)
+			continue
+		var island: Dictionary = _shared["islands"][id].duplicate(true)
+		island.merge(flight.get("changes", {}).get(id, {}), true)
+		_islands[id] = island
+
+
+## Warm columns ("warm"), sinking air ("sink") and clouds ("cloud"), as written in the flight.
+func air() -> Array:
+	return _airs
+
+
+func air_called(id: String) -> Dictionary:
+	if not _air.has(id):
+		_miss(id)
+	return _air.get(id, {})
+
+
+## Every deck of this flight by "island.deck": {"at": Vector3, "way": direction a kite lands in, "length", "width"}.
+func decks() -> Dictionary:
+	return _decks
+
+
+func deck(id: String) -> Dictionary:
+	if not _decks.has(id):
+		_miss(id)
+	return _decks.get(id, {})
+
+
+func _find_decks() -> void:
+	for island: String in _islands:
+		var own: Dictionary = _islands[island].get("decks", {})
+		for called: String in own:
+			var yaw := deg_to_rad(own[called].get("yaw", 0.0))
+			_decks["%s.%s" % [island, called]] = {"at": point(own[called]["at"]), "way": Vector3(sin(yaw), 0.0, -cos(yaw)),
+					"length": float(own[called]["length"]), "width": float(own[called]["width"])}
+
+
+func has_place(id: String) -> bool:
+	return flight.get("places", {}).has(id) or _shared.get("places", {}).has(id) or _air.has(id) or _decks.has(id)
+
+
+## Where something is: a named place, a deck, or the middle of a column or cloud.
+func place(id: String) -> Vector3:
+	if flight.get("places", {}).has(id):
+		return point(flight["places"][id])
+	if _shared.get("places", {}).has(id):
+		return point(_shared["places"][id])
+	if _air.has(id):
+		var at: Array = _air[id]["at"]
+		return point(at) if at.size() == 3 else Vector3(at[0], _air[id].get("top", 0.0) * 0.5, at[1])
+	if _decks.has(id):
+		return _decks[id]["at"]
+	_miss(id)
+	return Vector3.ZERO
+
+
+## How much of a column or cloud there is at a point: 0 outside, 1 well inside.
+func inside(id: String, at: Vector3) -> float:
+	return amount(air_called(id), at)
+
+
+## Where a kite counts as "in" it. A column's rim counts, so that the words fit what the player feels.
+func touches(id: String, at: Vector3) -> bool:
+	return inside(id, at) > 0.1
+
+
+## Air may begin or end at a step: "after" or "until" in the flight's file. The runner tells every map of it.
+func turn(id: String, on: bool) -> void:
+	air_called(id)["off"] = not on
+
+
+static func amount(air: Dictionary, at: Vector3) -> float:
+	if air.is_empty() or air.get("off", false):
+		return 0.0
+	var where: Array = air["at"]
+	if air["kind"] == "warm":
+		var away := Vector2(at.x - where[0], at.z - where[1]).length() / warm_radius(air)
+		var top: float = air["top"]
+		return smoothstep(1.0, EDGE, away) * smoothstep(top, top - FADE, at.y)
+	var size: Array = air["size"]
+	var off := (at - point(where)) / (Vector3(size[0], size[1], size[2]) * 0.5)
+	if air["kind"] == "sink":
+		return smoothstep(1.0, 0.7, absf(off.x)) * smoothstep(1.0, 0.7, absf(off.y)) * smoothstep(1.0, 0.7, absf(off.z))
+	return smoothstep(1.0, 0.8, off.length())
+
+
+static func warm_radius(air: Dictionary) -> float:
+	return air.get("radius", Rules.num("sky.column_radius"))
+
+
+## m/s, upwards. Without "lift" in the file the design's number counts.
+static func lift(air: Dictionary) -> float:
+	if air["kind"] == "sink":
+		return -float(air.get("sink", Rules.num("sky.lee_sink")))
+	return air.get("lift", Rules.num("sky.column_lift")) if air["kind"] == "warm" else 0.0
+
+
+static func point(numbers: Array) -> Vector3:
+	return Vector3(numbers[0], numbers[1], numbers[2])
+
+
+func _miss(id: String) -> void:
+	if id not in missing:
+		missing.append(id)
+		push_error("LaneMap: nothing is called \"%s\"" % id)

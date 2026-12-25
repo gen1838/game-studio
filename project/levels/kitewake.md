@@ -2,7 +2,7 @@
 
 By `levels`, 2026-12-25. **Decided by the owner:** 5–7 hours; no optional flights in the first release. **Proposed:** everything else. **Unknown:** fun; nobody has flown it.
 
-## 1. The main game: 28 flights
+## 1. The main game: 28 flights and 18b
 
 ★ build first (13, the fallback). L lesson. Cost S, M, L; a piece's first flight pays for it.
 
@@ -26,6 +26,7 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 16 | **Kind Regards.** Being guarded | No slipping; keep raiders in Vesna's sights | Goat to Halfloaf; wind | Paid to remove a bell | 8; shows long shots | Carry, fight. M
 17 | **Soup.** Following unseen | Close, but never in her mirror | Dusk; sinking air | Vesna's father | 7; tests 13, 15 | Follow. S
 18 | **Please Bank Left.** Closing in | Rock to rock under long shots | Five rocks, open sky | Vesna signs her full name | 9; tests long shots | Fight. M
+18b | **Show Jory Round.** Being copied | Gentle turns; he drops back if you hurry | Doorstep, evening; the Crack in view | Jory asks how it ends | 2; sets up 23 | Lead. S
 19 | **Furnace Breath.** Air with a beat | Ride puffs of lift | Ladle; hot | Charcoal for the great bell | 7; tests timing | Carry, land. S
 20 | **Everyone Wants Metal.** They ignore you | Stop raiders reaching Ilka's slow kite | Ladle; two columns | Ilka cannot hear them | 8; tests attack | Fight. S
 21 | **Two Kites, One Bell.** Sharing a load | Match Barnaby's height and speed | Ladle to Halfloaf; gusts | The bell Maud will use | 7; teaches steadiness | Carry, lead. M
@@ -37,7 +38,7 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 27★ | **The Worst Pilot's Pace.** Leading blind | See section 4 | Whole lane; white | Twelve villagers; Maud signs | 8; tests 5, 25 | Lead, ring. L
 28★ | **Spring.** Being led | Fly in Jory's wake | Lane; sun, one island lit | Maud's blank page | 4; a rest | Race. S
 
-**Sum:** 190 minutes flying, plus 5 each for retries and harbour: 5.5 hours. The fallback is 2.5, under the owner's floor: only the owner can choose it.
+**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated pilots who know the way, seconds in the air, no falls: flight 1 clean 92, clumsy 94 to 107, slow 130; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107, without warm air 128. No person has flown them. Total length: `project/kitewake/length.md`.
 
 **Closest pair: 7 and 23,** both searching cloud for a bell. In 7 you ring and he answers. In 23 nobody does: silence your bell and stay under 25 m/s, or Jory's glow fades.
 
@@ -53,7 +54,7 @@ Hardest: 11, 14, 18, 23, 26. Flights 22 and 24 are the quiet on either side of J
 
 Three roads, over 1,000 m. **High:** climb 110 m in warm air, then cross; 45 s, and you keep a 100 m dive. **Low:** level, through sinking air; 29 s, and 35 m lost. **Risky:** 700 m through cloud or a crack; 21 s.
 
-**Heights above the first cloud.** Warm air ends at 300; the high road is 230–290. Cloud top is 0, 40, 80, then 120 (from flights 1, 8, 15, 24). The low road runs 30–70 above it. Harbours: 150 or more.
+**Heights above the first cloud.** Warm air ends at 300; the high road is 230–290. Cloud top is 0, 40, 80, then 120 (from flights 1, 8, 15, 24). The low road runs 30–70 above it. Harbours: 150 or more. **Taken by the cloud:** Halfloaf's docks at 25 (flight 8) and 65 (15), Shrug's bowl (15), Doorstep's lower street and washing rock (24).
 
 - **Warm columns:** 500 m apart; in fights 300, 5 s between edges.
 - **Sinking air:** at most 200 m wide.
@@ -65,14 +66,13 @@ Three roads, over 1,000 m. **High:** climb 110 m in warm air, then cross; 45 s, 
 
 ### The Letter
 
-Two kilometres: 1:45 perfectly, perhaps 4:00 for beginners.
+Built: `kitewake/flights/the_letter.json`. Two and a half kilometres.
 
-- **0:00** Flying at 280 m, over a dark, unnamed island: Sunday. Nothing can hurt you.
-- **0:20** Barnaby dives through a 40 m arch. Follow.
-- **0:50** You are low. Seeds spiral up beside Shrug: circle 20–27 s to rise 160 m. A gentle climb also works.
-- **1:40** A small cloud. He avoids it; straight through takes 9 s.
-- **2:20** Doorstep's 60 m deck. Land under 22 m/s, or go round.
-- **3:30** Win or lose, Pasco reads the letter.
+- **0:00** At 280 m, towards a dark, unnamed island: Sunday. Nothing can hurt you.
+- **0:20** Air falls behind Sunday. Dive under it through a 40 m arch: 5 s quicker than staying high.
+- **0:45** Shrug's bowl. Leave over its 205 m rim with the dive's speed, or circle up where seeds rise.
+- **1:10** A small cloud. Barnaby goes round it, always.
+- **1:25** Doorstep's 60 m deck. Land under 22 m/s, or go round.
 
 ### Nine to Me
 
@@ -114,4 +114,4 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 - **Duel:** the story's cloud rises mid-flight; the design forbids that. High cloud comes *down*.
 - **Vesna** attacks before long shots are taught. In flight 4 she uses none.
 - **The lane's end** is unnamed. Use Doorstep, Shrug, Sunday, Long Breath.
-- **Opening race:** the story cuts it early. Keep it; it teaches the last route.
+- **The story's needs** (its section 9) are accepted: 13, four in the patrol; 14, the one column is the bakery chimney; 21, Maud's scene; 23, Jory never answers; 24, Pasco's door last; 26 and 27, the great bell (`Effects.great_bell` beside `Sound.ring`, so that deaf players see it; the harbour in 21 needs its own Effects node); the choice after 27.
