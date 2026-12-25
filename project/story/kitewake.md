@@ -71,24 +71,27 @@ She is named, not made by the player: the story turns on her mistake.
 
 ## 5. The plot
 
-Twenty-eight flights, about 5.5 hours: a guess until measured. Numbers follow `project/levels/kitewake.md`.
+Twenty-eight flights and three short ones (10b, 18b, 22b). About 4.6 hours for an average player: the designer's estimate in `project/kitewake/length.md`, not measured. Numbers follow `project/levels/kitewake.md`.
 
 The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
 **Act 1: The Letter (1–4)**
 - You race Barnaby home with the letter, a sunny triumph. Pasco reads it aloud. The harbour goes quiet.
 - *Turn:* it asks for five signed crossings, so Tam flies five in a day. Vesna stops her with a fight, loses, and shows her the back of the letter: five *different* pilots.
+
 **Act 2: The Names (5–23)**
 - **Barnaby (5–7)** duels you out of the sun, then falls into cloud, and you ring him out (sample below). *The cloud climbs.*
 - **Fergus (8–14)** lures you with a false bell. You find him by its wrong note, win and fly him home to Sunday, his island and Maud's, dark for nine years. He signs. That night you slip past Maud's patrol and light Sunday's lamp, once. *The cloud climbs.*
+- **The post (10b)** is a calm round of three Doorstep doors with sealed answers. Gran gets Dot's letter and admires the thief's handwriting. Sten gets cloth: "Not a word." Hob gets slippers, asleep.
 - **Vesna (15–18)** guards you while you are paid to take away a small lane's bell. At dusk you follow her, unseen, to the soup and her father, Otto, whose bell it was. She still fights you, then signs.
 - **Jory (18b)** joins you on the way home, for two happy minutes in your wake. He asks how the Crack ends. You race him to the deck instead of answering.
 - **Ilka (19–22)** melts that bell into Maud's great one. You deliver it, and meet Maud. Then, one calm evening, you brush past her mother's last six bells and they play a tune. She feels it through her spoon, puts out the furnace, lends you the six and promises to sign on Thursday.
+- **The post (22b)**, on the morning of 23: Bea and Ulf get one answer to two opinions, Ada says she has already said no. Nell reads hers, looks up and asks where Jory is.
 - **Jory (23).** Tam celebrates four names and a promise by diving through the Crack in Doorstep's cliff, to cheers. Jory follows. You hear the tablecloth tear, then search white air for one small bell. He lives, with a broken leg.
 - *Afterwards:* Pasco finally says it. Most of the island wants to winter somewhere flat. "You never asked, love. You were so busy." *That night the cloud climbs, weeks early.* Ilka cannot cross it.
 
 **Act 3: The Rise (24–28)**
-- Tam lands at seven doors and asks. Then she leads the first families to Long Breath, high in the sun: her first slow flight for someone else.
+- Tam lands at seven doors and asks. The letters she carried are pinned up, and she may read them: boots, blankets, a warm room. The island had been getting ready since May, by her post. Then she leads the first families to Long Breath, high in the sun: her first slow flight for someone else.
 - *Turn:* Maud comes for Doorstep's bell. You duel while high cloud comes down, until white closes over you both. The winner fetches the loser. In there her great bell seems to come from everywhere, and her own small one is hard to find. The bell she came for brings you both home. She comes out very quiet.
 - *The crossing:* the last villagers follow you in family kites last used for weddings. Ahead, one of the six bells: Fergus. Then Vesna. Then, fast and frightened, Barnaby. You fly from note to note, at the worst pilot's pace. No enemy. Maud comes last.
 - She takes out a pencil and signs. She flew the lane. Rules are rules.
@@ -101,7 +104,7 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
 ## 6. How it is told
 
-**About 5,900 words,** all in `kitewake/story/lines.json`: harbour and letters 3,400, air 2,050, goals, hints and buttons 450. Harbour reading takes about half an hour (an estimate).
+**About 6,550 words,** all in `kitewake/story/lines.json`: harbour and letters 3,550, air 2,400, goals, hints and buttons 600. Harbour reading takes about half an hour (an estimate).
 
 - **Harbour:** still portraits and text. Instead of a voice, each person has one sound: Ilka's spoon, Vesna's cough, Pasco's bee.
 - **Air:** pilots shout through tin horns. One line at a time, low on the screen, 38 characters at most, never red.
@@ -119,7 +122,8 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
 ## 7. Names
 
-- **People:** a plain first name, then the island of birth.- **Islands:** named by the first pilot to land, who was tired: Doorstep, Shrug, Sunday, Ladle, Halfloaf (the big harbour), Long Breath (the highest), Mind the Goat.
+- **People:** a plain first name, then the island of birth.
+- **Islands:** named by the first pilot to land, who was tired: Doorstep, Shrug, Sunday, Ladle, Halfloaf (the big harbour), Long Breath (the highest), Mind the Goat.
 - **Kites:** named by whoever sewed them, usually as a complaint: *Third Attempt* (Tam), *Ask My Mother* (Barnaby), *Kind Regards* (Vesna), *Return to Sender* (Fergus), *Don't Lean On It* (Ilka), *As Agreed* (Maud), *The Good Tablecloth* (Jory).
 
 **Checked** by web search (summaries only, not a legal check): "Kitewake" as a game, the eight full names, islands except Sunday, four kite names. No match. Not searched: Otto Goat, *As Agreed*, *Don't Lean On It*, and *Return to Sender*, also a famous song.
@@ -128,7 +132,7 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
 ## 8. Cuts and decisions
 
-**Cut in this order:** flights 13 and 9 (5.1 hours left), then the choice (the bell goes to Sunday). Only if you agree to less than 5 hours: 21, 10, 20. **Never cut:** the opening race, Barnaby in cloud, Jory's fall, the seven doors, the slow crossing.
+**Cut in this order:** flight 13, flight 9 (Gran's and Hob's letters go with it), the choice (the bell goes to Sunday), then 21, 10, 20. The story is already estimated under 5 hours, so every cut needs your agreement. **Never cut:** the opening race, Barnaby in cloud, Jory's fall, the seven doors, the slow crossing.
 
 **Your decisions:**
 1. **Play as Tam, or make your own pilot?** I recommend Tam.
@@ -138,13 +142,16 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 ## 9. Needs from levels
 
 - **2:** the third warm column over dark, sunlit rock.
+- **Letters out (8, 9, 10, 15, 19):** the lines at that deck play only if you land there. If you fly past, nobody mentions it.
+- **10b and 22b:** Doorstep, no enemy, no clock, doors in any order. Talk plays while you stand. Gran is always there; the others only if their letter went out. If none did, leave 22b out.
 - **12:** a tree through the school roof; the first warm column on the left.
-- **13:** a patrol of four. Past halfway, Vesna's lamp crosses you without an alarm.
+- **13:** a patrol of four. Vesna flies the last lamp. It crosses you without an alarm.
 - **14:** warm air from the bakery chimney. Afterwards one far lamp circles once and leaves.
 - **18b, new, two minutes:** evening, round Doorstep to its deck. No enemy, no clock. Jory rides beside your wing and drops back if you hurry. The Crack in plain view. Nothing covers "What about the end?"
 - **21, new scene, no flying:** Halfloaf harbour. One stroke of the great bell lights all the cloud. Maud stands under it.
 - **23:** Jory's bell knocks on rock; he never answers.
-- **24:** talk plays while you stand at a door. Pasco's door is last.
+- **24:** talk plays while you stand at a door, then the letter, if one is pinned up. Pasco's door is last.
+- **25:** a kite that has landed is not a kite that is lost: Jory must not call it.
 - **26, 27:** the great bell sounds at least once in each.
 - **After 27:** the choice, two buttons, its own scene. Sunday looks different in 28.
 - **Cloud:** it climbs after 23, as levels have it. The design paper says before.

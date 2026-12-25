@@ -239,6 +239,21 @@ static func pennant(on: CanvasItem, top: Vector2, wide: float, tall: float, fill
 	stitches(on, top + Vector2(-half * 0.7, tall * 0.16), top + Vector2(half * 0.7, tall * 0.16), PLATE, maxf(1.5, wide * 0.06), wide * 0.14, wide * 0.1)
 
 
+## A few words on a small plate, for marks in the sky. `at` is the middle of its upper edge, or its left end.
+## It stays inside `room` and moves down until it covers none of `others`. Returns where it is.
+static func name_tag(on: CanvasItem, words: String, at: Vector2, room: Rect2, others: Array[Rect2] = [], left := false) -> Rect2:
+	var high := size(SMALL)
+	var wide := font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
+	var box := Rect2(at - Vector2(0.0 if left else wide * 0.5 + 9.0, 0.0), Vector2(wide + 18.0, high + 10.0))
+	for other: Rect2 in others:
+		if box.intersects(other):
+			box.position.y = other.end.y + 3.0
+	box.position = box.position.clamp(room.position, (room.end - box.size).max(room.position))
+	on.draw_style_box(UiPaper.tag(PLATE, 8), box)
+	on.draw_string(font(), box.position + Vector2(9.0, 3.0 + high), words, HORIZONTAL_ALIGNMENT_LEFT, -1, high, INK)
+	return box
+
+
 static func _sign_width(sign: String) -> float:
 	var wide := 0.0
 	for stroke: Array in LETTERS[sign]:

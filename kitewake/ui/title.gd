@@ -53,6 +53,10 @@ func back() -> void:
 	pass
 
 
+func can_go_back() -> bool:
+	return false
+
+
 static func _trouble() -> String:
 	match Game.save_problem:
 		"":

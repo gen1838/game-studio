@@ -7,8 +7,11 @@ extends CanvasLayer
 ## - Prompt: Events.goal_changed(words or key). "[slip] when he whistles" shows that button until it is done;
 ##   without a button it is a goal and goes after six seconds. An empty text means done.
 ## - Air line: Events.line_spoken(who, key or words). A "must" line waits for the end of an attack.
-## - Danger: Events.attack_warned opens it; attack_dodged, kite_opened or the volley's time closes it.
-## - Bell: Events.bell_answered(kite, place, false_bell), sent when the player would hear it.
+## - Danger: Events.attack_warned opens it; attack_dodged, kite_opened or the volley's time closes it. If the
+##   target is not the player, the attacker gets a mark with the target's name.
+## - Bell: Events.bell_answered(kite, place, false_bell), or bell_rung by another kite, sent when the bell is
+##   struck. The rings come when the sound arrives, with the pilot's name: a kite's meta "who", or a person's
+##   name in the kite's name, as in sound/.
 ## - Choice: "choice" in a flight's file, see flight_list.gd. The answer to the story's only one is
 ##   Game.progress["flags"]["bell_at"], "doorstep" or "sunday"; missing means not asked yet.
 ## - Crossbow: "crossbow": false in a flight's file hides the aim. "order", "title", "about", "story" in a
@@ -23,6 +26,8 @@ var _stack: Array[UiMenu] = []
 var _rate := Label.new()
 ## True while the ui itself asks Game for another phase.
 var _asked := false
+## How many names stood in the lane book when the flight began.
+var _names_before := 0
 
 
 func _ready() -> void:
@@ -46,6 +51,7 @@ func _ready() -> void:
 	_rate.add_theme_constant_override(&"outline_size", 8)
 	_root.add_child(_rate)
 	Events.phase_changed.connect(_phase_changed)
+	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: _names_before = UiBook.signatures().size())
 	Events.attack_warned.connect(func(_kite: Node3D, target: Node3D) -> void: _shake(target, 0.7, 0.3, 0.35))
 	Events.bolt_hit.connect(func(kite: Node3D, _by: Node3D, _damage: float, _at: Vector3) -> void: _shake(kite, 0.2, 0.8, 0.15))
 	Events.kite_stalled.connect(func(kite: Node3D) -> void: _shake(kite, 0.5, 0.1, 0.4))
@@ -79,7 +85,7 @@ func _enter(phase: StringName, from: StringName = &"") -> void:
 			var flown := UiFlights.called(Game.flight)
 			_open_harbour()
 			if from == Game.FLYING and not flown.is_empty() and UiFlights.won(flown) and not _asked:
-				_talk(UiFlights.talk(flown, true), func() -> void: _ask(UiFlights.question(flown), func() -> void: pass))
+				_talk(UiFlights.talk(flown, true), func() -> void: _ask(UiFlights.question(flown), func() -> void: pass), UiBook.signatures().size() > _names_before)
 	_show_pointer(phase)
 
 
@@ -168,11 +174,12 @@ func _fly(flight: Dictionary) -> void:
 
 
 ## Plays a talk, closes it and goes on. Without lines it goes on at once.
-func _talk(keys: Array[String], then: Callable) -> void:
+func _talk(keys: Array[String], then: Callable, new_name := false) -> void:
 	if keys.is_empty():
 		then.call()
 		return
 	var talk := UiTalk.new()
+	talk.new_name = new_name
 	_open(talk)
 	talk.finished.connect(func() -> void:
 		_close()
@@ -223,6 +230,7 @@ func _do(what: StringName) -> void:
 			settings.tree_exiting.connect(func() -> void: _root.theme = UiLook.theme())
 			_open(settings)
 		&"book":
+			UiMenu.cue("page")
 			_open(UiBook.new())
 		&"quit":
 			Game.save()

@@ -21,7 +21,8 @@ const ALL := {
 	"text_size": ["see", "Text size", 1.0, [[1.0, "Normal"], [1.25, "Large"], [1.5, "Largest"]], "For everything you read."],
 	"mirror": ["see", "Mirror", "picture", [["picture", "Picture"], ["signs", "Signs only"], ["off", "Off"]], "Signs only is lighter for your computer. The red pennant always warns you."],
 	"reduce_motion": ["see", "Less motion", false, [], "No camera shake, no swaying menus, a steadier view."],
-	"sound_signs": ["see", "Show sounds", true, [], "Bells and whistles as marks in the sky."],
+	"sound_signs": ["see", "Show sounds", true, [], "Bells and whistles as marks in the sky, with names."],
+	"talk_words": ["see", "Words in a talk", "letters", [["letters", "Letter by letter"], ["once", "At once"]], "Next shows the whole line, too."],
 
 	"volume_all": ["hear", "Everything", 0.8, [0.0, 1.0, 0.05], ""],
 	"volume_music": ["hear", "Music", 0.8, [0.0, 1.0, 0.05], ""],

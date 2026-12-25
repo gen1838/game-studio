@@ -17,14 +17,17 @@ const EVERY := 3
 const BEHIND := 70.0
 const STAY := 1.0
 
-## Places of bells behind the player. The display fills it.
-var bells: Array[Vector3] = []
+## Bells that sound behind the player: {"at": Vector3, "called": name or ""}. The display fills it.
+var bells: Array[Dictionary] = []
+## Attackers whose whistle is meant for a friend: {"until": seconds, "whom": the friend, "words": "Chasing Jory"}.
+var others: Dictionary[Node3D, Dictionary] = {}
 
 var _view := SubViewport.new()
 var _camera := Camera3D.new()
 var _warnings: Dictionary[Node3D, float] = {}
 var _frame := 0
 var _slip := UiGlyph.new()
+var _faces := UiFaces.new()
 var _stays_until := -1.0
 ## Clean dodges ever, to stop reminding somebody who knows.
 var _dodges := 0
@@ -49,21 +52,43 @@ func _ready() -> void:
 	_slip.visible = false
 	add_child(_slip)
 	Events.attack_warned.connect(func(kite: Node3D, target: Node3D) -> void:
-		if Game.world != null and target == Game.world.player:
-			# Until the volley is over by the rules' own numbers; a dodge or a hit list ends it sooner.
-			_warnings[kite] = Game.seconds() + Rules.num("first_rival.warning_time") * Options.num("help_warning") + Rules.num("first_rival.volley_size") * Rules.num("first_rival.volley_gap") + 0.6)
+		if Game.world == null or kite == Game.world.player:
+			return
+		# Until the volley is over by the rules' own numbers; a dodge or a hit list ends it sooner.
+		var until := Game.seconds() + Rules.num("first_rival.warning_time") * Options.num("help_warning") + Rules.num("first_rival.volley_size") * Rules.num("first_rival.volley_gap") + 0.6
+		others.erase(kite)
+		if target == Game.world.player:
+			_warnings[kite] = until
+		elif Options.on("sound_signs"):
+			var whom := _faces.who_flies(target)
+			others[kite] = {"until": until, "whom": target, "words": UiText.of("chasing") % (UiText.of("a_friend") if whom.is_empty() else _faces.name_of(whom))})
 	Events.attack_dodged.connect(func(kite: Node3D, by: Node3D) -> void:
-		# Written either way round, the player is one of the two.
-		_warnings.erase(kite)
-		_warnings.erase(by)
-		_dodges += 1)
-	Events.kite_opened.connect(func(kite: Node3D, _seconds: float) -> void: _warnings.erase(kite))
-	Events.kite_removed.connect(func(kite: Node3D) -> void: _warnings.erase(kite))
-	Events.kite_fell.connect(func(_kite: Node3D, _reason: String) -> void: _warnings.clear())
+		# Written either way round, the attacker is one of the two.
+		for each: Node3D in [kite, by]:
+			_warnings.erase(each)
+			others.erase(each)
+		if Game.world != null and Game.world.player in [kite, by]:
+			_dodges += 1)
+	Events.kite_opened.connect(func(kite: Node3D, _seconds: float) -> void: _forget(kite))
+	Events.kite_removed.connect(_forget)
+	Events.kite_fell.connect(func(kite: Node3D, _reason: String) -> void:
+		_forget(kite)
+		if Game.world != null and kite == Game.world.player:
+			_warnings.clear())
+
+
+## This attack is over, or whoever it was meant for is gone.
+func _forget(kite: Node3D) -> void:
+	_warnings.erase(kite)
+	others.erase(kite)
+	for attacker: Node3D in others.keys():
+		if others[attacker]["whom"] == kite:
+			others.erase(attacker)
 
 
 func clear() -> void:
 	_warnings.clear()
+	others.clear()
 	bells.clear()
 	_stays_until = -1.0
 
@@ -73,22 +98,22 @@ func in_danger() -> bool:
 	return not _warnings.is_empty()
 
 
-## True while the glass itself shows. A bell behind you brings it out even when the setting is off: a bell
-## has no other place.
+## True while the glass itself shows. A bell or a friend's attacker behind you brings it out even when the
+## setting is off: they have no other place.
 func is_out() -> bool:
-	return not bells.is_empty() or Options.word("mirror") != "off" and Game.seconds() < _stays_until
+	return not bells.is_empty() or others.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
 
 
 func _is_somebody_behind() -> bool:
-	if in_danger():
-		return true
+	return in_danger() or Game.world.kites().any(_is_behind)
+
+
+func _is_behind(kite: Node3D) -> bool:
+	if not is_instance_valid(kite) or kite == Game.world.player:
+		return false
 	var eye := _eye()
-	for kite: Node3D in Game.world.kites():
-		if kite != Game.world.player:
-			var way := kite.global_position - eye.origin
-			if way.length() < FAR and way.angle_to(-eye.basis.z) < deg_to_rad(BEHIND):
-				return true
-	return false
+	var way := kite.global_position - eye.origin
+	return way.length() < FAR and way.angle_to(-eye.basis.z) < deg_to_rad(BEHIND)
 
 
 func _process(_delta: float) -> void:
@@ -97,6 +122,9 @@ func _process(_delta: float) -> void:
 	for kite: Node3D in _warnings.keys():
 		if not is_instance_valid(kite) or Game.seconds() > _warnings[kite]:
 			_warnings.erase(kite)
+	for kite: Node3D in others.keys():
+		if not is_instance_valid(kite) or Game.seconds() > others[kite]["until"]:
+			others.erase(kite)
 	if _is_somebody_behind():
 		_stays_until = Game.seconds() + STAY
 	if not is_out():
@@ -163,8 +191,12 @@ func _draw_glass(middle: Vector2, radius: float) -> void:
 
 func _draw_signs(middle: Vector2, radius: float) -> void:
 	var eye := _eye()
-	for place: Vector3 in bells:
+	var tags: Array[Rect2] = []
+	for bell: Dictionary in bells:
+		var place: Vector3 = bell["at"]
 		var at: Variant = _in_glass(eye, place, radius)
+		if not bell["called"].is_empty():
+			tags.append(_name_beside(bell["called"], tags))
 		if at is Vector2:
 			var wide := remap(clampf(eye.origin.distance_to(place), 40.0, 400.0), 40.0, 400.0, 9.0, 30.0)
 			for part: float in [0.55, 1.0]:
@@ -177,9 +209,16 @@ func _draw_signs(middle: Vector2, radius: float) -> void:
 		if not at is Vector2:
 			continue
 		var spot: Vector2 = middle + at
-		if _warnings.has(kite):
+		if _warnings.has(kite) or others.has(kite):
 			UiLook.pennant(self, spot + Vector2(0, 5), 20.0, 30.0)
+		if others.has(kite) and _is_behind(kite):
+			tags.append(_name_beside(others[kite]["words"], tags))
 		UiLook.piece(self, PackedVector2Array([spot + Vector2(-11, 0), spot + Vector2(0, -7), spot + Vector2(11, 0), spot + Vector2(0, 4)]), UiLook.PLATE, 2.5)
+
+
+## Names stand beside the glass, one under the other: under it hangs the warning.
+func _name_beside(words: String, tags: Array[Rect2]) -> Rect2:
+	return UiLook.name_tag(self, words, Vector2(WIDE + 10.0, WIDE * 0.2), Rect2(WIDE, 0.0, 600.0, 400.0), tags, true)
 
 
 ## The whistle for the eye: the pennant, the word, and the button while it is being learned.

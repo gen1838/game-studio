@@ -65,6 +65,8 @@ const WORDS := {
 	"whistle": "Whistle!",
 	"slip_now": "Slip!",
 	"open": "Open",
+	"chasing": "Chasing %s",
+	"a_friend": "a friend",
 	"down": "Lost in the white",
 	"down_help": "Someone is coming for you",
 	"save_failed": "Your progress could not be saved: %s.",

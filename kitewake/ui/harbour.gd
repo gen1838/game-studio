@@ -77,3 +77,7 @@ func _list_flights(list: VBoxContainer) -> void:
 func back() -> void:
 	if listing:
 		closed.emit()
+
+
+func can_go_back() -> bool:
+	return listing

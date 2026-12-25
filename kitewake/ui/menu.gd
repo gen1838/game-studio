@@ -82,7 +82,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	var is_pause := event.is_action_pressed(&"pause")
 	if is_pause and answers_pause() or event.is_action_pressed(&"ui_cancel") and not is_pause:
 		get_viewport().set_input_as_handled()
+		if can_go_back():
+			cue("ui_back")
 		back()
+
+
+## False where B and Escape do nothing, so that nothing sounds either.
+func can_go_back() -> bool:
+	return true
 
 
 ## False for the pause menu itself: there Game answers the pause button.
@@ -121,11 +128,17 @@ static func label(words: String, base := UiLook.BODY, wide := 0.0, colour := UiL
 	return made
 
 
-## Asks the sound part for a sound, if it is there. By name, so that a fault in it never stops a menu.
-static func sound(from: Node, what: StringName, value: Variant) -> void:
-	var part := from.get_tree().root.find_child("Sound", true, false) if from.is_inside_tree() else null
+## Asks sound/ for something, if it is there. By name and never as `Sound.play`, so that the interface also
+## loads and works without that folder. Buttons sound by themselves.
+static func sound(what: StringName, values: Array = []) -> void:
+	var part := Game.world.get_parent().get_node_or_null(^"Sound") if Game.world != null and Game.world.is_inside_tree() else null
 	if part != null and part.has_method(what):
-		part.call(what, value)
+		part.callv(what, values)
+
+
+## One sound from the list in sound/mix.json.
+static func cue(called: String) -> void:
+	sound(&"play", [called])
 
 
 static func gap(high: float) -> Control:

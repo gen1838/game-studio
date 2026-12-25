@@ -33,6 +33,20 @@ func name_of(who: String) -> String:
 	return Words.fill("{%s}" % who) if _names.has(who) else who.capitalize()
 
 
+## Whose kite it is: its meta "who", else one of the people whose name is in the kite's name, as in sound/.
+## Empty for a stranger.
+func who_flies(kite: Node3D) -> String:
+	if not is_instance_valid(kite):
+		return ""
+	if kite.has_meta(&"who"):
+		return str(kite.get_meta(&"who"))
+	var called := String(kite.name).to_lower()
+	for who: String in _people:
+		if who in called:
+			return who
+	return ""
+
+
 func colour_of(who: String) -> Color:
 	return Color(str(_people[who]["box"])) if has(who) else UiLook.PLATE
 

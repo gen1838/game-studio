@@ -122,7 +122,7 @@ func test_mirror_only_with_somebody_behind(check: Check) -> void:
 	await _hold(rival, Vector3(0, 0, 100), 5)
 	t.ok(not mirror.is_out(), "switched off it stays away")
 	Events.bell_answered.emit(rival, me.global_position + me.global_basis.z * 200.0, false)
-	await wait(5)
+	await wait(50)
 	t.ok(mirror.is_out(), "but a bell behind has no other place")
 	await finish()
 

@@ -9,6 +9,9 @@ const ROW := 30.0
 const BAR_FROM := 6.0
 const BAR_TO := 66.0
 const BELL_SECONDS := 1.4
+const SAME_BELL := 0.3
+## Marks for something beside the picture stay this far inside it.
+const INSET := 46.0
 
 var mirror := UiMirror.new()
 var prompt := UiPrompt.new()
@@ -16,8 +19,10 @@ var air_line := UiAirLine.new()
 
 var _stalled := false
 var _open_rivals: Dictionary[Node3D, float] = {}
-## Bells just heard. Each: {"at": Vector3, "from": seconds, "false": bool}.
+## Bells on their way or just heard. Each: {"at": Vector3, "from": seconds, "false": bool, "who": id or "",
+## "kite": its instance, "struck": seconds}.
 var _rings: Array[Dictionary] = []
+var _faces := UiFaces.new()
 ## Lower edge of the banner and the prompt.
 var _banner_foot := 600.0
 
@@ -35,9 +40,10 @@ func _ready() -> void:
 			_open_rivals[kite] = Game.seconds() + seconds)
 	Events.kite_closed.connect(func(kite: Node3D) -> void: _open_rivals.erase(kite))
 	Events.kite_removed.connect(func(kite: Node3D) -> void: _open_rivals.erase(kite))
-	Events.bell_answered.connect(func(_kite: Node3D, at: Vector3, false_bell: bool) -> void:
-		if Options.on("sound_signs"):
-			_rings.append({"at": at, "from": Game.seconds(), "false": false_bell}))
+	Events.bell_answered.connect(_bell)
+	Events.bell_rung.connect(func(kite: Node3D, at: Vector3) -> void:
+		if _ear().distance_to(at) <= Rules.num("later.bell_reach"):
+			_bell(kite, at, false))
 
 
 func clear() -> void:
@@ -53,6 +59,26 @@ func clear() -> void:
 ## Distance of the plates from the left and right edge. On very wide screens they come in towards the eye.
 func edge() -> float:
 	return maxf(UiLook.MARGIN, (size.x - 1500.0) * 0.5)
+
+
+## Shows a bell when its sound arrives, as somebody who hears it would notice it.
+func _bell(kite: Node3D, at: Vector3, false_bell: bool) -> void:
+	if not Options.on("sound_signs") or Game.world == null or not is_instance_valid(Game.world.player) or _is_player(kite):
+		return
+	var id := kite.get_instance_id() if is_instance_valid(kite) else 0
+	for ring: Dictionary in _rings:
+		# One stroke may come as bell_rung and as bell_answered.
+		if id != 0 and ring["kite"] == id and Game.seconds() - ring["struck"] < SAME_BELL:
+			return
+	var arrives := Game.seconds() + _ear().distance_to(at) / Rules.num("later.bell_sound_speed")
+	# Nobody can tell whose bell a false one is.
+	var who := "" if false_bell else _faces.who_flies(kite)
+	_rings.append({"at": at, "from": arrives, "false": false_bell, "who": who, "kite": id, "struck": Game.seconds()})
+
+
+func _ear() -> Vector3:
+	var camera := get_viewport().get_camera_3d()
+	return camera.global_position if camera != null else Vector3.ZERO
 
 
 ## Size of the two plates in the lower corners. The words between them must fit the space that is left.
@@ -100,6 +126,7 @@ func _draw() -> void:
 	var kite := Game.world.player
 	_draw_rings()
 	_draw_rivals(kite)
+	_draw_friends_attackers()
 	_draw_left(kite)
 	if _is_armed() or _number(kite, "hull") < Rules.num("player_kite.hull"):
 		_draw_right(kite)
@@ -272,25 +299,45 @@ func _draw_rivals(kite: Node3D) -> void:
 			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 				var tip := at + corner * half
 				draw_polyline(PackedVector2Array([tip - Vector2(corner.x * 12.0, 0), tip, tip - Vector2(0, corner.y * 12.0)]), paint[0], paint[1], true)
-		var words := UiText.of("open")
-		var high := UiLook.size(UiLook.SMALL)
-		var wide := UiLook.font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
-		draw_style_box(UiPaper.tag(UiLook.PLATE, 8), Rect2(at + Vector2(-wide * 0.5 - 9.0, half + 9.0), Vector2(wide + 18.0, high + 10.0)))
-		draw_string(UiLook.font(), at + Vector2(-wide * 0.5, half + 12.0 + high), words, HORIZONTAL_ALIGNMENT_LEFT, -1, high, UiLook.INK)
+		UiLook.name_tag(self, UiText.of("open"), at + Vector2(0.0, half + 9.0), _room())
 
 
-## A bell, for players who do not hear it: rings round the place it came from, tighter when nearer.
-## A false bell comes in two halves. Behind the player the mirror shows it; beside the view, the edge does.
+## A whistle that is meant for a friend: the red pennant over his attacker, and whom he is after.
+## Behind the player the mirror shows it.
+func _draw_friends_attackers() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	for kite: Node3D in mirror.others:
+		if not is_instance_valid(kite) or camera.is_position_behind(kite.global_position):
+			continue
+		var place := kite.get_global_transform_interpolated().origin
+		var above := clampf(size.y * 3.0 / camera.global_position.distance_to(place), 14.0, 90.0)
+		var at := _to_screen(camera, place) - Vector2(0.0, above + 48.0)
+		at = at.clamp(Vector2(INSET, INSET), size - Vector2(INSET, INSET + 48.0))
+		UiLook.pennant(self, at, 30.0, 42.0)
+		UiLook.name_tag(self, mirror.others[kite]["words"], at - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0), _room())
+
+
+func _room() -> Rect2:
+	return Rect2(Vector2.ZERO, size).grow(-8.0)
+
+
+## A bell, for players who do not hear it: rings round the place it came from, tighter when nearer, and whose
+## it is. A false bell comes in two halves, without a name. Behind the player the mirror shows it; beside the
+## view, the edge does.
 func _draw_rings() -> void:
 	var camera := get_viewport().get_camera_3d()
-	var behind: Array[Vector3] = []
+	var behind: Array[Dictionary] = []
+	var tags: Array[Rect2] = []
 	for ring: Dictionary in _rings:
 		var age: float = Game.seconds() - ring["from"]
 		var place: Vector3 = ring["at"]
-		if ring["false"] and age > 0.5 and age < 0.8:
+		if age < 0.0 or ring["false"] and age > 0.5 and age < 0.8:
 			continue
+		var called := "" if ring["who"].is_empty() else _faces.name_of(ring["who"])
 		if camera == null or camera.is_position_behind(place):
-			behind.append(place)
+			behind.append({"at": place, "called": called})
 			continue
 		var at := _to_screen(camera, place)
 		at = at.clamp(Vector2.ZERO, size)
@@ -301,6 +348,8 @@ func _draw_rings() -> void:
 			var radius := wide * (0.5 + 0.25 * i)
 			draw_arc(at, radius, 0.0, TAU, 48, Color(UiLook.INK, 0.85 * strong), 7.0, true)
 			draw_arc(at, radius, 0.0, TAU, 48, Color(UiLook.METAL.lightened(0.25), strong), 3.5, true)
+		if not called.is_empty():
+			tags.append(UiLook.name_tag(self, called, at + Vector2(0.0, wide - 14.0), _room(), tags))
 	mirror.bells = behind
 
 

@@ -172,10 +172,33 @@ func all_reachable(where: String) -> void:
 
 ## Presses A through any talk before a flight.
 func through_talk() -> void:
-	for i: int in 80:
+	for i: int in 200:
 		if screen() != "UiTalk":
 			return
 		await pad(JOY_BUTTON_A)
+
+
+## Puts an ear in the place of sound/ that writes down what it is asked for, or nothing at all in its place.
+## Call `sound_back()` afterwards.
+func replace_sound(by: Node) -> void:
+	var main := Game.world.get_parent()
+	var real := main.get_node_or_null(^"Sound")
+	if real != null:
+		real.name = "RealSound"
+	if by != null:
+		by.name = "Sound"
+		main.add_child(by)
+
+
+func sound_back() -> void:
+	var main := Game.world.get_parent()
+	var ear := main.get_node_or_null(^"Sound")
+	if ear != null:
+		main.remove_child(ear)
+		ear.free()
+	var real := main.get_node_or_null(^"RealSound")
+	if real != null:
+		real.name = "Sound"
 
 
 ## High above everything, so that nobody falls into the sea during a check.

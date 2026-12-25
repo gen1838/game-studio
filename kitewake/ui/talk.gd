@@ -1,16 +1,29 @@
 class_name UiTalk
 extends UiMenu
 ## Talk in the harbour: Tam on the left, whoever she talks to on the right, and one box in the speaker's
-## colour with name and words. Words appear at once. A line with "where": "letter" is read as a letter.
+## colour with name and words. A spoken line appears letter by letter, or at once by the setting "talk_words";
+## Next shows the rest of it first. A line with "where": "letter" is read as a letter and appears at once.
 ## Lines come by key from story/lines.json.
 
 signal finished()
 
+const LETTERS_A_SECOND := 45.0
+## A sound for every so many letters.
+const TICK := 3
+## The tune of a new name in the lane book starts when the pencil stops.
+const PENCIL_SECONDS := 1.5
+
+## Set by ui.gd: somebody has signed the lane book in the flight before this talk.
+var new_name := false
+
 var _keys: Array[String] = []
 var _at := 0
 var _page := 0
-## The line whose speaker has made his one sound already.
+## The last line that has been shown. Going back to one shows it at once and without a sound.
 var _heard := -1
+## How many letters of the line show.
+var _shown := 0.0
+var _tune_in := -1.0
 var _faces := UiFaces.new()
 var _guest := ""
 var _box: _Box = null
@@ -66,10 +79,23 @@ func back() -> void:
 	_go(-1)
 
 
+func can_go_back() -> bool:
+	return _at + _page > 0
+
+
+func is_complete() -> bool:
+	return _shown >= now()["text"].length()
+
+
 func _go(by: int) -> void:
+	if by > 0 and not is_complete():
+		_shown = INF
+		_box.queue_redraw()
+		return
 	var pages: int = now().get("more", 1)
 	if _page + by >= 0 and _page + by < pages:
 		_page += by
+		cue("page")
 		_show()
 		return
 	_page = 0
@@ -91,9 +117,22 @@ func _show() -> void:
 		if _at + _page == 0 and on_top:
 			_next.grab_focus()
 	_box.queue_redraw()
-	if _heard != _at and _at < _keys.size():
-		_heard = _at
-		sound(self, &"speaker", line["who"])
+	_shown = INF
+	if _at <= _heard or _at >= _keys.size():
+		return
+	_heard = _at
+	if line.get("where", "") != "letter":
+		sound(&"speaker", [line["who"]])
+		if Options.word("talk_words") == "letters":
+			_shown = 0.0
+	elif line["who"] != "book":
+		cue("letter")
+	elif new_name:
+		new_name = false
+		cue("sign")
+		_tune_in = PENCIL_SECONDS
+	else:
+		cue("page")
 
 
 func _process(delta: float) -> void:
@@ -103,6 +142,16 @@ func _process(delta: float) -> void:
 	_buttons.position = Vector2(minf(size.x - UiLook.MARGIN, size.x * 0.5 + 590.0) - 14.0 - _buttons.size.x, size.y - 18.0 - _buttons.size.y)
 	if box.size != _box.last_size:
 		_box.queue_redraw()
+	if on_top and not is_complete():
+		var before := int(_shown) / TICK
+		_shown = minf(_shown + delta * LETTERS_A_SECOND, now()["text"].length())
+		if int(_shown) / TICK > before:
+			sound(&"text_tick")
+		_box.queue_redraw()
+	if _tune_in > 0.0:
+		_tune_in -= delta
+		if _tune_in <= 0.0:
+			cue("name_signed")
 
 
 ## A click anywhere but on a button goes on too.
@@ -163,8 +212,7 @@ class _Box:
 		var paper := UiPaper.panel(UiLook.LIGHT if letter else talk._faces.colour_of(who), 4)
 		paper.stitch = UiLook.STITCH if letter else Color(UiLook.INK, 0.45)
 		draw_style_box(paper, box)
-		var font := UiLook.font()
-		draw_multiline_string(font, box.position + Vector2(36.0, (36.0 if letter else 29.0) + font.get_ascent(_text_size())), line["text"], HORIZONTAL_ALIGNMENT_LEFT, box.size.x - 72.0, _text_size(), -1, UiLook.INK)
+		_words(line["text"], box.position + Vector2(36.0, 36.0 if letter else 29.0), box.size.x - 72.0)
 		var called := talk._faces.name_of(who)
 		if called.is_empty():
 			return
@@ -175,6 +223,19 @@ class _Box:
 		sign.nails = true
 		draw_style_box(sign, Rect2(Vector2(x, box.position.y - board.y + 14.0), board))
 		UiLook.letters(self, called, Vector2(x + 24.0, box.position.y - board.y + 27.0), high, UiLook.INK)
+
+	## The words as far as they show. Lines break where the finished text breaks, so that no word jumps.
+	func _words(text: String, at: Vector2, wide: float) -> void:
+		var whole := TextParagraph.new()
+		whole.width = wide
+		whole.add_string(text, UiLook.font(), _text_size())
+		for i: int in whole.get_line_count():
+			var part := whole.get_line_range(i)
+			var till := mini(part.y, int(minf(talk._shown, text.length())))
+			var words := text.substr(part.x, maxi(0, till - part.x)).strip_edges(false)
+			if not words.is_empty():
+				draw_string(UiLook.font(), at + Vector2(0.0, whole.get_line_ascent(i)), words, HORIZONTAL_ALIGNMENT_LEFT, -1, _text_size(), UiLook.INK)
+			at.y += whole.get_line_size(i).y
 
 	## Speaker in full colour and forward; listener smaller, lower and paler.
 	func _portrait(who: String, speaks: bool, box: Rect2, line: Dictionary) -> void:
