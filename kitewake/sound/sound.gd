@@ -326,10 +326,10 @@ func _listen() -> void:
 		if _is_player(kite):
 			_play("spring_burst"))
 	Events.kite_opened.connect(func(kite: Node3D, _seconds: float) -> void:
-		if not _is_player(kite):
+		if _is_here(kite) and not _is_player(kite):
 			_play("opened"))
 	Events.kite_closed.connect(func(kite: Node3D) -> void:
-		if not _is_player(kite):
+		if _is_here(kite) and not _is_player(kite):
 			_play("closed"))
 	Events.hull_changed.connect(_hull_changed)
 	Events.kite_fell.connect(_fell)
@@ -351,6 +351,14 @@ func _listen() -> void:
 
 
 # ---- What happens -------------------------------------------------------------------------------
+
+## False for a kite or bell of a flight that is over. The world takes its nodes out of the tree at once and
+## frees them at the end of the tick, and until then signals about them still arrive. They have no place any
+## more, and what they say must not reach the next flight. Ask here first in every listener that gets a node,
+## except where something ends: an end always counts.
+func _is_here(node: Node3D) -> bool:
+	return is_instance_valid(node) and node.is_inside_tree()
+
 
 func _is_player(kite: Node3D) -> bool:
 	return kite != null and Game.world != null and kite == Game.world.player
@@ -402,6 +410,8 @@ func _quiet() -> void:
 
 
 func _kite_added(kite: Node3D) -> void:
+	# After a restart those of the old flight are still in the list, and would take the places.
+	_forget_rushes()
 	# Announced before the world knows its player, so the name decides.
 	if kite.name == &"player" or _rushes.size() >= 6:
 		return
@@ -422,6 +432,15 @@ func _kite_removed(kite: Node3D) -> void:
 			_rushes.remove_at(i)
 
 
+## The world clears a flight without saying goodbye to each kite.
+func _forget_rushes() -> void:
+	for i: int in range(_rushes.size() - 1, -1, -1):
+		# Not handed to _is_here: a freed kite cannot be passed on as a Node3D.
+		if not is_instance_valid(_rushes[i]["kite"]) or not _rushes[i]["kite"].is_inside_tree():
+			_rushes[i]["player"].queue_free()
+			_rushes.remove_at(i)
+
+
 func _cloud(kite: Node3D, inside: bool) -> void:
 	if _is_player(kite):
 		_in_cloud = inside
@@ -431,6 +450,8 @@ func _cloud(kite: Node3D, inside: bool) -> void:
 
 ## The one sound that must be heard. It says from which side: left, right, or straight behind (or ahead).
 func _warned(kite: Node3D, target: Node3D) -> void:
+	if not _is_here(kite):
+		return
 	if not _is_player(target):
 		_play_at("whistle_other", kite.global_position, 250.0)
 		return
@@ -467,6 +488,8 @@ func _end_whistle() -> void:
 
 
 func _bolt_fired(kite: Node3D, from: Vector3, velocity: Vector3) -> void:
+	if not _is_here(kite):
+		return
 	if _is_player(kite):
 		_play("fire")
 		return
@@ -475,6 +498,8 @@ func _bolt_fired(kite: Node3D, from: Vector3, velocity: Vector3) -> void:
 
 
 func _bolt_hit(kite: Node3D, by: Node3D, _damage: float, place: Vector3) -> void:
+	if not _is_here(kite):
+		return
 	if _is_player(kite):
 		_was_hit = 3
 		_play("hit_you")
@@ -499,6 +524,8 @@ func _hull_changed(kite: Node3D, hull: float) -> void:
 
 
 func _fell(kite: Node3D, _reason: String) -> void:
+	if not _is_here(kite):
+		return
 	if _is_player(kite):
 		_play("fall_you")
 		_want("")
@@ -508,6 +535,8 @@ func _fell(kite: Node3D, _reason: String) -> void:
 
 
 func _bell_rung(kite: Node3D, place: Vector3) -> void:
+	if not _is_here(kite):
+		return
 	if _is_player(kite):
 		var player := _voice(_flat, 1)
 		if player != null:
@@ -516,7 +545,10 @@ func _bell_rung(kite: Node3D, place: Vector3) -> void:
 		_send_pilot_bell(kite, place)
 
 
+## Without a kite it is a stranger's bell, and that is heard.
 func _bell_answered(kite: Node3D, place: Vector3, false_bell: bool) -> void:
+	if kite != null and not _is_here(kite):
+		return
 	if false_bell:
 		_send_bell("bell_false", place)
 	elif kite == null or _first_ring(kite):
@@ -592,6 +624,8 @@ static func bell_db(far: float, reach: float, half_every: float) -> float:
 # ---- Playing one sound --------------------------------------------------------------------------
 
 func _at_kite(cue: String, kite: Node3D, reach: float, db := 0.0) -> void:
+	if not _is_here(kite):
+		return
 	if _is_player(kite):
 		_play(cue, db)
 	elif reach > 0.0:
@@ -781,17 +815,10 @@ func _blend_air(delta: float) -> void:
 
 	var ear := _ear().origin
 	var rush: Dictionary = air["rush"]
-	for i: int in range(_rushes.size() - 1, -1, -1):
-		var player: AudioStreamPlayer3D = _rushes[i]["player"]
-		if not is_instance_valid(_rushes[i]["kite"]):
-			# The world clears a flight without saying goodbye to each kite.
-			player.queue_free()
-			_rushes.remove_at(i)
-			continue
-		var other: Node3D = _rushes[i]["kite"]
-		if not other.is_inside_tree():
-			player.stop()
-			continue
+	_forget_rushes()
+	for one: Dictionary in _rushes:
+		var player: AudioStreamPlayer3D = one["player"]
+		var other: Node3D = one["kite"]
 		player.global_position = other.global_position
 		var near := 1.0 - clampf(inverse_lerp(float(rush["near"]), float(rush["far"]), ear.distance_to(other.global_position)), 0.0, 1.0)
 		var fast: Variant = other.get(&"speed")
