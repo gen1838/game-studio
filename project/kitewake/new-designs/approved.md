@@ -10,3 +10,9 @@ Only the owner approves a design. A picture that is not in this table is not mod
 Not shown in either picture, so agreed while modelling: Tam from behind and from the side, how she hangs under the kite, and the back of the house.
 
 The older portraits and kites from before these pictures are stand-ins until they are replaced.
+
+## Working views, 2026-12-25 (made from the approved pictures; the owner has not commented on them yet)
+
+- `tam-turnaround-gemini.png`: front, side and back at one scale. For the scarf's length, `tam-final-gemini.png` wins.
+- `house-back-gemini.png`: the back, which the approved picture never showed. Its back door, windows, rope and barrel are new. The woodpile is left out of the game, because wood is scarce and never burnt (`project/environment/kitewake/logic.md`, scarce things).
+- `house-side-gemini.png`: the staircase wall, flat. Its balcony is longer than approved; `house-final-gemini.png` wins.
