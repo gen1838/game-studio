@@ -10,7 +10,9 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
 | `rules/` | designer | `numbers.json`: the only place for tuning numbers. The copy in `project/` is history |
 | `flight/` | gameplay | Flight model, player input, camera, slip, crossbow, line, landing |
 | `sky/` | environment | Islands, cloud sea, light, warm and sinking air |
-| `look/` | art | Kite models, effects, shaders |
+| `props/` | props | Models of objects and machines, `<name>.glb` |
+| `look/`, without the next row | art | Kite models, shaders |
+| `look/effects/`, `look/effects.tscn` | effects | Every particle and short-lived effect |
 | `pilots/` | npc | Rivals, raiders, followers |
 | `flights/` | levels | One data file for each flight, and the runner that plays it |
 | `story/` | narrative | `lines.json`, `names.json` |
@@ -41,6 +43,7 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
 - **`FlightModel`** (plain class, no scene). `step(input, air, delta)` changes `position`, `velocity`, `basis`, `speed`, `stalled`. Runs without a screen, thousands of steps a second.
 - **`KiteInput`**. `steer: Vector2` (x right, y up), `spread: float`, `slip: Vector2`, `fire`, `bell`, `line: bool`. Player, rivals and followers all fly the same kite through it. Nobody cheats, with one agreed exception: a rival gets extra pull while he climbs and gets into position. It never touches his aim, his warning or his opening.
 - **`Kite`** scene. Holds a `FlightModel`, hull, spring and a `pilot` whose `think(kite, delta)` returns a `KiteInput` each tick.
+- **Objects in the world** come through `sky/pieces.json`: size, solid boxes, triangles and moving parts of each thing by name. Environment keeps the list, props delivers the models. A `file` may point to `res://props/<name>.glb`; until that file exists, a plain stand-in of the same size is shown. If a model needs another size or part, props asks environment to change the list.
 - **Names and lines** come from `story/`. A name is written `{doorstep}` in a line and replaced from `names.json`.
 - **Buttons in hints.** One input action in square brackets, `[slip] when he whistles`, shows that button on the player's own device and stays until the player has done it. Known to do so: `steer`, `slip`, `spread`, `fire`, `bell`, `line`. Any other action shows its button and stays until the next goal. Without brackets a line is a goal and goes after six seconds. The ui finds the button, so never write a button's name.
 - **`Game.menu_deep`.** The ui sets it while a menu deeper than the pause screen is open. The pause action then does not resume the game.
@@ -54,7 +57,7 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
   | `help_aim` | on, off | gameplay: near misses of the player count. Nobody reads it yet |
   | `help_damage` | 1, 0.5, 0 times the damage to the player | gameplay: kite. Nobody reads it yet |
   | `help_warning` | 1, 1.5, 2 times the rival's warning | npc: rival. The ui's mirror reads it too |
-  | `reduce_motion` | on, off | gameplay: camera; art: effects; ux: menus |
+  | `reduce_motion` | on, off | gameplay: camera; effects: effects; ux: menus |
   | `volume_*` | 0 to 1 | ux sets the audio buses `Master`, `Music`, `Wind`, `Signals`, `Voices`; audio plays on them |
   | The others | see the file | ux |
 

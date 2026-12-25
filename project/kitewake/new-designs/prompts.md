@@ -8,10 +8,10 @@ File names: `<what>-<style or version>-<gemini|chatgpt>.png`, for example `tam-A
 
 ## What the owner has decided
 
-- **2026-12-25: the characters are anime-like.** Of the three anime looks below, the owner has not chosen one yet.
+- **2026-12-25: Tam and the harbour house are final.** See `approved.md`. They set the look of everything else.
+- **2026-12-25: the look is clean TV anime, made with Gemini** (look 1 below), for the other people, the kites and the buildings too. The owner was told so about the buildings and may still change it.
 - **2026-12-25: Tam is a ginger.**
 - **2026-12-25: steampunk details in the world:** copper, brass, steam, gears, pipes and clockwork on buildings, harbours and tools. The kites stay without engines, because diving for speed is the game.
-- **2026-12-25: for the buildings, the owner likes the animated film look best** of four houses (animated film, painted, realistic, anime). **Not final:** the concept pictures are still being made, so no building is modelled yet.
 
 **The three anime looks.** Put one of these in place of the sentence that starts with "Style:", and begin the prompt with it.
 
