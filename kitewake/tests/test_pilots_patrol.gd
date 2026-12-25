@@ -252,3 +252,22 @@ class Puff:
 
 	func sample_air(at: Vector3, out: Air) -> void:
 		out.cloud = 1.0 if -at.z >= from and -at.z <= from + 12.0 else 0.0
+
+
+## The picture of the light may ask before his first tick, and after his kite has gone.
+func test_asked_at_any_time(t: Check) -> void:
+	var you := Vector3(0.0, HIGH, -100.0)
+	var alone := Patrol.new()
+	t.ok(not alone.is_lit(you) and alone.reach_along(Vector3.FORWARD) == 0.0, "without a kite no light")
+	var him := _start({}, you)
+	t.equal(him._kite, null, "his first tick is still to come")
+	t.ok(not him.is_lit(you) and him.reach_along(Vector3.FORWARD) == 0.0, "before it no light")
+	await t.ticks(3)
+	t.ok(him.reach_along(Vector3.FORWARD) > 0.0 and him.is_lit(Game.world.player.position), "after it he shines")
+	Game.world.remove_kite(Game.world.kites()[1])
+	him.is_lit(you)
+	him.reach_along(Vector3.FORWARD)
+	await t.ticks(3)
+	t.ok(not is_instance_valid(him._kite), "the kite is gone")
+	t.ok(not him.is_lit(you) and him.reach_along(Vector3.FORWARD) == 0.0, "and its light with it")
+	Game.to_title()

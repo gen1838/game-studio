@@ -88,8 +88,11 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 	return _fly()
 
 
-## In the light, and nothing between: also for lines and looks.
+## In the light, and nothing between: also for lines and looks. May be asked at any time: before his first tick and
+## after his kite has gone there is no light.
 func is_lit(at: Vector3) -> bool:
+	if not is_instance_valid(_kite):
+		return false
 	var to := at - _kite.position
 	if not looking_now or to.length() > lamp_reach or rad_to_deg(lamp_way.angle_to(to)) > lamp_angle:
 		return false
@@ -99,6 +102,8 @@ func is_lit(at: Vector3) -> bool:
 ## Metres from his place that the light goes this way, at most `far` or lamp_reach: until cloud or rock stops it.
 ## The picture of the light asks here too, so that it never shows anything else than the rule.
 func reach_along(way: Vector3, far := INF) -> float:
+	if not is_instance_valid(_kite):
+		return 0.0
 	var from := _kite.position
 	var along := way.normalized()
 	var reach := minf(far, lamp_reach)
