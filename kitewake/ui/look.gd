@@ -240,18 +240,37 @@ static func pennant(on: CanvasItem, top: Vector2, wide: float, tall: float, fill
 
 
 ## A few words on a small plate, for marks in the sky. `at` is the middle of its upper edge, or its left end.
-## It stays inside `room` and moves down until it covers none of `others`. Returns where it is.
-static func name_tag(on: CanvasItem, words: String, at: Vector2, room: Rect2, others: Array[Rect2] = [], left := false) -> Rect2:
+## It stays inside `room` and beside everything in `taken`. Returns where it is.
+static func name_tag(on: CanvasItem, words: String, at: Vector2, room: Rect2, taken: Array[Rect2], left := false) -> Rect2:
 	var high := size(SMALL)
 	var wide := font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
 	var box := Rect2(at - Vector2(0.0 if left else wide * 0.5 + 9.0, 0.0), Vector2(wide + 18.0, high + 10.0))
-	for other: Rect2 in others:
-		if box.intersects(other):
-			box.position.y = other.end.y + 3.0
-	box.position = box.position.clamp(room.position, (room.end - box.size).max(room.position))
+	box = free_place(box, room, taken)
 	on.draw_style_box(UiPaper.tag(PLATE, 8), box)
 	on.draw_string(font(), box.position + Vector2(9.0, 3.0 + high), words, HORIZONTAL_ALIGNMENT_LEFT, -1, high, INK)
 	return box
+
+
+## The nearest place inside `room` where a box covers nothing in `taken`. Where it is, if there is none.
+static func free_place(box: Rect2, room: Rect2, taken: Array[Rect2]) -> Rect2:
+	const GAP := 4.0
+	var last := (room.end - box.size).max(room.position)
+	box.position = box.position.clamp(room.position, last)
+	var across: Array[float] = [box.position.x]
+	var down: Array[float] = [box.position.y]
+	for other: Rect2 in taken:
+		across.append_array([other.position.x - box.size.x - GAP, other.end.x + GAP])
+		down.append_array([other.position.y - box.size.y - GAP, other.end.y + GAP])
+	var best := box
+	var nearest := INF
+	for x: float in across:
+		for y: float in down:
+			var tried := Rect2(Vector2(x, y).clamp(room.position, last), box.size)
+			var far := tried.position.distance_squared_to(box.position)
+			if far < nearest and not taken.any(func(other: Rect2) -> bool: return tried.intersects(other)):
+				nearest = far
+				best = tried
+	return best
 
 
 static func _sign_width(sign: String) -> float:

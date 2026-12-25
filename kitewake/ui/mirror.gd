@@ -22,6 +22,10 @@ var bells: Array[Dictionary] = []
 ## Attackers whose whistle is meant for a friend, with the words for their mark: "Chasing Jory".
 var others: Dictionary[Node3D, String] = {}
 
+## Where its parts were drawn last, in its own space: "mirror", "warning", "name 1" and so on. The display
+## keeps everything else off them.
+var parts: Dictionary[String, Rect2] = {}
+
 var _view := SubViewport.new()
 var _camera := Camera3D.new()
 ## Attackers whose whistle is meant for the player.
@@ -133,6 +137,7 @@ func _teaches() -> bool:
 
 
 func _draw() -> void:
+	parts.clear()
 	if Game.world == null or not is_instance_valid(Game.world.player):
 		return
 	var kind := Options.word("mirror")
@@ -140,6 +145,7 @@ func _draw() -> void:
 	var hang := 0.0
 	if is_out():
 		hang = WIDE - 6.0
+		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(12.0 if in_danger() else 0.0)
 		var glass := WIDE * 0.5 - RIM
 		if in_danger():
 			# The rim grows teeth: a change of shape, not only of colour.
@@ -173,6 +179,8 @@ func _draw_glass(middle: Vector2, radius: float) -> void:
 func _draw_signs(middle: Vector2, radius: float) -> void:
 	var eye := _eye()
 	var tags: Array[Rect2] = []
+	if in_danger():
+		tags.append(_warning_box(WIDE - 6.0))
 	for bell: Dictionary in bells:
 		var place: Vector3 = bell["at"]
 		var at: Variant = _in_glass(eye, place, radius)
@@ -199,21 +207,25 @@ func _draw_signs(middle: Vector2, radius: float) -> void:
 
 ## Names stand beside the glass, one under the other: under it hangs the warning.
 func _name_beside(words: String, tags: Array[Rect2]) -> Rect2:
-	return UiLook.name_tag(self, words, Vector2(WIDE + 10.0, WIDE * 0.2), Rect2(WIDE, 0.0, 600.0, 400.0), tags, true)
+	var box := UiLook.name_tag(self, words, Vector2(WIDE + 16.0, WIDE * 0.1), Rect2(WIDE + 14.0, 0.0, 600.0, 400.0), tags, true)
+	parts["name %d" % (parts.size() + 1)] = box
+	return box
 
 
 ## The whistle for the eye: the pennant, the word, and the button while it is being learned.
 func _draw_warning(top: float) -> void:
 	var middle := WIDE * 0.5
-	var letter := 24.0 * lerpf(1.0, UiLook.text_scale, 0.6)
+	var letter := _warning_letter()
 	var word := UiText.of("slip_now" if _slip.visible else "whistle")
 	var wide := UiLook.letters_width(word, letter)
 	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
-	var half := (wide + glyph) * 0.5 + 26.0
-	var tall := letter + 56.0
+	var box := _warning_box(top)
+	var half := box.size.x * 0.5 - 6.0
+	var tall := box.size.y - 12.0
 	var shape := PackedVector2Array([
 		Vector2(middle - half, top), Vector2(middle + half, top - 2.0), Vector2(middle + half - 5.0, top + tall),
 		Vector2(middle, top + tall - 20.0), Vector2(middle - half + 4.0, top + tall + 1.0)])
+	parts["warning"] = box
 	UiLook.halo(self, shape, 4.0)
 	UiLook.piece(self, shape, UiLook.DANGER, 4.0)
 	UiLook.stitches(self, Vector2(middle - half + 12.0, top + 8.0), Vector2(middle + half - 12.0, top + 7.0), UiLook.PLATE)
@@ -224,6 +236,17 @@ func _draw_warning(top: float) -> void:
 		draw_rect(plate, UiLook.INK, false, 2.0)
 		_slip.position = Vector2(left, top + 18.0)
 	UiLook.letters(self, word, Vector2(left + glyph, top + 34.0 - letter * 0.5), letter, UiLook.LIGHT)
+
+
+func _warning_letter() -> float:
+	return 24.0 * lerpf(1.0, UiLook.text_scale, 0.6)
+
+
+func _warning_box(top: float) -> Rect2:
+	var letter := _warning_letter()
+	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
+	var half := (UiLook.letters_width(UiText.of("slip_now" if _slip.visible else "whistle"), letter) + glyph) * 0.5 + 26.0
+	return Rect2(WIDE * 0.5 - half, top, half * 2.0, letter + 56.0).grow(6.0)
 
 
 func _eye() -> Transform3D:

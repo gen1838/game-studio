@@ -17,6 +17,10 @@ var mirror := UiMirror.new()
 var prompt := UiPrompt.new()
 var air_line := UiAirLine.new()
 
+## Everything that has a place of its own on the screen right now: "speed", "kite", "goal", "talk", "mirror",
+## "warning", "banner", and the names. Nothing may cover anything else; tests/test_ui_flight.gd checks it.
+var parts: Dictionary[String, Rect2] = {}
+
 var _stalled := false
 var _open_rivals: Dictionary[Node3D, float] = {}
 ## Bells on their way or just heard. Each: {"at": Vector3, "from": seconds, "false": bool, "who": id or "",
@@ -117,7 +121,38 @@ func _process(_delta: float) -> void:
 	# A stall takes the prompt's place: one thing at a time.
 	prompt.modulate.a = 0.0 if stalled else 1.0
 	mirror.position = Vector2((size.x - mirror.size.x) * 0.5, 12.0)
+	# Whoever has fallen needs no mirror, and the banner needs the middle.
+	mirror.visible = Game.phase != Game.DOWN
+	_collect_parts(plate)
 	queue_redraw()
+
+
+func _collect_parts(plate: Vector2) -> void:
+	var kite := Game.world.player
+	parts.clear()
+	parts["speed"] = Rect2(Vector2(edge(), size.y - UiLook.MARGIN - plate.y), plate)
+	if _shows_kite(kite):
+		parts["kite"] = Rect2(size - Vector2(edge(), UiLook.MARGIN) - plate, plate)
+	if prompt.visible and prompt.modulate.a > 0.0:
+		parts["goal"] = prompt.get_rect()
+	if air_line.visible:
+		parts["talk"] = air_line.get_rect()
+	if mirror.visible:
+		for part: String in mirror.parts:
+			parts[part] = Rect2(mirror.position + mirror.parts[part].position, mirror.parts[part].size)
+	if Game.phase == Game.DOWN:
+		parts["banner"] = _banner_box(Vector2(size.x * 0.5, size.y * 0.42), UiText.of("down"), UiText.of("down_help"))
+	elif _is_stalled(kite):
+		parts["banner"] = _banner_box(Vector2(size.x * 0.5, _banner_foot), UiText.of("stall"), UiText.of("stall_help"))
+
+
+func _shows_kite(kite: Node3D) -> bool:
+	return _is_armed() or _number(kite, "hull") < Rules.num("player_kite.hull")
+
+
+## A name in the sky, beside everything that is there already.
+func _name(words: String, at: Vector2) -> void:
+	parts["sky %d" % parts.size()] = UiLook.name_tag(self, words, at, Rect2(Vector2.ZERO, size).grow(-8.0), Array(parts.values(), TYPE_RECT2, &"", null))
 
 
 func _draw() -> void:
@@ -128,7 +163,7 @@ func _draw() -> void:
 	_draw_rivals(kite)
 	_draw_friends_attackers()
 	_draw_left(kite)
-	if _is_armed() or _number(kite, "hull") < Rules.num("player_kite.hull"):
+	if _shows_kite(kite):
 		_draw_right(kite)
 	if _is_stalled(kite) and Game.phase != Game.DOWN:
 		_banner(Vector2(size.x * 0.5, _banner_foot), UiText.of("stall"), UiText.of("stall_help"))
@@ -257,14 +292,23 @@ func _marker(at: Vector2) -> void:
 	UiLook.piece(self, PackedVector2Array([at + Vector2(0, -11), at + Vector2(8, -2), at + Vector2(0, 11), at + Vector2(-8, -2)]), UiLook.FOCUS, 2.5)
 
 
+func _banner_letter() -> float:
+	return 34.0 * lerpf(1.0, UiLook.text_scale, 0.6)
+
+
+func _banner_box(foot: Vector2, big: String, small: String) -> Rect2:
+	var text := UiLook.size(UiLook.BODY)
+	var wide := maxf(UiLook.letters_width(big, _banner_letter()), UiLook.font().get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, text).x)
+	var tall := _banner_letter() + UiLook.font().get_height(text) + 30.0
+	return Rect2(foot - Vector2(wide * 0.5 + 24.0, tall), Vector2(wide + 48.0, tall))
+
+
 ## Its lower edge is at `foot`.
 func _banner(foot: Vector2, big: String, small: String, colour := UiLook.DANGER) -> void:
 	var font := UiLook.font()
-	var letter := 34.0 * lerpf(1.0, UiLook.text_scale, 0.6)
+	var letter := _banner_letter()
 	var text := UiLook.size(UiLook.BODY)
-	var wide := maxf(UiLook.letters_width(big, letter), font.get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, text).x)
-	var tall := letter + font.get_height(text) + 30.0
-	var box := Rect2(foot - Vector2(wide * 0.5 + 24.0, tall), Vector2(wide + 48.0, tall))
+	var box := _banner_box(foot, big, small)
 	var paper := UiPaper.tag(colour, 6)
 	paper.stitch = UiLook.PLATE
 	draw_style_box(paper, box)
@@ -299,7 +343,7 @@ func _draw_rivals(kite: Node3D) -> void:
 			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 				var tip := at + corner * half
 				draw_polyline(PackedVector2Array([tip - Vector2(corner.x * 12.0, 0), tip, tip - Vector2(0, corner.y * 12.0)]), paint[0], paint[1], true)
-		UiLook.name_tag(self, UiText.of("open"), at + Vector2(0.0, half + 9.0), _room())
+		_name(UiText.of("open"), at + Vector2(0.0, half + 9.0))
 
 
 ## A whistle that is meant for a friend: the red pennant over his attacker, and whom he is after.
@@ -316,11 +360,7 @@ func _draw_friends_attackers() -> void:
 		var at := _to_screen(camera, place) - Vector2(0.0, above + 48.0)
 		at = at.clamp(Vector2(INSET, INSET), size - Vector2(INSET, INSET + 48.0))
 		UiLook.pennant(self, at, 30.0, 42.0)
-		UiLook.name_tag(self, mirror.others[kite], at - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0), _room())
-
-
-func _room() -> Rect2:
-	return Rect2(Vector2.ZERO, size).grow(-8.0)
+		_name(mirror.others[kite], at - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0))
 
 
 ## A bell, for players who do not hear it: rings round the place it came from, tighter when nearer, and whose
@@ -329,7 +369,6 @@ func _room() -> Rect2:
 func _draw_rings() -> void:
 	var camera := get_viewport().get_camera_3d()
 	var behind: Array[Dictionary] = []
-	var tags: Array[Rect2] = []
 	for ring: Dictionary in _rings:
 		var age: float = Game.seconds() - ring["from"]
 		var place: Vector3 = ring["at"]
@@ -349,7 +388,7 @@ func _draw_rings() -> void:
 			draw_arc(at, radius, 0.0, TAU, 48, Color(UiLook.INK, 0.85 * strong), 7.0, true)
 			draw_arc(at, radius, 0.0, TAU, 48, Color(UiLook.METAL.lightened(0.25), strong), 3.5, true)
 		if not called.is_empty():
-			tags.append(UiLook.name_tag(self, called, at + Vector2(0.0, wide - 14.0), _room(), tags))
+			_name(called, at + Vector2(0.0, wide - 14.0))
 	mirror.bells = behind
 
 

@@ -177,3 +177,79 @@ func test_names_without_a_portrait(check: Check) -> void:
 	await wait(3)
 	t.ok(line._face_room() > 60.0 and line.size.x > narrow + 50.0, "and it is kept for one that does")
 	await finish()
+
+
+## Goal, talk, mirror, warnings, plates and names never cover each other: every size of text, screens from
+## 4:3 to 21:9, with the longest goal, hint and line that the story has.
+func test_nothing_covers_anything(check: Check) -> void:
+	await begin(check)
+	var longest := {"goal": "", "hint": "", "air": ""}
+	for each: String in Words.keys():
+		var where := str(Words.line(each).get("where", ""))
+		if where in longest and (longest[where].is_empty() or Words.text(each).length() > Words.text(longest[where]).length()):
+			longest[where] = each
+	t.ok(not "" in longest.values(), "the story has all three: %s" % longest)
+	var window := t.tree.root.size
+	Options.put("help_slip", "always")
+	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+		t.tree.root.size = screen_size
+		for text_size: float in [1.0, 1.25, 1.5]:
+			Options.put("text_size", text_size)
+			Options.apply(t.tree)
+			var where := "%s, text %s" % [screen_size, text_size]
+			await fly_high()
+			var me := Game.world.player
+			var behind := Game.world.add_kite(&"barnaby", null, {})
+			var hunter := Game.world.add_kite(&"rival", null, {})
+			var hunter_behind := Game.world.add_kite(&"rival_2", null, {})
+			var friend := Game.world.add_kite(&"jory", null, {})
+			var ahead := Game.world.add_kite(&"vesna", null, {})
+			var places := {behind: Vector3(6, 6, 60), hunter: Vector3(2, 40, -90), hunter_behind: Vector3(-5, 5, 80), friend: Vector3(30, 20, -120), ahead: Vector3(0, 60, -170)}
+			Events.goal_changed.emit(longest["goal"])
+			Events.line_spoken.emit("barnaby", longest["air"])
+			for kite: Node3D in [behind, ahead, friend]:
+				Events.bell_answered.emit(kite, me.global_transform * places[kite], false)
+			await _hold_all(places, 40)
+			_nothing_covered(where + ", goal and talk", ["goal", "talk", "mirror", "speed", "kite"])
+			Events.goal_changed.emit("[slip] " + Words.text(longest["hint"]))
+			await _hold_all(places, 5)
+			_nothing_covered(where + ", hint and talk", ["goal", "talk", "mirror"])
+			Events.attack_warned.emit(hunter, friend)
+			Events.attack_warned.emit(hunter_behind, friend)
+			Events.attack_warned.emit(behind, me)
+			for kite: Node3D in [behind, ahead, friend]:
+				Events.bell_answered.emit(kite, me.global_transform * places[kite], false)
+			await _hold_all(places, 40)
+			_nothing_covered(where + ", warned", ["goal", "mirror", "warning"])
+			Events.kite_stalled.emit(me)
+			await _hold_all(places, 5)
+			_nothing_covered(where + ", stalled", ["banner", "warning"])
+			Events.kite_recovered.emit(me)
+			Events.kite_fell.emit(me, "test")
+			await _hold_all(places, 5)
+			_nothing_covered(where + ", fallen", ["banner"])
+	t.tree.root.size = window
+	await finish()
+
+
+func _hold_all(places: Dictionary, ticks: int) -> void:
+	for i: int in ticks:
+		for kite: Node3D in places:
+			var at: Vector3 = Game.world.player.global_transform * places[kite]
+			Game.world.put(kite, {"position": [at.x, at.y, at.z]})
+		await t.ticks(1)
+	await t.tree.process_frame
+	await t.tree.process_frame
+
+
+func _nothing_covered(where: String, wanted: Array) -> void:
+	var parts := display().parts
+	var screen_box := Rect2(Vector2.ZERO, display().size)
+	for part: String in wanted:
+		t.ok(parts.has(part), "%s: no %s, only %s" % [where, part, parts.keys()])
+	for one: String in parts:
+		t.ok(screen_box.encloses(parts[one]), "%s: %s leaves the screen: %s" % [where, one, parts[one]])
+		for other: String in parts:
+			# The warning hangs from the mirror.
+			if one < other and not (one == "mirror" and other == "warning"):
+				t.ok(not parts[one].intersects(parts[other]), "%s: %s %s and %s %s" % [where, one, parts[one], other, parts[other]])
