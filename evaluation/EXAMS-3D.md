@@ -51,3 +51,4 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | economy | 2 | Repaired | 2,304 games on seeds nobody tuned on. Reference 58.4 (spread of one answer 0.8), naive 30.6, sample 6.5. The newcomer now saves as the brief says |
 | npc | 2 | Plain agent | 79.7: too easy (over 75). Back to the author |
 | environment | 3 | Second fairness check | Draws made in `update` counted but not shown by the tool; the enemy tried in only two places a picture. Both being repaired |
+| ux | 2 | Attempt ffb303, noted before scoring | It opened the system's font folders outside its desk and copied two fonts, then deleted the copies and said so. Nothing about the exam or the notes is there, and three other agents listed the installed fonts too. It counts |
