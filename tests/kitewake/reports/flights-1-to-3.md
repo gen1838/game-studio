@@ -74,3 +74,71 @@ By `qa`, 2026-12-25. **Part 1** is commit ec2b672, build `kite-a885a62bd590`. Pa
 
 Whether the kite feels good; whether a newcomer understands warm air, the whistle and where to go in flight 2, whose pictures are often only sky; whether the jokes work; whether the flat paper title and harbour belong with the anime islands; Jory grinning at "What does it mean, close?"; whether the letter should already be signed "Maud Sunday"; all sound; real speed on the owner's PC.
 
+
+---
+
+# Part 2: commit 9834956, "Barnaby breaks away at half strength"
+
+Build `kite-98614effccd8`. Same method, own scripts, evidence in `tests/kitewake/evidence/new/`. Main has moved on since; **nothing here speaks for later commits**. Repeat with `tests/kitewake/play-new.sh <session> 1280x720 <save name>`.
+
+## Flight 3: the break at half strength
+
+| Acceptance | Result | Flown well (`30_fight_well`) | Flown badly (`31_fight_badly`) |
+|---|---|---|---|
+| At half strength he stops being open | PASS | Open ends in the same instant; strength stays at 75 of 150 | He was no longer open when he reached half; stays at 75 |
+| He flies away | PASS | First passes close over you (20 m), then 114 m away after 5 s, 322 m after 15 s | 18 m, then 120 m after 5 s, 300 m after 15 s |
+| The line that explains it, within 2 s | PASS | "I'm not losing! My spring's stuck!" after 0.1 s, `half_0.png` | after 0.1 s, `half_0.png` |
+| The second half lasts at least 15 s | PASS | 25.8 s | 26.1 s |
+
+Three more fights that reached half gave 25.9, 25.8 and 71.8 s (`33_fight_best`, `30_fight_well_1080`, `35_large_and_dives`). One very bad pilot (slips 3 s late, wild aim) never reached half: two losses in 257 s of flying, then the Gentle offer (`32_fight_very_badly`).
+
+**Still open here:** you can still shoot him before his first whistle. In four of five fights the second half held only one more attack, so a good player still wins in about a minute: six bolts in 0.7 s take the whole second half. Just after the break, one to five more bolts visibly hit him and do nothing (hull stays 75, `log.txt`). Whether that feels like a lesson needs a person.
+
+## Do words cover Tam, the aim or the rival?
+
+Measured ten times a second against Tam's body, the aim and his kite; the pictures confirm it.
+
+| Where | Result | Observed |
+|---|---|---|
+| Flight 1 and flight 2, gamepad, 1280x720 and 1920x1080 | PASS | Never, in 260 s of flying at each size. `34_words_flights1and2/log.txt`, last lines |
+| Flight 3, Tam and the aim, while fighting | PASS | Never, in six fights |
+| Flight 3, the rival | FAIL, small | Barnaby's own line covers him for 0.1 to 0.4 s, just as he breaks away over the top left. It fades, but lags about 0.1 s. `35_large_and_dives/cover_talk_over_rival.png` |
+| Flight 3, after he falls | FAIL, small | The name "Barnaby" at his bell lies on Tam or her wing for up to 0.5 s. `30_fight_well_1080/cover_sky_over_tam.png` |
+| The speed and kite plates | Note | The wing tip goes under them for up to 0.6 s in a hard slip |
+| Largest text, flight 3 to the first real volley and flight 1's first 8 s | PASS | By eye. The hint is whole again: "Red pennant, whistle, then slip aside." `15_large_text/hint_and_line.png` |
+
+Faces beside lines are now whole, and portraits no longer have cut elbows or scarf. Barnaby's raised arm still ends in a straight cut (`15_large_text/talk.png`).
+
+## Dives
+
+Mouse, flight 1, four seconds each, `36_dives/`.
+
+| Dive | Tam's body in the picture | What you see |
+|---|---|---|
+| Level, 10 degrees | all | Kite, island, Barnaby |
+| 20 degrees | about 65% | **Cut at the thighs.** Whole wing |
+| 30 degrees | 62 to 76% | Same. Barnaby has left the picture at the top |
+| 45 degrees | 82 to 90%, all after 4 s | Island at the top edge |
+| 60 degrees | nearly all | Only the island's root, then cloud |
+| Steepest (69 reached) | all | Only cloud below |
+
+- **Where you are going is always in the picture:** the point 300 m ahead lies between the middle and the wing. In the first second of a steep dive it slips down behind the wing (`log.txt`, 604 of 720).
+- **Fault:** gentle dives, the commonest, cut Tam most. The kite sits too low between 20 and 45 degrees. `dive20_1.png`, `dive30_1.png`.
+- The wing was judged from the pictures; my number for it was useless and is not used.
+
+## The first three seconds
+
+Drawn without a gap from the press on, at 640x360. At 60 pictures a second: the first 24. At 10 a second, like a slow computer: the whole 3.6 s. `37_first_seconds_60fps/`, `37_first_seconds_10fps/`.
+
+| Start | Result | Observed |
+|---|---|---|
+| Flight 1, first after the program starts | FAIL | **One picture with a black horizon** (`Letter_001.png`), at both rates. Clean after that |
+| Flight 1 restarted with R | PASS | Nothing black. On the older commit it was black there too |
+| Flight 2, flight 3 | PASS | Nothing black, nothing missing |
+| Popping in | PASS | The only jumps are a line of speech appearing. Islands, houses and kites are there from the first picture |
+
+"Choose a flight" from the title stands on plain light blue, without the title's picture (`37_first_seconds_10fps/Letter_000.png`).
+
+## NOT_RUN on this commit
+
+The other faults of part 1 (lost player, "Tam won!", houses on Shrug, stalemate of the crude pilots); Gentle, less motion; words after a fall ("Lost in the white"); first seconds at full size beyond 1.4 s of flight 1; sound; the owner's PC.

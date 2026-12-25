@@ -6,5 +6,5 @@ HOME_DIR=$Q/.tools/homes/${3:-fresh-$$}; mkdir -p $HOME_DIR
 export XDG_DATA_HOME=$HOME_DIR XDG_CONFIG_HOME=$HOME_DIR XDG_CACHE_HOME=$Q/.tools/cache
 E=$(ls -td $Q/.tools/qa-build/Kitewake.x86_64)
 START=$(date +%s)
-timeout -k 5 ${LIMIT:-1500} xvfb-run -a -n $((300 + $$ % 300)) -s "-screen 0 ${Z}x24" $E --fixed-fps 60 --audio-driver Dummy --resolution $Z -- --qa=$H/sessions/$S.gd --out=$O > $O/console.txt 2>&1
+timeout -k 5 ${LIMIT:-1500} xvfb-run -a -n $((300 + $$ % 300)) -s "-screen 0 ${Z}x24" $E --fixed-fps ${FPS:-60} --audio-driver Dummy --resolution $Z -- --qa=$H/sessions/$S.gd --out=$O > $O/console.txt 2>&1
 echo "exit $? in $(( $(date +%s) - START )) s"
