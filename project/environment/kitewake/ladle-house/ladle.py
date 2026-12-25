@@ -85,8 +85,8 @@ def arch(h,cuts):
     u,q=.98,1.20; bx_(h,pl,u-.06,u+.02,-.02,.09,q+.0,q+.085,IRONS); nm(h.tube([O+pl[1]*(u-.02+.115*math.sin(a))+pl[2]*.07+V(0,0,q-.13-.155*math.cos(a)) for a in np.linspace(0,2*math.pi,9)],.017,IRONS,3),'iron')
     # hearth: two arched holes in the wall behind the door, everything that stands still. The moving flame at the mark `fire` belongs to effects
     A=lambda y,r_,zs,n:[(y+r_*math.cos(a),zs+r_*math.sin(a)) for a in np.linspace(0,math.pi,n)]; hole=lambda y,r_,z0,zs,n=9:[(y-r_,z0),(y+r_,z0)]+A(y,r_,zs,n)
-    for P,q,col in ((hole(2.42,.36,1.20,1.44),-.60,'lamp:#c9743c'),(hole(2.65,.33,.04,.52),-.50,'paint:#6d4433')): cuts.append(plate(h,H_,P,q,.2,col))
-    for k,col,x in ((.35,'lamp:#b44c20',-.59),(.25,'lamp:#e0722a',-.575),(.15,'lamp:#f79a40',-.56)): o=plate(h,H_,hole(2.42,k,1.22,1.44-(.35-k)*.6,8),x-.03,x,col,'glow'); o['q']=lambda p:True # hot back wall
+    for P,q,col in ((hole(2.42,.36,1.20,1.44),-.60,'lamp:#a9572b'),(hole(2.65,.33,.04,.52),-.50,'paint:#6d4433')): cuts.append(plate(h,H_,P,q,.2,col))
+    for k,col,x in ((.35,'lamp:#8f3f1e',-.59),(.25,'lamp:#aa5024',-.575),(.15,'lamp:#c4602a',-.56)): o=plate(h,H_,hole(2.42,k,1.22,1.44-(.35-k)*.6,8),x-.03,x,col,'glow'); o['q']=lambda p:True # hot back wall
     ys=np.linspace(1.55,3.35,9); v=[(x,y,z_) for y in ys for x,z_ in ((-4.75,1.0),(-4.36,1.0),(-4.36,1.225),(-4.75,1.225))]; f=[(0,1,2,3),tuple(range(32,36))[::-1]]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(8) for j in range(4)]; o=h.solid(v,f,[BRICK]*2+[(BRICK,BRICKL)[i%2] for i in range(8) for j in range(4)]); h._volume(o); nm(o,'hearth') # tiled edge
     for y0,y1,x0,x1,zb,n in ((2.10,2.74,-5.14,-4.72,1.22,9),(2.38,2.92,-5.02,-4.66,.035,8)): # embers: a bed and a few lumps
         nm(h.hull([(x,y,z_) for x in (x0,x1) for y in (y0,y1) for z_ in (zb-.01,zb+.02)]+[((x0+x1)/2,y,zb+.09) for y in (y0+.12,y1-.12)],'lamp:#d9581f'),'embers')
