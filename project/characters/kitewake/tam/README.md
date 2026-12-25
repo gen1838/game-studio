@@ -8,11 +8,12 @@ Made after `project/kitewake/new-designs/tam-turnaround-gemini.png` (front, side
 | `tam.glb` | For the harbour: 32 bones with Godot's humanoid names, one-frame actions `stand`, `hang`, `afraid` |
 | `tam.blend` | The same with bones, to open in Blender |
 | `beside-approved.png` | The turnaround and the model in pairs: front, side, back, in the game's own ink and light. The scarf is shown blown aside, cut off by the frame |
+| `heads-beside-turnaround.png` | Heads only: pictures above, model below. Front, side, back, three-quarter |
 | `tam_face_calm.png`, `_grin`, `_afraid` | 512 x 512 face pictures. Swap the picture of material `face` to change her expression |
 
-17,322 triangles near, 1,487 far. 1.70 m tall. 18 big soft locks of hair, two of them with a second tip.
+18,218 triangles near, 1,487 far. The hair is one body with big masses, 12 locks round the face and 26 small curl tips on the outline (the lead lifted the 18-lock rule for Tam).
 
-Measured against the turnaround: head to body, shoulders, sleeves, chest, waist, hem, hips, legs, boots and the scarf round the neck are within 3 percent. So is the widest point of the hair. Row by row the hair differs by up to 8 percent, because it has few big locks and the picture has many small curls.
+Measured against the turnaround: head to body, shoulders, sleeves, chest, waist, hem, hips, legs, boots and the scarf round the neck are within 3 percent. Her curls follow the outline of the picture, not each curl.
 
 ## Change something and rebuild
 

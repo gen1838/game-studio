@@ -3,48 +3,56 @@
     "plain": "tam.png",
     "second": "tam-afraid.png",
     "second_is_for": "Afraid for someone else. Use when Jory falls and while she searches the cloud.",
-    "box": "#c3e2dd"
+    "box": "#c3e2dd",
+    "head": [0.19, 0.04, 0.61, 0.5]
   },
   "maud": {
     "plain": "maud.png",
     "second": "maud-thaw.png",
     "second_is_for": "Her guard comes down, with a small smile. Use when she signs the book.",
-    "box": "#ddcba8"
+    "box": "#ddcba8",
+    "head": [0.26, 0.02, 0.55, 0.47]
   },
   "barnaby": {
     "plain": "barnaby.png",
     "second": "barnaby-lost.png",
     "second_is_for": "Terrified. Use inside cloud and when he asks her to slow down.",
-    "box": "#a2cbd3"
+    "box": "#a2cbd3",
+    "head": [0.28, 0.0, 0.5, 0.42]
   },
   "vesna": {
     "plain": "vesna.png",
     "second": "vesna-caught.png",
     "second_is_for": "Caught out and blushing. Use when the soup is found.",
-    "box": "#f3dcb8"
+    "box": "#f3dcb8",
+    "head": [0.19, 0.02, 0.66, 0.53]
   },
   "fergus": {
     "plain": "fergus.png",
     "second": "fergus-sorry.png",
     "second_is_for": "Quiet regret, eyes down. Use for Sunday, his closed lane and his sister.",
-    "box": "#e2e6dc"
+    "box": "#e2e6dc",
+    "head": [0.17, 0.02, 0.55, 0.46]
   },
   "ilka": {
     "plain": "ilka.png",
     "second": "ilka-awake.png",
     "second_is_for": "Eyes open, troubled. Use when she speaks of the bells she melts or states a price.",
-    "box": "#efc07c"
+    "box": "#efc07c",
+    "head": [0.24, 0.02, 0.57, 0.48]
   },
   "pasco": {
     "plain": "pasco.png",
     "second": "pasco-honest.png",
     "second_is_for": "Looks straight at Tam and says it. Use when he admits that he wants to move.",
-    "box": "#f1cdb8"
+    "box": "#f1cdb8",
+    "head": [0.22, 0.03, 0.58, 0.48]
   },
   "jory": {
     "plain": "jory.png",
     "second": "jory-hurt.png",
     "second_is_for": "Hurt and scared, one tear. Use after his fall.",
-    "box": "#b0d5c5"
+    "box": "#b0d5c5",
+    "head": [0.19, 0.04, 0.6, 0.5]
   }
 }
