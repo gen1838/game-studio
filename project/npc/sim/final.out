@@ -1,0 +1,42 @@
+== A. one attack from behind, 300 runs: player loses / rival loses / clean % / stalls in opening %
+designer  clumsy    none  27/  45/  34/  66 | turn   9/  15/  79/  78 | brake  33/  25/  17/  91 | slip  10/  53/  75/  90 | slipbrake  11/  36/  71/  91
+designer  beginner  none  27/  71/  33/  59 | turn   4/  11/  91/  68 | brake  38/  24/   6/  96 | slip  10/  73/  71/  95 | slipbrake  13/  38/  60/  96
+designer  expert    none  29/  99/  30/  13 | turn   2/  21/  98/  31 | brake  40/  20/   1/  97 | slip  21/  92/  31/  97 | slipbrake  27/  20/  16/  97
+proposed  clumsy    none  37/  29/   6/   4 | turn  12/   9/  68/  68 | brake  39/  16/   2/  70 | slip  11/  46/  70/  29 | slipbrake  11/  27/  70/  70
+proposed  beginner  none  38/  49/   3/   1 | turn   5/  12/  87/  73 | brake  40/  16/   1/  86 | slip   5/  84/  87/  23 | slipbrake   5/  29/  87/  86
+proposed  expert    none  40/  70/   0/   0 | turn   1/  55/  97/  44 | brake  40/  14/   0/  97 | slip   1/ 173/  97/   0 | slipbrake   1/  31/  97/  97
+== B. whole fights, at most 180 s, 60 runs
+clumsy    wait none  win    0 lose  100 median s   86 attacks  3.0 front  0.0 gap   33   54 first warn   17 longest quiet   54 lost/att   35 dealt/att    4 stalls  1.8
+clumsy    wait turn  win    0 lose   20 median s  180 attacks  5.1 front  0.0 gap   30   54 first warn   17 longest quiet   54 lost/att   13 dealt/att    2 stalls  5.5
+clumsy    wait slip  win   27 lose   12 median s  180 attacks  4.9 front  0.0 gap   32   55 first warn   17 longest quiet   55 lost/att   11 dealt/att   21 stalls  3.3
+clumsy    hunt none  win    2 lose   68 median s  174 attacks  4.5 front  4.5 gap   37   40 first warn   32 longest quiet   40 lost/att   21 dealt/att    6 stalls  9.1
+clumsy    hunt turn  win    2 lose   68 median s  174 attacks  4.5 front  4.5 gap   37   40 first warn   32 longest quiet   40 lost/att   21 dealt/att    6 stalls  9.1
+clumsy    hunt slip  win    3 lose    0 median s  180 attacks  4.8 front  4.8 gap   38   41 first warn   32 longest quiet   41 lost/att    5 dealt/att   10 stalls 10.0
+beginner  wait none  win    0 lose  100 median s   85 attacks  3.0 front  0.0 gap   34   54 first warn   17 longest quiet   54 lost/att   35 dealt/att    4 stalls  1.9
+beginner  wait turn  win    0 lose    3 median s  180 attacks  5.5 front  0.0 gap   29   54 first warn   17 longest quiet   54 lost/att    5 dealt/att    3 stalls  6.7
+beginner  wait slip  win   88 lose    2 median s   87 attacks  3.1 front  0.0 gap   32   54 first warn   17 longest quiet   54 lost/att    8 dealt/att   46 stalls  1.6
+beginner  hunt none  win    0 lose   97 median s  133 attacks  4.0 front  4.0 gap   36   39 first warn   42 longest quiet   42 lost/att   26 dealt/att    9 stalls  7.9
+beginner  hunt turn  win    0 lose   97 median s  133 attacks  4.0 front  4.0 gap   36   39 first warn   42 longest quiet   42 lost/att   26 dealt/att    9 stalls  7.9
+beginner  hunt slip  win   35 lose    0 median s  180 attacks  4.5 front  4.5 gap   38   40 first warn   42 longest quiet   42 lost/att    4 dealt/att   23 stalls  9.3
+expert    wait none  win    0 lose  100 median s   84 attacks  3.0 front  0.0 gap   34   50 first warn   16 longest quiet   50 lost/att   35 dealt/att    3 stalls  2.0
+expert    wait turn  win   32 lose    0 median s  180 attacks  5.1 front  0.0 gap   29   54 first warn   16 longest quiet   54 lost/att    1 dealt/att   17 stalls  7.7
+expert    wait slip  win  100 lose    0 median s   28 attacks  1.0 front  0.0 gap   30   30 first warn   16 longest quiet   30 lost/att    0 dealt/att  147 stalls  0.1
+expert    hunt none  win    2 lose   98 median s   96 attacks  3.0 front  3.0 gap   36   38 first warn   32 longest quiet   38 lost/att   35 dealt/att   28 stalls  4.8
+expert    hunt turn  win    2 lose   98 median s   96 attacks  3.0 front  3.0 gap   36   38 first warn   32 longest quiet   38 lost/att   35 dealt/att   28 stalls  4.8
+expert    hunt slip  win  100 lose    0 median s   66 attacks  2.1 front  2.1 gap   39   40 first warn   32 longest quiet   40 lost/att    1 dealt/att   67 stalls  3.1
+earliest hit after a pennant 1.67
+== C. leave one change out (win % / median s), wait+slip and hunt+slip, beginner | expert; and one attack slip:none damage
+all changes              wait  92%/  82s  hunt  42%/ 180s  one  87:  50  wait 100%/  28s  hunt 100%/  66s  one 173:  70
+aim follows a slip       wait  67%/ 106s  hunt  13%/ 180s  one  70:  50  wait  75%/  98s  hunt   4%/ 101s  one  75:  70
+side 60                  wait  96%/  92s  hunt   8%/ 180s  one  86:  73  wait 100%/  24s  hunt 100%/  65s  one 174: 105
+climb 30                 wait 100%/  57s  hunt  42%/ 180s  one  88:  55  wait 100%/  54s  hunt 100%/  66s  one 167:  71
+no extra pull            wait   0%/ 180s  hunt  33%/ 180s  one  87:  50  wait   0%/ 180s  hunt  79%/  97s  one 173:  70
+extra pull 2             wait   0%/ 180s  hunt  67%/ 153s  one  87:  50  wait   0%/ 180s  hunt 100%/  83s  one 173:  70
+no front attack          wait 100%/  55s  hunt   0%/ 180s  one  87:  50  wait 100%/  28s  hunt   0%/ 180s  one 173:  70
+no jink                  wait  83%/  85s  hunt  29%/ 180s  one  87:  50  wait 100%/  28s  hunt 100%/  62s  one 173:  70
+bank 0.35                wait  42%/ 180s  hunt  29%/ 180s  one  61:  31  wait 100%/ 106s  hunt 100%/  65s  one 124:  45
+slower winding (v-30)/8  wait  92%/  82s  hunt   8%/ 180s  one  86:  45  wait 100%/  28s  hunt 100%/ 102s  one 173:  54
+
+real	0m52.292s
+user	0m58.216s
+sys	0m1.621s
