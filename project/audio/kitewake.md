@@ -18,7 +18,7 @@ Puffs 0:00, valve 0:01, gears 0:05, then Doorstep 0:12, Shrug 0:17, Sunday 0:24,
 - **People:** eight personal sounds; text tick; tin horn.
 - **Music:** title, harbour, flying, fight (3 layers), cloud, fall, crossing (4 layers), end. No bells in cloud music: there a bell is information.
 
-- **Machines** (D24): each sounds within 240 m of its harbour, by itself. Shrug's ends after flight 23, Ladle's after 22. They step back 14 dB for bells and whistle, and steam leaves the whistle's band free.
+- **Machines** (D24): each sounds within 240 m of its harbour, by itself. Shrug's is silent from flight 15 to 27, Ladle's after 22. They step back 14 dB for bells and whistle, and steam leaves the whistle's band free.
 
 ## Loudness
 
