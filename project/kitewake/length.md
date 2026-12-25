@@ -1,8 +1,8 @@
 # How long is Kitewake?
 
-By `designer`, 2026-12-25. **Proposed;** no person has played it. The owner asked for 5 to 7 hours.
+By `designer`, 2026-12-25. All times are **estimates;** no person has played it.
 
-**An average player gets about 3.7 hours,** with second turns and the post. The 28 flights alone give about 3.0. **Five hours are not reached.**
+**Decided by the owner (D31):** by 4 January the full story, with second turns and the post: about 3.7 hours for an average player. Before the Steam release, two more chapters: about 5 hours. **Quality is never traded for length (D32).**
 
 ## (a) The estimate
 
@@ -52,13 +52,10 @@ All three together: about 3.8 to 3.9 hours.
 
 ## (c) What would reach five hours
 
-**About 80 more minutes are missing.** One more flight gives about 6 with its talk and retries, so that is **12 to 13 new flights:** two more chapters on top of the 21 flights still to build, all by 31 December, since 1 January allows nothing new. The studio may be able to put them together. It cannot also write, draw, test and have them played well. **I do not recommend promising it.**
+**About 80 more minutes are missing.** One more flight gives about 6 with its talk and retries, so two chapters of six flights add about 75. The proposal: `project/kitewake/two-chapters.md`. They are planned after the owner has played the first flights, and built after 4 January.
 
 Longer routes, tougher enemies, slower kites and repeated laps would add minutes, but that is filler.
 
-**The owner chooses:**
+**The drowned street** stays an idea. It is not part of the plan.
 
-1. **Keep 4 January,** and accept 3.5 to 4 hours for an average player. Recommended.
-2. **Keep five hours,** and move the date for two more chapters, planned after people have played the first ones.
-
-**Then:** on 27 December the owner flies the finished flights without help, and we time him. One person is little, but it replaces the guess that matters most: how much longer people take than simulated pilots. Never advertise five hours before that.
+**First measurement:** on 27 December the owner flies the finished flights without help, and we time it. One person is little, but it begins to replace the guess that matters most: how much longer people take than simulated pilots. Never advertise five hours before that.

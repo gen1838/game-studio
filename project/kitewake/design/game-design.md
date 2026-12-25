@@ -1,6 +1,6 @@
 # Kitewake: how it plays
 
-By `designer`, revised 2026-12-25. **Decided by the owner:** 5 to 7 hours, no optional flights. Everything else is **proposed**. Nobody has played it. All numbers and ranges: `kitewake/rules/numbers.json`.
+By `designer`, revised 2026-12-25. **Decided by the owner:** the full story by 4 January, two more chapters before release (D31), no optional flights. Everything else is **proposed**. Nobody has played it. All numbers and ranges: `kitewake/rules/numbers.json`.
 
 ## 1. The core dynamic
 
@@ -88,7 +88,7 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 
 ## 3. Structure and length
 
-**Twenty-eight flights, about 3.0 hours; 3.7 with second turns and the post: below the owner's 5.** The estimate: `project/kitewake/length.md`. Flights: `project/levels/kitewake.md`.
+**Twenty-eight flights, about 3.0 hours; 3.7 with second turns and the post, 5 with two later chapters.** Estimates: `project/kitewake/length.md`. Flights: `project/levels/kitewake.md`.
 
 | Flights | Places | New | Minutes |
 |---|---|---|---|

@@ -28,9 +28,9 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 
-**A turn at half hull cannot be skipped** (6, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
+**A second half cannot be skipped** (3, 6, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
 
-**Taken out of 3:** Barnaby waiting high above. It never passed the test above: clumsy simulated players took 199 s "climbing" and 144 without. Those two pilots also differed in how they dive, so this does not show what climbing alone does. He now fights the second half like the first: 52 and 108 s. The warm air, the checkpoint at half hull and the new lines stay: they point to climbing. **Flight 3 worked if** a real player climbs unasked before the third attack in the second half. Nothing shows that yet.
+**Taken out of 3:** Barnaby waiting high above. It never passed the test above: clumsy simulated players took 199 s "climbing" and 144 without. Those two pilots also differed in how they dive, so this does not show what climbing alone does. He now fights the second half like the first: 52 and 108 s. In 4 of 38 fights it lasted 3 s or less, so his hull stops at half again, without the waiting. Levels tests that: no second half under 15 s. The warm air, the checkpoint at half hull and the new lines stay: they point to climbing. **Flight 3 worked if** a real player climbs unasked before the third attack in the second half. Nothing shows that yet.
 
 **Shared parts.** Late? Then the flight ships without its turn.
 
