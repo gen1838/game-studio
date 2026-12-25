@@ -22,3 +22,10 @@ The older portraits and kites from before these pictures are stand-ins until the
 - **Tam's kite:** `kite-tam-1-gemini.png` ("Kite 1", chosen over a second one). She hangs below the wing.
 - **Seven people:** `barnaby-`, `vesna-`, `pasco-`, `jory-`, `fergus-`, `maud-` and `ilka-gemini.png` ("Approve all seven"). The owner was told how three differ from the studio's text and could have had them fixed, so **the pictures win over the text**: Pasco's veil hangs down, Fergus wears his hood up, Maud's rope has no row of small knots. The small bells on Pasco's and Jory's belts stay.
 - For Tam's body and scarf length, `tam-turnaround-gemini.png` and `tam-final-gemini.png` still win over the kite picture.
+
+## Approved by the owner on 2026-12-25, 14:12 UTC, in the picture session on their PC
+
+- **Houses of six islands** ("Approve all six"): `house-shrug-`, `house-sunday-`, `house-ladle-`, `house-halfloaf-`, `house-longbreath-` and `house-mindthegoat-gemini`. The owner was told that Ladle has nearly Shrug's shape and that its foundry door is narrower than the studio asked for, and could have had it redone. The pictures win over the studio's text.
+- **Eight second expressions** ("Approve all eight"): `barnaby-lost-`, `vesna-caught-`, `fergus-sorry-`, `maud-thaw-`, `ilka-awake-`, `jory-hurt-`, `pasco-honest-` and `tam-afraid-gemini`. Fergus, Ilka and Pasco fade out at the chest: crop above it. The portraits have slightly different sizes: scale them to match the calm ones.
+- **Tam's scarf stays one single long scarf.** The second end in `tam-afraid` is a slip of the drawing.
+- Files: the full PNG pictures are in the owner's private picture page; copies follow here.
