@@ -1,0 +1,50 @@
+{
+  "tam": {
+    "plain": "tam.png",
+    "second": "tam-afraid.png",
+    "second_is_for": "Afraid for someone else. Use when Jory falls and while she searches the cloud.",
+    "box": "#c3e2dd"
+  },
+  "maud": {
+    "plain": "maud.png",
+    "second": "maud-thaw.png",
+    "second_is_for": "Her guard comes down, with a small smile. Use when she signs the book.",
+    "box": "#ddcba8"
+  },
+  "barnaby": {
+    "plain": "barnaby.png",
+    "second": "barnaby-lost.png",
+    "second_is_for": "Terrified. Use inside cloud and when he asks her to slow down.",
+    "box": "#a2cbd3"
+  },
+  "vesna": {
+    "plain": "vesna.png",
+    "second": "vesna-caught.png",
+    "second_is_for": "Caught out and blushing. Use when the soup is found.",
+    "box": "#f3dcb8"
+  },
+  "fergus": {
+    "plain": "fergus.png",
+    "second": "fergus-sorry.png",
+    "second_is_for": "Quiet regret, eyes down. Use for Sunday, his closed lane and his sister.",
+    "box": "#e2e6dc"
+  },
+  "ilka": {
+    "plain": "ilka.png",
+    "second": "ilka-awake.png",
+    "second_is_for": "Eyes open, troubled. Use when she speaks of the bells she melts or states a price.",
+    "box": "#efc07c"
+  },
+  "pasco": {
+    "plain": "pasco.png",
+    "second": "pasco-honest.png",
+    "second_is_for": "Looks straight at Tam and says it. Use when he admits that he wants to move.",
+    "box": "#f1cdb8"
+  },
+  "jory": {
+    "plain": "jory.png",
+    "second": "jory-hurt.png",
+    "second_is_for": "Hurt and scared, one tear. Use after his fall.",
+    "box": "#b0d5c5"
+  }
+}
