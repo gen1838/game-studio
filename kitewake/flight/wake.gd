@@ -20,7 +20,6 @@ var _side := Rules.list("later.wake_side")
 var _height := Feel.num("wake.height")
 var _start := Feel.num("wake.start")
 var _soft := Feel.num("wake.soft")
-var _shake_radius := Rules.num("later.wake_shake_radius")
 var _most := ceili(Feel.num("wake.path_seconds") * 60.0 / EVERY)
 
 
@@ -91,17 +90,6 @@ func lift_at(at: Vector3, reach: float) -> float:
 		return 0.0
 	return _lift * _within(absf(place.x), _side[0], _side[1]) * _within(absf(place.y), 0.0, _height) \
 			* _within(place.z, _start, reach)
-
-
-## How rough the air is right behind the kite, 0 to 1: all of it on the path, nothing later.wake_shake_radius
-## away from it. So it never reaches the lift beside it.
-func rough_at(at: Vector3, reach: float) -> float:
-	if at.distance_to(now) > reach + _shake_radius:
-		return 0.0
-	var place := beside(at, reach)
-	if not place.is_finite() or place.z < _start or place.z > reach:
-		return 0.0
-	return clampf(2.0 - 2.0 * Vector2(place.x, place.y).length() / _shake_radius, 0.0, 1.0)
 
 
 ## The middle of the lift on one side, for whoever shows it: `side` is 1 for the right, -1 for the left.

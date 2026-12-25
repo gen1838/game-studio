@@ -28,7 +28,6 @@
     "height": { "value": 6, "unit": "m above or below the leader's path", "try": [4, 10], "reason": "A kite is about 8 m wide. Lower, and nobody finds it" },
     "start": { "value": 4, "unit": "m behind the leader", "try": [2, 8], "reason": "Two kites side by side must not lift each other for ever" },
     "soft": { "value": 2, "unit": "m outside every edge until the lift is gone", "try": [1, 4], "reason": "Leaving it is felt and not a step. Inside the edges the lift is whole, so 45 m still holds with a reach of 50" },
-    "shake_rate": { "value": 1.2, "unit": "swings/s of the aim right behind a kite", "try": [0.6, 2.5], "reason": "Slow enough to see in the aim ring and to shoot when it passes the middle" },
     "path_seconds": { "value": 12, "unit": "s", "try": [8, 15], "reason": "Twelve followers 15 m apart are 180 m: 7 s at 26 m/s" }
   },
   "rock": {

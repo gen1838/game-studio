@@ -270,8 +270,6 @@
     "wake_lift": { "value": 2, "unit": "m/s upwards", "try": [1, 3], "from": "flight 7", "reason": "Held level with the nose slightly down, it gives you 38 m/s instead of 34. Not in steps 1 or 2" },
     "wake_length": { "value": 40, "unit": "m behind a kite", "try": [25, 60], "from": "flight 7", "reason": "Guess. About one second of flight" },
     "wake_side": { "value": [5, 15], "unit": "m to either side of the leader's path", "try": [4, 20], "from": "flight 7", "reason": "Guess. Beside the wingtip" },
-    "wake_shake_radius": { "value": 4, "unit": "m around the leader's path", "try": [3, 6], "from": "flight 7", "reason": "Guess. Narrow, and switched off while a rival is open, so it never spoils a dodge's reward" },
-    "wake_shake": { "value": 3, "unit": "degrees of aim error", "try": [2, 5], "from": "flight 7", "reason": "Guess. At 100 m that is 5 m, just more than the kind hit radius" },
     "bell_reach": { "value": 400, "unit": "m", "try": [250, 600], "from": "flight 5", "reason": "Guess. Friends and enemies hear it" },
     "bell_sound_speed": { "value": 340, "unit": "m/s", "try": [250, 340], "from": "flight 5", "reason": "Real sound. An answer comes back after 2.4 s from 400 m, 0.6 s from 100 m" },
     "bell_wait": { "value": 2, "unit": "s between rings", "try": [1, 3], "from": "flight 5", "reason": "Guess. Stops constant ringing" },

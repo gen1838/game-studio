@@ -254,3 +254,61 @@ func _nothing_covered(where: String, wanted: Array) -> void:
 			# The warning hangs from the mirror.
 			if one < other and not (one == "mirror" and other == "warning"):
 				t.ok(not parts[one].intersects(parts[other]), "%s: %s %s and %s %s" % [where, one, parts[one], other, parts[other]])
+
+
+func test_the_goal_leaves_the_shadow_free(check: Check) -> void:
+	await begin(check)
+	use_own_words()
+	await fly_high()
+	Events.goal_changed.emit("goal")
+	await wait(3)
+	await wait(1)
+	# Each wait has a second part, because the display moves in the picture after the tick.
+	var middle := display().size.x * 0.5
+	t.near(display().parts["goal"].get_center().x, middle, 2.0, "high up it stands in the middle")
+	var deck := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = Vector3(400, 2, 400)
+	deck.add_child(shape)
+	deck.position = Game.world.player.global_position + Vector3.DOWN * 20.0
+	Game.world.add_child(deck)
+	await wait(4)
+	await wait(1)
+	t.near(display().parts["goal"].get_center().x, middle, 2.0, "over a rock too")
+	deck.add_to_group(&"deck")
+	await wait(4)
+	await wait(1)
+	t.ok(display().parts["goal"].end.x < middle * 0.5, "over a deck it goes to the left")
+	t.ok(not display().parts["goal"].intersects(display().parts["speed"]), "and covers nothing")
+	deck.free()
+	await wait(4)
+	await wait(1)
+	t.ok(display().parts["goal"].end.x < middle * 0.5, "it does not jump back")
+	Events.goal_changed.emit("")
+	await wait(4)
+	await wait(1)
+	Events.goal_changed.emit("goal")
+	await wait(4)
+	await wait(1)
+	t.near(display().parts["goal"].get_center().x, middle, 2.0, "the next one stands in the middle again")
+	await finish()
+
+
+class Shaky:
+	extends Node3D
+
+	func aim_way() -> Vector3:
+		return Vector3.FORWARD.rotated(Vector3.UP, 0.1)
+
+
+func test_the_aim_ring_follows_the_shake(check: Check) -> void:
+	await begin(check)
+	for kite: Node3D in [Node3D.new(), Shaky.new()]:
+		Game.world.add_child(kite)
+		kite.rotation.y = 0.5
+		await wait(3)
+		var way := kite.global_basis * (Vector3.FORWARD.rotated(Vector3.UP, 0.1) if kite is Shaky else Vector3.FORWARD)
+		t.near(UiDisplay.aim_point(kite).distance_to(way * 150.0), 0.0, 0.1, "the ring stands where the bolt goes")
+		kite.free()
+	await finish()

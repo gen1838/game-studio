@@ -51,8 +51,6 @@ var wake_of: Node3D:
 		return _wake_of if is_instance_valid(_wake_of) else null
 
 var _wake_of: Node3D = null
-## Radians by which the aim is off, right and up.
-var _shake := Vector2.ZERO
 var _in_cloud := false
 var _hull_wait := 0.0
 var _bell_wait := 0.0
@@ -80,7 +78,6 @@ func place_at(pose: Transform3D, at_speed: float) -> void:
 	bow = Crossbow.new()
 	wake = Wake.new(pose.origin)
 	_wake_of = null
-	_shake = Vector2.ZERO
 	hull = Rules.num("player_kite.hull")
 	asked = KiteInput.new()
 	fallen = false
@@ -164,7 +161,6 @@ func _physics_process(delta: float) -> void:
 	velocity = model.velocity
 	wake.keep(model.position)
 
-	_shake = _aim_shake()
 	_shoot(delta)
 	_tell(air)
 	_check_fall()
@@ -299,7 +295,7 @@ func _is_player() -> bool:
 
 func _shoot(delta: float) -> void:
 	bow.wind(model.speed, delta)
-	var way := basis * aim_way()
+	var way := -basis.z
 	if pilot != null and pilot.has_method(&"bolt_direction"):
 		way = pilot.call(&"bolt_direction")
 	var bolt := bow.pull(asked.fire and _may_shoot(), position, way, model.speed, delta)
@@ -312,29 +308,6 @@ func _shoot(delta: float) -> void:
 	var mine := _is_player()
 	for hit: Crossbow.Hit in bow.fly(delta, _marks(mine), _hit_radius(mine), _rock_between):
 		_strike(hit, mine)
-
-
-## Where the player's next bolt goes, seen from the kite: Vector3.FORWARD is along the nose. The aim ring
-## belongs there: `basis * aim_way()`.
-func aim_way() -> Vector3:
-	return Vector3.FORWARD.rotated(Vector3.RIGHT, _shake.y).rotated(Vector3.UP, -_shake.x)
-
-
-## Right behind another kite the player's aim swings about, later.wake_shake degrees at most. Not while a
-## rival is open: nothing may spoil the reward of a dodge. The same swing every time, so that it can be learned.
-func _aim_shake() -> Vector2:
-	if not _is_player() or fallen or model.landed or not Wake.blows(Game.world.flight):
-		return Vector2.ZERO
-	var rough := 0.0
-	for other: Node3D in Game.world.kites():
-		if other == self or not other is Kite:
-			continue
-		if (other as Kite).is_open():
-			return Vector2.ZERO
-		if (other as Kite).leaves_wake():
-			rough = maxf(rough, (other as Kite).wake.rough_at(model.position, Rules.num("later.wake_length")))
-	var swing := TAU * Feel.num("wake.shake_rate") * Game.seconds()
-	return Vector2.from_angle(swing * 0.37) * sin(swing) * rough * deg_to_rad(Rules.num("later.wake_shake"))
 
 
 ## The same rule by which the display shows shots: a flight may say it, otherwise when somebody else is here.

@@ -342,13 +342,19 @@ func _banner(foot: Vector2, big: String, small: String, colour := UiLook.DANGER)
 
 # Marks in the sky
 
+## Where a bolt would go, 150 m ahead. In a rough wake the aim swings about, and the ring with it.
+static func aim_point(kite: Node3D) -> Vector3:
+	var pose := kite.get_global_transform_interpolated()
+	var way: Vector3 = kite.call(&"aim_way") if kite.has_method(&"aim_way") else Vector3.FORWARD
+	return pose.origin + pose.basis * way * 150.0
+
+
 ## Where the crossbow points, and four stitched corners round a rival that is open.
 func _draw_rivals(kite: Node3D) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or Game.phase == Game.DOWN or not _is_armed():
 		return
-	var pose := kite.get_global_transform_interpolated()
-	var ahead := pose.origin - pose.basis.z * 150.0
+	var ahead := aim_point(kite)
 	if not camera.is_position_behind(ahead):
 		var at := _to_screen(camera, ahead)
 		for paint: Array in [[UiLook.INK, 5.0], [UiLook.LIGHT, 2.0]]:

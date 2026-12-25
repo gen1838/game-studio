@@ -70,7 +70,7 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 
 ### What the story asks for
 
-- **Wake.** Beside a wingtip, up to 40 m behind, you fly 38 instead of 34. Directly behind, your aim shakes.
+- **Wake.** Beside a wingtip, up to 40 m behind, you fly 38 instead of 34.
 - **Bell.** Heard to 400 m. The answer is as slow as real sound, so waiting tells distance. *Visible equal, always on:* the cloud glows where the answer comes from, tighter when nearer. A false bell flickers twice.
 - **Rising cloud.** 40 m higher before flights 8, 15 and 24, never during a flight. Flying room shrinks from 300 m to 180.
 - **Followers.** Up to twelve, flying the path you flew. Fly straight and level and they drop off in 11 s; climb gently or weave and they stay.

@@ -10,23 +10,12 @@ const HIGH := 1500.0
 class Level:
 	extends RefCounted
 	var turn := 0.0
-	var fire := false
 
 	func think(kite: Node3D, _delta: float) -> KiteInput:
 		var model: FlightModel = kite.get(&"model")
 		var asked := KiteInput.new()
 		asked.steer = Vector2(turn, clampf(-model.pitch * 5.0, -1.0, 1.0))
-		asked.fire = fire
 		return asked
-
-
-## Somebody to shoot at.
-class Mark:
-	extends Level
-	var open := false
-
-	func bolt_damage() -> float:
-		return 8.0
 
 
 ## A kite with a lamp from the post: lead.answered_reach.
@@ -160,41 +149,6 @@ func test_who_feels_it(t: Check) -> void:
 		felt = maxf(felt, (Game.world.player as Kite).model.wake)
 	t.equal(felt, 0.0, "your own wake")
 	t.equal((Game.world.player as Kite).wake_of, null, "nobody's")
-
-
-## Right behind him the player's aim swings. Bolts go where the ring is told to be, and nowhere else it swings.
-func test_aim_shakes_right_behind(t: Check) -> void:
-	var most := Rules.num("later.wake_shake")
-	var him := Mark.new()
-	var you := Level.new()
-	var fired: Array[float] = []
-	var listen := func(kite: Node3D, _at: Vector3, velocity: Vector3) -> void:
-		if kite == Game.world.player:
-			fired.append(rad_to_deg(velocity.angle_to(kite.global_basis * (kite as Kite).aim_way())))
-	Events.bolt_fired.connect(listen)
-	# Metres beside his path, wakes in this flight, he is open, and whether the aim swings.
-	for case: Array in [[0.0, true, false, true], [4.5, true, false, false], [10.0, true, false, false], [0.0, false, false, false], [0.0, true, true, false]]:
-		him.open = case[2]
-		you.fire = false
-		var kite := await _pair(t, you, him, case[0], 25.0, case[1])
-		you.fire = true
-		var off: Array[float] = []
-		for i in 60 * 3:
-			await t.ticks(1)
-			off.append(rad_to_deg(kite.aim_way().angle_to(Vector3.FORWARD)))
-		var what := "%.1f m beside, wakes %s, open %s: %.2f degrees" % [case[0], case[1], case[2], off.max()]
-		if case[3]:
-			t.ok(off.max() > most * 0.8 and off.max() <= most + 0.01, what)
-			t.ok(off.min() < most * 0.1, "and it passes the middle")
-		else:
-			t.near(off.max(), 0.0, 0.001, what)
-	t.ok(fired.size() > 10 and fired.max() < 0.05, "%d bolts, each along aim_way" % fired.size())
-	Events.bolt_fired.disconnect(listen)
-
-	# A rival behind the player aims as before.
-	await _pair(t, Level.new(), Mark.new(), 0.0, -25.0, true)
-	await t.ticks(30)
-	t.equal((Game.world.kites()[1] as Kite).aim_way(), Vector3.FORWARD, "only the player's aim")
 
 
 func test_who_leaves_one(t: Check) -> void:
