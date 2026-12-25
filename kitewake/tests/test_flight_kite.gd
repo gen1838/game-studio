@@ -121,7 +121,8 @@ func test_rock_never_holds_a_kite(t: Check) -> void:
 			ask.transform = Transform3D(Basis.IDENTITY, views[i].global_position)
 			if not space.intersect_shape(ask, 1).is_empty():
 				view_in_rock += 1
-			if views[i].global_basis.y.y < 0.7 or absf(views[i].global_basis.x.y) > 0.25:
+			# Up stays up: never on its side, and never further down than 60 degrees, in the steepest dive.
+			if views[i].global_basis.y.y < 0.5 or absf(views[i].global_basis.x.y) > 0.25:
 				tilted += 1
 			if not views[i].is_position_in_frustum(kite.global_position) and views[i].global_position.distance_to(kite.global_position) > 3.0:
 				lost += 1
@@ -232,6 +233,24 @@ func test_near_enough_is_down(t: Check) -> void:
 	Events.landed.disconnect(listen)
 
 
+func test_the_line_is_thrown(t: Check) -> void:
+	var pilot := Still.new()
+	var kite := Pilots.start(pilot, {"position": [0, 1500, 0]})
+	var told := [0]
+	var listen := func(thrower: Node3D) -> void: told[0] += int(thrower == kite)
+	Events.line_thrown.connect(listen)
+	pilot.asked.line = true
+	await t.ticks(30)
+	t.equal(told[0], 1, "once, and not again at once")
+	await t.ticks(roundi(Feel.num("line.wait") * 60.0))
+	t.equal(told[0], 2, "again after a pause")
+	kite.model.landed = true
+	kite._line_wait = 0.0
+	kite._tell(Air.new())
+	t.equal(told[0], 2, "not from a deck")
+	Events.line_thrown.disconnect(listen)
+
+
 func test_falling_restarts(t: Check) -> void:
 	var kite := Pilots.start(Still.new())
 	Game.world.put(kite, {"position": [900, -40, 900], "pitch": -60.0, "speed": 40.0})
@@ -272,3 +291,40 @@ func test_camera_in_a_dive_and_a_turn(t: Check) -> void:
 	t.near(view.fov, before, 0.001, "reduced motion: width of view stays")
 	t.ok(wide > 0.0, "")
 	Game.progress["settings"] = {}
+
+
+## The player's kite, as it is drawn, leaves the place it flies at free: level, in every dive, in a climb.
+func test_the_kite_does_not_hide_the_aim(t: Check) -> void:
+	var kite := Pilots.start(Still.new(), {"position": [0, 1500, 0]})
+	await t.ticks(2)
+	var points := PackedVector3Array()
+	for part: Node in kite.get_node(^"Look").find_children("*", "MeshInstance3D", true, false):
+		var shown := part as MeshInstance3D
+		if points.is_empty() and shown.visible and shown.mesh != null:
+			points = (kite.global_transform.affine_inverse() * shown.global_transform) * shown.mesh.get_faces()
+	t.ok(points.size() > 300, "a kite of %d corners" % points.size())
+	var view := ChaseCamera.new()
+	view.target = kite
+	Game.world.add_child(view)
+	for speed: float in [30.0, 50.0]:
+		for pitch: float in [20.0, 0.0, -10.0, -20.0, -30.0, -40.0, -50.0, -60.0, -70.0]:
+			Game.world.put(kite, {"position": [0, 1500, 0], "pitch": pitch, "speed": speed})
+			view._follow(0.0)
+			var seen := view.global_transform.affine_inverse() * kite.global_transform
+			var tall := tan(deg_to_rad(view.fov) * 0.5) * 2.0
+			var aim := _on_screen(seen * Vector3(0.0, 0.0, -150.0), tall)
+			var free := INF
+			for i in range(0, points.size(), 3):
+				var a := _on_screen(seen * points[i], tall)
+				var b := _on_screen(seen * points[i + 1], tall)
+				var c := _on_screen(seen * points[i + 2], tall)
+				if absf((b - a).cross(c - a)) > 0.0000001 and Geometry2D.point_is_inside_triangle(aim, a, b, c):
+					free = 0.0
+					break
+				free = minf(free, minf(aim.distance_to(a), minf(aim.distance_to(b), aim.distance_to(c))))
+			t.ok(free > 0.03, "nose %.0f, %.0f m/s: free by %.1f %% of the picture's height" % [pitch, speed, free * 100.0])
+
+
+## In shares of the picture's height.
+func _on_screen(at: Vector3, tall: float) -> Vector2:
+	return Vector2(at.x, at.y) / maxf(-at.z, 0.1) / tall

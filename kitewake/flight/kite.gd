@@ -54,6 +54,7 @@ var _wake_of: Node3D = null
 var _in_cloud := false
 var _hull_wait := 0.0
 var _bell_wait := 0.0
+var _line_wait := 0.0
 
 @onready var _look: Node3D = get_node_or_null("Look")
 
@@ -84,6 +85,7 @@ func place_at(pose: Transform3D, at_speed: float) -> void:
 	_in_cloud = false
 	_hull_wait = 0.0
 	_bell_wait = 0.0
+	_line_wait = 0.0
 	velocity = model.velocity
 	transform = Transform3D(model.basis, model.position)
 	show()
@@ -143,6 +145,7 @@ func is_foe() -> bool:
 func _physics_process(delta: float) -> void:
 	_hull_wait = maxf(_hull_wait - delta, 0.0)
 	_bell_wait = maxf(_bell_wait - delta, 0.0)
+	_line_wait = maxf(_line_wait - delta, 0.0)
 	asked = _ask_pilot(delta)
 	var air := Air.sample(model.position)
 
@@ -379,6 +382,10 @@ func _tell(air: Air) -> void:
 				Events.kite_slipped.emit(self, model.slip_asked)
 			FlightModel.TOOK_OFF:
 				Events.took_off.emit(self)
+	# What it catches is for the flight to say: flights/pieces/. The line never changes how the kite flies.
+	if asked.line and _line_wait <= 0.0 and not model.landed:
+		_line_wait = Feel.num("line.wait")
+		Events.line_thrown.emit(self)
 	if asked.bell and _bell_wait <= 0.0:
 		_bell_wait = Rules.num("later.bell_wait")
 		Events.bell_rung.emit(self, position)

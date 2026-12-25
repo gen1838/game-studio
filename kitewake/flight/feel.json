@@ -20,6 +20,9 @@
     "nose": { "value": 25, "unit": "degrees below level", "try": [15, 40], "reason": "A torn kite sinks. The same angle as the rivals'" },
     "turn": { "value": 0.5, "unit": "share of the stick", "try": [0.3, 0.8], "reason": "In slow circles, so it stays in the picture" }
   },
+  "line": {
+    "wait": { "value": 1, "unit": "s between two throws", "try": [0.6, 2], "reason": "At 25 m/s the reach of 8 m is passed in 0.6 s: one throw for each pass, but a miss is soon tried again" }
+  },
   "help": {
     "aim_radius": { "value": 9, "unit": "m", "try": [7, 12], "reason": "Setting \"Kinder aim\", agreed with the designer: the player's near misses hit within this, not within player_arms.hit_radius_on_rival. Rivals and raiders only, never a friend" }
   },
@@ -76,6 +79,11 @@
     "turn_time": { "value": 0.16, "unit": "s", "try": [0.08, 0.35], "reason": "How far the view trails the nose" },
     "look_ahead": { "value": 0.32, "unit": "s of turning", "try": [0.1, 0.6], "reason": "Beats the trailing, so you see into the turn: about 13 degrees in the hardest one" },
     "pitch_share": { "value": 0.6, "unit": "share of the kite's own pitch", "try": [0.4, 0.9], "reason": "The horizon stays in the picture down to a 45 degree dive" },
+    "dive_rise": { "value": 4.5, "unit": "m more in a dive at most, square to the view", "try": [3, 6], "reason": "Tam hangs below the sail and hid the aim from 15 to 50 degrees down. Now it stays free by at least 3 percent of the picture's height" },
+    "dive_rise_full": { "value": 25, "unit": "degrees down for all of it", "try": [15, 35], "reason": "As above" },
+    "low_most": { "value": 0.85, "unit": "share of the way from the middle of the picture to its lower edge", "try": [0.7, 0.9], "reason": "The rise in a dive never pushes the kite lower than this" },
+    "steep_from": { "value": 33, "unit": "degrees down", "try": [25, 45], "reason": "From here the view takes more of the dive. The horizon stays in the picture down to 45 degrees" },
+    "steep_share": { "value": 0.8, "unit": "share of the kite's pitch in the steepest dive", "try": [0.7, 1], "reason": "As above" },
     "roll_share": { "value": 0.16, "unit": "share of bank", "try": [0, 0.35], "reason": "10 degrees at most: a hint of leaning, up stays up" },
     "slip_time": { "value": 0.14, "unit": "s", "try": [0, 0.3], "reason": "The view follows a sideways jump late, so the jump can be seen" },
     "slip_most": { "value": 4, "unit": "m sideways, a third of it up or down", "try": [2, 6], "reason": "A fifth of the jump shows on screen, the rest is the world moving" },

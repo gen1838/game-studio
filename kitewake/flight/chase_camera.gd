@@ -4,6 +4,8 @@ extends Camera3D
 ##
 ## - Up stays up: the view never rolls more than a hint, and takes only part of the kite's climb or dive,
 ##   so the horizon stays in the picture.
+## - In a dive it rises, square to the view, and in a steep one it looks further down: otherwise the kite
+##   would hide the place it dives at.
 ## - It looks into a turn: it aims where the nose will be in a moment, not where it was.
 ## - Speed shows in distance and width of view, both moderate.
 ## - Rock: the way from kite to camera is swept. In at once, out slowly.
@@ -19,7 +21,8 @@ const JUMP := 30.0
 var target: Node3D = null
 
 var _yaw := 0.0
-var _pitch := 0.0
+## The kite's pitch, a moment late.
+var _nose := 0.0
 var _roll := 0.0
 var _speed := 0.0
 var _anchor := Vector3.INF
@@ -51,7 +54,7 @@ func _follow(delta: float) -> void:
 	var fresh := delta <= 0.0 or not _anchor.is_finite() or _anchor.distance_to(at) > JUMP
 	if fresh:
 		_yaw = model.yaw
-		_pitch = model.pitch * Feel.num("camera.pitch_share")
+		_nose = model.pitch
 		_roll = 0.0
 		_speed = model.speed
 		_anchor = at
@@ -60,7 +63,7 @@ func _follow(delta: float) -> void:
 	var ahead := 0.0 if calm else clampf(model.yaw_rate * _look_ahead, -0.5, 0.5)
 	var step := angle_difference(_yaw, model.yaw + ahead) * _share(delta, _turn_time)
 	_yaw = wrapf(_yaw + clampf(step, -4.0 * delta, 4.0 * delta), -PI, PI)
-	_pitch = lerpf(_pitch, model.pitch * Feel.num("camera.pitch_share"), _share(delta, 0.2))
+	_nose = lerpf(_nose, model.pitch, _share(delta, 0.2))
 	_roll = lerpf(_roll, 0.0 if calm else -model.bank * Feel.num("camera.roll_share"), _share(delta, 0.22))
 	_speed = lerpf(_speed, model.speed, _share(delta, Feel.num("camera.speed_time")))
 
@@ -69,19 +72,31 @@ func _follow(delta: float) -> void:
 	_anchor = _anchor.lerp(at, _share(delta, Feel.num("camera.slip_time")))
 	var quick := 0.35 if calm else clampf(inverse_lerp(_slow, 55.0, _speed), 0.0, 1.0)
 	fov = lerpf(Feel.num("camera.fov_slow"), Feel.num("camera.fov_fast"), quick)
-	var view := Basis.from_euler(Vector3(_pitch, _yaw, _roll))
+	var view := Basis.from_euler(Vector3(_nose * pitch_share(_nose), _yaw, _roll))
+	var far := lerpf(Feel.num("camera.distance_slow"), Feel.num("camera.distance_fast"), quick)
+	# The kite stays in the picture: so far below its middle may the kite be, and no further.
+	var room := far * tan(deg_to_rad(fov) * 0.5) * Feel.num("camera.low_most")
+	var up := Vector3.UP * Feel.num("camera.height")
+	var rise := Feel.num("camera.dive_rise") * smoothstep(0.0, Feel.num("camera.dive_rise_full"), -rad_to_deg(_nose))
+	rise = clampf(room - up.dot(view.y), 0.0, rise)
+	var arm := view.z * far + up + view.y * rise
 	# Never so late that the kite leaves the picture, which is less high than wide and small near rock.
 	var late := view.inverse() * (_anchor - at)
 	var most := Vector3(1.0, 0.35, 0.35) * Feel.num("camera.slip_most") * _reach
-	_anchor = at + view * late.clamp(-most, most)
-	var arm := view.z * lerpf(Feel.num("camera.distance_slow"), Feel.num("camera.distance_fast"), quick)
-	arm += Vector3.UP * Feel.num("camera.height")
+	var lower := minf(maxf(room - arm.dot(view.y), 0.0) * _reach, most.y)
+	_anchor = at + view * late.clamp(-most, Vector3(most.x, lower, most.z))
 
 	var free := _free_way(arm)
 	_reach = free if fresh else minf(free, lerpf(_reach, 1.0, _share(delta, Feel.num("camera.rock_return"))))
 	global_transform = Transform3D(view, _anchor + arm * _reach)
 	if fresh:
 		reset_physics_interpolation()
+
+
+## The part of the kite's climb or dive that the view takes: more of it in a steep dive.
+static func pitch_share(pitch: float) -> float:
+	var steep := smoothstep(Feel.num("camera.steep_from"), Feel.num("handling.pitch_limit"), -rad_to_deg(pitch))
+	return lerpf(Feel.num("camera.pitch_share"), Feel.num("camera.steep_share"), steep)
 
 
 ## How much of a gap closes in this tick when it takes `time` seconds to close two thirds.
