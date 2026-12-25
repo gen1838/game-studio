@@ -111,13 +111,15 @@ func test_air_carries(t: Check) -> void:
 
 
 func test_slip(t: Check) -> void:
-	for way: Vector2 in [Vector2(1.0, 0.0), Vector2(-1.0, 0.0), Vector2(0.0, 1.0), Vector2(0.6, -0.8)]:
+	# Up costs what 20 m of height are worth: 34 squared less 2 x 9.81 x 20 is 27.63 squared.
+	for slip: Array in [[Vector2(1.0, 0.0), 29.0], [Vector2(-1.0, 0.0), 29.0], [Vector2(0.0, 1.0), 27.63], [Vector2(0.6, -0.8), 29.0]]:
+		var way: Vector2 = slip[0]
 		var m := FlightModel.new()
-		var plain := FlightModel.new(Vector3.ZERO, 0.0, 0.0, 29.0)
+		var plain := FlightModel.new(Vector3.ZERO, 0.0, 0.0, slip[1])
 		m.step(_slip(way), _still, TICK)
 		plain.step(KiteInput.new(), _still, TICK)
 		t.ok(m.happened.has(FlightModel.SLIPPED), "slips on the tick of the press")
-		t.near(m.speed, plain.speed, 0.01, "costs 5 m/s")
+		t.near(m.speed, plain.speed, 0.01, "what a slip to %s costs" % way)
 		for i in 29:
 			m.step(KiteInput.new(), _still, TICK)
 			plain.step(KiteInput.new(), _still, TICK)
@@ -125,6 +127,33 @@ func test_slip(t: Check) -> void:
 		t.near(off.length(), 20.0, 0.01, "20 m in half a second")
 		t.near(off.normalized().dot(Vector3(way.x, way.y, 0.0).normalized()), 1.0, 0.001, "to the asked side")
 		t.ok(not m.slipping(), "and over")
+
+
+## Height is the only money, so no slip may print it: whoever slips up again and again, at whatever speed
+## and with whatever nose, climbs no faster than the best honest climb.
+func test_slipping_up_is_no_lift(t: Check) -> void:
+	var honest := 2.95
+	var worst := -INF
+	var how := ""
+	for speed: float in [15.0, 20.0, 25.0, 30.0, 34.0, 45.0]:
+		for nose: float in [0.0, 5.0, 8.0, 15.0]:
+			for from_speed: float in [16.0, 20.0, 24.5, 28.0]:
+				var m := FlightModel.new(Vector3.ZERO, 0.0, deg_to_rad(nose), speed)
+				var slips := 0
+				for i in 60 * 60:
+					# Holds the nose, and slips as soon as the wait is over and the speed is there.
+					var asked := _ask(Vector2(0.0, clampf((deg_to_rad(nose) - m.pitch) * 6.0, -1.0, 1.0)))
+					if m.slip_wait <= 0.0 and m.speed >= from_speed and not m.stalled:
+						asked.slip = Vector2(0.0, 1.0)
+					m.step(asked, _still, TICK)
+					slips += int(m.happened.has(FlightModel.SLIPPED))
+				# What is left as speed counts too: height that is only borrowed is no climb.
+				var gained := m.position.y + (m.speed * m.speed - speed * speed) / 19.62
+				if slips >= 3 and gained / 60.0 > worst:
+					worst = gained / 60.0
+					how = "from %d m/s, nose %d, slip above %.1f: %d slips" % [speed, nose, from_speed, slips]
+	t.ok(worst < honest, "slipping up climbs %.2f m/s (%s)" % [worst, how])
+	t.ok(worst > 0.0, "somebody slipped at all: %.2f" % worst)
 
 
 func test_slip_waits(t: Check) -> void:

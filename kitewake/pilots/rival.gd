@@ -1,0 +1,733 @@
+class_name Rival
+extends RefCounted
+## The pilot who warns, shoots, passes and climbs away. Every other rival is built on him.
+##
+## fly_by -> gain -> get_behind -> dive -> warn -> volley -> pass -> leave -> gain. `front` is his answer to a
+## player who keeps turning at him. `stalled` and `lost_you` interrupt, `fall` and `won` end it. Round rock
+## he steers inside any state except warn and volley: `avoiding`.
+##
+## A flight can give him a `habit`. Then he stands in `wait` between two attacks, after `gain`, until his reason comes:
+## - WAITS_ABOVE: high above you, until you have climbed near his height, or for `wait_time`.
+## - COMES_TO_BELL: silent at his `place`, until you ring within hearing. Then he comes to where you rang.
+## - GUARDS: round his `place`, until you come near. He turns back when you leave, and a bell draws him off.
+##
+## He flies the same FlightModel as everybody, through KiteInput. One agreed exception: `extra_pull`, only in
+## REPOSITIONING and only up to `dive_speed`. It never touches aim, warning or opening.
+## All numbers: rules/numbers.json, group `first_rival`, then pilots/habits.json. See `number`.
+
+## For whoever wants more than Events tells. `warning_ended` comes with every end of a warning.
+signal state_changed(from: StringName, to: StringName, why: String)
+signal warning_ended()
+signal volley_begun()
+signal passed()
+
+const FLY_BY := &"fly_by"
+const GAIN := &"gain"
+const GET_BEHIND := &"get_behind"
+const DIVE := &"dive"
+const FRONT := &"front"
+const WARN := &"warn"
+const VOLLEY := &"volley"
+const PASS := &"pass"
+const LEAVE := &"leave"
+const STALLED := &"stalled"
+const LOST_YOU := &"lost_you"
+const WAIT := &"wait"
+const WON := &"won"
+const FALL := &"fall"
+const REPOSITIONING: Array[StringName] = [FLY_BY, GAIN, GET_BEHIND, DIVE, FRONT, WAIT]
+const WAITS_ABOVE := &"waits_above"
+const COMES_TO_BELL := &"comes_to_bell"
+const GUARDS := &"guards"
+const ATTACKING: Array[StringName] = [WARN, VOLLEY, PASS]
+const HABITS := "res://pilots/habits.json"
+const LAND := 1
+## Ticks between two looks at rock and cloud.
+const LOOK_EVERY := 6
+
+## Whom he fights. Left empty it is the player.
+var target: Node3D = null
+var state: StringName = FLY_BY
+## True while a hit on him counts `player_arms.open_multiplier` times.
+var open := false
+## True while he steers round rock (or, for Barnaby, cloud).
+var avoiding := false
+## False: no showing off and no wide volley, straight into the fight.
+var introduces_himself := true
+## One of the three above, or empty. May be changed at any time.
+var habit := &""
+## The habit holds once his hull is down to this share: 0.5 is a second turn at half hull.
+var habit_at := 1.0
+## Where he waits (COMES_TO_BELL) or what he guards (GUARDS), in metres in the world.
+var place := Vector3.INF
+## The share of his hull with which he starts: 0.5 after a checkpoint at half hull.
+var start_hull := 1.0
+## His own stream of chance. Left empty it comes from Game.
+var chance: RandomNumberGenerator = null
+## Checks replace this with their own rock: (from, direction, metres) -> is it clear?
+var clear_way: Callable = _no_rock
+
+# The attack under way.
+var head_on := false
+var aim := Vector3.FORWARD
+var aim_fixed := false
+var hits := 0
+
+static var _habits: Dictionary = {}
+
+var _group := &"first_rival"
+var _known: Dictionary[StringName, float] = {}
+var _kite: Node3D = null
+var _model: FlightModel = null
+var _tick := 0
+var _time := 0.0
+var _since := 0.0
+var _warned_at := -INF
+var _rested_at := 0.0
+var _bolts := 0
+var _wide := false
+var _judged := false
+var _clean := false
+var _pennant := false
+var _seen_open := 0.0
+var _faced := 0.0
+var _drawing_off := true
+var _weave_side := 1.0
+var _weave_until := 0.0
+var _way_round := Vector3.ZERO
+var _way_until := -INF
+var _blind := false
+var _blind_for := 0.0
+var _spread := 0.0
+var _fire := false
+# He waits once for each attack, so that a dive broken off does not send him back to waiting.
+var _may_wait := true
+var _wait_height := 0.0
+var _arrived := false
+var _bell_at := Vector3.INF
+var _bell_until := -INF
+
+# What he sees in this tick.
+var _at := Vector3.ZERO
+var _ahead := Vector3.FORWARD
+var _speed := 0.0
+var _you := Vector3.INF
+var _your_velocity := Vector3.ZERO
+var _your_nose := Vector3.FORWARD
+## Your course over the last seconds. Short when you circle.
+var _your_way := Vector3.ZERO
+var _to := Vector3.ZERO
+var _distance := 0.0
+## Degrees between the way behind you and him: 0 is exactly on your tail.
+var _off_tail := 0.0
+## Degrees between your nose and him.
+var _off_nose := 0.0
+
+
+func _init() -> void:
+	Events.bolt_hit.connect(_on_bolt_hit)
+	Events.kite_fell.connect(_on_kite_fell)
+	Events.bell_rung.connect(_on_bell_rung)
+
+
+## What the flight's file says about this kite. Every part is optional:
+## {"habit": "waits_above", "habit_at": 0.5, "place": [x, y, z], "start_hull": 0.5}
+func setup(entry: Dictionary) -> void:
+	habit = StringName(str(entry.get("habit", "")))
+	if habit not in [&"", WAITS_ABOVE, COMES_TO_BELL, GUARDS]:
+		push_error("Rival: there is no habit \"%s\"" % habit)
+		habit = &""
+	habit_at = float(entry.get("habit_at", 1.0))
+	start_hull = float(entry.get("start_hull", 1.0))
+	if entry.has("place"):
+		place = Vector3(entry["place"][0], entry["place"][1], entry["place"][2])
+	if habit in [COMES_TO_BELL, GUARDS] and not place.is_finite():
+		push_error("Rival: the habit \"%s\" needs a place" % habit)
+		habit = &""
+
+
+## One of his numbers: his own group in the rules, his own habits, then the same for the first rival.
+func number(key: StringName) -> float:
+	if _known.has(key):
+		return _known[key]
+	if _habits.is_empty():
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(HABITS))
+		_habits = data if data is Dictionary else {}
+	for group: StringName in [_group, &"first_rival"]:
+		if Rules.has("%s.%s" % [group, key]):
+			_known[key] = Rules.num("%s.%s" % [group, key])
+			return _known[key]
+		if _habits.get(group, {}).has(key):
+			_known[key] = float(_habits[group][key]["value"])
+			return _known[key]
+	push_error("Rival: no number called %s for %s" % [key, _group])
+	return 0.0
+
+
+# What the crossbow asks
+
+## The way his next bolt leaves: the bow swivels, so it is not exactly his nose.
+func bolt_direction() -> Vector3:
+	return aim
+
+
+func bolt_damage() -> float:
+	return number(&"bolt_damage")
+
+
+# The tick
+
+func think(kite: Node3D, delta: float) -> KiteInput:
+	var model: FlightModel = kite.get(&"model")
+	if model != _model:
+		_begin(kite, model)
+	_tick += 1
+	_time += delta
+	_since += delta
+	_spread = 0.0
+	_fire = false
+	if not is_instance_valid(target):
+		target = Game.world.player if Game.world != null else null
+		if target == null:
+			return KiteInput.new()
+	_look(delta)
+	_check_interruptions()
+	_judge()
+
+	var wish := _choose(delta)
+	if state in REPOSITIONING:
+		wish = _weave(wish)
+	if state not in ATTACKING:
+		# He never climbs into a stall, and turns round level instead of over the top.
+		if _speed < number(&"climb_floor_speed") and wish.y > 0.0:
+			wish = _pitched(wish, 0.0)
+		if _ahead.angle_to(wish) > deg_to_rad(80.0):
+			var side := signf(_flat(_ahead).cross(wish).y)
+			wish = _pitched(_flat(_ahead).rotated(Vector3.UP, deg_to_rad(80.0) * (side if side != 0.0 else 1.0)), 3.0)
+	if state != WARN and state != VOLLEY:
+		wish = _round_obstacles(wish)
+	if state in REPOSITIONING and _speed < number(&"wait_speed" if state == WAIT else &"dive_speed"):
+		model.speed += number(&"extra_pull") * delta
+	var asked := KiteInput.new()
+	asked.steer = _stick(wish, model)
+	asked.spread = _spread
+	asked.fire = _fire
+	return asked
+
+
+## For Kite, once he has fallen: down in slow circles, ringing. See pilots/README.md.
+func fall(kite: Node3D, delta: float) -> KiteInput:
+	var wait := Rules.num("later.bell_wait")
+	var before := floori(_time / wait)
+	_time += delta
+	var asked := KiteInput.new()
+	var nose := asin(clampf(-kite.basis.z.y, -1.0, 1.0))
+	asked.steer = Vector2(0.5, clampf((deg_to_rad(-25.0) - nose) * 3.0, -1.0, 1.0))
+	asked.bell = floori(_time / wait) != before
+	return asked
+
+
+## A fresh kite, also after a restart or a checkpoint: everything of the last fight is gone.
+func _begin(kite: Node3D, model: FlightModel) -> void:
+	_end_attack()
+	_kite = kite
+	_model = model
+	if chance == null:
+		chance = Game.random("pilots/%s" % kite.name)
+	kite.set(&"hull", number(&"hull") * start_hull)
+	if kite.is_inside_tree():
+		Events.hull_changed.emit(kite, number(&"hull") * start_hull)
+	_time = 0.0
+	_warned_at = -INF
+	_way_until = -INF
+	_you = Vector3.INF
+	_blind = false
+	_blind_for = 0.0
+	_weave_until = 0.0
+	_may_wait = true
+	_bell_until = -INF
+	_wide = introduces_himself
+	_go(FLY_BY if introduces_himself else GAIN, "a new fight")
+
+
+func _look(delta: float) -> void:
+	_at = _kite.position
+	_ahead = -_kite.basis.z
+	_speed = _model.speed
+	if _tick % LOOK_EVERY == 0:
+		_blind = Air.sample(target.position).cloud > 0.5 or Air.sample(_at).cloud > 0.5
+	_blind_for = _blind_for + delta if _blind else 0.0
+	# In cloud he goes on with the last place he saw.
+	if not _blind or not _you.is_finite():
+		_you = target.position
+		_your_velocity = target.get(&"velocity")
+		_your_nose = -target.basis.z
+		_your_way += (_flat(_your_nose) - _your_way) * minf(delta / 3.0, 1.0)
+	_to = _you - _at
+	_distance = maxf(_to.length(), 0.01)
+	_off_nose = rad_to_deg(_your_nose.angle_to(-_to / _distance))
+	_off_tail = 180.0 - _off_nose
+
+
+func _check_interruptions() -> void:
+	if state == FALL:
+		return
+	if target.get(&"fallen") == true:
+		if state != WON:
+			_end_attack()
+			_go(WON, "you fell")
+	elif state == WON:
+		_go(GAIN, "you are back")
+	elif _model.stalled:
+		if state != STALLED:
+			_end_attack()
+			_go(STALLED, "stalled")
+			_open_up(number(&"opening_max"))
+	elif state == STALLED:
+		_close()
+		_go(GAIN, "flies again")
+	elif state in REPOSITIONING and state != WAIT and _blind_for > Rules.num("later.cloud_lose_you"):
+		_go(LOST_YOU, "you are in cloud")
+	elif state == LOST_YOU and not _blind:
+		_go(GAIN, "sees you again")
+	elif state in [GAIN, GET_BEHIND, DIVE, FRONT] and _has_habit() and habit == GUARDS and _time > _bell_until \
+			and _you.distance_to(place) > number(&"guard_leave"):
+		_go(WAIT, "you left what he guards")
+
+
+func _choose(delta: float) -> Vector3:
+	match state:
+		FLY_BY: return _fly_by()
+		GAIN: return _gain()
+		GET_BEHIND: return _get_behind(delta)
+		DIVE: return _dive()
+		FRONT: return _front()
+		WARN: return _warn()
+		VOLLEY: return _volley(delta)
+		PASS: return _pass()
+		LEAVE: return _leave(delta)
+		WAIT: return _wait()
+		LOST_YOU, WON: return _circle_above(_you)
+	return _ahead
+
+
+# The states. Each returns the direction he wants to fly in.
+
+## Higher and ahead of you, so that you have seen him before he hunts you.
+func _fly_by() -> Vector3:
+	if _since > number(&"fly_by_time"):
+		_go(GAIN, "seen enough")
+	var show := _you + _flat(_your_nose) * number(&"fly_by_ahead") + _your_velocity + Vector3.UP * number(&"fly_by_above")
+	return (show - _at).normalized()
+
+
+func _gain() -> Vector3:
+	if _may_wait and _has_habit():
+		_go(WAIT, str(habit))
+	elif _at.y - _you.y > number(&"behind_above"):
+		_go(GET_BEHIND, "high enough")
+	elif _since > number(&"climb_time"):
+		_go(GET_BEHIND, "climbed long enough")
+	return _pitched(_ahead, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0)
+
+
+func _get_behind(delta: float) -> Vector3:
+	_faced = _faced + delta if _off_tail > number(&"front_near_tail") else maxf(0.0, _faced - delta)
+	if _time - _rested_at > number(&"front_wait") and _faced > number(&"front_after"):
+		_faced = 0.0
+		_drawing_off = true
+		_go(FRONT, "you keep turning at him")
+	elif _time - _warned_at > number(&"again_after") and _distance > number(&"attack_distance_max") \
+			and _distance < number(&"dive_from") and _off_tail < number(&"attack_side") and _likes_the_place():
+		_go(DIVE, "behind you")
+	var wish := (_place_behind() - _at).normalized()
+	return _pitched(wish, minf(_pitch_of(wish), number(&"climb_out_angle") if _speed > number(&"climb_speed") else -3.0))
+
+
+func _has_habit() -> bool:
+	return habit != &"" and float(_kite.get(&"hull")) <= number(&"hull") * habit_at + 0.01
+
+
+## Between two attacks, for a rival with a habit. Each habit has a reason to end it.
+func _wait() -> Vector3:
+	match habit:
+		WAITS_ABOVE:
+			_arrived = _arrived or _at.y > _wait_height - 15.0
+			if _arrived and _at.y - _you.y < number(&"wait_near"):
+				_stop_waiting("you came up to him")
+			elif _since > number(&"wait_time"):
+				_stop_waiting("waited long enough")
+			return _hang_behind()
+		COMES_TO_BELL:
+			if _time < _bell_until:
+				_stop_waiting("you rang")
+			elif _since > number(&"bell_patience"):
+				_stop_waiting("you never rang")
+			return _circle(place, place.y)
+		GUARDS:
+			if _time < _bell_until:
+				# Off to where it rang. He attacks only if you are there.
+				if _you.distance_to(_bell_at) < number(&"guard_reach"):
+					_stop_waiting("found you at the bell")
+				return _circle(_bell_at, _bell_at.y + number(&"circle_above"))
+			if _you.distance_to(place) < number(&"guard_reach"):
+				_stop_waiting("you came near what he guards")
+			return _circle(place, place.y)
+	_stop_waiting("no reason to wait")
+	return _ahead
+
+
+## High on your tail, so that he can come at once. If you circle he circles too, wide.
+func _hang_behind() -> Vector3:
+	if _your_way.length() < 0.6:
+		return _circle(_you, _wait_height, number(&"behind_back"))
+	var post := _you - _your_way.normalized() * number(&"behind_back")
+	post.y = _wait_height
+	# A little beyond, so that he flies with you when he has arrived and not round the spot.
+	var wish := post + _your_way * 80.0 - _at
+	return _pitched(wish, clampf((_wait_height - _at.y) * 0.3, -15.0, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0))
+
+
+func _stop_waiting(why: String) -> void:
+	_may_wait = false
+	_go(GET_BEHIND, why)
+
+
+## For a rival who waits for more than your tail before he dives.
+func _likes_the_place() -> bool:
+	return true
+
+
+## Where he wants to begin his dive.
+func _place_behind() -> Vector3:
+	var above := number(&"behind_above")
+	if habit == WAITS_ABOVE and _has_habit():
+		# From where he is: he does not climb away again from somebody who has climbed to him.
+		above = clampf(_at.y - _you.y, 10.0, number(&"wait_above"))
+	return _you - _flat(_your_nose) * number(&"behind_back") + Vector3.UP * above
+
+
+func _dive() -> Vector3:
+	var wish := _lead()
+	var behind := _off_tail < number(&"attack_side")
+	if _distance < number(&"attack_distance_min"):
+		_go(GAIN, "too near")
+	elif not behind and _distance < number(&"dive_give_up"):
+		_go(GAIN, "off your tail")
+	elif _since > number(&"dive_time"):
+		_go(GAIN, "cannot catch you")
+	elif behind and _distance <= number(&"attack_distance_max") and _pointed_at(wish) \
+			and _speed > _your_velocity.length() + number(&"warn_faster") and _may_attack():
+		_raise_pennant(false)
+	return wish
+
+
+## Draws off, level with you, turns, and comes straight at you.
+func _front() -> Vector3:
+	if _drawing_off:
+		if _distance > number(&"front_draw_off"):
+			_drawing_off = false
+		elif _distance > number(&"attack_distance_max") and _off_tail < number(&"attack_side"):
+			_go(GET_BEHIND, "you no longer turn at him")
+		var up := _you.y + number(&"front_above") - _at.y - _speed * _ahead.y * 1.5
+		return _pitched(-_to, clampf(up * 0.4, -25.0, 20.0))
+	var wish := _to / _distance
+	if _distance < number(&"front_distance_min"):
+		_drawing_off = true
+		if _off_tail < number(&"front_near_tail"):
+			_go(GET_BEHIND, "you turned away")
+	elif _distance <= number(&"front_distance_max") and _off_nose < number(&"front_nose_angle") \
+			and _pointed_at(wish) and _may_attack():
+		_raise_pennant(true)
+	return wish
+
+
+func _warn() -> Vector3:
+	var wish := _lead()
+	if not aim_fixed:
+		aim = wish
+	if _time - _warned_at >= warning_seconds():
+		_go(VOLLEY, "the warning is over")
+		volley_begun.emit()
+	return wish
+
+
+func _volley(delta: float) -> Vector3:
+	var wish := _lead()
+	if not aim_fixed:
+		aim = _turned(aim, wish, deg_to_rad(number(&"aim_follow")) * delta)
+	if _time - _warned_at >= warning_seconds() + _bolts * number(&"volley_gap"):
+		_fire = true
+		_bolts += 1
+		if _bolts >= int(number(&"volley_size")):
+			_go(PASS, "the last bolt has left")
+	return wish
+
+
+func _pass() -> Vector3:
+	var ahead_of_you := -_to.dot(_your_nose)
+	if ahead_of_you < 0.0 if head_on else ahead_of_you > 0.0 and _judged:
+		_seen_open = 0.0
+		_go(LEAVE, "passed you")
+		passed.emit()
+	elif _since > number(&"pass_time"):
+		_seen_open = 0.0
+		_go(LEAVE, "could not pass you")
+	if head_on:
+		return _pitched(_ahead, number(&"front_climb"))
+	return (_you + _your_velocity * 0.5 + Vector3.UP * number(&"pass_above") - _at).normalized()
+
+
+func _leave(delta: float) -> Vector3:
+	if _off_nose < number(&"opening_view_angle"):
+		_seen_open += delta
+	if _seen_open > open_seconds() or _since > number(&"opening_max"):
+		_end_attack()
+		_go(GAIN, "the opening is over")
+	if head_on and open:
+		_spread = 1.0 if _speed > number(&"front_open_speed") else 0.0
+		return _pitched(_ahead, 0.0)
+	return _pitched(_ahead, number(&"climb_out_angle"))
+
+
+func _circle_above(middle: Vector3) -> Vector3:
+	return _circle(middle, middle.y + number(&"circle_above"))
+
+
+func _circle(middle: Vector3, height: float, radius := number(&"circle_radius")) -> Vector3:
+	var off := Vector3(middle.x - _at.x, 0.0, middle.z - _at.z)
+	var away := maxf(off.length(), 1.0)
+	var lead := asin(radius / away) if away > radius else PI / 2.0 + (radius - away) / radius * 0.6
+	return _pitched((off / away).rotated(Vector3.UP, lead), clampf((height - _at.y) * 0.3, -15.0, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0))
+
+
+# The attack
+
+## The setting "Time to dodge" lengthens it for those who want that.
+func warning_seconds() -> float:
+	return number(&"warning_time") * Options.num("help_warning")
+
+
+func open_seconds() -> float:
+	return Rules.num("dodge.open_time_after_pass")
+
+
+func _raise_pennant(from_the_front: bool) -> void:
+	head_on = from_the_front
+	aim = _lead()
+	aim_fixed = false
+	hits = 0
+	_bolts = 0
+	_judged = false
+	_clean = false
+	_pennant = true
+	_may_wait = true
+	_warned_at = _time
+	if _wide:
+		_go(WARN, "shows you what a pennant means")
+	else:
+		_go(WARN, "head-on" if head_on else "from behind")
+	if _kite.is_inside_tree():
+		Events.attack_warned.emit(_kite, target)
+
+
+## An attack may not begin when he cannot see you, or when rock would spoil it.
+func _may_attack() -> bool:
+	var far := _speed * number(&"look_before_attack")
+	return not _blind and clear_way.call(_at, _to / _distance, _distance) and clear_way.call(_at, _ahead, far)
+
+
+## A slip begun after the pennant fixes his aim. Read from the kite itself: a refused slip does nothing.
+func _watch_slip() -> void:
+	if aim_fixed or state not in [WARN, VOLLEY] or Rules.num("dodge.slip_fixes_aim") == 0.0:
+		return
+	var yours: FlightModel = target.get(&"model")
+	if yours != null and yours.slip_left > 0.0 and Rules.num("dodge.slip_time") - yours.slip_left < _time - _warned_at:
+		aim_fixed = true
+
+
+func _judge() -> void:
+	_watch_slip()
+	if _judged or state not in [PASS, LEAVE]:
+		return
+	var last_bolt := _warned_at + warning_seconds() + (number(&"volley_size") - 1.0) * number(&"volley_gap")
+	if _time <= last_bolt + number(&"judge_after_slip" if aim_fixed else &"judge_after"):
+		return
+	_judged = true
+	_lower_pennant()
+	_clean = hits <= int(Rules.num("dodge.clean_dodge_max_hits")) and (not _wide or aim_fixed)
+	_wide = false
+	if _clean:
+		target.set(&"shots", minf(float(target.get(&"shots")) + Rules.num("dodge.clean_dodge_refill"), Rules.num("player_arms.spring_size")))
+		if _kite.is_inside_tree():
+			Events.attack_dodged.emit(target, _kite)
+		_open_up(number(&"pass_time") + number(&"opening_max"))
+
+
+## Told by the crossbow through Events.bolt_hit. The checks call it themselves.
+func bolt_landed() -> void:
+	hits += 1
+	if _judged and _clean and state in [PASS, LEAVE] and hits > int(Rules.num("dodge.clean_dodge_max_hits")):
+		_clean = false
+		if not _open_anyway():
+			_close()
+
+
+## For a rival who opens himself by his own mistake, whatever you did.
+func _open_anyway() -> bool:
+	return false
+
+
+## `most`: the longest it can last. `kite_closed` ends it.
+func _open_up(most: float) -> void:
+	if open:
+		return
+	open = true
+	if _kite.is_inside_tree():
+		Events.kite_opened.emit(_kite, most)
+
+
+func _close() -> void:
+	if not open:
+		return
+	open = false
+	if _kite.is_inside_tree():
+		Events.kite_closed.emit(_kite)
+
+
+func _lower_pennant() -> void:
+	if _pennant:
+		_pennant = false
+		warning_ended.emit()
+
+
+## The only way out of an attack, however it ends.
+func _end_attack() -> void:
+	_lower_pennant()
+	_close()
+	aim_fixed = false
+	head_on = false
+
+
+func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3) -> void:
+	if _kite != null and by == _kite and kite == target:
+		bolt_landed()
+
+
+func _on_kite_fell(kite: Node3D, _reason: String) -> void:
+	if _kite != null and kite == _kite:
+		_end_attack()
+		_go(FALL, "shot down")
+
+
+func _on_bell_rung(kite: Node3D, at: Vector3) -> void:
+	if _kite == null or kite != target or not is_instance_valid(_kite):
+		return
+	if habit in [COMES_TO_BELL, GUARDS] and at.distance_to(_kite.position) < Rules.num("later.bell_reach"):
+		_bell_at = at
+		_bell_until = _time + number(&"bell_draws")
+
+
+# Steering
+
+func _lead() -> Vector3:
+	var meet := _you + _your_velocity * _distance / Rules.num("player_arms.bolt_speed")
+	if _wide:
+		meet += _flat(_to).cross(Vector3.UP) * number(&"wide_by")
+	return (meet - _at).normalized()
+
+
+func _pointed_at(wish: Vector3) -> bool:
+	return rad_to_deg(_ahead.angle_to(wish)) < number(&"warn_nose")
+
+
+## He weaves when aimed at, and never while open: straight flight means shoot now.
+func _weave(wish: Vector3) -> Vector3:
+	if state == DIVE or state == FLY_BY or (state == FRONT and not _drawing_off):
+		return wish
+	if _distance > number(&"weave_if_nearer") or _off_nose > number(&"weave_if_nose_within"):
+		return wish
+	if _time > _weave_until:
+		_weave_side = -_weave_side
+		var every := Rules.list("first_rival.weave_every")
+		_weave_until = _time + chance.randf_range(every[0], every[1])
+	return wish.rotated(Vector3.UP, _weave_side * deg_to_rad(number(&"weave_angle")))
+
+
+func _round_obstacles(wish: Vector3) -> Vector3:
+	var sea := Game.world.sea_level if Game.world != null else 0.0
+	if _at.y < sea + number(&"sea_margin") and wish.y < 0.1 and state != STALLED:
+		wish = _pitched(wish, 10.0)
+	if _time < _way_until:
+		return _way_round
+	if (_tick + 3) % LOOK_EVERY != 0:
+		return wish
+	avoiding = false
+	if _is_free(_ahead) and (_ahead.angle_to(wish) < 0.1 or _is_free(wish)):
+		return wish
+	# The smallest turn into clear air, a little upwards.
+	for turn: float in [25.0, -25.0, 50.0, -50.0, 80.0, -80.0, 110.0, -110.0]:
+		var way := _pitched(_flat(_ahead).rotated(Vector3.UP, deg_to_rad(turn * _weave_side)), 8.0)
+		if _is_free(way):
+			_way_round = way
+			_way_until = _time + number(&"keep_clear")
+			avoiding = true
+			return way
+	return _pitched(_ahead, 40.0)
+
+
+func _is_free(way: Vector3) -> bool:
+	return clear_way.call(_at, way, _speed * number(&"look_ahead"))
+
+
+## Three feelers, a wing's width apart at the far end.
+func _no_rock(from: Vector3, way: Vector3, far: float) -> bool:
+	if _kite == null or not _kite.is_inside_tree():
+		return true
+	var space := _kite.get_world_3d().direct_space_state
+	var side := way.cross(Vector3.UP).normalized() * 8.0
+	for off: Vector3 in [Vector3.ZERO, side, -side]:
+		var ray := PhysicsRayQueryParameters3D.create(from, from + way * far + off, LAND)
+		if not space.intersect_ray(ray).is_empty():
+			return false
+	return true
+
+
+func _stick(wish: Vector3, model: FlightModel) -> Vector2:
+	var turn := Vector2(_ahead.x, _ahead.z).angle_to(Vector2(wish.x, wish.z))
+	var nose := asin(clampf(wish.y, -1.0, 1.0)) - model.pitch
+	return Vector2(turn * maxf(cos(model.pitch), 0.3), nose) * number(&"steer_gain") / model.turn_rate(model.speed)
+
+
+func _go(next: StringName, why: String) -> void:
+	var before := state
+	state = next
+	_since = 0.0
+	if next == WAIT:
+		_wait_height = _you.y + number(&"wait_above")
+		_arrived = false
+	if next == GAIN and before != DIVE or before == WAIT:
+		# From here he gives your tail a fair try before he comes from in front. A dive broken off is part
+		# of the try: against a player who keeps turning he would otherwise begin again for ever.
+		_rested_at = _time
+		_faced = 0.0
+	state_changed.emit(before, next, why)
+
+
+static func _flat(way: Vector3) -> Vector3:
+	var level := Vector3(way.x, 0.0, way.z)
+	return level.normalized() if level.length() > 0.001 else Vector3.FORWARD
+
+
+static func _pitch_of(way: Vector3) -> float:
+	return rad_to_deg(asin(clampf(way.y, -1.0, 1.0)))
+
+
+static func _pitched(way: Vector3, degrees: float) -> Vector3:
+	var angle := deg_to_rad(degrees)
+	return _flat(way) * cos(angle) + Vector3.UP * sin(angle)
+
+
+static func _turned(from: Vector3, to: Vector3, most: float) -> Vector3:
+	var angle := from.angle_to(to)
+	return to if angle <= most else from.slerp(to, most / angle)

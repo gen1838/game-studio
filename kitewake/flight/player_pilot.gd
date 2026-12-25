@@ -15,11 +15,18 @@ extends Node
 ## - Stick or keys released: the nose drifts back to level with a third of the stick, slowly enough to
 ##   hold a dive on purpose. The kite pays for that turn like any other.
 ##
+## - No press is lost on a slow computer. Events come once a frame, and a slow frame holds several ticks. A
+##   click or key pressed and let go inside one frame is noted when its event comes, and then counts as held
+##   for the ticks of one frame.
+##
 ## Settings (ui/options.gd): invert_y, stick_speed, mouse_speed, hold_spread. The ui catches the mouse.
 
 const MOUSE := &"mouse"
 const STICK := &"stick"
 const KEYS := &"keys"
+const SLIP_WAYS: Array[StringName] = [&"slip_left", &"slip_right", &"slip_up", &"slip_down"]
+const WATCHED: Array[StringName] = [&"slip", &"slip_left", &"slip_right", &"slip_up", &"slip_down", &"spread",
+		&"fire", &"bell", &"line", &"steer_left", &"steer_right", &"steer_up", &"steer_down"]
 
 ## Last used device, for hints on screen.
 var device := STICK
@@ -32,13 +39,28 @@ var _mouse_rest := 0.0
 var _thrown := false
 var _keys := Vector2.ZERO
 var _slip_open := 0.0
+## The last frame in which the direction of a slip may still arrive.
+var _slip_frame := -1
 ## Wings opened by one press.
 var _open := false
+
+## Presses since the last tick, by action.
+var _presses: Dictionary[StringName, int] = {}
+## Pressed lately: the frame whose ticks have used it, or -1 while none has.
+var _taps: Dictionary[StringName, int] = {}
+var _down: Dictionary[StringName, bool] = {}
+
+
+func _ready() -> void:
+	_read_held()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		let_go()
+	elif what == NOTIFICATION_UNPAUSED:
+		# The button that chose "Resume" is still down. It was meant for the menu.
+		_read_held()
 
 
 ## Forgets everything the hands were doing. A held button counts again only after a new press.
@@ -46,7 +68,10 @@ func let_go() -> void:
 	_mouse = Vector2.ZERO
 	_keys = Vector2.ZERO
 	_slip_open = 0.0
+	_slip_frame = -1
 	_open = false
+	_presses.clear()
+	_taps.clear()
 	lean = 0.0
 	aim_pitch = 0.0
 
@@ -55,18 +80,74 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		# Raw counts, the same at every window size. Collected here, used once in the next tick.
 		_mouse += (event as InputEventMouseMotion).screen_relative
-	elif event is InputEventKey:
+		return
+	_note_presses(event)
+	if event is InputEventKey:
 		if event.is_action(&"steer_left") or event.is_action(&"steer_right") or event.is_action(&"steer_up") or event.is_action(&"steer_down"):
 			device = KEYS
 	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.3:
 		device = STICK
 
 
+func _note_presses(event: InputEvent) -> void:
+	if event.is_echo():
+		return
+	for action: StringName in WATCHED:
+		if not event.is_action(action):
+			continue
+		var down := event.is_action_pressed(action)
+		# A stick or trigger sends many events while it is pushed. Only the first is a press.
+		if down and not _down.get(action, false):
+			_presses[action] = _presses.get(action, 0) + 1
+			_taps[action] = -1
+		_down[action] = down
+
+
+## Before the ticks of a new frame use them: what an earlier frame has used is over.
+func _begin_tick() -> void:
+	# Down without an event, as Input.action_press does it.
+	for action: StringName in WATCHED:
+		if not _down.get(action, false) and Input.is_action_pressed(action):
+			_presses[action] = _presses.get(action, 0) + 1
+			_taps[action] = -1
+	var frame := Engine.get_process_frames()
+	for action: StringName in _taps.keys():
+		if _taps[action] < 0:
+			_taps[action] = frame
+		elif _taps[action] != frame:
+			_taps.erase(action)
+
+
+func _end_tick() -> void:
+	_presses.clear()
+	_read_held()
+
+
+## What is down now is no news: only a new press counts.
+func _read_held() -> void:
+	for action: StringName in WATCHED:
+		_down[action] = Input.is_action_pressed(action)
+
+
+func _pressed(action: StringName) -> bool:
+	return _presses.has(action)
+
+
+## How far an action is pushed, 0 to 1. A tap that is already over counts as a full push for one frame.
+func _strength(action: StringName) -> float:
+	if _taps.has(action) and not Input.is_action_pressed(action):
+		return 1.0
+	return Input.get_action_strength(action)
+
+
 func think(kite: Node3D, delta: float) -> KiteInput:
 	var model: FlightModel = kite.get(&"model")
+	_begin_tick()
 	var hand := Vector2(
 			Input.get_action_raw_strength(&"steer_right") - Input.get_action_raw_strength(&"steer_left"),
 			Input.get_action_raw_strength(&"steer_up") - Input.get_action_raw_strength(&"steer_down"))
+	if device == KEYS:
+		hand = Vector2(_strength(&"steer_right") - _strength(&"steer_left"), _strength(&"steer_up") - _strength(&"steer_down"))
 	var moved := _mouse * Options.num("mouse_speed")
 	_mouse = Vector2.ZERO
 	if Options.on("invert_y"):
@@ -76,10 +157,11 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 	var wish := KiteInput.new()
 	wish.steer = steer(hand, moved, model, delta)
 	wish.spread = _spread(model)
-	wish.fire = Input.is_action_pressed(&"fire")
-	wish.bell = Input.is_action_just_pressed(&"bell")
-	wish.line = Input.is_action_just_pressed(&"line")
+	wish.fire = _strength(&"fire") > 0.0
+	wish.bell = _pressed(&"bell")
+	wish.line = _pressed(&"line")
 	wish.slip = _slip(delta)
+	_end_tick()
 	return wish
 
 
@@ -97,17 +179,29 @@ func steer(hand: Vector2, moved: Vector2, model: FlightModel, delta: float) -> V
 		return _steer_by_mouse(moved, model, delta)
 
 	var shaped := Vector2.ZERO
+	var rest := 0.0
 	if device == KEYS:
-		# A key is all or nothing: build up, and let go twice as fast.
-		var ramp := delta / Feel.num("pilot.key_ramp")
-		_keys.x = move_toward(_keys.x, hand.x, ramp * (2.0 if absf(hand.x) < absf(_keys.x) else 1.0))
-		_keys.y = move_toward(_keys.y, hand.y, ramp * (2.0 if absf(hand.y) < absf(_keys.y) else 1.0))
-		shaped = _keys.limit_length(1.0)
+		shaped = _shape_keys(hand, model, delta)
+		# Wings open and no key: down in a gentle glide, so that landing is steering and little else.
+		rest = -deg_to_rad(Feel.num("pilot.key_glide")) * model.spread
 	else:
 		_keys = Vector2.ZERO
 		shaped = shape_stick(hand, Options.num("stick_speed"))
 	if shaped.y == 0.0 and not model.landed:
-		shaped.y = level_pull(model.pitch)
+		shaped.y = level_pull(model.pitch - rest)
+	return shaped
+
+
+## A key is all or nothing, so time makes the steps: it builds up, and lets go twice as fast. The nose builds
+## up more slowly than the turn. Slow, near the stall, the up key pulls only part of the stick.
+func _shape_keys(hand: Vector2, model: FlightModel, delta: float) -> Vector2:
+	var ramp := Vector2(delta / Feel.num("pilot.key_ramp"), delta / Feel.num("pilot.key_ramp_nose"))
+	_keys.x = move_toward(_keys.x, hand.x, ramp.x * (2.0 if absf(hand.x) < absf(_keys.x) else 1.0))
+	_keys.y = move_toward(_keys.y, hand.y, ramp.y * (2.0 if absf(hand.y) < absf(_keys.y) else 1.0))
+	var shaped := _keys.limit_length(1.0)
+	if shaped.y > 0.0 and not model.landed:
+		var quick := inverse_lerp(Rules.num("flight.landing_speed_max"), Rules.num("flight.best_turn_speed"), model.speed)
+		shaped.y *= lerpf(Feel.num("pilot.key_slow_up"), 1.0, clampf(quick, 0.0, 1.0))
 	return shaped
 
 
@@ -170,8 +264,8 @@ func _steer_by_mouse(moved: Vector2, model: FlightModel, delta: float) -> Vector
 func _spread(model: FlightModel) -> float:
 	if Options.word("hold_spread") != "press":
 		_open = false
-		return clampf(Input.get_action_strength(&"spread"), 0.0, 1.0)
-	if Input.is_action_just_pressed(&"spread"):
+		return clampf(_strength(&"spread"), 0.0, 1.0)
+	if _presses.get(&"spread", 0) % 2 == 1:
 		_open = not _open
 	if model.landed and model.speed <= 0.0:
 		_open = false
@@ -181,19 +275,20 @@ func _spread(model: FlightModel) -> float:
 ## One slip for each press. The direction may come a moment after the button.
 func _slip(delta: float) -> Vector2:
 	_slip_open = maxf(_slip_open - delta, 0.0)
-	var pressed := Input.is_action_just_pressed(&"slip")
-	if device != STICK and Input.is_action_pressed(&"slip"):
+	var pressed := _pressed(&"slip")
+	if device != STICK and _strength(&"slip") > 0.0:
 		# Shift held down: every new tap of a direction key is a slip.
-		for way: StringName in [&"slip_left", &"slip_right", &"slip_up", &"slip_down"]:
-			pressed = pressed or Input.is_action_just_pressed(way)
+		for way: StringName in SLIP_WAYS:
+			pressed = pressed or _pressed(way)
 	if pressed:
 		_slip_open = Feel.num("pilot.slip_aim_time") + delta
-	if _slip_open <= 0.0:
+		# On a slow computer that time may be over before the next events come, so they are waited for.
+		_slip_frame = Engine.get_process_frames() + 1
+	if _slip_open <= 0.0 and Engine.get_process_frames() > _slip_frame:
 		return Vector2.ZERO
-	var way := Vector2(
-			Input.get_action_strength(&"slip_right") - Input.get_action_strength(&"slip_left"),
-			Input.get_action_strength(&"slip_up") - Input.get_action_strength(&"slip_down"))
+	var way := Vector2(_strength(&"slip_right") - _strength(&"slip_left"), _strength(&"slip_up") - _strength(&"slip_down"))
 	if way.length() < 0.3:
 		return Vector2.ZERO
 	_slip_open = 0.0
+	_slip_frame = -1
 	return way.normalized()

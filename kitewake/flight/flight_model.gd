@@ -65,6 +65,7 @@ var _slip_distance := Rules.num("dodge.slip_distance")
 var _slip_time := Rules.num("dodge.slip_time")
 var _slip_cost := Rules.num("dodge.slip_cost")
 var _slip_pause := Rules.num("dodge.slip_wait")
+var _slip_up_price := Feel.num("handling.slip_up_price")
 var _steer_weight := Feel.num("handling.steer_weight")
 var _pitch_limit := deg_to_rad(Feel.num("handling.pitch_limit"))
 var _pitch_soft := deg_to_rad(Feel.num("handling.pitch_limit_soft"))
@@ -207,8 +208,15 @@ func _start_slip(asked: Vector2) -> void:
 	slip_direction = (right * slip_asked.x + right.cross(heading()) * slip_asked.y).normalized()
 	slip_left = _slip_time
 	slip_wait = _slip_pause
-	speed = maxf(speed - _slip_cost, 1.0)
+	speed = after_slip(speed, slip_direction.y * _slip_distance)
 	happened.append(SLIPPED)
+
+
+## Speed left after a slip that gains so many metres of height. Height is never a present: it costs at least
+## the speed it is worth, so slipping up again and again climbs no better than climbing.
+func after_slip(at_speed: float, gained: float) -> float:
+	var worth := 2.0 * _gravity * maxf(gained, 0.0) * _slip_up_price
+	return maxf(minf(at_speed - _slip_cost, sqrt(maxf(at_speed * at_speed - worth, 0.0))), 1.0)
 
 
 ## Fast at once, then easing out: it answers on the tick of the press.

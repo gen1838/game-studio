@@ -99,36 +99,135 @@ func test_real_actions_arrive(t: Check) -> void:
 		slips["way"] = way
 	Events.kite_slipped.connect(listen)
 	await t.ticks(2)
-	_send(&"steer_up", 1.0)
+	_send_now(&"steer_up", 1.0)
 	await t.ticks(20)
 	t.ok(kite.model.pitch > 0.1, "stick up is nose up")
 	Game.progress["settings"] = {"invert_y": true}
 	await t.ticks(40)
 	t.ok(kite.model.pitch < 0.0, "inverted, the same stick is nose down")
 	Game.progress["settings"] = {}
-	_send(&"steer_up", 0.0)
+	_send_now(&"steer_up", 0.0)
 	# Pressed and released between two ticks: still one slip.
-	_send(&"slip_left", 1.0)
-	_send(&"slip", 1.0)
-	_send(&"slip", 0.0)
+	_send_now(&"slip_left", 1.0)
+	_send_now(&"slip", 1.0)
+	_send_now(&"slip", 0.0)
 	await t.ticks(100)
 	t.equal(slips["count"], 1, "one short press, one slip")
 	t.equal(slips["way"], Vector2.LEFT, "to the left")
-	_send(&"slip", 1.0)
+	_send_now(&"slip", 1.0)
 	await t.ticks(120)
 	t.equal(slips["count"], 2, "held for two seconds, still one more")
-	_send(&"slip", 0.0)
-	_send(&"slip_left", 0.0)
+	_send_now(&"slip", 0.0)
+	_send_now(&"slip_left", 0.0)
 	# The direction may come just after the button.
 	await t.ticks(5)
-	_send(&"slip", 1.0)
+	_send_now(&"slip", 1.0)
 	await t.ticks(4)
-	_send(&"slip_up", 1.0)
+	_send_now(&"slip_up", 1.0)
 	await t.ticks(4)
 	t.equal(slips["count"], 3, "button first, direction 4 ticks later")
-	_send(&"slip", 0.0)
-	_send(&"slip_up", 0.0)
+	_send_now(&"slip", 0.0)
+	await t.ticks(120)
+	# The slip button also chooses "Resume", while the stick may be anywhere.
+	Game.pause()
+	_send_now(&"slip", 1.0)
+	Game.resume()
+	await t.ticks(20)
+	t.equal(slips["count"], 3, "the button that ends the pause is no slip")
+	_send_now(&"slip", 0.0)
+	await t.ticks(2)
+	_send_now(&"slip", 1.0)
+	await t.ticks(4)
+	t.equal(slips["count"], 4, "the next press is one")
+	_send_now(&"slip", 0.0)
+	_send_now(&"slip_up", 0.0)
 	Events.kite_slipped.disconnect(listen)
+
+
+## A slow computer hands over all events of a long frame at once, then runs several ticks. A quick one has
+## frames without any tick. Either way every press counts, and counts once.
+func test_no_press_is_lost(t: Check) -> void:
+	Game.progress["settings"] = {}
+	var before := [Engine.physics_ticks_per_second, Engine.max_physics_steps_per_frame]
+	# The checks run at a fixed number of pictures a second, so these give about 8 ticks a frame, 4, and 1 in 3 frames.
+	for rate: int in [120, 60, 5]:
+		Engine.physics_ticks_per_second = rate
+		Engine.max_physics_steps_per_frame = 8
+		Game.start_flight("first_flight", 1)
+		var world := Game.world
+		var kite: Kite = world.player
+		world.put(kite, {"position": [0, 900, 0]})
+		# Somebody to shoot at, far away: without him there is no crossbow.
+		world.add_kite(&"other", Quiet.new(), {"position": [0, 900, 3000]})
+		var told := {"slip": 0, "fire": 0, "bell": 0, "start": 0, "way": Vector2.ZERO, "most": 0, "none": 0, "ticks": 0}
+		var slipped := func(_kite: Node3D, way: Vector2) -> void:
+			told["slip"] += 1
+			told["way"] = way
+		var fired := func(_kite: Node3D, _at: Vector3, _velocity: Vector3) -> void: told["fire"] += 1
+		var rang := func(_kite: Node3D, _at: Vector3) -> void: told["bell"] += 1
+		var started := func(_flight: String, _seed_value: int) -> void: told["start"] += 1
+		var tick := func() -> void: told["ticks"] += 1
+		var frame := func() -> void:
+			told["most"] = maxi(told["most"], told["ticks"])
+			told["none"] += int(told["ticks"] == 0)
+			told["ticks"] = 0
+		var links := [[Events.kite_slipped, slipped], [Events.bolt_fired, fired], [Events.bell_rung, rang], [Events.flight_started, started], [t.tree.physics_frame, tick], [t.tree.process_frame, frame]]
+		for link: Array in links:
+			link[0].connect(link[1])
+		var how := "%d ticks a second" % rate
+		await _frames(t, rate)
+		# Everything pressed and let go inside one frame.
+		for action: StringName in [&"slip", &"slip_right", &"fire", &"bell"]:
+			_send(action, 1.0)
+		for action: StringName in [&"slip", &"slip_right", &"fire", &"bell"]:
+			_send(action, 0.0)
+		await _frames(t, rate)
+		t.equal(told["slip"], 1, how + ": a short slip")
+		t.equal(told["way"], Vector2.RIGHT, how + ": and its direction")
+		t.equal(told["fire"], 1, how + ": a short click is one bolt")
+		t.equal(told["bell"], 1, how + ": a short ring")
+		t.ok(not kite.asked.fire, how + ": and the trigger is not stuck")
+		# The button in one frame, its direction in the next.
+		while kite.model.slip_wait > 0.0:
+			await t.ticks(1)
+		await t.tree.process_frame
+		_send(&"slip", 1.0)
+		await t.tree.process_frame
+		_send(&"slip_up", 1.0)
+		await _frames(t, rate)
+		t.equal(told["slip"], 2, how + ": direction one frame after the button")
+		_send(&"slip", 0.0)
+		_send(&"slip_up", 0.0)
+		await _frames(t, rate)
+		_send(&"restart", 1.0)
+		_send(&"restart", 0.0)
+		await _frames(t, rate)
+		t.equal(told["start"], 1, how + ": a short restart is one restart")
+		for link: Array in links:
+			link[0].disconnect(link[1])
+		if rate == 5:
+			t.ok(told["none"] > 0, "there were frames without a tick")
+		else:
+			t.ok(told["most"] >= rate / 30, "%s: at most %d ticks in one frame, so this proves little" % [how, told["most"]])
+	Engine.physics_ticks_per_second = before[0]
+	Engine.max_physics_steps_per_frame = before[1]
+
+
+## Does nothing, but he is a rival.
+class Quiet:
+	extends RefCounted
+
+	func think(_kite: Node3D, _delta: float) -> KiteInput:
+		return KiteInput.new()
+
+	func bolt_damage() -> float:
+		return 0.0
+
+
+## Enough frames for at least two ticks.
+func _frames(t: Check, rate: int) -> void:
+	for i in 12 if rate < 30 else 4:
+		await t.tree.process_frame
 
 
 ## The events a real mouse and a real gamepad send, all the way to the kite's path.
@@ -139,17 +238,21 @@ func test_real_mouse_and_gamepad_steer(t: Check) -> void:
 	Game.world.put(kite, {"position": [0, 900, 0]})
 	await t.ticks(2)
 	_mouse(Vector2(200.0, 0.0))
+	Input.flush_buffered_events()
 	await t.ticks(30)
 	t.ok(kite.model.yaw < -0.1 and kite.position.x > 0.2, "mouse to the right turns right")
 	_mouse(Vector2(-200.0, -150.0))
+	Input.flush_buffered_events()
 	await t.ticks(60)
 	t.near(kite.model.steer.x, 0.0, 0.02, "the same way back flies straight")
 	t.near(rad_to_deg(kite.model.pitch), 19.5, 2.0, "150 counts up: nose up 19.5 degrees, and it stays")
 	Game.world.put(kite, {"position": [0, 900, 0]})
 	_stick(JOY_AXIS_LEFT_X, -1.0)
+	Input.flush_buffered_events()
 	await t.ticks(30)
 	t.ok(kite.model.yaw > 0.4 and kite.model.steer.x < -0.95, "left stick to the left turns left at once")
 	_stick(JOY_AXIS_LEFT_X, 0.04)
+	Input.flush_buffered_events()
 	await t.ticks(30)
 	t.near(kite.model.steer.x, 0.0, 0.02, "stick let go flies straight")
 
@@ -161,9 +264,9 @@ func test_restart_is_at_once_and_clean(t: Check) -> void:
 	_mouse(Vector2(400.0, 300.0))
 	kite.lose_hull(60.0, "test")
 	await t.ticks(20)
-	_send(&"restart", 1.0)
+	_send_now(&"restart", 1.0)
 	await t.ticks(3)
-	_send(&"restart", 0.0)
+	_send_now(&"restart", 0.0)
 	var fresh: Kite = Game.world.player
 	t.ok(fresh != kite and fresh.hull == Rules.num("player_kite.hull"), "a new kite 3 ticks after the button")
 	await t.ticks(60)
@@ -182,9 +285,9 @@ func test_settings(t: Check) -> void:
 	Game.world.put(kite, {"position": [0, 900, 0]})
 	await t.ticks(2)
 	for wanted: float in [1.0, 0.0]:
-		_send(&"spread", 1.0)
+		_send_now(&"spread", 1.0)
 		await t.ticks(4)
-		_send(&"spread", 0.0)
+		_send_now(&"spread", 0.0)
 		await t.ticks(30)
 		t.equal(kite.asked.spread, wanted, "one press each")
 	Game.progress["settings"] = {}
@@ -211,6 +314,13 @@ func _fly(pilot: PlayerPilot, m: FlightModel, seconds: float, each_tick: Vector2
 		m.step(asked, _still, TICK)
 
 
+## In time for the next tick, however many ticks this computer puts into one frame.
+func _send_now(action: StringName, strength: float) -> void:
+	_send(action, strength)
+	Input.flush_buffered_events()
+
+
+## Arrives with the next frame, as real events do.
 func _send(action: StringName, strength: float) -> void:
 	var event := InputEventAction.new()
 	event.action = action

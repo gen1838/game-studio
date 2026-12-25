@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://flight/kite.gd" id="1"]
-[ext_resource type="Script" path="res://flight/kite_look.gd" id="2"]
+[ext_resource type="Script" path="res://look/kite_model.gd" id="2"]
 
 [sub_resource type="SphereShape3D" id="body"]
 radius = 1.5
@@ -16,3 +16,4 @@ shape = SubResource("body")
 
 [node name="Look" type="Node3D" parent="."]
 script = ExtResource("2")
+person = "tam"

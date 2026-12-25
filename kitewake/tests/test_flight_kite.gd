@@ -97,6 +97,12 @@ func test_rock_never_holds_a_kite(t: Check) -> void:
 		for i in kites.size():
 			var kite := kites[i]
 			trail[i].append(kite.position)
+			if not kite.is_physics_processing():
+				# Lost below the cloud sea and put away, far from any rock.
+				if first.is_empty() and kite.position.y > world.sea_level - 50.0:
+					first = "%s was put away at %s" % [kite.name, kite.position]
+					stuck += 1
+				continue
 			ask.transform = Transform3D(Basis.IDENTITY, kite.position)
 			if not space.intersect_shape(ask, 1).is_empty():
 				inside += 1
@@ -185,6 +191,44 @@ func test_deck(t: Check) -> void:
 	var close := deck - way * 24.0 + Vector3.UP * 2.0
 	Game.world.put(kite, {"position": [close.x, close.y, close.z], "yaw": yaw + 180.0, "pitch": -12.0, "speed": 21.0})
 	kite.model.speed = 21.0
+	Events.landed.disconnect(listen)
+
+
+## land.forgive_height: slow, wings open, and a little too low or too high is a landing. Too fast or far
+## too low is not, and nobody is pulled down who only flies past.
+func test_near_enough_is_down(t: Check) -> void:
+	var pilot := Still.new()
+	var kite := Pilots.start(pilot)
+	var told := {"landed": 0}
+	var listen := func(_kite: Node3D, _speed: float) -> void: told["landed"] += 1
+	Events.landed.connect(listen)
+	var deck: Vector3 = Game.world.sky.get(&"deck")
+	var way: Vector3 = Game.world.sky.get(&"deck_way")
+	var yaw := rad_to_deg(atan2(-way.x, way.z))
+	# Still air, so that the height is what the case says.
+	var before := Air.source
+	Air.source = null
+	var edge := Rules.num("flight.deck_length") * 0.5
+	# Height of the kite's lowest point over the deck 25 m before its edge, wings, landing wanted.
+	for case: Array in [[-1.8, 1.0, true], [-0.5, 1.0, true], [1.5, 1.0, true], [-4.5, 1.0, false], [1.0, 0.0, false]]:
+		told["landed"] = 0
+		pilot.asked.spread = case[1]
+		var over: float = case[0]
+		var from := deck + way * (edge + 25.0) + Vector3.UP * (over + Kite.RADIUS)
+		Game.world.put(kite, {"position": [from.x, from.y, from.z], "yaw": yaw, "speed": 19.0})
+		var steepest := 0.0
+		var last := kite.position.y
+		for i in 60 * 4:
+			await t.ticks(1)
+			steepest = maxf(steepest, absf(kite.position.y - last))
+			last = kite.position.y
+			if told["landed"] > 0:
+				break
+		t.equal(told["landed"] > 0, case[2], "%.1f m over the deck, wings %.0f, lands (hull %.0f, height %.1f)" % [case[0], case[1], kite.hull, kite.position.y - deck.y - Kite.RADIUS])
+		if case[2]:
+			t.equal(kite.hull, 100.0, "at no price")
+			t.ok(steepest < 0.4, "without a jump: %.2f m in one tick at most" % steepest)
+	Air.source = before
 	Events.landed.disconnect(listen)
 
 

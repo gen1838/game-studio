@@ -1,9 +1,9 @@
-// Throwaway duel simulation for Kitewake's first rival. Reads the designer's numbers.json.
+// The first duel simulation, kept as evidence for project/npc/kitewake.md. Stands alone: its numbers are in
+// old-numbers.json. The living version flies the real flight model: kitewake/tests/pilots_duel.gd.
 // Differs from the designer's check: late reactions, bank lag, wandering aim, bolts leave along the nose,
 // real stalls, a rival who must obey the same air, and whole fights instead of one prepared attack.
 import fs from 'node:fs';
-const root = '/home/user/game-studio/project/';
-const J = JSON.parse(fs.readFileSync(root + 'kitewake/design/numbers.json', 'utf8'));
+const J = JSON.parse(fs.readFileSync(new URL('old-numbers.json', import.meta.url), 'utf8'));
 const F = J.flight, A = J.player_arms, D = J.dodge, R = J.first_rival, val = o => o.value;
 export const BASE = {
   dt: 1 / 60, g: val(F.gravity_along_path), level: val(F.level_speed), k: val(F.drag), pull: val(F.steady_pull),
@@ -26,8 +26,8 @@ export const BASE = {
   wind0: 20, windPer: 14, fast: 0, faceTime: 3, openBrake: 1, openTo: 26, jAbove: 15, flatTurn: 1, jink: 0, joust: 0, jMin: 180, jMax: 220, jNose: 40, jFar: 280, tailWait: 8, viewClock: 0, openMax: 9, wide: 0,
   above: 45, back: 200, room: 300,
 };
-// The proposed rival, read from the file that will be handed to the programmer.
-const K = JSON.parse(fs.readFileSync(root + 'npc/kitewake-first-rival.json', 'utf8')), C = K.changes_asked, W = K.new, FA = W.front_attack;
+// The rival as proposed.
+const C = J.changes_asked, W = J.new, FA = W.front_attack;
 export const NEW = { side: C.attack_side.to, climb: C.climb_out_angle.to, freeze: 1, fast: 1, help: W.extra_pull.value, bank: W.bank_time.value, viewClock: 1, openMax: W.opening_max.value,
   back: W.behind_point.back, above: W.behind_point.above - 40, joust: 1, jMin: FA.distance_min, jMax: FA.distance_max, jFar: FA.draw_off_to, jNose: FA.nose_angle_max, jAbove: FA.above,
   faceTime: W.chased_for.value, tailWait: W.tail_wait.value, jink: W.jink.angle };
