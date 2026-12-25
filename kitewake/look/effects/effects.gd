@@ -13,7 +13,7 @@ var streaks := StreaksLook.new()
 var speed_lines := SpeedLines.new()
 var bells := BellGlow.new()
 var cloud_light := CloudLight.new()
-var seeds := AirDrift.round_view(true)
+var seeds := SeedsLook.round_view()
 var leaves := AirDrift.round_view(false)
 
 ## Full hull of each kite: the most ever seen.
@@ -59,7 +59,9 @@ func _ready() -> void:
 
 
 func _read_settings() -> void:
-	SteamLook.be_calm(Options.on("reduce_motion"))
+	var calm: bool = Options.on("reduce_motion")
+	SteamLook.be_calm(calm)
+	SeedsLook.be_calm(calm)
 
 
 func clear() -> void:
@@ -79,7 +81,7 @@ func _process(delta: float) -> void:
 	bells.follow(at, air.cloud, delta)
 	var world := _world()
 	cloud_light.follow(at, air.cloud, world.get(&"sea_level") if world != null else -100000.0, delta)
-	seeds.follow(at, maxf(air.lift - 0.5, 0.0), delta)
+	seeds.follow(maxf(air.lift - 0.5, 0.0), delta)
 	leaves.follow(at, minf(air.lift + 0.5, 0.0), delta)
 	var player := _player()
 	speed_lines.follow(at, player.get(&"velocity") if player != null else Vector3.ZERO, delta)

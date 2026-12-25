@@ -1,0 +1,57 @@
+// One stroke of a wake: pointed at both ends, with swells that run slowly back along it. Pale, or gold for whoever rides it.
+shader_type spatial;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_always, shadows_disabled, fog_disabled;
+#include "res://sky/shaders/world.gdshaderinc"
+#include "res://look/anime.gdshaderinc"
+#include "res://look/anime_move.gdshaderinc"
+
+uniform float calm = 0.0; // 1: "Less motion"
+
+const vec3 PALE = vec3(0.97, 0.98, 1.0);
+const vec3 GOLD = vec3(1.0, 0.80, 0.28);        // as the rising seeds
+const vec3 PALE_INK = vec3(0.16, 0.26, 0.44);
+const vec3 GOLD_INK = vec3(0.33, 0.17, 0.06);
+
+varying vec3 wp;
+varying float behind;     // metres from its front end
+varying float side;
+varying float long_;
+varying float wide;       // metres, half
+varying float pixel;      // metres
+varying float gold;
+
+void vertex() {
+	behind = UV.x;
+	long_ = UV2.x;
+	gold = COLOR.r;
+	vec3 p = VERTEX;
+	// It waves a little, more the older the air is.
+	p.y += sin(behind * 0.32 - kw_time * 2.2) * 0.35 * smoothstep(4.0, 30.0, behind) * (1.0 - calm);
+	vec3 to = CAMERA_POSITION_WORLD - p;
+	float far = max(length(to), 0.1);
+	pixel = far * 2.0 / (VIEWPORT_SIZE.y * abs(PROJECTION_MATRIX[1][1]));
+	wide = max(mix(0.13, 0.19, gold), mix(2.9, 3.2, gold) * pixel * VIEWPORT_SIZE.y / 1080.0);
+	wide *= COLOR.g * smoothstep(3.0, 9.0, far); // none slaps against the lens
+	vec3 across = normalize(cross(NORMAL, to) + vec3(1e-5));
+	side = UV.y * (wide + pixel) / max(wide, 0.001);
+	wp = p + across * UV.y * (wide + pixel);
+	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(wp, 1.0));
+}
+
+void fragment() {
+	if (wide < 0.01) {
+		discard;
+	}
+	float t = behind / max(long_, 0.1);
+	float swell = 0.5 + 0.5 * cos((behind - kw_time * 7.0 * (1.0 - calm)) * 0.42);
+	float broad = smoothstep(0.0, 0.10, t) * (1.0 - smoothstep(0.45, 1.0, t)) * mix(0.55, 1.0, swell);
+	float inside = (broad - abs(side)) * wide / pixel;
+	if (inside < -0.45) {
+		discard;
+	}
+	float ink = min(1.5 * VIEWPORT_SIZE.y / 1080.0, broad * wide / pixel * 0.42);
+	vec3 body = mix(mix(PALE, GOLD, gold), mix(PALE_INK, GOLD_INK, gold), 1.0 - smoothstep(ink - 0.5, ink + 0.5, inside));
+	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
+	ALBEDO = mix(an_screen(body * mix(vec3(1.0), an_day(), 0.35), AN_WHITE), h.rgb, h.a * 0.5);
+	ALPHA = clamp(inside + 0.5, 0.0, 1.0);
+}

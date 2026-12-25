@@ -4,13 +4,13 @@ By `effects`, 2026-12-25. Read from the code; one picture seen. **Look:** *no* =
 
 | Effect | Tells the player | Trigger owned by | Look |
 |---|---|---|---|
-| Rising seeds, column | Warm air lifts you here | environment, `air_signs.gd` | no: paper strips |
-| Seeds round the camera | You are in lift | effects, `Air.sample` | no: another seed |
+| Rising seeds, column | Warm air lifts you here | environment, `air_signs.gd` | **yes, waits for one line in `sky.gd`** |
+| Seeds round the camera | You are in lift | effects, `Air.sample` | **yes** |
 | Seeds, dust, streaks, practice | The same | gameplay, `motes.gd` | no: a third seed |
 | Falling leaves | Air sinks here | environment | no |
 | Leaves round the camera | You are sinking | effects | near |
 | Steam | Somebody is home | environment, `vents` | **yes, second version** |
-| Wake lines | Ride here for speed | gameplay, `wake_marks.gd` | no: plain bands |
+| Wake lines | Ride here for speed | gameplay, `wake_marks.gd` | **yes, waits for one line in `kite.gd`** |
 | Speed lines | You are fast, over 42 m/s | effects | near |
 | Slip strokes | He jumped sideways | `kite_slipped` | near |
 | Bolts | Danger; red his, gold yours | `bolt_fired` | near |
@@ -21,7 +21,7 @@ By `effects`, 2026-12-25. Read from the code; one picture seen. **Look:** *no* =
 
 **One meaning, three looks:** sky, camera box and practice each draw their own seed. One should serve all.
 
-**Never called:** `AirDrift.column`. It goes with the new seeds.
+**Never called:** `AirDrift.column`; only the art viewer shows it.
 
 **No effect answers:** `kite_fell`, `landed`, `took_off`, `cloud_entered`, `kite_opened`, `line_thrown`, `line_caught`, `gate_passed`.
 
@@ -32,8 +32,8 @@ By `effects`, 2026-12-25. Read from the code; one picture seen. **Look:** *no* =
 ## Ranked
 
 1. **Steam.** Hid houses. Done, see `steam.md`.
-2. **Rising seeds.** The rule players need most.
-3. **Wake lines.** The only sign of a rule from flight 7 on.
+2. **Rising seeds.** Drawn, see `seeds.md`. The rule players need most.
+3. **Wake lines.** Drawn, see `wake-lines.md`. The only sign of a rule from flight 7 on.
 4. **Speed lines,** less-motion version first.
 5. **Line thrown and caught.**
 6. **Kite falls, rival opens.** They decide a fight.
