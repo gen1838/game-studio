@@ -16,3 +16,9 @@ The older portraits and kites from before these pictures are stand-ins until the
 - `tam-turnaround-gemini.png`: front, side and back at one scale. For the scarf's length, `tam-final-gemini.png` wins.
 - `house-back-gemini.png`: the back, which the approved picture never showed. Its back door and windows are new. On 2026-12-25 the owner asked for everything along its back wall: woodpile, both rope coils and barrel. The woodpile is mending wood for decks and wings, not firewood, so it fits the scarce wood in `project/environment/kitewake/logic.md`.
 - `house-side-gemini.png`: the staircase wall, flat. Its balcony is longer than approved; `house-final-gemini.png` wins.
+
+## Approved by the owner on 2026-12-25, 13:08 UTC, in the picture session on their PC
+
+- **Tam's kite:** `kite-tam-1-gemini.png` ("Kite 1", chosen over a second one). She hangs below the wing.
+- **Seven people:** `barnaby-`, `vesna-`, `pasco-`, `jory-`, `fergus-`, `maud-` and `ilka-gemini.png` ("Approve all seven"). The owner was told how three differ from the studio's text and could have had them fixed, so **the pictures win over the text**: Pasco's veil hangs down, Fergus wears his hood up, Maud's rope has no row of small knots. The small bells on Pasco's and Jory's belts stay.
+- For Tam's body and scarf length, `tam-turnaround-gemini.png` and `tam-final-gemini.png` still win over the kite picture.
