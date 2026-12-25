@@ -1,0 +1,277 @@
+class_name FlightModel
+extends RefCounted
+## How a kite flies. Pure rules: no scene, no input device, no clock, no chance.
+## `step(input, air, delta)` moves it on by one tick. Every pilot flies this same model.
+##
+## Height is the only money: along its path the kite feels the wind's steady pull, drag, gravity,
+## the price of turning and the brake of spread wings. Nothing else adds speed.
+##
+## Order inside a tick: timers, slip, steering, stall, turn, speed, move.
+
+const STALLED := &"stalled"
+const RECOVERED := &"recovered"
+const SLIPPED := &"slipped"
+const SLIP_REFUSED := &"slip_refused"
+const TOOK_OFF := &"took_off"
+
+## World position in metres and velocity in m/s, air and wind included.
+var position := Vector3.ZERO
+var velocity := Vector3.ZERO
+## Nose along -Z, banked.
+var basis := Basis.IDENTITY
+## Speed through the air in m/s.
+var speed := 0.0
+var stalled := false
+var landed := false
+
+## Radians. Yaw 0 looks along -Z and grows to the left, as in Node3D.rotation.
+var yaw := 0.0
+var pitch := 0.0
+var bank := 0.0
+## The stick as the wings feel it, a moment behind the hand.
+var steer := Vector2.ZERO
+## 0 to 1, for looks and sound.
+var spread := 0.0
+## Radians a second, positive to the left. For the camera.
+var yaw_rate := 0.0
+
+## Seconds.
+var slip_left := 0.0
+var slip_wait := 0.0
+## World direction of the slip under way, and what the player asked for.
+var slip_direction := Vector3.ZERO
+var slip_asked := Vector2.ZERO
+var daze_left := 0.0
+var rest_time := 0.0
+
+## What happened in the last step, in order. Kite turns these into Events.
+var happened: Array[StringName] = []
+
+var _push := Vector3.ZERO
+
+# Numbers, read once. A new model reads them again.
+var _pull := Rules.num("flight.steady_pull")
+var _drag := Rules.num("flight.drag")
+var _gravity := Rules.num("flight.gravity_along_path")
+var _best_speed := Rules.num("flight.best_turn_speed")
+var _best_rate := deg_to_rad(Rules.num("flight.best_turn_rate"))
+var _stall_rate := deg_to_rad(Rules.num("flight.turn_rate_at_stall"))
+var _turn_cost := Rules.num("flight.full_turn_cost")
+var _stall_speed := Rules.num("flight.stall_speed")
+var _recovery_speed := Rules.num("flight.stall_recovery_speed")
+var _brake := Rules.num("flight.spread_brake")
+var _landing_speed := Rules.num("flight.landing_speed_max")
+var _slip_distance := Rules.num("dodge.slip_distance")
+var _slip_time := Rules.num("dodge.slip_time")
+var _slip_cost := Rules.num("dodge.slip_cost")
+var _slip_pause := Rules.num("dodge.slip_wait")
+var _steer_weight := Feel.num("handling.steer_weight")
+var _pitch_limit := deg_to_rad(Feel.num("handling.pitch_limit"))
+var _pitch_soft := deg_to_rad(Feel.num("handling.pitch_limit_soft"))
+var _bank_limit := deg_to_rad(Feel.num("handling.bank_limit"))
+var _stall_nose := deg_to_rad(Feel.num("handling.stall_nose"))
+var _stall_drop := deg_to_rad(Feel.num("handling.stall_drop_rate"))
+var _float_speed := Feel.num("handling.float_speed")
+var _landing_sink := Feel.num("handling.landing_sink_max")
+var _launch_speed := Feel.num("handling.launch_speed")
+var _launch_pitch := deg_to_rad(Feel.num("handling.launch_pitch"))
+var _push_time := Feel.num("rock.push_time")
+
+
+## A fresh kite in the air. Restart by making a new one, never by resetting an old one.
+func _init(at := Vector3.ZERO, new_yaw := 0.0, new_pitch := 0.0, new_speed := -1.0) -> void:
+	position = at
+	yaw = new_yaw
+	pitch = clampf(new_pitch, -_pitch_limit, _pitch_limit)
+	speed = Rules.num("flight.level_speed") if new_speed < 0.0 else new_speed
+	velocity = heading() * speed
+	basis = Basis.from_euler(Vector3(pitch, yaw, 0.0))
+
+
+## Direction of flight through the air.
+func heading() -> Vector3:
+	return Vector3(-sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch))
+
+
+## Fastest turn at a speed, in radians a second: helpless when slow, best at 30 m/s, wide when fast.
+func turn_rate(at_speed: float) -> float:
+	if at_speed >= _best_speed:
+		return _best_rate * _best_speed / at_speed
+	var share := clampf((at_speed - _stall_speed) / (_best_speed - _stall_speed), 0.0, 1.0)
+	return lerpf(_stall_rate, _best_rate, share)
+
+
+func slipping() -> bool:
+	return slip_left > 0.0
+
+
+func step(input: KiteInput, air: Air, delta: float) -> void:
+	happened.clear()
+	slip_wait = maxf(slip_wait - delta, 0.0)
+	daze_left = maxf(daze_left - delta, 0.0)
+	spread = input.spread
+	if landed:
+		_roll_out(input, delta)
+		return
+
+	if input.slip != Vector2.ZERO:
+		_start_slip(input.slip)
+	var asked := input.steer * (0.3 if daze_left > 0.0 else 1.0)
+	steer += (asked - steer) * (1.0 - exp(-delta / _steer_weight))
+	_check_stall()
+
+	var used := _turn(delta)
+	var before := speed
+	speed = maxf(speed + _acceleration(used) * delta, 1.0)
+
+	velocity = heading() * (before + speed) * 0.5 + Vector3.UP * air.lift + air.wind + _push
+	_push *= exp(-delta / _push_time)
+	position += velocity * delta + _slip_step(delta)
+	bank = steer.x * _bank_limit
+	basis = Basis.from_euler(Vector3(pitch, yaw, -bank))
+
+
+## True when touching a deck now is a landing and not a bounce.
+func can_land() -> bool:
+	return speed <= _landing_speed and -velocity.y <= _landing_sink
+
+
+func touch_down() -> void:
+	landed = true
+	stalled = false
+	rest_time = 0.0
+	pitch = 0.0
+	bank = 0.0
+	yaw_rate = 0.0
+	steer = Vector2.ZERO
+	slip_left = 0.0
+	_push = Vector3.ZERO
+	velocity = heading() * speed
+	basis = Basis.from_euler(Vector3(0.0, yaw, 0.0))
+
+
+## The deck ended under the kite.
+func leave_deck() -> void:
+	landed = false
+	happened.append(TOOK_OFF)
+
+
+## Too fast for the deck: it throws the kite up again, slower.
+func skip_off(normal: Vector3) -> void:
+	speed = maxf(speed * 0.88, _recovery_speed)
+	pitch = _launch_pitch
+	stalled = false
+	steer = Vector2.ZERO
+	_push = normal * 3.0
+
+
+## Rock. Throws the kite along the wall and away from it, never back where it came from and never
+## slower than it can fly. Returns how square the hit was, 0 to 1.
+func hit_rock(normal: Vector3) -> float:
+	var forward := heading()
+	var square := clampf(-forward.dot(normal), 0.0, 1.0)
+	var along := forward - normal * forward.dot(normal)
+	along.y *= 0.5
+	if along.length() < 0.25:
+		# Straight into the wall: leave to the side you were leaning to.
+		var right := Vector3(cos(yaw), 0.0, -sin(yaw))
+		var side := normal.cross(Vector3.UP)
+		if side.length() < 0.1:
+			side = right
+		var lean := side.dot(right) * (1.0 if steer.x >= 0.0 else -1.0)
+		along = side * (1.0 if lean >= 0.0 else -1.0)
+	var away := (along.normalized() * 0.8 + normal * 0.6).normalized()
+	yaw = atan2(-away.x, -away.z)
+	pitch = clampf(asin(clampf(away.y, -1.0, 1.0)), deg_to_rad(-30.0), deg_to_rad(30.0))
+	if normal.y > 0.5:
+		pitch = maxf(pitch, _launch_pitch)
+	elif normal.y < -0.5:
+		pitch = minf(pitch, -_launch_pitch)
+	var lost := Feel.num("rock.speed_lost") * lerpf(0.25, 1.0, square)
+	speed = maxf(speed * (1.0 - lost), Feel.num("rock.leave_speed"))
+	stalled = false
+	steer = Vector2.ZERO
+	slip_left = 0.0
+	daze_left = Feel.num("rock.daze")
+	_push = normal * Feel.num("rock.push")
+	velocity = heading() * speed + _push
+	return square
+
+
+func _start_slip(asked: Vector2) -> void:
+	if slip_wait > 0.0 or stalled:
+		happened.append(SLIP_REFUSED)
+		return
+	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
+	slip_asked = asked.normalized()
+	slip_direction = (right * slip_asked.x + right.cross(heading()) * slip_asked.y).normalized()
+	slip_left = _slip_time
+	slip_wait = _slip_pause
+	speed = maxf(speed - _slip_cost, 1.0)
+	happened.append(SLIPPED)
+
+
+## Fast at once, then easing out: it answers on the tick of the press.
+func _slip_step(delta: float) -> Vector3:
+	if slip_left <= 0.0:
+		return Vector3.ZERO
+	var before := slip_left / _slip_time
+	slip_left = maxf(slip_left - delta, 0.0)
+	if slip_left < 0.0001:
+		slip_left = 0.0
+	var after := slip_left / _slip_time
+	return slip_direction * _slip_distance * (before * before - after * after)
+
+
+func _check_stall() -> void:
+	if not stalled and speed <= _stall_speed:
+		stalled = true
+		happened.append(STALLED)
+	elif stalled and speed >= _recovery_speed:
+		stalled = false
+		happened.append(RECOVERED)
+
+
+## Turns the path. Returns the part of the stick that did work, which is what costs speed.
+func _turn(delta: float) -> Vector2:
+	# In a steep climb or dive a big turn on the compass is only a small turn of the path.
+	var narrow := maxf(cos(pitch), 0.3)
+	if stalled:
+		steer.y = 0.0
+		pitch = move_toward(pitch, -_stall_nose, _stall_drop * delta)
+		yaw_rate = -steer.x * _stall_rate / narrow
+		yaw = wrapf(yaw + yaw_rate * delta, -PI, PI)
+		return Vector2.ZERO
+	var rate := turn_rate(speed)
+	var used := steer
+	var room := _pitch_limit - pitch * signf(steer.y)
+	used.y *= clampf(room / _pitch_soft, 0.0, 1.0)
+	pitch = clampf(pitch + used.y * rate * delta, -_pitch_limit, _pitch_limit)
+	yaw_rate = -used.x * rate / narrow
+	yaw = wrapf(yaw + yaw_rate * delta, -PI, PI)
+	return used
+
+
+func _acceleration(used: Vector2) -> float:
+	var braking := clampf((speed - _float_speed) / (_landing_speed - _float_speed), 0.0, 1.0)
+	return _pull - _drag * speed * speed - _gravity * sin(pitch) \
+			- _turn_cost * used.length_squared() - _brake * spread * braking
+
+
+## On a deck the wings hold themselves spread. Nose up, wings in, lets the wind catch them again.
+func _roll_out(input: KiteInput, delta: float) -> void:
+	var before := speed
+	speed = move_toward(speed, 0.0, _brake * delta)
+	# Also while standing, so that you can turn away from what is in front before you leave.
+	yaw_rate = -input.steer.x * _stall_rate
+	yaw = wrapf(yaw + yaw_rate * delta, -PI, PI)
+	velocity = heading() * (before + speed) * 0.5
+	position += velocity * delta
+	basis = Basis.from_euler(Vector3(0.0, yaw, 0.0))
+	if speed > 0.0:
+		return
+	rest_time += delta
+	if rest_time > 0.3 and input.steer.y > 0.5 and input.spread < 0.5:
+		speed = _launch_speed
+		pitch = _launch_pitch
+		leave_deck()

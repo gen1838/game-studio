@@ -72,7 +72,7 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 
 - **Wake.** Beside a wingtip, up to 40 m behind, you fly 38 instead of 34. Directly behind, your aim shakes.
 - **Bell.** Heard to 400 m. The answer is as slow as real sound, so waiting tells distance. *Visible equal, always on:* the cloud glows where the answer comes from, tighter when nearer. A false bell flickers twice.
-- **Rising cloud.** 40 m higher before flights 8, 15 and 23, never during a flight. Flying room shrinks from 300 m to 180.
+- **Rising cloud.** 40 m higher before flights 8, 15 and 24, never during a flight. Flying room shrinks from 300 m to 180.
 - **Followers.** Up to twelve, flying the path you flew. Fly straight and level and they drop off in 11 s; climb gently or weave and they stay.
 
 ### Settled for particular flights
@@ -88,17 +88,17 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 
 ## 3. Structure and length
 
-**Twenty-eight flights, about 5.5 hours.** Details: `project/levels/kitewake.md`.
+**Twenty-eight flights, about 3.3 hours as planned: below the owner's 5.** The estimate and three ways to add story: `project/kitewake/length.md`. Flights: `project/levels/kitewake.md`.
 
 | Flights | Places | New | Minutes |
 |---|---|---|---|
-| 1–7 | Doorstep, Shrug, Ladle | Warm air, slip, bell, sun, wake | 78 |
-| 8–14 | Halfloaf, Sunday | Line, false bells, watchers, two rivals | 83 |
-| 15–22 | Mind the Goat, Ladle | Sinking air, long shots, sharing a load | 97 |
-| 23–28 | Doorstep to Long Breath | Searching, leading, the shrinking sky | 72 |
-| **Total** | | | **330** |
+| 1–7 | Doorstep, Shrug, Ladle | Warm air, slip, bell, sun, wake | 45 |
+| 8–14 | Halfloaf, Sunday | Line, false bells, watchers, two rivals | 50 |
+| 15–22 | Mind the Goat, Ladle | Sinking air, long shots, sharing a load | 60 |
+| 23–28 | Doorstep to Long Breath | Searching, leading, the shrinking sky | 45 |
+| **Total** | | | **about 200** |
 
-That is 190 minutes flying plus a guessed 5 a flight for retries and harbour. The 13 flights built first give 2.5 hours, below the owner's floor.
+An average player, guessed: 130 flying, 33 reading, 35 retries. The 13 flights built first give about 1.5 hours.
 
 **Other games,** from search summaries only, as I could open no web page: [The Falconeer](https://www.gog.com/en/game/the_falconeer) takes 9.5 hours, and [reviewers](https://www.gamesradar.com/uk/the-falconeer-review/) disliked its repeated missions. Steam refunds games played [under two hours](https://store.steampowered.com/steam_refunds).
 

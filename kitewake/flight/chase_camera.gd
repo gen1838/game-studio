@@ -1,0 +1,99 @@
+class_name ChaseCamera
+extends Camera3D
+## Follows a kite. World sets `target`, runs this after the kites and makes it current.
+##
+## - Up stays up: the view never rolls more than a hint, and takes only part of the kite's climb or dive,
+##   so the horizon stays in the picture.
+## - It looks into a turn: it aims where the nose will be in a moment, not where it was.
+## - Speed shows in distance and width of view, both moderate.
+## - Rock: the way from kite to camera is swept. In at once, out slowly.
+## - Setting "reduce_motion" (ui/options.gd): no roll, no change of width or distance, no
+##   looking ahead.
+##
+## It moves in the physics tick, right after the kite; the engine draws both between two ticks.
+
+const LAND := 1
+## A jump longer than this is a new place, not flight.
+const JUMP := 30.0
+
+var target: Node3D = null
+
+var _yaw := 0.0
+var _pitch := 0.0
+var _roll := 0.0
+var _speed := 0.0
+var _anchor := Vector3.INF
+var _reach := 0.0
+var _probe := SphereShape3D.new()
+
+var _slow := Rules.num("flight.stall_speed")
+var _look_ahead := Feel.num("camera.look_ahead")
+var _turn_time := Feel.num("camera.turn_time")
+
+
+func _ready() -> void:
+	near = 0.25
+	far = 5000.0
+	_probe.radius = Feel.num("camera.rock_radius")
+	if is_instance_valid(target):
+		_follow(0.0)
+
+
+func _physics_process(delta: float) -> void:
+	if is_instance_valid(target):
+		_follow(delta)
+
+
+func _follow(delta: float) -> void:
+	var model: FlightModel = target.get(&"model")
+	var calm: bool = Options.on("reduce_motion")
+	var at := target.global_position
+	var fresh := delta <= 0.0 or not _anchor.is_finite() or _anchor.distance_to(at) > JUMP
+	if fresh:
+		_yaw = model.yaw
+		_pitch = model.pitch * Feel.num("camera.pitch_share")
+		_roll = 0.0
+		_speed = model.speed
+		_anchor = at
+
+	# The view may lead or trail the nose by this much at most, also after a bounce off rock.
+	var ahead := 0.0 if calm else clampf(model.yaw_rate * _look_ahead, -0.5, 0.5)
+	var step := angle_difference(_yaw, model.yaw + ahead) * _share(delta, _turn_time)
+	_yaw = wrapf(_yaw + clampf(step, -4.0 * delta, 4.0 * delta), -PI, PI)
+	_pitch = lerpf(_pitch, model.pitch * Feel.num("camera.pitch_share"), _share(delta, 0.2))
+	_roll = lerpf(_roll, 0.0 if calm else -model.bank * Feel.num("camera.roll_share"), _share(delta, 0.22))
+	_speed = lerpf(_speed, model.speed, _share(delta, Feel.num("camera.speed_time")))
+
+	# Follows flight exactly and a sideways jump a little late.
+	_anchor += model.velocity * delta
+	_anchor = _anchor.lerp(at, _share(delta, Feel.num("camera.slip_time")))
+	var quick := 0.35 if calm else clampf(inverse_lerp(_slow, 55.0, _speed), 0.0, 1.0)
+	fov = lerpf(Feel.num("camera.fov_slow"), Feel.num("camera.fov_fast"), quick)
+	var view := Basis.from_euler(Vector3(_pitch, _yaw, _roll))
+	# Never so late that the kite leaves the picture, which is less high than wide and small near rock.
+	var late := view.inverse() * (_anchor - at)
+	var most := Vector3(1.0, 0.35, 0.35) * Feel.num("camera.slip_most") * _reach
+	_anchor = at + view * late.clamp(-most, most)
+	var arm := view.z * lerpf(Feel.num("camera.distance_slow"), Feel.num("camera.distance_fast"), quick)
+	arm += Vector3.UP * Feel.num("camera.height")
+
+	var free := _free_way(arm)
+	_reach = free if fresh else minf(free, lerpf(_reach, 1.0, _share(delta, Feel.num("camera.rock_return"))))
+	global_transform = Transform3D(view, _anchor + arm * _reach)
+	if fresh:
+		reset_physics_interpolation()
+
+
+## How much of a gap closes in this tick when it takes `time` seconds to close two thirds.
+static func _share(delta: float, time: float) -> float:
+	return 1.0 - exp(-delta / maxf(time, 0.0001))
+
+
+## Share of the arm that is free of rock, from 0 to 1.
+func _free_way(arm: Vector3) -> float:
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.shape = _probe
+	ask.transform = Transform3D(Basis.IDENTITY, _anchor)
+	ask.motion = arm
+	ask.collision_mask = LAND
+	return get_world_3d().direct_space_state.cast_motion(ask)[0]

@@ -267,9 +267,9 @@
     "bell_sound_speed": { "value": 340, "unit": "m/s", "try": [250, 340], "from": "flight 5", "reason": "Real sound. An answer comes back after 2.4 s from 400 m, 0.6 s from 100 m" },
     "bell_wait": { "value": 2, "unit": "s between rings", "try": [1, 3], "from": "flight 5", "reason": "Guess. Stops constant ringing" },
     "cloud_rise": { "value": 40, "unit": "m, three times", "try": [20, 50], "from": "flight 8", "reason": "Never during a flight" },
-    "cloud_rise_before": { "value": [8, 15, 23], "unit": "flights", "try": "keep", "from": "flight 8", "reason": "The story: the last rise comes overnight before Jory's fall. Levels has it one flight later" },
+    "cloud_rise_before": { "value": [8, 15, 24], "unit": "flights", "try": "keep", "from": "flight 8", "reason": "Decided: the last rise comes in the night after Jory's fall, flight 23. Story and levels agree" },
     "flying_room_start": { "value": 300, "unit": "m from cloud sea to the top of warm air", "try": [250, 400], "from": "step 1", "reason": "Three 100 m dives" },
-    "flying_room_end": { "value": 180, "unit": "m", "try": [175, 250], "from": "flight 23", "reason": "300 - 3 x 40. Still holds a 100 m dive and a careless 75 m turn" },
+    "flying_room_end": { "value": 180, "unit": "m", "try": [175, 250], "from": "flight 24", "reason": "300 - 3 x 40. Still holds a 100 m dive and a careless 75 m turn" },
     "cloud_sea_lost_depth": { "value": 60, "unit": "m below the top of the cloud sea", "try": [40, 100], "from": "step 1", "reason": "Only the bottom of the world. The cloud sea is for dipping into; people get lost in white cloud, group cloud" },
     "followers_max": { "value": 12, "unit": "kites", "try": [6, 12], "from": "flight 27", "reason": "The story's number. Six if it is slow or dull. Test three first" },
     "follower_speed_alone": { "value": 26, "unit": "m/s", "try": [24, 30], "from": "flight 7", "reason": "Guess. Slower than you. Also Barnaby with his torn wing, and Maud's" },
@@ -280,9 +280,11 @@
   },
   "length": {
     "main_flights": { "value": 28, "unit": "flights", "try": [23, 28], "from": "plan", "reason": "project/levels/kitewake.md" },
-    "flying_minutes": { "value": 190, "unit": "minutes", "try": [160, 250], "from": "plan", "reason": "Sum of the 28. Unmeasured" },
-    "extra_minutes": { "value": 5, "unit": "minutes for each flight, retries and harbour", "try": [3, 8], "from": "plan", "reason": "Guess" },
-    "main_total": { "value": 330, "unit": "minutes (5.5 hours)", "try": [300, 420], "from": "plan", "reason": "190 + 28 x 5. The owner asked for 5 to 7 hours" },
-    "fallback_total": { "value": 150, "unit": "minutes (2.5 hours)", "try": [140, 170], "from": "plan", "reason": "The 13 flights built first. Below the owner's floor, so only the owner may choose it" }
+    "flying_minutes": { "value": 130, "unit": "minutes, average player, wandering included", "try": [100, 190], "from": "plan", "reason": "Guess: twice the simulated pilots' time in flights 1 and 2, applied to all 28. The levels table says 190. See project/kitewake/length.md" },
+    "reading_minutes": { "value": 33, "unit": "minutes in harbours", "try": [25, 45], "from": "plan", "reason": "The finished text" },
+    "retry_minutes": { "value": 35, "unit": "minutes", "try": [15, 70], "from": "plan", "reason": "Guess: lost fights 20, falls and missed landings 15" },
+    "main_total": { "value": 198, "unit": "minutes (3.3 hours)", "try": [148, 293], "from": "plan", "reason": "130 + 33 + 35. The owner asked for 5 to 7 hours" },
+    "added_total": { "value": 300, "unit": "minutes (5 hours)", "try": [220, 400], "from": "plan", "reason": "Only with all three additions in length.md: 60 + 30 + 12. Not approved" },
+    "fallback_total": { "value": 90, "unit": "minutes (1.5 hours)", "try": [70, 135], "from": "plan", "reason": "The 13 flights built first, 85 of the table's 190 minutes. Far below the owner's floor, so only the owner may choose it" }
   }
 }

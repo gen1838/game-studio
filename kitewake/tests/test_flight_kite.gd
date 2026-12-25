@@ -1,0 +1,230 @@
+extends RefCounted
+## The kite and its camera against real islands: rock never holds it, nothing passes through, up stays up.
+
+const Pilots := preload("res://tests/flight_pilots.gd")
+const LAND := 1
+
+
+## Always turns towards one point, as hard as it can: the worst thing one can do near rock.
+class Homing:
+	extends RefCounted
+	var to := Vector3.ZERO
+
+	func _init(at: Vector3) -> void:
+		to = at
+
+	func think(kite: Node3D, _delta: float) -> KiteInput:
+		var model: FlightModel = kite.get(&"model")
+		var way := to - model.position
+		var heading := model.heading()
+		var asked := KiteInput.new()
+		var turn := Vector2(heading.x, heading.z).angle_to(Vector2(way.x, way.z))
+		var climb := atan2(way.y, Vector2(way.x, way.z).length()) - model.pitch
+		asked.steer = Vector2(clampf(turn * 4.0, -1.0, 1.0), clampf(climb * 4.0, -1.0, 1.0)).limit_length(1.0)
+		return asked
+
+
+## New random stick four times a second, slips too.
+class Wild:
+	extends RefCounted
+	var chance := RandomNumberGenerator.new()
+	var asked := KiteInput.new()
+	var tick := 0
+
+	func _init(seed_value: int) -> void:
+		chance.seed = seed_value
+
+	func think(_kite: Node3D, _delta: float) -> KiteInput:
+		tick += 1
+		asked.slip = Vector2.ZERO
+		if tick % 15 == 0:
+			asked.steer = Vector2(chance.randf_range(-1.0, 1.0), chance.randf_range(-1.0, 1.0)).limit_length(1.0)
+			asked.spread = 1.0 if chance.randf() < 0.1 else 0.0
+			if chance.randf() < 0.25:
+				asked.slip = Vector2(chance.randf_range(-1.0, 1.0), chance.randf_range(-1.0, 1.0))
+		return asked
+
+
+class Still:
+	extends RefCounted
+	var asked := KiteInput.new()
+
+	func think(_kite: Node3D, _delta: float) -> KiteInput:
+		return asked
+
+
+func test_rock_never_holds_a_kite(t: Check) -> void:
+	Pilots.start(null, {"position": [0, 3000, 0]})
+	var world := Game.world
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 9
+	var grounds: Array[Vector3] = world.sky.get(&"grounds")
+	var kites: Array[Kite] = []
+	var views: Array[ChaseCamera] = []
+	for i in 36:
+		var ground := grounds[i % 3]
+		var middle := ground + Vector3(chance.randf_range(-20.0, 20.0), chance.randf_range(-60.0, 12.0), chance.randf_range(-20.0, 20.0))
+		var yaw := chance.randf() * 360.0
+		var from := middle + Vector3(-sin(deg_to_rad(yaw)), chance.randf_range(-0.3, 0.6), cos(deg_to_rad(yaw))) * 110.0
+		var pilot: Object = Homing.new(middle) if i % 2 == 0 else Wild.new(i)
+		var kite: Kite = world.add_kite("k%d" % i, pilot, {"position": [from.x, from.y, from.z], "yaw": yaw, "speed": chance.randf_range(20.0, 75.0)})
+		kites.append(kite)
+		var view := ChaseCamera.new()
+		view.target = kite
+		view.process_physics_priority = 100
+		world.add_child(view)
+		views.append(view)
+	var hits := {}
+	var counter := func(kite: Node3D, _hull: float) -> void: hits[kite] = int(hits.get(kite, 0)) + 1
+	Events.hull_changed.connect(counter)
+	var small := SphereShape3D.new()
+	small.radius = 0.5
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.shape = small
+	ask.collision_mask = LAND
+	var trail: Array[PackedVector3Array] = []
+	for kite: Kite in kites:
+		trail.append(PackedVector3Array())
+	var inside := 0
+	var stuck := 0
+	var view_in_rock := 0
+	var tilted := 0
+	var lost := 0
+	var first := ""
+	for tick in 60 * 20:
+		await t.ticks(1)
+		var space := world.get_world_3d().direct_space_state
+		for i in kites.size():
+			var kite := kites[i]
+			trail[i].append(kite.position)
+			ask.transform = Transform3D(Basis.IDENTITY, kite.position)
+			if not space.intersect_shape(ask, 1).is_empty():
+				inside += 1
+				if first.is_empty():
+					first = "%s in rock at tick %d %s" % [kite.name, tick, kite.position]
+			if tick >= 90 and not kite.model.landed and trail[i][tick].distance_to(trail[i][tick - 90]) < 6.0:
+				var far := 0.0
+				for back in 90:
+					far = maxf(far, trail[i][tick].distance_to(trail[i][tick - back]))
+				if far < 6.0:
+					stuck += 1
+					if first.is_empty():
+						first = "%s stuck at tick %d %s" % [kite.name, tick, kite.position]
+			if tick < 3:
+				continue
+			ask.transform = Transform3D(Basis.IDENTITY, views[i].global_position)
+			if not space.intersect_shape(ask, 1).is_empty():
+				view_in_rock += 1
+			if views[i].global_basis.y.y < 0.7 or absf(views[i].global_basis.x.y) > 0.25:
+				tilted += 1
+			if not views[i].is_position_in_frustum(kite.global_position) and views[i].global_position.distance_to(kite.global_position) > 3.0:
+				lost += 1
+	Events.hull_changed.disconnect(counter)
+	t.ok(hits.size() >= 24, "only %d of 36 kites touched rock, so this proves little" % hits.size())
+	t.equal(inside, 0, "ticks inside rock (%s)" % first)
+	t.equal(stuck, 0, "ticks in which a kite moved less than 6 m in 1.5 s (%s)" % first)
+	t.equal(view_in_rock, 0, "ticks with the camera in rock")
+	t.equal(tilted, 0, "ticks with a view rolled over 14 degrees")
+	t.equal(lost, 0, "ticks with the kite out of the picture")
+
+
+func test_one_hit_one_price(t: Check) -> void:
+	var kite := Pilots.start(Still.new())
+	var ground: Vector3 = Game.world.sky.get(&"grounds")[0]
+	Game.world.put(kite, {"position": [ground.x, ground.y - 12.0, ground.z + 90.0], "speed": 40.0})
+	var closest := INF
+	for i in 150:
+		await t.ticks(1)
+		closest = minf(closest, Vector2(kite.position.x, kite.position.z - ground.z).length())
+	t.ok(kite.hull < 100.0 and kite.hull >= 75.0, "hull after one hit: %s" % kite.hull)
+	t.ok(kite.speed > 20.0 and not kite.model.stalled, "flies on at %.0f m/s" % kite.speed)
+	var away := Vector2(kite.position.x, kite.position.z - ground.z).length()
+	t.ok(away > closest + 8.0, "moves away from the rock: %.0f m from its middle, at the hit %.0f m" % [away, closest])
+
+
+func test_nothing_is_too_fast_for_the_pole(t: Check) -> void:
+	var kite := Pilots.start(Still.new())
+	var ground: Vector3 = Game.world.sky.get(&"grounds")[0]
+	for speed: float in [30.0, 60.0, 90.0]:
+		Game.world.put(kite, {"position": [ground.x, ground.y + 20.0, ground.z + 40.0], "speed": speed})
+		await t.ticks(90)
+		t.ok(kite.hull < 100.0, "at %d m/s the pole was hit" % speed)
+
+
+func test_deck(t: Check) -> void:
+	var pilot := Still.new()
+	var kite := Pilots.start(pilot)
+	var told := {"landed": 0, "speed": 0.0}
+	var listen := func(_kite: Node3D, speed: float) -> void:
+		told["landed"] += 1
+		told["speed"] = speed
+	Events.landed.connect(listen)
+	var deck: Vector3 = Game.world.sky.get(&"deck")
+	var way: Vector3 = Game.world.sky.get(&"deck_way")
+	var yaw := rad_to_deg(atan2(-way.x, way.z))
+	var from := deck + way * 26.0 + Vector3.UP * 3.0
+	pilot.asked.spread = 1.0
+	Game.world.put(kite, {"position": [from.x, from.y, from.z], "yaw": yaw, "pitch": -10.0, "speed": 21.0})
+	await t.ticks(60 * 4)
+	t.equal(told["landed"], 1, "one landing")
+	t.ok(told["speed"] <= 22.0 and kite.model.landed and kite.speed == 0.0, "stands still on the deck")
+	t.equal(kite.hull, 100.0, "hull after a good landing")
+	t.ok((kite.position - deck).length() < 30.0, "still on the deck")
+	pilot.asked.spread = 0.0
+	pilot.asked.steer = Vector2(0.0, 1.0)
+	await t.ticks(30)
+	t.ok(not kite.model.landed and kite.position.y > deck.y + 2.0, "nose up flies again")
+	# Too fast: thrown up again, alive, at no price in hull.
+	pilot.asked = KiteInput.new()
+	Game.world.put(kite, {"position": [from.x, from.y, from.z], "yaw": yaw, "pitch": -15.0, "speed": 34.0})
+	await t.ticks(50)
+	t.ok(told["landed"] == 1 and not kite.model.landed and kite.position.y > deck.y + 1.5, "34 m/s bounces")
+	t.equal(kite.hull, 100.0, "hull after a bounce on the deck")
+	# Over the end of the deck.
+	pilot.asked.spread = 1.0
+	var close := deck - way * 24.0 + Vector3.UP * 2.0
+	Game.world.put(kite, {"position": [close.x, close.y, close.z], "yaw": yaw + 180.0, "pitch": -12.0, "speed": 21.0})
+	kite.model.speed = 21.0
+	Events.landed.disconnect(listen)
+
+
+func test_falling_restarts(t: Check) -> void:
+	var kite := Pilots.start(Still.new())
+	Game.world.put(kite, {"position": [900, -40, 900], "pitch": -60.0, "speed": 40.0})
+	var waited := 0
+	while Game.phase == Game.FLYING and waited < 300:
+		await t.ticks(1)
+		waited += 1
+	t.equal(Game.phase, Game.DOWN, "lost in the cloud sea")
+	var down := 0
+	while Game.phase == Game.DOWN and down < 400:
+		await t.ticks(1)
+		down += 1
+	t.ok(down <= 181, "back in the air after %.2f s" % (down / 60.0))
+	var fresh: Kite = Game.world.player
+	t.ok(fresh != kite and fresh.hull == 100.0 and not fresh.fallen and fresh.speed > 33.0, "a fresh kite")
+
+
+func test_camera_in_a_dive_and_a_turn(t: Check) -> void:
+	var pilot := Still.new()
+	var kite := Pilots.start(pilot, {"position": [0, 900, 0], "pitch": -45.0})
+	var view := Game.world.camera
+	await t.ticks(60)
+	# The horizon is straight ahead of the camera, level: is it in the picture?
+	var level := view.global_position + Vector3(-view.global_basis.z.x, 0.0, -view.global_basis.z.z).normalized() * 4000.0
+	t.ok(view.is_position_in_frustum(level), "horizon in the picture in a 45 degree dive")
+	Game.world.put(kite, {"position": [0, 900, 0]})
+	pilot.asked.steer = Vector2.RIGHT
+	await t.ticks(60)
+	var ahead := kite.model.heading().signed_angle_to(-view.global_basis.z, Vector3.UP)
+	t.ok(ahead < deg_to_rad(-4.0), "in a right turn it looks %.0f degrees further right than the nose" % -rad_to_deg(ahead))
+	var wide := view.fov
+	Game.progress["settings"] = {"reduce_motion": true}
+	await t.ticks(120)
+	t.ok(absf(view.global_basis.x.y) < 0.01, "reduced motion: no roll")
+	var before := view.fov
+	pilot.asked.steer = Vector2(0.0, -1.0)
+	await t.ticks(120)
+	t.near(view.fov, before, 0.001, "reduced motion: width of view stays")
+	t.ok(wide > 0.0, "")
+	Game.progress["settings"] = {}

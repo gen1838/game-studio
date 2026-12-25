@@ -1,0 +1,66 @@
+class_name BellGlow
+extends Node3D
+## The bell for the eye. The nearer the bell, the tighter the light: 3 degrees across at 20 m, 26 at 400 m.
+## A true bell swells once and fades. A false one drops out twice, which is under three flashes a second.
+
+const SHADER := preload("res://look/effects/bell_glow.gdshader")
+const LIFE := 2.2
+const REACH := 400.0
+## Metres from the camera at which the light is drawn, inside the cloud that hides the bell.
+const DRAWN_AT := 18.0
+
+## {"at", "age", "false", "shown", "paint"}
+var _ringing: Array[Dictionary] = []
+var _shape: ArrayMesh
+
+
+func _init() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		st.set_uv(corner)
+		st.add_vertex(Vector3(corner.x, corner.y, 0))
+	_shape = st.commit()
+
+
+func ring(at: Vector3, false_bell: bool = false) -> void:
+	var paint := EffectShapes.paint(SHADER)
+	paint.render_priority = 20
+	paint.set_shader_parameter(&"strength", 0.0)
+	var shown := MeshInstance3D.new()
+	shown.mesh = _shape
+	shown.material_override = paint
+	shown.custom_aabb = AABB(Vector3.ONE * -300.0, Vector3.ONE * 600.0)
+	shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shown.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(shown)
+	_ringing.append({"at": at, "age": 0.0, "false": false_bell, "shown": shown, "paint": paint})
+
+
+func clear() -> void:
+	for bell in _ringing:
+		bell["shown"].queue_free()
+	_ringing.clear()
+
+
+## `cloud` 0 to 1 at the camera. Outside cloud the light is fainter, because the bell itself can be seen.
+func follow(camera: Vector3, cloud: float, delta: float) -> void:
+	for i in range(_ringing.size() - 1, -1, -1):
+		var bell := _ringing[i]
+		bell["age"] += delta
+		var age: float = bell["age"]
+		if age > LIFE:
+			bell["shown"].queue_free()
+			_ringing.remove_at(i)
+			continue
+		var to: Vector3 = bell["at"] - camera
+		var away := maxf(to.length(), 0.1)
+		(bell["shown"] as Node3D).global_position = camera + to / away * minf(away, DRAWN_AT)
+		var strength := smoothstep(0.0, 0.18, age) * smoothstep(LIFE, LIFE * 0.45, age)
+		if bell["false"]:
+			for dip: float in [0.55, 1.15]:
+				strength *= 1.0 - 0.95 * smoothstep(0.16, 0.08, absf(age - dip))
+		var paint: ShaderMaterial = bell["paint"]
+		paint.set_shader_parameter(&"age", age)
+		paint.set_shader_parameter(&"strength", strength * lerpf(0.45, 1.0, cloud))
+		paint.set_shader_parameter(&"wide", tan(deg_to_rad(lerpf(1.6, 13.0, sqrt(clampf(away / REACH, 0.0, 1.0))))) * 1.6)
