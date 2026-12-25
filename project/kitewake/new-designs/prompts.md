@@ -10,7 +10,7 @@ File names: `<what>-<style or version>-<gemini|chatgpt>.png`, for example `tam-A
 
 - **2026-12-25: the characters are anime-like.** Of the three anime looks below, the owner has not chosen one yet.
 - **2026-12-25: Tam is a ginger.**
-- The look of the buildings is still open.
+- **2026-12-25: for the buildings, the owner likes the animated film look best** of four houses (animated film, painted, realistic, anime). **Not final:** the concept pictures are still being made, so no building is modelled yet.
 
 **The three anime looks.** Put one of these in place of the sentence that starts with "Style:", and begin the prompt with it.
 
