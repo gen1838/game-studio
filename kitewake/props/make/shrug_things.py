@@ -3,10 +3,9 @@ Run: PROPS_OUT=<folder> <python with bpy> shrug_things.py
 
     shrug_yard       all of it, joined, so that it costs one draw. Origin: as shrug_house. The places are read from MARKS in the
                      house builder's shrug.py: if they move, run this again.
-    shrug_shelf      one shelf with its pots, 1.5 m. Origin: top of the board, at the wall.
-    shrug_bench      one bench with pots on it and roof tiles below. Origin: ground, middle.
-    shrug_tiles      low rack with two stacks of tiles. Origin: ground, middle.
-The last three are for the row houses. In every thing: along the wall is X, out from the wall is -Y.
+    shrug_row_a to d four arrangements for the row houses, each one draw: seller, tiler, cook, thrower. Let no two neighbours
+                     be alike: a, b, c, d in turn does it. Origin: ground, at the wall.
+In every thing: along the wall is X, out from the wall is -Y.
 """
 import ast
 import random
@@ -318,24 +317,62 @@ def far_yard():
     return m, origin
 
 
-def single(what, place=Matrix()):
-    m = Model()
-    {"shelf": lambda: shelf(m, place, 1.5, UPPER), "bench": lambda: bench_right(m, place), "tiles": lambda: tiles_1(m, place, False)}[what]()
-    return m
+# ---- the row houses: four arrangements, each one draw. Origin: ground, at the wall, in their middle. At most 2.6 m wide.
+
+def row_a(m):
+    """The seller: a shelf over a bench, roof tiles below."""
+    shelf(m, AT(0, 0, 1.62), 1.7, UPPER)
+    bench_right(m, AT(-.15, -.36, 0))
+    pot(m, "pot", 1.0, -.36, -.03, .24, .56, CLAYS[2], Matrix())
 
 
-def far_single(what):
+def row_b(m):
+    """The tiler: a rack with two stacks, a spare tile and a jar of water."""
+    tiles_1(m, AT(-.42, -.66, 0))
+    pot(m, "pot", .92, -.42, -.03, .33, .78, CLAYS[1], Matrix(), sides=12)
+
+
+def row_c(m):
+    """The cook: two shelves, pumpkins on the ground."""
+    shelf(m, AT(-.45, 0, 1.75), 1.5, LOWER, 1)
+    shelf(m, AT(-.45, 0, 1.08), 1.5, [LONG[1][0], LONG[1][2], LONG[2][3]], 2)
+    for x, y, r, h, s in ((-.85, -.45, .36, .50, 1), (-.18, -.36, .25, .33, 2), (.80, -.48, .40, .60, 5)):
+        pumpkin(m, AT(x, y, -.03), r, h, s)
+
+
+def row_d(m):
+    """The thrower: jars drying, clay on the ground, boards against the wall."""
+    for k, (x, high) in enumerate(((.62, 1.75), (.84, 1.60), (1.10, 1.82))):
+        m.beam((x, -.42 - .02 * k, -.03), (x + .04, -.035, high), .19, .04, WOODS[k], (0, 1, 0))
+    for i, (x, y, h, r) in enumerate(((-.98, -.40, .72, .29), (-.36, -.36, .60, .26), (-.66, -.92, .52, .23))):
+        pot(m, "pot" if i else "vase", x, y, -.03, r, h, CLAYS[i], Matrix(), 2 if i == 0 else 0, about=13 * i)
+    clay(m, AT(.35, -.95, 0), .42, .36, 9)
+
+
+ROWS = {"a": row_a, "b": row_b, "c": row_c, "d": row_d}
+
+
+def far_row(which):
     m = Model()
-    if what == "shelf":
-        m.box((-.75, -.42, -.07), (.75, 0, 0), OAK)
-        m.box((-.6, -.34, .01), (.6, -.08, .33), CLAYS[0])
-    elif what == "bench":
-        m.box((-.75, -.25, .40), (.75, .25, .48), OAK)
-        m.box((-.6, -.2, -.3), (.6, .2, .39), TILES[1])
-        m.box((-.6, -.16, .49), (.6, .16, .9), CLAYS[0])
+    shelf_at = lambda x, z, w: (m.box((x - w, -.42, z - .07), (x + w, 0, z), OAK), m.box((x - w * .85, -.34, z + .01), (x + w * .85, -.09, z + .28), CLAYS[0]))
+    if which == "a":
+        shelf_at(0, 1.62, .85)
+        m.box((-.9, -.61, .40), (.6, -.11, .48), OAK)
+        m.box((-.7, -.56, -.2), (.4, -.16, .39), TILES[1])
+        m.box((-.75, -.5, .49), (.5, -.2, .92), CLAYS[1])
+    elif which == "b":
+        m.box((-1.27, -1.16, -.2), (.43, -.16, .16), OAK)
+        m.box((-1.08, -1.08, .17), (.2, -.45, .66), TILES[1])
+        m.lathe([(0, 0), (.32, .4), (.22, .75), (0, .75)], 6, CLAYS[1], AT(.92, -.42, 0))
+    elif which == "c":
+        shelf_at(-.45, 1.75, .75)
+        shelf_at(-.45, 1.08, .75)
+        for x, y, r, h in ((-.85, -.45, .36, .5), (-.18, -.36, .25, .33), (.80, -.48, .40, .6)):
+            m.lathe([(0, 0), (r, h * .5), (0, h)], 6, PUMPKIN, AT(x, y, 0))
     else:
-        m.box((-.85, -.5, -.3), (.85, .5, .16), OAK)
-        m.box((-.66, -.4, .17), (.62, .2, .66), TILES[1])
+        m.box((-1.25, -1.1, 0), (-.1, -.12, .6), CLAYS[0])
+        m.beam((.85, -.44, 0), (.89, -.05, 1.7), .62, .05, OAK, (0, 1, 0))
+        m.lathe([(0, 0), (.42, 0), (0, .36)], 6, HEAP, AT(.35, -.95, 0))
     return m
 
 
@@ -347,8 +384,10 @@ if __name__ == "__main__":
     for name, m in (("shrug_yard", near), ("far_shrug_yard", far)):
         m.object(name, origin).location = (0, 0, 0)
     export("shrug_yard.glb")
-    for what in ("shelf", "bench", "tiles"):
+    for which, build in ROWS.items():
         start()
-        single(what).object("shrug_" + what)
-        far_single(what).object("far_shrug_" + what)
-        export(f"shrug_{what}.glb")
+        m = Model()
+        build(m)
+        m.object("shrug_row_" + which)
+        far_row(which).object("far_shrug_row_" + which)
+        export(f"shrug_row_{which}.glb")

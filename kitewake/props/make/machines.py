@@ -314,6 +314,7 @@ RING, PINION, RING_M = 30, 10, .16
 FLOOR, WHEEL_AT = 6.0, 8.45                            # the wheel lies in this height, and so does the cable
 CASE_AT = RING_M * (RING + PINION) / 2                 # 3.2 m from the mast, on +X, where the pipe comes in
 CABLE, BIG = 1.4, 6.35                                 # half the distance of the two cables; the wheel's groove
+STRUT = (4.75, 5.45)                                  # where the hat's struts stand and end, in x and y
 GUIDE = 9.0                                            # how far behind the mast the cables pass their rollers
 LAY = turned((0, -1, 0))                               # what will be up in the game looks to the front in the file
 
@@ -339,7 +340,7 @@ def hoist_house():
         x = -w + .55 + i * 1.128
         for y in (-w - .28, w):
             m.box((x - .14, y, FLOOR - .52), (x + .14, y + .28, FLOOR - .22), WOODS[1])
-    m.box((-w - .38, -w - .38, FLOOR - .2), (w + .38, w + .38, FLOOR + .14), WOODS[0])
+    m.box((-w - .52, -w - .52, FLOOR - .2), (w + .52, w + .52, FLOOR + .14), WOODS[0])
     # The front: a wide door for boxes, two windows.
     m.box((-1.45, -w - .10, 0), (1.45, -w + .1, 3.15), BARE)
     for i in range(6):
@@ -353,13 +354,19 @@ def hoist_house():
             m.box((s * 3.0 + q * .82 - .27, -w - .14, 1.98), (s * 3.0 + q * .82 + .27, -w - .02, 3.42), HIVE)
         m.box((s * 3.0 - .75, -w - .16, 3.42), (s * 3.0 + .75, -w + .1, 3.66), WOODS[1])
     # The mast stands still. The wheel turns round it, and the hat rests on it.
-    m.lathe([(0, FLOOR), (.62, FLOOR), (.55, 12.2), (0, 12.2)], 12, WOODS[1])
+    m.lathe([(0, FLOOR), (.62, FLOOR), (.50, 13.3), (0, 13.3)], 12, WOODS[1])
     m.lathe([(0, 7.15), (1.0, 7.15), (1.0, 7.38), (0, 7.38)], 12, IRON)
-    for i in range(8):
-        a = math.radians(22.5 + 45 * i)
-        o = Vector((math.cos(a), math.sin(a), 0))
-        m.beam(o * .5 + UP3(9.35), o * 5.6 + UP3(11.75), .30, .32, WOODS[0])
-        m.beam(o * 5.62 + UP3(11.72), Vector((math.cos(a + math.pi / 4), math.sin(a + math.pi / 4), 0)) * 5.62 + UP3(11.72), .28, .28, WOODS[2])
+    # The hat stands on four struts, one on each corner of the house. There they pass outside the wheel's rim (6.62) and the cable.
+    for x in (-1, 1):
+        for y in (-1, 1):
+            foot, head = Vector((x * STRUT[0], y * STRUT[0], FLOOR + .10)), Vector((x * STRUT[1], y * STRUT[1], 11.32))
+            m.beam(foot, head, .34, .34, WOODS[1], (x, y, 0))
+            m.box((foot.x - .24, foot.y - .24, FLOOR + .12), (foot.x + .24, foot.y + .24, FLOOR + .42), IRON)
+            m.beam(head * .97 + UP3(.18), (x * .30, y * .30, 13.05), .28, .30, WOODS[0])
+    for s in (-1, 1):
+        q = STRUT[1] - .08
+        m.beam((-q - .35, s * q, 10.98), (q + .35, s * q, 10.98), .28, .30, WOODS[2])
+        m.beam((s * q, -q - .30, 10.70), (s * q, q + .30, 10.70), .28, .26, WOODS[0])
     hat(m, r)
     # The dead line: the island's longest pipe ends here. It went green, and its needle lies at nothing.
     x, y = w + .34, 0
@@ -410,7 +417,7 @@ def hat(m, r):
     """A round straw hat with eight sides, two pitches and a ragged brim."""
     n = 16
     rows = []
-    for k, (rad, z) in enumerate(((7.45, 11.45), (7.0, 11.95), (4.4, 14.3), (2.15, 15.75), (.42, 17.9), (.0, 18.05))):
+    for k, (rad, z) in enumerate(((7.95, 11.30), (7.5, 11.80), (4.4, 14.3), (2.15, 15.75), (.42, 17.9), (.0, 18.05))):
         rows.append([(rad * math.cos(math.tau * i / n), rad * math.sin(math.tau * i / n), z - (.34 if k == 0 and i % 2 else 0) + (r.uniform(-.06, .06) if k == 0 else 0)) for i in range(n)])
     under = [(6.6 * math.cos(math.tau * i / n), 6.6 * math.sin(math.tau * i / n), 11.62) for i in range(n)]
     p = [q for row in rows[:5] for q in row] + [(0, 0, 18.05)] + under + [(0, 0, 13.6)]
@@ -433,10 +440,10 @@ def hat(m, r):
     for z, rad in ((13.05, 5.86), (15.08, 3.28)):      # two ropes round it, and four down with stones
         m.lathe([(rad - .10, z - .09), (rad + .07, z - .09), (rad + .07, z + .09), (rad - .10, z + .09)], n, ROPE, ring=True)
     for i in range(4):
-        a = math.tau * (i + .5) / 4
+        a = math.tau * (i + .25) / 4                    # clear of the struts
         o = Vector((math.cos(a), math.sin(a), 0))
-        m.tube([o * .5 + UP3(17.95), o * 2.25 + UP3(15.82), o * 4.48 + UP3(14.36), o * 7.08 + UP3(12.02), o * 7.62 + UP3(11.4), o * 7.62 + UP3(10.6)], .07, 5, ROPE)
-        stone(m, tuple(o * 7.62 + UP3(10.35)), (.52, .48, .32), 45 * i, STONES[i % 3], r)
+        m.tube([o * .5 + UP3(17.95), o * 2.25 + UP3(15.82), o * 4.48 + UP3(14.36), o * 7.55 + UP3(11.88), o * 8.12 + UP3(11.25), o * 8.12 + UP3(10.5)], .07, 5, ROPE)
+        stone(m, tuple(o * 8.12 + UP3(10.25)), (.52, .48, .32), 45 * i, STONES[i % 3], r)
 
 
 def far_hoist_house():
@@ -444,7 +451,10 @@ def far_hoist_house():
     m.box((-4.5, -4.5, -9), (4.5, 4.5, 6.1), WALL)
     m.box((-1.2, -4.56, 0), (1.2, -4.4, 2.9), "#557287")
     m.rod((0, 0, 6), (0, 0, 12), .6, 6, WOODS[1])
-    m.lathe([(0, 11.9), (7.4, 11.5), (4.4, 14.3), (2.1, 15.75), (0, 18.05)], 8, [ROOF_2, ROOF, ROOF, ROOF])
+    for x in (-1, 1):
+        for y in (-1, 1):
+            m.beam((x * STRUT[0], y * STRUT[0], 6.1), (x * STRUT[1], y * STRUT[1], 11.6), .36, .36, WOODS[1], (x, y, 0))
+    m.lathe([(0, 11.9), (7.8, 11.35), (4.4, 14.3), (2.1, 15.75), (0, 18.05)], 8, [ROOF_2, ROOF, ROOF, ROOF])
     for s in (-1, 1):
         m.beam((s * 3.1, GUIDE + .1, -9), (s * 3.1, GUIDE + .1, 9.9), .46, .46, WOODS[1], (0, 1, 0))
     m.beam((-3.5, GUIDE + .1, 9.72), (3.5, GUIDE + .1, 9.72), .42, .36, WOODS[0])
@@ -581,8 +591,9 @@ def box(x0, x1, y0, y1, z0, z1):
 
 
 def make_hoist():
-    BOXES["hoist_house"] = [box(-4.6, 4.6, -4, 6.1, -4.6, 4.6), box(-6.1, 6.1, 8.0, 8.9, -6.1, 6.1), box(-6.7, 6.7, 11.4, 13, -6.7, 6.7), box(-4.4, 4.4, 13, 14.6, -4.4, 4.4), box(-1.8, 1.8, 14.6, 17.6, -1.8, 1.8),
-                            box(-1.0, 1.0, 6.1, 11.4, -1.0, 1.0), box(2.8, 3.4, -4, 9.9, -GUIDE - .4, -GUIDE + .2), box(-3.4, -2.8, -4, 9.9, -GUIDE - .4, -GUIDE + .2)]
+    BOXES["hoist_house"] = [box(-4.6, 4.6, -4, 6.1, -4.6, 4.6), box(-6.1, 6.1, 8.0, 8.9, -6.1, 6.1), box(-7.2, 7.2, 11.3, 13.1, -7.2, 7.2), box(-4.4, 4.4, 13, 14.6, -4.4, 4.4), box(-1.8, 1.8, 14.6, 17.6, -1.8, 1.8),
+                            box(-1.0, 1.0, 6.1, 11.4, -1.0, 1.0), box(2.8, 3.4, -4, 9.9, -GUIDE - .4, -GUIDE + .2), box(-3.4, -2.8, -4, 9.9, -GUIDE - .4, -GUIDE + .2),
+                            *(box(x * 5.1 - .55, x * 5.1 + .55, 6.0, 11.4, z * 5.1 - .55, z * 5.1 + .55) for x in (-1, 1) for z in (-1, 1))]
     BOXES["hoist_head"] = [box(-3.5, 3.5, 5.7, 10.1, -1.8, 1.8)]
     save("hoist_house", hoist_house(), far_hoist_house())
     save("hoist_wheel", hoist_wheel(), far_hoist_wheel())
@@ -932,6 +943,46 @@ def furnace_fire():
     return m
 
 
+GLOW = ("lamp:#c98f60", "lamp:#dba066", "lamp:#ecb876")   # far from the fire, nearer, in the mouth
+
+
+def furnace_glow():
+    """The fire's light on the stones: thin shells a finger before them, flat like all light in this game, no ink of its own.
+    A piece of its own, so that it can fade with the fire. Origin as furnace."""
+    m, d, dice = Model(), 7.0, random.Random(12)
+    r0, s0, n = MOUTH - .06, MOUTH_SPRING, 14
+    way = lambda q: [(q, .36)] + [(q * math.cos(math.pi * i / n), s0 + q * math.sin(math.pi * i / n)) for i in range(n + 1)] + [(-q, .36)]
+    for y0, y1, back, colour in ((-7.20, -6.30, r0 - .012, GLOW[1]), (-6.295, -4.73, r0 - .012, GLOW[2])):
+        m.plate(way(back) + way(back - .02)[::-1], y1 - y0, colour, Matrix.Translation((0, y1, 0)) @ FLAT, quiet=True)
+    m.box((-MOUTH + .10, -d - .52, .342), (MOUTH - .10, -d + 2.2, .36), GLOW[1], quiet=True)          # the hearth
+    m.box((-MOUTH + .25, -d - .575, -.18), (MOUTH - .25, -d - .552, .335), GLOW[0], quiet=True)
+    # On the front only each stone's inner edge is lit, one more, one less. The seams between the stones stay dark.
+    face, nine = -d - .182, 9
+    for i in range(nine):
+        a, b = math.pi * i / nine + .03, math.pi * (i + 1) / nine - .03
+        for k, (deep, colour) in enumerate(((dice.uniform(.50, .74), GLOW[0]), (dice.uniform(.20, .32), GLOW[1]))):
+            cut = [r0 + deep * dice.uniform(.8, 1.1) for _ in range(3)]
+            mid = (a + b) / 2
+            q = [((r0 + .01) * math.cos(t), s0 + (r0 + .01) * math.sin(t)) for t in (a, mid, b)] + [(c * math.cos(t), s0 + c * math.sin(t)) for c, t in zip(cut, (b, mid, a))]
+            y = face - .012 * k
+            m.plate(q, .010, colour, Matrix.Translation((0, y, 0)) @ FLAT, quiet=True)
+    for s in (-1, 1):
+        for j in range(3):
+            z = .02 + j * 1.02
+            for k, (deep, colour) in enumerate(((dice.uniform(.50, .74), GLOW[0]), (dice.uniform(.20, .32), GLOW[1]))):
+                q = [(s * (r0 + .01), z + .05), (s * (r0 + deep * dice.uniform(.85, 1.1)), z + .05), (s * (r0 + deep), z + .93), (s * (r0 + .01), z + .93)]
+                m.plate(q if s > 0 else q[::-1], .010, colour, Matrix.Translation((0, face - .012 * k, 0)) @ FLAT, quiet=True)
+    return m
+
+
+def far_furnace_glow():
+    m = Model()
+    way = lambda q: [(q, .36)] + [(q * math.cos(math.pi * i / 6), MOUTH_SPRING + q * math.sin(math.pi * i / 6)) for i in range(7)] + [(-q, .36)]
+    m.plate(way(MOUTH + .35) + way(MOUTH - .1)[::-1], .04, GLOW[1], Matrix.Translation((0, -7.2, 0)) @ FLAT, quiet=True)
+    m.box((-2.2, -7.58, -.18), (2.2, -7.56, .36), GLOW[1], quiet=True)
+    return m
+
+
 def far_furnace_fire():
     m = Model()
     m.plate([(-2.0, .4), (2.0, .4), (1.7, 2.6), (.2, 4.2), (-1.6, 2.8)], .4, "lamp:#efb55f", Matrix.Translation((0, -5.2, 0)) @ FLAT)
@@ -1078,6 +1129,7 @@ def make_furnace():
     BOXES["furnace"].append(box(-2, 2, 17.9, 28, -2, 2))
     BOXES["bellows"] = [box(-8.2, 8.2, -4, 1, -4.7, 4.7), box(-.75, .75, 1, 12.1, .1, 2.9), box(-7.4, 7.4, 1, 5.5, -1.8, 4.2), box(-4.3, 4.3, 9.4, 12.6, .75, 1.65), box(-3.1, 3.1, 1, 4.5, -4.1, -2.6), box(-1.2, 1.2, 9.6, 12.2, 2.9, 4.1)]
     save("furnace", furnace(), far_furnace())
+    save("furnace_glow", furnace_glow(), far_furnace_glow())
     save("furnace_fire", furnace_fire(), far_furnace_fire())
     save("bellows", bellows(), far_bellows())
     save("bellows_lung", bellows_lung(), far_lung())
@@ -1086,12 +1138,32 @@ def make_furnace():
 
 # ---- the Tally of Halfloaf: kites out above, kites home below
 
-COLUMNS, ROWS = (-3.3, 0, 3.3), (8.9, 4.1)             # middles of the six windows
+BRASS_DARK, STEEL, STEEL_2 = "#b99a58", "#6f6b69", "#7d7875"    # copper stays on Doorstep
+COLUMNS, ROWS = (-3.3, 0, 3.3), (9.2, 3.9)             # middles of the six windows
 WIN_W, WIN_H, THICK = 2.75, 3.6, .8                    # THICK: half of the wall's depth
 TEETH, DRIVE_TEETH, TALLY_M = 22, 10, .105
-WHEEL_Z = -2.38                                        # the toothed wheel, below the middle of its number
+WHEEL_Z = -2.86                                        # the toothed wheel, below the middle of its number
 _d = TALLY_M * (TEETH + DRIVE_TEETH) / 2
 DRIVE_AT = Vector((COLUMNS[2] + _d * math.cos(math.radians(-42)), _d * math.sin(math.radians(-42)), 0))
+# The carry, from right to left. A number makes half a turn for one kite. On its wheel stand two pegs; at every half turn one of
+# them pushes the slotted wheel on by one of its ten slots. That wheel has a single peg: at every tenth kite it pushes the small
+# brass cross a quarter round, and the gear on the cross turns the next number by half a turn.
+SLOTS, SLOT_R, SLOT_AT, PEG_THICK = 10, .98, 1.20, .05  # the slotted wheel's radius, its distance from the number's axle
+_t = math.pi / SLOTS
+PEG_ON = math.atan2(SLOT_R * math.sin(_t), SLOT_AT - SLOT_R * math.cos(_t))   # the half angle over which a peg pushes
+PEG_AT = SLOT_R * math.sin(_t) / math.sin(PEG_ON)
+ONE_AT = .86                                           # where the slotted wheel's single peg stands
+CROSS_R = ONE_AT * math.sin(_t) / math.sin(math.pi / 4)
+CROSS_AT = ONE_AT * math.cos(_t) + CROSS_R * math.cos(math.pi / 4)
+CARRY_M, CARRY_T, NEXT_T = .10, 16, 8                  # the cross's gear and the one on each number
+_g = CARRY_M * (CARRY_T + NEXT_T) / 2
+_x = (COLUMNS[1] - COLUMNS[0] - CROSS_AT) / 2
+assert abs(_g - SLOT_AT) < 1e-6
+CARRY_Y = -math.sqrt(SLOT_AT ** 2 - _x ** 2)            # both stand this far before the numbers' axles
+SLOT_X, CROSS_X = -_x, _x                              # from the number before, and from the number after
+FLOORS = (.17, .38, .59)                               # over the middle of the number's wheel: slotted wheel, cross, gear
+FLAT_T = .16
+PIT = (-3.12, -2.0)                                    # the open slot below each row, from its middle
 DW, DH, DS = 1.55, 2.6, .42                            # a numeral: width, height, stroke
 
 
@@ -1148,10 +1220,75 @@ def tally_number(n):
     for turn in (0, 180):
         m.plate(move(outline), .13, INKY, Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Translation((0, -.05, 0)) @ FLAT, [move(q) for q in holes])
     m.rod((0, 0, h / 2 - .02), (0, 0, WIN_H / 2 + .10), .09, 8, IRON)
-    m.rod((0, 0, WHEEL_Z - .25), (0, 0, -h / 2 + .02), .09, 8, IRON)
+    m.rod((0, 0, PIT[0] + .10), (0, 0, -h / 2 + .02), .09, 8, IRON)
     m.plate(gear(TEETH, TALLY_M), .24, BRASS_LIGHT, Matrix.Translation((0, 0, WHEEL_Z - .12)))
-    m.lathe([(0, WHEEL_Z - .2), (.30, WHEEL_Z - .2), (.30, WHEEL_Z + .24), (0, WHEEL_Z + .24)], 10, "#b99a58")
+    m.lathe([(0, WHEEL_Z - .2), (.17, WHEEL_Z - .2), (.17, WHEEL_Z + .16), (0, WHEEL_Z + .16)], 10, BRASS_DARK)
+    way = math.atan2(CARRY_Y, SLOT_X)                  # towards the slotted wheel; at rest the pegs stand across that line
+    for s in (-1, 1):
+        q = Vector((math.cos(way + s * math.pi / 2), math.sin(way + s * math.pi / 2), 0)) * PEG_AT
+        m.rod(q + UP3(WHEEL_Z + .05), q + UP3(WHEEL_Z + FLOORS[0] + FLAT_T + .025), PEG_THICK, 8, CREAM)
+    way = math.degrees(math.atan2(CARRY_Y, CROSS_X))   # towards the gear that turns it: a tooth looks there
+    m.plate(gear(NEXT_T, CARRY_M, way), FLAT_T, BRASS_DARK, Matrix.Translation((0, 0, WHEEL_Z + FLOORS[2])))
     return m
+
+
+def slotted(r, slots, about, bottom, wide):
+    """A round plate with open slots. about: the direction of the first one."""
+    out = []
+    for i in range(slots):
+        a = about + math.tau * i / slots
+        o, u = Vector((math.cos(a), math.sin(a))), Vector((-math.sin(a), math.cos(a)))
+        lip = math.sqrt(r * r - wide * wide)
+        out += [tuple(o * q + u * s * wide) for q, s in ((lip, -1), (bottom, -1), (bottom, 1), (lip, 1))]
+        for k in (1, 2):
+            b = a + math.asin(wide / r) + (math.tau / slots - 2 * math.asin(wide / r)) * k / 3
+            out.append((r * math.cos(b), r * math.sin(b)))
+    return out
+
+
+def tally_carry():
+    """The slotted wheel with its one peg. Origin: on its axle, in the height of the numbers' middles. Turns round the game's Y."""
+    m = Model()
+    z = WHEEL_Z + FLOORS[0]
+    m.plate(slotted(SLOT_R, SLOTS, math.atan2(-CARRY_Y, -SLOT_X), SLOT_AT - PEG_AT - PEG_THICK - .012, PEG_THICK + .012), FLAT_T, BRASS_LIGHT, Matrix.Translation((0, 0, z)), [circle(.17, 10, (.50 * math.cos(math.tau * (i + .5) / 5), .50 * math.sin(math.tau * (i + .5) / 5))) for i in range(5)])
+    m.rod((0, 0, z - .015), (0, 0, PIT[1] + .06), .07, 8, IRON)
+    m.lathe([(0, z + FLAT_T - .01), (.17, z + FLAT_T - .01), (.14, z + FLAT_T + .10), (0, z + FLAT_T + .10)], 10, BRASS_DARK)
+    m.rod((-ONE_AT, 0, z + .03), (-ONE_AT, 0, WHEEL_Z + FLOORS[1] + FLAT_T + .025), PEG_THICK, 8, CREAM)
+    return m
+
+
+def tally_cross():
+    """The small cross with the gear that turns the next number. Origin as tally_carry."""
+    m = Model()
+    m.plate(slotted(CROSS_R, 4, math.pi / 4, CROSS_AT - ONE_AT - PEG_THICK - .012, PEG_THICK + .012), FLAT_T, BRASS_LIGHT, Matrix.Translation((0, 0, WHEEL_Z + FLOORS[1])))
+    way = math.degrees(math.atan2(-CARRY_Y, -CROSS_X)) # towards the number: a gap looks there
+    m.plate(gear(CARRY_T, CARRY_M, way + 180 / CARRY_T), FLAT_T, BRASS_LIGHT, Matrix.Translation((0, 0, WHEEL_Z + FLOORS[2])), [circle(.14, 8, (.42 * math.cos(math.tau * i / 5), .42 * math.sin(math.tau * i / 5))) for i in range(5)])
+    m.rod((0, 0, WHEEL_Z + FLOORS[1] - .015), (0, 0, PIT[1] + .06), .07, 8, IRON)
+    return m
+
+
+def carried(count):
+    """Turns (in radians, round the game's Y) of the three numbers from right to left, the two slotted wheels and the two crosses,
+    after `count` kites; whole numbers are at rest. The story code uses the same sums: kitewake/props/tally_works.gd."""
+    numbers, wheels, crosses = [count * math.pi], [], []
+    way = 1
+    for _ in range(2):
+        turn = numbers[-1] * way                       # how far that number has gone, always counted upwards
+        steps = math.floor(turn / math.pi + 1e-9)
+        b = turn - steps * math.pi - math.pi / 2
+        b = max(-PEG_ON, min(PEG_ON, b))
+        part = math.atan2(PEG_AT * math.sin(b), SLOT_AT - PEG_AT * math.cos(b))     # -18 to 18 degrees
+        gone = steps * 2 * _t + part + _t
+        wheels.append(-way * (gone + _t))              # at rest the slots stand beside the line, not on it
+        tens = math.floor((gone + 1e-9) / math.tau)
+        p = gone - tens * math.tau - (math.tau - _t)    # the single peg meets the cross in the last tenth
+        p = max(-_t, min(_t, p))
+        c = math.atan2(ONE_AT * math.sin(p), CROSS_AT - ONE_AT * math.cos(p))
+        quarter = tens * math.pi / 2 + c + math.pi / 4
+        crosses.append(way * quarter)
+        numbers.append(-way * 2 * quarter)
+        way = -way
+    return numbers, wheels, crosses
 
 
 def far_number(n):
@@ -1166,11 +1303,11 @@ def far_number(n):
 def tally_drive():
     """The upright shaft before the wall: two small wheels drive the last numbers of both rows. Origin: on the ground."""
     m = Model()
-    m.rod((0, 0, 1.05), (0, 0, 11.35), .11, 8, IRON)
+    m.rod((0, 0, .60), (0, 0, 11.35), .11, 8, IRON)
     for row in ROWS:
         z = row + WHEEL_Z
         m.plate(gear(DRIVE_TEETH, TALLY_M, DRIVE_PHASE), .34, WOODS[2], Matrix.Translation((0, 0, z - .17)))
-        m.lathe([(0, z - .28), (.27, z - .28), (.27, z + .28), (0, z + .28)], 10, "#b99a58")
+        m.lathe([(0, z - .21), (.27, z - .21), (.27, z + .26), (0, z + .26)], 10, BRASS_DARK)
     return m
 
 
@@ -1206,6 +1343,7 @@ def tally():
     m, r = Model(), random.Random(51)
     body = [(-9, -8), (9, -8), (9, 11.95), (0, 13.75), (-9, 11.95)]
     holes = [[(x - WIN_W / 2, z - WIN_H / 2), (x + WIN_W / 2, z - WIN_H / 2), (x + WIN_W / 2, z + WIN_H / 2), (x - WIN_W / 2, z + WIN_H / 2)] for x in COLUMNS for z in ROWS]
+    holes += [[(-4.75, z + PIT[0]), (5.35, z + PIT[0]), (5.35, z + PIT[1]), (-4.75, z + PIT[1])] for z in ROWS]
     m.plate(body, 2 * THICK, WALL, Matrix.Translation((0, THICK, 0)) @ FLAT, holes)
     for s in (-1, 1):                                  # piers at both ends carry it
         x0, x1 = s * 7.95, s * 9.15
@@ -1226,11 +1364,14 @@ def tally():
                 lo, hi, a = row - WIN_H / 2, row + WIN_H / 2, WIN_W / 2
                 m.box((x - a - .19, y0, lo - .02), (x - a, y1, hi + .02), WOODS[1])
                 m.box((x + a, y0, lo - .02), (x + a + .19, y1, hi + .02), WOODS[1])
-                m.box((x - a - .26, y0, hi + .03), (x + a + .26, y1, hi + .30), WOODS[0])
-                m.box((x - a - .26, y0, lo - .23), (x + a + .26, y1, lo - .03), WOODS[0])
-                z = row + WHEEL_Z                      # the slot from which the toothed wheel looks out
-                q0, q1 = sorted((side * (THICK - .1), side * (THICK + .025)))
-                m.box((x - 1.02, q0, z - .24), (x + 1.02, q1, z + .24), "#4a423b")
+                m.box((x - a - .26, y0, hi + .03), (x + a + .26, y1, hi + .23), WOODS[0])
+                m.box((x - a - .26, y0, lo - .19), (x + a + .26, y1, lo - .03), WOODS[0])
+    for row in ROWS:                                   # the works stand in an open slot: a beam below, posts between the numbers
+        m.box((-4.95, -THICK - .10, row + PIT[0] - .22), (5.55, THICK + .10, row + PIT[0] + .02), WOODS[1])
+        for x in COLUMNS:                              # each number's axle stands in a brass cup
+            m.lathe([(0, row + PIT[0]), (.24, row + PIT[0]), (.18, row + PIT[0] + .13), (0, row + PIT[0] + .13)], 8, BRASS_DARK, Matrix.Translation((x, 0, 0)))
+        for x in (-4.85, 5.45):
+            m.box((x - .10, -THICK - .08, row + PIT[0]), (x + .10, THICK + .08, row + PIT[1]), WOODS[1])
     for row, home in zip(ROWS, (False, True)):
         kite_sign(m, -6.35, row, home)
     # The roof, tiles in three courses to a side.
@@ -1248,15 +1389,15 @@ def tally():
             m.beam((x, side * THICK, z - 1.25), (x, side * 2.2, z - .28), .24, .26, WOODS[1], (1, 0, 0))
     # What drives it: steam from the town's biggest kettle, through one pipe, into the round engine case at the shaft's foot.
     d = DRIVE_AT
-    m.box((d.x - 1.05, d.y - .75, -2), (d.x + 1.05, -THICK, .55), "#b3ab9b")
-    m.lathe([(0, .5), (.74, .5), (.84, .60), (.84, 1.02), (.70, 1.14), (0, 1.14)], 16, ["#a27253", "#a27253", COPPER, "#bd8b68", "#a27253"], Matrix.Translation((d.x, d.y, 0)))
-    m.lathe([(0, 1.12), (.26, 1.12), (.26, 1.26), (0, 1.26)], 10, BRASS_LIGHT, Matrix.Translation((d.x, d.y, 0)))
-    m.tube([(6.95, -1.45, -2), (6.95, -1.45, .82), (d.x + .7, -1.45, .82)], .20, 8, COPPER, .4, 3)
-    m.dial(.34, .12, CREAM, (-120, 0, 120), INKY, Matrix.Translation((6.95, -1.68, 1.55)) @ Matrix.Rotation(math.radians(90), 4, "X"))
-    m.rod((6.95, -1.45, .9), (6.95, -1.45, 1.55), .07, 6, COPPER)
-    m.rod((6.95, -1.70, 1.55), (6.95, -1.40, 1.55), .12, 8, BRASS_LIGHT)
-    m.beam((6.95, -1.82, 1.55), (6.95 + .16, -1.82, 1.74), .05, .03, INKY, (0, 1, 0))
-    for z in (2.75, 5.95, 7.6, 11.0):                  # bearings hold the shaft
+    m.box((d.x - 1.05, d.y - .75, -2), (d.x + 1.05, -THICK, .13), "#b3ab9b")
+    m.lathe([(0, .10), (.74, .10), (.84, .18), (.84, .54), (.70, .64), (0, .64)], 16, [STEEL_2, STEEL_2, STEEL, STEEL_2, STEEL_2], Matrix.Translation((d.x, d.y, 0)))
+    m.lathe([(0, .62), (.22, .62), (.22, .72), (0, .72)], 10, BRASS_LIGHT, Matrix.Translation((d.x, d.y, 0)))
+    m.tube([(6.95, -2.15, -2), (6.95, -2.15, .36), (d.x + .7, d.y - .1, .36)], .17, 8, STEEL, .4, 3)
+    m.dial(.34, .12, CREAM, (-120, 0, 120), INKY, Matrix.Translation((6.95, -2.38, 1.15)) @ Matrix.Rotation(math.radians(90), 4, "X"))
+    m.rod((6.95, -2.15, .40), (6.95, -2.15, 1.15), .07, 6, STEEL)
+    m.rod((6.95, -2.40, 1.15), (6.95, -2.10, 1.15), .12, 8, BRASS_LIGHT)
+    m.beam((6.95, -2.52, 1.15), (6.95 + .16, -2.52, 1.34), .05, .03, INKY, (0, 1, 0))
+    for z in (2.6, 5.2, 7.7, 11.0):                    # bearings hold the shaft
         m.box((d.x - .16, d.y - .20, z), (d.x + .16, -THICK + .02, z + .20), IRON)
     m.lathe([(0, 11.3), (.24, 11.3), (.24, 11.52), (.12, 11.66), (0, 11.66)], 10, BRASS_LIGHT, Matrix.Translation((d.x, d.y, 0)))
     return m
@@ -1278,9 +1419,14 @@ def make_tally():
     BOXES["tally"] = [box(-9.3, 9.3, -4, .35, -1.95, 1.95), box(-9.2, 9.2, .35, 12, -.95, .95), box(-9.2, -7.9, .35, 11.4, -1.8, 1.8), box(7.9, 9.2, .35, 11.4, -1.8, 1.8), box(-10, 10, 11.9, 12.7, -2.45, 2.45), box(-6, 6, 12.7, 14.1, -2.45, 2.45)]
     save("tally", tally(), far_tally())
     save("tally_drive", tally_drive())
+    save("tally_carry", tally_carry())
+    save("tally_cross", tally_cross())
     for n in range(10):
         save("tally_%d" % n, tally_number(n), far_number(n))
     print("PARTS tally_drive", [round(DRIVE_AT.x, 3), 0, round(-DRIVE_AT.y, 3)])
+    for c in (2, 1):
+        print("PARTS from column", c, "tally_carry", [round(COLUMNS[c] + SLOT_X, 3), ROWS, round(-CARRY_Y, 3)], "tally_cross", [round(COLUMNS[c - 1] + CROSS_X, 3), ROWS, round(-CARRY_Y, 3)])
+    print("CARRY", {k: round(globals()[k], 5) for k in ("PEG_ON", "PEG_AT", "SLOT_AT", "ONE_AT", "CROSS_AT", "CROSS_R", "CARRY_Y")})
 
 
 JOBS = {"clock": make_clock, "hoist": make_hoist, "belt": make_belt, "furnace": make_furnace, "tally": make_tally}

@@ -2,9 +2,11 @@
 Run: PROPS_OUT=<folder with the files> <python with bpy> cut_check.py. Shafts sit in their hubs on purpose: see KNOWN."""
 import math
 import os
+import sys
 import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from machines import carried
 
 FOLDER = os.environ["PROPS_OUT"]
 UP = Matrix.Rotation(math.radians(90), 4, "X")         # the game's axes into Blender's
@@ -60,6 +62,7 @@ def placed(name, at):
 
 T = lambda *v: Matrix.Translation(Vector(v))
 Z = lambda turns: Matrix.Rotation(turns * math.tau, 4, "Z")
+YR = lambda a: Matrix.Rotation(a, 4, "Y")
 Y = lambda turns: Matrix.Rotation(turns * math.tau, 4, "Y")
 S = lambda k: Matrix.Diagonal((1, k, 1, 1))
 sin = lambda t: math.sin(t * 1.2566)
@@ -75,12 +78,20 @@ MACHINES = {
     "furnace and bellows": ([("furnace", lambda t: T(18, 0, 0)), ("furnace_fire", lambda t: T(18, 0, 0) @ S(1 + .08 * sin(t))), ("bellows", lambda t: T(0, 0, 0)), ("bellows_lung", lambda t: T(4.2, 1, 1.2) @ S(1 + .33 * sin(t))),
                              ("bellows_lung", lambda t: T(-4.2, 1, 1.2) @ S(1 - .33 * sin(t))), ("bellows_beam", lambda t: T(0, 11, 1.2) @ Z(.05627 * sin(t)))]
                             + [("drum", lambda t, x=x: T(x, 1, -3.35)) for x in (-2.3, 0, 2.3)], [k * .3125 for k in range(16)]),
-    "tally": ([("tally", lambda t: T(0, 0, 0)), ("tally_drive", lambda t: T(4.548, 0, 1.124) @ Y(-2.2 * t))] + [("tally_8", lambda t, x=x, y=y: T(x, y, 0) @ Y(t)) for x in (-3.3, 0, 3.3) for y in (8.9, 4.1)], [k / 48 for k in range(24)]),
+    "tally": ([("tally", lambda t: T(0, 0, 0)), ("tally_drive", lambda t: T(4.548, 0, 1.124) @ Y(-1.1 * t))]
+              + [p for y in (9.2, 3.9) for p in (
+                  [("tally_8", lambda t, y=y, k=k: T(3.3 - 3.3 * k, y, 0) @ YR(carried(t)[0][k])) for k in range(3)]
+                  + [("tally_carry", lambda t, y=y, k=k: T(2.192 - 3.3 * k, y, .4604) @ YR(carried(t)[1][k])) for k in range(2)]
+                  + [("tally_cross", lambda t, y=y, k=k: T(1.108 - 3.3 * k, y, .4604) @ YR(carried(t)[2][k])) for k in range(2)])],
+              [k / 16 for k in range(16)] + [9 + k / 40 for k in range(40)] + [99.3 + k / 60 for k in range(25)]),
     "copper wheel": ([("harbour_winch", lambda t: T(0, 0, 0)), ("wheel_copper", lambda t: T(0, 8, 0) @ Z(.04 * t)), ("wheel_copper_gear", lambda t: T(-7.9, 4.983, 0) @ Z(-.14 * t))], [k * .1 for k in range(12)]),
     "wooden wheel": ([("harbour_winch", lambda t: T(0, 0, 0)), ("wheel", lambda t: T(0, 8, 0) @ Z(.04 * t)), ("wheel_gear", lambda t: T(-7.9, 4.983, 0) @ Z(-.14 * t))], [k * .05 for k in range(12)]),
     "great bell": ([("bell_frame", lambda t: T(0, 0, 0)), ("bell", lambda t: T(0, 9.6, 0)), ("bell_clapper", lambda t: T(0, 8.3, 0) @ Z(.0585 * sin(t))), ("bell_rope", lambda t: T(3.27 * math.sin(.0585 * math.tau * sin(t)), 8.3 - 3.27 * math.cos(.0585 * math.tau * sin(t)), 0))], [0, .6, 1.25, 3.75]),
 }
+only = [a for a in sys.argv[1:] if a in MACHINES]
 for machine, (pieces, times) in MACHINES.items():
+    if only and machine not in only:
+        continue
     found = {}
     for t in times:
         now = [(name, placed(name, at(t))) for name, at in pieces]

@@ -1,0 +1,265 @@
+{
+ "about": "By props, sixth list: Doorstep's hoist with its hat on outer struts (replaces the file of the same name in one step with the entry), and Sunday's yard. All four sunday_yard/cloth pieces have the origin and turn of sunday_house.",
+ "hoist_house": {
+  "file": "res://props/hoist_house.glb",
+  "size": [
+   15.9,
+   18.1,
+   17.4
+  ],
+  "solid": true,
+  "triangles": 3082,
+  "boxes": [
+   [
+    [
+     0.0,
+     1.05,
+     0.0
+    ],
+    [
+     9.2,
+     10.1,
+     9.2
+    ]
+   ],
+   [
+    [
+     0.0,
+     8.45,
+     0.0
+    ],
+    [
+     12.2,
+     0.9,
+     12.2
+    ]
+   ],
+   [
+    [
+     0,
+     12.2,
+     0
+    ],
+    [
+     14.4,
+     1.8,
+     14.4
+    ]
+   ],
+   [
+    [
+     0.0,
+     13.8,
+     0.0
+    ],
+    [
+     8.8,
+     1.6,
+     8.8
+    ]
+   ],
+   [
+    [
+     0.0,
+     16.1,
+     0.0
+    ],
+    [
+     3.6,
+     3.0,
+     3.6
+    ]
+   ],
+   [
+    [
+     0.0,
+     8.75,
+     0.0
+    ],
+    [
+     2.0,
+     5.3,
+     2.0
+    ]
+   ],
+   [
+    [
+     3.1,
+     2.95,
+     -9.1
+    ],
+    [
+     0.6,
+     13.9,
+     0.6
+    ]
+   ],
+   [
+    [
+     -3.1,
+     2.95,
+     -9.1
+    ],
+    [
+     0.6,
+     13.9,
+     0.6
+    ]
+   ],
+   [
+    [
+     -5.1,
+     8.7,
+     -5.1
+    ],
+    [
+     1.1,
+     5.4,
+     1.1
+    ]
+   ],
+   [
+    [
+     -5.1,
+     8.7,
+     5.1
+    ],
+    [
+     1.1,
+     5.4,
+     1.1
+    ]
+   ],
+   [
+    [
+     5.1,
+     8.7,
+     -5.1
+    ],
+    [
+     1.1,
+     5.4,
+     1.1
+    ]
+   ],
+   [
+    [
+     5.1,
+     8.7,
+     5.1
+    ],
+    [
+     1.1,
+     5.4,
+     1.1
+    ]
+   ]
+  ],
+  "parts": [
+   {
+    "what": "hoist_wheel",
+    "at": [
+     0,
+     8.45,
+     0
+    ],
+    "lay": true
+   },
+   {
+    "what": "hoist_pinion",
+    "at": [
+     3.2,
+     7.67,
+     0
+    ],
+    "lay": true
+   }
+  ]
+ },
+ "sunday_yard": {
+  "file": "res://props/sunday_yard.glb",
+  "solid": false,
+  "triangles": 1828,
+  "size": [
+   11.39,
+   2.8,
+   17.17
+  ],
+  "was": "always there"
+ },
+ "sunday_yard_life": {
+  "file": "res://props/sunday_yard_life.glb",
+  "solid": false,
+  "triangles": 2114,
+  "size": [
+   1.85,
+   1.26,
+   2.7
+  ],
+  "was": "the vegetables. Story: flight 12 shows dark houses and one tidy bed (\"Somebody's been weeding\"), so this one may have to stand while the island is still closed"
+ },
+ "sunday_yard_empty": {
+  "file": "res://props/sunday_yard_empty.glb",
+  "solid": false,
+  "triangles": 364,
+  "size": [
+   1.78,
+   0.36,
+   2.29
+  ],
+  "was": "dry stalks, in place of the vegetables"
+ },
+ "sunday_cloth": {
+  "file": "res://props/sunday_cloth.glb",
+  "solid": false,
+  "triangles": 1136,
+  "size": [
+   1.72,
+   5.59,
+   11.77
+  ],
+  "wave": 1.2,
+  "was": "alive_only. Hangs in its own axes; needs no place of its own"
+ },
+ "sunday_row_a": {
+  "file": "res://props/sunday_row_a.glb",
+  "solid": false,
+  "triangles": 596,
+  "size": [
+   2.54,
+   0.88,
+   0.88
+  ]
+ },
+ "sunday_row_b": {
+  "file": "res://props/sunday_row_b.glb",
+  "solid": false,
+  "triangles": 468,
+  "size": [
+   2.5,
+   1.21,
+   1.58
+  ]
+ },
+ "sunday_row_c": {
+  "file": "res://props/sunday_row_c.glb",
+  "solid": false,
+  "triangles": 452,
+  "size": [
+   2.56,
+   2.36,
+   1.01
+  ]
+ },
+ "sunday_house": {
+  "vents": [
+   [
+    0.45,
+    7.07,
+    -1.76,
+    0.28
+   ]
+  ],
+  "was": "only the place of the smoke, for the house's own entry"
+ }
+}

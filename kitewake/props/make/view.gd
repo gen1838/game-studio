@@ -38,12 +38,21 @@ func _ready() -> void:
 		_island(wish["island"])
 	for thing: Dictionary in wish.get("things", []):
 		_thing(thing)
+	for at: Array in wish.get("fires", []): # the moving fire of effects, and its light on the stones
+		for script: String in ["res://look/effects/fire.gd", "res://props/furnace_glow.gd"]:
+			var fire := (load(script) as GDScript).new() as Node3D
+			fire.position = _vec(at)
+			add_child(fire)
+	for count: float in wish.get("tally", []): # what TallyWorks says, to compare with machines.py
+		print("at: tally ", count, " ", TallyWorks.turns(count), " ", [0, 1, 2].map(func(i: int) -> int: return TallyWorks.digit(count, i)))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var empty := _drawn()
 	print("empty: %d draw calls, %d triangles" % [empty[0], empty[1]] if wish.get("things", []).is_empty() and not wish.has("island") else "")
 	for shot: Dictionary in wish["shots"]:
 		_turn(shot.get("turn", {}))
+		if shot.has("fire"):
+			get_tree().call_group(&"fires", &"be", StringName(shot["fire"]), 0.0)
 		SkyLight.tell(&"kw_time", shot.get("time", 0.0))
 		camera.fov = shot.get("fov", 60.0)
 		var island := middle if shot.get("on_island", false) else Vector3.ZERO

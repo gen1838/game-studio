@@ -1,6 +1,53 @@
 {
-  "shrug_yard": {"file": "res://props/shrug_yard.glb", "size": [11.3, 2.9, 11], "solid": false, "triangles": 10338},
-  "shrug_shelf": {"file": "res://props/shrug_shelf.glb", "size": [1.5, 0.8, 0.45], "solid": false, "triangles": 844},
-  "shrug_bench": {"file": "res://props/shrug_bench.glb", "size": [1.5, 1.05, 0.5], "solid": false, "triangles": 922},
-  "shrug_tiles": {"file": "res://props/shrug_tiles.glb", "size": [1.7, 0.8, 1], "solid": false, "triangles": 792}
+ "about": "By props, fifth list: Shrug. Rows: a, b, c, d in turn, so that no two neighbours are alike; origin at the wall, on the ground, thing looks to +Z.",
+ "shrug_yard": {
+  "file": "res://props/shrug_yard.glb",
+  "solid": false,
+  "triangles": 10338,
+  "size": [
+   11.28,
+   2.88,
+   11.01
+  ]
+ },
+ "shrug_row_a": {
+  "file": "res://props/shrug_row_a.glb",
+  "solid": false,
+  "triangles": 1944,
+  "size": [
+   2.15,
+   2.34,
+   0.63
+  ]
+ },
+ "shrug_row_b": {
+  "file": "res://props/shrug_row_b.glb",
+  "solid": false,
+  "triangles": 1066,
+  "size": [
+   2.52,
+   1.24,
+   1.14
+  ]
+ },
+ "shrug_row_c": {
+  "file": "res://props/shrug_row_c.glb",
+  "solid": false,
+  "triangles": 1952,
+  "size": [
+   2.39,
+   2.15,
+   0.89
+  ]
+ },
+ "shrug_row_d": {
+  "file": "res://props/shrug_row_d.glb",
+  "solid": false,
+  "triangles": 878,
+  "size": [
+   2.58,
+   1.89,
+   1.43
+  ]
+ }
 }
