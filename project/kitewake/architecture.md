@@ -28,14 +28,31 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
 - **Renderer.** Compatibility, decided by the architect on 2026-12-25: it runs on old graphics cards, and pictures take 2 to 4 s here instead of 18 s with Forward+. Price: no volumetric fog, and a sun with shadows burns bright land out to white.
 - **`Rules`** (autoload). `Rules.num("flight.level_speed")` reads `numbers.json`. An unknown key, or a formula, is an error and gives 0. `Rules.list("later.wake_side")` reads a list. No tuning number is written in code.
 - **`Events`** (autoload). Signals only, no state. Sound, looks and display listen; they never change the game.
-- **`Game`** (autoload). Phase (`title`, `harbour`, `flying`, `paused`, `down`), current flight, clock `seconds()`, chance `random("part")`, restart, `progress` and `save()`. Only `Game` writes the phase.
-- **`Game.world`** (class `World`). Sky, player, camera, `kites()`, `add_kite(id, pilot, place)`, `sea_level`, and `flight`, the contents of `flights/<name>.json`. The first flight's file is `flights/first_flight.json`.
+- **`Game`** (autoload). Phase (`title`, `harbour`, `flying`, `paused`, `down`), current flight, clock `seconds()`, chance `random("part")`, restart, `progress`, `save()` and `quit()`, which stops the sound before the program ends. Only `Game` writes the phase.
+- **`Game.world`** (class `World`). Sky, player, camera, `kites()`, `add_kite(id, pilot, place)`, `sea_level`, and `flight`, the contents of `flights/<name>.json`. The first flight's file is `flights/first_flight.json`. A flight may name its own sky scene, `"sky": "res://flight/practice/practice_sky.tscn"`; without it `sky/sky.tscn` is used.
 - **`Air.sample(position) -> Air`** with `lift` in m/s up, `wind` as Vector3 and `cloud` from 0 to 1. The sky scene answers through `sample_air(position, out)`.
 - **Save.** `user://save.json`, version 1: `flights`, `flags`, `settings`. A damaged or newer file is copied aside before anything is written.
 - **`FlightModel`** (plain class, no scene). `step(input, air, delta)` changes `position`, `velocity`, `basis`, `speed`, `stalled`. Runs without a screen, thousands of steps a second.
 - **`KiteInput`**. `steer: Vector2` (x right, y up), `spread: float`, `slip: Vector2`, `fire`, `bell`, `line: bool`. Player, rivals and followers all fly the same kite through it. Nobody cheats, with one agreed exception: a rival gets extra pull while he climbs and gets into position. It never touches his aim, his warning or his opening.
 - **`Kite`** scene. Holds a `FlightModel`, hull, spring and a `pilot` whose `think(kite, delta)` returns a `KiteInput` each tick.
 - **Names and lines** come from `story/`. A name is written `{doorstep}` in a line and replaced from `names.json`.
+- **Buttons in hints.** One input action in square brackets, `[slip] when he whistles`, shows that button on the player's own device and stays until the player has done it. Known to do so: `steer`, `slip`, `spread`, `fire`, `bell`, `line`. Any other action shows its button and stays until the next goal. Without brackets a line is a goal and goes after six seconds. The ui finds the button, so never write a button's name.
+- **`Game.menu_deep`.** The ui sets it while a menu deeper than the pause screen is open. The pause action then does not resume the game.
+- **Settings.** Declared in `ui/options.gd` with their defaults, kept in `Game.progress["settings"]`, written only by the settings screen. Read them at the moment of use: `Options.num`, `Options.on`, `Options.word`. A new one is asked for at ux.
+
+  | Setting | Values | Who acts on it |
+  |---|---|---|
+  | `stick_speed`, `mouse_speed` | 0.5 to 2, 0.3 to 3 | gameplay: pilot |
+  | `invert_y` | on, off | gameplay: pilot |
+  | `hold_spread` | `hold`, `press` | gameplay: pilot |
+  | `help_aim` | on, off | gameplay: near misses of the player count. Nobody reads it yet |
+  | `help_damage` | 1, 0.5, 0 times the damage to the player | gameplay: kite. Nobody reads it yet |
+  | `help_warning` | 1, 1.5, 2 times the rival's warning | npc: rival. The ui's mirror reads it too |
+  | `reduce_motion` | on, off | gameplay: camera; art: effects; ux: menus |
+  | `volume_*` | 0 to 1 | ux sets the audio buses `Master`, `Music`, `Wind`, `Signals`, `Voices`; audio plays on them |
+  | The others | see the file | ux |
+
+- **Flags.** `Game.progress["flags"]`, each written by one role. `signatures`: a list of people's keys, such as `["tam", "barnaby"]`, each once, in the order they signed. Levels write it, the ui's lane book reads it. `<flight>_first_down`: who landed first. Levels write it.
 
 ## Test driver
 
@@ -61,8 +78,9 @@ Details added on 2026-12-25:
 ## Commands
 
 - `node kitewake/tools/setup.mjs`: finds or gets Godot 4.8 for this computer.
-- `node kitewake/tools/shot.mjs <drive.json> [--size 1920x1080]`: plays a drive and prints where the pictures and the log are. Without `out` or `file` they go to `kitewake/.tools/shots/<drive>/`. Without `shots` it needs no window.
-- `node kitewake/tools/test.mjs [part of a name]`: developer checks, under a minute. With a name only the matching `tests/test_*.gd`.
+- **`--own <folder>[,<folder>]`** works with the next three: they use the last commit plus only these folders from the working tree, in a private copy under `kitewake/.tools/own/`. Every role uses it. `kitewake/core/README.md` says more.
+- `node kitewake/tools/shot.mjs <drive.json> [--size 1920x1080]`: plays a drive and prints where the pictures and the log are. Without `out` or `file` they go to `shots/<drive>/` in `kitewake/.tools/` or in the private copy. Without `shots` it needs no window.
+- `node kitewake/tools/test.mjs [--only <part of a name>]`: developer checks, two processes at a time. `driver` and `release` are names too.
 - `node kitewake/tools/build.mjs test|windows|linux [folder]`: prints the build ID, `kite-` and 12 characters from a hash of the sources. A test build and a release of the same game share the ID. Program files stay out of Git.
 
-The commands take turns: a second one waits for the first. Each build is made from a copy of the sources, so a file somebody is still writing can break your run. Run it again before you look for a fault.
+Without `--own` the commands take turns, and a file somebody is still writing can break your run. That way is for the final check before a commit.

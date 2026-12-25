@@ -1,3 +1,11 @@
+# Work with `--own`: nobody breaks your run, and you wait for nobody
+
+- `node kitewake/tools/test.mjs --own kitewake/sound --only sound` tests the last commit plus **your** folder as it is now. `shot.mjs` and `build.mjs` take `--own` too.
+- Several folders or files: `--own kitewake/ui,kitewake/story/lines.json`. A folder brings `tests/test_<folder>_*.gd`, `tests/<folder>_*` and `tests/drives/<folder>_*` along.
+- Work of others that is not committed is not there. Name their folder too if you need it. The first run takes about 20 s longer.
+- `--only` takes parts of names: `--only test_flight_kite`, `--only rock,driver`. Without it everything runs, two processes at a time.
+- Without `--own` the tools use the working tree with everybody's half-saved files, one user at a time. That is for the lead's final check.
+
 # Where your part plugs in
 
 Put a file at the path below and the game uses it. Until then `core/standin/` fills the gap. If your file exists but does not load, that is an error and the stand-in is used. The stand-ins show the smallest version of each part.
@@ -8,7 +16,7 @@ Put a file at the path below and the game uses it. Until then `core/standin/` fi
 | `flight/kite.tscn` | gameplay | Node3D with `pilot`, `speed`, `hull`, `shots`, `velocity`, `place_at(pose: Transform3D, speed: float)`, `flags() -> Array[String]` |
 | `flight/player_pilot.gd` | gameplay | `think(kite: Node3D, delta: float) -> KiteInput`. Every pilot has this |
 | `flight/chase_camera.gd` | gameplay | A Camera3D with `target: Node3D` |
-| `flights/<name>.json` | levels | `start`, `sea_level`; the rest is for the runner. The first one is `first_flight.json`: the checks fly it |
+| `flights/<name>.json` | levels | `start`, `sea_level`, and `sky` if it has a sky scene of its own; the rest is for the runner. The first one is `first_flight.json`: the checks fly it |
 | `flights/runner.gd` | levels | A Node. Reads `Game.world.flight`, calls `Game.world.add_kite(...)` and `Game.finish_flight(won)` |
 | `pilots/*.gd` | npc | Pilots with `think`, handed to `add_kite(id, pilot, place)` |
 | `look/effects.tscn` | art | Listens to `Events`. Models are loaded by whoever shows them |
@@ -38,7 +46,8 @@ Put a file at the path below and the game uses it. Until then `core/standin/` fi
 
 ## Tools
 
-- `node kitewake/tools/shot.mjs drive.json [--size 1920x1080]`: pictures and log. Format: `project/kitewake/architecture.md`.
-- `node kitewake/tools/test.mjs [part of a name]`: all checks, or only the files in `tests/` that match.
-- Your checks: `tests/test_<topic>.gd`, `extends RefCounted`, functions `test_...(t: Check)`. See `tests/test_core.gd`.
-- `KITEWAKE_GODOT` names another Godot editor. The tools build from a copy in `.tools/`, so they never see a half-saved project of somebody else's build.
+- `node kitewake/tools/shot.mjs drive.json [--own ...] [--size 1920x1080]`: pictures and log. Format: `project/kitewake/architecture.md`.
+- `node kitewake/tools/test.mjs [--own ...] [--only ...]`: checks. It names the slowest five; keep one function under ten seconds, because a function cannot be split.
+- `BROKEN ui/menu.gd:12, folder ui/, owner ux: ...` means a file does not load, and whose it is.
+- Your checks: `tests/test_<folder>_<topic>.gd`, `extends RefCounted`, functions `test_...(t: Check)`. See `tests/test_core.gd`.
+- `KITEWAKE_GODOT` names another Godot editor.

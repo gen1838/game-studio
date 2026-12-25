@@ -156,6 +156,57 @@ func test_a_won_flight_is_remembered(t: Check) -> void:
 	t.ok(Game.progress["flights"]["first_flight"]["best_seconds"] < 1.0, "best time")
 
 
+func test_a_flight_names_its_sky(t: Check) -> void:
+	Game.start_flight("first_flight", 7)
+	await t.ticks(2)
+	var wanted: String = Game.world.flight.get("sky", World.SKY)
+	if ResourceLoader.exists(wanted):
+		t.equal(Game.world.sky.scene_file_path, wanted, "the sky of this flight")
+	else:
+		t.ok(Game.world.sky != null, "a stand-in")
+	Game.to_harbour()
+
+
+## The ui writes menu_deep once a frame, so this check stops it for a moment.
+func test_pause_goes_back_one_level_in_deep_menus(t: Check) -> void:
+	var ui := Game.world.get_parent().get_node("Ui")
+	Game.start_flight("first_flight", 7)
+	await t.ticks(2)
+	ui.process_mode = Node.PROCESS_MODE_DISABLED
+	await _press_pause(t)
+	t.equal(Game.phase, Game.PAUSED, "the first press pauses")
+	Game.menu_deep = true
+	await t.ticks(2)
+	await _press_pause(t)
+	t.equal(Game.phase, Game.PAUSED, "a press in a deep menu does not resume")
+	# As with many pictures a second: the press, then the ui closes its menu at the end of this tick, and
+	# only the next tick sees the press.
+	_send_pause(true)
+	Game.set_deferred(&"menu_deep", false)
+	await t.ticks(2)
+	_send_pause(false)
+	await t.ticks(2)
+	t.equal(Game.phase, Game.PAUSED, "nor when the ui closed that menu just before the tick")
+	await _press_pause(t)
+	t.equal(Game.phase, Game.FLYING, "the next press resumes")
+	ui.process_mode = Node.PROCESS_MODE_ALWAYS
+	Game.to_harbour()
+
+
+func _press_pause(t: Check) -> void:
+	for pressed: bool in [true, false]:
+		_send_pause(pressed)
+		await t.ticks(2)
+
+
+func _send_pause(pressed: bool) -> void:
+	var event := InputEventAction.new()
+	event.action = &"pause"
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
 func test_kites_come_and_go(t: Check) -> void:
 	Game.start_flight("first_flight", 7)
 	var count := Game.world.kites().size()

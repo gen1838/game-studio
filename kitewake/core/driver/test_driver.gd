@@ -203,7 +203,7 @@ func _finish() -> void:
 	if _log != null:
 		_log.close()
 	print("DRIVE errors=%d seconds=%s stand_ins=%s" % [_seen.size(), _seconds(), ",".join(Parts.stand_ins)])
-	get_tree().quit(0 if _seen.is_empty() else 1)
+	await Game.quit(0 if _seen.is_empty() else 1)
 
 
 func _note_state() -> void:

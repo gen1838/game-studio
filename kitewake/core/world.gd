@@ -33,7 +33,8 @@ func build(flight_name: String) -> void:
 	if not keep_sky:
 		_clear_sky()
 		_sky_flight = flight_name
-		sky = Parts.make(SKY, "res://core/standin/sky.gd")
+		# A flight may name a sky of its own, as the practice flight does.
+		sky = Parts.make(flight.get("sky", SKY), "res://core/standin/sky.gd")
 		sky.name = "Sky"
 		add_child(sky)
 		if sky.has_method(&"setup"):

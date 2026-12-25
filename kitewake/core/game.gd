@@ -23,6 +23,9 @@ var world: World = null
 var progress: Dictionary = {}
 ## Empty until something stops the game from saving. The ui should show it.
 var save_problem := ""
+## Set by the ui: true while a menu is open that lies deeper than the pause screen. The pause action then
+## belongs to the ui, as "one level back", and does not resume the game.
+var menu_deep := false
 ## Off in tests, where the window never has the focus.
 var pause_without_focus := true
 ## "kite-..." in a build, "source" when run from the editor.
@@ -31,6 +34,7 @@ var build_id := "source"
 var _save := SaveFile.new(SAVE_FILE)
 var _player_fell := false
 var _down_ticks := 0
+var _was_deep := false
 
 
 func _ready() -> void:
@@ -104,6 +108,18 @@ func resume() -> void:
 		_enter(FLYING)
 
 
+## Ends the program. The sound goes first: the audio thread needs a moment to let go of what was playing,
+## or the engine reports it as "resources still in use at exit".
+func quit(code: int = 0) -> void:
+	var sound := world.get_parent().get_node_or_null(^"Sound") if world != null else null
+	if sound != null:
+		sound.queue_free()
+		for i: int in 5:
+			await get_tree().process_frame
+			OS.delay_msec(20)
+	get_tree().quit(code)
+
+
 func save() -> bool:
 	save_problem = _save.write(progress)
 	if save_problem.is_empty():
@@ -130,12 +146,14 @@ func _physics_process(_delta: float) -> void:
 		if _down_ticks >= int(Rules.num("sky.restart_time") * Engine.physics_ticks_per_second):
 			restart()
 	if Input.is_action_just_pressed(&"pause"):
-		if phase == PAUSED:
-			resume()
-		else:
+		if phase != PAUSED:
 			pause()
+		# The ui may have closed that menu between the press and this tick, so the last tick counts too.
+		elif not menu_deep and not _was_deep:
+			resume()
 	elif Input.is_action_just_pressed(&"restart") and (phase == FLYING or phase == DOWN):
 		restart()
+	_was_deep = menu_deep
 
 
 func _notification(what: int) -> void:
