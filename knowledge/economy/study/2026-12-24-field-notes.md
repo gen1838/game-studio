@@ -1,5 +1,7 @@
 # Economy: field notes
 
+**Status: tested, not in use.** Closed by the owner on 2026-12-25. Agents who read these notes did no better than agents who did not (`evaluation/EXAMS-3D.md`). Kept as a record; do not read before work.
+
 For numbers tuned against simulated players. Tested in one game.
 
 ## Do this first

@@ -1,5 +1,7 @@
 # Interface field notes: what your own tests will not show you
 
+**Status: tested, not in use.** Closed by the owner on 2026-12-25. Agents who read these notes did no better than agents who did not (`evaluation/EXAMS-3D.md`). Kept as a record; do not read before work.
+
 ## Do this first
 1. **Write a press budget before the layout.** Rows: every action. Columns: pad, keys, phone, phone with large text. Count from where the last action left the selection to that action on a *different* thing. Count swipes, opening and closing. Write a target beside each row before you draw anything: on a phone, one tap for adjustments and two for the rest is reachable.
 2. **Build the test that counts this before the art.** `faults.mjs` does it on the live page. It tries every pair, so its pad average runs higher: use it to compare versions and to find the worst action.

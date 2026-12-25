@@ -1,11 +1,5 @@
 # Playbook changes waiting for the owner
 
-## Tested: short field notes for four roles. Advice: do not use them
-
-`knowledge/<role>/study/2026-12-24-field-notes.md` for environment, ux, npc and economy were drafts and were never in use. On 2026-12-25 agents with them scored 2.7 points lower on average than agents without, in 24 attempts on new 3D exams. By the rules fixed beforehand that is "no difference shown", close to "hurt" (`evaluation/EXAMS-3D.md`).
-
-**If the owner agrees:** this proposal is closed. The files stay as a record, marked "tested, not in use", and no role reads them before its work.
-
 From the study of 2026-12-24, after more sources were opened. The topic files and references are already updated. Nothing below is in a playbook yet.
 
 ## All roles
@@ -30,3 +24,6 @@ From the study of 2026-12-24, after more sources were opened. The topic files an
 - **qa:** an agent never tests a design it suggested.
 - **publishing:** plan more than 7 days for Steam review.
 - **producer:** keep about 50% in reserve on first-time work.
+
+## Closed
+- **Short field notes for environment, ux, npc and economy.** Not adopted; closed by the owner on 2026-12-25. In 24 attempts on new 3D exams, agents with them scored 2.7 points lower on average than agents without: no difference shown (`evaluation/EXAMS-3D.md`). The files stay in each role's `study/` folder as a record.

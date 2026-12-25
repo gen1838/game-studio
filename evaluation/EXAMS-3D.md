@@ -86,3 +86,5 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 **Limits.** Four roles of 21, one game, three attempts a side. Authors, reviewers, candidates and judges are the same family of model. In the environment exam "Telling shapes apart" gave nobody points, so 16 of 100 points could not show a difference.
 
 **What nobody got right, notes or not.** Interface: an arrow that shows where a shot is flying was read by many judges as "turn this way". Environment: rock in front of rock is nearly invisible at flying speed. NPC: dodging a fair warning hardly pays.
+
+**Decision.** On 2026-12-25 the owner closed the proposal. The field notes are marked "tested, not in use" and stay as a record.

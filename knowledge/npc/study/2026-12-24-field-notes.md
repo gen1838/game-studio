@@ -1,5 +1,7 @@
 # Field notes: enemies that hunt a player
 
+**Status: tested, not in use.** Closed by the owner on 2026-12-25. Agents who read these notes did no better than agents who did not (`evaluation/EXAMS-3D.md`). Kept as a record; do not read before work.
+
 For squads that chase, strike and let up. "(unproven)" means seen, but not tested as a fix.
 
 ## Do this first

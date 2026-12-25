@@ -1,5 +1,7 @@
 # Environment art: field notes
 
+**Status: tested, not in use.** Closed by the owner on 2026-12-25. Agents who read these notes did no better than agents who did not (`evaluation/EXAMS-3D.md`). Kept as a record; do not read before work.
+
 Capable artists shipped these faults. "(unproven)" means seen, not tested.
 
 ## Do this first
