@@ -1,47 +1,42 @@
 # Kitewake: effects audit
 
-By `effects`, 2026-12-25. Read from the code; one picture seen. **Look:** *no* = before the approved anime look, *near* = flat with a dark edge.
+By `effects`, 2026-12-25. **Look:** *no* = before the approved anime look, *near* = flat with a dark edge.
 
 | Effect | Tells the player | Trigger owned by | Look |
 |---|---|---|---|
 | Rising seeds, column | Warm air lifts you here | environment, `air_signs.gd` | **yes** |
 | Seeds round the camera | You are in lift | effects, `Air.sample` | **yes** |
 | Seeds, dust, streaks, practice | The same | gameplay, `motes.gd` | no: a third seed |
-| Falling leaves | Air sinks here | environment | no |
-| Leaves round the camera | You are sinking | effects | near |
-| Steam | Somebody is home | environment, `vents` | **yes, second version** |
+| Falling leaves, near and far | Air sinks here | environment; effects | **yes** |
+| Steam | Somebody is home | environment, `vents` | **yes** |
 | Wake lines | Ride here for speed | effects, `Wake.line` | **yes** |
 | Speed lines | You are fast, over 42 m/s | effects | **yes** |
-| Slip strokes | He jumped sideways | `kite_slipped` | near |
-| Bolts | Danger; red his, gold yours | `bolt_fired` | near |
-| Hit: star and scraps | Cloth was hit, here | `bolt_hit` | near |
-| Bell glow, true and false | A bell, that way | `bell_rung`, `bell_answered` | no: soft light |
+| Slip strokes | He jumped sideways | `kite_slipped` | **yes** |
+| Bolts, hits, open, fall, splash, dust | See `marks.md` | common events | **yes** |
+| Bell, true and false | A bell, that way | `bell_rung`, `bell_answered` | **yes**, new |
+| Patrol's lamp | Here you are seen | effects, `Patrol` | **yes**, new |
+| Fire | Someone works here | props, houses | **yes** |
 | Great bell | Maud rings | `Effects.great_bell` | no: soft light |
+| Cloud wisps | You are in cloud | effects | no |
 | Snow, rain | Weather | environment | no |
 
 **One meaning, three looks:** sky, camera box and practice each draw their own seed. One should serve all.
 
 **Never called:** `AirDrift.column`; only the art viewer shows it.
 
-**No effect answers:** `kite_fell`, `landed`, `took_off`, `cloud_entered`, `kite_opened`, `line_thrown`, `line_caught`, `gate_passed`.
+**No effect answers:** `cloud_entered`, `line_thrown`, `line_caught`, `gate_passed`.
 
 **Less motion:** of my effects the great bell, steam, seeds, wake and speed lines obey `reduce_motion`.
 
 **Flashing, from the code:** the false bell dips twice in 2.2 s, the great bell swells once. Several at once: not measured.
 
-## Ranked
+## Still to do, in order
 
-1. **Steam.** Hid houses. Done, see `steam.md`.
-2. **Rising seeds.** Drawn, see `seeds.md`. The rule players need most.
-3. **Wake lines.** Drawn, see `wake-lines.md`. The only sign of a rule from flight 7 on.
-4. **Speed lines.** Drawn, see `speed-lines.md`.
-5. **Line thrown and caught.**
-6. **Kite falls, rival opens.** They decide a fight.
-7. **Bolts and hits.** Work today; need the shared ink.
-8. **Falling leaves,** then both bells.
-9. **Landing dust, cloud wisps, snow, rain.**
-
-Steam is first because the lead asked; by message, seeds rank above it.
+1. **Line thrown and caught.**
+2. **A glint from Vesna's mirror,** one second before she looks.
+3. **Great bell** in the inked look.
+4. **Cloud wisps, snow, rain.**
+5. Seeds, steam and the gold wake in motion in a real flight.
 
 ## Shared rules
 
@@ -52,4 +47,4 @@ Steam is first because the lead asked; by message, seeds rank above it.
 
 ## Not known
 
-Frame time on a player's computer. How any of it feels in motion.
+Frame time on a player's computer. 

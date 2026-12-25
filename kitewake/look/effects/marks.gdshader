@@ -28,7 +28,7 @@ void vertex() {
 	float far = max(-home.z, 0.05);
 	float metres = far * 2.0 / (1080.0 * abs(PROJECTION_MATRIX[1][1]));
 	// Never so small that only ink is left.
-	float least = mark.x == OPEN ? 62.0 : (mark.x == STAR ? 13.0 : (mark.x == SCRAP ? 4.0 : 5.0));
+	float least = mark.x == OPEN ? 62.0 : (mark.x == STAR ? 23.0 : (mark.x == SCRAP ? 6.0 : 5.0));
 	size = max(size, least * metres);
 	if (mark.x == OPEN) {
 		// Near, the strokes would fill the view.
@@ -57,6 +57,7 @@ void fragment() {
 	float inside = -1.0;         // of the card's size, in from the edge
 	vec3 paint = mark_paint;
 	float line = ink_px;
+	float thin = 9.0; // most ink, so that a narrow stroke keeps a light core before dark rock
 
 	if (kind == STAR) {
 		float turn = atan(p.y, p.x) / TAU * 7.0 + 7.0;
@@ -101,13 +102,16 @@ void fragment() {
 		float to = 0.80 + 0.19 * dice(number * 2.0 + 8.0);
 		float along = (length(p) - from) / 0.42;
 		// Close up they stay slim: he is what counts, not they.
-		inside = min(min(min(0.092, 12.0 / one) * min(along, 1.0) - abs(aside), to - length(p)), along);
+		float half_ = min(0.092, 12.0 / one) * min(along, 1.0);
+		inside = min(min(half_ - abs(aside), to - length(p)), along);
+		thin = max(half_ * one * 0.42, 0.5);
 		paint = pale.rgb;
 		line = ink_px + 0.6;
 	}
 
 	// Small and far, the ink gets thinner so that the light inside survives on a dark ground.
-	line = min(line, max(one * (kind == OPEN ? 0.034 : 0.12), 1.0));
+	line = min(line, max(one * (kind == OPEN ? 0.034 : (kind == STAR ? 0.055 : 0.12)), 1.0));
+	line = min(line, thin);
 	inside *= one;
 	if (inside < -0.45) {
 		discard;

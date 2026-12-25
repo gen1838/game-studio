@@ -22,6 +22,10 @@ A second value sets another time; 0 is at once. All fires: `get_tree().call_grou
 - Flames are drawn 12 times a second, as in film. With less motion they move at about a fifth of the speed.
 - Orange and straw, never red.
 
+## In a house
+
+`FireLook.hearth()` is a small flame without coals, .5 m wide, .45 m high, one draw, not drawn beyond 70 m. It stands at the mark "fire", its +Z looks out of the hearth. It is not in the group "fires", so it burns on when the furnace goes out. Seen on a bench: PASS by eye. In the house: NOT_RUN.
+
 ## Cost
 
 One draw, 152 triangles, nothing beyond 900 m. Frame time on a player's computer: NOT_RUN.

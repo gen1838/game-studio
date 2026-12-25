@@ -64,6 +64,7 @@ func _ready() -> void:
 	_hear(events, &"phase_changed", func(_from: StringName, _to: StringName) -> void: _read_settings())
 	_read_settings()
 	CloudTop.prepare()
+	add_child(_lamp_sample)
 
 
 ## World takes the effects of a flight out of the tree and frees them only at the end of the tick. What is still
@@ -104,6 +105,7 @@ func _process(delta: float) -> void:
 	cloud_light.follow(at, air.cloud, world.get(&"sea_level") if world != null else -100000.0, delta)
 	seeds.follow(maxf(air.lift - 0.5, 0.0), delta)
 	leaves.follow(maxf(-air.lift - 0.5, 0.0), delta)
+	_shine(delta)
 	var player := _player()
 	speed_lines.follow(at, player.get(&"velocity") if player != null else Vector3.ZERO, delta)
 
@@ -125,7 +127,7 @@ func _look(kite: Node3D) -> Node:
 
 
 func _on_bolt_fired(kite: Node3D, at: Vector3, velocity: Vector3) -> void:
-	bolts.fire(at, velocity, kite != _player(), kite)
+	bolts.fire(at, velocity, kite != _player() and not _friend(kite), kite)
 
 
 func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, at: Vector3) -> void:
@@ -163,7 +165,13 @@ func _on_hull_changed(kite: Node3D, hull: float) -> void:
 		look.call(&"set_hurt", 1.0 - hull / float(_hull[kite]))
 
 
+## Red means danger to you. A friend never carries it, neither as a pennant nor on his bolts.
+func _friend(kite: Node3D) -> bool:
+	return is_instance_valid(kite) and kite.has_method(&"is_friend") and kite.call(&"is_friend")
+
+
 func _warn(kite: Node3D, up: bool) -> void:
+	up = up and not _friend(kite)
 	var look := _look(kite)
 	if look != null and look.has_method(&"set_pennant"):
 		look.call(&"set_pennant", up)
@@ -171,3 +179,26 @@ func _warn(kite: Node3D, up: bool) -> void:
 
 func _on_kite_removed(kite: Node3D) -> void:
 	_hull.erase(kite)
+
+
+## Light of each patrol that is in the air.
+var _lamps: Dictionary = {}
+## Never used. With it the way of drawing is there before the flight begins, see core/preparing.gd.
+var _lamp_sample := LampLook.new()
+
+
+func _shine(delta: float) -> void:
+	var world := _world()
+	var kites: Array = world.call(&"kites") if world != null else []
+	for kite: Variant in _lamps.keys():
+		if not is_instance_valid(kite) or kite not in kites or not (kite as Node3D).get(&"pilot") is Patrol:
+			(_lamps[kite] as Node).queue_free()
+			_lamps.erase(kite)
+	for kite: Node3D in kites:
+		var patrol := kite.get(&"pilot") as Patrol
+		if patrol == null or not patrol.lamp:
+			continue
+		if not _lamps.has(kite):
+			_lamps[kite] = LampLook.new()
+			add_child(_lamps[kite])
+		(_lamps[kite] as LampLook).follow(kite, patrol, _player(), delta)

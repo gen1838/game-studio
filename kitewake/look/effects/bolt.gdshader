@@ -25,7 +25,9 @@ void vertex() {
 	vec3 way = normalize((VIEW_MATRIX * vec4(MODEL_MATRIX[2].xyz, 0.0)).xyz);
 	float far = max(-head.z, 0.3);
 	float pixel = far * 2.0 / (1080.0 * abs(PROJECTION_MATRIX[1][1]));
-	float radius = max(mix(0.20, 0.24, theirs), pixel * mix(5.0, 9.0, theirs)) * strength;
+	// Theirs swells on its last 100 m, more than distance alone would make it: a dot becomes a threat.
+	float least = mix(5.0, 9.0 + 13.0 * smoothstep(100.0, 20.0, far), theirs);
+	float radius = max(mix(0.20, 0.24, theirs), pixel * least) * strength;
 	vec3 tail = head + way * max(mix(5.5, 8.0, theirs), pixel * mix(26.0, 30.0, theirs)) * strength;
 	// Behind the eye nothing can be drawn, so the tail ends before it.
 	tail = tail.z > -0.4 ? mix(head, tail, clamp((-0.4 - head.z) / max(tail.z - head.z, 0.001), 0.0, 1.0)) : tail;
@@ -39,7 +41,7 @@ void vertex() {
 	sizes = vec3(radius / pixel, 0.6, min(seen / per_pixel, 700.0));
 	// Square corners at both ends, with room for the ink's soft edge.
 	float rim = sizes.x + 2.0;
-	spot = vec2(UV.x < 0.0 ? -rim : sizes.z + 2.0, UV.y * rim);
+	spot = vec2(UV.x < 0.0 ? -rim : max(sizes.z + 2.0, rim), UV.y * rim);
 	vec2 at = a + (flat_way * spot.x + aside * spot.y) * per_pixel;
 	POSITION = PROJECTION_MATRIX * vec4(vec3(at, -1.0) * far, 1.0);
 }

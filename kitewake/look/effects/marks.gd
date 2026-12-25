@@ -18,6 +18,8 @@ const LET_GO := 0.12
 const FALL_FOR := 9.0
 ## Seconds between two scraps of a falling kite.
 const LOSES := 0.2
+## Metres from the camera up to which a splash has its true size.
+const SPLASH_NEAR := 110.0
 
 static var _shared: ShaderMaterial = null
 
@@ -130,12 +132,15 @@ func _puff_under(at: Transform3D, speed: Vector3, strength: float) -> void:
 		puff.drag = 1.7
 
 
-## Something drops into the cloud sea: a crown of cloud that opens outward.
+## Something drops into the cloud sea: a crown of cloud that opens outward. Far off it is larger and slower, because
+## it tells the player that he has brought somebody down.
 func splash(at: Vector3) -> void:
+	var camera := get_viewport().get_camera_3d()
+	var more := clampf(camera.global_position.distance_to(at) / SPLASH_NEAR, 1.0, 2.8) if camera != null else 1.0
 	for i in 4 if _calm else 9:
 		var way := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 9.0 + _chance.randf_range(-0.2, 0.2))
-		var puff := _add(PUFF, at + way * 2.5, _chance.randf_range(1.0, 1.5), _chance.randf_range(3.2, 5.2), CLOUD)
-		puff.speed = Vector3.ZERO if _calm else way * 10.0 + Vector3.UP * _chance.randf_range(8.0, 15.0)
+		var puff := _add(PUFF, at + way * 2.5 * more, _chance.randf_range(1.0, 1.5) * sqrt(more), _chance.randf_range(3.2, 5.2) * more, CLOUD)
+		puff.speed = Vector3.ZERO if _calm else (way * 10.0 + Vector3.UP * _chance.randf_range(8.0, 15.0)) * more
 		puff.drag = 2.4
 		puff.sinks = 3.0
 

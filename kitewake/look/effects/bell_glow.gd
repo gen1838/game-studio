@@ -6,8 +6,8 @@ extends Node3D
 const SHADER := preload("res://look/effects/bell_glow.gdshader")
 const LIFE := 2.2
 const REACH := 400.0
-## Metres from the camera at which the light is drawn, inside the cloud that hides the bell.
-const DRAWN_AT := 18.0
+## Metres from the camera at which the light is drawn: inside the cloud that hides the bell, but behind the player.
+const DRAWN_AT := 14.0
 
 ## {"at", "age", "false", "shown", "paint"}
 var _ringing: Array[Dictionary] = []
@@ -68,5 +68,5 @@ func follow(camera: Vector3, cloud: float, delta: float) -> void:
 				strength *= 1.0 - 0.95 * smoothstep(0.16, 0.08, absf(age - dip))
 		var paint: ShaderMaterial = bell["paint"]
 		paint.set_shader_parameter(&"age", age)
-		paint.set_shader_parameter(&"strength", strength * lerpf(0.45, 1.0, cloud))
+		paint.set_shader_parameter(&"strength", strength * lerpf(0.7, 1.0, cloud))
 		paint.set_shader_parameter(&"wide", tan(deg_to_rad(lerpf(1.6, 13.0, sqrt(clampf(away / REACH, 0.0, 1.0))))) * 1.6)

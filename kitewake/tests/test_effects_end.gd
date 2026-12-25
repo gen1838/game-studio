@@ -69,3 +69,29 @@ func test_a_signal_ends_the_flight(t: Check) -> void:
 		await t.ticks(3)
 		t.ok(Game.world.get_node_or_null(^"Effects") == null, "%s ended the flight" % called)
 	Game.to_harbour()
+
+
+class Friend:
+	extends Level
+	var friend := true
+
+
+## Red says "this one attacks you": the pennant and the bolts of a rival, never those of a friend who helps you.
+func test_a_friend_is_never_red(t: Check) -> void:
+	Game.start_flight("first_flight", 7)
+	var rival := Game.world.add_kite(&"check_rival", Level.new(), {"position": [0, 300, -80]})
+	var friend := Game.world.add_kite(&"check_friend", Friend.new(), {"position": [40, 300, -80]})
+	await t.ticks(3)
+	t.ok(friend.is_friend() and not rival.is_friend(), "one is a friend, the other is not")
+	var bolts: BoltsLook = Game.world.get_node(^"Effects").bolts
+	for kite: Node3D in [rival, friend, Game.world.player]:
+		bolts.clear()
+		Events.attack_warned.emit(kite, rival if kite == friend else Game.world.player)
+		Events.bolt_fired.emit(kite, kite.position, Vector3(0, 90, 0))
+		t.ok(bolts._flying.size() == 1 and bolts._flying[0]["hostile"] == (kite == rival), "%s: his bolt is red only if he is the rival" % kite.name)
+		var look := kite.get_node_or_null(^"Look")
+		if kite != Game.world.player:
+			t.ok(look != null and look.has_method(&"set_pennant"), "%s has a look" % kite.name)
+			t.ok(look != null and look.get(&"_pennant_up") == (kite == rival), "%s: his pennant is up only if he is the rival" % kite.name)
+		Events.attack_ended.emit(kite)
+	Game.to_harbour()

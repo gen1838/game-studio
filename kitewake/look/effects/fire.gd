@@ -17,9 +17,11 @@ const WIDE := 2.35
 const FRONT := 7.0
 
 static var _mesh: ArrayMesh = null
+static var _small: ArrayMesh = null
 
 var state := &"burning"
 var _paint: ShaderMaterial
+var _shown := MeshInstance3D.new()
 var _from := Vector2.ONE
 var _now := Vector2.ONE
 var _age := 0.0
@@ -30,14 +32,29 @@ func _init() -> void:
 	add_to_group(&"fires")
 	if _mesh == null:
 		_mesh = _build()
-	var shown := MeshInstance3D.new()
 	_paint = EffectShapes.paint(SHADER)
-	shown.mesh = _mesh
-	shown.material_override = _paint
-	shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	shown.visibility_range_end = 900.0
-	add_child(shown)
+	_shown.mesh = _mesh
+	_shown.material_override = _paint
+	_shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_shown.visibility_range_end = 900.0
+	add_child(_shown)
 	set_process(false)
+
+
+## The flame in the hearth of a house, without coals: .5 m wide, .45 m high, seen up to 70 m. Its foot is where it
+## stands, +Z looks out of the hearth. Not in the group "fires": it burns on when the furnace goes out.
+static func hearth() -> FireLook:
+	var fire := FireLook.new()
+	fire.remove_from_group(&"fires")
+	if _small == null:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_card(st, -0.25, 0.0)
+		_small = st.commit()
+	fire._shown.mesh = _small
+	fire._shown.scale = Vector3.ONE * 0.106
+	fire._shown.visibility_range_end = 70.0
+	return fire
 
 
 func _ready() -> void:
@@ -78,12 +95,17 @@ static func _build() -> ArrayMesh:
 		var middle := Vector3(-1.62 + (i % 5) * 0.81 + chance.randf_range(-0.12, 0.12) + (0.1 if row == 1 else 0.0), 0.56 + row * 0.17, FRONT - 0.45 - row * 0.6)
 		var turn := Basis.from_euler(Vector3(chance.randf_range(-0.25, 0.25), chance.randf_range(-0.5, 0.5), chance.randf_range(-0.25, 0.25)))
 		_lump(st, middle, turn, Vector3(chance.randf_range(0.36, 0.46), chance.randf_range(0.26, 0.34), chance.randf_range(0.34, 0.44)), i)
+	_card(st, 0.35, FRONT - 1.35)
+	return st.commit()
+
+
+## The card with the flames.
+static func _card(st: SurfaceTool, foot: float, before: float) -> void:
 	st.set_normal(Vector3.BACK)
 	st.set_uv2(Vector2(1.0, 0.0))
 	for corner: Vector2 in [Vector2(-1, 0), Vector2(-1, 1), Vector2(1, 0), Vector2(1, 0), Vector2(-1, 1), Vector2(1, 1)]:
 		st.set_uv(corner)
-		st.add_vertex(Vector3(corner.x * WIDE, 0.35 + corner.y * HIGH, FRONT - 1.35))
-	return st.commit()
+		st.add_vertex(Vector3(corner.x * WIDE, foot + corner.y * HIGH, before))
 
 
 ## A rough block, smaller at the top. UV runs -1..1 on every face, so that the shader finds its edges.
