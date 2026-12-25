@@ -76,7 +76,7 @@ void fragment() {
 		inside = min(room.x * max(abs(over), 0.3), room.y) * smoothstep(1.0, 0.75, life) - (1.0 - smoothstep(1.0, 0.75, life)) * 0.4;
 		paint = over > 0.0 ? mark_paint : mark_paint * an_shade(mark_paint);
 	} else if (kind == PUFF) {
-		// Round balls that swell, then are eaten from below. Never see-through.
+		// Round balls that swell; then the air eats them from above until a thin crescent is left. Never see-through.
 		float swell = 1.0 - pow(1.0 - min(life * 2.2, 1.0), 2.0);
 		float gone = smoothstep(0.35, 1.0, life);
 		float shade = -1.0;
@@ -84,10 +84,12 @@ void fragment() {
 			float a = float(i) / 5.0 * TAU + own * 9.0;
 			vec2 at = i == 0 ? vec2(0.0, 0.08) : vec2(cos(a), sin(a) * 0.6) * 0.42 * swell;
 			float r = (i == 0 ? 0.44 : mix(0.26, 0.38, dice(own * 7.0 + float(i)))) * mix(0.5, 1.0, swell);
-			r -= gone * mix(0.34, 0.5, dice(own * 3.0 + float(i)));
+			r -= gone * 0.10;
 			inside = max(inside, r - length(p - at));
 			shade = max(shade, r - length(p - at - vec2(0.07, 0.10)));
 		}
+		vec2 bite = p - vec2((own - 0.5) * 0.9, 0.62);
+		inside = min(inside, length(bite) + 0.05 * sin(atan(bite.x, bite.y) * 5.0 + own * 30.0) - gone * 1.5 + 0.10);
 		paint = shade > 0.0 ? mark_paint : mark_paint * an_shade(mark_paint);
 	} else {
 		// Strokes that point at him from all round, long and short, the thick end outside. `life` 0..1: they close in.
@@ -98,7 +100,8 @@ void fragment() {
 		float from = 0.50 + 0.10 * dice(number + 3.0) + (1.0 - life) * 0.36;
 		float to = 0.80 + 0.19 * dice(number * 2.0 + 8.0);
 		float along = (length(p) - from) / 0.42;
-		inside = min(min(0.092 * min(along, 1.0) - abs(aside), to - length(p)), along);
+		// Close up they stay slim: he is what counts, not they.
+		inside = min(min(min(0.092, 12.0 / one) * min(along, 1.0) - abs(aside), to - length(p)), along);
 		paint = pale.rgb;
 		line = ink_px + 0.6;
 	}

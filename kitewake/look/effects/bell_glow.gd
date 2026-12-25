@@ -21,12 +21,18 @@ func _init() -> void:
 		st.set_uv(corner)
 		st.add_vertex(Vector3(corner.x, corner.y, 0))
 	_shape = st.commit()
+	# Never seen. With it the way of drawing is there before the flight begins, see core/preparing.gd.
+	_light(EffectShapes.paint(SHADER)).hide()
 
 
 func ring(at: Vector3, false_bell: bool = false) -> void:
 	var paint := EffectShapes.paint(SHADER)
 	paint.render_priority = 20
 	paint.set_shader_parameter(&"strength", 0.0)
+	_ringing.append({"at": at, "age": 0.0, "false": false_bell, "shown": _light(paint), "paint": paint})
+
+
+func _light(paint: ShaderMaterial) -> MeshInstance3D:
 	var shown := MeshInstance3D.new()
 	shown.mesh = _shape
 	shown.material_override = paint
@@ -34,7 +40,7 @@ func ring(at: Vector3, false_bell: bool = false) -> void:
 	shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shown.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(shown)
-	_ringing.append({"at": at, "age": 0.0, "false": false_bell, "shown": shown, "paint": paint})
+	return shown
 
 
 func clear() -> void:

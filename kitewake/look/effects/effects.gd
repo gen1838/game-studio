@@ -16,7 +16,7 @@ var speed_lines := SpeedLines.new()
 var bells := BellGlow.new()
 var cloud_light := CloudLight.new()
 var seeds := SeedsLook.round_view()
-var leaves := AirDrift.round_view(false)
+var leaves := LeavesLook.round_view()
 
 ## Full hull of each kite: the most ever seen.
 var _hull: Dictionary = {}
@@ -55,14 +55,15 @@ func _ready() -> void:
 	_hear(events, &"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
 	_hear(events, &"kite_opened", func(kite: Node3D, _most: float) -> void: marks.open(kite))
 	_hear(events, &"kite_closed", func(kite: Node3D) -> void: marks.close(kite))
-	_hear(events, &"kite_fell", func(kite: Node3D, _reason: String) -> void: marks.fall(kite, _sea()))
-	_hear(events, &"landed", func(kite: Node3D, speed: float) -> void: _on_deck(kite, inverse_lerp(6.0, 24.0, speed)))
-	_hear(events, &"took_off", func(kite: Node3D) -> void: _on_deck(kite, 0.25))
+	_hear(events, &"kite_fell", func(kite: Node3D, _reason: String) -> void: marks.fall(kite, _sea(), _cloth(kite)))
+	_hear(events, &"landed", func(kite: Node3D, speed: float) -> void: marks.dust(kite, clampf(inverse_lerp(6.0, 24.0, speed), 0.0, 1.0)))
+	_hear(events, &"took_off", func(kite: Node3D) -> void: marks.dust(kite, 0.25))
 	_hear(events, &"kite_removed", _on_kite_removed)
 	_hear(events, &"flight_started", func(_flight: String, _seed: int) -> void: clear())
 	# The settings can only change while the game is not flying.
 	_hear(events, &"phase_changed", func(_from: StringName, _to: StringName) -> void: _read_settings())
 	_read_settings()
+	CloudTop.prepare()
 
 
 ## World takes the effects of a flight out of the tree and frees them only at the end of the tick. What is still
@@ -78,6 +79,7 @@ func _read_settings() -> void:
 	var calm: bool = Options.on("reduce_motion")
 	SteamLook.be_calm(calm)
 	SeedsLook.be_calm(calm)
+	LeavesLook.be_calm(calm)
 	speed_lines.be_calm(calm)
 	marks.be_calm(calm)
 
@@ -101,7 +103,7 @@ func _process(delta: float) -> void:
 	var world := _world()
 	cloud_light.follow(at, air.cloud, world.get(&"sea_level") if world != null else -100000.0, delta)
 	seeds.follow(maxf(air.lift - 0.5, 0.0), delta)
-	leaves.follow(at, minf(air.lift + 0.5, 0.0), delta)
+	leaves.follow(maxf(-air.lift - 0.5, 0.0), delta)
 	var player := _player()
 	speed_lines.follow(at, player.get(&"velocity") if player != null else Vector3.ZERO, delta)
 
@@ -127,15 +129,18 @@ func _on_bolt_fired(kite: Node3D, at: Vector3, velocity: Vector3) -> void:
 
 
 func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, at: Vector3) -> void:
-	bolts.stop(at, by)
+	var place := bolts.stop(at, by, kite)
 	var carried: Variant = kite.get(&"velocity") if is_instance_valid(kite) else null
 	var open: bool = is_instance_valid(kite) and kite.has_method(&"is_open") and kite.call(&"is_open")
-	marks.burst(at, carried if carried is Vector3 else Vector3.ZERO, MarksLook.CLOTH_A, MarksLook.CLOTH_B, open)
+	marks.burst(place, carried if carried is Vector3 else Vector3.ZERO, _cloth(kite), open)
 
 
-func _on_deck(kite: Node3D, strength: float) -> void:
-	var speed: Variant = kite.get(&"velocity")
-	marks.dust(kite.global_position + Vector3.DOWN * 1.3, speed if speed is Vector3 else -kite.global_basis.z, clampf(strength, 0.0, 1.0))
+## Main and second cloth of this kite, for what is torn off it.
+func _cloth(kite: Node3D) -> Array[Color]:
+	var look := _look(kite)
+	if look != null and look.has_method(&"cloth_colors"):
+		return look.call(&"cloth_colors")
+	return MarksLook.CLOTH
 
 
 func _sea() -> float:

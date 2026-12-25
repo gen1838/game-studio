@@ -19,6 +19,12 @@ varying float along;
 varying float side;
 varying float wide;  // half, in pixels
 varying float ink;
+varying float seed_of;
+
+// Air has no hard edge: on one side the line breaks off again and again.
+float edge_held(float at_, float side_, float seed_) {
+	return side_ > 0.0 ? 1.0 : smoothstep(0.10, -0.05, sin(at_ * 13.0 + seed_ * 40.0) * sin(at_ * 5.7 + seed_ * 17.0));
+}
 
 void vertex() {
 	vec4 own = INSTANCE_CUSTOM;
@@ -26,6 +32,7 @@ void vertex() {
 	vec3 eye = CAMERA_POSITION_WORLD;
 	float line = VIEWPORT_SIZE.y / 1080.0;
 	along = UV.x;
+	seed_of = own.z;
 	vec3 a;
 	vec3 b;
 	float strong;
@@ -44,19 +51,20 @@ void vertex() {
 		float far = distance(at, eye);
 		vec4 screen = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(at + way * mix(1.5, 4.0, fast), 1.0));
 		strong = screen.w > 0.1 ? smoothstep(0.55, 0.9, length(screen.xy / screen.w)) : 0.0; // of its inner tip
-		strong *= fast * smoothstep(5.0, 10.0, far) * smoothstep(38.0, 28.0, far) * step(own.w, 0.2 + 0.4 * fast);
-		a = at - way * mix(1.5, 4.0, fast);
-		b = at + way * mix(1.5, 4.0, fast);
+		strong *= smoothstep(0.0, 0.12, fast) * smoothstep(5.0, 10.0, far) * smoothstep(38.0, 28.0, far) * step(own.w, 0.12 + 0.48 * fast);
+		a = at - way * mix(2.4, 4.2, fast) * mix(0.5, 1.0, strong);
+		b = at + way * mix(2.4, 4.2, fast) * mix(0.5, 1.0, strong);
 	}
 	vec3 p = mix(a, b, UV.x);
 	float pixel = max(distance(p, eye), 0.1) * 2.0 / (VIEWPORT_SIZE.y * zoom);
-	wide = 3.2 * line * strong;
+	// Speed adds strokes and length. A stroke is never so thin that only its dark edge would be left.
+	wide = mix(2.4, 3.2, strong) * line;
 	ink = 1.0 * line;
 	vec3 across = normalize(cross(b - a, eye - p) + vec3(1e-5));
 	p += across * UV.y * (wide + 1.0) * pixel;
 	side = UV.y * (wide + 1.0);
 	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(p, 1.0));
-	if (strong < 0.02) {
+	if (strong < 0.12) {
 		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
 	}
 }
@@ -67,7 +75,9 @@ void fragment() {
 	if (inside < -0.45) {
 		discard;
 	}
-	vec3 body = mix(INK, WHITE, smoothstep(ink - 0.5, ink + 0.5, inside));
+	float held = ink * edge_held(along, side, seed_of);
+	vec3 body = mix(WHITE, INK, (1.0 - smoothstep(held - 0.5, held + 0.5, inside)) * smoothstep(0.0, 0.4, held));
 	ALBEDO = an_screen(body * mix(vec3(1.0), an_day(), 0.5), AN_WHITE);
-	ALPHA = clamp(inside + 0.5, 0.0, 1.0) * 0.85;
+	// The end it comes from is lost in the air; with less motion the end towards the middle.
+	ALPHA = clamp(inside + 0.5, 0.0, 1.0) * 0.85 * smoothstep(0.0, 0.5, along);
 }

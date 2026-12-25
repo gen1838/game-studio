@@ -309,7 +309,7 @@ func _shoot(delta: float) -> void:
 	if bow.bolts.is_empty():
 		return
 	var mine := _is_player()
-	for hit: Crossbow.Hit in bow.fly(delta, _marks(mine), _hit_radius(mine), _rock_between):
+	for hit: Crossbow.Hit in bow.fly(delta, bolt_marks(), bolt_reach(), _rock_between):
 		_strike(hit, mine)
 
 
@@ -322,9 +322,9 @@ func _may_shoot() -> bool:
 
 ## Whom these bolts can hit. The player's: every rival, never a friend. A rival's: only his target, so that
 ## nobody dies of a bolt that was meant for somebody else.
-func _marks(mine: bool) -> Array[Node3D]:
+func bolt_marks() -> Array[Node3D]:
 	var marks: Array[Node3D] = []
-	if mine:
+	if _is_player():
 		for other: Node3D in Game.world.kites():
 			if other != self and other is Kite and other.is_foe():
 				marks.append(other)
@@ -341,8 +341,8 @@ func _marks(mine: bool) -> Array[Node3D]:
 	return marks
 
 
-func _hit_radius(mine: bool) -> float:
-	if not mine:
+func bolt_reach() -> float:
+	if not _is_player():
 		return Rules.num("first_rival.hit_radius_on_you")
 	var usual := Rules.num("player_arms.hit_radius_on_rival")
 	return maxf(Feel.num("help.aim_radius"), usual) if Options.on("help_aim") else usual

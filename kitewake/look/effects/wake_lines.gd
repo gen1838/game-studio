@@ -12,7 +12,7 @@ const SHADER := preload("res://look/effects/wake_lines.gdshader")
 const SEEN := 180.0
 ## How far lines keep from the aim, in halves of the screen's height, and from the middle of a kite, in metres.
 const AIM_CLEAR := 0.1
-const KITE_CLEAR := 5.0
+const KITE_CLEAR := 3.5
 ## As many places as the shader takes.
 const CLEARS := 9
 ## So fast a line turns gold or pale again, in shares a second.
@@ -32,6 +32,13 @@ func _ready() -> void:
 	mesh = _lines
 	_paint = EffectShapes.paint(SHADER)
 	material_override = _paint
+	# Never seen. While there is no wake the mesh is empty, and core/preparing.gd could not draw it before the flight.
+	var sample := MeshInstance3D.new()
+	sample.mesh = EffectShapes.card()
+	sample.material_override = _paint
+	sample.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sample.hide()
+	add_child(sample)
 
 
 func _process(delta: float) -> void:

@@ -18,23 +18,29 @@ func _ready() -> void:
 	var uvs: PackedVector2Array = stroke[Mesh.ARRAY_TEX_UV]
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for start: Vector2 in [Vector2(-3.9, 1.0), Vector2(3.9, 1.0), Vector2(-2.0, -0.1), Vector2(2.0, -0.1), Vector2(0.0, -0.7)]:
+	for start: Vector2 in [Vector2(-2.5, 0.6), Vector2(2.5, 0.6), Vector2(-1.3, -0.1), Vector2(1.3, -0.1), Vector2(0.0, -0.5)]:
 		for i in points.size():
 			st.set_uv(uvs[i])
 			st.set_uv2(start)
 			st.add_vertex(points[i])
 	_shape = st.commit()
+	# Never seen. With it the way of drawing is there before the flight begins, see core/preparing.gd.
+	_stroke(EffectShapes.paint(SHADER)).hide()
 
 
 func start(kite: Node3D, time: float = 0.5) -> void:
 	var paint := EffectShapes.paint(SHADER)
+	_running.append({"kite": kite, "age": 0.0, "time": time, "path": PackedVector3Array(), "shown": _stroke(paint), "paint": paint, "wait": 0.0})
+
+
+func _stroke(paint: ShaderMaterial) -> MeshInstance3D:
 	var shown := MeshInstance3D.new()
 	shown.mesh = _shape
 	shown.material_override = paint
 	shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shown.custom_aabb = AABB(Vector3.ONE * -9000.0, Vector3.ONE * 18000.0)
 	add_child(shown)
-	_running.append({"kite": kite, "age": 0.0, "time": time, "path": PackedVector3Array(), "shown": shown, "paint": paint, "wait": 0.0})
+	return shown
 
 
 func clear() -> void:

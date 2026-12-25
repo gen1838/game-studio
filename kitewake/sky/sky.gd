@@ -197,11 +197,11 @@ func _show_signs(air: Dictionary, number: int) -> void:
 			var top: float = air["top"]
 			var count := int(air.get("seeds", SEEDS))
 			if count > 0:
-				signs.add_child(AirSigns.warm(Vector3(at[0], _sea, at[1]), LaneMap.warm_radius(air), top - _sea, LaneMap.lift(air), count))
+				signs.add_child(SeedsLook.column(Vector3(at[0], _sea, at[1]), LaneMap.warm_radius(air), top - _sea, LaneMap.lift(air), count))
 			if _caps.has(id):
 				SkyCloud.put(signs, 3, Transform3D(Basis.from_scale(Vector3(0.8, 0.55, 1.0)), LaneMap.point(_caps[id]["at"])), false, id)
 		"sink":
-			signs.add_child(AirSigns.sinking(LaneMap.point(at), LaneMap.point(air["size"]), -LaneMap.lift(air)))
+			signs.add_child(LeavesLook.sinking(LaneMap.point(at), LaneMap.point(air["size"]), -LaneMap.lift(air)))
 		"cloud":
 			SkyCloud.bank(signs, number + 1, LaneMap.point(at), LaneMap.point(air["size"]), id)
 	_signs[id] = signs
