@@ -6,13 +6,21 @@ extends RefCounted
 enum Bone { FRAME, BODY, HEAD, BELL }
 
 const MAX_LINKS := 47
+## Parts that belong to the pilot and not to the kite.
+const PERSON: Array[String] = ["pilot", "head", "scarf"]
 const LINK := 0.36
+## Thickness of ink on a pilot and on the head, as a share of the kite's.
+const FINE := 0.8
+const FINE_HEAD := 0.5
 
 ## Parts that hang and stream: {"first", "count", "at", "bone", "length", "direction", "heavy", "wave", "bias"}.
 var chains: Array[Dictionary] = []
 ## Texture (or null) of each surface of `mesh`.
 var textures: Array[Texture2D] = []
 var mesh: ArrayMesh
+## The ink, see anime.gd: outline and inner lines. `lines` may be null.
+var outline: ArrayMesh
+var lines: ArrayMesh
 var half_span := 4.0
 var triangles := 0
 ## Rest places in kite space, metres.
@@ -22,6 +30,8 @@ var bell_at := Vector3.ZERO
 var mast_at := Vector3(0, 0.5, 0)
 var tips: Array[Vector3] = []
 var has_head := false
+## The pilot's own file has `far_` parts.
+var has_far := false
 ## What is wrong with the file, in words for whoever modelled it.
 var problems: PackedStringArray = []
 
@@ -33,25 +43,64 @@ var _grip := Vector3.INF
 static var _made: Dictionary = {}
 
 
-static func of(path: String) -> KiteMesh:
-	if not _made.has(path):
-		var scene := load(path) as PackedScene
-		var root := scene.instantiate() as Node3D
-		_made[path] = KiteMesh.new(root)
+## `pilot_path`: a file with a pilot of its own, who then takes the place of the one in the kite's file.
+## `far`: with that pilot's `far_` parts, who then has no ink.
+static func of(path: String, pilot_path := "", far := false) -> KiteMesh:
+	var key := path + pilot_path + ("far" if far else "")
+	if not _made.has(key):
+		var root := (load(path) as PackedScene).instantiate() as Node3D
+		var pilot: Node3D = (load(pilot_path) as PackedScene).instantiate() if pilot_path != "" else null
+		_made[key] = KiteMesh.new(root, pilot, far)
 		root.free()
-	return _made[path]
+		if pilot != null:
+			pilot.free()
+	return _made[key]
 
 
-func _init(root: Node3D) -> void:
+func _init(root: Node3D, pilot: Node3D = null, far := false) -> void:
 	_root = root
-	var parts: Array[MeshInstance3D] = []
-	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
-		parts.append(node)
+	var parts := _parts_of(root)
 	_find_places(parts)
 	var groups: Dictionary = {}
 	for part in parts:
-		_add(part, groups)
+		if pilot == null or not PERSON.any(func(name: String) -> bool: return _is(part, name)):
+			_add(part, groups)
+	if pilot != null:
+		_seat(pilot, groups, far)
 	_finish(groups)
+
+
+func _parts_of(root: Node3D, far := false) -> Array[MeshInstance3D]:
+	var parts: Array[MeshInstance3D] = []
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if String(node.name).to_lower().begins_with("far_") == far:
+			parts.append(node)
+	return parts
+
+
+## Hangs a pilot from another file under this kite: the closed hands go to the bar.
+func _seat(pilot: Node3D, groups: Dictionary, far: bool) -> void:
+	var bar := Vector3(0.0, _grip.y, _grip.z) if _grip != Vector3.INF else pilot_at
+	_root = pilot
+	_turn = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+	var left := _mark("grip_l", Vector3.INF)
+	var right := _mark("grip_r", Vector3.INF)
+	if left == Vector3.INF or right == Vector3.INF:
+		problems.append("the pilot has no grip_l and grip_r")
+	else:
+		_grip = (left + right) * 0.5
+		_turn.origin = bar - _grip
+		_grip = right + _turn.origin
+	var parts := _parts_of(pilot, far)
+	has_far = not _parts_of(pilot, true).is_empty()
+	for part in parts:
+		if _is(part, "pilot"):
+			pilot_at = _place(part).origin
+		elif _is(part, "head"):
+			head_at = _place(part).origin
+			has_head = true
+	for part in parts:
+		_add(part, groups, _is(part, "bell"), not far)
 
 
 ## glTF from Blender faces +Z when it was modelled facing the screen. Kites fly towards -Z,
@@ -88,7 +137,7 @@ func _find_places(parts: Array[MeshInstance3D]) -> void:
 
 
 func _is(node: Node, part: String) -> bool:
-	return String(node.name).to_lower().begins_with(part)
+	return String(node.name).to_lower().trim_prefix("far_").begins_with(part)
 
 
 ## An empty in the file, or a guess.
@@ -117,55 +166,110 @@ func _note(part: Node, key: String, otherwise: float) -> float:
 	return float(notes[key]) if notes is Dictionary and notes.has(key) else otherwise
 
 
-func _add(part: MeshInstance3D, groups: Dictionary) -> void:
+## `worn`: goes wherever the body goes, such as a bell on a cord.
+func _add(part: MeshInstance3D, groups: Dictionary, worn := false, inked := true) -> void:
 	var place := _place(part)
 	var turn := place.basis.inverse().transposed()
+	# The whole part first, because lines and outline run on from one material to the next.
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var tones := PackedColorArray()
+	var index := PackedInt32Array()
+	var pieces: Array[Dictionary] = []
 	for surface in part.mesh.get_surface_count():
 		var from := part.mesh.surface_get_arrays(surface)
 		var material := part.get_active_material(surface) as BaseMaterial3D
-		var texture: Texture2D = material.albedo_texture if material != null else null
 		var plain := material.albedo_color if material != null else Color.WHITE
-		if not groups.has(texture):
-			groups[texture] = {"at": PackedVector3Array(), "normal": PackedVector3Array(), "uv": PackedVector2Array(), "uv2": PackedVector2Array(),
-				"color": PackedColorArray(), "own": PackedFloat32Array(), "up": PackedFloat32Array(), "index": PackedInt32Array()}
-		var group: Dictionary = groups[texture]
-		var points: PackedVector3Array = from[Mesh.ARRAY_VERTEX]
-		var normals: PackedVector3Array = from[Mesh.ARRAY_NORMAL]
+		var start := points.size()
+		var own: PackedVector3Array = from[Mesh.ARRAY_VERTEX]
+		var own_normals: PackedVector3Array = from[Mesh.ARRAY_NORMAL]
 		var uvs: PackedVector2Array = from[Mesh.ARRAY_TEX_UV] if from[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
-		var colors: PackedColorArray = from[Mesh.ARRAY_COLOR] if from[Mesh.ARRAY_COLOR] != null and material != null and material.vertex_color_use_as_albedo else PackedColorArray()
-		var index: PackedInt32Array = from[Mesh.ARRAY_INDEX] if from[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(points.size()))
-		for i in points.size():
-			points[i] = place * points[i]
-			normals[i] = (turn * normals[i]).normalized()
-		if uvs.is_empty():
-			uvs.resize(points.size())
-		var start: int = group["at"].size()
-		var ties := _ties(part, points, normals)
-		var see_through := 1.0 if ties["cloth"] else 0.0
-		group["at"].append_array(points)
-		group["normal"].append_array(normals)
-		group["uv"].append_array(uvs)
-		group["uv2"].append_array(ties["uv2"])
-		group["own"].append_array(ties["own"])
-		group["up"].append_array(ties["up"])
-		for i in points.size():
-			var color := plain
+		var colors: PackedColorArray = from[Mesh.ARRAY_COLOR] if from[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+		var own_index: PackedInt32Array = from[Mesh.ARRAY_INDEX] if from[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(own.size()))
+		for i in own.size():
+			points.append(place * own[i])
+			normals.append((turn * own_normals[i]).normalized())
+			# From here on COLOR is a screen colour. In a glTF file vertex colours are light.
+			var tone := plain
 			if not colors.is_empty():
-				color = (plain.srgb_to_linear() * colors[i]).linear_to_srgb()
-			group["color"].append(Color(color, see_through))
-		for i in index:
-			group["index"].append(start + i)
-		triangles += index.size() / 3
+				tone = Color(colors[i].linear_to_srgb() * plain, colors[i].a)
+			tones.append(tone)
+		for i in own_index:
+			index.append(start + i)
+		if uvs.is_empty():
+			uvs.resize(own.size())
+		pieces.append({"start": start, "count": own.size(), "uv": uvs, "index": own_index, "texture": material.albedo_texture if material != null else null})
+	# Before _ties, which turns the normals of scarves and tails into the chain's own directions.
+	var ink := AnimeLook.trace(points, normals, tones, index) if inked else {}
+	var ties := _ties(part, points, normals, worn)
+	for piece in pieces:
+		var start: int = piece["start"]
+		var end: int = start + int(piece["count"])
+		var group := _group(groups, piece["texture"])
+		var base: int = group["at"].size()
+		group["at"].append_array(points.slice(start, end))
+		group["normal"].append_array(normals.slice(start, end))
+		group["uv"].append_array(piece["uv"])
+		group["uv2"].append_array(ties["uv2"].slice(start, end))
+		group["color"].append_array(tones.slice(start, end))
+		group["own"].append_array(ties["own"].slice(start * 4, end * 4))
+		group["up"].append_array(ties["up"].slice(start * 4, end * 4))
+		for i: int in piece["index"]:
+			group["index"].append(base + i)
+	triangles += index.size() / 3
+	if not inked:
+		return
+	var hull := _group(groups, &"outline")
+	var first: int = hull["at"].size()
+	hull["at"].append_array(points)
+	for way: Vector3 in ink["out"]:
+		hull["normal"].append(ties["frame"] * way)
+	hull["uv2"].append_array(ties["uv2"])
+	# A pilot is small on the screen: ink as thick as the kite's would fill the hair.
+	var fine := 1.0
+	if worn or PERSON.any(func(name: String) -> bool: return _is(part, name)):
+		fine = FINE_HEAD if _is(part, "head") else FINE
+	for tone: Color in ink["color"]:
+		hull["color"].append(Color(tone, tone.a * fine))
+	hull["own"].append_array(ties["own"])
+	hull["up"].append_array(ties["up"])
+	for i: int in ink["hull"]:
+		hull["index"].append(first + i)
+	var strips := _group(groups, &"lines")
+	first = strips["at"].size()
+	var ways: PackedVector3Array = ink["line_way"]
+	var number := 0
+	for i: int in ink["line_from"]:
+		strips["at"].append(points[i])
+		strips["normal"].append(ties["frame"] * ways[number])
+		strips["uv2"].append(ties["uv2"][i])
+		for k in 4:
+			strips["own"].append(ties["own"][i * 4 + k])
+			strips["up"].append(ties["up"][i * 4 + k])
+		number += 1
+	strips["uv"].append_array(ink["line_corner"])
+	for tone: Color in ink["line_color"]:
+		strips["color"].append(Color(tone, tone.a * fine))
+	for i: int in ink["line_index"]:
+		strips["index"].append(first + i)
 
 
-## What each corner is tied to, from the name of its part.
-func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVector3Array) -> Dictionary:
-	var ties := {"uv2": PackedVector2Array(), "own": PackedFloat32Array(), "up": PackedFloat32Array(), "cloth": false}
+func _group(groups: Dictionary, key: Variant) -> Dictionary:
+	if not groups.has(key):
+		groups[key] = {"at": PackedVector3Array(), "normal": PackedVector3Array(), "uv": PackedVector2Array(), "uv2": PackedVector2Array(),
+			"color": PackedColorArray(), "own": PackedFloat32Array(), "up": PackedFloat32Array(), "index": PackedInt32Array()}
+	return groups[key]
+
+
+## What each corner is tied to, from the name of its part. `frame` turns directions into what the shader expects.
+func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVector3Array, worn: bool) -> Dictionary:
+	var ties := {"uv2": PackedVector2Array(), "own": PackedFloat32Array(), "up": PackedFloat32Array(), "frame": Basis.IDENTITY}
 	ties["uv2"].resize(points.size())
 	ties["own"].resize(points.size() * 4)
 	ties["up"].resize(points.size() * 4)
-	if _is(part, "scarf") or _is(part, "tail"):
-		ties["cloth"] = true
+	if worn:
+		_tie_bone(Bone.BODY, points, ties)
+	elif _is(part, "scarf") or _is(part, "tail"):
 		_tie_chain(part, points, normals, ties)
 	elif _is(part, "pilot"):
 		_tie_pilot(points, ties)
@@ -174,8 +278,7 @@ func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVect
 	elif _is(part, "bell"):
 		_tie_bone(Bone.BELL, points, ties)
 	else:
-		ties["cloth"] = _is(part, "wing_")
-		_tie_wing(part, points, _note(part, "loose", 1.0 if ties["cloth"] else 0.0), ties)
+		_tie_wing(part, points, _note(part, "loose", 1.0 if _is(part, "wing_") else 0.0), ties)
 	return ties
 
 
@@ -302,10 +405,11 @@ func _tie_chain(part: MeshInstance3D, points: PackedVector3Array, normals: Packe
 	var across := Vector3.UP.cross(along)
 	across = across.normalized() if across.length() > 0.05 else Vector3.RIGHT
 	var up := along.cross(across)
+	ties["frame"] = Basis(across, up, along).transposed()
 	for i in points.size():
 		var p := points[i] - at
 		var n := normals[i]
-		ties["uv2"][i] = Vector2(2, 0)
+		ties["uv2"][i] = Vector2(2, _links + count - 1)
 		ties["own"][i * 4] = _links
 		ties["own"][i * 4 + 1] = clampf(p.dot(along) / length, 0.0, 1.0) * (count - 1) * 0.999
 		ties["own"][i * 4 + 2] = p.dot(across)
@@ -316,25 +420,38 @@ func _tie_chain(part: MeshInstance3D, points: PackedVector3Array, normals: Packe
 
 func _finish(groups: Dictionary) -> void:
 	mesh = ArrayMesh.new()
+	outline = ArrayMesh.new()
 	var format := Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT | Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT
-	for texture: Variant in groups:
-		var group: Dictionary = groups[texture]
+	for key: Variant in groups:
+		var group: Dictionary = groups[key]
+		if group["at"].is_empty():
+			continue
 		var data := []
 		data.resize(Mesh.ARRAY_MAX)
 		data[Mesh.ARRAY_VERTEX] = group["at"]
 		data[Mesh.ARRAY_NORMAL] = group["normal"]
-		data[Mesh.ARRAY_TEX_UV] = group["uv"]
+		if not group["uv"].is_empty():
+			data[Mesh.ARRAY_TEX_UV] = group["uv"]
 		data[Mesh.ARRAY_TEX_UV2] = group["uv2"]
 		data[Mesh.ARRAY_COLOR] = group["color"]
 		data[Mesh.ARRAY_CUSTOM0] = group["own"]
 		data[Mesh.ARRAY_CUSTOM1] = group["up"]
 		data[Mesh.ARRAY_INDEX] = group["index"]
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data, [], {}, format)
-		textures.append(texture)
+		var to := mesh
+		if key is StringName and key == &"outline":
+			to = outline
+		elif key is StringName:
+			lines = ArrayMesh.new()
+			to = lines
+		else:
+			textures.append(key)
+		to.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data, [], {}, format)
 	# Wings bend and scarves stream further than the mesh at rest.
 	var reach := half_span * 1.3
 	for link in chains:
 		reach = maxf(reach, (link["at"] as Vector3).length() + float(link["length"]))
-	mesh.custom_aabb = AABB(-Vector3.ONE * reach, Vector3.ONE * reach * 2.0)
-	if triangles > 6000:
-		problems.append("%d triangles, the limit is 6000" % triangles)
+	for one: ArrayMesh in [mesh, outline, lines]:
+		if one != null:
+			one.custom_aabb = AABB(-Vector3.ONE * reach, Vector3.ONE * reach * 2.0)
+	if triangles > 26000:
+		problems.append("%d triangles, the limit is 20000 for a pilot and 6000 for a kite" % triangles)

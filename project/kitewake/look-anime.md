@@ -1,0 +1,54 @@
+# Clean TV anime: rules for models
+
+By `art`. Open `new-designs/tam-final-gemini.png` and `house-final-gemini.png` first. The game adds ink and shade.
+
+## Colour
+
+- **Vertex colours.** One attribute `Color`, face corner, byte colour, lit tone from the table. No gradients or painted shade. Material white; export vertex colours (Blender: `Active`).
+- Pictures only here: Tam's face (material `face`, 512 x 512), and one tiling picture each for house `roof` (straw strokes) and `wall` (patches, stains, cracks), at most 1024 x 1024. Those two: near white, two or three flat tones, hard edges, no shade, strokes 3 cm or wider.
+- House materials: `wall`, `roof`, `trim` white, tinted by the island. Lit windows `lamp`. Rest `paint`.
+
+|Tam|Lit|House|Lit|
+|---|---|---|---|
+|Hair|`#cc6a40`|Plaster|`#f7f4e8`|
+|Skin|`#fdd5ba`|Stains, path|`#e0cda4`|
+|Headband|`#f3e2c0`|Corner stone|`#d5cdb9`|
+|Scarf|`#e77c42`|Thatch|`#dfc387`|
+|Jacket|`#3f5f61`|Blue door|`#557287`|
+|Trousers|`#38352f`|Blue shutter, hive|`#7ea4b8`|
+|Leather, boots|`#7e5238`|Wood|`#7c6955`|
+|Gloves|`#4c3e36`|Copper|`#af7e5d`|
+|Bell|`#b0905c`|Brass|`#c3a668`|
+|Iris|`#5d7d54`|Grass, rock|`#aeb769`, `#9b8769`|
+
+## Edges and lines
+
+- **Outline:** automatic, 2 pixels at 1080p, at most 20 cm on houses. Shade is automatic too: white turns cool grey, skin and wood warm.
+- **Inner line:** automatic, half as wide, on **sharp** edges bent over 20 degrees and where two vertex colours meet. For quilting, make the two sides differ by 4 of 255.
+- **No line here:** alpha 0 at both ends. Otherwise 1.
+- **Hard:** planks, stone, doors, buckles, hems. **Soft:** cloth, skin, hair locks, thatch.
+- **Every part closed, normals outward.** Cloth 1.5 cm thick, planks 4 cm.
+- Closed parts may overlap. Never two faces in one plane.
+- Face and thatch: copy normals from a simple smooth shape, or shade breaks into spots.
+
+## Do not model
+
+Ink, shade, highlights, grain, cracks, straws, stitches, anything under 1 cm on Tam or 6 cm on a house. Thatch: one thick shape, ragged lower edge, a few big tufts. Curls: 12 to 18 big locks.
+
+## Triangles
+
+|Model|Near|Far|
+|---|---|---|
+|Tam, all parts|15,000 to 20,000|1,500|
+|Hero house|6,000 to 8,000|600|
+|Repeated house|1,000|200|
+
+Ink not counted. **Far:** object `far_...`, same file, used beyond 150 m without ink. Keep big colours and silhouette.
+
+## File
+
+Metres, true size, transforms applied, facing -Y in Blender, glTF with +Y up.
+
+- **House:** origin in the middle of the base at ground level.
+- **Tam:** `look/models/tam_pilot.glb`, already in flying pose, no armature. Origin between the hips. Objects `pilot`, `head` (origin at the neck), `scarf`, `bell` (origin where it hangs). Empties `grip_l`, `grip_r` in the hands.
+- **Scarf:** straight back from the nape, 2.6 m, 24 cuts, closed, one tail. The game moves it.
