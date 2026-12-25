@@ -9,7 +9,7 @@
 | Engine | Godot 4.8, free, MIT licence. Code in GDScript |
 | Sold on | Steam, for Windows first. Linux and Steam Deck later |
 | Controls | Gamepad and keyboard with mouse |
-| Setting | `evaluation/exams-3d/WORLD.md` |
+| Setting | `brief.md` |
 
 ## The question the first playable answers
 

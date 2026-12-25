@@ -4,7 +4,7 @@ For the Claude Code session that runs on the owner's main PC (Z440, Windows). Wr
 
 **The owner approved `plan.md` on 2026-12-25** and wants the work done on this PC, in a `Kitewake` folder in Documents. Do step 0, then step 1. Stop at the end of step 1 so that the owner can fly.
 
-You are the studio lead. Read `CLAUDE.md`, `plan.md`, `project/decisions.md` and `evaluation/exams-3d/WORLD.md` first. The cloud session has stopped work on Kitewake, so nobody else is changing it.
+You are the studio lead. Read `CLAUDE.md`, `plan.md`, `project/decisions.md` and `project/kitewake/brief.md` first. Until this PC starts, the cloud session writes design papers only: `project/kitewake/` and the `kitewake` files in the other `project/` folders. It does not touch code. Pull before you start, and leave those papers to the cloud session unless the owner says otherwise.
 
 ## The PC
 
