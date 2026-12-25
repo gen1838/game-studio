@@ -57,12 +57,16 @@ def stone():
     mean=tuple(int(q) for q in np.asarray(whole.crop((0,M-round(3.8*pm),M,M-round(.7*pm)))).reshape(-1,3).mean(0)); whole.paste(mean,(0,M-round(4.495*pm),M,M-round(4.445*pm)))
     whole.resize((N,N),Image.LANCZOS).quantize(96).save(os.path.join(HERE,'stone.png'),optimize=True); print('stone mean',mean)
 def tiles():
-    """roof.png, 4 x 4 m, for the clay tiles: soft dabs that run down the slope"""
-    r=np.random.default_rng(9); q=512*2/4; im=Image.new('RGB',(1024,1024),(234,232,228)); d=ImageDraw.Draw(im)
-    for c,n in (((212,205,199),150),((255,255,252),130),((222,204,192),60),((200,190,185),18)):
-        for _ in range(n):
-            x,y=r.uniform(0,4,2); a,b=r.uniform(.03,.085),r.uniform(.07,.22); t=np.linspace(0,2*math.pi,12)[:-1]; P=[(x+a*math.cos(u)*r.uniform(.6,1.2),y+b*math.sin(u)*r.uniform(.75,1.15)) for u in t]
-            for ox in (-4,0,4):
-                for oy in (-4,0,4): d.polygon([((u+ox)*q,(v+oy)*q) for u,v in P],fill=c)
-    im.resize((512,512),Image.LANCZOS).quantize(48).save(os.path.join(HERE,'roof.png'),optimize=True); print('roof mean',np.asarray(im).reshape(-1,3).mean(0).round())
+    """roof.png: 8 columns of 9 tiles, each with its own dabs. A tile is dark in the hollows at both sides and under the end of the tile above"""
+    r=np.random.default_rng(9); n=1024; k=2; im=Image.new('RGB',(n*k,n*k)); d=ImageDraw.Draw(im); cw,ch=n*k/8,n*k/9
+    for i in range(8):
+        for j in range(9): # j counts from the ridge down
+            x0,y0=i*cw,j*ch; c=np.array([(236,232,226),(224,216,208),(246,240,228),(212,200,192)][int(r.choice(4,p=[.4,.28,.2,.12]))]); d.rectangle([x0,y0,x0+cw,y0+ch],fill=tuple(int(u) for u in c))
+            P=lambda Q:[(x0+a*cw,y0+b*ch) for a,b in Q]; e=lambda s,w:[(s+(1 if s==0 else -1)*(w+r.uniform(-.025,.025)),t) for t in np.linspace(0,1,8)]
+            for _ in range(4):
+                a,b,A,B=r.uniform(.28,.72),r.uniform(.25,.9),r.uniform(.04,.10),r.uniform(.07,.2); m=(1.08,.86,.90)[int(r.integers(3))]; t=np.linspace(0,2*math.pi,11)[:-1]; d.polygon(P([(a+A*math.cos(u)*r.uniform(.7,1.2),b+B*math.sin(u)*r.uniform(.7,1.2)) for u in t]),fill=tuple(int(u) for u in np.minimum(255,c*m)))
+            for w,m in ((.27,(.80,.74,.74)),(.15,(.50,.42,.44))):
+                for s in (0,1): d.polygon(P([(s,0)]+e(s,w)+[(s,1)]),fill=tuple(int(u) for u in c*np.array(m)))
+            d.polygon(P([(0,0),(1,0)]+[(1-t,.17+.10*abs(2*t-1)+r.uniform(-.02,.02)) for t in np.linspace(0,1,9)]),fill=tuple(int(u) for u in c*np.array((.56,.48,.49))))
+    im=im.resize((n,n),Image.LANCZOS); im.quantize(96).save(os.path.join(HERE,'roof.png'),optimize=True); print('roof mean',np.asarray(im).reshape(-1,3).mean(0).round())
 if __name__=='__main__': stone(); tiles()

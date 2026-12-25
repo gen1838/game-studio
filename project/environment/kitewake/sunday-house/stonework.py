@@ -12,7 +12,7 @@ class Stone(House):
     """uv for stone.png, slate.png and worn.png. A colour may carry the field its face lies in: wall:#ffffff@3.3 rubble moved down, @s,a,b,.. a strip"""
     flat=False # far versions: the mean tone of each picture
     def uv(s,c,p,fn,o):
-        if s.flat: return (.5,4.47/5) if c.startswith('wall') else (.5,.012) if c.startswith('roof') else (0,0)
+        if s.flat: return (.5,4.47/5) if c.startswith('wall') else o.get('far_uv',(.5,.012)) if c.startswith('roof') else (0,0)
         if o.get('turned'): p,fn=V(-p[1],p[0],p[2]),V(-fn[1],fn[0],fn[2]) # turned a quarter after it was built
         if c.startswith('worn'): return o['field'](p,fn)
         if not c.startswith('wall'): return House.uv(s,c,p,fn,o)

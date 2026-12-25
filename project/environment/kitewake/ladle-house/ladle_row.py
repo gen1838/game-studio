@@ -8,6 +8,7 @@ OAK='paint:#806349'; OAKL='paint:#97775a'; OAKD='paint:#5e4a3a'; LIP='roof:#c79a
 GRAN=['paint:#9a8f82','paint:#92887d','paint:#a09485','paint:#8c857d']; LEAFS=['paint:#85694f','paint:#7a604a','paint:#62493a']; TILES=['roof:#ffffff','roof:#f7ece6','roof:#fff6ea','roof:#eedcd4']
 KIND=dict(ladle_low=dict(w=6.3,d=6.8,h=2.95,s=.65),ladle_tall=dict(w=5.4,d=6.0,h=5.5,s=.65),ladle_shop=dict(w=5.8,d=8.0,h=3.1,s=.62,turn=True))
 def small(name,far=False,seed=1):
+    import ladle # only here, because ladle reads this file
     k=KIND[name]; h=Stone(seed); h.flat=far; W,D,H,S=k['w']/2,k['d']/2,k['h'],k['s']; A=W+.34; AP=H+.22+S*W; Y0,Y1=-D-.32,D+.32; zt=lambda d:AP-S*d; C_,S_=1/math.hypot(1,S),S/math.hypot(1,S)
     on=lambda g,d,y,q:V(g*(d+q*S_),y,zt(d)+q*C_); sag=lambda y:.10*math.sin(math.pi*min(1,max(0,(y-Y0)/(Y1-Y0)))); F=(V(0,-D,0),V(1,0,0),V(0,-1,0)); R=(V(W,0,0),V(0,1,0),V(1,0,0)); B_=(V(0,D,0),V(-1,0,0),V(0,1,0)); Q=(V(-W,0,0),V(0,-1,0),V(-1,0,0))
     def drop(o):
@@ -27,14 +28,14 @@ def small(name,far=False,seed=1):
         for g in (1,-1): 
             ys=(Y0,0,Y1); v=[on(g,d,y,q) for y in ys for d,q in ((0,.12),(A+.08,.12),(A+.08,-.08),(0,-.10))]
             for i in range(0,12,4): v[i][0]=v[i+3][0]=g*.003
-            o=h.solid(v,[(0,1,2,3),(11,10,9,8)]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(2) for j in range(4)],[OAKL]*2+['roof:#dcd6d2',OAKL,OAKD,OAKD]*2); h._volume(o); drop(o)
+            o=h.solid(v,[(0,1,2,3),(11,10,9,8)]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(2) for j in range(4)],[OAKL]*2+['roof:#ad9792',OAKL,OAKD,OAKD]*2); h._volume(o); drop(o); o['far_uv']=ladle.FARSPOT
     else:
         n=int(round((Y1-Y0-.06)/(1.0 if k.get('turn') else .90))); pitch=(Y1-Y0-.06)/n; ys=[Y0+.03+pitch*(i+.5) for i in range(n)]; w=pitch*.44; 
         for g in (1,-1):
             rows=3 if g>0 else 2; e=(A+.12-.10)/rows # the back has longer tiles
             v=[on(g,d,y,q) for y in np.linspace(Y0+.05,Y1-.05,3) for d,q in ((0,0),(A,0),(A,-.10),(0,-.10))]
             for i in range(0,12,4): v[i][0]=v[i+3][0]=g*.004
-            o=h.solid(v,[(0,1,2,3),(11,10,9,8)]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(2) for j in range(4)],[OAKL]*2+[LIP,OAKL,OAKD,OAKD]*2); h._volume(o); nm(drop(o),'boards')
+            o=h.solid(v,[(0,1,2,3),(11,10,9,8)]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(2) for j in range(4)],[OAKL]*2+['paint:#5a3a2c',OAKL,OAKD,OAKD]*2); h._volume(o); nm(drop(o),'boards')
             up=V(g*S_,0,C_); down=V(g*C_,0,-S_)
             for yc in ys:
                 base=lambda d:[on(g,d,yc-w,-.03),on(g,d,yc+w,-.03)]; v=base(.10); f=[];c=[]; ink=[0,0]; prev=None; lo=0
@@ -47,12 +48,12 @@ def small(name,far=False,seed=1):
                 def nn(p,fn,yc=yc):
                     if abs(fn@down)>.55 or fn@up<-.5: return fn
                     t=(p[1]-yc)/w; return V(0,1,0)*t*1.15+up*max(.25,1.05-abs(t)*.75)
-                o=h.solid(v,f,c,nn); o['ink']=ink; h._volume(o); a_=h.u(0,4); o['uv']=lambda p,fn,a_=a_:((p[1]+a_)/4,-abs(p[0])/C_/4); nm(drop(o),'tile')
+                o=h.solid(v,f,c,nn); o['ink']=ink; h._volume(o); ladle.tiled(h,o,ys,.10,e,rows,0.,AP,C_,S_,int(h.r.integers(10-rows))); nm(drop(o),'tile')
             for y in (Y0-.03,Y1-.04): nm(h.prism([(g*x,z) for x,z in ((.004,AP-.20),(A,zt(A)-.19),(A+.03,zt(A)-.02),(.004,AP+.01))],'y',y,y+.07,OAKL),'verge')
             for d in (.52*W,.95*W): z=zt(d)-.27; nm(h.beam((g*d,-D-.24,z),(g*d,-D+.15,z),.26,.26,OAKL),'purlin')
         m=3; q=(Y1-Y0)/m
         for i in range(m):
-            a=np.linspace(0,math.pi,4); P=[(Y0-.03+q*i,.25),(min(Y0+q*(i+1)+.05,Y1+.03),.215)]; v=[V(r*math.cos(t),y,AP+.02+r*math.sin(t)*.95) for y,r in P for t in a]; o=h.solid(v,[(0,1,2,3),(7,6,5,4)]+[(j,4+j,5+j,1+j) for j in range(3)]+[(0,3,7,4)],[LIP,LIP]+[TILES[i%3]]*3+[DARK],lambda p,fn:fn if abs(fn[1])>.6 or fn[2]<-.5 else V(p[0],0,p[2]-AP)); h._volume(o); o['uv']=lambda p,fn:(p[0]/4,p[1]/4); nm(drop(o),'ridge tile')
+            a=np.linspace(0,math.pi,4); P=[(Y0-.03+q*i,.25),(min(Y0+q*(i+1)+.05,Y1+.03),.215)]; v=[V(r*math.cos(t),y,AP+.02+r*math.sin(t)*.95) for y,r in P for t in a]; o=h.solid(v,[(0,1,2,3),(7,6,5,4)]+[(j,4+j,5+j,1+j) for j in range(3)]+[(0,3,7,4)],[LIP,LIP]+[TILES[i%3]]*3+[DARK],lambda p,fn:fn if abs(fn[1])>.6 or fn[2]<-.5 else V(p[0],0,p[2]-AP)); h._volume(o); ladle.tiled_ridge(h,o,Y0+q*i,Y0+q*(i+1),0.); nm(drop(o),'ridge tile')
     # openings
     def window(pl,u,z,w=.9,t=1.05,back=False):
         a,b=u-w/2,u+w/2
@@ -95,7 +96,7 @@ def small(name,far=False,seed=1):
     if k.get('turn'): # the long side with the door looks to -Y
         T=np.array([[0,1,0],[-1,0,0],[0,0,1.]])
         for o in h.solids:
-            o['v']=o['v']@T.T; o['turned']=True; q=o['q']; o['q']=(lambda p,q=q:q(T.T@V(*p))) if q else None
+            o['v0']=o['v']; o['v']=o['v']@T.T; o['turned']=True; q=o['q']; o['q']=(lambda p,q=q:q(T.T@V(*p))) if q else None
             if callable(o['n']): o['n']=lambda p,fn,f=o['n']:T@V(*f(T.T@V(*p),T.T@V(*fn)))
         h.empties=[(n,T@p,y-math.pi/2) for n,p,y in h.empties]
     return h
