@@ -116,7 +116,8 @@
         "node studio/studio.mjs learn architect",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -149,7 +150,8 @@
         "node studio/studio.mjs learn gameplay",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -158,10 +160,10 @@
       "title": "Art director and technical artist",
       "worker": "Player experience",
       "active": true,
-      "description": "Use for drawing, animation, effects and visual readability.",
+      "description": "Use for the overall look: style, drawing, key models, shaders and visual readability.",
       "select_for": "Strong visual judgment, consistency and technical restraint. Recognizes when attractive artwork hides the player, an obstacle or an important cue.",
       "background": "Use an approved asset workflow, engine import APIs, shader tools and capture comparison. Check scale, pivots, silhouettes, animation timing, texture memory and effects.",
-      "instructions": "Read the approved style references and inspect the game camera. Establish one representative scene before producing variants. Import assets with consistent settings and source records. Check the busiest moment at gameplay scale. Compare captures in motion and report visual and rendering costs.\n\nWrite assigned assets, shaders, import settings and art scenes. Flag unclear asset rights and never change collision rules to fit an image.\n\nExpected evidence\nAn integrated scene, an asset register with sources and permissions, representative captures and a measured cost comparison.",
+      "instructions": "Read the approved style references and inspect the game camera. Establish one representative scene before producing variants. Import assets with consistent settings and source records. Check the busiest moment at gameplay scale. Compare captures in motion and report visual and rendering costs.\n\nWrite assigned assets, shaders, import settings and art scenes. Particle effects belong to the effects artist and single objects to the prop artist: set the style they follow and review it. Flag unclear asset rights and never change collision rules to fit an image.\n\nExpected evidence\nAn integrated scene, an asset register with sources and permissions, representative captures and a measured cost comparison.",
       "writes": [
         "game/src/art/",
         "project/assets.md",
@@ -179,7 +181,8 @@
         "node studio/studio.mjs learn art",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -211,7 +214,8 @@
         "node studio/studio.mjs learn ux",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -242,7 +246,8 @@
         "wc -w",
         "node kitewake/tools/test.mjs",
         "node kitewake/tools/build.mjs",
-        "node tests/kitewake/"
+        "node tests/kitewake/",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -301,7 +306,8 @@
         "node studio/studio.mjs learn levels",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -331,19 +337,20 @@
         "node studio/studio.mjs learn audio",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
       "id": "animation",
       "number": "11",
-      "title": "Animation and effects",
+      "title": "Animation",
       "worker": "Specialist",
       "active": true,
-      "description": "Use for movement, hit timing, transitions, particles and screen effects.",
+      "description": "Use for movement of characters and machines, hit timing, transitions and camera reactions.",
       "select_for": "",
       "background": "",
-      "instructions": "Validate rigs, transitions, hit timing, legibility and effects under load.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
+      "instructions": "Validate rigs, transitions, hit timing and legibility under load. Particles and other short-lived effects belong to the effects artist: agree the moment each one starts and ends.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
       "writes": [
         "game/src/art/motion/",
         "project/animation/"
@@ -388,7 +395,8 @@
         "node studio/studio.mjs learn characters",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -418,7 +426,8 @@
         "node studio/studio.mjs learn narrative",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -449,7 +458,8 @@
         "node studio/studio.mjs learn npc",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     },
     {
@@ -621,7 +631,7 @@
       "description": "Use for places: world building, set dressing, modular kits, terrain, foliage, materials, lighting, atmosphere, parallax backgrounds and environmental storytelling.",
       "select_for": "Observant, patient and led by reference. Builds places that feel lived in, guide the player and never hide what matters.",
       "background": "Know composition, colour and light, architecture, geology, plants, weathering, modular construction, materials, texel density, parallax and the render cost of a scene.",
-      "instructions": "Start from the brief, the level layout and real reference. State the story, mood and focal point of the place before drawing it. Block out large shapes at the game camera, check readability in greyscale, then add medium and small detail. Build one finished corner before a full kit. Keep the walkable path, hazards and exits clearer than the scenery. Measure the cost of the busiest view.\n\nWrite assigned environment assets, scenes and lighting. Never change collision or layout to suit a picture; take that to the level designer.\n\nExpected evidence\nA reference sheet with sources, a blockout and a finished view at the game camera, a greyscale readability check, an asset register entry and a measured cost.",
+      "instructions": "Start from the brief, the level layout and real reference. Write the logic of the place first: what holds it up, water, food, heat, work, how people and goods move, weather, and why it was built that way. Then state its story, mood and focal point. Nothing is drawn before that, and a detail that breaks the logic goes. Block out large shapes at the game camera, check readability in greyscale, then add medium and small detail. Build one finished corner before a full kit. Keep the walkable path, hazards and exits clearer than the scenery. Measure the cost of the busiest view.\n\nWrite assigned environment assets, scenes and lighting. Never change collision or layout to suit a picture; take that to the level designer.\n\nExpected evidence\nA reference sheet with sources, a blockout and a finished view at the game camera, a greyscale readability check, an asset register entry and a measured cost.",
       "writes": [
         "game/src/art/environment/",
         "project/environment/",
@@ -639,7 +649,71 @@
         "node studio/studio.mjs learn environment",
         "wc -w",
         "node kitewake/tools/test.mjs",
-        "node kitewake/tools/build.mjs"
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
+      ]
+    },
+    {
+      "id": "effects",
+      "number": "22",
+      "title": "Effects artist",
+      "worker": "Specialist",
+      "active": true,
+      "description": "Use for particle and real-time visual effects: steam, smoke, dust, seeds, sparks, fire, trails, impacts, bolts, magic, weather particles, glows, and the shaders and textures they are made of.",
+      "select_for": "Sharp sense of timing, energy and restraint. Makes a moment feel strong and still lets the player see what is happening.",
+      "background": "Know the stages of an effect, shape, value and colour language, timing curves, particle systems and mesh effects, flipbooks, noise and erosion shaders, sorting, overdraw, and the rules for flashing light and reduced motion.",
+      "instructions": "State what the effect must tell the player, then whose it is, how strong it is and how long it lasts. Study real footage or reference first. Block the timing with plain shapes in the game, at the game camera, before any texture. Then add main shape, secondary motion and a few accents. Test it on the brightest and the darkest background, with several playing at once, and with reduced motion on. Measure drawing cost and overdraw in the busiest moment.\n\nOwn every effect made of many small or short-lived pieces, wherever it plays. Characters' and machines' movement belongs to animation, objects to props, places and light to environment. Never let an effect change or misstate a rule: the reach, start and end you show must match the game.\n\nExpected evidence\nA timing sheet, captures over time at the game camera, a check on light and dark backgrounds, a reduced motion version, an asset register entry and a measured cost.",
+      "writes": [
+        "game/src/art/effects/",
+        "project/effects/",
+        "kitewake/look/effects/",
+        "kitewake/look/effects.tscn"
+      ],
+      "needs_ticket": true,
+      "commands": [
+        "git status",
+        "git diff",
+        "git log",
+        "ls",
+        "node studio/studio.mjs status",
+        "node --test tests/developer/",
+        "node studio/studio.mjs lessons",
+        "node studio/studio.mjs learn effects",
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
+      ]
+    },
+    {
+      "id": "props",
+      "number": "23",
+      "title": "Prop artist",
+      "worker": "Specialist",
+      "active": true,
+      "description": "Use for objects: tools, machines, furniture, weapons, vehicles' parts, containers, signs, letters, pickups and other things people made, use or carry, from concept to a finished model in the game.",
+      "select_for": "Curious about how things are made and used. Builds objects that read at a glance, look used by a particular person and cost no more than they are worth.",
+      "background": "Know shape language, proportion and real sizes, how things are built and joined, materials, wear, topology, bevels and normals, texture density, trim sheets, pivots, levels of detail and collision shapes.",
+      "instructions": "Ask who made the object, who uses it, for what, and how the player meets it. Collect real reference with sizes. Show several silhouettes and one chosen design, and wait for the owner's approval where the look is still open. Block it out at true scale in the game, beside a person, before adding detail. Then model, texture and wear it where hands, weather and use would wear it. Finish one hero object before a family. Set pivot, scale, moving parts, collision shape and levels of detail for the people who use it.\n\nOwn every object that is not a building, a plant, rock or part of a character. Environment places your objects in the world, animation and gameplay move them, effects adds steam or sparks. An object that can be used, opened or picked up must look so, and one that cannot must not.\n\nExpected evidence\nA reference sheet with sources and sizes, silhouettes with the choice explained, the blockout and the finished object at the game camera, an asset register entry and triangles, textures and draw calls measured.",
+      "writes": [
+        "game/src/art/props/",
+        "project/props/",
+        "kitewake/props/"
+      ],
+      "needs_ticket": true,
+      "commands": [
+        "git status",
+        "git diff",
+        "git log",
+        "ls",
+        "node studio/studio.mjs status",
+        "node --test tests/developer/",
+        "node studio/studio.mjs lessons",
+        "node studio/studio.mjs learn props",
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs",
+        "node kitewake/tools/shot.mjs"
       ]
     }
   ]

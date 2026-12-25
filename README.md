@@ -37,7 +37,7 @@ Claude Code asks before an agent runs a command. For a command you trust, such a
 
 ## The team
 
-All 21 agents are set up and switched on.
+All 23 agents are set up and switched on. The effects artist and the prop artist joined on 25 December 2026.
 
 | Worker | Agents | What they own |
 |---|---|---|
@@ -46,7 +46,7 @@ All 21 agents are set up and switched on.
 | Gameplay engineer | `gameplay` | Movement, input, simulation, saving |
 | Player experience | `art`, `ux` | Drawing, menus, cues, accessibility |
 | Independent QA | `qa` | Plays each build and gives the verdict |
-| World and look | `environment`, `levels`, `characters`, `animation`, `procgen` | Places, routes, characters, movement, generated content |
+| World and look | `environment`, `props`, `effects`, `levels`, `characters`, `animation`, `procgen` | Places, objects, particles, routes, characters, movement, generated content |
 | Sound and story | `audio`, `narrative` | Cues, music, dialogue, quests |
 | Systems | `npc`, `networking`, `economy` | Enemy behaviour, multiplayer, balance |
 | Players and launch | `research`, `localization`, `publishing` | Playtests, languages, store pages and patches |

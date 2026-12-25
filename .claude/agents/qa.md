@@ -37,7 +37,7 @@ A verdict for every requirement, linked to a replay or observation. Mark missing
 
 Write only to: `tests/qa/`, `tests/kitewake/`.
 
-Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node studio/studio.mjs check`, `node tests/qa/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn qa`, `wc -w`, `node kitewake/tools/test.mjs`, `node kitewake/tools/build.mjs`, `node tests/kitewake/`.
+Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node studio/studio.mjs check`, `node tests/qa/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn qa`, `wc -w`, `node kitewake/tools/test.mjs`, `node kitewake/tools/build.mjs`, `node tests/kitewake/`, `node kitewake/tools/shot.mjs`.
 
 Read files with Read, Grep and Glob, never with a shell command. A guard checks every call. If it refuses one, report that as BLOCKED. Do not look for a way around it.
 

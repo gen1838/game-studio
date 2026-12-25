@@ -23,8 +23,11 @@ const partOfTools = (path) => path.startsWith('core/driver/') || path === 'tests
 const isText = (path) => /\.(gd|tscn|tres|json|cfg|godot|gdshader|gdshaderinc|svg|import|txt)$/.test(path);
 const OWNERS = {
   core: 'architect', tools: 'architect', 'project.godot': 'architect', 'export_presets.cfg': 'architect', rules: 'designer', flight: 'gameplay',
-  sky: 'environment', look: 'art', pilots: 'npc', flights: 'levels', story: 'narrative', faces: 'characters', ui: 'ux', sound: 'audio',
+  sky: 'environment', props: 'props', look: 'art', 'look/effects': 'effects', 'look/effects.tscn': 'effects',
+  pilots: 'npc', flights: 'levels', story: 'narrative', faces: 'characters', ui: 'ux', sound: 'audio',
 };
+// The entry above that a file falls under. The longest wins: look/effects/bolts.gd is not art's.
+const entryOf = (path) => Object.keys(OWNERS).filter((key) => path === key || path.startsWith(`${key}/`)).sort((a, b) => b.length - a.length)[0];
 
 export function fail(message) {
   console.error(message);
@@ -58,7 +61,8 @@ export function workspace(wish) {
   if (!wish) return { base: tools, own: null };
   const own = [...new Set(wish.split(',').filter(Boolean).map((name) => {
     const path = [resolve(project, '..', name), resolve(project, name)].map((full) => relative(project, full).replaceAll('\\', '/'))
-      .find((inside) => inside && !inside.startsWith('..') && existsSync(join(project, inside)));
+      // A role's folder may be named before its first file is there.
+      .find((inside) => inside && !inside.startsWith('..') && (existsSync(join(project, inside)) || Object.hasOwn(OWNERS, inside)));
     return path ?? fail(`--own: there is no ${name} in ${project}`);
   }))].sort();
   const base = join(tools, 'own', own.join('+').replaceAll('/', '-'));
@@ -66,8 +70,10 @@ export function workspace(wish) {
   return { base, own };
 }
 // A folder brings its checks along: "sound" also means tests/test_sound_*.gd, tests/sound_*.gd and tests/drives/sound_*.
-const isOwn = (ws, path) => partOfTools(path) || ws.own.some((own) => path === own || path.startsWith(`${own}/`)
-  || (!own.includes('/') && new RegExp(`^tests/(drives/)?(test_)?${own}[_.]`).test(path)));
+// It brings the scene of its name, look/effects.tscn, but not a folder inside it that another role owns.
+const isOwn = (ws, path) => partOfTools(path) || ws.own.some((own) => path === own || path === `${own}.tscn`
+  || (path.startsWith(`${own}/`) && (entryOf(path) ?? '').length <= own.length)
+  || ((!own.includes('/') || Object.hasOwn(OWNERS, own)) && new RegExp(`^tests/(drives/)?(test_)?${own.split('/').at(-1)}[_.]`).test(path)));
 
 // Paths use "/" and start inside kitewake/. As in Godot itself, a folder with a .gdignore file is left
 // out: use one for scripts that make sounds or pictures.
@@ -322,11 +328,13 @@ const isError = (line) => /^(SCRIPT ERROR|SHADER ERROR|ERROR|USER ERROR|USER SCR
 export const errorsIn = (text) => plainLines(text).filter((line, i, all) => isError(line) && all.indexOf(line) === i);
 
 const BROKEN = /Parse Error|Parse error|Compile Error|Failed to load|Failed loading|Failed to instantiate|Error importing|Cannot open file|Attempt to open script|Could not (load|preload|resolve|find|parse)|Preload file/;
-// Whose folder a file is in: ["ui/", "ux"].
+// Whose folder a file is in: ["ui/", "ux"]. A check belongs to the folder it is named after.
 export function ownerOf(path) {
   const top = path.split('/')[0];
-  const topic = top === 'tests' ? path.match(/^tests\/(?:drives\/)?(?:test_)?([a-z]+)/)?.[1] : top;
-  return [top === path ? path : `${top}/`, OWNERS[topic] ?? (top === 'tests' ? 'architect' : 'nobody yet')];
+  const topic = path.match(/^tests\/(?:drives\/)?(?:test_)?([a-z]+)/)?.[1];
+  if (top === 'tests') return ['tests/', OWNERS[Object.keys(OWNERS).find((key) => key.split('/').at(-1) === topic)] ?? 'architect'];
+  const entry = entryOf(path) ?? top;
+  return [entry === path ? path : `${entry}/`, OWNERS[entry] ?? 'nobody yet'];
 }
 // Turns Godot's output into one line for each file that does not import, load or parse. Empty if none.
 export function explain(text, ws) {

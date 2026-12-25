@@ -53,7 +53,7 @@ test('roles file only their own study and cannot rewrite playbooks', () => {
 });
 test('every role has an agent, a playbook, references and an audition', () => {
   const { roles } = JSON.parse(readFileSync('studio/roster.json', 'utf8'));
-  assert.equal(roles.length, 21);
+  assert.equal(roles.length, 23);
   for (const { id } of roles) {
     for (const f of [`.claude/agents/${id}.md`, `knowledge/${id}/playbook.md`, `knowledge/${id}/references.md`, `evaluation/auditions/${id}/task.md`, `evaluation/auditions/${id}/rubric.md`]) assert.ok(existsSync(f), f);
     assert.match(readFileSync(`.claude/agents/${id}.md`, 'utf8'), /## Always getting better/);

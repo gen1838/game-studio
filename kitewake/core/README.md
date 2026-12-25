@@ -1,7 +1,7 @@
 # Work with `--own`: nobody breaks your run, and you wait for nobody
 
 - `node kitewake/tools/test.mjs --own kitewake/sound --only sound` tests the last commit plus **your** folder as it is now. `shot.mjs` and `build.mjs` take `--own` too.
-- Several folders or files: `--own kitewake/ui,kitewake/story/lines.json`. A folder brings `tests/test_<folder>_*.gd`, `tests/<folder>_*` and `tests/drives/<folder>_*` along.
+- Several folders or files: `--own kitewake/ui,kitewake/story/lines.json`. A folder brings `tests/test_<folder>_*.gd`, `tests/<folder>_*` and `tests/drives/<folder>_*` along. `kitewake/look/effects` brings `look/effects.tscn` and the `effects` checks; `kitewake/look` leaves all of these out.
 - Work of others that is not committed is not there. Name their folder too if you need it. The first run takes about 20 s longer.
 - `--only` takes parts of names: `--only test_flight_kite`, `--only rock,driver`. Without it everything runs, two processes at a time.
 - Without `--own` the tools use the working tree with everybody's half-saved files, one user at a time. That is for the lead's final check.
@@ -19,7 +19,8 @@ Put a file at the path below and the game uses it. Until then `core/standin/` fi
 | `flights/<name>.json` | levels | `start`, `sea_level`, and `sky` if it has a sky scene of its own; the rest is for the runner. The first one is `first_flight.json`: the checks fly it |
 | `flights/runner.gd` | levels | A Node. Reads `Game.world.flight`, calls `Game.world.add_kite(...)` and `Game.finish_flight(won)` |
 | `pilots/*.gd` | npc | Pilots with `think`, handed to `add_kite(id, pilot, place)` |
-| `look/effects.tscn` | art | Listens to `Events`. Models are loaded by whoever shows them |
+| `look/effects.tscn` | effects | Listens to `Events`. Models are loaded by whoever shows them |
+| `props/<name>.glb` | props | The model of a thing in `sky/pieces.json`, in the size given there |
 | `ui/ui.tscn` | ux | Lives as long as the game, also while paused. Calls `Game.start_flight`, `resume`, `to_harbour`, `save` |
 | `sound/sound.tscn` | audio | The same, listens to `Events` |
 | `story/lines.json`, `names.json` | narrative | `{"key": "text"}` or `{"key": {"who": "maud", "text": "..."}}` |

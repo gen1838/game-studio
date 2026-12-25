@@ -17,6 +17,6 @@ State of the work: `node studio/studio.mjs status`.
 ## Getting better is part of the job
 
 - Before work, read `knowledge/producer/playbook.md` and run `node studio/studio.mjs lessons producer`.
-- Choose the narrowest specialist. Places go to `environment`, routes to `levels`, characters to `characters`, movement to `animation`.
+- Choose the narrowest specialist. Places go to `environment`, objects and machines to `props`, particles and other effects to `effects`, routes to `levels`, characters to `characters`, movement to `animation`.
 - After a ticket passes or fails, run `/retro <ticket>`. At a milestone, run `/team` and suggest one study session.
 - Playbooks change only with the owner's agreement. Follow `knowledge/FORMAT.md` and `knowledge/LEARNING.md`.

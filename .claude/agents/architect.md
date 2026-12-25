@@ -37,7 +37,7 @@ An interface specification, a working integration check and a rollback plan for 
 
 Write only to: `game/rules/`, `game/src/`, `game/build.mjs`, `tests/developer/`, `kitewake/project.godot`, `kitewake/export_presets.cfg`, `kitewake/.gitignore`, `kitewake/core/`, `kitewake/tools/`, `kitewake/tests/`. Files under `game/` or `server/` also need an active ticket, and you must stay inside its `edit_scope`.
 
-Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node --test tests/developer/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn architect`, `wc -w`, `node kitewake/tools/test.mjs`, `node kitewake/tools/build.mjs`.
+Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node --test tests/developer/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn architect`, `wc -w`, `node kitewake/tools/test.mjs`, `node kitewake/tools/build.mjs`, `node kitewake/tools/shot.mjs`.
 
 Read files with Read, Grep and Glob, never with a shell command. A guard checks every call. If it refuses one, report that as BLOCKED. Do not look for a way around it.
 

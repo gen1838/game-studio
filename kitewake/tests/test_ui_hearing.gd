@@ -22,6 +22,9 @@ class Ear:
 	func text_tick() -> void:
 		heard.append("tick")
 
+	func harbour(island: String) -> void:
+		heard.append("harbour " + island)
+
 
 ## Opens a talk of our own at the harbour.
 func _talk(keys: Array[String], new_name := false) -> UiTalk:
@@ -105,6 +108,36 @@ func test_signing_is_noticed_after_the_flight(check: Check) -> void:
 	await finish()
 
 
+func test_a_harbour_has_its_machine(check: Check) -> void:
+	await begin(check)
+	var deck := {"name": "a", "order": 1, "steps": [{"place": "ladle.harbour"}, {"on": "doorstep.harbour"}]}
+	var air := {"name": "b", "order": 2, "steps": [{"place": "ladle.harbour"}, {"place": "jory"}]}
+	var told := {"name": "c", "order": 3, "steps": [{"on": "doorstep.harbour"}], "harbour": "long_breath"}
+	t.equal([deck, air, told, {}].map(UiFlights.island), ["doorstep", "", "long_breath", ""], "from the last step or the field")
+	t.equal(UiFlights.island_now([deck, air, told]), "", "nothing won yet")
+	Game.progress["flights"] = {"a": {"won": true}, "b": {"won": true}}
+	t.equal(UiFlights.island_now([deck, air, told]), "doorstep", "a flight that does not say changes nothing")
+	Game.progress["flights"] = {}
+	var ear := Ear.new()
+	replace_sound(ear)
+	Game.to_harbour()
+	t.equal(ear.heard.filter(_is_harbour), [], "before the first flight sound/ decides")
+	Game.start_flight("the_letter")
+	Game.finish_flight(true)
+	await wait(2)
+	t.equal(ear.heard.filter(_is_harbour), ["harbour doorstep"], "after a flight its own island, once")
+	Game.to_title()
+	ear.heard.clear()
+	Game.to_harbour()
+	t.equal(ear.heard.filter(_is_harbour), ["harbour doorstep"], "and again from the title")
+	sound_back()
+	await finish()
+
+
+func _is_harbour(sound: String) -> bool:
+	return sound.begins_with("harbour ")
+
+
 func test_everything_works_without_sound(check: Check) -> void:
 	await begin(check)
 	replace_sound(null)
@@ -117,6 +150,11 @@ func test_everything_works_without_sound(check: Check) -> void:
 	t.equal(screen(), "UiHarbour", "and back out of the book")
 	await _whose_bell()
 	await _whose_attacker()
+	Words.reload()
+	Game.start_flight("the_letter")
+	Game.finish_flight(true)
+	await wait(2)
+	t.equal(Game.phase, Game.HARBOUR, "a harbour opens")
 	sound_back()
 	await finish()
 

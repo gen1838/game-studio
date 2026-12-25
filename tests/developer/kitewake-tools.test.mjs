@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { engine, explain, exportStage, host, limit, ownerOf, project, stage, tools } from '../../kitewake/tools/lib.mjs';
+import { engine, explain, exportStage, gather, host, limit, ownerOf, project, stage, tools, workspace } from '../../kitewake/tools/lib.mjs';
 
 const tree = { base: tools, own: null };
 // Printed by Godot 4.8 on 2026-12-25.
@@ -46,6 +46,34 @@ test('checks belong to the role of the folder they are about', () => {
   assert.deepEqual(ownerOf('tests/drives/sound_flight.json'), ['tests/', 'audio']);
   assert.deepEqual(ownerOf('tests/run.gd'), ['tests/', 'architect']);
   assert.deepEqual(ownerOf('project.godot'), ['project.godot', 'architect']);
+});
+
+test('a folder inside another one may have its own role', () => {
+  assert.deepEqual(ownerOf('look/kite_model.gd'), ['look/', 'art']);
+  assert.deepEqual(ownerOf('look/effects/bolts.gd'), ['look/effects/', 'effects']);
+  assert.deepEqual(ownerOf('look/effects.tscn'), ['look/effects.tscn', 'effects']);
+  assert.deepEqual(ownerOf('props/bell.glb'), ['props/', 'props']);
+  assert.deepEqual(ownerOf('tests/test_effects_scene.gd'), ['tests/', 'effects']);
+  assert.deepEqual(ownerOf('tests/test_props_models.gd'), ['tests/', 'props']);
+  assert.deepEqual(ownerOf('new_folder/a.gd'), ['new_folder/', 'nobody yet']);
+});
+
+test('--own takes a role\'s files, and not those of a role inside its folder', () => {
+  const mine = (own, path) => explain(PARSE.replaceAll('ui/menu.gd', path), { base: tools, own: [own] }).includes('(in your --own)');
+  assert.ok(mine('look', 'look/kite_model.gd'));
+  assert.ok(!mine('look', 'look/effects/bolts.gd'));
+  assert.ok(!mine('look', 'look/effects.tscn'));
+  for (const path of ['look/effects/bolts.gd', 'look/effects.tscn', 'tests/test_effects_scene.gd']) assert.ok(mine('look/effects', path), path);
+  assert.ok(!mine('look/effects', 'look/kite_model.gd'));
+  assert.ok(mine('props', 'tests/test_props_models.gd'));
+});
+
+test('--own takes a role\'s folder before its first file is there', () => {
+  for (const name of ['kitewake/props', 'props']) {
+    const ws = workspace(name);
+    assert.deepEqual(ws.own, ['props']);
+    assert.ok(gather(ws).has('project.godot'));
+  }
 });
 
 test('--own refuses what is not in kitewake/', () => {
