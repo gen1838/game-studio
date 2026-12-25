@@ -31,7 +31,7 @@
     "column_radius": { "value": 60, "unit": "m", "try": [50, 90], "from": "step 1", "reason": "A steady circle needs 40 m" },
     "lee_sink": { "value": 6, "unit": "m/s downwards", "try": [4, 8], "from": "step 1", "reason": "Twice the best free climb, so it cannot be ignored" },
     "cloud_sight": { "value": 25, "unit": "m", "try": [20, 50], "from": "step 1", "reason": "Under one second at level speed" },
-    "restart_time": { "value": 3, "unit": "s, at most", "try": [1, 4], "from": "step 1", "reason": "Guess. A quick return invites another try" },
+    "restart_time": { "value": 2.5, "unit": "s", "try": [1, 3], "from": "step 1", "reason": "Guess. Under 3 s with the fade; a quick return invites another try, and 'Someone is coming for you' can still be read" },
     "ceiling": { "value": 450, "unit": "m above the first cloud sea", "try": [420, 600], "from": "flight 5", "reason": "Above it the air sinks. The fastest climb out of the highest warm air reaches 417, so clear-sky flights never meet it" },
     "ceiling_sink": { "value": 6, "unit": "m/s downwards above the ceiling", "try": [5, 8], "from": "flight 5", "reason": "The best climb is 2.9, so nobody gets through. This is what makes white cloud a place to be lost in" },
     "puff_lift": { "value": 10, "unit": "m/s upwards", "try": [8, 14], "from": "flight 19", "reason": "Guess. Stronger than a column because it is short" },
@@ -71,7 +71,7 @@
   "dodge": {
     "slip_distance": { "value": 20, "unit": "m", "try": [15, 28], "from": "step 2", "reason": "Eight times the radius in which a bolt hits you" },
     "slip_time": { "value": 0.5, "unit": "s", "try": [0.35, 0.6], "from": "step 2", "reason": "Quick enough to feel like an answer" },
-    "slip_cost": { "value": 5, "unit": "m/s", "try": [3, 8], "from": "step 2", "reason": "At 19 m/s or below, a slip stalls you" },
+    "slip_cost": { "value": 5, "unit": "m/s", "try": [3, 8], "from": "step 2", "reason": "At 19 m/s or below, a slip stalls you. A slip upwards costs what its height is worth, if that is more: handling.slip_up_price in flight/feel.json, never below 1, or height is free" },
     "slip_wait": { "value": 1.2, "unit": "s before the next slip", "try": [1, 2], "from": "step 2", "reason": "One slip for each volley, not endless slipping" },
     "slip_fixes_aim": { "value": 1, "unit": "yes", "try": [0, 1], "from": "step 2", "reason": "A slip after the pennant fixes his aim until the volley ends. Without it quick players were punished: a slip after 0.3 to 0.6 s failed half the time (npc simulation)" },
     "clean_dodge_max_hits": { "value": 1, "unit": "of 5 bolts", "try": [0, 1], "from": "step 2", "reason": "One graze is forgiven" },

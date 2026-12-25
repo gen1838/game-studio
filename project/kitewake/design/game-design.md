@@ -20,7 +20,7 @@ There is no throttle. Diving gives speed; climbing wins the height back.
 |---|---|---|---|---|
 | **Steer** | Left stick | Mouse | Hard turns eat speed | Stalling |
 | **Spread wings:** brake, land | Left trigger | Space | Speed | Being caught slow |
-| **Slip:** jump 20 m any way | A + stick | Shift + WASD | 5 m/s, 1.2 s wait | Bad timing |
+| **Slip:** jump 20 m any way | A + stick | Shift + WASD | 5 m/s, more upwards; 1.2 s wait | Bad timing |
 | **Shoot** | Right trigger | Left button | Wound shots, 12 at most | A slip |
 | **Ring bell** | Y | Q | Enemies hear it | Distance |
 | **Throw line** | X | E | Flying close and slow | Missing |

@@ -5,7 +5,6 @@ extends Control
 ## B and Escape call `back()`.
 
 signal closed()
-signal used_pause()
 
 ## Where focus starts. Set it while building.
 var first: Control = null
@@ -83,8 +82,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	var is_pause := event.is_action_pressed(&"pause")
 	if is_pause and answers_pause() or event.is_action_pressed(&"ui_cancel") and not is_pause:
 		get_viewport().set_input_as_handled()
-		if is_pause:
-			used_pause.emit()
 		back()
 
 

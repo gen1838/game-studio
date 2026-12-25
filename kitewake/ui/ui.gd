@@ -23,9 +23,6 @@ var _stack: Array[UiMenu] = []
 var _rate := Label.new()
 ## True while the ui itself asks Game for another phase.
 var _asked := false
-var _again := false
-## The physics frame in which a screen used the pause button to go back.
-var _used_pause := -10
 
 
 func _ready() -> void:
@@ -56,22 +53,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if &"menu_deep" in Game:
-		Game.set(&"menu_deep", _is_deep())
+	# Over the pause menu the pause button means "one level back", so Game must not resume.
+	Game.menu_deep = _stack.size() > 1
 	_rate.visible = Options.on("show_speed")
 	if _rate.visible:
 		_rate.text = "%d" % Engine.get_frames_per_second()
 
 
 func _phase_changed(from: StringName, to: StringName) -> void:
-	if from == Game.PAUSED and to == Game.FLYING and not _asked and _is_deep():
-		# The button meant "one level back", but Game resumed. Until Game knows `menu_deep`, pause again.
-		_again = true
-		Game.pause()
-		_again = false
-		return
-	if _again:
-		return
 	_enter(to, from)
 
 
@@ -116,7 +105,6 @@ func _open(screen: UiMenu) -> UiMenu:
 		_stack[-1].visible = false
 	_stack.append(screen)
 	screen.closed.connect(_close)
-	screen.used_pause.connect(func() -> void: _used_pause = Engine.get_physics_frames())
 	_root.add_child(screen)
 	screen.on_top = true
 	return screen
@@ -138,12 +126,6 @@ func _close_all() -> void:
 		screen.on_top = false
 		screen.queue_free()
 	_stack.clear()
-
-
-## Game's own pause button must not resume while a screen lies over the pause menu, nor in the moment
-## in which that button closed the screen.
-func _is_deep() -> bool:
-	return _stack.size() > 1 or Engine.get_physics_frames() - _used_pause <= 2
 
 
 # Screens
@@ -244,7 +226,7 @@ func _do(what: StringName) -> void:
 			_open(UiBook.new())
 		&"quit":
 			Game.save()
-			get_tree().quit()
+			Game.quit()
 		&"resume":
 			_go(Game.resume)
 		&"again":
