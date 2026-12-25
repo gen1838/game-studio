@@ -178,7 +178,7 @@
 
   "a1_f3_100": {"who": "barnaby", "text": "First one's wide. I'm a gentleman.", "where": "air", "note": "before the first whistle. must, once"},
   "a1_f3_110": {"who": "barnaby", "text": "Pennant. Whistle. Then bolts. Always.", "where": "air", "note": "after the wide volley has passed. must, once"},
-  "a1_f3_120": {"who": "barnaby", "text": "Next one's real. Be elsewhere.", "where": "air", "note": "after 110, ending at least two seconds before the whistle. Shows with the button prompt for the slip. must, once"},
+  "a1_f3_120": {"who": "barnaby", "text": "Next one's real. Be elsewhere.", "where": "air", "note": "after 110, ending at least two seconds before the whistle. Shows with the button prompt for the slip. Not once he is at half strength: by then it is no news. must, once"},
   "a1_f3_130": {"who": "barnaby", "text": "Don't look at my pennant!", "where": "air", "note": "his pennant drops after a clean dodge: he is open. must the first time, then skip"},
   "a1_f3_140": {"who": "tam", "text": "He's in front now. Go!", "where": "air", "note": "first time he passes while open. Shows with the button prompt for shooting. skip, once"},
   "a1_f3_150": {"who": "barnaby", "text": "That was the whistle, {tam}!", "where": "air", "note": "volley hit and the player did not slip; after the attack. skip, at most twice"},
@@ -186,7 +186,7 @@
   "a1_f3_170": {"who": "barnaby", "text": "Bit late! Sooner than that!", "where": "air", "note": "player slipped too late; after the attack. skip, at most twice"},
   "a1_f3_180": {"who": "barnaby", "text": "Not the ribbons!", "where": "air", "note": "player hits him. skip, once a fight"},
   "a1_f3_190": {"who": "barnaby", "text": "Mother sewed that!", "where": "air", "note": "player hits him again. skip, once a fight"},
-  "a1_f3_200": {"who": "barnaby", "text": "I'm not losing! My spring's stuck!", "where": "air", "note": "he is below a third of his strength. skip, once a fight"},
+  "a1_f3_200": {"who": "barnaby", "text": "I'm not losing! My spring's stuck!", "where": "air", "cuts": true, "note": "he is at half strength and breaks away. must, once"},
   "a1_f3_210": {"who": "barnaby", "text": "This is me choosing to land.", "where": "air", "note": "he falls. must"},
   "a1_f3_220": {"who": "barnaby", "text": "Got you. Again?", "where": "air", "note": "player falls. The restart takes three seconds at most, so clear it in two. repeat"},
   "a1_f3_230": {"who": "barnaby", "text": "The view's better from first place!", "where": "air", "note": "When: he is at half strength and has gone high. must, once"},

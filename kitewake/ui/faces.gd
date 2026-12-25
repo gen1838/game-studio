@@ -13,6 +13,8 @@ const HEADS := {"jory": [0.21, 0.28, 0.58, 0.48]}
 
 static var _people: Dictionary = {}
 static var _names: Dictionary = {}
+## Heads at the size in which they are drawn.
+static var _heads: Dictionary[String, Texture2D] = {}
 ## Kept, because a picture that nobody holds is gone before it is drawn.
 static var _pictures: Dictionary[String, Texture2D] = {}
 
@@ -76,10 +78,36 @@ func draw_head(on: CanvasItem, who: String, frame: Rect2) -> void:
 		part.position.x += (head.size.x - part.size.x) * 0.5
 	else:
 		part.size.y = head.size.x / shape
-	on.draw_texture_rect_region(drawn, frame, part)
+	var real := (frame.size * on.get_viewport().get_screen_transform().get_scale().x).round()
+	var small := _head(who, drawn, part, Vector2i(real))
+	if small != null:
+		on.draw_texture_rect(small, frame, false)
+	else:
+		on.draw_texture_rect_region(drawn, frame, part)
+
+
+## A head made small once and well, on its box colour. Drawn small from the large picture, its fine lines
+## would break up.
+func _head(who: String, drawn: Texture2D, part: Rect2, real: Vector2i) -> Texture2D:
+	var key := "%s %s" % [who, real]
+	if not _heads.has(key):
+		var whole := drawn.get_image()
+		if whole == null or whole.is_empty() or real.x < 1 or real.y < 1:
+			return null
+		if whole.is_compressed():
+			whole.decompress()
+		whole.convert(Image.FORMAT_RGBA8)
+		var cut := Rect2i(part)
+		var made := Image.create_empty(cut.size.x, cut.size.y, false, Image.FORMAT_RGBA8)
+		made.fill(colour_of(who))
+		made.blend_rect(whole, cut, Vector2i.ZERO)
+		made.resize(real.x, real.y, Image.INTERPOLATE_LANCZOS)
+		_heads[key] = ImageTexture.create_from_image(made)
+	return _heads[key]
 
 
 static func forget() -> void:
 	_pictures.clear()
+	_heads.clear()
 	_people.clear()
 	_names.clear()
