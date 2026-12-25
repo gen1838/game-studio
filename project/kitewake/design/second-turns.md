@@ -24,7 +24,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
 | **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
 
-**42 minutes at most:** 22 in flights 2 to 14, 20 after. **Measured so far, flight 2 only** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. If the others shrink like that, the sum is about 21. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
+**42 minutes at most:** 22 in flights 2 to 14, 20 after. **Timed so far, flight 2** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. Flight 6 also took about half (26 to 49 s, single runs). If the others shrink like that, the sum is about 21, of which 19 lie in flights 8 to 25. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 

@@ -66,9 +66,9 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	# The simple picture of the wakes. When look/effects/ draws them, these two lines and the file go.
+	# The lines that show the wakes of the others, by effects.
 	if name == &"player":
-		add_child(preload("res://flight/wake_marks.gd").new())
+		add_child(WakeLines.new())
 
 
 ## Puts the kite into the air with a fresh state: nothing of an earlier flight survives.

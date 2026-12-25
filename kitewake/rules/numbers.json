@@ -287,11 +287,11 @@
   },
   "length": {
     "main_flights": { "value": 28, "unit": "flights", "try": [23, 28], "from": "plan", "reason": "project/levels/kitewake.md" },
-    "flying_minutes": { "value": 130, "unit": "minutes, average player, wandering included", "try": [100, 190], "from": "plan", "reason": "Guess: twice the simulated pilots' time in flights 1 and 2, applied to all 28. The levels table says 190. See project/kitewake/length.md" },
+    "flying_minutes": { "value": 120, "unit": "minutes, average player, wandering included", "try": [90, 180], "from": "plan", "reason": "Simulated pilots: 20 minutes timed in flights 1 to 7, 40 calculated for the rest. Doubled for a person, a guess. The levels table says 192. See project/kitewake/length.md" },
     "reading_minutes": { "value": 33, "unit": "minutes in harbours", "try": [25, 45], "from": "plan", "reason": "The finished text" },
-    "retry_minutes": { "value": 35, "unit": "minutes", "try": [15, 70], "from": "plan", "reason": "Guess: lost fights 20, falls and missed landings 15" },
-    "main_total": { "value": 198, "unit": "minutes (3.3 hours)", "try": [148, 293], "from": "plan", "reason": "130 + 33 + 35. The owner asked for 5 to 7 hours" },
-    "added_total": { "value": 249, "unit": "minutes (4.2 hours)", "try": [190, 385], "from": "plan", "reason": "198 + 21 for second turns + 30 for the post, the two additions the lead decided to build. 270 if the turns last as long as planned; the only one measured took half. The drowned street would add 12" },
+    "retry_minutes": { "value": 29, "unit": "minutes", "try": [12, 60], "from": "plan", "reason": "Guess: lost fights 14, falls and missed landings 15" },
+    "main_total": { "value": 182, "unit": "minutes (3.0 hours)", "try": [135, 273], "from": "plan", "reason": "120 + 33 + 29. The owner asked for 5 to 7 hours" },
+    "added_total": { "value": 221, "unit": "minutes (3.7 hours)", "try": [164, 331], "from": "plan", "reason": "182 + 19 for second turns in flights 8 to 25 + 20 for the post, both guesses. The turns in 2 and 6 are already in the timed flights. The drowned street would add 6 to 12" },
     "fallback_total": { "value": 90, "unit": "minutes (1.5 hours)", "try": [70, 135], "from": "plan", "reason": "The 13 flights built first, 85 of the table's 190 minutes. Far below the owner's floor, so only the owner may choose it" }
   }
 }

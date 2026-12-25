@@ -88,17 +88,17 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 
 ## 3. Structure and length
 
-**Twenty-eight flights, about 3.3 hours as planned: below the owner's 5.** The estimate and three ways to add story: `project/kitewake/length.md`. Flights: `project/levels/kitewake.md`.
+**Twenty-eight flights, about 3.0 hours; 3.7 with second turns and the post: below the owner's 5.** The estimate: `project/kitewake/length.md`. Flights: `project/levels/kitewake.md`.
 
 | Flights | Places | New | Minutes |
 |---|---|---|---|
-| 1–7 | Doorstep, Shrug, Ladle | Warm air, slip, bell, sun, wake | 45 |
-| 8–14 | Halfloaf, Sunday | Line, false bells, watchers, two rivals | 50 |
-| 15–22 | Mind the Goat, Ladle | Sinking air, long shots, sharing a load | 60 |
-| 23–28 | Doorstep to Long Breath | Searching, leading, the shrinking sky | 45 |
-| **Total** | | | **about 200** |
+| 1–7 | Doorstep, Shrug, Ladle | Warm air, slip, bell, sun, wake | 55 |
+| 8–14 | Halfloaf, Sunday | Line, false bells, watchers, two rivals | 41 |
+| 15–22 | Mind the Goat, Ladle | Sinking air, long shots, sharing a load | 51 |
+| 23–28 | Doorstep to Long Breath | Searching, leading, the shrinking sky | 35 |
+| **Total** | | | **about 180** |
 
-An average player, guessed: 130 flying, 33 reading, 35 retries. The 13 flights built first give about 1.5 hours.
+An average player, estimated: 120 flying, 33 reading, 29 retries. The 13 flights built first give about 1.5 hours.
 
 **Other games,** from search summaries only, as I could open no web page: [The Falconeer](https://www.gog.com/en/game/the_falconeer) takes 9.5 hours, and [reviewers](https://www.gamesradar.com/uk/the-falconeer-review/) disliked its repeated missions. Steam refunds games played [under two hours](https://store.steampowered.com/steam_refunds).
 
