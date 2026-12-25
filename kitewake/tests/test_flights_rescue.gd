@@ -50,9 +50,18 @@ func test_the_rescue(t: Check) -> void:
 
 ## Leading him out straight and fast, without a look back, does not count.
 func test_leaving_him_behind(t: Check) -> void:
-	var how := await Pilots.fly(t, "nine_to_me", func(_map: LaneMap, _step: int) -> Object: return Rescuer.new(1, true), 240.0, 1000, Callable(), "search")
+	var seen := {"next": 0.0, "notes": []}
+	var watch := func() -> void:
+		var there: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
+		if there != null and there.seconds >= seen["next"] and there.is_here("barnaby"):
+			seen["next"] = there.seconds + 6.0
+			seen["notes"].append("%.0f %s %s %.0f m, he %s, I %s" % [there.seconds, there.step, there.pilots["barnaby"].get(&"state"), there.kites["barnaby"].position.distance_to(there.player.position),
+					Vector3i(there.kites["barnaby"].position), Vector3i(there.player.position)])
+	var how := await Pilots.fly(t, "nine_to_me", func(_map: LaneMap, _step: int) -> Object: return Rescuer.new(1, true), 120.0, 1000, watch, "search")
+	print("NOTE hurry: ", "; ".join(seen["notes"]))
 	var facts: FlightFacts = how["facts"]
 	print("FLOWN %s, in a hurry: steps at %s, falls %d, he is %s, spoken %s" % [facts.map.flight["title"], how["steps"], how["falls"], facts.pilots["barnaby"].get(&"state"), how["spoken"]])
+	t.ok("a2_f7_130" in how["spoken"], "he found him first")
 	t.ok(not how["ended"], "arriving alone is not enough")
 
 
@@ -104,3 +113,14 @@ class Rescuer:
 			_wait = 3.5
 			asked.bell = true
 		return asked
+
+
+## Many searches by ear alone, from the edge of the cloud: nobody may go on ringing for ever.
+func test_everybody_finds_him(t: Check) -> void:
+	var took: Array = []
+	for number in 8:
+		var how := await Pilots.fly(t, "nine_to_me", func(_map: LaneMap, _step: int) -> Object: return Rescuer.new(number + 1), 120.0, 1, Callable(), "search")
+		took.append(how["steps"][0] if not how["steps"].is_empty() else INF)
+		await t.ticks(5) # The last flight's Effects still listen until they are freed, see effects.gd
+	print("FLOWN Nine to Me, search alone: %s" % [took])
+	t.ok(took.max() < 90.0, "found within 90 s, every time")

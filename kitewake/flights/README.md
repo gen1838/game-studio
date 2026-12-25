@@ -32,6 +32,10 @@ A line marked "must" in the story waits its turn. Any other is dropped when some
 
 **For pilots.** `"pilot": "wren"` loads `pilots/wren.gd`. If it has `path` and `index`, lines can ask what it reached.
 
+**Unfinished flights** stand in `unfinished/`: the checks of finished flights and the list of flights do not see them. `Game.start_flight("unfinished/name", 1)` starts one. The folder exists only while there is one.
+
+**How long it took:** each finished flight adds `{"flight", "seconds", "falls"}` to `flags.flown` in the save file, the last ten. Seconds in the air, falls and repeats included, pauses not.
+
 **Pieces to come:** `follow`. Add the file in `pieces/` and its name in `pieces/piece.gd`.
 
 **To try one step:** `Game.world.runner.skip_to("name")` begins at a step with a checkpoint. The checks do this with `from_step`.

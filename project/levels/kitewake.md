@@ -38,7 +38,7 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 27★ | **The Worst Pilot's Pace.** Leading blind | See section 4 | Whole lane; white | Twelve villagers; Maud signs | 8; tests 5, 25 | Lead, ring. L
 28★ | **Spring.** Being led | Fly in Jory's wake | Lane; sun, one island lit | Maud's blank page | 4; a rest | Race. S
 
-**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated pilots who know the way, seconds in the air, no falls: flight 1 clean 92, clumsy 94 to 107, slow 130; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107, without warm air 128. No person has flown them. **Flights 4 and 5 play through.** 4: four laps 361, the fifth with the duel 197; whoever repeats the first lap's road loses over 20 s or meets Shrug's wall. 5: by ear 46, twice. **Flight 3 is built, but not finished:** climbing does not yet pay for clumsy players. Total length: `project/kitewake/length.md`.
+**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated pilots who know the way, seconds in the air, no falls: flight 1 clean 92, clumsy 94 to 107, slow 130; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107, without warm air 128. No person has flown them. **Built since, simulated only, seconds.** 3: clumsy whole median 207 to 218, 19 of 20 won, nearly one fall each. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7, unfinished: 163. Total length: `project/kitewake/length.md`.
 
 **Closest pair: 7 and 23,** both searching cloud for a bell. In 7 you ring and he answers. In 23 nobody does: silence your bell and stay under 25 m/s, or Jory's glow fades.
 
@@ -106,7 +106,7 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 
 ## 5. Cuts and contradictions
 
-**Cut in order:** 13, 9 (5.1 hours left), then, only if the owner agrees, 21, 10, 20. **Never:** 1, 7, 23, 24, 27.
+**Cut in order:** 13, 9 (length: `project/kitewake/length.md`), then, only if the owner agrees, 21, 10, 20. **Never:** 1, 7, 23, 24, 27.
 
 - **First prototype:** the design says 120 m up needs warm air. By my sums, a pull-up then a gentle climb gains 137 over 500 m. Use 160.
 - **Fallback:** regions one and four hold 12 flights, not 13; I added 23. Ilka and Jory must replace Fergus's and Vesna's bells.

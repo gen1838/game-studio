@@ -35,6 +35,8 @@ var _over_at := INF
 var _lost := 0.0
 var _resume: Dictionary = {}
 var _began := false
+## Seconds in the air since the flight began, falls and what was flown twice included. Pauses are not.
+var _spent := 0.0
 
 
 func _ready() -> void:
@@ -57,6 +59,7 @@ func _ready() -> void:
 			and _kept.get("flight", "") == Game.flight:
 		_resume = _kept
 		_resume.erase("fell_at")
+		_spent = _resume.get("spent", 0.0)
 	_kept = {}
 	_bring_kites("")
 	Events.landed.connect(_on_landed)
@@ -71,6 +74,7 @@ func _physics_process(delta: float) -> void:
 	if not _began:
 		_began = true
 		_begin()
+	_spent += delta
 	facts.update(delta)
 	_watch_race()
 	_tell_sun()
@@ -230,8 +234,17 @@ func _finish() -> void:
 		set_physics_process(false)
 		if not facts.landed.is_empty() and flight.has("kites"):
 			Game.progress["flags"][Game.flight + "_first_down"] = facts.landed[0]
+		_note_time()
 		sign_book(flight.get("signs", []))
 		Game.finish_flight(true)
+
+
+## For whoever wants to know how long a flight takes people: the last ten finished ones, in the player's
+## own save file under flags.flown. It goes nowhere else.
+func _note_time() -> void:
+	var flown: Array = Game.progress["flags"].get("flown", [])
+	flown.append({"flight": Game.flight, "seconds": roundf(_spent), "falls": facts.falls})
+	Game.progress["flags"]["flown"] = flown.slice(-10)
 
 
 ## Writes pilots into the lane book, each once, in the order in which they signed. ui/book.gd shows it.
@@ -411,6 +424,7 @@ func _on_kite_fell(kite: Node3D, reason: String) -> void:
 	if kite == facts.player and not _kept.is_empty():
 		_keep_said()
 		_kept["fell_at"] = Engine.get_physics_frames()
+		_kept["spent"] = _spent + Rules.num("sky.restart_time")
 		_kept["facts"]["falls"] = facts.falls + 1
 		facts.fell = reason
 		_speak(true)
