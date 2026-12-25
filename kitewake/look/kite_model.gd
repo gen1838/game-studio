@@ -6,7 +6,10 @@ extends Node3D
 ## pitches; this adds cloth, weight and life. `set_pennant(up)`, `set_hurt(0..1)`, `ring_bell()`.
 ##
 ## Files: `look/models/<person>.glb`. Until one exists, the plain `stand_in.glb` is shown.
+## Optional `look/models/<person>_pilot.glb`: a pilot of its own file, who takes the place of the one in the kite's
+## file. Parts pilot, head, scarf, bell; empties grip_l and grip_r in the hands, which are put on the kite's bar.
 ## Optional `look/models/<person>_far.glb` (same names, under 800 triangles) takes over beyond FAR metres.
+## Colours, edges and ink lines: project/kitewake/look-anime.md.
 ##
 ## Rules for the file, in metres. In Blender: model the kite looking at you (front view, facing -Y), apply all
 ## transforms, export glTF +Y up. A model facing the other way is turned round by itself.
@@ -17,12 +20,15 @@ extends Node3D
 ##   bell             Origin where it hangs.
 ##   anything else    Wood and lines. Bends with the wings.
 ##   Empties          grip (a hand on the bar), mast (foot of the pennant), tip_l, tip_r (wing tips, for streaks).
-## Under 6,000 triangles, one picture for all parts if possible: each picture is one draw call.
+## Kite under 6,000 triangles, pilot under 20,000, one picture for all parts if possible: each is one draw call.
 ## Custom properties, if exported: loose 0..1, bays (wing); heavy, wave, aside (scarf, tail).
 
 const FOLDER := "res://look/models/"
 const STAND_IN := "res://look/models/stand_in.glb"
 const FAR := 60.0
+## Metres up to which outline and inner lines are drawn.
+const OUTLINE_UNTIL := 300.0
+const LINES_UNTIL := 60.0
 ## Beyond this the tails are pulled only every fourth tick.
 const FAR_LINKS := 120.0
 
@@ -96,7 +102,8 @@ func setup(person_id: String) -> void:
 	_paints.clear()
 	var path := FOLDER + person_id + ".glb"
 	stand_in = not ResourceLoader.exists(path)
-	kite = KiteMesh.of(STAND_IN if stand_in else path)
+	var pilot_path := FOLDER + person_id + "_pilot.glb"
+	kite = KiteMesh.of(STAND_IN if stand_in else path, pilot_path if ResourceLoader.exists(pilot_path) else "")
 	for problem in kite.problems:
 		push_warning("Kite %s: %s" % [person_id, problem])
 	_bones.resize(12)
@@ -132,6 +139,40 @@ func _show(from: KiteMesh, begin: float, end: float) -> void:
 		_paints.append(paint)
 	add_child(shown)
 	_shown.append(shown)
+	_ink(from.outline, preload("res://look/kite_ink.gdshader"), OUTLINE_UNTIL, from, begin, end)
+	if from.lines != null and begin < LINES_UNTIL:
+		_ink(from.lines, preload("res://look/kite_line.gdshader"), LINES_UNTIL, from, begin, end)
+
+
+func _ink(mesh: ArrayMesh, shader: Shader, until: float, from: KiteMesh, begin: float, end: float) -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = shader
+	paint.set_shader_parameter(&"until", until)
+	paint.set_shader_parameter(&"grain", _grain_picture())
+	paint.set_shader_parameter(&"half_span", from.half_span)
+	var shown := MeshInstance3D.new()
+	shown.mesh = mesh
+	shown.material_override = paint
+	shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shown.visibility_range_begin = begin
+	shown.visibility_range_end = minf(end, until) if end > 0.0 else until
+	add_child(shown)
+	_shown.append(shown)
+	_paints.append(paint)
+
+
+## Colours are mixed for the screen, so they have to know the scene's film curve and how bright its shade is.
+func _see_scene() -> void:
+	var scene := get_world_3d().environment if is_inside_tree() else null
+	if scene == null:
+		return
+	var white := scene.tonemap_white if scene.tonemap_mode == Environment.TONE_MAPPER_FILMIC else 0.0
+	# 0.193 is the light from all sides on a clear morning, sky/light.gd at 7.5 hours.
+	var around := scene.ambient_light_color.srgb_to_linear() * Color(0.3, 0.6, 0.1)
+	var bright := pow(maxf((around.r + around.g + around.b) * scene.ambient_light_energy, 0.0001) / 0.193, 0.35)
+	for paint in _paints:
+		paint.set_shader_parameter(&"white", white)
+		paint.set_shader_parameter(&"day", Vector3.ONE * minf(bright, 1.05))
 
 
 ## `speed` m/s. `bank` radians, right wing down is positive. `load` how hard the air carries the wings: 1 level,
@@ -139,6 +180,8 @@ func _show(from: KiteMesh, begin: float, end: float) -> void:
 func pose(speed: float, bank: float, load: float, stalled: bool, spread: float, delta: float) -> void:
 	if kite == null:
 		return
+	if _tick % 30 == 0:
+		_see_scene()
 	_tick += 1
 	_clock = fmod(_clock + delta, 600.0)
 	_ripple_clock = fmod(_ripple_clock + delta * clampf(speed / 34.0, 0.4, 1.8), 600.0)

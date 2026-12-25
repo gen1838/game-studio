@@ -16,7 +16,11 @@ extends CanvasLayer
 ##   Game.progress["flags"]["bell_at"], "doorstep" or "sunday"; missing means not asked yet.
 ## - Crossbow: "crossbow": false in a flight's file hides the aim. "order", "title", "about", "story" in a
 ##   flight's file: see flight_list.gd. Signatures: Game.progress["flags"]["signatures"], a list of people.
+## - Gentle: offer.gd asks after two lost fights; gentle.gd counts them.
 ## - Settings: Options.num("mouse_speed"), Options.on("reduce_motion"); every key is in options.gd.
+
+## Physics ticks after a new start until the offer comes: by then everybody is back at the checkpoint.
+const OFFER_TICKS := 4
 
 var display := UiDisplay.new()
 
@@ -28,6 +32,7 @@ var _rate := Label.new()
 var _asked := false
 ## How many names stood in the lane book when the flight began.
 var _names_before := 0
+var _gentle := UiGentle.new()
 
 
 func _ready() -> void:
@@ -60,7 +65,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	# Over the pause menu the pause button means "one level back", so Game must not resume.
-	Game.menu_deep = _stack.size() > 1
+	# A press meant for the fight must not send the offer away either.
+	Game.menu_deep = _stack.size() > 1 or not _stack.is_empty() and _stack[-1] is UiOffer and (_stack[-1] as UiOffer).is_deaf()
+	if _gentle.due and Game.phase == Game.FLYING and Game.tick >= OFFER_TICKS:
+		Game.pause()
 	_rate.visible = Options.on("show_speed")
 	if _rate.visible:
 		_rate.text = "%d" % Engine.get_frames_per_second()
@@ -80,11 +88,19 @@ func _enter(phase: StringName, from: StringName = &"") -> void:
 		Game.TITLE:
 			_open_title()
 		Game.PAUSED:
-			_open_pause()
+			if _gentle.due:
+				_open_offer()
+			else:
+				_open_pause()
 		Game.HARBOUR:
 			var flown := UiFlights.called(Game.flight)
+			var home := from == Game.FLYING and not flown.is_empty() and UiFlights.won(flown) and not _asked
+			# Its machine is heard. Without an id, sound/ keeps the island that was near last.
+			var island := UiFlights.island(flown) if home else UiFlights.island_now()
+			if not island.is_empty():
+				UiMenu.sound(&"harbour", [island])
 			_open_harbour()
-			if from == Game.FLYING and not flown.is_empty() and UiFlights.won(flown) and not _asked:
+			if home:
 				_talk(UiFlights.talk(flown, true), func() -> void: _ask(UiFlights.question(flown), func() -> void: pass), UiBook.signatures().size() > _names_before)
 	_show_pointer(phase)
 
@@ -147,6 +163,17 @@ func _open_pause() -> void:
 	pause.goal = display.prompt.goal
 	pause.wants.connect(_do)
 	_open(pause)
+
+
+func _open_offer() -> void:
+	_gentle.offered()
+	var offer := UiOffer.new()
+	offer.chosen.connect(func(answer: Dictionary) -> void:
+		if answer["value"]:
+			Options.put("gentle", true)
+			Game.save()
+		_go(Game.resume))
+	_open(offer)
 
 
 func _open_harbour() -> void:

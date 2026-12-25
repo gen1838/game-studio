@@ -532,9 +532,14 @@ func _first_ring(kite: Node3D) -> bool:
 	return true
 
 
-## Whose bell: the kite's meta "who", else a pilot's name inside the kite's name, else a stranger's note.
+## Whose bell: the meta "who", else the node's name. A harbour's id ("ladle") rings that harbour's bell,
+## a pilot's name anywhere inside rings the pilot's, anybody else has a stranger's note.
 func _send_pilot_bell(kite: Node3D, place: Vector3) -> void:
-	var called := "" if kite == null else str(kite.get_meta(&"who", kite.name)).to_lower()
+	var called := "" if kite == null else str(kite.get_meta(&"who", kite.name)).to_lower().trim_prefix("bell_")
+	# "harbour_air" is the wind there, not a bell.
+	if called != "air" and _streams.has("harbour_%s.ogg" % called):
+		_send_bell("harbour_" + called, place)
+		return
 	for pilot: String in PILOTS:
 		if pilot in called:
 			_send_bell("pilot_" + pilot, place)
@@ -836,7 +841,8 @@ func _clear_machines() -> void:
 ## The file of an island's machine if it still runs at this point of the story, else "".
 func _voice_of(island: String) -> String:
 	var known: Dictionary = _mix["machines"]["islands"].get(island, {})
-	if known.is_empty() or _order > int(known.get("until", 99)) or _stopped.has(island):
+	var still: bool = _order > int(known.get("until", 99)) and _order < int(known.get("again", 99))
+	if known.is_empty() or still or _stopped.has(island):
 		return ""
 	return known["file"]
 

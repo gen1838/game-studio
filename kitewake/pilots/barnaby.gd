@@ -88,7 +88,7 @@ func _leave(delta: float) -> Vector3:
 
 
 func _open_anyway() -> bool:
-	return roll > 0.0
+	return super() or roll > 0.0
 
 
 func _may_attack() -> bool:

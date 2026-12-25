@@ -126,11 +126,21 @@ static func amount(air: Dictionary, at: Vector3) -> float:
 		var away := Vector2(at.x - where[0], at.z - where[1]).length() / warm_radius(air)
 		var top: float = air["top"]
 		return smoothstep(1.0, EDGE, away) * smoothstep(top, top - FADE, at.y)
+	if air.has("hole"):
+		return _egg(air, at) * (1.0 - _egg(air["hole"], at))
+	return _egg(air, at) if air["kind"] == "cloud" else _box(air, at)
+
+
+## A cloud. It may have a "hole", an egg without cloud: {"at": [x, y, z], "size": [x, y, z]}.
+static func _egg(air: Dictionary, at: Vector3) -> float:
 	var size: Array = air["size"]
-	var off := (at - point(where)) / (Vector3(size[0], size[1], size[2]) * 0.5)
-	if air["kind"] == "sink":
-		return smoothstep(1.0, 0.7, absf(off.x)) * smoothstep(1.0, 0.7, absf(off.y)) * smoothstep(1.0, 0.7, absf(off.z))
-	return smoothstep(1.0, 0.8, off.length())
+	return smoothstep(1.0, 0.8, ((at - point(air["at"])) / (Vector3(size[0], size[1], size[2]) * 0.5)).length())
+
+
+static func _box(air: Dictionary, at: Vector3) -> float:
+	var size: Array = air["size"]
+	var off := (at - point(air["at"])) / (Vector3(size[0], size[1], size[2]) * 0.5)
+	return smoothstep(1.0, 0.7, absf(off.x)) * smoothstep(1.0, 0.7, absf(off.y)) * smoothstep(1.0, 0.7, absf(off.z))
 
 
 static func warm_radius(air: Dictionary) -> float:

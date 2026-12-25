@@ -44,6 +44,28 @@
       ],
       "note": "The opening is 40 m wide and 100 m high, from 30 to 130. The cloud fills it rise by rise; at the last one only the beam stands out."
     },
+    "ladle": {
+      "centre": [1000, 150, 1200], "radius": 270, "depth": 130,
+      "hills": [
+        {"at": [910, 150, 1005], "foot": 75, "top": 26, "height": 130},
+        {"at": [1019, 150, 986], "foot": 75, "top": 26, "height": 130},
+        {"at": [1124, 150, 1024], "foot": 75, "top": 26, "height": 130},
+        {"at": [1195, 150, 1110], "foot": 75, "top": 26, "height": 130},
+        {"at": [1214, 150, 1219], "foot": 75, "top": 26, "height": 130},
+        {"at": [1176, 150, 1324], "foot": 75, "top": 26, "height": 130},
+        {"at": [1090, 150, 1395], "foot": 75, "top": 26, "height": 130},
+        {"at": [981, 150, 1414], "foot": 75, "top": 26, "height": 130},
+        {"at": [876, 150, 1376], "foot": 75, "top": 26, "height": 130},
+        {"at": [805, 150, 1290], "foot": 75, "top": 26, "height": 130},
+        {"at": [786, 150, 1181], "foot": 75, "top": 26, "height": 130},
+        {"at": [824, 150, 1076], "foot": 75, "top": 26, "height": 130},
+        {"at": [888, 150, 1152], "foot": 44, "top": 17, "height": 88},
+        {"at": [973, 150, 1081], "foot": 44, "top": 17, "height": 80},
+        {"at": [1113, 150, 1148], "foot": 42, "top": 16, "height": 70}
+      ],
+      "decks": {"harbour": {"at": [1000, 152, 1200], "yaw": 320, "length": 60, "width": 30}},
+      "note": "A closed ring of hills, 280 m, round a deep bowl with the harbour and the foundry in the middle. Three rocks stand inside: two of them stand either side of the way between Doorstep and the deck, so whoever flies over the deck passes between them, turns and lands back towards Doorstep. Its handle leads away from Doorstep and is sky's to shape."
+    },
     "sunday": {
       "centre": [70, 165, 2000], "radius": 130, "depth": 140, "colour": "dark",
       "hills": [{"at": [100, 165, 2000], "foot": 60, "top": 15, "height": 50}],

@@ -8,7 +8,7 @@ const MAP := "res://flights/map.json"
 const STYLE := "res://sky/islands/%s.json"
 const BAKED := "res://sky/baked/%s.res"
 ## Count up when the code of this file, RockShape, RockMesher or SkyKit changes what an island looks like.
-const VERSION := 5
+const VERSION := 8
 const LIFE := ["washing", "pennant", "person", "cargo", "bell"]
 
 var rock: RockShape
@@ -64,6 +64,12 @@ static func key(id: String, place: Dictionary) -> String:
 	return JSON.stringify([VERSION, local(place), style_of(id), place.get("state", "")], "", true).md5_text()
 
 
+## True when the finished island still fits the map, its style and the measures of the things that stand on it.
+static func is_fresh(made: BakedIsland, id: String, place: Dictionary) -> bool:
+	return made != null and made.key == key(id, place) \
+			and made.pieces.keys().all(func(called: String) -> bool: return made.measures.get(called, "") == SkyPieces.measure(called))
+
+
 ## File name of the finished island. A flight may show an island in another state than its usual one.
 static func file(id: String, place: Dictionary) -> String:
 	return BAKED % (id + ("-" + str(place["state"]) if place.has("state") else ""))
@@ -94,6 +100,8 @@ func make(id: String, place: Dictionary, quick := false) -> BakedIsland:
 	out.land.backface_collision = true
 	out.land.set_faces(out.near_rock.get_faces())
 	_props(int(_style.get("seed", 1)))
+	for called: String in out.pieces:
+		out.measures[called] = SkyPieces.measure(called)
 	out.things = _kit.s.mesh() if _kit.s.v.size() > 0 else null
 	out.cloth = _kit.c.mesh() if _kit.c.v.size() > 0 else null
 	return out
@@ -157,10 +165,88 @@ func built(called: String, at: Transform3D, size := Vector3.ZERO, box_at := Vect
 		out.solids.append([(at * Transform3D(Basis.IDENTITY, box_at)).orthonormalized(), size * at.basis.get_scale()])
 
 
+## A thing that pieces.json describes completely: what a kite can hit, where its steam leaves, and its parts.
+func piece(called: String, at: Transform3D, steam := true) -> void:
+	var about := SkyPieces.about(called)
+	built(called, at)
+	var size := at.basis.get_scale()
+	var boxes: Array = about.get("boxes", [[[0, about["size"][1] * 0.5, 0], about["size"]]] if about["solid"] else [])
+	for box: Array in boxes:
+		out.solids.append([(at * Transform3D(Basis.IDENTITY, RockShape.v3(box[0]))).orthonormalized(), RockShape.v3(box[1]) * size])
+	if steam and _alive:
+		for vent: Array in about.get("vents", []):
+			out.vents.append([at * RockShape.v3(vent), float(vent[3]) * size.x])
+	for part: Dictionary in about.get("parts", []):
+		piece(part["what"], at * _kit.at(RockShape.v3(part["at"]), part.get("yaw", 0.0), part.get("size", 1.0)), steam)
+
+
+## Doorstep's honey hoist: a cable with a box car from the foot of the first hill to its hives. Rows of houses
+## keep clear of it, as they do of the stairs. The cable itself stops no kite.
+func _hoist(p: Dictionary) -> void:
+	var hill := rock.prim("hill")
+	var angle: float = p["angle"]
+	var o := hill.axis(0.0)
+	var way := Vector3(cos(angle), 0.0, sin(angle))
+	var foot := Vector3(o.x, 0.0, o.y) + way * float(p["foot"])
+	foot.y = rock.ground(foot.x, foot.z, 20.0)
+	var head := _on_ledge(hill, int(p["level"]), angle, 0.35)
+	_thing("hoist_house", foot, PI * 0.5 - angle, {})
+	piece("hoist_head", _kit.at(head, PI * 0.5 - angle))
+	var side := Vector3(-way.z, 0.0, way.x)
+	var from := foot + Vector3(0.0, 13.0, 0.0)
+	var to := head + Vector3(0.0, 7.0, 0.0)
+	for i in 21:
+		var on := from.lerp(to, i / 20.0)
+		_kit.steps_at.append(Vector3(on.x, rock.ground(on.x, on.z, on.y), on.z))
+		if i in [6, 11, 16]: # posts
+			var ground := _kit.steps_at[-1]
+			for q: float in [-1.0, 1.0]:
+				_kit.beam(ground + side * q * 3.2 - Vector3.UP * 2.0, on + side * q * 1.7 + Vector3.UP * 0.6, 0.55, SkyKit.WOOD)
+			_kit.beam(on - side * 2.6, on + side * 2.6, 0.5, SkyKit.WOOD)
+	for q: float in [-1.4, 1.4]:
+		_kit.beam(from + side * q, to + side * q, 0.3, Color(0.25, 0.2, 0.2))
+	var car := _kit.at(from.lerp(to, float(p["car"])) + side * 1.4, PI * 0.5 - angle)
+	_kit.beam(car.origin, car * Vector3(0.0, -2.2, 0.0), 0.3, SkyKit.BRASS)
+	_kit.box(car * _kit.at(Vector3(0.0, -7.0, 0.0)), Vector3(5.2, 4.6, 5.2), Color(0.93, 0.68, 0.22))
+	_kit.box(car * _kit.at(Vector3(0.0, -2.5, 0.0)), Vector3(5.8, 0.5, 5.8), SkyKit.COPPER)
+
+
+## Shrug's wheel house: one long belt turns a row of potters' wheels, each as wide as a kite's wing.
+func _belt(p: Dictionary) -> void:
+	var from := Vector3(p["from"][0], 0.0, p["from"][1])
+	var to := Vector3(p["to"][0], 0.0, p["to"][1])
+	var count := int(p["count"])
+	var yaw := atan2(-(to - from).z, (to - from).x)
+	var high := -INF
+	for i in count + 1:
+		var at := from.lerp(to, float(i) / count)
+		high = maxf(high, rock.ground(at.x, at.z, 20.0))
+		_kit.houses.append(Vector3(at.x, high, at.z))
+	var start := Vector3(from.x, high, from.z)
+	piece("belt_house", _kit.at(start, yaw))
+	var row := _kit.at(start, yaw)
+	for i in count:
+		var x := (i + 1.6) * from.distance_to(to) / count
+		piece("potter_wheel", row * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(x, 3.4, 0.0)))
+		_kit.rod(row * Vector3(x, -4.0, 0.0), row * Vector3(x, 3.2, 0.0), 0.9, 0.7, SkyKit.STONE, 7)
+	var end := (count + 0.6) * from.distance_to(to) / count
+	for z: float in [-3.7, 3.7]: # the belt runs along both sides of every wheel
+		_kit.beam(row * Vector3(0.0, 3.4, z), row * Vector3(end + 3.4, 3.4, z), 0.5, Color(0.36, 0.2, 0.13))
+
+
 func _props(seed_number: int) -> void:
+	for machine: Dictionary in _style.get("machines", []): # first, because houses make room for them
+		_kit.r.seed = seed_number
+		match machine["type"]:
+			"hoist":
+				_hoist(machine)
+			"belt":
+				_belt(machine)
+			_:
+				_prop(machine)
 	for called: String in _place["decks"]:
 		_kit.r.seed = seed_number * 1000 + called.hash() % 997
-		_deck(_place["decks"][called])
+		_deck(_place["decks"][called], _style.get("bells", {}).get(called, {}))
 	var index := 0
 	for prop: Dictionary in _style.get("props", []):
 		index += 1
@@ -218,12 +304,11 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			var tall := _kit.r.randf() < float(p.get("tall", 0.45))
 			var turn := yaw + (_kit.r.randf_range(-0.12, 0.12) if p.get("crooked", true) else 0.0)
 			var scale := _kit.r.randf_range(0.92, 1.14) * size
-			var high := 13.0 if tall else 9.0
-			built("house_tall" if tall else "house_small", _kit.at(at, turn, scale), Vector3(7.0, high, 6.6), Vector3(0.0, high * 0.5, 0.0))
+			# Not every fire is lit. Chosen by the place, so that nothing else changes with it.
+			piece("house_tall" if tall else "house_small", _kit.at(at, turn, scale), fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
 		"tower", "hall":
-			var box := Vector3(18.0, 40.0, 18.0) if what == "tower" else Vector3(24.0, 26.0, 38.0)
 			_kit.houses.append(at)
-			built(what, _kit.at(at, yaw, size), box, Vector3(0.0, box.y * 0.5, 0.0))
+			piece(what, _kit.at(at, yaw, size))
 		"hive", "crane":
 			built(what, _kit.at(at, yaw, size))
 		"tree":
@@ -242,6 +327,9 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			_kit.pennant(at, size, size * 0.95, _colour(p.get("colour"), Color(0.9, 0.7, 0.2)), Color.html("#f8efd9"))
 		"person":
 			_kit.person(at, yaw, _colour(p.get("colour"), Color(0.3, 0.4, 0.5)), p.get("wave", false))
+		_:
+			_kit.houses.append(at)
+			piece(what, _kit.at(at, yaw, size))
 
 
 ## Houses, hives or vines in broken rows on the ledges of the first hill, clear of steps and houses.
@@ -263,7 +351,7 @@ func _rows(p: Dictionary) -> void:
 				run = 0
 				gap = _kit.r.randi_range(1, int(p.get("holes", 5)))
 			var at := _on_ledge(hill, int(level), angle, p.get("in", 0.5))
-			if absf(at.y - y - hill.at.y) > 3.5 or _kit.near_house(at, p.get("clear", 6.2)) or _kit.near_step(at, p.get("from_steps", 3.4)):
+			if absf(at.y - y - hill.at.y) > 3.5 or _kit.near_house(at, p.get("clear", 6.2)) or _kit.near_step(at, p.get("from_steps", 3.4)) or (p["what"] == "house" and _in_lane(at)):
 				continue
 			_thing(p["what"], at, -angle + PI / 2.0, p)
 
@@ -277,7 +365,7 @@ func _scatter(p: Dictionary) -> void:
 		var z := _kit.r.randf_range(p["z"][0], p["z"][1])
 		var y := rock.ground(x, z, p["y"][1] + 4.0)
 		var at := Vector3(x, y, z)
-		if y < p["y"][0] or y > p["y"][1] or _kit.near_house(at, p.get("clear", 5.0)) or _kit.near_step(at, 4.0) or _near_deck(at, 6.0):
+		if y < p["y"][0] or y > p["y"][1] or _kit.near_house(at, p.get("clear", 5.0)) or _kit.near_step(at, 4.0) or _near_deck(at, 6.0) or (p["what"] == "house" and _in_lane(at)):
 			continue
 		var slope := absf(rock.ground(x + 1.5, z, y + 4.0) - y) + absf(rock.ground(x, z + 1.5, y + 4.0) - y)
 		if slope > p.get("slope", 2.0):
@@ -298,7 +386,8 @@ func _rim(p: Dictionary) -> void:
 			built("rim_stone", at)
 
 
-func _deck(deck: Dictionary) -> void:
+## `bell` may put the harbour's bell elsewhere: {"at": [x, z], "high": m of its frame, "yaw"}.
+func _deck(deck: Dictionary, bell: Dictionary) -> void:
 	var at := RockShape.v3(deck["at"])
 	var yaw := -deg_to_rad(deck.get("yaw", 0.0))
 	var size := Vector3(deck["width"], 2.0, deck["length"])
@@ -313,7 +402,17 @@ func _deck(deck: Dictionary) -> void:
 	var ground := func(px: float, pz: float) -> Vector3:
 		var p := side * Vector3(px, 0.0, pz)
 		return Vector3(p.x, rock.ground(p.x, p.z, at.y + 6.0), p.z)
-	_bell_frame(_kit.at(ground.call(edge - 13.0, -15.0), side.basis.get_euler().y + 0.25), 11.0, _alive)
+	# The harbour's winch lifts kites and cargo. Its wheel faces those who come in, well beside their way.
+	var near := 1.0 if land_on_left else -1.0
+	var foot: Vector3 = ground.call(edge - 17.0 - (0.0 if land_on_left else 6.0), 25.0 * near)
+	piece("harbour_winch", _kit.at(Vector3(foot.x, minf(foot.y, at.y - 1.0), foot.z), yaw))
+	if bell.is_empty():
+		_bell_frame(_kit.at(ground.call(edge - 13.0, -15.0), side.basis.get_euler().y + 0.25), 11.0, _alive)
+	else:
+		var stand := Vector3(bell["at"][0], 0.0, bell["at"][1])
+		stand.y = rock.ground(stand.x, stand.z, at.y + 6.0)
+		_kit.houses.append(stand) # houses make room for it
+		_bell_frame(_kit.at(stand, bell.get("yaw", side.basis.get_euler().y)), bell.get("high", 11.0), _alive)
 	if _alive:
 		built("crane", _kit.at(ground.call(edge - 9.0, 17.0), side.basis.get_euler().y + 1.2, 1.1))
 		_kit.cargo(ground.call(edge - 13.0, 13.0))
@@ -389,6 +488,17 @@ func _near_deck(at: Vector3, more: float) -> bool:
 		var deck: Dictionary = _place["decks"][called]
 		var off := (at - RockShape.v3(deck["at"])).rotated(Vector3.UP, deg_to_rad(deck.get("yaw", 0.0)))
 		if absf(off.x) < deck["width"] * 0.5 + more and absf(off.z) < deck["length"] * 0.5 + more:
+			return true
+	return false
+
+
+## True where a house would stand in the way of a kite that comes in to a deck or leaves it straight on.
+func _in_lane(at: Vector3) -> bool:
+	for called: String in _place["decks"]:
+		var deck: Dictionary = _place["decks"][called]
+		var off := (at - RockShape.v3(deck["at"])).rotated(Vector3.UP, deg_to_rad(deck.get("yaw", 0.0)))
+		var out: float = absf(off.z) - deck["length"] * 0.5
+		if absf(off.x) < 24.0 and out < (190.0 if off.z > 0.0 else 100.0) and off.y + 16.0 > maxf(out, 0.0) * 0.12:
 			return true
 	return false
 

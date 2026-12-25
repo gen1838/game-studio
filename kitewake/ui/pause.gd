@@ -1,6 +1,7 @@
 class_name UiPause
 extends UiMenu
 ## The pause menu: what to do on the left, the goal and the buttons in use on the right.
+## "Gentle" can be switched here, on and off, with one press.
 
 signal wants(what: StringName)
 
@@ -30,6 +31,10 @@ func build() -> void:
 	first = button(UiText.of("resume"), func() -> void: wants.emit(&"resume"))
 	list.add_child(first)
 	for what: String in ["again", "settings", "to_harbour"]:
+		if what == "to_harbour":
+			var gentle := UiRow.setting("gentle")
+			gentle.changed.connect(func(_key: String) -> void: Game.save())
+			list.add_child(gentle)
 		list.add_child(button(UiText.of(what), func() -> void: wants.emit(StringName(what))))
 
 	var right := PanelContainer.new()

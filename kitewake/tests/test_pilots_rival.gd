@@ -55,6 +55,7 @@ func _row(t: Check, line: String, who: String, plan: StringName, slips: bool, fi
 			pilot = Rival.new()
 			pilot.introduces_himself = false
 			pilot.setup({"habit": "waits_above", "start_hull": 0.5})
+			pilot.warm_air = Duel.WarmSky.AIR
 		var duel := Duel.new(who, Duel.WAIT if plan == LATE else plan, slips, i + 1, pilot)
 		if plan == LATE:
 			duel.person.next_plan = Duel.WARM

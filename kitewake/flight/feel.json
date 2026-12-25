@@ -23,6 +23,14 @@
   "help": {
     "aim_radius": { "value": 9, "unit": "m", "try": [7, 12], "reason": "Setting \"Kinder aim\", agreed with the designer: the player's near misses hit within this, not within player_arms.hit_radius_on_rival. Rivals and raiders only, never a friend" }
   },
+  "wake": {
+    "from_flight": { "value": 7, "unit": "flight number", "try": [7, 7], "reason": "later.wake_*: \"from flight 7\". A flight's file may say \"wake\": true or false instead" },
+    "height": { "value": 6, "unit": "m above or below the leader's path", "try": [4, 10], "reason": "A kite is about 8 m wide. Lower, and nobody finds it" },
+    "start": { "value": 4, "unit": "m behind the leader", "try": [2, 8], "reason": "Two kites side by side must not lift each other for ever" },
+    "soft": { "value": 2, "unit": "m outside every edge until the lift is gone", "try": [1, 4], "reason": "Leaving it is felt and not a step. Inside the edges the lift is whole, so 45 m still holds with a reach of 50" },
+    "shake_rate": { "value": 1.2, "unit": "swings/s of the aim right behind a kite", "try": [0.6, 2.5], "reason": "Slow enough to see in the aim ring and to shoot when it passes the middle" },
+    "path_seconds": { "value": 12, "unit": "s", "try": [8, 15], "reason": "Twelve followers 15 m apart are 180 m: 7 s at 26 m/s" }
+  },
   "rock": {
     "hull_head_on": { "value": 25, "unit": "hull", "try": [15, 40], "reason": "Four head-on hits end the first kite" },
     "hull_graze": { "value": 6, "unit": "hull", "try": [0, 12], "reason": "A scrape is a warning" },

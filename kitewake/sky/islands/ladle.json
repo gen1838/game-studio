@@ -1,0 +1,28 @@
+{
+  "makes": "Bells, boilers and pipes. The harbour and the foundry lie in the middle of a ring of hills; the handle leads away from Doorstep",
+  "seed": 61,
+  "cell": 4.4,
+  "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#ebebe0", "roof": "#9c5a36", "trim": "#4d7565"},
+  "band": 0.03,
+  "hill": {"pow": 0.86, "wobble": 0.08, "wild": 0.6, "wild_side": 1.4, "levels": [0, 26, 54, 84, 112], "soft": 9},
+  "hills": {"12": {"levels": [0, 34], "pow": 1.0, "soft": 3}, "13": {"levels": [0, 30], "pow": 1.0, "soft": 3}, "14": {"levels": [0, 28], "pow": 1.0, "soft": 3}},
+  "root": {"rough": 7, "bed": 14, "pow": 0.55},
+  "bounds": [[120, -60, 130], [404, 196, 424]],
+  "extra": [
+    {"kind": "chain", "points": [[172, -8, 182], [232, 18, 246], [292, 62, 308], [338, 116, 356], [362, 158, 382], [356, 178, 376], [340, 172, 358]], "radii": [38, 24, 18, 14, 11, 9, 6], "rough": 3, "bed": 12, "soft": 14}
+  ],
+  "limewash": [[-7, -1, 0.95, 0.75]],
+  "bells": {"harbour": {"at": [20, -17], "high": 14}},
+  "machines": [
+    {"type": "one", "what": "furnace", "at": [36, -56], "yaw": 2.3}
+  ],
+  "props": [
+    {"type": "one", "what": "handle_bell", "at": [338, 170, 356]},
+    {"type": "scatter", "what": "house", "count": 24, "x": [-95, 95], "z": [-95, 95], "y": [-4, 8], "clear": 15, "slope": 2.2, "steam": 0.7},
+    {"type": "scatter", "what": "house", "count": 18, "x": [-250, 250], "z": [-250, 250], "y": [20, 90], "clear": 15, "slope": 3.4},
+    {"type": "scatter", "what": "pine", "count": 60, "x": [-255, 255], "z": [-255, 255], "y": [-4, 135], "slope": 3.4, "size": [8, 14], "colour": ["#48685a", "#567a62"], "clear": 9},
+    {"type": "rim", "gap": 5},
+    {"type": "one", "what": "pennant", "at": [-201, 45], "size": 16, "colour": "#b36b33"},
+    {"type": "hanging", "count": 40, "y": [-18, -8], "size": [5, 14], "colour": ["#5d8a74", "#4d7565"]}
+  ]
+}

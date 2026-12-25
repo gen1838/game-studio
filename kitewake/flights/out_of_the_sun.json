@@ -1,0 +1,46 @@
+{
+  "order": 6,
+  "title": "Out of the Sun",
+  "about": "Beat {barnaby} in front of forty people.",
+  "story": "a2_f6",
+  "next": "nine_to_me",
+  "harbour": "shrug",
+  "sea_level": 0,
+  "time_of_day": 17,
+  "islands": ["shrug", "arch", "sunday", "doorstep", "doorstep_low"],
+  "start": {"position": [-130, 250, 740], "yaw": 122, "pitch": 0, "speed": 34},
+
+  "air": [
+    {"id": "bowl_air", "kind": "warm", "at": [40, 1140], "radius": 80, "top": 370, "seeds": 299},
+    {"id": "north_air", "kind": "warm", "at": [-150, 780], "top": 370, "seeds": 240},
+    {"id": "east_air", "kind": "warm", "at": [400, 1040], "top": 370, "seeds": 240},
+    {"id": "low_cloud", "kind": "cloud", "at": [330, 95, 700], "size": [300, 90, 260], "note": "Low and beside the arena: whoever goes down to it has the late sun behind him, and Barnaby does not follow."},
+    {"id": "low_cloud_2", "kind": "cloud", "at": [-260, 90, 930], "size": [260, 80, 240]}
+  ],
+
+  "kites": [
+    {"id": "barnaby", "pilot": "barnaby", "habit_at": 0.5, "start": {"position": [70, 325, 868], "yaw": 302, "speed": 34}}
+  ],
+
+  "steps": [
+    {"id": "high", "piece": "fight", "against": "barnaby", "until": 0.5, "goal": "a2_f6_goal", "hint": "a2_f6_hint"},
+    {"id": "low", "piece": "fight", "against": "barnaby", "time_of_day": 19.2, "hint": "a2_f6_hint_2",
+      "checkpoint": {"position": [-130, 230, 740], "yaw": 122, "speed": 34, "kites": {"barnaby": {"position": [90, 290, 880], "yaw": 302, "pitch": 0, "speed": 34}}}}
+  ],
+  "linger": 3,
+
+  "lines": [
+    {"say": "a2_f6_180", "when": {"falls": 1, "back": 3}},
+    {"say": "a2_f6_190", "when": {"falls": 2, "back": 3}, "repeat": 15},
+    {"say": "a2_f6_100", "when": {"at": 1}},
+    {"say": "a2_f6_110", "when": {"attacks_over": 1}},
+    {"say": "a2_f6_120", "when": {"sunny": "barnaby"}},
+    {"say": "a2_f6_130", "when": {"sunny": "barnaby", "kite": "barnaby", "struck": 1}},
+    {"say": "a2_f6_140", "when": [{"dodge": "stayed"}, {"dodge": "late"}, {"dodge": "early"}]},
+    {"say": "a2_f6_150", "when": {"dodge": "clean"}},
+    {"say": "a2_f6_160", "when": {"below": 130, "kite": "barnaby", "higher": 50, "quiet": true}},
+    {"say": "a2_f6_200", "when": {"step": "low"}},
+    {"say": "a2_f6_210", "when": {"after": "a2_f6_200"}},
+    {"say": "a2_f6_170", "when": {"fallen": "barnaby"}}
+  ]
+}

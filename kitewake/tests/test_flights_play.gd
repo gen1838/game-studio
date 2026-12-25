@@ -28,14 +28,14 @@ func test_letter_good(t: Check) -> void:
 	_finished(t, how, "good")
 	t.equal(how["facts"].landed[0], "player", "a good line beats Barnaby")
 	t.ok("a1_f1_170" in how["spoken"] and "a1_f1_180" not in how["spoken"], "Jory says so, and only that")
-	t.ok("Through the cloud? In my ribbons?" in how["spoken"], "Barnaby names what won it: %s" % [how["spoken"]])
+	t.ok("a1_f1_181" in how["spoken"], "Barnaby names what won it: %s" % [how["spoken"]])
 
 
 func test_letter_slow(t: Check) -> void:
 	var how := await Pilots.fly(t, "the_letter", Pilots.slow(LETTER_WARM))
 	_finished(t, how, "slow")
 	t.equal(how["facts"].landed[0], "barnaby", "a slow line loses")
-	t.ok("The cloud was quicker. Don't ask me." in how["spoken"], "Barnaby names what lost it: %s" % [how["spoken"]])
+	t.ok("a1_f1_187" in how["spoken"], "Barnaby names what lost it: %s" % [how["spoken"]])
 
 
 func test_letter_clumsy(t: Check) -> void:
@@ -59,7 +59,7 @@ func test_letter_without_warm_air(t: Check) -> void:
 func test_stairs_good(t: Check) -> void:
 	var how := await Pilots.fly(t, "pascos_stairs", Pilots.good(STAIRS_GOOD))
 	_finished(t, how, "good")
-	for key: String in ["a1_f2_100", "a1_f2_130", "a1_f2_160", "a1_f2_170", "a1_f2_180", "a1_f2_190", "a1_f2_220"]:
+	for key: String in ["a1_f2_100", "a1_f2_130", "a1_f2_160", "a1_f2_170", "a1_f2_180", "a1_f2_190", "a1_f2_220", "a1_f2_240"]:
 		t.ok(key in how["spoken"], "%s is said" % key)
 
 

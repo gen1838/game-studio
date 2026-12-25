@@ -27,6 +27,15 @@ const STONE := Color(0.6, 0.54, 0.48)
 const BLUE := Color(0.1, 0.32, 0.66)
 const GLASS := Color(0.2, 0.22, 0.32, 1.0)
 const LAMP := Color(1.0, 0.72, 0.36, 0.2)
+# Bare metal has alpha 0.7: the paint shader lets it catch the sun. Where nobody scrapes it, copper is green and dull.
+const COPPER := Color(0.76, 0.37, 0.18, 0.7)
+const BRASS := Color(0.86, 0.64, 0.25, 0.7)
+const GREEN_COPPER := Color(0.36, 0.55, 0.49)
+const DULL_BRASS := Color(0.42, 0.38, 0.32)
+var copper := COPPER
+var brass := BRASS
+func go_cold() -> void:
+	copper = GREEN_COPPER; brass = DULL_BRASS
 var plain := false # far away: no ropes, no shutters
 var wall := LIME
 var roof := WOODL
@@ -298,6 +307,38 @@ func deck(l: float, w: float) -> void:
 		lamp(at(p + Vector3(0, 3.1, 0)), 0.62)
 	for i in 5: # a gangway to the land
 		box(at(Vector3(-w * 0.5 - 1.6 - i * 2.8, -0.55 - i * 0.12, 4.0)), Vector3(2.6, 0.4, 7.0), vary(WOODL, 0.12))
+
+# A gear wheel standing upright, its middle at the origin, turning round Z.
+func gear(q: float, thick: float, teeth: int, k: Color, spokes := 6) -> void:
+	var inner := q * 0.72; var outer := q * 0.88; var z := Vector3(0, 0, thick * 0.5)
+	for i in teeth:
+		var a := TAU * i / teeth; var b := TAU * (i + 1) / teeth
+		var u := Vector3(cos(a), sin(a), 0); var w := Vector3(cos(b), sin(b), 0)
+		var m := (u + w).normalized(); var t := Vector3(-m.y, m.x, 0) * q * PI / teeth * 0.55; var f := m * outer * 0.98; var e := m * q
+		for side: float in [-1.0, 1.0]:
+			s.quad(u * inner + z * side, w * inner + z * side, w * outer + z * side, u * outer + z * side, k)
+			s.quad(f - t + z * side, f + t + z * side, e + t * 0.7 + z * side, e - t * 0.7 + z * side, k)
+			s.quad(f + t * side - z, e + t * 0.7 * side - z, e + t * 0.7 * side + z, f + t * side + z, k.darkened(0.2))
+		s.quad(u * outer - z, w * outer - z, w * outer + z, u * outer + z, k.darkened(0.15)); s.quad(w * inner - z, u * inner - z, u * inner + z, w * inner + z, k.darkened(0.3))
+		s.quad(e - t * 0.7 - z, e + t * 0.7 - z, e + t * 0.7 + z, e - t * 0.7 + z, k.lightened(0.1))
+	for i in spokes:
+		var a := TAU * (i + 0.5) / spokes; beam(Vector3(cos(a), sin(a), 0) * q * 0.1, Vector3(cos(a), sin(a), 0) * inner * 1.04, q * 0.1, k.darkened(0.1))
+	rod(-z * 1.8, z * 1.8, q * 0.17, q * 0.17, brass, 10)
+
+# An upright copper boiler with a round top, brass bands, a gauge and a pipe. Steam leaves at (0.55 q, 4.1 q, 0).
+func boiler(x: Transform3D, q: float) -> void:
+	rod(x * Vector3(0, -1.5 * q, 0), x * Vector3(0, 0.25 * q, 0), q * 1.12, q * 1.12, STONE, 10)
+	rod(x * Vector3(0, 0.2 * q, 0), x * Vector3(0, 2.3 * q, 0), q, q, copper, 12)
+	ball(x * Vector3(0, 2.3 * q, 0), Vector3(q, q * 0.62, q), copper.lightened(0.06), 12)
+	for y: float in [0.45, 1.3, 2.2]: rod(x * Vector3(0, y * q, 0), x * Vector3(0, (y + 0.13) * q, 0), q * 1.06, q * 1.06, brass, 12)
+	rod(x * Vector3(0.55 * q, 2.4 * q, 0), x * Vector3(0.55 * q, 4.0 * q, 0), q * 0.17, q * 0.17, brass, 7)
+	rod(x * Vector3(0.55 * q, 3.75 * q, 0), x * Vector3(0.55 * q, 4.05 * q, 0), q * 0.27, q * 0.27, copper, 7)
+	rod(x * Vector3(0, 1.75 * q, 0.95 * q), x * Vector3(0, 1.75 * q, 1.12 * q), q * 0.32, q * 0.32, LIME, 9)
+
+func pipe(points: Array, q: float, k: Color) -> void:
+	for i in points.size() - 1:
+		rod(points[i], points[i + 1], q, q, k, 7)
+		if i > 0: ball(points[i], Vector3.ONE * q * 1.25, brass, 6)
 
 func crane(x: Transform3D, h: float) -> void:
 	beam(x * Vector3(0, -1, 0), x * Vector3(0, h, 0), 0.6, WOOD); beam(x * Vector3(0, h * 0.95, -h * 0.3), x * Vector3(0, h * 1.15, h * 0.75), 0.45, WOOD)

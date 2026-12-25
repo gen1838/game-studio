@@ -4,7 +4,7 @@ extends RefCounted
 ## node kitewake/tools/test.mjs flights_data
 
 const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes",
-		"start", "air", "places", "race_to", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice"]
+		"start", "air", "places", "race_to", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour"]
 
 
 func test_every_flight(t: Check) -> void:
@@ -45,16 +45,37 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 	for air: Dictionary in flight.get("air", []):
 		for field: String in ["after", "until"]:
 			t.ok(not air.has(field) or air[field] in ids, "%s, %s: there is a step \"%s\"" % [called, air["id"], air.get(field, "")])
+	t.ok(not flight.has("harbour") or flight["harbour"] in map.islands(), "%s: its harbour is one of its islands" % called)
+	t.ok(flight.has("harbour") or ".harbour" in str(flight["steps"].back().get("on", "")) or called == "first_flight",
+			"%s: ends at a harbour, or names one as \"harbour\"" % called)
+	for bell: Dictionary in flight.get("bells", []):
+		t.ok(bell.has("id") and bell.get("place", []).size() == 3, "%s: a bell has an id and a place" % called)
+	for step: Dictionary in flight["steps"]:
+		t.ok(not step.has("bell") or flight.get("bells", []).any(func(bell: Dictionary) -> bool: return bell["id"] == step["bell"]),
+				"%s: there is a bell \"%s\"" % [called, step.get("bell", "")])
 	t.ok(flight["steps"][0].has("goal"), "%s: the first step shows a goal" % called)
 	var kites: Array[String] = ["player"]
 	var reached: Array[String] = []
 	for kite: Dictionary in flight.get("kites", []):
 		kites.append(kite["id"])
+		t.ok(not kite.has("from") or flight["steps"].any(func(one: Dictionary) -> bool: return one["id"] == kite["from"] and one.has("checkpoint")),
+				"%s: %s joins at a step with a checkpoint" % [called, kite["id"]])
 		t.ok(kite.get("pilot", "racer") != "racer" or flight.has("race_to"), "%s: a race needs \"race_to\"" % called)
 		for point: Dictionary in kite.get("path", []):
 			reached.append(point.get("name", ""))
 			t.ok(not point.has("circle") or map.has_place(point["circle"]), "%s: %s circles a column that exists" % [called, kite["id"]])
 			t.ok(not point.has("land") or map.decks().has(point["land"]), "%s: %s lands on a deck that exists" % [called, kite["id"]])
+		_pilot(t, kite, "%s: %s" % [called, kite["id"]])
+	for step: Dictionary in flight["steps"]:
+		var where := "%s, step \"%s\"" % [called, step["id"]]
+		t.ok(not step.has("kite") or step["kite"] in kites, "%s: there is a kite \"%s\"" % [where, step.get("kite", "")])
+		t.ok(not step.has("rings") or flight.get("bells", []).any(func(bell: Dictionary) -> bool: return bell["id"] == step["rings"]),
+				"%s: there is a bell \"%s\"" % [where, step.get("rings", "")])
+		for who: String in step.get("others", {}):
+			t.ok(who in kites, "%s: there is a kite \"%s\"" % [where, who])
+			_pilot(t, step["others"][who], "%s: %s" % [where, who])
+			for point: Dictionary in step["others"][who].get("path", []):
+				reached.append(point.get("name", ""))
 	var said: Array[String] = []
 	for line: Dictionary in flight.get("lines", []):
 		said.append(line.get("say", ""))
@@ -69,13 +90,14 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 				t.ok(field in FlightFacts.known(), "%s, %s: no condition is called \"%s\"" % [called, key, field])
 			for field: String in ["near", "passed", "in", "left", "been_in", "never_in"]:
 				t.ok(not when.has(field) or map.has_place(when[field]), "%s, %s: there is a place \"%s\"" % [called, key, when.get(field, "")])
-			for field: String in ["step", "done"]:
+			for field: String in ["step", "done", "not_done"]:
 				t.ok(not when.has(field) or when[field] in ids, "%s, %s: there is a step \"%s\"" % [called, key, when.get(field, "")])
+			t.ok(not when.has("unsaid") or when["unsaid"] in said, "%s, %s: no line \"%s\" is ever said" % [called, key, when.get("unsaid", "")])
 			t.ok(not when.has("after") or when["after"] in said, "%s, %s waits for a line that is never said" % [called, key])
 			t.ok(not when.has("reached") or when["reached"] in reached, "%s, %s: nobody reaches \"%s\"" % [called, key, when.get("reached", "")])
-			for field: String in ["struck", "hull_below", "higher", "not_higher", "reached"]:
+			for field: String in ["struck", "hull_below", "higher", "not_higher", "reached", "close", "far", "state", "answers"]:
 				t.ok(not when.has(field) or when.has("kite"), "%s, %s: \"%s\" needs \"kite\"" % [called, key, field])
-			for field: String in ["kite", "landed", "first_down", "open", "in_front", "fallen"]:
+			for field: String in ["kite", "landed", "first_down", "open", "in_front", "fallen", "sunny"]:
 				t.ok(not when.has(field) or when[field] in kites, "%s, %s: no kite is called \"%s\"" % [called, key, when.get(field, "")])
 	t.equal(map.missing, [] as Array[String], "%s: names that do not exist" % called)
 	for key: String in Words.keys():
@@ -83,6 +105,11 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 		if key.begins_with(str(flight["story"]) + "_") and entry.get("where", "") == "air" and str(entry.get("note", "")).contains("must, once") \
 				and not str(entry.get("note", "")).contains("Use ") and key not in said:
 			t.ok(false, "%s: the story needs \"%s\", and nothing says it" % [called, key])
+
+
+func _pilot(t: Check, data: Dictionary, who: String) -> void:
+	var pilot: String = data.get("pilot", "racer")
+	t.ok(pilot == "racer" or ResourceLoader.exists("res://pilots/%s.gd" % pilot), "%s: there is a pilot \"%s\"" % [who, pilot])
 
 
 ## What the story says the cloud has taken is under it, and what it says is there stands clear of it.

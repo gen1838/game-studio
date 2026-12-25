@@ -28,6 +28,7 @@ class Foe:
 	extends Friend
 	var friend := false
 	var open := false
+	var hull_floor := 0.0
 	var target: Node3D = null
 	var way := Vector3.FORWARD
 	var falls := 0
@@ -173,6 +174,22 @@ func test_friends_rock_and_flights_without_a_crossbow(t: Check) -> void:
 		t.equal(friend.hull, 100.0, "his hull")
 	Game.progress["settings"] = {}
 
+	# He never hurts you: not without a target, and not if somebody names you. Then he turns against you, in flight.
+	ear.heard.clear()
+	pilot.fire = false
+	armed.open = true
+	var vesna := await _put(t, pilot, armed, Vector3(0.0, 0.0, 60.0))
+	t.ok(not vesna.is_open(), "a friend is never open")
+	armed.fire = true
+	await t.ticks(60)
+	armed.target = Game.world.player
+	await t.ticks(60)
+	t.ok(ear.of("fired").size() >= 4, "his bolts fly")
+	t.equal(ear.of("hit").size(), 0, "past you")
+	armed.friend = false
+	await t.ticks(60)
+	t.ok(ear.of("hit").size() > 0 and vesna.is_open() and vesna.is_foe(), "an enemy from the moment the mark goes")
+
 	ear.heard.clear()
 	pilot.fire = false
 	var foe := await _put(t, pilot, Foe.new(), Vector3(0.0, 0.0, -160.0))
@@ -225,6 +242,25 @@ func test_his_bolts_and_the_setting(t: Check) -> void:
 		him.lose_hull(20.0, "rock")
 		t.equal(him.hull, 80.0, "his hull pays in full")
 	Game.progress["settings"] = {}
+	ear.done()
+
+
+## A rival's second turn begins at a certain hull. Bolts still in the air cannot skip it.
+func test_hull_floor(t: Check) -> void:
+	var ear := Ear.new()
+	var foe := Foe.new()
+	var him := await _put(t, Friend.new(), foe, Vector3(0.0, 0.0, -80.0))
+	foe.hull_floor = 50.0
+	for i in 4:
+		him.lose_hull(30.0, "bolt")
+	t.equal(ear.of("hull"), [["hull", him, 70.0], ["hull", him, 50.0]] as Array[Array], "it stops exactly there, and is told only when it changes")
+	him.lose_hull(10.0, "rock")
+	t.equal(him.hull, 40.0, "rock takes more")
+	him.lose_hull(10.0, "bolt")
+	t.equal(him.hull, 40.0, "a floor above the hull gives nothing back")
+	foe.hull_floor = 0.0
+	him.lose_hull(100.0, "bolt")
+	t.ok(him.fallen, "without a floor he falls")
 	ear.done()
 
 

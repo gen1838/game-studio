@@ -31,7 +31,7 @@ void vertex() {
 		p = cam + (fract(r.xyz + (flow * kw_time - cam) / size) - 0.5) * size; d = normalize(flow);
 		fade = smoothstep(0.5, 0.36, length((p - cam) / size)) * smoothstep(9.0, 20.0, length(p - cam));
 	}
-	if (mode != 2) fade *= smoothstep(4.0, 18.0, length(p - cam)); // none slaps against the lens
+	if (mode != 2) fade *= smoothstep(8.0, 34.0, length(p - cam)); // none slaps against the lens
 	fade *= clamp(there * 2.0 - r.y, 0.0, 1.0); // one after the other, not all at once
 	vec3 side = normalize(cross(d, cam - p));
 	if (mode == 1) side = normalize(cross(d, vec3(r.y - 0.5, r.z, r.w - 0.5)));

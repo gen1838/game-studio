@@ -1,0 +1,72 @@
+{
+  "order": 4,
+  "title": "Five in a Day",
+  "about": "One gap, five laps, noon to dusk.",
+  "story": "a1_f4",
+  "next": "ring_for_ladle",
+  "harbour": "doorstep",
+  "sea_level": 0,
+  "time_of_day": 11.5,
+  "islands": ["doorstep", "doorstep_low", "shrug", "washing_rock", "arch", "sunday"],
+  "start": {"position": [0, 190, -80], "yaw": 180, "pitch": 0, "speed": 34},
+
+  "places": {"jory": [0, 165, 0], "kilns": [40, 100, 1130]},
+  "about_file": "From Jory on the deck into Shrug's bowl, round the kilns, and home. Getting out of the bowl costs 100 m of height. The quickest way out is another one in each lap, because the sun moves.",
+
+  "air": [
+    {"id": "noon_air", "kind": "warm", "at": [115, 1095], "top": 330, "seeds": 240, "until": "lap1", "shows": "seeds inside the bowl, east of the kilns",
+      "note": "Lap 1, sun high: up behind the kilns and home."},
+    {"id": "later_air", "kind": "warm", "at": [40, 1065], "top": 330, "seeds": 240, "after": "lap1", "until": "lap2", "shows": "seeds along the north wall",
+      "note": "Lap 2, early afternoon: the north wall has the sun."},
+    {"id": "west_air", "kind": "warm", "at": [-30, 1150], "top": 330, "seeds": 240, "after": "lap2", "until": "lap3", "shows": "seeds along the west wall",
+      "note": "Lap 3, late afternoon: only the west wall is still bright. The east wall, where lap 1 went up, lies in shade."},
+    {"id": "cold_gap", "kind": "sink", "at": [-40, 120, 540], "size": [500, 240, 400], "sink": 8, "after": "lap2", "until": "lap4", "shows": "leaves falling between the islands",
+      "note": "Laps 3 and 4: pass it on the east side, or above 240 m."},
+    {"id": "roof_air", "kind": "warm", "at": [-73, 170], "top": 330, "seeds": 240, "after": "lap3", "until": "lap4", "shows": "seeds over Doorstep's lower street",
+      "note": "Lap 4, the bowl is in shade: climb at home, cross above the leaves, and come back round the outside."},
+    {"id": "kiln_air", "kind": "warm", "at": [40, 1140], "radius": 80, "top": 370, "seeds": 299, "after": "lap4", "shows": "seeds over the kilns, which are fired at dusk"}
+  ],
+
+  "kites": [
+    {"id": "vesna", "pilot": "vesna", "from": "out5", "habit": "guards", "place": [40, 260, 960], "start": {"position": [40, 260, 1010], "yaw": 90, "speed": 34}}
+  ],
+
+  "steps": [
+    {"id": "out1", "piece": "goto", "place": "kilns", "within": 50, "goal": "a1_f4_goal", "hint": "a1_f4_hint"},
+    {"id": "lap1", "piece": "goto", "place": "jory", "within": 60},
+    {"id": "out2", "piece": "goto", "place": "kilns", "within": 50, "time_of_day": 14, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
+    {"id": "lap2", "piece": "goto", "place": "jory", "within": 60},
+    {"id": "out3", "piece": "goto", "place": "kilns", "within": 50, "time_of_day": 17, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
+    {"id": "lap3", "piece": "goto", "place": "jory", "within": 60},
+    {"id": "out4", "piece": "goto", "place": "kilns", "within": 50, "time_of_day": 18, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
+    {"id": "lap4", "piece": "goto", "place": "jory", "within": 60},
+    {"id": "out5", "piece": "until", "when": {"attacks": 1}, "place": "kilns", "time_of_day": 19, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
+    {"id": "vesna", "piece": "fight", "against": "vesna", "habit": "", "goal": "a1_f4_goal_2",
+      "checkpoint": {"position": [40, 240, 740], "yaw": 180, "speed": 34, "kites": {"vesna": {"position": [40, 270, 1010], "yaw": 90, "pitch": 0, "speed": 34}}}},
+    {"id": "lap5", "piece": "goto", "place": "jory", "within": 90, "goal": "a1_f4_goal"}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"note": "Where a lap goes. Proposed by levels, narrative decides and may move it to lines.json.",
+      "who": "tam", "words": "Round {shrug}'s kilns, then home.", "must": true, "when": {"at": 1.5}},
+    {"say": "a1_f4_100", "when": {"done": "lap1"}},
+    {"say": "a1_f4_110", "when": {"step": "out2", "after": "a1_f4_100"}},
+    {"say": "a1_f4_120", "when": {"done": "lap2"}},
+    {"say": "a1_f4_130", "when": {"after": "a1_f4_120"}},
+    {"say": "a1_f4_140", "when": [{"step": "out3", "near": "noon_air", "within": 500}, {"step": "lap3"}]},
+    {"say": "a1_f4_150", "when": {"done": "lap3"}},
+    {"say": "a1_f4_160", "when": {"done": "lap4"}},
+    {"say": "a1_f4_170", "when": {"after": "a1_f4_160"}},
+    {"say": "a1_f4_180", "when": {"step": "out5", "since": 5}},
+    {"say": "a1_f4_190", "when": {"after": "a1_f4_180", "step": "out5"}},
+    {"say": "a1_f4_200", "when": {"after": "a1_f4_190", "step": "out5"}},
+    {"say": "a1_f4_210", "when": {"dodge": "clean"}},
+    {"say": "a1_f4_220", "when": {"kite": "vesna", "struck": 1}},
+    {"say": "a1_f4_230", "when": [{"dodge": "stayed"}, {"dodge": "late"}, {"dodge": "early"}]},
+    {"say": "a1_f4_240", "when": {"fallen": "vesna"}},
+    {"say": "a1_f4_250", "when": {"fell": "bolt"}, "repeat": 1},
+    {"say": "a1_f4_260", "when": {"falls": 1, "back": 3, "not_done": "lap4"}},
+    {"say": "a1_f4_270", "when": {"falls": 2, "back": 3, "not_done": "lap4"}}
+  ]
+}

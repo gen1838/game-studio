@@ -20,6 +20,8 @@ var patience := 40.0
 var lead := 0.0
 ## 1 circles as tightly as he means to. The checks' beginner has less.
 var skill := 1.0
+## For Kite: bolts leave him this much hull. A racer cannot be shot down; the flight's file says when he sinks.
+var hull_floor := 10.0
 
 var _map: LaneMap
 var _decks: Dictionary = {}

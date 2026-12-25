@@ -26,18 +26,19 @@ By `narrative`, revised 2026-12-25. **Decided by the owner:** flying and fightin
 
 **Decided by the owner (D24):** steampunk details; the kites have no engines. **Proposed:** the rest.
 
-**Steam is cloud that has been through a rock.** Cloud soaks into an island from below. Deep down the rock is hot, and the water comes up again as steam, in one spring. There is no coal and hardly any wood, so people pipe the spring. They call it *the kettle*.
+**Steam is cloud that has been through a rock.** Cloud soaks into an island from below. Deep down the rock is hot, and the water comes up again as steam, in one spring. There is no coal and hardly any wood, so people pipe the spring. They call it *the kettle*. Steam cannot fire clay or melt metal; that takes charcoal from Long Breath's pines, and there is never much.
 
 - **It weakens as the cloud climbs,** because cold cloud cools the spring. Act 1: machines run. Act 2: some only cough. Act 3: enough for a stove, not for a machine. Long Breath, the highest, never runs short. That is why people winter there.
 - **Ladle casts every boiler and pipe,** from the same scarce metal as the bells. Each island has a mender, who scrapes the lime out every week.
-- **When people leave, nobody scrapes.** After one winter the pipes are full of stone. A left island shows no puffs, green copper and a gauge needle lying at nothing. Its pipes are fetched for metal, like its bell.
+- **When people leave, nobody scrapes.** After one winter the pipes are full of stone. A left island shows no puffs, green copper and a gauge needle lying at nothing. Its pipes are fetched for metal, like its bell. Sunday's never were: Maud closed the lane, but has not signed that second order. Nobody mentions it.
 - **Nobody puts an engine on a kite.** The steam belongs to the rock. Away from it you need a fire, and a fire burns a chair a minute. And in cloud you fly by ear: behind an engine, nobody hears a bell. It was tried once, and got as far as the end of the dock. Kites carry clockwork only: the crossbow's spring.
+- **Every harbour has a winch** with its own small boiler, close to the spring. On Doorstep it still turns in Acts 1 and 2: Pasco can scrape a short pipe, not the hoist's long one. From 24 it is quiet. On Sunday it is dead until 28, and only runs then if the bell went there. Mind the Goat's has no boiler.
 - **Machines hoist, hammer and count. People ring.** The great bell is struck by a steam hammer, always the same, so it cannot say who is there. A bell rung by hand can. Flights 26 and 27 turn on it.
 
 | Island | Machine, owner | You see | You hear | State |
 |---|---|---|---|---|
 | **Doorstep** | Honey hoist, Pasco | Copper boiler on the harbour house; cable and small box car beside the stairs. Boxes only, never people | A cough, then nothing | Never the same since Tam flew into it. Stopped in spring, when its mender moved to Halfloaf. Runs again in 28 |
-| **Shrug** | Wheel house, Barnaby's mother | One long belt turning nine potters' wheels | Slap of the belt, hum of clay | Runs; still from 24 |
+| **Shrug** | Wheel house, Barnaby's mother | One long belt turning nine potters' wheels | Slap of the belt, hum of clay | Stands in the bowl. Runs until the cloud takes the bowl; still from 15. Runs again in 28 |
 | **Sunday** | Harbour clock, Fergus | The only thing that moves on a dead island | A slow tick | Clockwork. He winds it. It is right |
 | **Ladle** | Furnace bellows, Ilka | Leather lungs as big as a house, copper throat | The furnace breathing in and out | Stops in 22, by her own hand |
 | **Halfloaf** | The Tally, Maud | A wall of brass number wheels: kites out, kites home | One clack for each kite | Last winter it ended nineteen apart. From 21 it also drives the great bell's hammer, and in Act 3 the hammer gets all the steam |

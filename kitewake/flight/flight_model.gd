@@ -34,6 +34,8 @@ var steer := Vector2.ZERO
 var spread := 0.0
 ## Radians a second, positive to the left. For the camera.
 var yaw_rate := 0.0
+## m/s upwards from somebody's wake, part of the air of this tick. Kite says it; the hands-off nose uses it.
+var wake := 0.0
 
 ## Seconds.
 var slip_left := 0.0

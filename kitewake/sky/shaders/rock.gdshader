@@ -18,8 +18,8 @@ void vertex() {
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 void fragment() {
-	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
-	if (h.a > 0.99) { // nothing but haze to see, as inside a cloud: no more work
+	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
+	if (h.a > 0.99) { // nothing but haze or a dark shape to see, as inside a cloud: no more work
 		ALBEDO = vec3(0.0); EMISSION = h.rgb;
 	} else {
 		// COLOR: r = baked shade, g = edge wear, b = limewash, a = grass allowed
@@ -56,7 +56,7 @@ void fragment() {
 		ROUGHNESS = 1.0;
 		float sink = 1.0 - smoothstep(-30.0, 34.0, wp.y - cloud_y + (big - 0.5) * 50.0 + (mid - 0.5) * 22.0);
 		vec4 o = vec4(mix(h.rgb, mix(cloud_mid.rgb, h.rgb, h.a), sink), max(h.a, sink));
-		KW_FINISH(o)
+		KW_LAND(o)
 	}
 }
 void light() {

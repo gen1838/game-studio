@@ -1,0 +1,320 @@
+"""Shapes for props in the clean anime look: flat vertex colours, every part closed, no textures. By props.
+Rules: project/kitewake/look-anime.md. Blender axes: Z up, front -Y. Metres. The game adds ink and shade.
+
+    m = Model()
+    m.lathe([(0, 0), (.4, 0), (.4, 1), (0, 1)], 20, COPPER)
+    m.object("boiler")            one mesh, normals set, material `paint`
+    export("boiler.glb")
+"""
+import math
+import os
+
+import bpy  # first: it brings the other two
+import bmesh
+from mathutils import Matrix, Vector
+from mathutils.geometry import tessellate_polygon
+
+# From the table in look-anime.md. The last five are not in it: needed here, kept close to its neighbours.
+COPPER, BRASS, WOOD, HIVE, STONE, CREAM = "#af7e5d", "#c3a668", "#7c6955", "#7ea4b8", "#d5cdb9", "#f3e2c0"
+IRON, ROPE = "#575352", "#93805c"  # as on the harbour house
+WOOD_LIGHT, COPPER_DEEP, INKY = "#8d7860", "#5e4334", "#38352f"
+
+SHARP = 35.0  # a ring whose outline bends more than this many degrees is an edge
+
+
+def turned(axis="Z", at=(0, 0, 0), about=0.0):
+    """Places a shape made round Z: its axis now points along X, Y, Z or a vector, turned by `about` degrees."""
+    way = {"X": (1, 0, 0), "Y": (0, 1, 0), "Z": (0, 0, 1)}.get(axis, axis) if isinstance(axis, str) else axis
+    way = Vector(way).normalized()
+    spin = Matrix.Rotation(math.radians(about), 4, "Z")
+    return Matrix.Translation(Vector(at)) @ Vector((0, 0, 1)).rotation_difference(way).to_matrix().to_4x4() @ spin
+
+
+def other(colour, by=5):
+    """Nearly the same colour. Where the two meet the game draws an inner line."""
+    return "#" + "".join("%02x" % min(255, max(0, int(colour[i:i + 2], 16) + by)) for i in (1, 3, 5))
+
+
+class Model:
+    def __init__(self):
+        self.parts = []  # each: points, faces, a colour for each face, soft edges, points without ink
+
+    def part(self, points, faces, colour, soft=(), quiet=(), place=None):
+        points = [Vector(p) for p in points]
+        if place is not None:
+            points = [place @ p for p in points]
+        colours = [colour] * len(faces) if isinstance(colour, str) else list(colour)
+        assert len(colours) == len(faces)
+        # Outward faces: turn the whole part if its volume is negative.
+        volume = 0.0
+        for f in faces:
+            for i in range(1, len(f) - 1):
+                volume += points[f[0]].dot(points[f[i]].cross(points[f[i + 1]]))
+        if volume < 0:
+            faces = [tuple(reversed(f)) for f in faces]
+        self.parts.append((points, [tuple(f) for f in faces], colours, {tuple(sorted(e)) for e in soft}, set(quiet)))
+
+    def lathe(self, outline, sides, colour, place=None, ring=False, about=0.0, soft_all=False, quiet_rings=()):
+        """Turns an outline of (radius, height) round Z. Radius 0 only at the ends. ring=True closes the outline
+        on itself, as for a tyre. `colour` may be a list, one for each step of the outline."""
+        n = len(outline)
+        steps = n if ring else n - 1
+        points, rows = [], []
+        for r, z in outline:
+            if r <= 1e-6:
+                rows.append([len(points)] * sides)
+                points.append((0, 0, z))
+            else:
+                rows.append(list(range(len(points), len(points) + sides)))
+                for i in range(sides):
+                    a = math.radians(about) + math.tau * i / sides
+                    points.append((r * math.cos(a), r * math.sin(a), z))
+        faces, colours, soft = [], [], set()
+        given = [colour] * steps if isinstance(colour, str) else colour
+        for k in range(steps):
+            a, b = rows[k], rows[(k + 1) % n]
+            for i in range(sides):
+                j = (i + 1) % sides
+                f = [a[i], a[j], b[j], b[i]]
+                f = [q for x, q in enumerate(f) if q not in f[:x]]
+                if len(f) > 2:
+                    faces.append(f)
+                    colours.append(given[k])
+                soft.add((a[i], b[i]))
+        # Flat lids as one face instead of a fan. Their points then need no middle.
+        for k in range(steps):
+            r0, z0 = outline[k]
+            r1, z1 = outline[(k + 1) % n]
+            if abs(z0 - z1) < 1e-6 and min(r0, r1) <= 1e-6:
+                middle, rim = (rows[k][0], rows[(k + 1) % n]) if r0 <= 1e-6 else (rows[(k + 1) % n][0], rows[k])
+                keep = [q for q, f in enumerate(faces) if middle not in f]
+                faces, colours = [faces[q] for q in keep], [colours[q] for q in keep]
+                faces.append(rim if r0 <= 1e-6 else rim[::-1])
+                colours.append(given[k])
+        for k in range(n):
+            if not ring and k in (0, n - 1):
+                continue
+            (ra, za), (rb, zb), (rc, zc) = outline[k - 1], outline[k], outline[(k + 1) % n]
+            bend = abs(math.degrees(math.atan2((rb - ra) * (zc - zb) - (zb - za) * (rc - rb), (rb - ra) * (rc - rb) + (zb - za) * (zc - zb))))
+            if soft_all or bend < SHARP:
+                soft |= {(rows[k][i], rows[k][(i + 1) % sides]) for i in range(sides)}
+        used = sorted({q for f in faces for q in f})
+        new = {q: i for i, q in enumerate(used)}
+        quiet = {new[q] for k in quiet_rings for q in rows[k] if q in new}
+        self.part([points[q] for q in used], [[new[q] for q in f] for f in faces], colours,
+                  [(new[a], new[b]) for a, b in soft if a in new and b in new], quiet, place)
+
+    def rod(self, a, b, r, sides, colour, r2=None):
+        a, b = Vector(a), Vector(b)
+        long = (b - a).length
+        self.lathe([(0, 0), (r, 0), (r if r2 is None else r2, long), (0, long)], sides, colour, turned(b - a, a, 180 / sides))
+
+    def box(self, lo, hi, colour, place=None, quiet=False):
+        p = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+        f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        self.part(p, f, colour, (), range(8) if quiet else (), place)
+
+    def beam(self, a, b, wide, high, colour, up=(0, 0, 1), taper=1.0):
+        """Square timber from a to b. `up`: the way its height points."""
+        a, b, up = Vector(a), Vector(b), Vector(up)
+        d = (b - a).normalized()
+        if abs(d.dot(up.normalized())) > 0.95:
+            up = Vector((0, 1, 0))
+        x = d.cross(up).normalized()
+        z = x.cross(d)
+        p = [e + x * i * wide / 2 * k + z * j * high / 2 * k for e, k in ((a, 1.0), (b, taper)) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        self.part(p, [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], colour)
+        self._outward()
+
+    def _outward(self):
+        """Turns each face of the last part, which must be convex, outwards."""
+        points, faces, colours, soft, quiet = self.parts[-1]
+        middle = sum(points, Vector()) / len(points)
+        fixed = []
+        for f in faces:
+            normal = (points[f[1]] - points[f[0]]).cross(points[f[2]] - points[f[0]])
+            fixed.append(f if normal.dot(points[f[0]] - middle) > 0 else tuple(reversed(f)))
+        self.parts[-1] = (points, fixed, colours, soft, quiet)
+
+    def plate(self, outline, thick, colour, place=None, holes=(), soft_round=0.0):
+        """A flat shape in X and Y with holes, from z = 0 to `thick`. Edges bent less than soft_round degrees are soft."""
+        loops = [list(outline)] + [list(h) for h in holes]
+        flat = [Vector((x, y, 0)) for loop in loops for x, y in loop]
+        n = len(flat)
+        if holes:
+            tris = [tuple(t) for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in loop] for loop in loops])]
+            tris = [t if (flat[t[1]] - flat[t[0]]).cross(flat[t[2]] - flat[t[0]]).z > 0 else t[::-1] for t in tris]
+        else:
+            area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, list(outline[1:]) + [outline[0]]))
+            tris = [tuple(range(n)) if area > 0 else tuple(reversed(range(n)))]
+        points = [tuple(p) for p in flat] + [(p.x, p.y, thick) for p in flat]
+        faces = [tuple(i + n for i in t) for t in tris] + [tuple(reversed(t)) for t in tris]
+        # Between the triangles of one flat face there is no edge.
+        soft, start = set(), 0
+        for number, loop in enumerate(loops):
+            k = len(loop)
+            area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(loop, loop[1:] + loop[:1]))
+            for i in range(k):
+                a, b = start + i, start + (i + 1) % k
+                side = (a, b, b + n, a + n)
+                faces.append(side if (area > 0) == (number == 0) else tuple(reversed(side)))
+                before, here, after = Vector(loop[i - 1]), Vector(loop[i]), Vector(loop[(i + 1) % k])
+                if math.degrees(abs((here - before).angle_signed(after - here, 0.0))) < soft_round:
+                    soft.add((a, a + n))
+            start += k
+        self.part(points, faces, colour, soft, (), place)
+
+    def tube(self, path, r, sides, colour, bend=0.0, cuts=3):
+        """A pipe or rope along `path`. bend: radius of the round corners, cut `cuts` times."""
+        path = [Vector(p) for p in path]
+        line = [path[0]]
+        for i in range(1, len(path) - 1):
+            a, b, c = path[i - 1], path[i], path[i + 1]
+            u, w = (a - b).normalized(), (c - b).normalized()
+            half = u.angle(w) / 2
+            if bend <= 0 or half > math.radians(88):
+                line.append(b)
+                continue
+            back = min(bend / math.tan(half), 0.49 * (a - b).length, 0.49 * (c - b).length)
+            for k in range(cuts + 1):
+                t = k / cuts
+                line.append((b + u * back).lerp(b, t).lerp(b.lerp(b + w * back, t), t))
+        line.append(path[-1])
+        points, faces, soft = [], [], set()
+        side = None
+        for i, p in enumerate(line):
+            before = (p - line[i - 1]).normalized() if i else (line[1] - p).normalized()
+            after = (line[i + 1] - p).normalized() if i + 1 < len(line) else before
+            way = (before + after).normalized()
+            if side is None:
+                side = way.cross(Vector((0.31, 0.2, 0.9))).normalized()
+            else:
+                side = (side - way * side.dot(way)).normalized()
+            up = way.cross(side)
+            wide = 1.0 / max(0.5, before.dot(way))
+            for k in range(sides):
+                a = math.tau * (k + 0.5) / sides
+                points.append(p + (side * math.cos(a) + up * math.sin(a)) * r * (wide if sides <= 4 else 1.0))
+        rows = len(line)
+        for i in range(rows - 1):
+            for k in range(sides):
+                j = (k + 1) % sides
+                faces.append((i * sides + k, i * sides + j, (i + 1) * sides + j, (i + 1) * sides + k))
+                soft.add((i * sides + k, (i + 1) * sides + k))
+                if i:
+                    soft.add((i * sides + k, i * sides + j))
+        faces += [tuple(reversed(range(sides))), tuple((rows - 1) * sides + k for k in range(sides))]
+        self.part(points, faces, colour, soft)
+        return line
+
+    def wrap(self, columns, r, out, back, colour, place=None, quiet=False):
+        """A plate bent round the Z axis. columns: (angle in degrees from -Y towards +X, lowest z, highest z).
+        It reaches from radius r + back to r + out."""
+        points, faces, soft = [], [], set()
+        for a, lo, hi in columns:
+            a = math.radians(a - 90)
+            for rr in (r + out, r + back):
+                for z in (lo, hi):
+                    points.append((rr * math.cos(a), rr * math.sin(a), z))
+        n = len(columns)
+        for i in range(n - 1):
+            a, b = i * 4, i * 4 + 4
+            faces += [(a, b, b + 1, a + 1), (a + 2, a + 3, b + 3, b + 2), (a + 1, b + 1, b + 3, a + 3), (a, a + 2, b + 2, b)]
+            if i:
+                soft |= {(a, a + 1), (a + 2, a + 3)}
+        e = (n - 1) * 4
+        faces += [(0, 1, 3, 2), (e, e + 2, e + 3, e + 1)]
+        self.part(points, faces, colour, soft, range(len(points)) if quiet else (), place)
+
+    # ---- joining
+
+    def object(self, name, origin=(0, 0, 0), material="paint"):
+        origin = Vector(origin)
+        points, faces, colours, soft, quiet = [], [], [], set(), set()
+        for p, f, c, s, q in self.parts:
+            k = len(points)
+            points += [x - origin for x in p]
+            faces += [tuple(i + k for i in one) for one in f]
+            colours += c
+            soft |= {(a + k, b + k) for a, b in s}
+            quiet |= {i + k for i in q}
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata([tuple(p) for p in points], [], faces)
+        mesh.update()
+        work = bmesh.new()
+        work.from_mesh(mesh)
+        # Triangles as the game will have them. Cuts inside a flat face carry no edge.
+        old = {tuple(sorted((e.verts[0].index, e.verts[1].index))) for e in work.edges}
+        paint = work.faces.layers.int.new("paint")
+        for f in work.faces:
+            f[paint] = f.index
+        bmesh.ops.triangulate(work, faces=[f for f in work.faces if len(f.verts) > 3], quad_method="BEAUTY", ngon_method="BEAUTY")
+        work.verts.index_update()
+        for e in work.edges:
+            pair = tuple(sorted((e.verts[0].index, e.verts[1].index)))
+            flat = len(e.link_faces) == 2 and e.link_faces[0].normal.dot(e.link_faces[1].normal) > 0.9999
+            e.smooth = pair in soft or pair not in old or flat
+        which = [f[paint] for f in work.faces]
+        work.to_mesh(mesh)
+        work.free()
+        paints = mesh.attributes.get("paint")
+        if paints is not None:
+            mesh.attributes.remove(paints)
+        mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+        shade = mesh.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
+        values = []
+        for f, source in zip(mesh.polygons, which):
+            rgb = [int(colours[source][i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            for v in f.vertices:
+                values += [*rgb, 0.0 if v in quiet else 1.0]
+        shade.data.foreach_set("color_srgb", values)
+        mesh.color_attributes.active_color = shade
+        mesh.color_attributes.render_color_index = 0
+        paint = bpy.data.materials.get(material) or bpy.data.materials.new(material)
+        paint.use_nodes = True
+        paint.use_backface_culling = True
+        node = paint.node_tree.nodes.get("Principled BSDF")
+        node.inputs["Base Color"].default_value = (1, 1, 1, 1)
+        node.inputs["Roughness"].default_value = 1.0
+        node.inputs["Metallic"].default_value = 0.0
+        mesh.materials.append(paint)
+        mesh.update()
+        made = bpy.data.objects.new(name, mesh)
+        made.location = origin
+        bpy.context.scene.collection.objects.link(made)
+        return made
+
+
+def circle(r, n, at=(0, 0), about=0.0):
+    return [(at[0] + r * math.cos(math.radians(about) + math.tau * i / n), at[1] + r * math.sin(math.radians(about) + math.tau * i / n)) for i in range(n)]
+
+
+def gear(teeth, module, about=0.0):
+    """Outline of a gear with plain straight teeth, a little play between them. A tooth points along +X at about = 0."""
+    out, step = [], math.tau / teeth
+    r_out, r_in = module * (teeth / 2 + 1.0), module * (teeth / 2 - 1.2)
+    for i in range(teeth):
+        a = math.radians(about) + i * step
+        for part, r in ((-0.27, r_in), (-0.15, r_out), (0.15, r_out), (0.27, r_in)):
+            out.append((r * math.cos(a + part * step), r * math.sin(a + part * step)))
+    return out
+
+
+def empty(name, at):
+    made = bpy.data.objects.new(name, None)
+    made.location = at
+    bpy.context.scene.collection.objects.link(made)
+    return made
+
+
+def start():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def export(name):
+    """Everything in the scene to kitewake/props/<name>, and what is in it."""
+    folder = os.environ.get("PROPS_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    path = os.path.abspath(os.path.join(folder, name))
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=True, export_animations=False,
+                              export_vertex_color="ACTIVE", export_normals=True, export_texcoords=False, export_extras=False)
+    print("WROTE", path)

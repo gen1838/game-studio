@@ -11,6 +11,10 @@ extends Resource
 @export var cloth: ArrayMesh
 ## Every built thing by its name in pieces.json: name -> Array of Transform3D.
 @export var pieces: Dictionary = {}
+## And the measures they had then: name -> SkyPieces.measure().
+@export var measures: Dictionary = {}
 ## What a kite can hit: the rock, and boxes as [Transform3D, Vector3 size].
 @export var land: ConcavePolygonShape3D
 @export var solids: Array = []
+## Where steam leaves chimneys and pipes: [Vector3, size]. None on an island its people have left.
+@export var vents: Array = []

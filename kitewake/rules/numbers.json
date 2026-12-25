@@ -105,6 +105,14 @@
     "front_above": { "value": 10, "unit": "m above you", "try": [0, 20], "from": "step 2", "reason": "From npc" },
     "front_after": { "value": 3, "unit": "s of your nose towards him", "try": [2, 5], "from": "step 2", "reason": "Then he gives up your tail" },
     "front_wait": { "value": 8, "unit": "s after the last opening", "try": [5, 12], "from": "step 2", "reason": "No head-on attack sooner" },
+    "wait_time": { "value": 15, "unit": "s, then he comes anyway", "try": [10, 25], "from": "flight 3", "reason": "Habit waits_above, second half of flight 3. Was 30, too long a pause. Watch it: far from the column, up to 77 s passed without a whistle (npc simulation). The clock stands still while you rise faster than wait_rise" },
+    "wait_rise": { "value": 2, "unit": "m/s upwards", "try": [1, 3], "from": "flight 3", "reason": "Whoever climbs is not hurried. Less than the best climb without warm air, 2.9" },
+    "wait_most": { "value": 30, "unit": "s, climbing or not", "try": [25, 45], "from": "flight 3", "reason": "Guess. No fight may stand still. 30 or 40 makes no difference that npc's simulation can measure" },
+    "wait_above": { "value": 90, "unit": "m above you, where he waits", "try": [70, 110], "from": "flight 3", "reason": "Was 110. Leaves 50 m to climb until wait_near: 6 s of warm air" },
+    "wait_under_top": { "value": 40, "unit": "m below the top of the warm air, at least", "try": [30, 60], "from": "flight 3", "reason": "He waits over the warm column nearest to the player, so that he shows where to climb, and never so high that the lift ends below him. In flight 3 the air rises to 400, below sky.ceiling, so he waits at 360 at most" },
+    "wait_near": { "value": 40, "unit": "m below his height, then he comes", "try": [30, 50], "from": "flight 3", "reason": "As close as you must climb" },
+    "no_dive_open_time": { "value": 6, "unit": "s open, whether you dodged or not", "try": [5, 8], "from": "flight 3", "reason": "New rule: you climbed to him, so he attacks without a dive and is always open afterwards. Climbing then pays without good aim or timing. With him waiting over the column, half a hull by climbing: clumsy 120 s and 87% won, against 20% won within 240 s without climbing; beginner 33 s against 120 (npc simulation, 40 fights each). 8 s gained nothing. Not shown in the real sky yet" },
+    "habit_ends_opening": { "value": 1, "unit": "yes", "try": [0, 1], "from": "flight 3", "reason": "When a rival reaches the hull at which his habit begins, the opening ends, his hull stops there and he climbs away. The player gets dodge.clean_dodge_refill shots. Otherwise one good opening skips the second turn. Proposed by levels, not measured" },
     "weave_angle": { "value": 30, "unit": "degrees", "try": [20, 40], "from": "step 2", "reason": "He weaves when aimed at and never while open. Straight flight means: shoot now" },
     "weave_every": { "value": [0.7, 1.1], "unit": "s", "try": "0.5 to 1.5", "from": "step 2", "reason": "As above" },
     "weave_if_nose_within": { "value": 12, "unit": "degrees", "try": [8, 20], "from": "step 2", "reason": "As above" },
@@ -163,9 +171,9 @@
     "wren_damage": { "value": 5, "unit": "hull", "try": [4, 7], "from": "flight 14", "reason": "npc" }
   },
   "difficulty": {
-    "gentle_warning": { "value": 1.3, "unit": "s, or the rival's own if longer", "try": [1.2, 1.6], "from": "flight 3", "reason": "npc. Standard uses the numbers above" },
-    "gentle_bolt_damage": { "value": 5, "unit": "hull", "try": [4, 6], "from": "flight 3", "reason": "npc" },
-    "gentle_open_time": { "value": 6, "unit": "s", "try": [5, 7], "from": "flight 3", "reason": "npc. Near shots also fly true" },
+    "gentle_warning": { "value": 1.5, "unit": "times the usual warning", "try": [1.5, 2], "from": "flight 3", "reason": "Gentle is three help settings that exist already: Time to dodge Longer, Damage to you Half, Kinder aim on. No second set of rules" },
+    "gentle_damage": { "value": 0.5, "unit": "times the damage to the player", "try": [0, 0.5], "from": "flight 3", "reason": "As above: setting help_damage" },
+    "gentle_aim": { "value": 1, "unit": "yes", "try": [0, 1], "from": "flight 3", "reason": "As above: setting help_aim" },
     "keen_volley": { "value": 6, "unit": "bolts", "try": [5, 7], "from": "flight 3", "reason": "npc" },
     "keen_open_time": { "value": 3, "unit": "s", "try": [2.5, 3.5], "from": "flight 3", "reason": "npc" },
     "offer_after": { "value": 2, "unit": "losses, once", "try": [2, 3], "from": "flight 3", "reason": "Never changed in secret" }

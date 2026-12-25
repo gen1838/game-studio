@@ -4,6 +4,9 @@
   "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f5edd9", "roof": "#ec9a3c", "trim": "#1a52a8"},
   "band": 0.045,
   "hill": {"levels": [0, 15, 29, 44, 58, 73, 87, 101, 114], "wild": 0.52, "wild_side": 0.75, "drift": [4, -4], "wobble": 0.09},
+  "machines": [
+    {"type": "hoist", "angle": 1.72, "foot": 104, "level": 8, "car": 0.36}
+  ],
   "props": [
     {"type": "steps", "count": 212, "climb": 114, "start": 1.42, "legs": [0.86, 0.8, 1.0, 0.95, 1.3]},
     {"type": "rows", "what": "house", "levels": [0], "from_angle": -0.75, "to_angle": 2.9, "gap": 11.5, "in": 0.08, "clear": 9.5, "from_steps": 7, "run": [3, 6], "holes": 2},

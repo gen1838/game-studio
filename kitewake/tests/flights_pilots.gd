@@ -6,19 +6,30 @@ const NEVER := 20.0 * 60.0
 
 
 ## Plays a flight. Gives {"ended", "seconds" in the air, "falls", "facts", "spoken" keys, "why"}.
-static func fly(t: Check, flight: String, pilot: Callable, most := 600.0) -> Dictionary:
-	var how := {"ended": false, "seconds": 0.0, "falls": 0, "spoken": [], "steps": [], "facts": null, "waited": 0.0}
+## `stop_at`: so many steps are enough. `watch` is called once a tick.
+## `from_step`: begins at that step's checkpoint.
+static func fly(t: Check, flight: String, pilot: Callable, most := 600.0, stop_at := 1000, watch := Callable(), from_step := "") -> Dictionary:
+	var how := {"ended": false, "seconds": 0.0, "falls": 0, "spoken": [], "steps": [], "facts": null, "waited": 0.0, "where": []}
 	var on_end := func(_flight: String, won: bool) -> void: how["ended"] = won
 	var on_line := func(_who: String, key: String) -> void: how["spoken"].append(key)
 	var on_gate := func(_kite: Node3D, _index: int) -> void: how["steps"].append(snappedf(how["seconds"], 0.1))
-	var on_fall := func(kite: Node3D, _reason: String) -> void: how["falls"] += int(kite == Game.world.player)
+	var on_fall := func(kite: Node3D, reason: String) -> void:
+		if kite == Game.world.player:
+			how["falls"] += 1
+			how["where"].append([reason, Vector3i(kite.position), snappedf(how["seconds"], 0.1)])
+	var on_hull := func(kite: Node3D, _hull: float) -> void:
+		if kite == Game.world.player and how["where"].size() < 12:
+			how["where"].append(["hull", Vector3i(kite.position), snappedf(how["seconds"], 0.1)])
 	Events.flight_ended.connect(on_end)
 	Events.line_spoken.connect(on_line)
 	Events.gate_passed.connect(on_gate)
 	Events.kite_fell.connect(on_fall)
+	Events.hull_changed.connect(on_hull)
 	start(flight)
+	if not from_step.is_empty():
+		Game.world.runner.call(&"skip_to", from_step)
 	var flown: Node3D = null
-	while how["seconds"] < most and Game.phase != Game.HARBOUR:
+	while how["seconds"] < most and how["steps"].size() < stop_at and Game.phase != Game.HARBOUR:
 		if Game.world.player != flown:
 			# At the start and again after every fall.
 			flown = Game.world.player
@@ -26,9 +37,11 @@ static func fly(t: Check, flight: String, pilot: Callable, most := 600.0) -> Dic
 			how["facts"] = Game.world.runner.get(&"facts")
 		await t.ticks(1)
 		how["seconds"] += 1.0 / 60.0
+		if watch.is_valid():
+			watch.call()
 	for pilot_there: Variant in how["facts"].pilots.values():
 		how["waited"] = pilot_there.get(&"waited") if pilot_there is Racer else 0.0
-	for pair: Array in [[Events.flight_ended, on_end], [Events.line_spoken, on_line], [Events.gate_passed, on_gate], [Events.kite_fell, on_fall]]:
+	for pair: Array in [[Events.flight_ended, on_end], [Events.line_spoken, on_line], [Events.gate_passed, on_gate], [Events.kite_fell, on_fall], [Events.hull_changed, on_hull]]:
 		(pair[0] as Signal).disconnect(pair[1])
 	if Game.phase != Game.HARBOUR:
 		Game.to_harbour()
@@ -58,6 +71,33 @@ static func clumsy(path: Array, seed_value: int) -> Callable:
 	return func(map: LaneMap, _step: int) -> Object: return Clumsy.new({"path": path, "patience": 0.0}, map, seed_value)
 
 
+## A path for every step by its name, also after a fall. A step without one is a fight, for a `fighter`.
+static func by_step(paths: Dictionary, fighting: Callable) -> Callable:
+	return func(map: LaneMap, step: int) -> Object: return ByStep.new(paths, map, fighting.call(map, step) if fighting.is_valid() else null)
+
+
+class ByStep:
+	extends Racer
+	var _paths: Dictionary
+	var _fighter: Object
+	var _step := ""
+
+	func _init(paths: Dictionary, map: LaneMap, fighting: Object) -> void:
+		super({"patience": 0.0}, map)
+		_paths = paths
+		_fighter = fighting
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var now: String = Game.world.runner.get(&"facts").step
+		if now != _step and (_paths.has(now) or _fighter != null):
+			_step = now
+			path = _paths.get(now, [])
+			index = 0
+		if path.is_empty() and _fighter != null:
+			return _fighter.call(&"think", kite, delta)
+		return super(kite, delta)
+
+
 ## Fights a rival as npc's simulated people do: "expert", "beginner" or "clumsy", with their eyes, hands and
 ## mistakes. `climbs`: he seeks warm air whenever the rival gains height or waits.
 static func fighter(who: String, climbs: bool, seed_value: int) -> Callable:
@@ -77,18 +117,20 @@ class Fighter:
 		_climbs = climbs
 		_person.skill = Duel.PEOPLE[who]
 		_person.plan = Duel.WAIT
+		# Height is worth something only to somebody who turns it into speed.
+		_person.dives = climbs
 		# Another fight after every fall, but the same ones every time the check runs.
 		_person.chance.seed = hash("person %d %d" % [seed_value, Game.world.runner.get(&"facts").seconds * 10.0])
 
 	func think(kite: Node3D, delta: float) -> KiteInput:
-		if not _home.is_finite():
-			_home = kite.position + Vector3(0.0, 0.0, -300.0)
 		var rival: Rival = null
 		for other: Node3D in Game.world.kites():
 			if other.get(&"pilot") is Rival:
 				rival = other.get(&"pilot")
 		if rival == null or rival._kite == null:
 			return KiteInput.new()
+		if not _home.is_finite():
+			_home = rival.place if rival.place.is_finite() else kite.position + Steering.heading(kite) * 300.0
 		_person.rival = rival
 		var asked := _person.think(kite, delta)
 		var calm := rival.state in [Rival.FLY_BY, Rival.GAIN, Rival.WAIT, Rival.GET_BEHIND]
@@ -110,6 +152,83 @@ class Fighter:
 			if middle.is_finite() and (not best.is_finite() or middle.distance_to(from) < best.distance_to(from)):
 				best = middle
 		return best
+
+
+## Finds a harbour in cloud as a person would: rings, waits slowly for the answer, flies to where it seemed to
+## come from, sees rock at 60 m and the deck only outside the cloud. Knows the way in to the deck, no more.
+static func by_ear(deck: String, seed_value: int) -> Callable:
+	return func(map: LaneMap, _step: int) -> Object: return ByEar.new(map, deck, seed_value)
+
+
+class ByEar:
+	extends RefCounted
+	var _deck: Dictionary
+	var _chance := RandomNumberGenerator.new()
+	var _seems := Vector3.INF
+	var _heard := -INF
+	var _wait := 0.0
+	var _turn := 0.0
+	var _side := 1.0
+	## 0 looking for the bell, 1 past the deck, 2 back and down.
+	var _way := 0
+
+	func _init(map: LaneMap, deck: String, seed_value: int) -> void:
+		_deck = map.decks()[deck]
+		_chance.seed = seed_value
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		if "landed" in kite.call(&"flags"):
+			return KiteInput.new()
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		var bells := facts.bells
+		if bells.heard_at != _heard:
+			_heard = bells.heard_at
+			var at: Vector3 = bells.place("ladle")
+			_seems = at + Vector3(_chance.randfn(), 0.0, _chance.randfn()) * kite.position.distance_to(at) * 0.12
+		_wait -= delta
+		var in_cloud := Air.sample(kite.position).cloud > 0.5
+		var wish := Vector3.ZERO
+		if _way == 0 and facts.step == "land":
+			_way = 1
+		if _way > 0:
+			wish = _down(kite)
+		elif _seems.is_finite():
+			var over := _seems + Vector3.UP * 25.0
+			wish = Steering.toward(kite, over)
+			if _flat(kite, over) < 70.0:
+				wish = Steering.circle(kite, over, 45.0)
+				wish.y = clampf((over.y - kite.position.y) * 0.6, -14.0, 4.0)
+		if in_cloud and float(kite.get(&"speed")) > 23.0:
+			wish.z = maxf(wish.z, 0.7)
+			wish.y = clampf(wish.y, -16.0, 6.0)
+		_turn = maxf(_turn - delta, 0.0)
+		var ahead := Steering.heading(kite)
+		if _turn <= 0.0 and _way != 2 and _rock(kite, ahead):
+			_turn = 1.2
+			_side = -1.0 if _rock(kite, ahead.rotated(Vector3.UP, -0.9)) else 1.0
+		if _turn > 0.0:
+			wish = Vector3(_side, 12.0, 0.0)
+		var asked := Steering.ask(kite, wish)
+		if in_cloud and _wait <= 0.0 and not bells.waiting() and _way == 0:
+			_wait = 3.0
+			asked.bell = true
+		return asked
+
+	## He has seen the deck: past it, round, and back.
+	func _down(kite: Node3D) -> Vector3:
+		var past: Vector3 = _deck["at"] - _deck["way"] * 135.0 + Vector3.UP * 45.0
+		if _way == 1 and _flat(kite, past) < 35.0:
+			_way = 2
+		elif _way == 2 and (_deck["at"] - kite.position).dot(_deck["way"]) < -25.0:
+			_way = 1
+		return Steering.toward(kite, past) if _way == 1 else Steering.land(kite, _deck)
+
+	func _flat(kite: Node3D, at: Vector3) -> float:
+		return Vector2(kite.position.x - at.x, kite.position.z - at.z).length()
+
+	func _rock(kite: Node3D, way: Vector3) -> bool:
+		var ray := PhysicsRayQueryParameters3D.create(kite.position, kite.position + way * 60.0, 1)
+		return not kite.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 ## Never touches the stick.

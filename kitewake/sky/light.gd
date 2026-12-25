@@ -21,6 +21,7 @@ const GREYED := ["hz", "hs", "zen", "mid", "lit", "cm", "cl", "c"]
 ## with shadows is added after gamma, which the world's materials allow for and other people's do not.
 const LAND_LAYER := 2
 const SHADOW_FAR := 620.0
+const NO_KITE := Vector4(0.0, -99999.0, 0.0, 0.0)
 
 static var _paints: Dictionary[String, ShaderMaterial] = {}
 static var _pictures: Array[ImageTexture] = []
@@ -31,8 +32,9 @@ var _land_sun := DirectionalLight3D.new()
 var _sun := DirectionalLight3D.new()
 var _look := Environment.new()
 var _dome := ShaderMaterial.new()
-var _sea := MeshInstance3D.new()
+var _sea: MeshInstance3D = null
 var _falling: AirSigns = null
+var _dressed := false
 
 
 ## The one material made from sky/shaders/<name>.gdshader. `own` gives an island a copy for its colours.
@@ -71,6 +73,8 @@ static func _ready_globals() -> void:
 		_pictures.append(ImageTexture.create_from_image(picture))
 	var add := RenderingServer.global_shader_parameter_add
 	add.call(&"sun_dir", RenderingServer.GLOBAL_VAR_TYPE_VEC3, Vector3.UP)
+	add.call(&"shape_k", RenderingServer.GLOBAL_VAR_TYPE_VEC2, Vector2(1.0, 0.0))
+	add.call(&"kite_at", RenderingServer.GLOBAL_VAR_TYPE_VEC4, NO_KITE)
 	add.call(&"haze_k", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(200.0, 0.0004, 70.0, 0.9))
 	for one: String in COLOURS.values():
 		add.call(StringName(one), RenderingServer.GLOBAL_VAR_TYPE_COLOR, Color.WHITE)
@@ -80,7 +84,26 @@ static func _ready_globals() -> void:
 	add.call(&"bl", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, _pictures[1])
 
 
+## The suns alone, which is all a run without a window needs: other parts ask them where the sun stands.
 func _init() -> void:
+	_land_sun.light_cull_mask = 1 << (LAND_LAYER - 1)
+	_land_sun.shadow_enabled = true
+	# Kites throw no shadow with the sun. The player's has a soft one straight ahead of it, see kw_under.
+	_land_sun.shadow_caster_mask = 1 << (LAND_LAYER - 1)
+	_land_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_land_sun.directional_shadow_split_1 = 0.22
+	_land_sun.directional_shadow_max_distance = SHADOW_FAR
+	_land_sun.shadow_bias = 0.06
+	_land_sun.shadow_normal_bias = 1.6
+	_land_sun.shadow_blur = 1.3
+	add_child(_land_sun)
+	_sun.light_cull_mask = ~(1 << (LAND_LAYER - 1)) & 0xFFFFF
+	add_child(_sun)
+
+
+## Everything that is only seen.
+func dress() -> void:
+	_dressed = true
 	_ready_globals()
 	_dome.shader = load("res://sky/shaders/sky.gdshader")
 	var dome := Sky.new()
@@ -101,17 +124,6 @@ func _init() -> void:
 	var place := WorldEnvironment.new()
 	place.environment = _look
 	add_child(place)
-	_land_sun.light_cull_mask = 1 << (LAND_LAYER - 1)
-	_land_sun.shadow_enabled = true
-	_land_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	_land_sun.directional_shadow_split_1 = 0.22
-	_land_sun.directional_shadow_max_distance = SHADOW_FAR
-	_land_sun.shadow_bias = 0.06
-	_land_sun.shadow_normal_bias = 1.6
-	_land_sun.shadow_blur = 1.3
-	add_child(_land_sun)
-	_sun.light_cull_mask = ~(1 << (LAND_LAYER - 1)) & 0xFFFFF
-	add_child(_sun)
 	_make_sea()
 
 
@@ -144,6 +156,8 @@ func set_hour(hour: float, weather := 0.0) -> void:
 		sun.rotation_degrees = Vector3(_hour["sun"][0], _hour["sun"][1], 0.0)
 		sun.light_energy = _hour["e"]
 		sun.light_color = _hour["c"]
+	if not _dressed:
+		return
 	tell(&"sun_dir", _sun.basis.z.normalized())
 	for field: String in COLOURS:
 		tell(COLOURS[field], _hour[field])
@@ -160,12 +174,13 @@ func set_sea(level: float) -> void:
 	tell(&"cloud_y", level)
 
 
-## amount: 0 clear, 1 inside. sight: metres until nothing is left to see. clear: metres in front of the camera
+## amount: 0 clear, 1 inside. sight: metres until nothing is left to see but dark rock, which goes at shape_sight. clear: metres in front of the camera
 ## without haze; give the way to the player's kite, or the kite itself vanishes.
-func set_inside_cloud(amount: float, sight: float, clear: float) -> void:
+func set_inside_cloud(amount: float, sight: float, clear: float, shape_sight := 60.0) -> void:
 	var k: Array = _hour["k"]
 	var thick := lerpf(k[1], 3.0 / sight, amount * amount)
 	var start := lerpf(k[0], clear, smoothstep(0.0, 0.25, amount))
+	tell(&"shape_k", Vector2(2.2 / shape_sight / thick, smoothstep(0.3, 1.0, amount)))
 	tell(&"haze_k", Vector4(start, thick, k[2], lerpf(k[3], 1.0, amount)))
 	var haze := (_hour["hz"] as Color).darkened(0.12 * amount)
 	tell(&"haze_col", haze)
@@ -201,6 +216,7 @@ func follow(camera: Vector3) -> void:
 
 
 func _make_sea() -> void:
+	_sea = MeshInstance3D.new()
 	var around := 200
 	var rings := 160
 	var points := PackedVector3Array()

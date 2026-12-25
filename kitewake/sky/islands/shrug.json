@@ -7,6 +7,9 @@
   "hill": {"pow": 0.82, "wobble": 0.08, "wild": 0.62, "wild_side": 1.4, "levels": [0, 21, 44, 68, 92, 118], "soft": 9},
   "root": {"rough": 7, "bed": 15, "pow": 0.6},
   "limewash": [[-7, -1, 0.95, 0.75]],
+  "machines": [
+    {"type": "belt", "count": 9, "from": [46, -58], "to": [-44, -58]}
+  ],
   "props": [
     {"type": "one", "what": "tower", "at": [-20, 16], "size": 0.5},
     {"type": "one", "what": "tower", "at": [-4, 34], "size": 0.56},

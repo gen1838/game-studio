@@ -16,11 +16,11 @@ const ALL := {
 	"land": {"script": "res://flights/pieces/land.gd", "needs": ["on"]},
 	"carry": {"script": "res://flights/pieces/carry.gd", "needs": ["place"]},
 	"fight": {"script": "res://flights/pieces/fight.gd", "needs": ["against"]},
-	# Later: with sky's clouds and bells.
-	"ring": {"script": "", "needs": []},
-	"search": {"script": "", "needs": []},
-	# Later: with the npc role's followers.
-	"lead": {"script": "", "needs": []},
+	"until": {"script": "res://flights/pieces/until.gd", "needs": ["when"]},
+	"ring": {"script": "res://flights/pieces/ring.gd", "needs": ["bell"]},
+	"search": {"script": "res://flights/pieces/search.gd", "needs": ["kite"]},
+	"lead": {"script": "res://flights/pieces/lead.gd", "needs": ["kite", "place"]},
+	# Later: flying in somebody's wake, for the last flight.
 	"follow": {"script": "", "needs": []},
 }
 

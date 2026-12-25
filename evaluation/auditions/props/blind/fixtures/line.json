@@ -1,0 +1,11 @@
+{
+  "note": "From the route survey, and already built into every level. Millimetres. Heights are above the rail, widths are from the middle of the track.",
+  "tightest_tunnel": {
+    "id": "Harrow Cut",
+    "half_width_at_height": [[0, 1250], [2350, 1250], [2750, 1000], [3050, 600]],
+    "top": 3050,
+    "spare_all_round": 50
+  },
+  "wagon": { "deck_height": 1050, "deck_width": 2300, "deck_length": 4400, "middle_of_the_post_from_front_end": 1000, "spare_at_the_ends": 50 },
+  "platform": { "height": 1100, "edge": 1350, "crate_stands_at": 2600 }
+}

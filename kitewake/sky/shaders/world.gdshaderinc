@@ -3,6 +3,8 @@ global uniform vec3 sun_dir;
 global uniform vec4 haze_col : source_color;
 global uniform vec4 haze_sun : source_color;
 global uniform vec4 haze_k; // start m, density per m, low haze height m, maximum
+global uniform vec2 shape_k; // inside cloud: how much thinner the haze is for land, and how far inside (0 to 1)
+global uniform vec4 kite_at; // the player's kite: x, y, z, and the angle of its wing; far below everything when there is none
 global uniform float cloud_y;
 global uniform float kw_time; // seconds of game time, set by the game, never by the clock
 global uniform vec4 cloud_lit : source_color;
@@ -21,11 +23,39 @@ vec4 kw_haze(vec3 wp, vec3 cam) {
 	float s = pow(max(dot(v, sun_dir), 0.0), 5.0);
 	return vec4(mix(haze_col.rgb, haze_sun.rgb, s), min(a, haze_k.w));
 }
+// Haze for land and what stands on it. Inside cloud its colours go as fast as everything else, but it stays a
+// dark shape for longer, so that a pilot sees the rock in time to slip away from it.
+vec4 kw_land(vec3 wp, vec3 cam) {
+	vec4 h = kw_haze(wp, cam);
+	if (shape_k.y <= 0.0) return h;
+	float L = max(length(wp - cam) - haze_k.x, 0.0);
+	float gone = min(1.0 - exp(-L * haze_k.y * shape_k.x), haze_k.w);
+	float dark = h.a * shape_k.y;
+	float a = 1.0 - (1.0 - mix(h.a, dark, shape_k.y)) * (1.0 - mix(h.a, gone, shape_k.y));
+	vec3 shape = h.rgb * vec3(0.42, 0.46, 0.55);
+	return vec4(mix(h.rgb, (shape * dark * (1.0 - gone) + h.rgb * gone) / max(a, 0.001), shape_k.y), a);
+}
 float kw_tri(vec3 p, vec3 n, float s) {
 	vec3 w = pow(abs(n), vec3(4.0));
 	w /= (w.x + w.y + w.z);
 	return texture(nz, p.zy * s).r * w.x + texture(nz, p.xz * s).r * w.y + texture(nz, p.xy * s).r * w.z;
 }
+
+// The kite's shadow, thrown straight ahead of it and never to a side, as if the sun stood behind the player. The
+// camera would not see a shadow straight below before the last three metres. It meets the kite at touch-down.
+const float KITE_LEAN = 3.0;
+float kw_under(vec3 wp, float up) {
+	float high = kite_at.y - wp.y;
+	if (high < -1.0 || high > 45.0) return 1.0;
+	vec2 d = wp.xz - kite_at.xz;
+	vec2 wing = vec2(d.x * cos(kite_at.w) + d.y * sin(kite_at.w), d.y * cos(kite_at.w) - d.x * sin(kite_at.w));
+	wing.y += KITE_LEAN * max(high - 1.0, 0.0);
+	if (dot(wing, wing) > 100.0) return 1.0;
+	float far = clamp(high / 45.0, 0.0, 1.0);
+	float off = length(wing / vec2(4.5, 1.5));
+	return 1.0 - 0.66 * (1.0 - sqrt(far)) * smoothstep(1.15 + far * 0.7, 0.75 - far * 0.65, off) * smoothstep(0.3, 0.7, up);
+}
+#define KW_LAND(h) { float kw_s = (1.0 - (h).a) * kw_under(wp, normalize(wn).y); ALBEDO *= kw_s; EMISSION = EMISSION * kw_s + (h).rgb * (h).a; }
 
 // Written out by hand (not FOG) so Compatibility and Forward+ give the same picture.
 #define KW_FINISH(h) { ALBEDO *= 1.0 - (h).a; EMISSION = EMISSION * (1.0 - (h).a) + (h).rgb * (h).a; }

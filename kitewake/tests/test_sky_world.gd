@@ -27,7 +27,7 @@ func test_finished_islands_are_up_to_date(t: Check) -> void:
 		var path := IslandMaker.file(id, places[where])
 		t.ok(ResourceLoader.exists(path), "%s exists" % path)
 		if ResourceLoader.exists(path):
-			t.equal((load(path) as BakedIsland).key, IslandMaker.key(id, places[where]), "%s is made from today's map and style. If not: node kitewake/sky/make/bake.mjs" % where)
+			t.ok(IslandMaker.is_fresh(load(path) as BakedIsland, id, places[where]), "%s is made from today's map, style and things. If not: node kitewake/sky/make/bake.mjs" % where)
 
 
 func test_every_built_thing_has_a_name_and_a_stand_in(t: Check) -> void:
@@ -118,6 +118,39 @@ func test_air_can_come_and_go(t: Check) -> void:
 	Game.to_harbour()
 
 
+func test_the_wall_of_a_clear_room(t: Check) -> void:
+	var half := Vector3(90.0, 50.0, 90.0)
+	t.near(WorldSky._way_out(Vector3.ZERO, half, Vector3.ZERO, Vector3.RIGHT), 90.0, 0.01, "from the middle to the side")
+	t.near(WorldSky._way_out(Vector3.ZERO, half, Vector3.ZERO, Vector3.UP), 50.0, 0.01, "and upwards")
+	t.near(WorldSky._way_out(Vector3.ZERO, half, Vector3(60.0, 0.0, 0.0), Vector3.RIGHT), 30.0, 0.01, "close to the wall")
+	t.near(WorldSky._way_out(Vector3.ZERO, half, Vector3(60.0, 0.0, 0.0), Vector3.LEFT), 150.0, 0.01, "right across")
+	t.equal(WorldSky._way_out(Vector3.ZERO, half, Vector3(91.0, 0.0, 0.0), Vector3.LEFT), 0.0, "outside")
+
+
+## The sun moves by the flight's seconds, also without a window, and the same way every time.
+func test_the_hour_moves_with_the_flight(t: Check) -> void:
+	Game.load_progress("")
+	var seen: Array[Vector3] = []
+	for run in 2:
+		Game.start_flight("the_letter", 1)
+		var sky := Game.world.sky as WorldSky
+		sky.show_hour(8.0)
+		var suns := sky.find_children("*", "DirectionalLight3D", true, false)
+		t.ok(not suns.is_empty(), "there is a sun without a window")
+		var before: Vector3 = suns[0].global_basis.z.normalized()
+		t.ok(before.y > 0.2, "it stands in the sky at 8: %s" % before)
+		await t.ticks(30)
+		sky.show_hour(23.0)
+		t.ok(suns[0].global_basis.z.normalized().is_equal_approx(before), "it does not jump")
+		await t.ticks(600)
+		t.near(sky.hour_now(), 3.5, 0.1, "after 10 s half way, over midnight")
+		seen.append(suns[0].global_basis.z)
+		await t.ticks(660)
+		t.near(sky.hour_now(), 23.0, 0.001, "after 20 s there")
+	t.equal(seen[0], seen[1], "the same direction in a replay")
+	Game.to_harbour()
+
+
 ## Where the map has an island there is something to hit, and a deck is a deck exactly where the map says.
 func test_land_is_solid(t: Check) -> void:
 	Game.load_progress("")
@@ -173,6 +206,64 @@ func test_named_ways_are_free(t: Check) -> void:
 		Game.to_harbour()
 
 
+## A kite 20 m wide can come in to every deck, and leave it again straight on.
+func test_decks_have_a_free_way_in_and_out(t: Check) -> void:
+	var flights := _flights()
+	for called: String in flights:
+		Game.load_progress("")
+		Game.start_flight(called, 1)
+		await t.ticks(2)
+		var space := Game.world.get_world_3d().direct_space_state
+		var ball := SphereShape3D.new()
+		ball.radius = 10.0
+		var ask := PhysicsShapeQueryParameters3D.new()
+		ask.shape = ball
+		ask.collision_mask = 1
+		var map := LaneMap.new(flights[called])
+		for id: String in map.decks():
+			var deck := map.deck(id)
+			for i in 34:
+				var away := (i - 12) * 10.0 # 120 m on, 210 m before
+				var out := maxf(absf(away) - deck["length"] * 0.5, 0.0)
+				ask.transform = Transform3D(Basis.IDENTITY, deck["at"] - deck["way"] * away + Vector3.UP * (12.0 + out * 0.12))
+				# Rock further than 125 m before a deck is levels' own choice: a way in may bend.
+				var met := space.intersect_shape(ask, 4).filter(func(hit: Dictionary) -> bool: return away < 125.0 or hit["collider"].name != "Rock")
+				t.equal(met.size(), 0, "%s: free way to %s, %d m before it: %s" % [called, id, away, met])
+		Game.to_harbour()
+
+
+## Steam means that somebody is home. It must never be taken for lift.
+func test_steam_and_wheels_tell_the_truth(t: Check) -> void:
+	var flights := _flights()
+	for called: String in flights:
+		Game.load_progress("")
+		Game.start_flight(called, 1)
+		var map := LaneMap.new(flights[called])
+		var warm := map.air().filter(func(air: Dictionary) -> bool: return air["kind"] == "warm")
+		for island: Node in Game.world.sky.find_children("*", "SkyIsland", true, false) + Game.world.sky.get_children():
+			if not island is SkyIsland:
+				continue
+			for vent: Array in (island as SkyIsland).vents(warm):
+				var at: Vector3 = (island as SkyIsland).position + vent[0]
+				for air: Dictionary in warm:
+					for far: float in [0.0, 12.0, 24.0, 36.0]: # as far as the wind takes a puff
+						t.ok(Vector2(at.x + far - air["at"][0], at.z + far * 0.25 - air["at"][1]).length() > LaneMap.warm_radius(air) + 8.0, "%s: no steam near %s, found at %s" % [called, air["id"], at])
+			if island.name == "sunday":
+				t.equal((island as SkyIsland).baked.vents.size(), 0, "nobody is home on Sunday")
+			if island.name == "doorstep":
+				t.ok((island as SkyIsland).vents(warm).size() > 5, "somebody is home on Doorstep")
+		Game.to_harbour()
+	var turns := func(called: String, alive: bool, steam: float) -> float:
+		var shown := SkyPieces.show(called, [Transform3D.IDENTITY], {}, alive, steam)
+		var spin: float = shown[0].material_override.get_shader_parameter("spin")
+		shown[0].free()
+		return spin
+	t.ok(turns.call("wheel", true, 1.0) != 0.0, "a harbour's wheel turns")
+	t.equal(turns.call("wheel", true, 0.0), 0.0, "not when the springs are cold")
+	t.equal(turns.call("wheel", false, 1.0), 0.0, "not on a left island")
+	t.ok(turns.call("clock_hand", false, 0.0) != 0.0, "Fergus winds his clock all the same")
+
+
 func test_a_flight_starts_quickly(t: Check) -> void:
 	Game.load_progress("")
 	Game.start_flight("the_letter", 1)
@@ -204,7 +295,7 @@ func test_triangles(t: Check) -> void:
 		t.ok(sum > 100_000 and sum < 1_600_000, "everything of flight 1 at once: %d triangles" % sum)
 	else:
 		var view := Game.get_viewport().get_viewport_rid()
-		for place: Array in [["start", 0, 285, 2380, 0], ["arch", 0, 110, 1700, 0], ["bowl", 80, 150, 1170, -60], ["deck", 45, 200, 250, -10]]:
+		for place: Array in [["start", 0, 285, 2380, 0], ["dive", 6, 200, 1700, 0], ["arch", 0, 110, 1700, 0], ["bowl", 80, 150, 1170, -60], ["deck", 45, 200, 250, -10]]:
 			Game.world.put(Game.world.player, {"position": [place[1], place[2], place[3]], "yaw": place[4]})
 			await t.ticks(3)
 			await RenderingServer.frame_post_draw
@@ -212,8 +303,21 @@ func test_triangles(t: Check) -> void:
 			for kind: RenderingServer.ViewportRenderInfoType in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW]:
 				for what: RenderingServer.ViewportRenderInfo in [RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME]:
 					seen.append(RenderingServer.viewport_get_render_info(view, kind, what))
-			print("COUNT %s: %d draws, %d triangles; shadows %d draws, %d triangles" % [place[0], seen[0], seen[1], seen[2], seen[3]])
+			print("COUNT %s: view %d draws, %d triangles; shadows %d triangles; whole frame with kites, mirror and words %d draws, %d triangles" % [place[0], seen[0], seen[1], seen[3],
+					RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 			t.ok(seen[1] > 0 and seen[1] < 800_000, "%s: %d triangles" % [place[0], seen[1]])
 			t.ok(seen[0] < 150, "%s: %d draws" % [place[0], seen[0]])
+		# What the shadow under the kite costs: the same picture with and without it, in turns.
+		var took: Array[float] = [0.0, 0.0]
+		Game.world.put(Game.world.player, {"position": [0, 156, 20], "yaw": 0})
+		Game.world.sky.set_process(false)
+		for i in 24:
+			SkyLight.tell(&"kite_at", Vector4(0.0, 156.0, 20.0, 0.0) if i % 2 == 0 else SkyLight.NO_KITE)
+			await RenderingServer.frame_post_draw
+			var from := Time.get_ticks_usec()
+			await RenderingServer.frame_post_draw
+			took[i % 2] += (Time.get_ticks_usec() - from) / 12000.0
+		print("COUNT a frame with the kite's shadow %.1f ms, without %.1f ms" % [took[0], took[1]])
+		Game.world.sky.set_process(true)
 	WorldSky.always_visible = seen_before
 	Game.to_harbour()
