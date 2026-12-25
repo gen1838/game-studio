@@ -131,6 +131,11 @@ func _leave(delta: float) -> Vector3:
 	return _pitched(wish, clampf(_pitch_of(wish), -15.0, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0))
 
 
+## Whoever circles shows him his tail only for a moment. Going for it cost him 18 s, and 71 s went by without a whistle.
+func _flies_on() -> bool:
+	return _your_way.length() > 0.6
+
+
 func _on_bell_rung(kite: Node3D, at: Vector3) -> void:
 	super(kite, at)
 	if _kite == null or state != HIDE or kite != target or at.distance_to(bell_at) > Rules.num("later.bell_reach"):

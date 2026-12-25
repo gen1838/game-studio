@@ -20,6 +20,8 @@ const CHASE := &"chase"
 const WARM := &"warm"
 ## As CHASE, but climbs first and comes down on him. For Vesna, whom nobody catches on the level.
 const FROM_ABOVE := &"from_above"
+## Holds "up" from the first second to the last, turns towards him and shoots. No plan at all, and it must not win.
+const HOLDS_UP := &"holds_up"
 ## m/s. A dive ends here: who dives longer cannot be passed, and gets no opening.
 const FAST_ENOUGH := 42.0
 
@@ -184,6 +186,10 @@ class Person:
 			wish = Rival._pitched(wish, 3.0)
 		var turn := Vector2(ahead.x, ahead.z).angle_to(Vector2(wish.x, wish.z))
 		asked.steer = Vector2(turn * maxf(cos(model.pitch), 0.3), asin(clampf(wish.y, -1.0, 1.0)) - model.pitch) * gain / model.turn_rate(model.speed)
+		if plan == HOLDS_UP:
+			var to_him := Vector2(ahead.x, ahead.z).angle_to(Vector2(shaken.x, shaken.z))
+			asked.steer = Vector2(clampf(to_him * float(skill["gain"]) / model.turn_rate(model.speed), -1.0, 1.0), 1.0)
+			chases = true
 		asked.fire = chases and not model.stalled and in_view and distance < 220.0 and rad_to_deg(ahead.angle_to(target)) < skill["cone"]
 		return asked
 
@@ -205,6 +211,9 @@ var quiet := 0.0
 var sank := false
 var states: Dictionary = {}
 var trouble: Array[String] = []
+## Seconds of each opening, whole ones only.
+var openings: Array[float] = []
+var _open_for := 0.0
 
 var _bolts: Array[Dictionary] = []
 var _damage := Rules.num("player_arms.bolt_damage")
@@ -258,6 +267,11 @@ func tick() -> void:
 		if rival.state != Rival.VOLLEY and rival.state != Rival.PASS:
 			trouble.append("a bolt left in %s" % rival.state)
 	_fly_bolts()
+	if rival.open:
+		_open_for += DT
+	elif _open_for > 0.0:
+		openings.append(_open_for)
+		_open_for = 0.0
 	time += DT
 	quiet = maxf(quiet, time - (attacks[-1] if not attacks.is_empty() else 0.0))
 	if you.position.y < -Rules.num("later.cloud_sea_lost_depth"):

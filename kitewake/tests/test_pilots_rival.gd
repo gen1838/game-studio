@@ -12,7 +12,7 @@ func test_table(t: Check) -> void:
 	var only := OS.get_environment("KITEWAKE_DUELS_ONLY")
 	var start := Time.get_ticks_msec()
 	print("     %d fights each, 240 s at most. lost, dealt: hull per attack" % fights)
-	var plans := [[Duel.WAIT, false], [Duel.WAIT, true], [Duel.CLIMB, true], [Duel.CHASE, true]]
+	var plans := [[Duel.WAIT, false], [Duel.WAIT, true], [Duel.CLIMB, true], [Duel.CHASE, true], [Duel.HOLDS_UP, false], [Duel.HOLDS_UP, true]]
 	var before := Air.source
 	var sky: Node = null
 	if OS.get_environment("KITEWAKE_DUELS_PILOT") == "waits_above":
@@ -42,6 +42,7 @@ func _row(t: Check, line: String, who: String, plan: StringName, slips: bool, fi
 	var quiet: Array[float] = []
 	var stalls := 0
 	var his_stalls := 0
+	var openings: Array[float] = []
 	var spent: Dictionary[StringName, float] = {}
 	var first := INF
 	var warned: Array[float] = []
@@ -75,6 +76,7 @@ func _row(t: Check, line: String, who: String, plan: StringName, slips: bool, fi
 		quiet.append(duel.quiet)
 		stalls += duel.you.stalls
 		his_stalls += duel.him.stalls
+		openings.append_array(duel.openings)
 		for state: StringName in duel.states:
 			spent[state] = spent.get(state, 0.0) + duel.states[state] / fights
 		first = minf(first, duel.first_hit)
@@ -88,7 +90,54 @@ func _row(t: Check, line: String, who: String, plan: StringName, slips: bool, fi
 	t.ok(first > 1.0, "%s: a bolt hit %.2f s after the pennant" % [line, first])
 	if not OS.get_environment("KITEWAKE_DUELS_STATES").is_empty():
 		print("     he stalled %.1f, %s" % [float(his_stalls) / fights, ", ".join(spent.keys().map(func(state: StringName) -> String: return "%s %.0f s" % [state, spent[state]]))])
-	return "won %3d%% fell %3d%% median %3.0f s | attacks %.1f head-on %.1f first at %.0f s gap %.0f | lost %3.0f dealt %3.0f | first hit %.2f s | stalls %.1f, sank %d%% | quiet %.0f s at most" % [100 * won / fights, 100 * fell / fights, _middle(times), float(lost.size()) / fights, float(head_on) / fights, _middle(warned), _middle(gaps), _mean(lost), _mean(dealt), first, float(stalls) / fights, 100 * sank / fights, quiet.max()]
+	return "won %3d%% fell %3d%% median %3.0f s | attacks %.1f head-on %.1f first at %.0f s gap %.0f | lost %3.0f dealt %3.0f | first hit %.2f s | stalls %.1f his %.2f, sank %d%% | open %.1f s | quiet %.0f s at most" % [100 * won / fights, 100 * fell / fights, _middle(times), float(lost.size()) / fights, float(head_on) / fights, _middle(warned), _middle(gaps), _mean(lost), _mean(dealt), first, float(stalls) / fights, float(his_stalls) / fights, 100 * sank / fights, _middle(openings), quiet.max()]
+
+
+## What a volley costs whoever flies on evenly: slow must not be safer than fast.
+func test_slow_is_dangerous(t: Check) -> void:
+	var lost := {}
+	for speed: float in [20.0, 34.0]:
+		var hull := 0.0
+		var attacks := 0
+		for k in 8:
+			var duel := Duel.new("beginner", Duel.WAIT, false, k + 1)
+			var you := Even.new()
+			you.speed = speed
+			duel.you.pilot = you
+			duel.you.put(Vector3(0.0, 300.0, 0.0), k * 0.8, speed)
+			while duel.time < 90.0:
+				duel.you.hull = 1000.0
+				duel.tick()
+			attacks += duel.attacks.size()
+			for one: float in duel.lost:
+				hull += one
+			duel.done()
+		lost[speed] = hull / maxf(attacks, 1.0)
+		print("NOTE at %.0f m/s a volley costs %.1f hull, %d attacks" % [speed, lost[speed], attacks])
+	t.ok(lost[20.0] >= lost[34.0] * 0.95, "at 20 m/s %.1f, at 34 %.1f" % [lost[20.0], lost[34.0]])
+
+
+## Open, he stays within reach of somebody who has only flown level. Closed, he climbs away steeply.
+func test_level_players_can_hit_him(t: Check) -> void:
+	var dealt := 0.0
+	var won := 0
+	for i in 6:
+		var duel := Duel.new("beginner", Duel.WAIT, true, i + 1)
+		duel.fight()
+		won += int(duel.won())
+		for one: float in duel.dealt:
+			dealt += one / duel.dealt.size() / 6.0
+		duel.done()
+	t.ok(won >= 5 and dealt > 25.0, "a beginner who flies level and slips wins %d of 6, %.0f hull in each opening" % [won, dealt])
+
+
+## Straight on at one speed, held with wings and nose.
+class Even:
+	extends RefCounted
+	var speed := 34.0
+
+	func think(kite: Node3D, _delta: float) -> KiteInput:
+		return Steering.ask(kite, Vector3(0.0, clampf(float(kite.get(&"speed")) - speed, -6.0, 10.0), 0.0))
 
 
 func test_first_volley_is_wide(t: Check) -> void:

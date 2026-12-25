@@ -10,8 +10,8 @@ extends Node
 ##   turn, so there is no hidden second delay, and rivals feel the same kite.
 ## - Mouse: it moves two things that stay where you leave them: how far you lean, and where the nose
 ##   points. You can circle in warm air with a still hand, and nothing runs away: the lean ends at a full
-##   turn, the wanted nose never gets far ahead of the real one, so moving back works at once, and a small
-##   lean or a nearly level nose straightens by itself when the mouse rests.
+##   turn, the wanted nose never gets far ahead of the real one nor above what the speed carries, so moving
+##   back works at once, and a small lean or a nearly level nose straightens by itself when the mouse rests.
 ## - Stick or keys released: the nose drifts back to level with a third of the stick, slowly enough to
 ##   hold a dive on purpose. The kite pays for that turn like any other.
 ##
@@ -248,14 +248,14 @@ static func _past(value: float, zone: float) -> float:
 
 
 func _steer_by_mouse(moved: Vector2, model: FlightModel, delta: float) -> Vector2:
-	if model.daze_left > 0.0 or model.stalled:
+	if model.daze_left > 0.0:
 		_thrown = true
 	if _thrown:
 		# Thrown about: whatever the mouse asked before is over. Straight on and level out, until the nose
 		# is near level or the hand asks for something new.
 		lean = move_toward(lean, 0.0, delta / 0.2)
 		var asks := moved.length() > 2.0
-		if not model.stalled and (asks or absf(model.pitch) < 0.1):
+		if asks or absf(model.pitch) < 0.1:
 			_thrown = false
 			aim_pitch = model.pitch if asks else 0.0
 	_mouse_rest = 0.0 if moved != Vector2.ZERO else _mouse_rest + delta
@@ -263,7 +263,9 @@ func _steer_by_mouse(moved: Vector2, model: FlightModel, delta: float) -> Vector
 	var lead := deg_to_rad(Feel.num("pilot.mouse_lead"))
 	var limit := deg_to_rad(Feel.num("handling.pitch_limit"))
 	aim_pitch -= deg_to_rad(moved.y * Feel.num("pilot.mouse_nose"))
-	aim_pitch = 0.0 if _thrown else clampf(clampf(aim_pitch, model.pitch - lead, model.pitch + lead), -limit, limit)
+	# Nor above what the speed carries: else the hand would go on asking for a climb that is long over.
+	var top := clampf(model.climb_limit(model.speed) + deg_to_rad(Feel.num("pilot.mouse_over")), 0.0, limit)
+	aim_pitch = 0.0 if _thrown else clampf(clampf(aim_pitch, model.pitch - lead, model.pitch + lead), -limit, top)
 	if _mouse_rest > Feel.num("pilot.mouse_rest"):
 		if absf(lean) < Feel.num("pilot.mouse_centre"):
 			lean = move_toward(lean, 0.0, delta * 0.5)

@@ -5,8 +5,7 @@
     "pitch_limit": { "value": 70, "unit": "degrees up or down", "try": [55, 80], "reason": "No loops, so up is always up. A full dive still falls at 0.94 of its speed" },
     "pitch_limit_soft": { "value": 12, "unit": "degrees before the limit", "try": [5, 20], "reason": "The nose slows down before the limit instead of hitting a wall" },
     "bank_limit": { "value": 62, "unit": "degrees at full turn", "try": [45, 75], "reason": "Shows how hard you turn. Turning and bank are one value, so the picture never lies" },
-    "stall_nose": { "value": 60, "unit": "degrees below level", "try": [45, 70], "reason": "Where a stalled nose falls to. Aims at the design's cheap stall: about 0.9 s and 8 m from level flight" },
-    "stall_drop_rate": { "value": 85, "unit": "degrees/s", "try": [60, 140], "reason": "As above" },
+    "climb_soft": { "value": 8, "unit": "degrees before flight.steepest_nose", "try": [4, 15], "reason": "The nose slows down before the line instead of hitting a wall" },
     "float_speed": { "value": 16, "unit": "m/s", "try": [15, 18], "reason": "Spread wings brake fully down to landing speed, then ever less, and stop braking here. Otherwise full spread takes 22 to 14 m/s and stalls in 0.8 s, and nobody can land" },
     "landing_sink_max": { "value": 12, "unit": "m/s downwards", "try": [8, 16], "reason": "Falling faster than this onto a deck is a bounce" },
     "deck_reach": { "value": 15, "unit": "m ahead", "try": [8, 25], "reason": "At landing speed: from here the air lifts a kite over the edge of a deck that it would hit up to land.forgive_height too low. Simulated keyboard beginners lost a quarter of their hull there" },
@@ -28,7 +27,7 @@
   },
   "wake": {
     "from_flight": { "value": 7, "unit": "flight number", "try": [7, 7], "reason": "later.wake_*: \"from flight 7\". A flight's file may say \"wake\": true or false instead" },
-    "height": { "value": 6, "unit": "m above or below the leader's path", "try": [4, 10], "reason": "A kite is about 8 m wide. Lower, and nobody finds it" },
+    "height": { "value": 6, "unit": "m above or below the leader's path", "try": [4, 10], "reason": "The way through must be easy to meet. Lower, and nobody finds it" },
     "start": { "value": 4, "unit": "m behind the leader", "try": [2, 8], "reason": "Two kites side by side must not lift each other for ever" },
     "soft": { "value": 2, "unit": "m outside every edge until the lift is gone", "try": [1, 4], "reason": "Leaving it is felt and not a step. Inside the edges the lift is whole, so 45 m still holds with a reach of 50" },
     "path_seconds": { "value": 12, "unit": "s", "try": [8, 15], "reason": "Twelve followers 15 m apart are 180 m: 7 s at 26 m/s" }
@@ -58,6 +57,7 @@
     "mouse_lean": { "value": 260, "unit": "counts to a full turn", "try": [150, 450], "reason": "Under 1 cm of desk with an 800 dpi mouse" },
     "mouse_nose": { "value": 0.13, "unit": "degrees of nose per count", "try": [0.07, 0.25], "reason": "Level to a 45 degree dive in 350 counts" },
     "mouse_lead": { "value": 30, "unit": "degrees the wanted nose may run ahead", "try": [15, 45], "reason": "The mouse cannot wind up a turn that the kite must then pay back" },
+    "mouse_over": { "value": 2, "unit": "degrees the wanted nose may stand above the steepest one", "try": [0, 5], "reason": "Hand and kite agree: 20 counts down are felt at once" },
     "mouse_gain": { "value": 18, "unit": "degrees of nose error for full stick", "try": [10, 30], "reason": "Lower is snappier and swings past" },
     "mouse_centre": { "value": 0.16, "unit": "lean, of 1", "try": [0, 0.3], "reason": "A smaller lean than this straightens by itself once the mouse rests" },
     "mouse_rest": { "value": 0.15, "unit": "s without movement", "try": [0.05, 0.4], "reason": "As above" },

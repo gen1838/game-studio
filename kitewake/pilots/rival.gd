@@ -623,7 +623,7 @@ func _front() -> Vector3:
 		var coming := maxf(-_your_velocity.dot(_to / _distance), 0.0) * PI / _model.turn_rate(_speed)
 		if _distance > maxf(number(&"front_draw_off"), number(&"front_distance_max") + coming * number(&"front_turn")):
 			_drawing_off = false
-		elif _distance > number(&"attack_distance_max") and _off_tail < number(&"attack_side"):
+		elif _distance > number(&"attack_distance_max") and _off_tail < number(&"attack_side") and _flies_on():
 			if not _impatient():
 				_go(GET_BEHIND, "you no longer turn at him")
 			elif _flying_away() > 0.8:
@@ -639,6 +639,11 @@ func _front() -> Vector3:
 			and _pointed_at(wish) and _may_attack():
 		_raise_pennant(_off_nose < 90.0)
 	return wish
+
+
+## Is his place behind you worth going back to?
+func _flies_on() -> bool:
+	return true
 
 
 ## The shortest way for warning, volley and passing. front_distance_min is for two kites racing at each other;
@@ -710,7 +715,8 @@ func _leave(delta: float) -> Vector3:
 	if head_on and open:
 		_spread = 1.0 if _speed > number(&"front_open_speed") else 0.0
 		return _pitched(_ahead, 0.0)
-	return _pitched(_ahead, number(&"climb_out_angle"))
+	# While he is open he stays within reach of a nose that speed holds down.
+	return _pitched(_ahead, number(&"open_climb" if open else &"climb_out_angle"))
 
 
 func _dazzled() -> Vector3:

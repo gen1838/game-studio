@@ -6,6 +6,9 @@ extends RefCounted
 ## Height is the only money: along its path the kite feels the wind's steady pull, drag, gravity,
 ## the price of turning and the brake of spread wings. Nothing else adds speed.
 ##
+## The nose can rise only as far as the speed carries it (`climb_limit`): whoever holds "up" shoots up, eases off
+## and ends in the best steady climb. Nobody is ever thrown down, and the stick always steers.
+##
 ## Order inside a tick: timers, slip, steering, stall, turn, speed, move.
 
 const STALLED := &"stalled"
@@ -21,6 +24,7 @@ var velocity := Vector3.ZERO
 var basis := Basis.IDENTITY
 ## Speed through the air in m/s.
 var speed := 0.0
+## Too slow to slip. For looks and sound; steering works as always.
 var stalled := false
 var landed := false
 
@@ -36,6 +40,8 @@ var spread := 0.0
 var yaw_rate := 0.0
 ## m/s upwards from somebody's wake, part of the air of this tick. Kite says it; the hands-off nose uses it.
 var wake := 0.0
+## m/s that the air of the last tick rose, or sank below 0. For the display and for sound.
+var lift := 0.0
 
 ## Seconds.
 var slip_left := 0.0
@@ -50,6 +56,8 @@ var rest_time := 0.0
 var happened: Array[StringName] = []
 
 var _push := Vector3.ZERO
+## Metres of the whole slip under way.
+var _slip_way := Vector3.ZERO
 
 # Numbers, read once. A new model reads them again.
 var _pull := Rules.num("flight.steady_pull")
@@ -72,8 +80,10 @@ var _steer_weight := Feel.num("handling.steer_weight")
 var _pitch_limit := deg_to_rad(Feel.num("handling.pitch_limit"))
 var _pitch_soft := deg_to_rad(Feel.num("handling.pitch_limit_soft"))
 var _bank_limit := deg_to_rad(Feel.num("handling.bank_limit"))
-var _stall_nose := deg_to_rad(Feel.num("handling.stall_nose"))
-var _stall_drop := deg_to_rad(Feel.num("handling.stall_drop_rate"))
+var _climb_speeds := Rules.list("flight.steepest_nose_speeds")
+var _climb_noses := Rules.list("flight.steepest_nose")
+var _climb_ease := deg_to_rad(Rules.num("flight.nose_ease"))
+var _climb_soft := deg_to_rad(Feel.num("handling.climb_soft"))
 var _float_speed := Feel.num("handling.float_speed")
 var _landing_sink := Feel.num("handling.landing_sink_max")
 var _launch_speed := Feel.num("handling.launch_speed")
@@ -104,6 +114,21 @@ func turn_rate(at_speed: float) -> float:
 	return lerpf(_stall_rate, _best_rate, share)
 
 
+## The steepest nose that this speed carries, in radians: at 20 m/s the best steady climb, below 16 down.
+## It is flight.steepest_nose in the rules, with straight lines between.
+func climb_limit(at_speed: float) -> float:
+	for i in range(1, _climb_speeds.size()):
+		if at_speed < _climb_speeds[i]:
+			var share := clampf(inverse_lerp(_climb_speeds[i - 1], _climb_speeds[i], at_speed), 0.0, 1.0)
+			return deg_to_rad(lerpf(_climb_noses[i - 1], _climb_noses[i], share))
+	return deg_to_rad(_climb_noses[-1])
+
+
+## 0 to 1: how near the nose is to that line while the hand asks for more. For the display and for sound.
+func climb_strain() -> float:
+	return clampf(1.0 - (climb_limit(speed) - pitch) / _climb_soft, 0.0, 1.0) if steer.y > 0.1 and not landed else 0.0
+
+
 func slipping() -> bool:
 	return slip_left > 0.0
 
@@ -113,6 +138,7 @@ func step(input: KiteInput, air: Air, delta: float) -> void:
 	slip_wait = maxf(slip_wait - delta, 0.0)
 	daze_left = maxf(daze_left - delta, 0.0)
 	spread = input.spread
+	lift = air.lift
 	if landed:
 		_roll_out(input, delta)
 		return
@@ -208,9 +234,12 @@ func _start_slip(asked: Vector2) -> void:
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 	slip_asked = asked.normalized()
 	slip_direction = (right * slip_asked.x + right.cross(heading()) * slip_asked.y).normalized()
+	_slip_way = slip_direction * _slip_distance
+	# Up only as far as the speed above the stall pays for.
+	_slip_way.y = minf(_slip_way.y, maxf(speed * speed - _stall_speed * _stall_speed, 0.0) / (2.0 * _gravity * _slip_up_price))
 	slip_left = _slip_time
 	slip_wait = _slip_pause
-	speed = after_slip(speed, slip_direction.y * _slip_distance)
+	speed = after_slip(speed, _slip_way.y)
 	happened.append(SLIPPED)
 
 
@@ -230,7 +259,7 @@ func _slip_step(delta: float) -> Vector3:
 	if slip_left < 0.0001:
 		slip_left = 0.0
 	var after := slip_left / _slip_time
-	return slip_direction * _slip_distance * (before * before - after * after)
+	return _slip_way * (before * before - after * after)
 
 
 func _check_stall() -> void:
@@ -246,17 +275,16 @@ func _check_stall() -> void:
 func _turn(delta: float) -> Vector2:
 	# In a steep climb or dive a big turn on the compass is only a small turn of the path.
 	var narrow := maxf(cos(pitch), 0.3)
-	if stalled:
-		steer.y = 0.0
-		pitch = move_toward(pitch, -_stall_nose, _stall_drop * delta)
-		yaw_rate = -steer.x * _stall_rate / narrow
-		yaw = wrapf(yaw + yaw_rate * delta, -PI, PI)
-		return Vector2.ZERO
 	var rate := turn_rate(speed)
 	var used := steer
 	var room := _pitch_limit - pitch * signf(steer.y)
 	used.y *= clampf(room / _pitch_soft, 0.0, 1.0)
+	var most := climb_limit(_stall_speed if stalled else speed)
+	if used.y > 0.0:
+		used.y *= clampf((most - pitch) / _climb_soft, 0.0, 1.0)
 	pitch = clampf(pitch + used.y * rate * delta, -_pitch_limit, _pitch_limit)
+	if pitch > most:
+		pitch -= minf(_climb_ease, (pitch - most) * 6.0) * delta
 	yaw_rate = -used.x * rate / narrow
 	yaw = wrapf(yaw + yaw_rate * delta, -PI, PI)
 	return used

@@ -13,11 +13,37 @@ func test_dive(t: Check) -> void:
 	t.near(seconds, 3.2, 0.1, "seconds for it")
 
 
-func test_climb_stalls(t: Check) -> void:
-	var m := FlightModel.new(Vector3.ZERO, 0.0, deg_to_rad(45.0), 34.0)
-	var seconds := _fly(m, KiteInput.new(), 20.0, func() -> bool: return m.stalled)
-	t.near(m.position.y, 57.0, 1.0, "height of a 45 degree climb")
-	t.near(seconds, 3.4, 0.1, "seconds for it")
+## The owner: "when steering up, the game pushes you down hard." Up is never answered with a fall.
+func test_holding_up_climbs(t: Check) -> void:
+	for speed: float in [16.0, 22.0, 34.0, 50.0]:
+		var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, speed)
+		var lowest := 0.0
+		var highest := 0.0
+		var lost := 0.0
+		var quickest := 0.0
+		var stalls := 0
+		for i in 60 * 40:
+			var before := m.pitch
+			m.step(_ask(Vector2(0.0, 1.0)), _still, TICK)
+			lowest = minf(lowest, m.pitch)
+			quickest = maxf(quickest, (before - m.pitch) / TICK)
+			highest = maxf(highest, m.position.y)
+			lost = maxf(lost, highest - m.position.y)
+			stalls += int(m.stalled)
+		t.ok(stalls == 0 and lowest > -0.01, "from %.0f m/s: no stall, lowest nose %.0f" % [speed, rad_to_deg(lowest)])
+		t.ok(lost < 0.5, "from %.0f m/s: %.1f m lost on the way up" % [speed, lost])
+		t.ok(quickest <= deg_to_rad(Rules.num("flight.nose_ease")) + 0.001, "from %.0f m/s: the nose eases down with %.0f degrees/s at most" % [speed, rad_to_deg(quickest)])
+		t.near(m.velocity.y, 2.9, 0.1, "from %.0f m/s: ends in the best steady climb" % speed)
+
+
+## Out of a dive the kite still shoots up: most of the speed becomes height again.
+func test_a_dive_is_still_worth_a_jump(t: Check) -> void:
+	var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, 52.0)
+	var steepest := 0.0
+	var seconds := _fly(m, _ask(Vector2(0.0, 1.0)), 20.0, func() -> bool:
+		steepest = maxf(steepest, m.pitch)
+		return m.position.y >= 60.0)
+	t.ok(seconds < 4.0, "60 m up from 52 m/s in %.1f s" % seconds)
 
 
 func test_turning(t: Check) -> void:
@@ -26,8 +52,10 @@ func test_turning(t: Check) -> void:
 	t.near(52.0 / m.turn_rate(52.0), 65.0, 0.6, "radius at 52 m/s")
 	t.near(rad_to_deg(m.turn_rate(14.0)), 30.0, 0.01, "slowest turn")
 	var full := _ask(Vector2.RIGHT)
-	t.near(_fly(m, full, 20.0, func() -> bool: return m.stalled), 7.0, 0.3, "full turn from level stalls")
-	t.near(m.position.y, 0.0, 0.01, "a level turn stays level")
+	_fly(m, full, 3.0)
+	t.near(m.position.y, 0.0, 0.01, "a level turn stays level while the speed lasts")
+	_fly(m, full, 27.0)
+	t.ok(m.position.y < -60.0 and not m.stalled, "nobody circles hard for ever: after 30 s %.0f m lower, at %.1f m/s" % [-m.position.y, m.speed])
 	# The path itself, not only the formula: a circle at a speed held by hand.
 	m = FlightModel.new(Vector3.ZERO, 0.0, 0.0, 30.0)
 	var far := 0.0
@@ -70,20 +98,58 @@ func test_level_speed_holds(t: Check) -> void:
 	t.near(m.position.y, 0.0, 0.01, "height after a minute")
 
 
-func test_stall_and_recovery(t: Check) -> void:
-	var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, 14.0)
-	var seconds := _fly(m, KiteInput.new(), 20.0, func() -> bool: return m.happened.has(FlightModel.RECOVERED))
-	t.near(seconds, 0.9, 0.1, "seconds of a stall from level flight")
-	t.near(-m.position.y, 8.0, 1.0, "metres it costs")
-	# Holding the stick back must not trap anyone: it stalls again and again but always gets out.
-	m = FlightModel.new()
-	var longest := 0.0
-	var now := 0.0
+## Up in a turn costs height or speed, never the steering.
+func test_up_in_a_turn(t: Check) -> void:
+	for turn: float in [0.5, 1.0]:
+		var m := FlightModel.new()
+		var stalls := 0
+		var lowest := 0.0
+		for i in 60 * 60:
+			m.step(_ask(Vector2(turn, 1.0).limit_length(1.0) if turn < 1.0 else Vector2(1.0, 1.0)), _still, TICK)
+			stalls += int(m.stalled)
+			lowest = minf(lowest, m.pitch)
+		t.ok(stalls == 0 and rad_to_deg(lowest) > -20.0, "turn %.1f with up: stalled %d ticks, lowest nose %.0f, ends at %.1f m/s with %.1f m/s up" % [turn, stalls, rad_to_deg(lowest), m.speed, m.velocity.y])
+		t.ok(absf(m.yaw_rate) > 0.2, "and still turns by %.0f degrees/s" % rad_to_deg(absf(m.yaw_rate)))
+
+
+## With Fergus or a bell on the line: less pull, the same line.
+func test_a_heavy_kite_climbs(t: Check) -> void:
+	var m := FlightModel.new()
+	m._pull -= Rules.num("carry.heavy_pull_lost")
+	var stalls := 0
 	for i in 60 * 60:
 		m.step(_ask(Vector2(0.0, 1.0)), _still, TICK)
-		now = now + TICK if m.stalled else 0.0
-		longest = maxf(longest, now)
-	t.ok(longest < 3.0, "stick held back for a minute: longest stall %.1f s" % longest)
+		stalls += int(m.stalled)
+	t.equal(stalls, 0, "no stall with a load")
+	t.ok(m.velocity.y > 1.2, "climbs %.1f m/s at %.1f m/s" % [m.velocity.y, m.speed])
+
+
+## A slip up is paid with speed; what the speed cannot pay for is not gained.
+func test_a_slow_slip_up_gains_little(t: Check) -> void:
+	var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, 17.0)
+	var plain := FlightModel.new(Vector3.ZERO, 0.0, 0.0, 17.0)
+	m.step(_slip(Vector2.UP * -1.0), _still, TICK)
+	t.ok(m.happened.has(FlightModel.SLIPPED), "it slips")
+	t.near(m._slip_way.y, (17.0 * 17.0 - 14.0 * 14.0) / 19.62, 0.01, "metres up at 17 m/s")
+	t.ok(plain.after_slip(17.0, m._slip_way.y) <= 14.01, "and it takes all speed above the stall")
+
+
+## Only something that takes speed at once, like a slip when slow, stalls a kite. It is short, soft, and the stick
+## goes on steering.
+func test_a_stall_is_soft(t: Check) -> void:
+	for up: float in [0.0, 1.0]:
+		var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, 12.0)
+		var lowest := 0.0
+		var asked := _ask(Vector2(0.5, up))
+		m.step(asked, _still, TICK)
+		t.ok(m.stalled, "12 m/s is a stall")
+		var from := m.yaw
+		var seconds := _fly(m, asked, 20.0, func() -> bool:
+			lowest = minf(lowest, m.pitch)
+			return not m.stalled)
+		t.ok(seconds < 2.5, "over after %.1f s" % seconds)
+		t.ok(-m.position.y < 12.0, "costs %.0f m" % -m.position.y)
+		t.ok(absf(m.yaw - from) > 0.15, "and turns by %.0f degrees meanwhile" % rad_to_deg(absf(m.yaw - from)))
 
 
 func test_spread_wings(t: Check) -> void:

@@ -20,6 +20,7 @@
     "dive_time": { "value": 20, "unit": "s, then he breaks off", "reason": "With 15 he once gave up 1 m short, and 64 s went by without a pennant" },
     "judge_after": { "value": 0.8, "unit": "s after the last bolt, if you did not slip", "reason": "So long until the last bolt has passed" },
     "judge_after_slip": { "value": 0.05, "unit": "s", "reason": "With his aim fixed the volley is lost: tell the player at once" },
+    "open_climb": { "value": 12, "unit": "degrees, climbing away while open; closed again, climb_out_angle", "reason": "npc simulation, 20 fights: since the nose has a limit at each speed, at 20 a beginner who flies level and slips won 0 of 20, at 12 all 20. At 8 and 5 an expert needed one opening instead of two" },
     "pass_above": { "value": 14, "unit": "m above you", "reason": "npc simulation" },
     "pass_time": { "value": 7, "unit": "s, then he leaves without having passed", "reason": "npc simulation" },
     "front_turn": { "value": 0.7, "unit": "share of the way you come nearer while he turns", "reason": "Or he is still turning when he should warn. Once 63 s went by" },

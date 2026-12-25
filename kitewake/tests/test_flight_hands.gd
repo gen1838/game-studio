@@ -75,16 +75,52 @@ func test_mouse_does_not_run_away(t: Check) -> void:
 	pilot.free()
 
 
-func test_mouse_after_a_stall(t: Check) -> void:
+## The owner, with the mouse: "when steering up, the game pushes you down hard." Somebody who only asks for up is
+## never thrown down: mouse pushed on and on, mouse pushed once and left, keys, gamepad. In still and in sinking air.
+func test_only_up_never_falls(t: Check) -> void:
+	for device: String in ["mouse", "mouse, one push", "keys", "gamepad"]:
+		for speed: float in [22.0, 34.0, 50.0]:
+			for lift: float in [0.0, -6.0]:
+				var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, speed)
+				var air := Air.new()
+				air.lift = lift
+				var pilot := PlayerPilot.new()
+				pilot.device = PlayerPilot.KEYS if device == "keys" else PlayerPilot.STICK
+				var stalls := 0
+				var lowest := 0.0
+				var highest := 0.0
+				var lost := 0.0
+				for i in 60 * 30:
+					var hand := Vector2.ZERO
+					var moved := Vector2.ZERO
+					if device.begins_with("mouse"):
+						moved.y = -12.0 if device == "mouse" or i < 30 else 0.0
+					else:
+						hand.y = 1.0
+					var asked := KiteInput.new()
+					asked.steer = pilot.steer(hand, moved, m, TICK)
+					m.step(asked, air, TICK)
+					stalls += int(m.stalled)
+					lowest = minf(lowest, m.pitch)
+					# The kite's own climb, without what the air takes.
+					var own := m.position.y - lift * TICK * (i + 1)
+					highest = maxf(highest, own)
+					lost = maxf(lost, highest - own)
+				t.ok(stalls == 0 and lowest > -0.01 and lost < 0.5, "%s, from %.0f m/s, air %.0f: stalled %d ticks, lowest nose %.0f, lost %.0f m of its climb" % [device, speed, lift, stalls, rad_to_deg(lowest), lost])
+				t.ok(rad_to_deg(m.pitch) > 6.0, "%s: still climbing after 30 s, nose %.0f" % [device, rad_to_deg(m.pitch)])
+				pilot.free()
+
+
+## After a long push up the hand has not wound anything up: a small way back is felt at once.
+func test_mouse_and_nose_agree_after_a_climb(t: Check) -> void:
 	var m := FlightModel.new()
 	var pilot := PlayerPilot.new()
-	_fly(pilot, m, 0.5, Vector2(0.0, -30.0))
-	var stalls := 0
-	for i in 60 * 12:
-		_fly(pilot, m, TICK)
-		stalls += int(m.happened.has(FlightModel.STALLED))
-	t.equal(stalls, 1, "a nose left high stalls once, then flies level")
-	t.near(rad_to_deg(m.pitch), 0.0, 5.0, "nose at the end")
+	_fly(pilot, m, 10.0, Vector2(0.0, -30.0))
+	t.ok(rad_to_deg(pilot.aim_pitch - m.pitch) < 4.0, "wanted nose %.0f, nose %.0f" % [rad_to_deg(pilot.aim_pitch), rad_to_deg(m.pitch)])
+	var before := m.pitch
+	_fly(pilot, m, TICK, Vector2(0.0, 60.0))
+	_fly(pilot, m, 0.5)
+	t.ok(rad_to_deg(before - m.pitch) > 3.0, "60 counts back lower the nose by %.0f degrees in half a second" % rad_to_deg(before - m.pitch))
 	pilot.free()
 
 

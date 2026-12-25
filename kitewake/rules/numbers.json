@@ -15,9 +15,12 @@
     "best_turn_rate": { "value": 80, "unit": "degrees/s", "try": [65, 95], "from": "step 1", "reason": "At 30 m/s: radius 21 m, half circle 2.3 s" },
     "turn_rate_above_best": { "value": "80 x 30 / speed", "unit": "degrees/s", "try": "keep the shape", "from": "step 1", "reason": "At 52 m/s: 46 degrees/s, radius 65 m. Fast means wide" },
     "turn_rate_at_stall": { "value": 30, "unit": "degrees/s", "try": [20, 40], "from": "step 1", "reason": "Rises in a straight line to 80 at 30 m/s. Slow means helpless" },
-    "full_turn_cost": { "value": 4, "unit": "m/s lost each second, times stick squared", "try": [3, 6], "from": "step 1", "reason": "A full turn held from level flight stalls after 7 s, so nobody can circle for ever" },
-    "stall_speed": { "value": 14, "unit": "m/s", "try": [12, 17], "from": "step 1", "reason": "Earlier simulator. A 45 degree climb from level flight gets there in 3.4 s and 57 m" },
-    "stall_recovery_speed": { "value": 20, "unit": "m/s", "try": [18, 22], "from": "step 1", "reason": "Earlier simulator. The fall takes 0.9 s and 8 m by arithmetic, cheap on purpose. Raise it if stalls are ignored" },
+    "full_turn_cost": { "value": 4, "unit": "m/s lost each second, times stick squared", "try": [3, 6], "from": "step 1", "reason": "A full turn held from level flight sinks from about 6 s on, 3.3 m/s in the end, so nobody can circle for ever without warm air" },
+    "steepest_nose_speeds": { "value": [14, 16, 20, 34, 45], "unit": "m/s, with steepest_nose", "try": "keep 20 with 8.5", "from": "flight 1", "reason": "The owner steered up with the mouse and was thrown down. Now each speed has a steepest nose, for every pilot and every input device" },
+    "steepest_nose": { "value": [-20, 0, 8.5, 45, 70], "unit": "degrees above level at those speeds, straight lines between", "try": "8.5 at 20 m/s is the best steady climb", "from": "flight 1", "reason": "Up held from level flight: 42 m in 5 s, 53 in 8, 88 in 20, then 2.9 m/s for ever at 20 m/s; before, 15 stalls in 60 s (project/sims/kitewake-nose.mjs). Rivals climb at 20 degrees above 26 m/s, where 24 are allowed" },
+    "nose_ease": { "value": 35, "unit": "degrees/s at most, when the nose is above steepest_nose", "try": [25, 45], "from": "flight 1", "reason": "Holding up needs 14 to 25. The kite's own easing costs no speed" },
+    "stall_speed": { "value": 14, "unit": "m/s", "try": [12, 17], "from": "step 1", "reason": "Earlier simulator. Steering alone no longer gets there; a slip when slow does" },
+    "stall_recovery_speed": { "value": 17, "unit": "m/s", "try": [16, 19], "from": "step 1", "reason": "Was 20. A stall is a short sag to 20 degrees down that keeps the steering: 5 to 8 m lost (project/sims/kitewake-nose.mjs)" },
     "spread_brake": { "value": 10, "unit": "m/s lost each second", "try": [7, 14], "from": "step 1", "reason": "34 to 22 m/s in 1.3 s" },
     "landing_speed_max": { "value": 22, "unit": "m/s", "try": [20, 26], "from": "step 1", "reason": "Stops in 24 m" },
     "deck_length": { "value": 60, "unit": "m", "try": [45, 90], "from": "step 1", "reason": "Two and a half times the stopping distance" }
@@ -66,7 +69,7 @@
     "force_low": { "value": 0.7, "unit": "times damage, least", "try": [0.6, 1], "from": "step 2", "reason": "New rule: damage is multiplied by your speed / level_speed when you shoot, between force_low and force_high. Set both to 1 to switch it off" },
     "force_high": { "value": 1.5, "unit": "times damage, most", "try": [1.2, 2], "from": "step 2", "reason": "Reached at 51 m/s, a 100 m dive. Only for the player: rivals' numbers already include their speed. Show it: a fast bolt is longer and hits with a deeper sound" },
     "open_multiplier": { "value": 2.5, "unit": "times damage", "try": [2, 3.5], "from": "step 2", "reason": "In the npc simulation one slip, with the other changes, earns 1.6 to 2.5 times what flying straight on earns" },
-    "hit_radius_on_rival": { "value": 4.5, "unit": "m", "try": [3.5, 6], "from": "step 2", "reason": "Kinder than the drawn wings: near hits count for the player" }
+    "hit_radius_on_rival": { "value": 4.5, "unit": "m", "try": [3.5, 6], "from": "step 2", "reason": "Kinder than the drawn wings (half span 2.3 since kites are 4.6 m wide): near hits count for the player, and the drawn bolt ends on the cloth. Kept when kites became smaller, because all fights were measured with it. 3 would keep the old proportion" }
   },
   "dodge": {
     "slip_distance": { "value": 20, "unit": "m", "try": [15, 28], "from": "step 2", "reason": "Eight times the radius in which a bolt hits you" },
@@ -204,10 +207,10 @@
     "hook_speed_max": { "value": 30, "unit": "m/s", "try": [26, 34], "from": "flight 8", "reason": "Below level speed, so you must slow down on purpose" },
     "line_length": { "value": 12, "unit": "m below the kite", "try": [8, 20], "from": "flight 8", "reason": "Guess. Clear of the wings, short enough for a 60 m deck" },
     "light_pull_lost": { "value": 0.4, "unit": "m/s2 of steady_pull", "try": [0.2, 0.6], "from": "flight 8", "reason": "Level speed 31 m/s, best climb 2.2" },
-    "heavy_pull_lost": { "value": 0.8, "unit": "m/s2 of steady_pull", "try": [0.6, 1], "from": "flight 12", "reason": "Fergus, or a bell. Level speed 27 m/s, best climb 1.5 at 16 m/s, just above the stall. In weak warm air 5.5" },
+    "heavy_pull_lost": { "value": 0.8, "unit": "m/s2 of steady_pull", "try": [0.6, 1], "from": "flight 12", "reason": "Fergus, or a bell. Level speed 27 m/s. Holding up climbs 1.4 m/s at 18 (project/sims/kitewake-nose.mjs). In weak warm air 5.5" },
     "heavy_turn": { "value": 0.8, "unit": "times turn rate", "try": [0.7, 0.9], "from": "flight 12", "reason": "Turn wide" },
     "heavy_slip": { "value": 0, "unit": "yes or no", "try": [0, 1], "from": "flight 16", "reason": "No slipping under a heavy load, which is why Vesna guards you" },
-    "share_side": { "value": 25, "unit": "m between two kites under one bell", "try": [18, 35], "from": "flight 21", "reason": "Guess. Two wingspans of air" },
+    "share_side": { "value": 25, "unit": "m between two kites under one bell", "try": [18, 35], "from": "flight 21", "reason": "Guess, made when a kite was 6.8 m wide. Now 4.6: decide when flight 21 is built" },
     "share_slack": { "value": 8, "unit": "m too high, low, near or far", "try": [5, 12], "from": "flight 21", "reason": "Barnaby also moves towards you by half" },
     "share_strain": { "value": 4, "unit": "s outside the slack before the line slips", "try": [3, 6], "from": "flight 21", "reason": "The line creaks and turns red at half. Then restart at the last island" }
   },
