@@ -1,7 +1,7 @@
 """Measures what the ear cannot be asked here: levels, clicks, seams, notes, and whether the whistle and the bells stay audible.
 
     make.py check                 every file, the notes of the bells, the whistle against everything else
-    make.py check whistle         one part: files, tuning, whistle or call
+    make.py check whistle         one part: files, tuning, whistle, call or speed
     make.py check <folder>        a recording of the running game, made with listen/ (see there)"""
 import json
 import sys
@@ -52,7 +52,7 @@ def seam(x):
 def files():
     bad = []
     total = 0
-    loops = {f for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]} | {"wind_calm.ogg", "wind_level.ogg", "wind_fast.ogg", "flutter.ogg", "kite_rush.ogg", "harbour_air.ogg", "gears.ogg"}
+    loops = {f for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]} | {"wind_calm.ogg", "wind_level.ogg", "wind_fast.ogg", "flutter.ogg", "luff.ogg", "air_warm.ogg", "air_sinking.ogg", "kite_rush.ogg", "harbour_air.ogg", "gears.ogg"}
     loops |= {m["file"] for m in MIX["machines"]["islands"].values()}
     used = {f for c in MIX["cues"].values() for f in c["files"]} | loops
     print("file                         sec   LUFS   peak  seam jump/noise")
@@ -115,7 +115,7 @@ def whistle():
     volume = {"Music": .8, "Wind": .8, "Air": .8, "Kites": .8, "Voices": .8}
     plays = [(f, c["db"], c["bus"]) for n, c in MIX["cues"].items() if "whistle" not in n for f in c["files"]]
     plays += [(f, m["db"], "Music") for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]]
-    plays += [(f"wind_{k}.ogg", MIX["air"][k]["db"], "Air") for k in ("calm", "level", "fast")] + [("flutter.ogg", MIX["air"]["flutter"]["db"], "Kites"), ("kite_rush.ogg", MIX["air"]["rush"]["db"], "Kites")]
+    plays += [(f"wind_{k}.ogg", MIX["air"][k]["db"], "Air") for k in ("calm", "level", "fast")] + [(f, MIX["air"][k]["db"], b) for k, f, b in (("flutter", "flutter.ogg", "Kites"), ("luff", "luff.ogg", "Kites"), ("warm", "air_warm.ogg", "Air"), ("sinking", "air_sinking.ogg", "Air"))] + [ ("kite_rush.ogg", MIX["air"]["rush"]["db"], "Kites")]
     plays += [(m["file"], MIX["machines"]["db"], "Air") for m in MIX["machines"]["islands"].values()] + [("gears.ogg", MIX["machines"]["gears_db"], "Air")]
     plays += [(f"pilot_{k}.ogg", MIX["bells"]["db"], "Bells") for k in notes.PILOTS] + [("bell_great.ogg", MIX["bells"]["db"] + 2, "Bells")]
     for f, gain, bus in plays:
@@ -137,12 +137,12 @@ def whistle():
         f0 = [hz(notes.PILOTS[who][0]) * k for k in (1, 2, 3)]
         lb = bands(b[: secs(.4)], f0)
         far = []
-        for f, gain in [(m["file"], MIX["machines"]["db"]) for m in MIX["machines"]["islands"].values()] + [(f, MIX["cues"][c]["db"]) for c in ("steam", "steam_valve", "machine_stops") for f in MIX["cues"][c]["files"]]:
+        for f, gain in [(m["file"], MIX["machines"]["db"]) for m in MIX["machines"]["islands"].values()] + [(f, MIX["cues"][c]["db"]) for c in ("steam", "steam_valve", "machine_stops") for f in MIX["cues"][c]["files"]] + [(f"air_{k}.ogg", MIX["air"][k]["db"]) for k in ("warm", "sinking")]:
             x = read(FILES / f) * db(gain + MIX["ducks"]["bell"]["Air"]) * .8
             clear_by = min(np.max(lb - bands(x[i:i + secs(.4)], f0)) for i in range(0, len(x) - secs(.4), secs(.4)))
             far.append((clear_by, f))
         d, f = min(far)
-        print(f"  {who}'s bell from 400 m, with a machine 25 m away: at least {d:.1f} dB clear in one of its three lowest tones ({f})")
+        print(f"  {who}'s bell from 400 m, with a machine 25 m away or moving air: at least {d:.1f} dB clear in one of its three lowest tones ({f})")
         if d < 6:
             bad.append(f"{f}: covers {who}'s bell")
     return bad
@@ -172,6 +172,72 @@ def call():
         print(f"  {name:15} " + ", then ".join(f"{(b - a) / SR / slow:.2f} s at {f:.0f} Hz" for (a, b), f in zip(parts, tones)))
         if name == "got_him" and (len(parts) != 2 or tones[0] <= tones[1] or max(tones) > WHISTLE[0] * 0.85 or max(b - a for a, b in parts) > secs(0.15)):
             bad.append("got_him: not two short falling notes below the whistle")
+    return bad
+
+
+def flying(speed, lift=0.0, long=16):
+    """What one hears of speed and air, as sound.gd blends it: (all winds, both flutters, moving air)."""
+    air = MIX["air"]
+    loop = lambda f: np.resize(read(FILES / f), (secs(long), 2)) * .8
+    on = lambda points, at: np.interp(at, *zip(*points))
+    winds = sum(loop(f"wind_{k}.ogg") * db(air[k]["db"]) * np.sin(on(air[k]["speeds"], speed) * np.pi / 2) for k in ("calm", "level", "fast"))
+    cloth = sum(loop(f"{k}.ogg") * db(air[k]["db"]) * on(air[k]["speeds"], speed) for k in ("luff", "flutter"))
+    moving = loop("air_warm.ogg") * db(air["warm"]["db"]) * on(air["warm"]["lifts"], lift) + loop("air_sinking.ogg") * db(air["sinking"]["db"]) * on(air["sinking"]["lifts"], -lift)
+    return winds, cloth, moving
+
+
+def drift(x):
+    """Octaves a second by which the sound moves up (above 0) or down: how far must its spectrum be pushed to fit
+    the one 0.4 seconds later?"""
+    x = x.mean(1)
+    size, hop, fine = secs(0.2), secs(0.1), 24
+    at = 120 * 2 ** (np.arange(0, 3.5, 1 / fine)) * size / SR
+    s = np.array([np.interp(at, np.arange(size // 2 + 1), np.abs(np.fft.rfft(x[i:i + size] * np.hanning(size)))) for i in range(0, len(x) - size, hop)])
+    s = np.apply_along_axis(lambda v: np.convolve(v, np.hanning(9) / 4, "same"), 1, s)
+    s = s - s.mean(0)
+    fit = [np.mean(s[:-4, max(0, -k):len(at) - max(0, k)] * s[4:, max(0, k):len(at) - max(0, -k)]) for k in range(-fine, fine + 1)]
+    return (int(np.argmax(fit)) - fine) / fine / 0.4
+
+
+def speed():
+    """Can closed eyes tell fast, slow and very slow, and warm air from sinking air?"""
+    bad = []
+    lufs = {}
+    print("\nspeed   wind  cloth  LUFS")
+    for v in (14, 16, 20, 24, 28, 34, 45, 58):
+        winds, cloth, _ = flying(v)
+        lufs[v] = loudness(winds), loudness(cloth) if np.any(cloth) else -99.0
+        print(f"  {v:3}  {lufs[v][0]:6.1f} {lufs[v][1]:6.1f}")
+    order = [lufs[v][0] for v in (14, 20, 28, 34, 45, 58)]
+    if any(b - a < 1 for a, b in zip(order, order[1:])) or order[-1] - order[1] < 8:
+        bad.append("speed: the wind does not grow with it")
+    if not -8 < lufs[20][1] - lufs[20][0] < 3:
+        bad.append(f"speed: at 20 m/s the flutter should be light, and is {lufs[20][1] - lufs[20][0]:+.1f} dB against the wind")
+    if lufs[14][1] - lufs[20][1] < 6 or lufs[34][1] > -60:
+        bad.append("speed: near the lowest speed the flutter is not clear, or it does not stop")
+    # Flaps are short: their loudest tenths of a second against the open flying music and the wind together.
+    fly = MIX["music"]["fly"]
+    music = np.resize(read(FILES / fly["files"][0])[secs(30):], (secs(16), 2)) * db(fly["db"]) * .8
+    tenth, centres = secs(0.1), [250, 400, 630, 1000]
+    for v, need in ((20, 3), (16, 9)):
+        winds, cloth, _ = flying(v)
+        a, b = (np.array([bands(x[i:i + tenth], centres) for i in range(0, len(x) - tenth, tenth)]) for x in (cloth, winds + music))
+        clear = np.max(a - b, 1)
+        share = float(np.mean(clear > need))
+        print(f"  flutter at {v} m/s over wind and music: {np.quantile(clear, .9):.1f} dB clear in its louder flaps; {share:.0%} of the time over {need} dB")
+        if np.quantile(clear, .9) < need:
+            bad.append(f"flutter at {v} m/s: covered by the music")
+    for name, lift, way in (("warm air, 8 up", 8, 1), ("weak warm air, 4 up", 4, 1), ("sinking air, 6 down", -6, -1)):
+        for v in (20, 34):
+            winds, cloth, moving = flying(v, lift)
+            clear = float(np.max(bands(moving, [200, 280, 400, 560, 800]) - bands(winds + cloth, [200, 280, 400, 560, 800])))
+            print(f"  {name:20} at {v} m/s: {loudness(moving):6.1f} LUFS, {clear:5.1f} dB clear in its best band")
+            if clear < 3:
+                bad.append(f"{name} at {v} m/s: only {clear:.1f} dB clear")
+        d = drift(read(FILES / ("air_warm.ogg" if way > 0 else "air_sinking.ogg")))
+        print(f"  {'':20} drifts {d:+.2f} octaves a second")
+        if d * way < 0.1:
+            bad.append(f"{name}: does not move the right way")
     return bad
 
 
@@ -227,7 +293,7 @@ def picture(x, path, title=""):
 
 def main():
     what = sys.argv[2] if len(sys.argv) > 2 else ""
-    parts = {"files": files, "tuning": tuning, "whistle": whistle, "call": call}
+    parts = {"files": files, "tuning": tuning, "whistle": whistle, "call": call, "speed": speed}
     bad = []
     if what in parts:
         bad = parts[what]()

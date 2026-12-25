@@ -252,10 +252,10 @@ func _looped(file: String) -> AudioStream:
 
 
 func _make_loops() -> void:
-	for each: Array in [["calm", "wind_calm.ogg"], ["level", "wind_level.ogg"], ["fast", "wind_fast.ogg"], ["flutter", "flutter.ogg"], ["harbour", "harbour_air.ogg"], ["gears", "gears.ogg"]]:
+	for each: Array in [["calm", "wind_calm.ogg"], ["level", "wind_level.ogg"], ["fast", "wind_fast.ogg"], ["flutter", "flutter.ogg"], ["luff", "luff.ogg"], ["warm", "air_warm.ogg"], ["sinking", "air_sinking.ogg"], ["harbour", "harbour_air.ogg"], ["gears", "gears.ogg"]]:
 		var player := AudioStreamPlayer.new()
 		player.stream = _looped(each[1])
-		player.bus = &"Kites" if each[0] == "flutter" else &"Air"
+		player.bus = &"Kites" if each[0] in ["flutter", "luff"] else &"Air"
 		player.volume_db = SILENT
 		add_child(player)
 		_loops[each[0]] = player
@@ -803,14 +803,19 @@ func _blend_air(delta: float) -> void:
 	if flying:
 		var found: Variant = kite.get(&"speed")
 		speed = float(found) if found is float or found is int else 0.0
-	for kind: String in ["calm", "level", "fast", "flutter"]:
+	var aground := flying and _landed(kite)
+	for kind: String in ["calm", "level", "fast", "luff", "flutter"]:
 		var part := _on_line(air[kind]["speeds"], speed) if flying else 0.0
-		if kind == "flutter" and flying and _landed(kite):
-			part = 0.0
-		if kind != "flutter":
+		if kind in ["luff", "flutter"]:
+			part = 0.0 if aground else part
+		else:
 			_loops[kind].pitch_scale = 1.0 + (speed - 34.0) / 10.0 * float(air["pitch_per_10"])
 			part = sin(part * PI * 0.5)
 		_fade(_loops[kind], part, float(air[kind]["db"]), delta, 0.25)
+	# The air itself, not the climb: whoever climbs on his own speed hears only the wind grow thin.
+	var lift := Air.sample(kite.position).lift if flying and not aground else 0.0
+	_fade(_loops["warm"], _on_line(air["warm"]["lifts"], lift), float(air["warm"]["db"]), delta, 0.9)
+	_fade(_loops["sinking"], _on_line(air["sinking"]["lifts"], -lift), float(air["sinking"]["db"]), delta, 0.9)
 	_blend_machines(delta, flying)
 	_fade(_loops["harbour"], 1.0 if Game.phase == Game.HARBOUR else (0.5 if Game.phase == Game.TITLE else 0.0), float(air["harbour"]["db"]), delta, 1.5)
 

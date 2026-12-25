@@ -144,5 +144,26 @@ def steam():
     print(f"{loudness(y):.1f} LUFS, peak {peak(y):.1f} dB")
 
 
+def climb():
+    """Speed with closed eyes, at the levels of the game: first without music, then with it."""
+    air = MIX["air"]
+    path = ((0, 34), (3, 34), (8, 58), (11, 50), (17, 20), (27, 20), (31, 15), (33, 15), (37, 30), (57, 30), (60, 34), (63, 20), (73, 20), (76, 34))
+    lift = ((0, 0), (39, 0), (41, 8), (46, 8), (48, 0), (50, -6), (55, -6), (57, 0), (76, 0))
+    n = secs(76)
+    line = lambda points, at: np.interp(at, *zip(*points))
+    v, up = (line(points, tt(n)) for points in (path, lift))
+    loop = lambda f: np.resize(read(FILES / f), (n, 2)) * .8
+    y = sum(loop(f"wind_{k}.ogg") * (db(air[k]["db"]) * np.sin(line(air[k]["speeds"], v) * np.pi / 2))[:, None] for k in ("calm", "level", "fast"))
+    y += sum(loop(f"{k}.ogg") * (db(air[k]["db"]) * line(air[k]["speeds"], v))[:, None] for k in ("luff", "flutter"))
+    y += loop("air_warm.ogg") * (db(air["warm"]["db"]) * line(air["warm"]["lifts"], up))[:, None]
+    y += loop("air_sinking.ogg") * (db(air["sinking"]["db"]) * line(air["sinking"]["lifts"], -up))[:, None]
+    y += loop("music_fly.ogg") * (db(MIX["music"]["fly"]["db"]) * curve(n, [(0, 0), (58, 0), (60, 1), (76, 1)]))[:, None]
+    write("kitewake-climb.mp3", ends(y * db(6), 0.2, 1.0), 2, OUT)
+    print(f"{loudness(y):.1f} LUFS in the game; the file is 6 dB louder, peak {peak(y) + 6:.1f} dB")
+    for at, what in ((0, "Level flight, 34 m/s"), (3, "Dive to 58"), (11, "Climb: the wind thins out"), (17, "The slow climb, 20 m/s: a light flutter"), (27, "Slower, to 15: clear flutter"),
+                     (33, "Speed comes back, 30"), (39, "Warm air, it carries you"), (48, "Sinking air, it lets you down"), (58, "With music: 34, then the slow climb at 20")):
+        print(f"{at // 60}:{at % 60:02}  {what}")
+
+
 if __name__ == "__main__":
     main()

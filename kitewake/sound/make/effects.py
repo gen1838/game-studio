@@ -70,6 +70,44 @@ def flutter():
     return cloth(n, "flutter", 11) + hush(n, "flutterair", band(260, 2)) * 0.05
 
 
+def luff():
+    """The cloth just begins to move: single soft flaps in little groups with rests between them. A slow climb
+    lasts for minutes, so it is long, low and never regular."""
+    n = secs(19)
+    gusts = np.clip(swell(n, "luff/s", 0.9, (4, 7, 9, 13)), 0.12, None)
+    return cloth(n, "luff", 4.2, 240, 800, 0.3) * gusts[:, None]
+
+
+def moving_air(name, start, end, long, dark):
+    """Air that goes somewhere: soft breaths, one into the next, each sliding from `start` to `end` Hz."""
+    n = secs(18)
+    r = rng(name)
+    y = np.zeros((n, 2))
+    count = 7  # with little between them, or the ear could not follow where each one goes
+    for i in range(count):
+        m = secs(long * r.uniform(0.85, 1.15))
+        p = np.linspace(0, 1, m)
+        f = start * (end / start) ** p * r.uniform(0.92, 1.09)
+        x = moving_noise(m, f"{name}{i}", f, 60) + 0.45 * moving_noise(m, f"{name}h{i}", f * 1.5, 80)
+        x = pan(x * np.sin(np.pi * p) ** 2 * r.uniform(0.7, 1), r.uniform(-0.45, 0.45))
+        at = int((i + r.uniform(-0.18, 0.18)) * n / count) % n
+        y[(at + np.arange(m)) % n] += x
+    return shape(y, both(low(dark), dip(1900, 3600, 9)), True)
+
+
+def warm_air():
+    """It carries you: every breath rises, over a warm low floor."""
+    y = moving_air("warm", 260, 780, 3.4, 1500)
+    return y + hush(len(y), "warmfloor", band(190, 1.2)) * 0.10
+
+
+def sinking_air():
+    """It lets you down: every breath falls and ends hollow, and loose leaves tick."""
+    y = moving_air("sinking", 560, 130, 3.4, 900)
+    leaves = cloth(len(y), "leaves", 3.1, 900, 1500, 0.0) * swell(len(y), "leaves/s", 0.9, (2, 3, 5))[:, None]
+    return y + leaves * 0.10
+
+
 def rush():
     n = secs(4)
     y = cloth(n, "rush", 16, 500, 1700, 0.25) + hush(n, "rushair", band(620, 2.4)) * 0.16
@@ -475,7 +513,7 @@ def no():
 
 LOOPS = {
     "wind_calm.ogg": lambda: wind("calm"), "wind_level.ogg": lambda: wind("level"), "wind_fast.ogg": lambda: wind("fast"),
-    "flutter.ogg": flutter, "kite_rush.ogg": rush, "harbour_air.ogg": harbour_air,
+    "flutter.ogg": flutter, "luff.ogg": luff, "air_warm.ogg": warm_air, "air_sinking.ogg": sinking_air, "kite_rush.ogg": rush, "harbour_air.ogg": harbour_air,
 }
 SHOTS = {
     "whistle_left.wav": lambda: whistle(-1), "whistle_behind.wav": lambda: whistle(0), "whistle_right.wav": lambda: whistle(1),
