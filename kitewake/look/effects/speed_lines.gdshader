@@ -1,32 +1,73 @@
-// Still strokes in the air that rush past. Only at the rim of the picture, so the goal stays clear.
+// Speed: white strokes at the rim of the picture, so the goal stays clear. They stand still in the air and rush past.
+// With "Less motion" nothing rushes: a few strokes stay in the corners and only grow longer with the speed.
 shader_type spatial;
-render_mode unshaded, cull_disabled, shadows_disabled, blend_mix, depth_draw_never, fog_disabled;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+#include "res://sky/shaders/world.gdshaderinc"
+#include "res://look/anime.gdshaderinc"
+#include "res://look/anime_move.gdshaderinc"
 
-uniform vec4 paint : source_color = vec4(1.0, 0.98, 0.93, 1.0);
-uniform vec3 middle = vec3(0.0);
-uniform vec3 way = vec3(0.0, 0.0, -1.0);
-uniform float fast = 0.0;      // 0 to 1
+uniform vec3 middle = vec3(0.0);           // where the camera is
+uniform vec3 way = vec3(0.0, 0.0, -1.0);   // of the flight
+uniform float fast = 0.0;                  // 0 to 1
+uniform float calm = 0.0;                  // 1: "Less motion"
 
-uniform vec4 rim : source_color = vec4(0.30, 0.45, 0.60, 1.0);
+const vec3 WHITE = vec3(0.97, 0.98, 1.0);
+const vec3 INK = vec3(0.30, 0.42, 0.58);
+const float FEW = 0.22; // the share of the strokes that is there with less motion
 
-varying float v_strong;
-varying float v_side;
-varying float v_long;
+varying float along;
+varying float side;
+varying float wide;  // half, in pixels
+varying float ink;
 
 void vertex() {
-	vec3 size = vec3(46.0, 34.0, 72.0);
-	vec3 at = mod(INSTANCE_CUSTOM.xyz * size - middle, size) - size * 0.5 + middle;
-	float near = smoothstep(4.0, 9.0, distance(at, CAMERA_POSITION_WORLD)) * smoothstep(38.0, 28.0, distance(at, CAMERA_POSITION_WORLD));
-	vec4 screen = PROJECTION_MATRIX * VIEW_MATRIX * vec4(at, 1.0);
-	float at_rim = screen.w > 0.1 ? smoothstep(0.5, 0.95, length(screen.xy / screen.w)) : 0.0;
-	v_strong = fast * near * at_rim * step(INSTANCE_CUSTOM.w, 0.25 + 0.75 * fast);
-	v_long = UV.x;
-	v_side = UV.y;
-	vec3 side = normalize(cross(way, at - CAMERA_POSITION_WORLD) + vec3(1e-4));
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(at + way * (VERTEX.z - 0.5) * mix(3.0, 8.0, fast) + side * VERTEX.x * 0.24 * step(0.01, v_strong), 1.0)).xyz;
+	vec4 own = INSTANCE_CUSTOM;
+	float zoom = abs(PROJECTION_MATRIX[1][1]);
+	vec3 eye = CAMERA_POSITION_WORLD;
+	float line = VIEWPORT_SIZE.y / 1080.0;
+	along = UV.x;
+	vec3 a;
+	vec3 b;
+	float strong;
+	if (calm > 0.5) {
+		// Pointing to the middle, from the corners inwards. Out there no aim, kite or target is ever covered.
+		float turn = (floor(own.x * 4.0) + 0.5 + (own.y - 0.5) * 0.62) * 1.5708;
+		vec2 out_ = vec2(cos(turn), sin(turn));
+		float from = 1.3 - fast * mix(0.12, 0.42, own.z);
+		vec3 stretch = vec3(1.0 / abs(PROJECTION_MATRIX[0][0]), 1.0 / zoom, 1.0) * 5.0;
+		a = (INV_VIEW_MATRIX * vec4(vec3(out_ * from, -1.0) * stretch, 1.0)).xyz;
+		b = (INV_VIEW_MATRIX * vec4(vec3(out_ * 1.6, -1.0) * stretch, 1.0)).xyz;
+		strong = step(own.w, FEW) * smoothstep(0.0, 0.35, fast);
+	} else {
+		vec3 size = vec3(46.0, 34.0, 72.0);
+		vec3 at = mod(own.xyz * size - middle, size) - size * 0.5 + middle;
+		float far = distance(at, eye);
+		vec4 screen = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(at + way * mix(1.5, 4.0, fast), 1.0));
+		strong = screen.w > 0.1 ? smoothstep(0.55, 0.9, length(screen.xy / screen.w)) : 0.0; // of its inner tip
+		strong *= fast * smoothstep(5.0, 10.0, far) * smoothstep(38.0, 28.0, far) * step(own.w, 0.2 + 0.4 * fast);
+		a = at - way * mix(1.5, 4.0, fast);
+		b = at + way * mix(1.5, 4.0, fast);
+	}
+	vec3 p = mix(a, b, UV.x);
+	float pixel = max(distance(p, eye), 0.1) * 2.0 / (VIEWPORT_SIZE.y * zoom);
+	wide = 3.2 * line * strong;
+	ink = 1.0 * line;
+	vec3 across = normalize(cross(b - a, eye - p) + vec3(1e-5));
+	p += across * UV.y * (wide + 1.0) * pixel;
+	side = UV.y * (wide + 1.0);
+	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(p, 1.0));
+	if (strong < 0.02) {
+		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
+	}
 }
 
 void fragment() {
-	ALBEDO = mix(paint.rgb, rim.rgb, smoothstep(0.55, 0.75, abs(v_side)));
-	ALPHA = v_strong * 0.75 * smoothstep(0.0, 0.4, v_long);
+	// Pointed at both ends, or only towards the middle where it comes in from outside the picture.
+	float inside = wide * min(1.0, 2.2 * mix(1.0 - abs(along * 2.0 - 1.0), along, calm)) - abs(side);
+	if (inside < -0.45) {
+		discard;
+	}
+	vec3 body = mix(INK, WHITE, smoothstep(ink - 0.5, ink + 0.5, inside));
+	ALBEDO = an_screen(body * mix(vec3(1.0), an_day(), 0.5), AN_WHITE);
+	ALPHA = clamp(inside + 0.5, 0.0, 1.0) * 0.85;
 }

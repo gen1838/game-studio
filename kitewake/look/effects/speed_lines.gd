@@ -1,6 +1,7 @@
 class_name SpeedLines
 extends Node3D
-## From 42 m/s on, strokes rush past at the rim of the picture. One draw call.
+## From 42 m/s on, strokes rush past at the rim of the picture. With "Less motion" a few stay still in the corners and
+## only grow with the speed. One draw call.
 
 const FROM := 42.0
 const FULL := 60.0
@@ -16,6 +17,10 @@ func _ready() -> void:
 	shown.custom_aabb = AABB(Vector3.ONE * -9000.0, Vector3.ONE * 18000.0)
 	add_child(shown)
 	visible = false
+
+
+func be_calm(calm: bool) -> void:
+	_paint.set_shader_parameter(&"calm", 1.0 if calm else 0.0)
 
 
 func follow(camera: Vector3, velocity: Vector3, delta: float) -> void:

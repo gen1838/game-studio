@@ -6,6 +6,10 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_always, shadows_disab
 #include "res://look/anime_move.gdshaderinc"
 
 uniform float calm = 0.0; // 1: "Less motion"
+// What no line may cover: the aim and the other kites. x, y: where on the screen, from its middle, in halves of its height;
+// z: how far around it.
+uniform vec3 clear[9];
+uniform int clears = 0;
 
 const vec3 PALE = vec3(0.97, 0.98, 1.0);
 const vec3 GOLD = vec3(1.0, 0.80, 0.28);        // as the rising seeds
@@ -30,8 +34,15 @@ void vertex() {
 	vec3 to = CAMERA_POSITION_WORLD - p;
 	float far = max(length(to), 0.1);
 	pixel = far * 2.0 / (VIEWPORT_SIZE.y * abs(PROJECTION_MATRIX[1][1]));
-	wide = max(mix(0.13, 0.19, gold), mix(2.9, 3.2, gold) * pixel * VIEWPORT_SIZE.y / 1080.0);
-	wide *= COLOR.g * smoothstep(3.0, 9.0, far); // none slaps against the lens
+	// Hardly wider near than far: at most 9 of 1080 pixels in all.
+	wide = clamp(mix(0.13, 0.19, gold), mix(2.9, 3.2, gold) * pixel * VIEWPORT_SIZE.y / 1080.0, mix(3.2, 4.5, gold) * pixel * VIEWPORT_SIZE.y / 1080.0);
+	// Your own kite is 10 to 13 m from the camera. The line ends behind it, so it never lies over Tam.
+	wide *= COLOR.g * smoothstep(14.0, 24.0, far);
+	vec3 seen = (VIEW_MATRIX * vec4(p, 1.0)).xyz;
+	vec2 place = seen.xy / max(-seen.z, 0.1) * abs(PROJECTION_MATRIX[1][1]);
+	for (int i = 0; i < clears; i++) {
+		wide *= smoothstep(clear[i].z, clear[i].z * 1.5, distance(place, clear[i].xy));
+	}
 	vec3 across = normalize(cross(NORMAL, to) + vec3(1e-5));
 	side = UV.y * (wide + pixel) / max(wide, 0.001);
 	wp = p + across * UV.y * (wide + pixel);

@@ -62,6 +62,7 @@ func _read_settings() -> void:
 	var calm: bool = Options.on("reduce_motion")
 	SteamLook.be_calm(calm)
 	SeedsLook.be_calm(calm)
+	speed_lines.be_calm(calm)
 
 
 func clear() -> void:

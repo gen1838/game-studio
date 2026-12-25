@@ -21,7 +21,7 @@ All read game time; nothing starts or ends, it flows.
 
 ## Hooks
 
-- Environment, `sky/sky.gd`: `SeedsLook.column(foot, radius, height, lift, count)` in place of `AirSigns.warm(`. Agreed; comes with their next Doorstep hand-over.
+- Environment, `sky/sky.gd`: `SeedsLook.column(foot, radius, height, lift, count)` in place of `AirSigns.warm(`. In the tree since 13:25, not saved yet.
 - Round the camera: `effects.gd`, done.
 - Practice flight (`flight/practice/motes.gd`): still its own seeds. Its sky must first set `kw_time`. Not asked yet.
 
@@ -33,5 +33,6 @@ All read game time; nothing starts or ends, it flows.
 | White, pale and dark wall, 600 m; 17:18, 23:00; one second apart; less motion | PASS on a bench, `seeds-times.png`, final version |
 | `there` at 1, 0.5, 0.15; six seeds; less motion | PASS on a bench, final version |
 | Cost | One draw a column. 300 seeds: 1,880 triangles. Three columns at 250 m cover 7.2% of the picture |
+| Draws in flight 2, lower street, with both hooks | 149, limit 150. Doorstep is still being rebuilt by environment |
 | Developer check | PASS, 1 of 1. It does not test seeds |
 | Column coming or going in a flight, less motion in the game, frame time, look in motion | NOT_RUN |

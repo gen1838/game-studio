@@ -10,6 +10,11 @@ extends MeshInstance3D
 const SHADER := preload("res://look/effects/wake_lines.gdshader")
 ## Metres from the eye at which the lines have gone.
 const SEEN := 180.0
+## How far lines keep from the aim, in halves of the screen's height, and from the middle of a kite, in metres.
+const AIM_CLEAR := 0.1
+const KITE_CLEAR := 5.0
+## As many places as the shader takes.
+const CLEARS := 9
 ## So fast a line turns gold or pale again, in shares a second.
 const TURN := 7.0
 
@@ -54,12 +59,33 @@ func _process(delta: float) -> void:
 		var wake := (other as Kite).wake
 		var place := wake.beside(at, reach)
 		for side: float in [-1.0, 1.0]:
-			var ridden := rider.model.wake > 0.0 and place.is_finite() and signf(place.x) == side
+			# Only one wake lifts at a time, however many there are.
+			var ridden := rider.model.wake > 0.0 and rider.wake_of == other and place.is_finite() and signf(place.x) == side
 			var key := "%d %d" % [other.get_instance_id(), int(side)]
 			gold[key] = move_toward(_gold.get(key, 0.0), 1.0 if ridden else 0.0, delta * TURN)
 			shown.append([wake.line(side, reach, from), gold[key], fade])
 	_gold = gold
 	show_lines(_lines, shown)
+	_keep_clear(camera, rider)
+
+
+## Tells the shader where the aim and the other kites are on the screen.
+func _keep_clear(camera: Camera3D, rider: Kite) -> void:
+	var view := camera.get_global_transform_interpolated().affine_inverse()
+	var tall := tan(deg_to_rad(camera.fov * 0.5))
+	var pose := rider.get_global_transform_interpolated()
+	var clear := PackedVector3Array()
+	# The bolt goes along the nose.
+	var ahead: Vector3 = view * (pose.origin - pose.basis.z * 150.0)
+	if ahead.z < -1.0:
+		clear.append(Vector3(ahead.x / -ahead.z / tall, ahead.y / -ahead.z / tall, AIM_CLEAR))
+	for other: Node3D in Game.world.kites():
+		var at := view * other.get_global_transform_interpolated().origin
+		if other != rider and at.z < -1.0 and clear.size() < CLEARS:
+			clear.append(Vector3(at.x / -at.z / tall, at.y / -at.z / tall, KITE_CLEAR / -at.z / tall))
+	_paint.set_shader_parameter(&"clears", clear.size())
+	clear.resize(CLEARS)
+	_paint.set_shader_parameter(&"clear", clear)
 
 
 ## Each of `shown`: the places from the kite backwards, how gold it is, how much of it is there (both 0 to 1).
@@ -68,32 +94,40 @@ static func show_lines(into: ImmediateMesh, shown: Array) -> void:
 	shown = shown.filter(func(one: Array) -> bool: return (one[0] as PackedVector3Array).size() > 1)
 	if shown.is_empty():
 		return
-	into.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for one: Array in shown:
-		var line := _rounded(one[0])
+	# One strip for all, because each point costs time twelve times over. Between two lines it is folded to nothing.
+	into.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for k in shown.size():
+		var one: Array = shown[k]
+		# Far away nobody sees the corners.
+		var line: PackedVector3Array = _rounded(one[0]) if one[2] >= 1.0 else one[0]
 		var last := line.size() - 1
-		var ways := PackedVector3Array()
-		var behind := PackedFloat32Array([0.0])
-		for i in line.size():
-			ways.append((line[mini(i + 1, last)] - line[maxi(i - 1, 0)]).normalized())
-			if i > 0:
-				behind.append(behind[i - 1] + line[i].distance_to(line[i - 1]))
-		into.surface_set_color(Color(one[1], one[2], 0.0))
+		var long := 0.0
 		for i in last:
-			for corner: Vector2i in [Vector2i(i, -1), Vector2i(i, 1), Vector2i(i + 1, -1), Vector2i(i, 1), Vector2i(i + 1, 1), Vector2i(i + 1, -1)]:
-				into.surface_set_normal(ways[corner.x])
-				into.surface_set_uv(Vector2(behind[corner.x], corner.y))
-				into.surface_set_uv2(Vector2(behind[last], 0.0))
-				into.surface_add_vertex(line[corner.x])
+			long += line[i].distance_to(line[i + 1])
+		into.surface_set_color(Color(one[1], one[2], 0.0))
+		into.surface_set_uv2(Vector2(long, 0.0))
+		var behind := 0.0
+		for i in line.size():
+			if i > 0:
+				behind += line[i].distance_to(line[i - 1])
+			into.surface_set_normal((line[mini(i + 1, last)] - line[maxi(i - 1, 0)]).normalized())
+			into.surface_set_uv(Vector2(behind, -1.0))
+			into.surface_add_vertex(line[i])
+			if i == 0 and k > 0:
+				into.surface_add_vertex(line[i])
+			into.surface_set_uv(Vector2(behind, 1.0))
+			into.surface_add_vertex(line[i])
+		if k < shown.size() - 1:
+			into.surface_add_vertex(line[last])
 	into.surface_end()
 
 
-## Three pieces for one, along a curve through all places: they lie 3.5 m apart, and corners would show.
+## Two pieces for one, along a curve through all places: they lie 3.5 m apart, and corners would show.
 static func _rounded(line: PackedVector3Array) -> PackedVector3Array:
 	var out := PackedVector3Array()
 	var last := line.size() - 1
 	for i in last:
-		for part in 3:
-			out.append(line[i].cubic_interpolate(line[i + 1], line[maxi(i - 1, 0)], line[mini(i + 2, last)], part / 3.0))
+		out.append(line[i])
+		out.append(line[i].cubic_interpolate(line[i + 1], line[maxi(i - 1, 0)], line[mini(i + 2, last)], 0.5))
 	out.append(line[last])
 	return out
