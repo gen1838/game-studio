@@ -1,0 +1,130 @@
+"""Ninety seconds for the owner to listen to, mixed from the finished files at the levels of the game (mix.json)."""
+from pathlib import Path
+
+import notes
+from check import FILES, MIX, read
+from synth import *
+
+OUT = HERE.parents[2] / "project" / "audio"
+LONG = 90
+MUSIC = {f: m["db"] for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]}
+CUE = {f: c["db"] for n, c in MIX["cues"].items() if n not in ("whistle_other", "rock", "hit_far", "fire_other") for f in c["files"]}
+AIR = {f"wind_{k}.ogg": MIX["air"][k]["db"] for k in ("calm", "level", "fast")} | {"flutter.ogg": MIX["air"]["flutter"]["db"], "harbour_air.ogg": MIX["air"]["harbour"]["db"]}
+
+
+class Mix:
+    def __init__(self):
+        n = secs(LONG)
+        self.tracks = {k: np.zeros((n, 2)) for k in ("music", "air", "kites", "bells", "warning", "voices")}
+        self.ducks = {k: np.zeros(n) for k in self.tracks}
+        self.list = []
+
+    def say(self, at, what):
+        self.list.append((at, what))
+
+    def put(self, track, name, at, start=0.0, length=None, db_=0.0, fade=(0.0, 0.0), envelope=None, where=0.0):
+        x = read(FILES / name)
+        if length and secs(start + length) > len(x):
+            x = np.concatenate([x] * int(np.ceil((start + length) * SR / len(x) + 1)))
+        x = x[secs(start): secs(start + length) if length else None].copy()
+        x *= db(db_ + MUSIC.get(name, CUE.get(name, AIR.get(name, 0.0))))
+        if envelope:
+            x *= curve(len(x), envelope)[:, None]
+        if fade[0]:
+            x[:secs(fade[0])] *= np.sin(ramp(secs(fade[0]), 0, 1) * np.pi / 2)[:, None]
+        if fade[1]:
+            x[-secs(fade[1]):] *= np.sin(ramp(secs(fade[1]), 1, 0) * np.pi / 2)[:, None]
+        if where:
+            x = pan(x.mean(1), where) * 1.4
+        i = secs(at)
+        x = x[: len(self.tracks[track]) - i]
+        self.tracks[track][i:i + len(x)] += x
+
+    def duck(self, why, at):
+        for track, bus in (("music", "Music"), ("air", "Air"), ("kites", "Kites"), ("bells", "Bells"), ("voices", "Voices")):
+            to = MIX["ducks"][why].get(bus, 0)
+            hold = MIX["ducks"][why]["hold"]
+            e = np.interp(tt(secs(LONG)), [at, at + 0.04, at + hold, at + hold + 0.6], [0, to, to, 0], 0, 0)
+            self.ducks[track] = np.minimum(self.ducks[track], e)
+
+    def whistle(self, side, at):
+        self.put("warning", f"whistle_{side}.wav", at)
+        self.duck("warning", at)
+
+    def finish(self):
+        volume = {"music": .8, "air": .8, "kites": .8, "bells": 1, "warning": 1, "voices": .8}
+        y = sum(x * (db(self.ducks[k]) * volume[k])[:, None] for k, x in self.tracks.items())
+        return y
+
+
+def main():
+    m = Mix()
+    m.say(0, "Title: the tune on strings")
+    m.put("music", "music_title.ogg", 0, 9.7, 11.0, 2, (0.05, 1.6))
+    m.say(10, "Flying: slow, level, fast. The wind changes, the music stays")
+    m.put("air", "wind_calm.ogg", 9.5, 0, 6, 0, (0.8, 0), [(0, 1), (3, 1), (5, 0)])
+    m.put("air", "wind_level.ogg", 11.5, 0, 18, 0, (0, 1), [(0, 0), (2, 1), (4, 1), (6.5, 0.3), (9, 0.9), (18, 0.9)])
+    m.put("air", "wind_fast.ogg", 15, 0, 8, 0, (0, 0), [(0, 0), (3, 1), (5, 1), (8, 0)])
+    m.put("music", "music_fly.ogg", 10, 31.3, 16.5, 0, (1.2, 1.5))
+    m.say(20, "The warning whistle: from the left, from the right, from behind")
+    for at, side in ((20, "left"), (22, "right"), (24, "behind")):
+        m.whistle(side, at)
+    m.say(26, "A fight: one layer of music, then two, then all three")
+    for i, at in enumerate((26, 29, 32)):
+        m.put("music", f"music_fight_{i + 1}.ogg", at, at - 26 + 7.62, 38.5 - at, 0, (0.4, 2.0))
+    m.put("air", "wind_fast.ogg", 27, 3, 11.5, -2, (1, 1.5))
+    for i in range(6):
+        m.put("kites", f"fire_{i % 3 + 1}.wav", 28 + 0.2 * i)
+    for i in range(3):
+        m.put("kites", f"hit_them_{i + 1}.wav", 28.7 + 0.2 * i)
+    m.whistle("right", 31.0)
+    m.put("kites", "slip.wav", 32.0)
+    for i in range(4):
+        m.put("kites", f"bolt_pass_{i % 3 + 1}.wav", 32.3 + 0.25 * i, where=(-.5, .4, -.3, .6)[i])
+    m.put("kites", "spring_burst.wav", 33.4)
+    m.put("kites", "opened.wav", 33.9)
+    m.whistle("left", 35.0)
+    m.put("kites", "hit_you_1.wav", 36.3)
+    m.put("kites", "hit_you_2.wav", 36.55)
+    m.put("kites", "tear.wav", 36.6)
+    m.say(39, "Inside cloud: almost nothing. Ilka's bell 50 metres away, then 400")
+    m.put("kites", "cloud_in.wav", 38.6)
+    m.put("music", "music_cloud.ogg", 38, 2, 11, 0, (1.5, 1.5))
+    m.put("bells", "pilot_ilka.ogg", 40.2, db_=MIX["bells"]["db"] - 3.8, where=0.5)
+    m.duck("bell", 40.2)
+    m.put("bells", "pilot_ilka.ogg", 44.4, db_=MIX["bells"]["db"] - 14.6, where=-0.4)
+    m.duck("bell", 44.4)
+    m.say(48.5, "Eight small bells: Maud, Fergus, Ilka, Pasco, Barnaby, Tam, Vesna, Jory")
+    at = 48.5
+    for who, gap in zip(notes.PILOTS, (1.6, 1.2, 1.2, 1.4, 1.1, 1.1, 1.1, 1.2)):
+        m.put("bells", f"pilot_{who}.ogg", at, length=min(gap + 0.8, 2.4), db_=-2, fade=(0, 0.7))
+        at += gap
+    m.say(58.7, "Fergus's false bell: the second stroke is flat")
+    m.put("bells", "bell_false.ogg", 58.7, db_=0)
+    m.say(61.5, "Maud's great bell")
+    m.put("bells", "bell_great.ogg", 61.5, length=6.0, db_=1, fade=(0, 2.0))
+    m.say(66, "The six bells of Ilka's mother, brushed in the right order")
+    for i, (start, _) in enumerate(notes.THEME_TIME):
+        m.put("bells", f"theme_bell_{i + 1}.ogg", 66 + start * 0.21, length=3.4, db_=-1, fade=(0, 1.0))
+    m.say(72, "Harbour: Doorstep's bell, then Ilka, Vesna, Pasco, Tam, Barnaby, Maud, Fergus, Jory")
+    m.put("music", "music_harbour.ogg", 71.5, 27.6, 9.5, 0, (1.0, 1.2))
+    m.put("air", "harbour_air.ogg", 71.5, 2, 9.5, 0, (1.0, 1.2))
+    m.put("bells", "harbour_doorstep.ogg", 71.9, length=2.4, db_=-6, fade=(0, 1.2))
+    for i, who in enumerate(("ilka", "vesna", "pasco", "tam", "barnaby", "maud", "fergus", "jory")):
+        m.put("voices", f"speaker_{who}.wav", 73.2 + 0.93 * i, db_=MIX["cues"]["speaker"]["db"])
+    m.say(80.7, "After Jory's fall: the tune dives and does not climb")
+    m.put("music", "music_fall.ogg", 80.7, 0, 4.4, 1, (0.02, 0.8))
+    m.say(84.5, "The end: everyone together")
+    m.put("music", "music_end.ogg", 84.5, 20 * 6 * easy(int(round(60 / 186 * SR / 2)) * 2, 2) / SR, 5.5, 0, (0.3, 1.3))
+    y = m.finish()
+    y = y * db(min(3.0, -1.2 - peak(y)))
+    y = ends(y, 0.005, 0.5)
+    write("kitewake-sampler.mp3", y, 2, OUT)
+    print(f"{len(y) / SR:.0f} s, {loudness(y):.1f} LUFS, peak {peak(y):.1f} dB")
+    for at, what in m.list:
+        print(f"{int(at // 60)}:{at % 60:04.1f}  {what}")
+    return y
+
+
+if __name__ == "__main__":
+    main()
