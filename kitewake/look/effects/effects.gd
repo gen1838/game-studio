@@ -2,27 +2,42 @@ class_name Effects
 extends Node3D
 ## Everything the wind and the fight leave in the air. World adds look/effects.tscn; it listens to Events and
 ## never changes the game. Also reachable by hand: `bolts.fire`, `scraps.burst`, `streaks.start`, `bells.ring`.
+## From anywhere: `Effects.great_bell(place)` in the same moment as Sound.ring("bell_great", place).
 ## A kite's looks (its child "Look") are told about damage, the warning and the bell when they can answer.
 
-const WARNING_LASTS := 3.2
+static var _it: Effects = null
 
 var bolts := BoltsLook.new()
 var scraps := ScrapsLook.new()
 var streaks := StreaksLook.new()
 var speed_lines := SpeedLines.new()
 var bells := BellGlow.new()
+var cloud_light := CloudLight.new()
 var seeds := AirDrift.round_view(true)
 var leaves := AirDrift.round_view(false)
 
 ## Full hull of each kite: the most ever seen.
 var _hull: Dictionary = {}
-## Seconds until a pennant comes down by itself.
-var _warnings: Dictionary = {}
+
+
+## Maud's great bell, wherever it hangs. The whole cloud lights up from there. Does nothing outside a flight.
+static func great_bell(place: Vector3) -> void:
+	if is_instance_valid(_it):
+		_it.cloud_light.ring(place)
+
+
+func _enter_tree() -> void:
+	_it = self
+
+
+func _exit_tree() -> void:
+	if _it == self:
+		_it = null
 
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for part: Node in [bolts, scraps, streaks, speed_lines, bells, seeds, leaves]:
+	for part: Node in [bolts, scraps, streaks, speed_lines, bells, cloud_light, seeds, leaves]:
 		add_child(part)
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
@@ -33,10 +48,9 @@ func _ready() -> void:
 	events.connect(&"bell_rung", _on_bell_rung)
 	events.connect(&"bell_answered", func(_kite: Node3D, at: Vector3, false_bell: bool) -> void: bells.ring(at, false_bell))
 	events.connect(&"hull_changed", _on_hull_changed)
+	# Each warning has exactly one end, also when he breaks off, falls or is removed. No seconds are counted here.
 	events.connect(&"attack_warned", func(kite: Node3D, _target: Node3D) -> void: _warn(kite, true))
-	events.connect(&"attack_dodged", func(_kite: Node3D, by: Node3D) -> void: _warn(by, false))
-	events.connect(&"kite_opened", func(kite: Node3D, _seconds: float) -> void: _warn(kite, false))
-	events.connect(&"kite_fell", func(kite: Node3D, _reason: String) -> void: _warn(kite, false))
+	events.connect(&"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
 	events.connect(&"kite_removed", _on_kite_removed)
 	events.connect(&"flight_started", func(_flight: String, _seed: int) -> void: clear())
 
@@ -45,31 +59,34 @@ func clear() -> void:
 	bolts.clear()
 	streaks.clear()
 	bells.clear()
+	cloud_light.clear()
 	_hull.clear()
-	_warnings.clear()
 
 
 func _process(delta: float) -> void:
-	for kite: Node3D in _warnings.keys():
-		_warnings[kite] -= delta
-		if _warnings[kite] <= 0.0:
-			_warn(kite, false)
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
 	var at := camera.get_global_transform_interpolated().origin
 	var air := Air.sample(at)
 	bells.follow(at, air.cloud, delta)
+	var world := _world()
+	cloud_light.follow(at, air.cloud, world.get(&"sea_level") if world != null else -100000.0, delta)
 	seeds.follow(at, maxf(air.lift - 0.5, 0.0), delta)
 	leaves.follow(at, minf(air.lift + 0.5, 0.0), delta)
 	var player := _player()
 	speed_lines.follow(at, player.get(&"velocity") if player != null else Vector3.ZERO, delta)
 
 
-func _player() -> Node3D:
+func _world() -> Node:
 	var game := get_node_or_null(^"/root/Game")
 	var world: Variant = game.get(&"world") if game != null else null
-	var player: Variant = world.get(&"player") if is_instance_valid(world) else null
+	return world if is_instance_valid(world) else null
+
+
+func _player() -> Node3D:
+	var world := _world()
+	var player: Variant = world.get(&"player") if world != null else null
 	return player if is_instance_valid(player) else null
 
 
@@ -103,10 +120,6 @@ func _on_hull_changed(kite: Node3D, hull: float) -> void:
 
 
 func _warn(kite: Node3D, up: bool) -> void:
-	if up:
-		_warnings[kite] = WARNING_LASTS
-	else:
-		_warnings.erase(kite)
 	var look := _look(kite)
 	if look != null and look.has_method(&"set_pennant"):
 		look.call(&"set_pennant", up)
@@ -114,4 +127,3 @@ func _warn(kite: Node3D, up: bool) -> void:
 
 func _on_kite_removed(kite: Node3D) -> void:
 	_hull.erase(kite)
-	_warnings.erase(kite)

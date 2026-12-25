@@ -28,6 +28,8 @@ const VIEWS := {
 	"bell_near": {"from": Vector3(0, 2.6, 10), "at": Vector3(0, 0.7, -8), "fov": 60.0, "frames": 40, "act": "bell_near", "fog": true},
 	"bell_far": {"from": Vector3(0, 2.6, 10), "at": Vector3(0, 0.7, -8), "fov": 60.0, "frames": 40, "act": "bell_far", "fog": true},
 	"bell_false": {"from": Vector3(0, 2.6, 10), "at": Vector3(0, 0.7, -8), "fov": 60.0, "frames": 33, "act": "bell_false", "fog": true},
+	"great_bell": {"from": Vector3(0, 2.6, 10), "at": Vector3(0, 0.7, -8), "fov": 60.0, "frames": 60, "act": "great_bell", "fog": true},
+	"great_bell_behind": {"from": Vector3(0, 2.6, 10), "at": Vector3(0, 0.7, -8), "fov": 60.0, "frames": 60, "act": "great_bell_behind", "fog": true},
 }
 
 var _kites: Array[KiteModel] = []
@@ -141,6 +143,11 @@ func _act(what: String, delta: float) -> void:
 				_effects.bells.ring(Vector3(3, 6, -20) if what == "bell_near" else Vector3(-60, 40, -380) if what == "bell_far" else Vector3(20, 10, -120), what == "bell_false")
 
 
+		"great_bell", "great_bell_behind":
+			if _frame % 400 == 0:
+				Effects.great_bell(Vector3(500, 0, -700 if what == "great_bell" else 700))
+
+
 func _show() -> void:
 	for kite in _kites:
 		kite.queue_free()
@@ -183,6 +190,8 @@ func _show() -> void:
 	if view.has("places"):
 		_hang_backdrop()
 	_around.fog_enabled = view.has("fog")
+	# As in the real sky. It changes how strong added light looks.
+	_around.adjustment_enabled = view.get("act", "").begins_with("great_bell")
 
 
 func _hang_backdrop() -> void:
