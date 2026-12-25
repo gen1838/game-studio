@@ -6,7 +6,7 @@ from mathutils.geometry import tessellate_polygon
 WALL='wall:#ffffff'; STAIN='wall:#f1e7d3'; ROOF='roof:#ffffff'; TRIM='trim:#ffffff'; DOOR='trim:#e4e8ec'
 STONE='paint:#d5cdb9'; STEP='paint:#d9d3c4'; WOOD='paint:#7c6955'; WOODL='paint:#8d7860'; ROPE='paint:#a8925f'; IRON='paint:#575352'; GLASS='paint:#5d6b78'; WEIGHT='paint:#a9a59c'; LAMP='lamp:#ffe2a0'
 PICTURES=os.path.dirname(os.path.abspath(__file__)) # folder of the pictures
-FILES={'wall':'plaster.png','roof':'thatch.png','worn':'worn.png'}
+FILES={'wall':'plaster.png','roof':'thatch.png','worn':os.path.join(PICTURES,'worn.png')}
 V=lambda *a: np.array(a,float)
 def stone_n(faces,c):
     faces=[V(*f) for f in faces]; c=V(*c)

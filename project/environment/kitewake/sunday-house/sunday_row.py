@@ -13,8 +13,8 @@ def small(name,far=False,seed=1):
         return o
     body=nm(h.prism([(-W,-8.),(W,-8.),(W,zt(W)-.09),(0,AP-.26),(-W,zt(W)-.09)],'y',-D,D,WALL_FAR if far else WALL),'wall')
     if not far: # large stones painted at the corners that are seen
-        X,Y=(1,0,0),(0,1,0); nX,nY=(-1,0,0),(0,-1,0); T=[(N_,1,-D,1,-8.,H,1,None) for N_ in (X,nX)]+[(nY,0,x,s,-8.,H,0,None) for x,s in ((W,-1),(-W,1))]
-        fields(body,T); body['q']=lambda p:abs(abs(p[0])-W)<.002 and abs(p[1]+D)<.002
+        X,Y=(1,0,0),(0,1,0); nX,nY=(-1,0,0),(0,-1,0); T=[(N_,1,-D,1,-8.,min(H,4.9),1,None) for N_ in (X,nX)]+[(nY,0,x,s,-8.,min(H,4.9),0,None) for x,s in ((W,-1),(-W,1))]
+        fields(body,T,lambda n,z:DAMP if z<0 else 'ffffff'); body['q']=lambda p:abs(abs(p[0])-W)<.002 and abs(p[1]+D)<.002
     for g in (1,-1):
         ys=(Y0,0,Y1); t=.10 if far else -.035; v=[on(g,d,y,q) for y in ys for d,q in ((0,t),(A-(0 if far else .05),t),(A-(0 if far else .05),-.10),(0,-.10))]
         for i in range(0,12,4): v[i][0]=v[i+3][0]=g*.004
@@ -29,7 +29,7 @@ def small(name,far=False,seed=1):
     if not far:
         m=5; q=(Y1-Y0+.06)/m
         for i in range(m):
-            y=Y0-.03+q*i; e=y+q+(.05 if i<m-1 else 0); poly=[(x,AP+z) for x,z in ((-.27,-.155),(0,.10),(.27,-.155),(.24,-.175),(-.24,-.175))]; v=[(x,y,z+.03) for x,z in poly]+[(x,e,z) for x,z in poly]; o=h.solid(v,[tuple(range(5)),tuple(range(5,10))[::-1]]+[(j,5+j,5+(j+1)%5,(j+1)%5) for j in range(5)],SLATES[i%4]); h._volume(o); nm(drop(o),'ridge slate')
+            y=Y0-.03+q*i; e=y+q+(.05 if i<m-1 else 0); poly=[(x,AP+z) for x,z in ((-.27,-.155),(0,.10),(.27,-.155),(.24,-.175),(-.24,-.175))]; v=[(x,y,z+.03) for x,z in poly]+[(x,e,z) for x,z in poly]; o=h.solid(v,[tuple(range(5)),tuple(range(5,10))[::-1]]+[(j,5+j,5+(j+1)%5,(j+1)%5) for j in range(5)],SLATES[i%4]); h._volume(o); o['uv']=lambda p,fn:roof_uv(p,0,C_,1 if p[0]>=0 else -1); nm(drop(o),'ridge slate')
     def window(pl,u,z,w=.9,t=1.0,back=False):
         a,b=u-w/2,u+w/2
         if back and far: return
@@ -41,8 +41,7 @@ def small(name,far=False,seed=1):
     def door(pl,c,cols,w=1.15,z1=2.2):
         a,b=c-w/2,c+w/2; bx(h,pl,a,b,-.1,.02,-.1,z1,cols[0] if far else cols[2],'door')
         if not far:
-            n=3; f=.07; q=(w-2*f)/n
-            for i in range(n): bx(h,pl,a+f+q*i+.008,a+f+q*(i+1)-.008,-.05,.045,-.05,z1-f,cols[i%2],'door')
+            f=.07; boards(h,pl,a+f,b-f,-.05,.045,-.05,z1-f,cols,4)
             bx(h,pl,b-f-.17,b-f-.09,+.03,.09,1.0,1.20,IRONS,'iron')
         bx(h,pl,a-.17,b+.17,-.05,.075,z1+.003,z1+.24,OAKL,'lintel'); bx(h,pl,a-.10,b+.10,-.1,.5,-.5,.10,STEPS,'step')
     def chimney(x,y,z1,c=.42):

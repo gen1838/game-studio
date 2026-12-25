@@ -1,6 +1,6 @@
-# Where the plaster of the potter's house is worn, measured in the approved picture. pictures.py paints it, shrug.py lays it flat into the wall.
-# name: (origin, along, up, out of the wall), corner of its field in worn.png (metres from the left and from the bottom; the picture is 4 x 2 m), (along, up) of the outline.
-X,Y,Z=(1,0,0),(0,1,0),(0,0,1); N_=(0,-1,0); SIZE=(4.,2.)
+# Where the plaster of the potter's house is worn, measured in the approved picture. ../harbour-house/worn_picture.py paints it, shrug.py lays it flat into the wall.
+# name: (origin, along, up, out of the wall), corner of its field in worn.png (metres from the left and from the bottom; the picture is 4 x 4 m, these fields lie in its lower half), (along, up) of the outline.
+X,Y,Z=(1,0,0),(0,1,0),(0,0,1); N_=(0,-1,0); SIZE=(4.,4.)
 NICHE=-3.80; FRONT=.78; EDGE=.40 # side of the door niche; front of the bench and the height of its edge
 WORN=dict(
  corner_gable=(((0,0,0),X,Z,N_),(3.42,1.26),[(.06,.96),(-.06,.955),(-.10,.92),(-.14,.87),(-.22,.81),(-.25,.71),(-.23,.61),(-.16,.54),(-.09,.51),(-.06,.48),(.06,.48)]),

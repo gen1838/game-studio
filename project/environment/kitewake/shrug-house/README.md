@@ -14,11 +14,11 @@ Game models after the approved picture `project/kitewake/new-designs/house-shrug
 - The picture shows two sides. The back gable and the left side are our own, from the same parts.
 - The lowest 80 cm of `plaster.png` are the damp foot of the wall. The walls are cut at ground level for it; the part below the ground is plain damp plaster.
 - **Worn plaster is painted, never modelled, unless the drawing shows real depth.** This holds for the houses of every island. No stones, no holes, no ink line round it: a flat, ragged patch with one or two soft tones and a thin broken edge.
-- Patches paler than the wall need a picture that the island does not colour, because a tint only darkens. They are the fifth material, `worn` (`worn.png`, 4 x 2 m). `worn.py` has their outlines, measured in the drawing; they lie flat in the wall.
+- Patches paler than the wall need a picture that the island does not colour, because a tint only darkens. They are the fifth material, `worn` (`../harbour-house/worn.png`, one picture for all islands, made by `worn_picture.py` there). `worn.py` has their outlines, measured in the drawing; they lie flat in the wall.
 
 ## Make them again
 
-    python3 pictures.py                    the two pictures
+    python3 pictures.py                    the plaster picture
     <python with bpy> build.py -x          the glb files; prints triangles, open or inward faces, and parts that cut each other
                                            (`JOINED` in shrug.py lists the pairs that are let into each other on purpose)
 
