@@ -78,6 +78,12 @@ func _place(what: PackedStringArray, far: bool) -> void:
 		if not node.visible:
 			continue
 		node.layers = 2
+		for i in node.mesh.get_surface_count(): # reduced sizes of the pictures, as the game's import makes them
+			var skin := node.mesh.surface_get_material(i) as BaseMaterial3D
+			if skin and skin.albedo_texture and not skin.albedo_texture.get_image().has_mipmaps():
+				var picture := skin.albedo_texture.get_image()
+				picture.generate_mipmaps()
+				skin.albedo_texture = ImageTexture.create_from_image(picture)
 		node.mesh = AnimeLook.painted(node.mesh, {"wall": Color(tint[0]), "roof": Color(tint[1]), "trim": Color(tint[2])})
 		var count := 0
 		for i in node.mesh.get_surface_count():

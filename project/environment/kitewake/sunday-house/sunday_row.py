@@ -12,13 +12,14 @@ def small(name,far=False,seed=1):
         for p in o['v']: p[2]-=.07*math.sin(math.pi*min(1,max(0,(p[1]-Y0)/(Y1-Y0))))*max(0,1-abs(p[0])/A)
         return o
     body=nm(h.prism([(-W,-8.),(W,-8.),(W,zt(W)-.09),(0,AP-.26),(-W,zt(W)-.09)],'y',-D,D,WALL_FAR if far else WALL),'wall')
+    if far: damp_base(body)
     if not far: # large stones painted at the corners that are seen
         X,Y=(1,0,0),(0,1,0); nX,nY=(-1,0,0),(0,-1,0); T=[(N_,1,-D,1,-8.,min(H,4.9),1,None) for N_ in (X,nX)]+[(nY,0,x,s,-8.,min(H,4.9),0,None) for x,s in ((W,-1),(-W,1))]
         fields(body,T,lambda n,z:DAMP if z<0 else 'ffffff'); body['q']=lambda p:abs(abs(p[0])-W)<.002 and abs(p[1]+D)<.002
     for g in (1,-1):
         ys=(Y0,0,Y1); t=.10 if far else -.035; v=[on(g,d,y,q) for y in ys for d,q in ((0,t),(A-(0 if far else .05),t),(A-(0 if far else .05),-.10),(0,-.10))]
         for i in range(0,12,4): v[i][0]=v[i+3][0]=g*.004
-        o=h.solid(v,[(0,1,2,3),(11,10,9,8)]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(2) for j in range(4)],[OAK]*2+['roof:#eceeea' if far else UNDER,OAK,OAKD,OAKD]*2); h._volume(o); nm(drop(o),'boards')
+        o=h.solid(v,[(0,1,2,3),(11,10,9,8)]+[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(2) for j in range(4)],[OAK]*2+['roof:#dcddda' if far else UNDER,OAK,OAKD,OAKD]*2); h._volume(o); nm(drop(o),'boards')
         if far: continue
         rows=5; E=[.06+(A-.06)*(i/rows)**.93 for i in range(rows+1)]; n=max(5,round((Y1-Y0)/(1.32 if 'turn' in k else 1.06)))
         for r,(a,b) in enumerate(zip(E,E[1:])):

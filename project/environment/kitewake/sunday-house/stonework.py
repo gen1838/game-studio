@@ -35,6 +35,7 @@ def fields(o,R,tone=lambda n,z:'ffffff'):
             F and cut(F,co,no)
     bm.normal_update(); C=[]
     for f in bm.faces:
+        if not names[f.material_index].startswith('wall'): C.append(names[f.material_index]); continue
         m=f.calc_center_median(); c='wall:#'+tone(f.normal,m.z)
         for i,(N,ax,e,s,z0,z1,n,at) in enumerate(R):
             if on_(f,N,at) and -.001<(m[ax]-e)*s<WIDE and z0<m.z<z1: c+='@s,%d,%d,%.4f,%d,%.2f'%(n,ax,e,s,0 if z0<=.2 else 1.37*(i%3)+.6-z0); break
@@ -54,3 +55,8 @@ def boards(h,pl,a,b,n0,n1,z0,z1,cols,n):
     """a door leaf in one piece; its boards differ a little in colour, which gives a thin line between them"""
     O,U_,N=pl; us=[a+(b-a)*i/n for i in range(n+1)]; P=[(u,z) for z in (z0,z1) for u in us]; v=[O+U_*u+N*n1+V(0,0,z) for u,z in P]+[O+U_*u+N*n0+V(0,0,z) for u in (a,b) for z in (z0,z1)]; m=n+1; k=2*m
     f=[(i,i+1,m+i+1,m+i) for i in range(n)]+[(k,k+1,k+3,k+2),(0,m,k+1,k),(n,m+n,k+3,k+2)]+[(i,i+1,k) for i in range(n)]+[(n,k+2,k)]+[(m+i,m+i+1,k+1) for i in range(n)]+[(m+n,k+3,k+1)]; return nm(h.solid(v,f,[cols[i%2] for i in range(n)]+[cols[2]]*(len(f)-n)),'door')
+def damp_base(o):
+    """far versions: the wall below the ground in the damp tone, cut level at 0"""
+    bm=bmesh.new(); w=[bm.verts.new(p) for p in o['v']]; names=sorted(set(o['c']))
+    for q,c in zip(o['f'],o['c']): bm.faces.new([w[i] for i in q]).material_index=names.index(c)
+    bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,0),plane_no=(0,0,1),dist=1e-5); bm.verts.index_update(); o['v']=np.array([q.co[:] for q in bm.verts]); o['f']=[[q.index for q in f.verts] for f in bm.faces]; o['c']=['wall:#'+DAMP if f.calc_center_median().z<0 else names[f.material_index] for f in bm.faces]; bm.free(); return o

@@ -1,8 +1,9 @@
 # python3 worn_picture.py -> worn.png, the one picture of the material `worn` for all islands. 4 x 4 m, 1024 x 1024, own colours:
 # the island does not tint it. Main houses only, never in a far version.
-# Lower half: bare patches of Shrug's plaster (outlines in ../shrug-house/worn.py). Upper half: painted doors and lintels of Sunday at DOOR scale.
+# Lower half: bare patches of Shrug's plaster (outlines in ../shrug-house/worn.py). Upper half: painted doors and lintels of Sunday, the door leaf of Ladle.
 import os, sys, math, numpy as np; from PIL import Image, ImageDraw
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','shrug-house')); from worn import WORN,SIZE,field
+LEAF=(2.45,2.72,.42,1.2,2.98) # as in ../ladle-house/ladle.py
 SCALE=.6; DOORS=((.05,2.05),(.82,2.05),(1.59,2.05)); DW,DH=1.20,2.20; BEAMS=((2.40,2.05),(2.40,2.27),(2.40,2.49)); BW,BH=2.0,.28 # places from the lower left; sizes in real metres. The same numbers are in ../sunday-house/stonework.py
 def patches():
     r=np.random.default_rng(8); w_,h_=1024,512; k=4; q=w_*k/SIZE[0]; im=Image.new('RGB',(w_*k,h_*k),(217,178,143)); d=ImageDraw.Draw(im)
@@ -21,6 +22,16 @@ def patches():
                 if r.random()<.30: continue
                 g=lambda t:(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t); w=int(q*r.uniform(.016,.026)); d.line([g(i/n),g((i+1)/n)],fill=(104,62,44),width=w)
     return im.resize((w_,h_),Image.LANCZOS)
+def leaf(im):
+    """the open door leaf of Ladle's foundry, 1.2 x 2.98 m at scale .42, hinges on the left; the fire lights its free edge"""
+    x0,y0,k,w,h=LEAF; K=4; q=256*K*k; r=np.random.default_rng(7); o=Image.new('RGB',(round(w*q),round(h*q)),(133,105,81)); d=ImageDraw.Draw(o); n=5; b=w/n
+    for i in range(n): d.rectangle([i*b*q,0,(i+1)*b*q,h*q],fill=((133,105,81),(125,98,75),(137,108,84),(130,102,79),(144,113,86))[i])
+    for c,m,a in (((108,82,61),34,.010),((153,123,96),16,.010),((84,62,46),7,.008)):
+        for _ in range(m): x=r.uniform(.01,w-.01); y=r.uniform(-.2,h); l=r.uniform(.2,.9); d.line([((x+.006*math.sin(3*t+x*9))*q,(y+t*l)*q) for t in np.linspace(0,1,6)],fill=c,width=max(1,int(q*a)))
+    for i in range(1,n): d.line([(i*b*q,0),(i*b*q,h*q)],fill=(66,42,31),width=int(q*.016))
+    d.polygon([((w-.05+.012*math.sin(9*t))*q,t*h*q) for t in np.linspace(.45,1,12)]+[(w*q,h*q),(w*q,.45*h*q)],fill=(196,128,78)) # firelight
+    for i in range(8): x=r.uniform(0,w); l=r.uniform(.03,.09); d.polygon([((x-.09)*q,h*q),((x-.05)*q,(h-l*.8)*q),((x+.03)*q,(h-l)*q),((x+.10)*q,h*q)],fill=(118,92,70)) # damp foot
+    o=o.resize((round(w*256*k),round(h*256*k)),Image.LANCZOS); im.paste(o,(round(x0*256),1024-round(y0*256)-o.height))
 def doors(im):
     K=4; q=256*K*SCALE; r=np.random.default_rng(4)
     def part(w,h,at,paint):
@@ -44,6 +55,7 @@ def doors(im):
         return paint
     B=(146,124,101)
     part(DW,DH,DOORS[0],door((122,146,160),(114,138,153),(62,78,90),(104,127,141),B,-1)); part(DW,DH,DOORS[1],door((210,187,128),(201,177,117),(118,98,62),(186,162,106),(158,134,104),1)); part(DW,DH,DOORS[2],door((209,164,156),(200,154,146),(118,84,78),(187,141,134),(160,130,110),1))
+    leaf(im)
     for at in BEAMS:
         def paint(d,w,h): d.rectangle([0,0,w*q,h*q],fill=(151,136,113)); grain(d,-.2,w,.01,h-.01,(128,112,91),26,True); grain(d,-.2,w,.01,h-.01,(163,148,125),12,True); grain(d,0,w,.02,h-.02,(98,82,66),5,True)
         part(BW,BH,at,paint)

@@ -120,8 +120,8 @@ MARKS=[ # name, place, turn (degrees), size (along, out from the wall, up), what
 def marks(h):
     for n,p,t,_,_ in MARKS: h.mark(n,p,math.radians(t))
 def house_far():
-    h=Stone(3); h.flat=True; ys=(Y0-.04,L/2,Y1+.04); h.prism([(-W,-2.),(0,-2.),(0,zt(W/2)),(XR,AP-.15),(-W,zt(W/2))],'y',0,L,WALL_FAR)
-    v=[(XR+x,y,zt(abs(x))+q-(.08*(1-abs(x)/3) if y==ys[1] else 0)) for y in ys for x,q in ((EAVE,.09),(0,.12),(-EAVE,.09),(-EAVE,-.10),(0,-.1),(EAVE,-.10))]; F=[(0,1,2,3,4,5),tuple(range(12,18))[::-1]]+[(6*i+j,6*i+(j+1)%6,6*i+6+(j+1)%6,6*i+6+j) for i in range(2) for j in range(6)]; o=h.solid(v,F,[OAK]*2+['roof:#eceeea','roof:#eceeea',OAK,OAKD,OAKD,OAK]*2); h._volume(o)
+    h=Stone(3); h.flat=True; ys=(Y0-.04,L/2,Y1+.04); h.prism([(-W,-2.),(0,-2.),(0,zt(W/2)),(XR,AP-.15),(-W,zt(W/2))],'y',0,L,WALL_FAR); w=h.solids[-1]; w['c']=['wall:#'+GABLE if w['v'][q][:,1].max()<.01 else c for q,c in zip(w['f'],w['c'])]; damp_base(w)
+    v=[(XR+x,y,zt(abs(x))+q-(.08*(1-abs(x)/3) if y==ys[1] else 0)) for y in ys for x,q in ((EAVE,.09),(0,.12),(-EAVE,.09),(-EAVE,-.10),(0,-.1),(EAVE,-.10))]; F=[(0,1,2,3,4,5),tuple(range(12,18))[::-1]]+[(6*i+j,6*i+(j+1)%6,6*i+6+(j+1)%6,6*i+6+j) for i in range(2) for j in range(6)]; o=h.solid(v,F,[OAK]*2+['roof:#dfe0dc','roof:#dfe0dc',OAK,OAKD,OAKD,OAK]*2); h._volume(o)
     x0,x1,y0,y1=CH; h.box((x0,y0,4.7),(x1,y1,6.4),WALL_FAR); h.box((x0-.07,y0-.07,6.36),(x1+.07,y1+.07,6.67),STONES[2]); h.prism([((x0+x1)/2+.05+.2*math.cos(t),(y0+y1)/2-.12+.2*math.sin(t)) for t in np.arange(6)*math.pi/3],'z',6.6,7.07,POT)
     for pl,a,b,z0,z1,c in ((G_,-2.31,-.98,-.1,2.36,BLUE[0]),(R_,5.03,6.45,-.1,2.335,YELLOW[0]),(R_,8.76,10.19,-.1,2.335,PINK[0]),(G_,-4.24,-3.43,1.74,2.585,PANE),(G_,-2.86,-2.30,3.7,4.35,PANE),(R_,1.26,2.33,1.285,2.315,PANE),(R_,10.92,12.,1.325,2.32,PANE),(L_,3.1,4.1,1.3,2.3,PANE),(L_,8.6,9.6,1.3,2.3,PANE),(B_,-2.97,-2.41,3.7,4.35,PANE)): bx(h,pl,a,b,-.1,.02,z0,z1,c); bx(h,pl,a-.17,b+.2,-.1,.05,z1,z1+.22,OAKL)
     for x in (.36,-W-.36): h.box((x-.075,Y0-.1,2.95),(x+.075,Y1+.1,3.09),GUTTER)
