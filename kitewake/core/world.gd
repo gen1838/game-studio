@@ -33,6 +33,25 @@ func _ready() -> void:
 	Events.attack_ended.connect(func(kite: Node3D) -> void: _attackers.erase(kite))
 
 
+## The effects' shaders move by the flight's clock, whichever sky the flight has.
+func _process(_delta: float) -> void:
+	if ProjectSettings.has_setting("shader_globals/kw_time"):
+		RenderingServer.global_shader_parameter_set(&"kw_time", Game.seconds())
+
+
+## The values all shaders share start as project.godot declares them: a clear morning. A sky changes what it
+## wants. Without this, a sky that sets none of them would show the light and haze of the flight before.
+func _fresh_shader_values() -> void:
+	for setting: Dictionary in ProjectSettings.get_property_list():
+		var path: String = setting["name"]
+		if path.begins_with("shader_globals/"):
+			var declared: Dictionary = ProjectSettings.get_setting(path)
+			if not str(declared["type"]).begins_with("sampler"):
+				RenderingServer.global_shader_parameter_set(path.trim_prefix("shader_globals/"), declared["value"])
+	if ProjectSettings.has_setting("shader_globals/cloud_y"):
+		RenderingServer.global_shader_parameter_set(&"cloud_y", sea_level)
+
+
 ## Builds the flight. A restart keeps the sky, because building islands may be slow.
 func build(flight_name: String) -> void:
 	var keep_sky := sky != null and _sky_flight == flight_name
@@ -42,6 +61,7 @@ func build(flight_name: String) -> void:
 	if not keep_sky:
 		_clear_sky()
 		_sky_flight = flight_name
+		_fresh_shader_values()
 		# A flight may name a sky of its own, as the practice flight does.
 		sky = Parts.make(flight.get("sky", SKY), "res://core/standin/sky.gd")
 		sky.name = "Sky"

@@ -44,6 +44,7 @@ By the studio lead, 2026-12-25, so that several roles can build at the same time
 - **`KiteInput`**. `steer: Vector2` (x right, y up), `spread: float`, `slip: Vector2`, `fire`, `bell`, `line: bool`. Player, rivals and followers all fly the same kite through it. Nobody cheats, with one agreed exception: a rival gets extra pull while he climbs and gets into position. It never touches his aim, his warning or his opening.
 - **`Kite`** scene. Holds a `FlightModel`, hull, spring and a `pilot` whose `think(kite, delta)` returns a `KiteInput` each tick.
 - **Objects in the world** come through `sky/pieces.json`: size, solid boxes, triangles and moving parts of each thing by name. Environment keeps the list, props delivers the models. A `file` may point to `res://props/<name>.glb`; until that file exists, a plain stand-in of the same size is shown. If a model needs another size or part, props asks environment to change the list.
+- **Values all shaders share** (`global uniform`) are declared in `project.godot` under `[shader_globals]`, so they exist in every scene, also without the usual sky. `World` puts them back to these values before it makes a new sky, and sets `kw_time` in every picture. The sky changes the others. Ask the architect for a new one. A sky shader (`shader_type sky`) takes ordinary uniforms instead: Godot 4.8 gives it zeros for shared values in its first picture.
 - **Names and lines** come from `story/`. A name is written `{doorstep}` in a line and replaced from `names.json`.
 - **Buttons in hints.** One input action in square brackets, `[slip] when he whistles`, shows that button on the player's own device and stays until the player has done it. Known to do so: `steer`, `slip`, `spread`, `fire`, `bell`, `line`. Any other action shows its button and stays until the next goal. Without brackets a line is a goal and goes after six seconds. The ui finds the button, so never write a button's name.
 - **`Game.menu_deep`.** The ui sets it while a menu deeper than the pause screen is open. The pause action then does not resume the game.
@@ -87,9 +88,10 @@ Details added on 2026-12-25:
 ## Commands
 
 - `node kitewake/tools/setup.mjs`: finds or gets Godot 4.8 for this computer.
-- **`--own <folder>[,<folder>]`** works with the next three: they use the last commit plus only these folders from the working tree, in a private copy under `kitewake/.tools/own/`. Every role uses it. `kitewake/core/README.md` says more.
+- **`--own <folder>[,<folder>]`** works with the next four: they use the last commit plus only these folders from the working tree, in a private copy under `kitewake/.tools/own/`. Every role uses it. `kitewake/core/README.md` says more.
 - `node kitewake/tools/shot.mjs <drive.json> [--size 1920x1080]`: plays a drive and prints where the pictures and the log are. Without `out` or `file` they go to `shots/<drive>/` in `kitewake/.tools/` or in the private copy. Without `shots` it needs no window.
-- `node kitewake/tools/test.mjs [--only <part of a name>]`: developer checks, two processes at a time. `driver` and `release` are names too.
+- `node kitewake/tools/test.mjs [--only <part of a name>]`: developer checks, two processes at a time. `driver` and `release` are names too. A check called `test_drawn_...` runs with a window in a process of its own; only such a run reports materials that are drawn wrong.
+- `node kitewake/tools/measure.mjs [--full] [--flights a,b] [--seconds 600] [--again]`: flies flights 1 to 3 by itself in real time and writes down every picture over 16.7 ms. `--again` keeps the shaders compiled by the run before.
 - `node kitewake/tools/build.mjs test|windows|linux [folder]`: prints the build ID, `kite-` and 12 characters from a hash of the sources. A test build and a release of the same game share the ID. Program files stay out of Git.
 
 Without `--own` the commands take turns, and a file somebody is still writing can break your run. That way is for the final check before a commit.

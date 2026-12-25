@@ -116,3 +116,64 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=1
 anti_aliasing/quality/msaa_3d=1
 environment/defaults/default_clear_color=Color(0.62, 0.78, 0.92, 1)
+
+[shader_globals]
+
+; The values all shaders share (sky/shaders/world.gdshaderinc), as on a clear morning. They are declared here so
+; that they exist in every scene, also without the usual sky. sky/light.gd changes them and makes the two pictures.
+sun_dir={
+"type": "vec3",
+"value": Vector3(0.6455, 0.6157, -0.452)
+}
+haze_col={
+"type": "color",
+"value": Color(0.7373, 0.8392, 0.9176, 1)
+}
+haze_sun={
+"type": "color",
+"value": Color(1, 0.8902, 0.6902, 1)
+}
+haze_k={
+"type": "vec4",
+"value": Vector4(220, 0.00034, 70, 0.9)
+}
+shape_k={
+"type": "vec2",
+"value": Vector2(1, 0)
+}
+kite_at={
+"type": "vec4",
+"value": Vector4(0, -99999, 0, 0)
+}
+cloud_y={
+"type": "float",
+"value": 0.0
+}
+kw_time={
+"type": "float",
+"value": 0.0
+}
+cloud_lit={
+"type": "color",
+"value": Color(1, 0.9529, 0.8706, 1)
+}
+cloud_mid={
+"type": "color",
+"value": Color(0.6392, 0.7412, 0.902, 1)
+}
+cloud_low={
+"type": "color",
+"value": Color(0.3725, 0.5176, 0.7765, 1)
+}
+bounce={
+"type": "color",
+"value": Color(0.1882, 0.2039, 0.2353, 1)
+}
+nz={
+"type": "sampler2D",
+"value": ""
+}
+bl={
+"type": "sampler2D",
+"value": ""
+}

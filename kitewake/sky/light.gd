@@ -43,7 +43,7 @@ static func paint(called: String, own := "") -> ShaderMaterial:
 	var id := called + ":" + own
 	if not _paints.has(id):
 		var made := ShaderMaterial.new()
-		made.shader = load("res://sky/shaders/%s.gdshader" % called)
+		made.shader = load(called if called.begins_with("res://") else "res://sky/shaders/%s.gdshader" % called)
 		_paints[id] = made
 	return _paints[id]
 
@@ -52,7 +52,14 @@ static func tell(called: StringName, value: Variant) -> void:
 	RenderingServer.global_shader_parameter_set(called, value)
 
 
-## The shaders' global values are added here and not in project.godot, so the sky brings all it needs.
+## For what the sky itself uses too: its shader has values of its own (see sky.gdshader).
+func _tell_all(called: StringName, value: Variant) -> void:
+	tell(called, value)
+	_dome.set_shader_parameter(called, value)
+
+
+## Gives the shaders' global values their first content. Where project.godot declares them, for scenes without a sky,
+## they exist already; the island bake and older copies of the project declare none, so there they are added.
 static func _ready_globals() -> void:
 	if not _pictures.is_empty():
 		return
@@ -71,7 +78,12 @@ static func _ready_globals() -> void:
 		var picture := noise.get_seamless_image(512, 512)
 		picture.generate_mipmaps()
 		_pictures.append(ImageTexture.create_from_image(picture))
-	var add := RenderingServer.global_shader_parameter_add
+	var declared := ProjectSettings.has_setting("shader_globals/sun_dir")
+	var add := func(called: StringName, type: RenderingServer.GlobalShaderParameterType, value: Variant) -> void:
+		if declared:
+			RenderingServer.global_shader_parameter_set(called, value)
+		else:
+			RenderingServer.global_shader_parameter_add(called, type, value)
 	add.call(&"sun_dir", RenderingServer.GLOBAL_VAR_TYPE_VEC3, Vector3.UP)
 	add.call(&"shape_k", RenderingServer.GLOBAL_VAR_TYPE_VEC2, Vector2(1.0, 0.0))
 	add.call(&"kite_at", RenderingServer.GLOBAL_VAR_TYPE_VEC4, NO_KITE)
@@ -106,6 +118,7 @@ func dress() -> void:
 	_dressed = true
 	_ready_globals()
 	_dome.shader = load("res://sky/shaders/sky.gdshader")
+	_dome.set_shader_parameter("nz", _pictures[0])
 	var dome := Sky.new()
 	dome.sky_material = _dome
 	_look.background_mode = Environment.BG_SKY
@@ -158,9 +171,9 @@ func set_hour(hour: float, weather := 0.0) -> void:
 		sun.light_color = _hour["c"]
 	if not _dressed:
 		return
-	tell(&"sun_dir", _sun.basis.z.normalized())
+	_tell_all(&"sun_dir", _sun.basis.z.normalized())
 	for field: String in COLOURS:
-		tell(COLOURS[field], _hour[field])
+		_tell_all(COLOURS[field], _hour[field])
 	_look.ambient_light_color = _hour["amb"]
 	_look.ambient_light_energy = _hour["ae"]
 	_dome.set_shader_parameter("cover", weather)
@@ -183,8 +196,8 @@ func set_inside_cloud(amount: float, sight: float, clear: float, shape_sight := 
 	tell(&"shape_k", Vector2(2.2 / shape_sight / thick, smoothstep(0.3, 1.0, amount)))
 	tell(&"haze_k", Vector4(start, thick, k[2], lerpf(k[3], 1.0, amount)))
 	var haze := (_hour["hz"] as Color).darkened(0.12 * amount)
-	tell(&"haze_col", haze)
-	tell(&"haze_sun", (_hour["hs"] as Color).lerp(haze, amount * 0.85))
+	_tell_all(&"haze_col", haze)
+	_tell_all(&"haze_sun", (_hour["hs"] as Color).lerp(haze, amount * 0.85))
 	# Inside, the haze is the cloud. The heaps' own surfaces would only show as hard edges in the white.
 	for called: String in _paints:
 		if called.begins_with("cloud:"):

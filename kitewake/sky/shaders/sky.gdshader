@@ -1,5 +1,11 @@
 shader_type sky;
-#include "world.gdshaderinc"
+// Own values, not the shared ones: Godot 4.8 gives a sky shader zeros for those in its first picture.
+uniform vec3 sun_dir = vec3(0.0, 1.0, 0.0);
+uniform vec4 haze_col : source_color = vec4(1.0);
+uniform vec4 haze_sun : source_color = vec4(1.0);
+uniform vec4 cloud_mid : source_color = vec4(1.0);
+uniform vec4 cloud_low : source_color = vec4(1.0);
+uniform sampler2D nz : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform vec4 zenith : source_color = vec4(0.2,0.45,0.8,1.0);
 uniform vec4 middle : source_color = vec4(0.5,0.73,0.93,1.0);
 uniform vec4 streak : source_color = vec4(1.0,0.97,0.92,1.0);
