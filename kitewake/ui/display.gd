@@ -12,8 +12,16 @@ const BELL_SECONDS := 1.4
 const SAME_BELL := 0.3
 ## Marks for something beside the picture stay this far inside it.
 const INSET := 46.0
-## Metres over a deck from which the kite's own shadow shows how to land. The goal then leaves the middle.
-const SHADOW_FROM := 30.0
+const TOP := 12.0
+## Words stay this far from the line through the middle of the screen.
+const MIDDLE := 180.0
+## The goal is narrower than speech, because the wing tip comes near it, and more so on a less wide screen.
+const GOAL_LEAST := 300.0
+const GOAL_MOST := 370.0
+const WING := 0.36
+## How much is left of words that something passes behind, and metres up to which it matters.
+const THIN := 0.25
+const WATCHED_TO := 700.0
 
 var mirror := UiMirror.new()
 var prompt := UiPrompt.new()
@@ -29,10 +37,6 @@ var _open_rivals: Dictionary[Node3D, float] = {}
 ## "kite": its instance, "struck": seconds}.
 var _rings: Array[Dictionary] = []
 var _faces := UiFaces.new()
-## True once the goal had to make room for the shadow, until it goes: it never jumps back and forth.
-var _aside := false
-## Lower edge of the banner and the prompt.
-var _banner_foot := 600.0
 
 
 func _ready() -> void:
@@ -44,14 +48,19 @@ func _ready() -> void:
 	Events.kite_stalled.connect(func(kite: Node3D) -> void: _stalled = _stalled or _is_player(kite))
 	Events.kite_recovered.connect(func(kite: Node3D) -> void: _stalled = _stalled and not _is_player(kite))
 	Events.kite_opened.connect(func(kite: Node3D, seconds: float) -> void:
-		if not _is_player(kite):
+		if not _is_player(kite) and UiMirror.is_here(kite):
+			UiMirror.when_gone(kite, _close)
 			_open_rivals[kite] = Game.seconds() + seconds)
-	Events.kite_closed.connect(func(kite: Node3D) -> void: _open_rivals.erase(kite))
-	Events.kite_removed.connect(func(kite: Node3D) -> void: _open_rivals.erase(kite))
+	Events.kite_closed.connect(_close)
+	Events.kite_removed.connect(_close)
 	Events.bell_answered.connect(_bell)
 	Events.bell_rung.connect(func(kite: Node3D, at: Vector3) -> void:
 		if _ear().distance_to(at) <= Rules.num("later.bell_reach"):
 			_bell(kite, at, false))
+
+
+func _close(kite: Node3D) -> void:
+	_open_rivals.erase(kite)
 
 
 func clear() -> void:
@@ -72,6 +81,9 @@ func edge() -> float:
 ## Shows a bell when its sound arrives, as somebody who hears it would notice it.
 func _bell(kite: Node3D, at: Vector3, false_bell: bool) -> void:
 	if not Options.on("sound_signs") or Game.world == null or not is_instance_valid(Game.world.player) or _is_player(kite):
+		return
+	# A bell may have no kite, but the kite of a flight that is over has no bell.
+	if kite != null and not UiMirror.is_here(kite):
 		return
 	var id := kite.get_instance_id() if is_instance_valid(kite) else 0
 	for ring: Dictionary in _rings:
@@ -99,52 +111,59 @@ func _is_player(kite: Node3D) -> bool:
 	return Game.world != null and kite == Game.world.player
 
 
-func _physics_process(_delta: float) -> void:
-	_aside = prompt.visible and (_aside or _is_over_deck())
-
-
-func _is_over_deck() -> bool:
-	if Game.phase != Game.FLYING or Game.world == null or not is_instance_valid(Game.world.player):
-		return false
-	var at := Game.world.player.global_position
-	var ray := PhysicsRayQueryParameters3D.create(at, at + Vector3.DOWN * SHADOW_FROM)
-	if Game.world.player is CollisionObject3D:
-		ray.exclude = [(Game.world.player as CollisionObject3D).get_rid()]
-	var ground: Object = Game.world.get_world_3d().direct_space_state.intersect_ray(ray).get("collider")
-	return ground is Node and (ground as Node).is_in_group(&"deck")
-
-
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not visible or Game.world == null or not is_instance_valid(Game.world.player):
 		return
 	for i: int in range(_rings.size() - 1, -1, -1):
 		if Game.seconds() - _rings[i]["from"] > BELL_SECONDS:
 			_rings.remove_at(i)
 	var plate := plate_size()
-	var room := size.x - 2.0 * (plate.x + edge() + 14.0)
-	var base := size.y - UiLook.MARGIN
-	if room < 400.0:
-		# A narrow screen: the middle goes above the plates and may be as wide as it needs.
-		room = size.x - 2.0 * UiLook.MARGIN
-		base -= plate.y + 10.0
 	var stalled := _is_stalled(Game.world.player)
-	room = minf(room, 780.0 * UiLook.text_scale)
+	# Tam, the kite, the aim and nearly every target are in the middle: in a climb the aim goes up to the top,
+	# in a dive the kite goes down to the foot. So words stand at the left, speech above and the goal below.
+	var room := size.x * 0.5 - edge() - MIDDLE
 	air_line.held = stalled
-	air_line.place(Vector2(size.x * 0.5, base), room)
-	_banner_foot = base
-	if _aside or air_line.visible and UiLook.text_scale > 1.2:
-		# Left, over the plate: near a deck the shadow needs the middle, and two large pieces above each
-		# other would hide the kite.
-		prompt.place(Vector2(edge(), base - plate.y - 10.0), plate.x, true)
-	else:
-		prompt.place(Vector2(size.x * 0.5, base - air_line.room_kept()), room)
-	# A stall takes the prompt's place: one thing at a time.
-	prompt.modulate.a = 0.0 if stalled else 1.0
+	air_line.place(Vector2(edge(), TOP), room)
+	prompt.place(Vector2(edge(), size.y - UiLook.MARGIN - plate.y - 10.0), clampf(size.x * 0.5 - size.y * WING - edge(), GOAL_LEAST, GOAL_MOST), true)
+	var watched := _watched()
+	_see_through(air_line, watched, 1.0, delta)
+	# A stall takes the place of both: one thing at a time.
+	_see_through(prompt, watched, 0.0 if stalled else 1.0, delta)
 	mirror.position = Vector2((size.x - mirror.size.x) * 0.5, 12.0)
 	# Whoever has fallen needs no mirror, and the banner needs the middle.
 	mirror.visible = Game.phase != Game.DOWN
 	_collect_parts(plate)
 	queue_redraw()
+
+
+## Where the aim and every kite ahead stand on the screen.
+func _watched() -> Array[Vector2]:
+	var found: Array[Vector2] = []
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return found
+	var places: Array[Vector3] = [aim_point(Game.world.player)]
+	for kite: Node3D in Game.world.kites():
+		if not _is_player(kite) and kite.global_position.distance_to(camera.global_position) < WATCHED_TO:
+			places.append(kite.global_position)
+	for place: Vector3 in places:
+		if not camera.is_position_behind(place):
+			found.append(_to_screen(camera, place))
+	return found
+
+
+## Words never hide a kite or the aim: while one is under them, they thin out.
+func _see_through(words: Control, watched: Array[Vector2], usual: float, delta: float) -> void:
+	var box := words.get_rect().grow(20.0)
+	var to := minf(usual, THIN) if watched.any(box.has_point) else usual
+	# A stall counts at once.
+	words.modulate.a = to if usual <= 0.0 else move_toward(words.modulate.a, to, delta * 5.0)
+
+
+## Under the mirror's place while the glass is away, else at the left, where nobody speaks during a stall.
+func _stall_foot() -> Vector2:
+	var box := _banner_box(Vector2.ZERO, UiText.of("stall"), UiText.of("stall_help"))
+	return Vector2(edge() + box.size.x * 0.5 if mirror.is_out() or mirror.in_danger() else size.x * 0.5, TOP + box.size.y)
 
 
 func _collect_parts(plate: Vector2) -> void:
@@ -163,7 +182,7 @@ func _collect_parts(plate: Vector2) -> void:
 	if Game.phase == Game.DOWN:
 		parts["banner"] = _banner_box(Vector2(size.x * 0.5, size.y * 0.42), UiText.of("down"), UiText.of("down_help"))
 	elif _is_stalled(kite):
-		parts["banner"] = _banner_box(Vector2(size.x * 0.5, _banner_foot), UiText.of("stall"), UiText.of("stall_help"))
+		parts["banner"] = _banner_box(_stall_foot(), UiText.of("stall"), UiText.of("stall_help"))
 
 
 func _shows_kite(kite: Node3D) -> bool:
@@ -190,7 +209,7 @@ func _draw() -> void:
 	if _shows_kite(kite):
 		_draw_right(kite)
 	if _is_stalled(kite) and Game.phase != Game.DOWN:
-		_banner(Vector2(size.x * 0.5, _banner_foot), UiText.of("stall"), UiText.of("stall_help"))
+		_banner(_stall_foot(), UiText.of("stall"), UiText.of("stall_help"))
 	elif Game.phase == Game.DOWN:
 		_banner(Vector2(size.x * 0.5, size.y * 0.42), UiText.of("down"), UiText.of("down_help"), UiLook.CALM)
 

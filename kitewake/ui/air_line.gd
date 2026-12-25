@@ -1,7 +1,9 @@
 class_name UiAirLine
 extends Control
-## Words shouted in the air: one line at a time, low on the screen. A whistle takes it away until the attack
+## Words shouted in the air: one line at a time, at the top left, off the kite and the aim. A whistle takes it away until the attack
 ## has passed. Lines marked "must" in the story wait for that; the rest is dropped.
+## A line with "cuts": true takes the place of the one that shows and of all that wait; they do not come back.
+## Under a whistle it waits like a "must".
 
 const GAP := 0.25
 
@@ -38,6 +40,11 @@ func say(speaker: String, text: String) -> void:
 	var must: bool = entry.get("must", str(entry.get("note", "")).contains("must"))
 	if str(entry["who"]).is_empty():
 		entry["who"] = speaker
+	if entry.get("cuts", false):
+		must = true
+		_waiting.clear()
+		_now = {}
+		_until = -1.0
 	entry["must"] = must
 	if _in_danger() and not must:
 		return
@@ -53,11 +60,8 @@ static func seconds_for(text: String) -> float:
 	return clampf(1.1 + text.length() / 15.0, 1.8, 6.0)
 
 
-func room_kept() -> float:
-	return size.y + 10.0 if visible else 0.0
-
-
-func place(foot: Vector2, room: float) -> void:
+## `corner` is its upper left one, `room` the most it may be wide.
+func place(corner: Vector2, room: float) -> void:
 	if held:
 		_until += Game.seconds() - _seen
 	_seen = Game.seconds()
@@ -80,7 +84,9 @@ func place(foot: Vector2, room: float) -> void:
 	var wide := minf(maxf(font.get_string_size(_now["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0, _name_width()), room - face - 40.0)
 	var tall := font.get_multiline_string_size(_now["text"], HORIZONTAL_ALIGNMENT_LEFT, wide, high).y
 	size = Vector2(wide + face + 40.0, tall + _name_height() + 20.0)
-	position = (foot - Vector2(size.x * 0.5, size.y)).round()
+	if _has_face():
+		size.y = maxf(size.y, _face_size().y + 20.0)
+	position = corner.round()
 	queue_redraw()
 
 
@@ -90,7 +96,16 @@ func _in_danger() -> bool:
 
 ## Width kept for the portrait. Nothing for somebody who has none.
 func _face_room() -> float:
-	return 74.0 if _faces.picture(_now["who"]) != null else 4.0
+	return _face_size().x + 8.0 if _has_face() else 4.0
+
+
+func _has_face() -> bool:
+	return _faces.picture(_now["who"]) != null
+
+
+## Always the same shape, whatever the words need: a short line must not cut the face.
+func _face_size() -> Vector2:
+	return (Vector2(76.0, 84.0) * lerpf(1.0, UiLook.text_scale, 0.4)).round()
 
 
 func _name_height() -> float:
@@ -107,8 +122,8 @@ func _draw() -> void:
 	var font := UiLook.font()
 	var high := UiLook.size(UiLook.BODY + 1)
 	draw_style_box(UiPaper.tag(UiLook.PLATE, 7), Rect2(Vector2.ZERO, size))
-	if _faces.picture(_now["who"]) != null:
-		var frame := Rect2(10.0, 9.0, 66.0, size.y - 18.0)
+	if _has_face():
+		var frame := Rect2(Vector2(10.0, 10.0), _face_size())
 		draw_rect(frame, _faces.colour_of(_now["who"]))
 		_faces.draw_head(self, _now["who"], frame)
 		draw_rect(frame, UiLook.INK, false, 3.0)

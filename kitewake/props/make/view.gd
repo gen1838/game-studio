@@ -5,6 +5,8 @@ extends Node3D
 
 var light := SkyLight.new()
 var camera := Camera3D.new()
+var stands: Dictionary[String, Transform3D] = {} # where the first piece of each name stands on the island
+var middle := Vector3.ZERO # of the island that is shown
 var parts: Dictionary[String, Array] = {}
 
 
@@ -42,8 +44,14 @@ func _ready() -> void:
 	print("empty: %d draw calls, %d triangles" % [empty[0], empty[1]] if wish.get("things", []).is_empty() and not wish.has("island") else "")
 	for shot: Dictionary in wish["shots"]:
 		_turn(shot.get("turn", {}))
+		SkyLight.tell(&"kw_time", shot.get("time", 0.0))
 		camera.fov = shot.get("fov", 60.0)
-		camera.look_at_from_position(_vec(shot["from"]), _vec(shot["to"]))
+		var island := middle if shot.get("on_island", false) else Vector3.ZERO
+		if shot.has("beside"): # "from" and "to" are seen from this piece of the island, in its own axes
+			var on: Transform3D = stands[shot["beside"]].orthonormalized()
+			camera.look_at_from_position(on * _vec(shot["from"]), on * _vec(shot["to"]))
+		else:
+			camera.look_at_from_position(island + _vec(shot["from"]), island + _vec(shot["to"]))
 		light.follow(camera.position)
 		for i in 4:
 			await get_tree().process_frame
@@ -71,7 +79,8 @@ func _turn(turn: Dictionary) -> void:
 func _thing(thing: Dictionary) -> void:
 	var root := (load("res://props/" + thing["file"]) as PackedScene).instantiate() as Node3D
 	root.position = _vec(thing.get("at", [0, 0, 0]))
-	root.rotation_degrees.y = thing.get("yaw", 0.0)
+	root.rotation_degrees = Vector3(thing.get("pitch", 0.0), thing.get("yaw", 0.0), 0.0)
+	root.scale = Vector3.ONE * float(thing.get("size", 1.0))
 	add_child(root)
 	var skin := {}
 	for called: String in thing.get("skin", {}):
@@ -84,6 +93,9 @@ func _thing(thing: Dictionary) -> void:
 			node.queue_free()
 			continue
 		node.mesh = AnimeLook.painted(node.mesh, skin)
+		for move: String in ["spin", "ticks", "breath", "swing", "wave"]:
+			for i in node.mesh.get_surface_count() if thing.has(move) else 0:
+				(node.mesh.surface_get_material(i) as ShaderMaterial).set_shader_parameter(move, thing[move])
 		node.layers = SkyLight.LAND_LAYER
 		if not thing.get("far", false):
 			AnimeLook.dress(node)
@@ -127,7 +139,51 @@ func _island(wish: Dictionary) -> void:
 				places.append(on * Transform3D(Basis.IDENTITY, _vec(at)))
 		baked.pieces.erase(called)
 		baked.pieces[one["as"]] = places
+	# "add": {"wind_flag": {"file": .., "wave": .., "at": [[x, z, yaw, size], ..], "up": m}} puts new things on it, and
+	# takes away what the stand-in drew there: "clear": [m round it, m round it for cloth].
+	var add: Dictionary = wish.get("add", {})
+	for called: String in add:
+		var one: Dictionary = add[called]
+		var places: Array[Transform3D] = []
+		for at: Array in one["at"]:
+			var foot := Vector2(at[0], at[1])
+			if one.has("clear"):
+				baked.things = _without(baked.things, foot, one["clear"][0])
+				baked.cloth = _without(baked.cloth, foot, one["clear"][1])
+				grounds[foot] = low
+			places.append(Transform3D(Basis(Vector3.UP, at[2]) * Basis.from_scale(Vector3.ONE * float(at[3])), Vector3(at[0], grounds[foot] + float(one.get("up", 0.0)) * float(at[3]), at[1])))
+		if one.has("on"):
+			for on: Transform3D in baked.pieces[one["on"]]:
+				for at: Array in one["steps"]:
+					places.append(on.orthonormalized() * Transform3D(Basis.IDENTITY, _vec(at)))
+		list[called] = {"file": "res://props/" + one["file"], "wave": one.get("wave", 0.0), "size": [1, 1, 1], "solid": false}
+		baked.pieces[called] = places
+	middle = IslandMaker.middle(place)
 	SkyPieces.use_list(list)
-	for on: Transform3D in baked.pieces["harbour_winch"]:
-		print("harbour winch at ", IslandMaker.middle(place) + on.origin, " looks along ", on.basis.z)
+	for called: String in baked.pieces:
+		stands[called] = Transform3D(Basis.IDENTITY, middle) * baked.pieces[called][0]
 	add_child(SkyIsland.make(wish["id"], place, true))
+
+
+var grounds: Dictionary[Vector2, float] = {}
+var low := 0.0
+
+## The mesh without its triangles that lie wholly within `wide` of a place on the ground. `low`: how deep they went.
+func _without(mesh: ArrayMesh, foot: Vector2, wide: float) -> ArrayMesh:
+	var from := mesh.surface_get_arrays(0)
+	var points: PackedVector3Array = from[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = from[Mesh.ARRAY_NORMAL]
+	var colours: PackedColorArray = from[Mesh.ARRAY_COLOR]
+	var bag := SkyKit.Bag.new()
+	var least := INF
+	for i in range(0, points.size(), 3):
+		if range(i, i + 3).all(func(k: int) -> bool: return Vector2(points[k].x, points[k].z).distance_to(foot) < wide):
+			least = minf(least, minf(points[i].y, minf(points[i + 1].y, points[i + 2].y)))
+			continue
+		for k in range(i, i + 3):
+			bag.v.append(points[k])
+			bag.n.append(normals[k])
+			bag.c.append(colours[k])
+	if least < INF and wide < 3.0:
+		low = least
+	return bag.mesh()

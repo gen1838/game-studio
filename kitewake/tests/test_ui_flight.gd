@@ -256,42 +256,67 @@ func _nothing_covered(where: String, wanted: Array) -> void:
 				t.ok(not parts[one].intersects(parts[other]), "%s: %s %s and %s %s" % [where, one, parts[one], other, parts[other]])
 
 
-func test_the_goal_leaves_the_shadow_free(check: Check) -> void:
+class Hold:
+	extends RefCounted
+	var pitch := 0.0
+	var turn := 0.0
+
+	func think(kite: Node3D, _delta: float) -> KiteInput:
+		var input := KiteInput.new()
+		input.steer = Vector2(turn, clampf((deg_to_rad(pitch) - kite.global_rotation.x) * 4.0, -1.0, 1.0))
+		return input
+
+
+## Goal and speech keep off Tam, her wings and the aim, however she flies. A kite that passes behind the words
+## stays in sight.
+func test_words_keep_off_the_kite(check: Check) -> void:
+	await begin(check)
+	var window := t.tree.root.size
+	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(1024, 768)]:
+		t.tree.root.size = screen_size
+		for text_size: float in [1.0, 1.5]:
+			Options.put("text_size", text_size)
+			Options.apply(t.tree)
+			for way: Array in [["level", 0, 0], ["climbing", 60, 0], ["left", 0, -1], ["right", 0, 1], ["diving", -45, 0], ["steep", -65, 0]]:
+				await fly_high()
+				var me := Game.world.player
+				var hold := Hold.new()
+				hold.pitch = way[1]
+				hold.turn = way[2]
+				me.set(&"pilot", hold)
+				Game.world.put(me, {"position": [0, 900, 0], "pitch": way[1], "speed": 45})
+				Events.goal_changed.emit("[slip] Red pennant, whistle, then slip aside, and wait for the end.")
+				Events.line_spoken.emit("barnaby", "Stay beside my wingtip and do not follow straight behind me, or you will feel every beat.")
+				await wait(45)
+				await wait(1)
+				var camera := me.get_viewport().get_camera_3d()
+				# Wing tips, mast, Tam from hands to feet, and the aim.
+				var points: Array[Vector3] = [UiDisplay.aim_point(me)]
+				for at: Vector3 in [Vector3(-3.55, 0.4, 0), Vector3(3.55, 0.4, 0), Vector3(0, 1.5, 0), Vector3(0, 0, -1.3), Vector3(-0.5, -0.6, 0), Vector3(0.5, -0.6, 0), Vector3(0, -1.33, 1.3)]:
+					points.append(me.global_transform * at)
+				for part: String in ["goal", "talk"]:
+					t.ok(display().parts.has(part), "%s: %s shows" % [way[0], part])
+					for point: Vector3 in points:
+						t.ok(not display().parts.get(part, Rect2()).has_point(camera.unproject_position(point)), "%s, text %s, %s: %s covers %s" % [screen_size, text_size, way[0], part, me.to_local(point)])
+	t.tree.root.size = window
+	await finish()
+
+
+func test_words_thin_out_before_a_kite(check: Check) -> void:
 	await begin(check)
 	use_own_words()
 	await fly_high()
-	Events.goal_changed.emit("goal")
-	await wait(3)
-	await wait(1)
-	# Each wait has a second part, because the display moves in the picture after the tick.
-	var middle := display().size.x * 0.5
-	t.near(display().parts["goal"].get_center().x, middle, 2.0, "high up it stands in the middle")
-	var deck := StaticBody3D.new()
-	var shape := CollisionShape3D.new()
-	shape.shape = BoxShape3D.new()
-	(shape.shape as BoxShape3D).size = Vector3(400, 2, 400)
-	deck.add_child(shape)
-	deck.position = Game.world.player.global_position + Vector3.DOWN * 20.0
-	Game.world.add_child(deck)
-	await wait(4)
-	await wait(1)
-	t.near(display().parts["goal"].get_center().x, middle, 2.0, "over a rock too")
-	deck.add_to_group(&"deck")
-	await wait(4)
-	await wait(1)
-	t.ok(display().parts["goal"].end.x < middle * 0.5, "over a deck it goes to the left")
-	t.ok(not display().parts["goal"].intersects(display().parts["speed"]), "and covers nothing")
-	deck.free()
-	await wait(4)
-	await wait(1)
-	t.ok(display().parts["goal"].end.x < middle * 0.5, "it does not jump back")
-	Events.goal_changed.emit("")
-	await wait(4)
-	await wait(1)
-	Events.goal_changed.emit("goal")
-	await wait(4)
-	await wait(1)
-	t.near(display().parts["goal"].get_center().x, middle, 2.0, "the next one stands in the middle again")
+	var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, -100]})
+	Events.line_spoken.emit("barnaby", "must")
+	await _hold_all({rival: Vector3(0, 0, -100)}, 20)
+	var line := display().air_line
+	t.near(line.modulate.a, 1.0, 0.01, "words are solid")
+	var camera := Game.world.player.get_viewport().get_camera_3d()
+	var under := Game.world.player.to_local(camera.project_position(line.get_rect().get_center(), 100.0))
+	await _hold_all({rival: under}, 25)
+	t.near(line.modulate.a, UiDisplay.THIN, 0.01, "a kite behind them shows through")
+	await _hold_all({rival: Vector3(0, 0, -100)}, 25)
+	t.near(line.modulate.a, 1.0, 0.01, "and they come back")
 	await finish()
 
 
@@ -311,4 +336,36 @@ func test_the_aim_ring_follows_the_shake(check: Check) -> void:
 		var way := kite.global_basis * (Vector3.FORWARD.rotated(Vector3.UP, 0.1) if kite is Shaky else Vector3.FORWARD)
 		t.near(UiDisplay.aim_point(kite).distance_to(way * 150.0), 0.0, 0.1, "the ring stands where the bolt goes")
 		kite.free()
+	await finish()
+
+
+func test_a_line_that_cuts_in(check: Check) -> void:
+	await begin(check)
+	var words := WORDS.duplicate()
+	words["must_2"] = {"who": "barnaby", "text": "Mind the second rock.", "must": true}
+	words["cut"] = {"who": "barnaby", "text": "Half my cloth is gone!", "cuts": true}
+	Words.use(words, JSON.parse_string(FileAccess.get_file_as_string(Words.NAMES)))
+	await fly_high()
+	var line := display().air_line
+	for each: String in ["must", "must_2", "plain"]:
+		Events.line_spoken.emit("barnaby", each)
+	await wait(6)
+	t.equal(line._now.get("text"), WORDS["must"]["text"], "a line shows and others wait")
+	Events.line_spoken.emit("barnaby", "cut")
+	await wait(6)
+	t.ok(line.visible and line._now.get("text") == words["cut"]["text"], "it cuts in at once: %s" % line._now)
+	await wait(300)
+	t.ok(not line.visible, "those it removed do not come back: %s" % line._now)
+	var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
+	Events.line_spoken.emit("barnaby", "must")
+	await wait(4)
+	Events.attack_warned.emit(rival, Game.world.player)
+	await wait(4)
+	Events.line_spoken.emit("barnaby", "cut")
+	await wait(4)
+	t.ok(not line.visible, "under a whistle it waits")
+	Events.attack_ended.emit(rival)
+	await wait(6)
+	t.ok(line.visible and line._now.get("text") == words["cut"]["text"], "then it is the first: %s" % line._now)
+	t.ok(line._waiting.is_empty(), "and the only one")
 	await finish()

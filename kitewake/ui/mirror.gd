@@ -57,19 +57,36 @@ func _ready() -> void:
 	_slip.visible = false
 	add_child(_slip)
 	Events.attack_warned.connect(_warn)
-	Events.attack_ended.connect(func(kite: Node3D) -> void:
-		_warnings.erase(kite)
-		others.erase(kite))
+	Events.attack_ended.connect(_forget)
 	Events.attack_dodged.connect(func(kite: Node3D, _by: Node3D) -> void:
 		if Game.world != null and kite == Game.world.player:
 			_dodges += 1)
 
 
-## Shows until attack_ended, which comes exactly once for each attack. Only a restart, the harbour and the
-## title take kites away without it; then the display calls `clear`.
+## False for a kite whose flight is over. World takes it out of the tree at once, or marks it, and frees it at
+## the end of the tick, so signals about it still come. Ask before keeping or showing anything.
+static func is_here(kite: Node3D) -> bool:
+	return is_instance_valid(kite) and kite.is_inside_tree() and not kite.is_queued_for_deletion()
+
+
+## Calls `forget` when this kite leaves, however it leaves, while it can still be named.
+static func when_gone(kite: Node3D, forget: Callable) -> void:
+	var gone := forget.bind(kite)
+	if not kite.tree_exiting.is_connected(gone):
+		kite.tree_exiting.connect(gone, CONNECT_ONE_SHOT)
+
+
+func _forget(kite: Node3D) -> void:
+	_warnings.erase(kite)
+	others.erase(kite)
+
+
+## Shows until attack_ended, which comes exactly once for each attack, or until the attacker is gone: a
+## restart, the harbour and the title take kites away without it.
 func _warn(kite: Node3D, target: Node3D) -> void:
-	if Game.world == null or kite == Game.world.player:
+	if Game.world == null or kite == Game.world.player or not is_here(kite) or not is_here(target):
 		return
+	when_gone(kite, _forget)
 	if target == Game.world.player:
 		_warnings[kite] = true
 	elif Options.on("sound_signs"):

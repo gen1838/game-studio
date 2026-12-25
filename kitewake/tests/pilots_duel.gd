@@ -18,6 +18,8 @@ const CLIMB := &"climb"
 const CHASE := &"chase"
 ## Flies to the warm air between attacks and circles up in it. Needs a WarmSky.
 const WARM := &"warm"
+## As CHASE, but climbs first and comes down on him. For Vesna, whom nobody catches on the level.
+const FROM_ABOVE := &"from_above"
 ## m/s. A dive ends here: who dives longer cannot be passed, and gets no opening.
 const FAST_ENOUGH := 42.0
 
@@ -97,6 +99,7 @@ class Person:
 	var _answered := false
 	var _side := 1.0
 	var _calm := 0.0
+	var _coming_down := false
 	var _late := 0.0
 	var _wander := Vector2.ZERO
 	var _past: PackedVector3Array = []
@@ -145,11 +148,18 @@ class Person:
 		var shaken: Vector3 = (target + right * deg_to_rad(_wander.x) + ahead.cross(-right) * deg_to_rad(_wander.y)).normalized()
 		var calm := rival.state in Rival.REPOSITIONING
 		_calm = _calm + delta if calm else 0.0
+		if kite.position.y - his.position.y > 80.0:
+			_coming_down = true
+		elif kite.position.y - his.position.y < 10.0 and distance > 150.0:
+			_coming_down = false
+		var climbs := plan == FROM_ABOVE and not _coming_down
 		var chases := rival.state == Rival.LEAVE or rival.state == Rival.PASS and (passed or rival.head_on) \
-				or plan == CHASE and (not under_fire or rival.head_on and rival.state != Rival.PASS)
+				or plan in [CHASE, FROM_ABOVE] and (not under_fire or rival.head_on and rival.state != Rival.PASS)
 		var wish: Vector3 = Rival._pitched(ahead, 0.0)
 		var gain := 1.5
-		if chases:
+		if climbs and (distance > 130.0 or not chases):
+			wish = Rival._pitched(shaken, 8.0 if model.speed > 26.0 else (5.0 if model.speed > 22.0 else -3.0))
+		elif chases:
 			wish = shaken
 			gain = skill["gain"]
 			if plan == CHASE and calm and distance > 150.0 and model.speed < skill["cruise"] and wish.y > 0.03:

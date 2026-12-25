@@ -1,0 +1,49 @@
+{
+  "order": 8,
+  "title": "The Goose",
+  "about": "Bring back {vesna}'s crates.",
+  "story": "a2_f8",
+  "next": "stop_thief",
+  "sea_level": 40,
+  "time_of_day": 10,
+  "islands": ["halfloaf", "sun_rock_halfloaf"],
+  "start": {"position": [1235, 205, 2500], "yaw": 330, "pitch": 0, "speed": 32},
+
+  "air": [
+    {"id": "crate_air", "kind": "warm", "at": [1480, 2600], "top": 270, "seeds": 60},
+    {"id": "far_cloud", "kind": "cloud", "at": [1830, 95, 2250], "size": [260, 90, 240]}
+  ],
+
+  "steps": [
+    {"id": "letter", "piece": "post", "on": "halfloaf.liv", "to": "sten", "goal": "any_post_goal", "hint": "any_post_hint", "button": "spread"},
+    {"id": "shoes", "piece": "hook", "goal": "a2_f8_goal", "hint": "a2_f8_hint", "button": "line",
+      "crates": [
+        {"id": "crate_left", "at": [1330, 190, 2420], "drift": [1.0, 0, 0.3]},
+        {"id": "crate_right", "at": [1430, 190, 2790], "drift": [1.2, -0.6, 0], "lost_below": 48}
+      ],
+      "checkpoint": {"position": [1130, 205, 2360], "yaw": 100, "speed": 32}},
+    {"id": "goose", "piece": "hook", "hint": "a2_f8_hint_2", "hint_when": {"flinched": 3},
+      "crates": [{"id": "crate_goose", "at": [1700, 175, 2600], "drift": [0.8, 0, 0], "shy": 24}],
+      "checkpoint": {"position": [1440, 195, 2700], "yaw": 100, "speed": 32}},
+    {"id": "home", "piece": "land", "on": "halfloaf.harbour",
+      "checkpoint": {"position": [1560, 200, 2450], "yaw": 270, "speed": 30}}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f8_200", "when": {"back": 3}, "repeat": 10},
+    {"say": "a2_f8_230", "when": {"posted": "sten"}},
+    {"say": "a2_f8_240", "when": {"after": "a2_f8_230"}},
+    {"say": "a2_f8_100", "when": {"step": "shoes", "crate_near": 130}, "button": "line"},
+    {"say": "a2_f8_110", "when": {"threw": "far"}, "repeat": 6, "most": 2},
+    {"say": "a2_f8_120", "when": {"threw": "fast"}, "repeat": 6, "most": 2},
+    {"say": "a2_f8_130", "when": [{"hooked": "crate_left"}, {"hooked": "crate_right"}]},
+    {"say": "a2_f8_140", "when": {"hooked": "crate_left", "done": "shoes"}},
+    {"say": "a2_f8_150", "when": {"sinking": true}, "repeat": 12, "most": 2},
+    {"say": "a2_f8_160", "when": {"step": "goose", "crate_near": 160}},
+    {"say": "a2_f8_170", "when": {"after": "a2_f8_160"}},
+    {"say": "a2_f8_210", "when": {"flinched": 2}},
+    {"say": "a2_f8_180", "when": [{"hooked": "crate_goose", "since": 0.5}, {"hooked": "crate_goose", "faster": 32}], "repeat": 9, "most": 3},
+    {"say": "a2_f8_190", "when": {"after": "a2_f8_180", "hooked": "crate_goose", "slower": 26}}
+  ]
+}

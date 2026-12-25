@@ -12,6 +12,8 @@ const LINK := 0.36
 ## Thickness of ink on a pilot and on the head, as a share of the kite's.
 const FINE := 0.8
 const FINE_HEAD := 0.5
+## The same for thin ropes, or they look like poles.
+const FINE_ROPE := 0.35
 
 ## Parts that hang and stream: {"first", "count", "at", "bone", "length", "direction", "heavy", "wave", "bias"}.
 var chains: Array[Dictionary] = []
@@ -60,7 +62,7 @@ static func of(path: String, pilot_path := "", far := false) -> KiteMesh:
 func _init(root: Node3D, pilot: Node3D = null, far := false) -> void:
 	_root = root
 	var parts := _parts_of(root)
-	_find_places(parts)
+	_find_places(parts, pilot == null)
 	var groups: Dictionary = {}
 	for part in parts:
 		if pilot == null or not PERSON.any(func(name: String) -> bool: return _is(part, name)):
@@ -105,9 +107,9 @@ func _seat(pilot: Node3D, groups: Dictionary, far: bool) -> void:
 
 ## glTF from Blender faces +Z when it was modelled facing the screen. Kites fly towards -Z,
 ## so a pilot's left wing on the right side means: turn it round.
-func _find_places(parts: Array[MeshInstance3D]) -> void:
+func _find_places(parts: Array[MeshInstance3D], manned: bool) -> void:
 	for wanted: String in ["wing_l", "wing_r", "pilot", "bell"]:
-		if not parts.any(func(p: MeshInstance3D) -> bool: return _is(p, wanted)):
+		if (manned or wanted != "pilot") and not parts.any(func(p: MeshInstance3D) -> bool: return _is(p, wanted)):
 			problems.append("part %s is missing" % wanted)
 	for part in parts:
 		if _is(part, "wing_l") and (_place(part) * part.get_aabb()).get_center().x > 0.0:
@@ -175,6 +177,8 @@ func _add(part: MeshInstance3D, groups: Dictionary, worn := false, inked := true
 	var normals := PackedVector3Array()
 	var tones := PackedColorArray()
 	var index := PackedInt32Array()
+	# Bay and depth on the wing, when the file says them.
+	var given := PackedVector2Array()
 	var pieces: Array[Dictionary] = []
 	for surface in part.mesh.get_surface_count():
 		var from := part.mesh.surface_get_arrays(surface)
@@ -185,6 +189,8 @@ func _add(part: MeshInstance3D, groups: Dictionary, worn := false, inked := true
 		var own_normals: PackedVector3Array = from[Mesh.ARRAY_NORMAL]
 		var uvs: PackedVector2Array = from[Mesh.ARRAY_TEX_UV] if from[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
 		var colors: PackedColorArray = from[Mesh.ARRAY_COLOR] if from[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+		if from[Mesh.ARRAY_TEX_UV2] != null:
+			given.append_array(from[Mesh.ARRAY_TEX_UV2])
 		var own_index: PackedInt32Array = from[Mesh.ARRAY_INDEX] if from[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(own.size()))
 		for i in own.size():
 			points.append(place * own[i])
@@ -201,7 +207,7 @@ func _add(part: MeshInstance3D, groups: Dictionary, worn := false, inked := true
 		pieces.append({"start": start, "count": own.size(), "uv": uvs, "index": own_index, "texture": material.albedo_texture if material != null else null})
 	# Before _ties, which turns the normals of scarves and tails into the chain's own directions.
 	var ink := AnimeLook.trace(points, normals, tones, index) if inked else {}
-	var ties := _ties(part, points, normals, worn)
+	var ties := _ties(part, points, normals, worn, given)
 	for piece in pieces:
 		var start: int = piece["start"]
 		var end: int = start + int(piece["count"])
@@ -229,6 +235,8 @@ func _add(part: MeshInstance3D, groups: Dictionary, worn := false, inked := true
 	var fine := 1.0
 	if worn or PERSON.any(func(name: String) -> bool: return _is(part, name)):
 		fine = FINE_HEAD if _is(part, "head") else FINE
+	elif _is(part, "rope"):
+		fine = FINE_ROPE
 	for tone: Color in ink["color"]:
 		hull["color"].append(Color(tone, tone.a * fine))
 	hull["own"].append_array(ties["own"])
@@ -262,7 +270,7 @@ func _group(groups: Dictionary, key: Variant) -> Dictionary:
 
 
 ## What each corner is tied to, from the name of its part. `frame` turns directions into what the shader expects.
-func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVector3Array, worn: bool) -> Dictionary:
+func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVector3Array, worn: bool, given: PackedVector2Array) -> Dictionary:
 	var ties := {"uv2": PackedVector2Array(), "own": PackedFloat32Array(), "up": PackedFloat32Array(), "frame": Basis.IDENTITY}
 	ties["uv2"].resize(points.size())
 	ties["own"].resize(points.size() * 4)
@@ -278,7 +286,7 @@ func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVect
 	elif _is(part, "bell"):
 		_tie_bone(Bone.BELL, points, ties)
 	else:
-		_tie_wing(part, points, _note(part, "loose", 1.0 if _is(part, "wing_") else 0.0), ties)
+		_tie_wing(part, points, _note(part, "loose", 1.0 if _is(part, "wing_") else 0.0), ties, given)
 	return ties
 
 
@@ -312,7 +320,7 @@ func _tie_pilot(points: PackedVector3Array, ties: Dictionary) -> void:
 
 
 ## Finds for every corner where it sits between tip and tip and between front and back edge.
-func _tie_wing(part: MeshInstance3D, points: PackedVector3Array, loose: float, ties: Dictionary) -> void:
+func _tie_wing(part: MeshInstance3D, points: PackedVector3Array, loose: float, ties: Dictionary, given: PackedVector2Array) -> void:
 	const SLICES := 16
 	var front: Array[Vector3] = []
 	var back: Array[Vector3] = []
@@ -350,6 +358,7 @@ func _tie_wing(part: MeshInstance3D, points: PackedVector3Array, loose: float, t
 				front[k] = front[near]
 				back[k] = back[near]
 	var bays := _note(part, "bays", 4.0)
+	var told := given.size() == points.size()
 	for i in points.size():
 		var p := points[i]
 		var c := 0.0
@@ -372,9 +381,10 @@ func _tie_wing(part: MeshInstance3D, points: PackedVector3Array, loose: float, t
 				up = Vector3.UP
 		ties["uv2"][i] = Vector2(1, 0)
 		ties["own"][i * 4] = p.x / half_span
-		ties["own"][i * 4 + 1] = c
-		ties["own"][i * 4 + 2] = absf(p.x) / half_span * bays
-		ties["own"][i * 4 + 3] = loose
+		ties["own"][i * 4 + 1] = given[i].y if told else c
+		ties["own"][i * 4 + 2] = given[i].x if told else absf(p.x) / half_span * bays
+		# Below 0: a rope, which hangs through on the inner side of a turn. 1 in its middle.
+		ties["own"][i * 4 + 3] = -given[i].x if told and _is(part, "rope") else loose
 		ties["up"][i * 4] = up.x
 		ties["up"][i * 4 + 1] = up.y
 		ties["up"][i * 4 + 2] = up.z

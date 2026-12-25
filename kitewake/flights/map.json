@@ -66,6 +66,20 @@
       "decks": {"harbour": {"at": [1000, 152, 1200], "yaw": 320, "length": 60, "width": 30}},
       "note": "A closed ring of hills, 280 m, round a deep bowl with the harbour and the foundry in the middle. Three rocks stand inside: two of them stand either side of the way between Doorstep and the deck, so whoever flies over the deck passes between them, turns and lands back towards Doorstep. Its handle leads away from Doorstep and is sky's to shape."
     },
+    "halfloaf": {
+      "centre": [1000, 150, 2600], "radius": 200, "depth": 140,
+      "hills": [
+        {"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45},
+        {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}
+      ],
+      "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."},
+      "decks": {
+        "harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30},
+        "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}
+      },
+      "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."
+    },
+    "sun_rock_halfloaf": {"centre": [1480, 100, 2600], "radius": 40, "depth": 80, "gone_at": 120, "note": "Low, bare and sunlit, in front of the bite. Under crate_air in flight 8."},
     "sun_rock_first": {"centre": [60, 60, -230], "radius": 36, "depth": 50, "gone_at": 80, "note": "Low, bare and sunlit: warm air has an address. Under first_air in flight 2."},
     "sun_rock_north": {"centre": [40, 60, 800], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under north_air in flights 3 and 6."},
     "sun_rock_east": {"centre": [360, 60, 1240], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under east_air in flights 3 and 6."},

@@ -14,6 +14,10 @@ var action: StringName = &""
 var goal := ""
 
 var _glyph := UiGlyph.new()
+## Where the words begin, and how wide they may be. Several keys in a row stand above the words, because
+## beside them a narrow column of single words would be left.
+var _words_at := Vector2.ZERO
+var _words_wide := 0.0
 var _until := -1.0
 var _done := false
 ## How long the player has been doing what the prompt asks, and since when it shows.
@@ -110,11 +114,18 @@ func place(foot: Vector2, room: float, left := false) -> void:
 	var font := UiLook.font()
 	var high := UiLook.size(UiLook.BODY)
 	var glyph := _glyph.custom_minimum_size.x + 14.0 if not action.is_empty() else 0.0
-	var wide := minf(font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0, room - glyph - 36.0)
-	var text := font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, wide, high)
-	size = Vector2(wide + glyph + 36.0, maxf(text.y, _glyph.tall) + 16.0)
+	var one_line := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0
+	var above := glyph > 0.0 and not words.is_empty() and one_line > room - glyph - 36.0 and glyph > (room - 36.0) * 0.3
+	if above:
+		glyph = 0.0
+	_words_wide = minf(one_line, room - glyph - 36.0)
+	var text := font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, _words_wide, high)
+	size = Vector2(_words_wide + glyph + 36.0, maxf(text.y, _glyph.tall) + 16.0)
+	if above:
+		size.y = _glyph.tall + 6.0 + text.y + 18.0
+	_words_at = Vector2(18.0 + glyph, _glyph.tall + 15.0 if above else (size.y - text.y) * 0.5)
 	position = (foot - Vector2(0.0 if left else size.x * 0.5, size.y)).round()
-	_glyph.position = Vector2(18.0, (size.y - _glyph.tall) * 0.5)
+	_glyph.position = Vector2(18.0, 9.0 if above else (size.y - _glyph.tall) * 0.5)
 	_glyph.size = _glyph.custom_minimum_size
 	queue_redraw()
 
@@ -123,10 +134,7 @@ func _draw() -> void:
 	var font := UiLook.font()
 	var high := UiLook.size(UiLook.BODY)
 	draw_style_box(UiPaper.tag(UiLook.PLATE, 5), Rect2(Vector2.ZERO, size))
-	var x := size.x - 18.0 - (size.x - 36.0 - (_glyph.custom_minimum_size.x + 14.0 if not action.is_empty() else 0.0))
-	var wide := size.x - x - 16.0
-	var text := font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, wide, high)
-	draw_multiline_string(font, Vector2(x, (size.y - text.y) * 0.5 + font.get_ascent(high)), words, HORIZONTAL_ALIGNMENT_LEFT, wide, high, -1, UiLook.INK)
+	draw_multiline_string(font, _words_at + Vector2(0.0, font.get_ascent(high)), words, HORIZONTAL_ALIGNMENT_LEFT, _words_wide, high, -1, UiLook.INK)
 	if _done:
 		var at := Vector2(size.x - 6.0, 4.0)
 		draw_circle(at, 17.0, UiLook.INK, true, -1.0, true)

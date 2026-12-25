@@ -55,7 +55,14 @@ const LOOK_EVERY := 6
 ## Whom he fights. Left empty it is `target_name`, and without one the player. For a friend: the nearest enemy.
 var target: Node3D = null
 ## The kite he fights, by its id in the flight. While it is not in the air he circles where he began.
-var target_name := ""
+## May be changed at any time: he breaks off and goes for the new one.
+var target_name := "":
+	set(value):
+		if value == target_name:
+			return
+		_end_attack()
+		target_name = value
+		target = null
 ## He shoots for the player, as Vesna does in flight 16. May be changed at any time.
 var friend := false:
 	set(value):
@@ -167,6 +174,9 @@ var _distance := 0.0
 var _off_tail := 0.0
 ## Degrees between your nose and him.
 var _off_nose := 0.0
+## How you turn, in radians a second to the right, evened out over `eye` seconds. Only for those who watch it.
+var _your_turn := 0.0
+var _your_last_way := Vector3.ZERO
 
 
 func _init() -> void:
@@ -920,6 +930,35 @@ func _lead() -> Vector3:
 	if _wide:
 		meet += _flat(_to).cross(Vector3.UP) * number(&"wide_by")
 	return (meet - _at).normalized()
+
+
+## For whoever aims with `_lead_round`: call it each tick, after `_look`.
+func _watch_turn(delta: float) -> void:
+	var way := _flat(_your_velocity)
+	if _your_last_way != Vector3.ZERO:
+		var turn := _your_last_way.signed_angle_to(way, Vector3.DOWN) / delta
+		_your_turn += (turn - _your_turn) * minf(delta / number(&"eye"), 1.0)
+	_your_last_way = way
+
+
+func _forget_turn() -> void:
+	_your_turn = 0.0
+	_your_last_way = Vector3.ZERO
+
+
+## Where you and a bolt that leaves now would meet if you went on along the circle you are flying.
+func _meet_round() -> Vector3:
+	var level := Vector3(_your_velocity.x, 0.0, _your_velocity.z)
+	var right := level.cross(Vector3.UP)
+	var meet := _you
+	for i in 4:
+		var seconds := meet.distance_to(_at) / Rules.num("player_arms.bolt_speed")
+		if absf(_your_turn) < 0.02:
+			meet = _you + _your_velocity * seconds
+		else:
+			var turned := _your_turn * seconds
+			meet = _you + (level * sin(turned) + right * (1.0 - cos(turned))) / _your_turn + Vector3.UP * _your_velocity.y * seconds
+	return meet
 
 
 func _pointed_at(wish: Vector3) -> bool:

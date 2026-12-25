@@ -5,6 +5,7 @@ from mathutils import Vector, Matrix
 from mathutils.geometry import tessellate_polygon
 WALL='wall:#ffffff'; STAIN='wall:#f1e7d3'; ROOF='roof:#ffffff'; TRIM='trim:#ffffff'; DOOR='trim:#e4e8ec'
 STONE='paint:#d5cdb9'; STEP='paint:#d9d3c4'; WOOD='paint:#7c6955'; WOODL='paint:#8d7860'; ROPE='paint:#a8925f'; IRON='paint:#575352'; GLASS='paint:#5d6b78'; WEIGHT='paint:#a9a59c'; LAMP='lamp:#ffe2a0'
+PICTURES=os.path.dirname(os.path.abspath(__file__)) # folder of plaster.png and thatch.png
 V=lambda *a: np.array(a,float)
 def stone_n(faces,c):
     faces=[V(*f) for f in faces]; c=V(*c)
@@ -149,7 +150,7 @@ class House:
         for m in used:
             x=bpy.data.materials.get(m) or bpy.data.materials.new(m); x.use_nodes=True; b=x.node_tree.nodes.get('Principled BSDF'); b.inputs['Base Color'].default_value=(1,1,1,1); b.inputs['Roughness'].default_value=1; b.inputs['Metallic'].default_value=0
             if m=='lamp': b.inputs['Emission Color'].default_value=(1,.76,.4,1); b.inputs['Emission Strength'].default_value=1
-            f=os.path.join(os.path.dirname(os.path.abspath(__file__)),{'wall':'plaster.png','roof':'thatch.png'}.get(m,'-'))
+            f=os.path.join(PICTURES,{'wall':'plaster.png','roof':'thatch.png'}.get(m,'-'))
             if os.path.exists(f) and not name.startswith('far_') and not b.inputs['Base Color'].is_linked: t=x.node_tree.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f,check_existing=True); x.node_tree.links.new(t.outputs[0],b.inputs['Base Color'])
             me.materials.append(x)
         me.polygons.foreach_set('material_index',[used.index(c.split(':')[0]) for c in cs])

@@ -39,7 +39,7 @@ func _init() -> void:
 		if not only.is_empty() and id not in only:
 			continue
 		var start := Time.get_ticks_msec()
-		var made := IslandMaker.new().make(id, place)
+		var made := IslandMaker.new().make(id, place, false, before)
 		var saved := ResourceSaver.save(made, out.path_join(path.get_file()), ResourceSaver.FLAG_COMPRESS)
 		var built := 0
 		for called: String in made.pieces:
