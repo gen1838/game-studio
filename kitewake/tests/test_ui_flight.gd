@@ -302,6 +302,60 @@ func test_words_keep_off_the_kite(check: Check) -> void:
 	await finish()
 
 
+## "Open" stands clear of Tam, her wings, the aim and the strokes round him, wherever he flies.
+func test_the_word_over_an_open_rival(check: Check) -> void:
+	await begin(check)
+	var window := t.tree.root.size
+	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		t.tree.root.size = screen_size
+		for text_size: float in [1.0, 1.5]:
+			Options.put("text_size", text_size)
+			Options.apply(t.tree)
+			for way: Array in [["level", 0, 0], ["climbing", 60, 0], ["left", 0, -1], ["right", 0, 1], ["diving", -45, 0]]:
+				await fly_high()
+				var me := Game.world.player
+				var hold := Hold.new()
+				hold.pitch = way[1]
+				hold.turn = way[2]
+				me.set(&"pilot", hold)
+				Game.world.put(me, {"position": [0, 900, 0], "pitch": way[1], "speed": 45})
+				var rival := Game.world.add_kite(&"rival", null, {})
+				rival.set_physics_process(false)
+				await wait(45)
+				Events.kite_opened.emit(rival, 60.0)
+				for away: Vector3 in [Vector3(0, 0, -90), Vector3(12, 0, -90), Vector3(-6, -4, -60), Vector3(0, 8, -25), Vector3(30, 10, -200)]:
+					await _hold_all({rival: away}, 3)
+					var where := "%s, text %s, %s, he is at %s" % [screen_size, text_size, way[0], away]
+					# All places as they are when the picture is drawn: a moment later a dive has moved them by 14 pixels.
+					await display().draw
+					var camera := me.get_viewport().get_camera_3d()
+					var there := rival.get_global_transform_interpolated().origin
+					var at := camera.unproject_position(there)
+					var seen := not camera.is_position_behind(there) and Rect2(Vector2.ZERO, display().size).has_point(at)
+					var strokes := display()._strokes(camera, there)
+					var pose := me.get_global_transform_interpolated()
+					var own: Array[Vector2] = [camera.unproject_position(UiDisplay.aim_point(me))]
+					for i: int in 9:
+						own.append(camera.unproject_position(pose * Vector3(lerpf(-3.55, 3.55, i / 8.0), 0.4, 0)))
+					for body: Vector3 in [Vector3(0, 1.5, 0), Vector3(0, 0, 0), Vector3(0, -0.6, 0), Vector3(0, -1.33, 1.3)]:
+						own.append(camera.unproject_position(pose * body))
+					await t.tree.process_frame
+					var word := Rect2()
+					for part: String in display().parts:
+						if part.begins_with("sky"):
+							word = display().parts[part]
+					if not seen:
+						t.ok(not word.has_area(), "%s: no word for somebody out of the picture" % where)
+						continue
+					t.ok(word.has_area(), "%s: the word is there" % where)
+					t.ok(at.distance_to(at.clamp(word.position, word.end)) > strokes, "%s: %s covers him or his strokes, %s round %s" % [where, word, strokes, at])
+					t.ok(word.get_center().distance_to(at) < display().size.y * 0.5, "%s: it stays near him, not at %s" % [where, word])
+					for point: Vector2 in own:
+						t.ok(not word.has_point(point), "%s: %s covers her kite or the aim at %s" % [where, word, point])
+	t.tree.root.size = window
+	await finish()
+
+
 func test_words_thin_out_before_a_kite(check: Check) -> void:
 	await begin(check)
 	use_own_words()

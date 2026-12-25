@@ -242,8 +242,11 @@ class _Box:
 		var drawn := talk._faces.picture(who, speaks and line.get("face", "") == "second")
 		if drawn == null:
 			return
-		var high := minf(box.position.y - 8.0, 470.0) * (1.0 if speaks else 0.84)
-		var wide := high * drawn.get_width() / drawn.get_height()
+		# Head and shoulders: some second pictures end at the chest, and nobody may jump when the face changes.
+		var part := Rect2(0.0, 0.0, drawn.get_width(), drawn.get_height() * talk._faces.shown(who))
+		var scale_to := minf(box.position.y - 8.0, 370.0) * (1.0 if speaks else 0.84) / (drawn.get_height() * UiFaces.SHOWN)
+		var high := part.size.y * scale_to
+		var wide := part.size.x * scale_to
 		var left := who == "tam"
 		var x := box.position.x + 40.0 if left else box.end.x - 40.0 - wide
-		draw_texture_rect(drawn, Rect2(x, box.position.y - high + 8.0, wide, high), false, Color.WHITE if speaks else UiLook.LISTENER)
+		draw_texture_rect_region(drawn, Rect2(x, box.position.y - high + 8.0, wide, high), part, Color.WHITE if speaks else UiLook.LISTENER)

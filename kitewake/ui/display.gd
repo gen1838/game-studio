@@ -2,7 +2,7 @@ class_name UiDisplay
 extends Control
 ## The in-flight display. Shows only what the kites and the rules say; it owns no state of the game.
 ## Left plate: speed and height. Right plate: kite and shots, only when there is shooting, or you are hurt.
-## Middle: stall, aim, the mark on an open rival, and rings where a bell answers.
+## Middle: stall, aim, the word over an open rival, and rings where a bell answers.
 
 const ROW := 30.0
 ## Speeds shown on the bar, in m/s.
@@ -190,8 +190,9 @@ func _shows_kite(kite: Node3D) -> bool:
 
 
 ## A name in the sky, beside everything that is there already.
-func _name(words: String, at: Vector2) -> void:
-	parts["sky %d" % parts.size()] = UiLook.name_tag(self, words, at, Rect2(Vector2.ZERO, size).grow(-8.0), _parts_taken())
+## `also`: what else it must not cover.
+func _name(words: String, at: Vector2, also: Array[Rect2] = []) -> void:
+	parts["sky %d" % parts.size()] = UiLook.name_tag(self, words, at, Rect2(Vector2.ZERO, size).grow(-8.0), _parts_taken() + also)
 
 
 func _parts_taken() -> Array[Rect2]:
@@ -368,17 +369,20 @@ static func aim_point(kite: Node3D) -> Vector3:
 	return pose.origin + pose.basis * way * 150.0
 
 
-## Where the crossbow points, and four stitched corners round a rival that is open.
+## Where the crossbow points, and the word over a rival that is open. The strokes round him are look/effects/marks.gd.
 func _draw_rivals(kite: Node3D) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or Game.phase == Game.DOWN or not _is_armed():
 		return
+	var busy := _own_kite(camera, kite)
 	var ahead := aim_point(kite)
 	if not camera.is_position_behind(ahead):
 		var at := _to_screen(camera, ahead)
 		for paint: Array in [[UiLook.INK, 5.0], [UiLook.LIGHT, 2.0]]:
 			draw_arc(at, 15.0, 0.0, TAU, 32, paint[0], paint[1], true)
 			draw_circle(at, 1.0 + paint[1] * 0.5, paint[0], true, -1.0, true)
+		busy.append(Rect2(at, Vector2.ZERO).grow(20.0))
+	var open: Array[Vector2] = []
 	for rival: Node3D in _open_rivals:
 		if not is_instance_valid(rival) or Game.seconds() > _open_rivals[rival] + 0.1:
 			continue
@@ -386,13 +390,42 @@ func _draw_rivals(kite: Node3D) -> void:
 		if camera.is_position_behind(place):
 			continue
 		var at := _to_screen(camera, place)
-		var far := camera.global_position.distance_to(place)
-		var half := clampf(size.y * 6.0 / (far * tan(deg_to_rad(camera.fov * 0.5)) * 2.0), 20.0, 150.0)
-		for paint: Array in [[UiLook.INK, 8.0], [UiLook.METAL, 4.0]]:
-			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-				var tip := at + corner * half
-				draw_polyline(PackedVector2Array([tip - Vector2(corner.x * 12.0, 0), tip, tip - Vector2(0, corner.y * 12.0)]), paint[0], paint[1], true)
-		_name(UiText.of("open"), at + Vector2(0.0, half + 9.0))
+		# Beside the picture there are no strokes, and a word alone would point at nothing.
+		if Rect2(Vector2.ZERO, size).has_point(at):
+			open.append(at - Vector2(0.0, _strokes(camera, place)))
+			busy.append(Rect2(at, Vector2.ZERO).grow(_strokes(camera, place)))
+	for top: Vector2 in open:
+		_name(UiText.of("open"), top - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0), busy)
+
+
+## How far the strokes round an open rival reach on the screen: OPEN in look/effects/marks.gd and marks.gdshader.
+func _strokes(camera: Camera3D, place: Vector3) -> float:
+	var deep := maxf(-(camera.global_transform.affine_inverse() * place).z, 0.05)
+	var one := size.y / 1080.0
+	return clampf(12.5 * camera.get_camera_projection().y.y * size.y * 0.5 / deep, 62.0 * one, 270.0 * one)
+
+
+## The player's own kite on the screen, as a few boxes: the wings in pieces, so that a banked wing leaves room
+## beside it, and Tam from the bar to her feet.
+func _own_kite(camera: Camera3D, kite: Node3D) -> Array[Rect2]:
+	var pose := kite.get_global_transform_interpolated()
+	var found: Array[Rect2] = []
+	var pieces: Array[Array] = [[Vector3(0, 1.5, 0), Vector3(0, -1.33, 1.3)]]
+	for side: float in [-1.0, 1.0]:
+		for i: int in 4:
+			pieces.append([Vector3(side * 0.9 * i, 1.5, 0), Vector3(side * 0.9 * (i + 1), 0.3, 0)])
+	for piece: Array in pieces:
+		var box := Rect2()
+		for i: int in 4:
+			var corner: Vector3 = [piece[0], piece[1], Vector3(piece[0].x, piece[1].y, -1.3), Vector3(piece[1].x, piece[0].y, 1.3)][i]
+			var place := pose * corner
+			if camera.is_position_behind(place):
+				continue
+			var at := _to_screen(camera, place)
+			box = Rect2(at, Vector2.ZERO) if box == Rect2() else box.expand(at)
+		if box != Rect2():
+			found.append(box.grow(6.0))
+	return found
 
 
 ## A whistle that is meant for a friend: the red pennant over his attacker, and whom he is after.

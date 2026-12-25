@@ -11,6 +11,10 @@ const HEAD := [0.19, 0.08, 0.65, 0.52]
 ## Whose head is somewhere else in the present pictures: Jory's is under the glider he carries.
 const HEADS := {"jory": [0.21, 0.28, 0.58, 0.48]}
 
+## So much of a portrait shows in a talk, from the top. The second pictures are finished only down to here.
+## faces.json may give a person's own: "shown".
+const SHOWN := 0.625
+
 static var _people: Dictionary = {}
 static var _names: Dictionary = {}
 ## Heads at the size in which they are drawn.
@@ -62,6 +66,10 @@ func picture(who: String, second := false) -> Texture2D:
 	if not _pictures.has(path) and ResourceLoader.exists(path):
 		_pictures[path] = load(path)
 	return _pictures.get(path)
+
+
+func shown(who: String) -> float:
+	return _people.get(who, {}).get("shown", SHOWN)
 
 
 func draw_head(on: CanvasItem, who: String, frame: Rect2) -> void:

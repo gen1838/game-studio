@@ -32,7 +32,8 @@
     "second": "fergus-sorry.png",
     "second_is_for": "Quiet regret, eyes down. Use for Sunday, his closed lane and his sister.",
     "box": "#e2e6dc",
-    "head": [0.17, 0.02, 0.55, 0.46]
+    "head": [0.17, 0.02, 0.55, 0.46],
+    "shown": 0.54
   },
   "ilka": {
     "plain": "ilka.png",
@@ -53,6 +54,7 @@
     "second": "jory-hurt.png",
     "second_is_for": "Hurt and scared, one tear. Use after his fall.",
     "box": "#b0d5c5",
-    "head": [0.19, 0.04, 0.6, 0.5]
+    "head": [0.19, 0.04, 0.6, 0.5],
+    "shown": 0.575
   }
 }
