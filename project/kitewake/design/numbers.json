@@ -1,0 +1,106 @@
+{
+  "about": "Kitewake starting numbers, 2026-12-25, by designer. All proposed; none has been played. 'try' is the sensible range. 'from' is the first step or phase that needs the number.",
+  "basis": {
+    "earlier simulator": "level speed, stall, recovery, best turn speed, bolt speed, bolt life",
+    "paper check": "a small throwaway simulation of flight and of single attacks, 40 runs per case, perfect steering, random aim error of up to about 3 degrees (beginner) or 1 degree (expert)",
+    "guess": "everything whose reason says guess"
+  },
+  "flight": {
+    "level_speed": { "value": 34, "unit": "m/s", "try": [30, 40], "from": "step 1", "reason": "Earlier simulator. Crosses the 500 m between islands in 15 s" },
+    "steady_pull": { "value": 2.2, "unit": "m/s2", "try": [1.8, 3], "from": "step 1", "reason": "The wind's constant pull. Balances drag at 34 m/s, so there is no throttle" },
+    "drag": { "value": 0.0019, "unit": "1/m (times speed squared gives m/s2)", "try": [0.0015, 0.0025], "from": "step 1", "reason": "Change together with steady_pull: pull = drag x level_speed squared" },
+    "gravity_along_path": { "value": 9.81, "unit": "m/s2", "try": [9, 14], "from": "step 1", "reason": "Speed gained diving and lost climbing. 100 m at 45 degrees takes 34 to 52 m/s in 3.2 s" },
+    "best_turn_speed": { "value": 30, "unit": "m/s", "try": [27, 33], "from": "step 1", "reason": "Earlier simulator" },
+    "best_turn_rate": { "value": 80, "unit": "degrees/s", "try": [65, 95], "from": "step 1", "reason": "At 30 m/s: radius 21 m, half circle 2.3 s" },
+    "turn_rate_above_best": { "value": "80 x 30 / speed", "unit": "degrees/s", "try": "keep the shape", "from": "step 1", "reason": "At 52 m/s: 46 degrees/s, radius 65 m. Fast means wide" },
+    "turn_rate_at_stall": { "value": 30, "unit": "degrees/s", "try": [20, 40], "from": "step 1", "reason": "Rises in a straight line to 80 at 30 m/s. Slow means helpless" },
+    "full_turn_cost": { "value": 4, "unit": "m/s lost each second, times stick squared", "try": [3, 6], "from": "step 1", "reason": "A full turn held from level flight stalls after 7 s, so nobody can circle for ever" },
+    "stall_speed": { "value": 14, "unit": "m/s", "try": [12, 17], "from": "step 1", "reason": "Earlier simulator. A 45 degree climb from level flight gets there in 3.4 s and 57 m" },
+    "stall_recovery_speed": { "value": 20, "unit": "m/s", "try": [18, 22], "from": "step 1", "reason": "Earlier simulator. The fall takes 0.9 s and 8 m by arithmetic, cheap on purpose. Raise it if stalls are ignored" },
+    "spread_brake": { "value": 10, "unit": "m/s lost each second", "try": [7, 14], "from": "step 1", "reason": "34 to 22 m/s in 1.3 s" },
+    "landing_speed_max": { "value": 22, "unit": "m/s", "try": [20, 26], "from": "step 1", "reason": "Stops in 24 m" },
+    "deck_length": { "value": 60, "unit": "m", "try": [45, 90], "from": "step 1", "reason": "Two and a half times the stopping distance" }
+  },
+  "sky": {
+    "island_spacing": { "value": 500, "unit": "m", "try": [350, 800], "from": "step 1", "reason": "15 s of level flight" },
+    "second_island_height": { "value": 120, "unit": "m above the first", "try": [80, 160], "from": "step 1", "reason": "More than twice what one climb gives (57 m), so the warm air is needed" },
+    "start_height": { "value": 150, "unit": "m above the cloud sea", "try": [100, 250], "from": "step 1", "reason": "Guess. Room for one mistake and a recovery" },
+    "column_lift": { "value": 8, "unit": "m/s upwards", "try": [6, 12], "from": "step 1", "reason": "120 m in 15 s of circling. Climbing without it: 2.9 m/s at best, 41 s" },
+    "column_radius": { "value": 60, "unit": "m", "try": [50, 90], "from": "step 1", "reason": "A steady circle needs 40 m" },
+    "lee_sink": { "value": 6, "unit": "m/s downwards", "try": [4, 8], "from": "step 1", "reason": "Twice the best free climb, so it cannot be ignored" },
+    "cloud_sight": { "value": 25, "unit": "m", "try": [20, 50], "from": "step 1", "reason": "Under one second at level speed" },
+    "restart_time": { "value": 3, "unit": "s, at most", "try": [1, 4], "from": "step 1", "reason": "Guess. A quick return invites another try" }
+  },
+  "player_arms": {
+    "spring_size": { "value": 12, "unit": "shots", "try": [8, 16], "from": "step 2", "reason": "Empties in 2.4 s, inside one 4 s opening" },
+    "shot_gap": { "value": 0.2, "unit": "s", "try": [0.15, 0.3], "from": "step 2", "reason": "Earlier simulator used 0.45 s, which gives too few shots in one opening" },
+    "winding": { "value": "(speed - 20) / 14, from 0 to 3", "unit": "shots/s", "try": "multiply by 0.7 to 1.5", "from": "step 2", "reason": "1 a second in level flight, 3 at 62 m/s, none at 20. A 100 m dive winds 5 to 6" },
+    "bolt_speed": { "value": 150, "unit": "m/s", "try": [130, 200], "from": "step 2", "reason": "Earlier simulator. 0.8 s to cross 120 m" },
+    "bolt_life": { "value": 1.9, "unit": "s", "try": [1.2, 1.9], "from": "step 2", "reason": "Earlier simulator. Reach 285 m" },
+    "bolt_damage": { "value": 6, "unit": "hull", "try": [4, 8], "from": "step 2", "reason": "Rival falls after 24 plain hits or 10 on an open rival" },
+    "open_multiplier": { "value": 2.5, "unit": "times damage", "try": [2, 3.5], "from": "step 2", "reason": "On paper a dodge then does 1.5 to 4 times the damage of the best answer without one, and saves 24 to 32 hull" },
+    "hit_radius_on_rival": { "value": 4.5, "unit": "m", "try": [3.5, 6], "from": "step 2", "reason": "Kinder than the drawn wings: near hits count for the player" }
+  },
+  "dodge": {
+    "slip_distance": { "value": 20, "unit": "m", "try": [15, 28], "from": "step 2", "reason": "Eight times the radius in which a bolt hits you" },
+    "slip_time": { "value": 0.5, "unit": "s", "try": [0.35, 0.6], "from": "step 2", "reason": "Quick enough to feel like an answer" },
+    "slip_cost": { "value": 5, "unit": "m/s", "try": [3, 8], "from": "step 2", "reason": "At 19 m/s or below, a slip stalls you" },
+    "slip_wait": { "value": 1.2, "unit": "s before the next slip", "try": [1, 2], "from": "step 2", "reason": "One slip for each volley, not endless slipping" },
+    "clean_dodge_max_hits": { "value": 1, "unit": "of 5 bolts", "try": [0, 1], "from": "step 2", "reason": "One graze is forgiven" },
+    "clean_dodge_refill": { "value": 6, "unit": "shots", "try": [4, 12], "from": "step 2", "reason": "Certain reward for a slip, even if you then miss" },
+    "open_time_after_pass": { "value": 4, "unit": "s", "try": [3, 6], "from": "step 2", "reason": "Counted from when he passes you, not from his last shot, or he is still behind you when it ends" }
+  },
+  "first_rival": {
+    "warning_time": { "value": 0.9, "unit": "s from pennant and whistle to first bolt", "try": [0.7, 1.4], "from": "step 2", "reason": "First hit comes 1.5 to 1.7 s after the pennant" },
+    "attack_distance_min": { "value": 105, "unit": "m", "try": [95, 110], "from": "step 2", "reason": "At 95 m he passes so soon that a beginner's dodge earns barely more damage than no dodge (33 against 29)" },
+    "attack_distance_max": { "value": 120, "unit": "m", "try": [110, 135], "from": "step 2", "reason": "From 155 m his volley misses by itself, which would pay for no skill" },
+    "attack_side": { "value": 60, "unit": "degrees either side of your tail, at most", "try": [40, 75], "from": "step 2", "reason": "From the side or front he passes the wrong way and the opening is nearly worthless" },
+    "dive_speed": { "value": 55, "unit": "m/s", "try": [48, 62], "from": "step 2", "reason": "21 m/s faster than you: he must pass" },
+    "volley_size": { "value": 5, "unit": "bolts", "try": [3, 6], "from": "step 2", "reason": "One second of danger" },
+    "volley_gap": { "value": 0.25, "unit": "s", "try": [0.2, 0.45], "from": "step 2", "reason": "A single slip answers the whole volley" },
+    "bolt_damage": { "value": 8, "unit": "hull", "try": [5, 12], "from": "step 2", "reason": "Ignoring one attack costs up to 32" },
+    "aim_follow": { "value": 8, "unit": "degrees/s while shooting", "try": [4, 12], "from": "step 2", "reason": "He cannot follow a slip" },
+    "hit_radius_on_you": { "value": 2.5, "unit": "m", "try": [2, 3.5], "from": "step 2", "reason": "Near misses miss" },
+    "climb_out_angle": { "value": 30, "unit": "degrees", "try": [20, 40], "from": "step 2", "reason": "In 4 s he slows to about 31 m/s and rises about 80 m" },
+    "time_between_attacks": { "value": 15, "unit": "s", "try": [11, 20], "from": "step 2", "reason": "About 7 s of attack and opening, 8 s of rest and climbing" },
+    "hull": { "value": 140, "unit": "hull", "try": [100, 200], "from": "step 2", "reason": "On paper: beginner who dodges needs 3 or 4 attacks, expert 1 or 2" }
+  },
+  "player_kite": {
+    "hull": { "value": 100, "unit": "hull", "try": [80, 140], "from": "step 2", "reason": "Falls in the fourth or fifth attack without a dodge" }
+  },
+  "later": {
+    "sun_angle": { "value": 12, "unit": "degrees from the sun", "try": [8, 18], "from": "phase 3", "reason": "Guess" },
+    "surprise_open_time": { "value": 2, "unit": "s", "try": [1, 3], "from": "phase 3", "reason": "Guess. Attacks from sun or cloud leave a rival open" },
+    "cloud_lose_you": { "value": 1.5, "unit": "s inside cloud", "try": [1, 3], "from": "phase 3", "reason": "Guess" },
+    "wake_lift": { "value": 2, "unit": "m/s upwards", "try": [1, 3], "from": "phase 3", "reason": "Held level with the nose slightly down, it gives you 38 m/s instead of 34. Not in steps 1 or 2" },
+    "wake_length": { "value": 40, "unit": "m behind a kite", "try": [25, 60], "from": "phase 3", "reason": "Guess. About one second of flight" },
+    "wake_side": { "value": [5, 15], "unit": "m to either side of the leader's path", "try": [4, 20], "from": "phase 3", "reason": "Guess. Beside the wingtip" },
+    "wake_shake_radius": { "value": 4, "unit": "m around the leader's path", "try": [3, 6], "from": "phase 3", "reason": "Guess. Narrow, and switched off while a rival is open, so it never spoils a dodge's reward" },
+    "wake_shake": { "value": 3, "unit": "degrees of aim error", "try": [2, 5], "from": "phase 3", "reason": "Guess. At 100 m that is 5 m, just more than the kind hit radius" },
+    "bell_reach": { "value": 400, "unit": "m", "try": [250, 600], "from": "phase 3", "reason": "Guess. Friends and enemies hear it" },
+    "bell_sound_speed": { "value": 340, "unit": "m/s", "try": [250, 340], "from": "phase 3", "reason": "Real sound. An answer comes back after 2.4 s from 400 m, 0.6 s from 100 m" },
+    "bell_wait": { "value": 2, "unit": "s between rings", "try": [1, 3], "from": "phase 3", "reason": "Guess. Stops constant ringing" },
+    "cloud_rise": { "value": 40, "unit": "m after each of three chapters", "try": [20, 50], "from": "phase 4", "reason": "Never during a flight" },
+    "flying_room_start": { "value": 300, "unit": "m from cloud sea to the top of warm air", "try": [250, 400], "from": "phase 3", "reason": "Three 100 m dives" },
+    "flying_room_end": { "value": 180, "unit": "m", "try": [175, 250], "from": "phase 4", "reason": "300 - 3 x 40. Still holds a 100 m dive and a careless 75 m turn" },
+    "cloud_sea_lost_depth": { "value": 60, "unit": "m below the top of the cloud sea", "try": [40, 100], "from": "phase 3", "reason": "Guess. Lets the story fly inside cloud and still makes falling a loss" },
+    "followers_max": { "value": 12, "unit": "kites", "try": [6, 12], "from": "phase 4", "reason": "The story's number. Six if it is slow or dull. Test three first" },
+    "follower_speed_alone": { "value": 26, "unit": "m/s", "try": [24, 30], "from": "phase 3", "reason": "Guess. Slower than you" },
+    "follower_speed_in_wake": { "value": 32, "unit": "m/s", "try": [29, 34], "from": "phase 3", "reason": "Follows from wake_lift (31.7). Level flight leaves them 25 m further back in 11 s; a 2 degree climb keeps them" },
+    "follower_gap": { "value": 15, "unit": "m", "try": [10, 20], "from": "phase 3", "reason": "Guess. Twelve make a chain of 180 m; each uses the wake of the one ahead" },
+    "swing_radius": { "value": 30, "unit": "m", "try": [20, 40], "from": "phase 3", "reason": "At 52 m/s a half circle takes 1.8 s with no speed lost. Without the line: 3.2 s and 17 m/s" },
+    "part_limit": { "value": 10, "unit": "percent change to any one number", "try": [5, 15], "from": "phase 3", "reason": "Skill must matter more than shopping" }
+  },
+  "length": {
+    "story_flights": { "value": 18, "unit": "flights", "try": [10, 20], "from": "phase 4", "reason": "Matches the story paper" },
+    "lesson_flights": { "value": 6, "unit": "flights", "try": [3, 8], "from": "phase 4", "reason": "Teach each region's air. Part of the main path" },
+    "optional_flights": { "value": 24, "unit": "flights", "try": [8, 30], "from": "phase 4", "reason": "20 jobs and 4 rematches" },
+    "regions": { "value": 4, "unit": "regions", "try": [2, 5], "from": "phase 4", "reason": "One new air lesson each" },
+    "main_flight_minutes": { "value": 12, "unit": "minutes", "try": [9, 15], "from": "phase 3", "reason": "Guess: 7 flying, 2 trying again, 3 in harbour" },
+    "optional_flight_minutes": { "value": 10, "unit": "minutes", "try": [7, 12], "from": "phase 3", "reason": "Guess: less talk" },
+    "main_total": { "value": 288, "unit": "minutes (4.8 hours)", "try": [156, 360], "from": "phase 4", "reason": "24 x 12" },
+    "everything_total": { "value": 528, "unit": "minutes (8.8 hours)", "try": [236, 600], "from": "phase 4", "reason": "288 + 24 x 10" },
+    "fallback_main": { "value": 156, "unit": "minutes (2.6 hours)", "try": [144, 180], "from": "phase 4", "reason": "2 regions, 13 flights x 12" },
+    "fallback_everything": { "value": 236, "unit": "minutes (3.9 hours)", "try": [200, 280], "from": "phase 4", "reason": "156 + 8 x 10" }
+  }
+}
