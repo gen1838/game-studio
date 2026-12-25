@@ -154,8 +154,25 @@ def lid(m, a, r):
 
 
 def copper_far():
+    """The harbour's landmark is first seen from 250 m: the same plates, green where the near wheel is greenest, and all its teeth."""
     m = Model()
-    far_rim(m, 4.72, 6.05, COPPERS[0], 28, FIRST, COPPER_M, 7, FIRST + STEP / 28, COPPERS[1], .5)
+    each = STEP / SEAMS
+    green = {3: GREEN_2, 9: GREEN, 10: GREEN_2}
+    for i in range(SEAMS):
+        a = FIRST + STEP / 56 + each * i
+        if i in green:                                 # copper stays along the outer edge
+            sector(m, 4.72, 6.05, a + .002, a + each - .002, -.46, .46, COPPERS[1], 1, (5.80, 5.80), green[i])
+        elif i in (7, 11):                             # the two widest stains
+            sector(m, 4.72, 6.05, a + .002, a + each - .002, -.46, .46, COPPERS[i % 3], 1, (5.25, 5.05), GREEN)
+        else:
+            sector(m, 4.72, 6.05, a + .002, a + each - .002, -.46, .46, COPPERS[i % 3], 1)
+    for i in range(28):
+        tooth(m, COPPER_M, 28, FIRST + STEP * i / 28, COPPER_M * 12.8, .42, GOLD if i % 2 else GOLD_2)
+    for i in range(7):
+        a = FIRST + STEP / 7 * (i + .25)
+        m.beam(P(.8, a), P(4.85, a), .62, .95, GREEN_2 if i == 4 else COPPERS[i % 2 * 2], (0, 1, 0))
+    disc(m, 1.45, -.48, .48, COPPERS[0], 10)
+    disc(m, .95, -.60, .60, GOLD_2, 8)
     return m
 
 

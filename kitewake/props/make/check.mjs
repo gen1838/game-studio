@@ -25,31 +25,38 @@ for (const name of names) {
     if (node.mesh === undefined) { console.log(`  ${node.name}: empty at ${at.join(', ')}`); continue; }
     let triangles = 0, corners = 0, open = 0, inside = 0, parts = 0;
     const low = [1e9, 1e9, 1e9], high = [-1e9, -1e9, -1e9];
+    // One object may have several materials. An edge between two of them is no hole, so all are looked at together.
+    const edges = new Map(), ways = new Map(), root = new Map(), volume = new Map(), solid = [];
+    const find = (a) => { while (root.get(a) !== a) { root.set(a, root.get(root.get(a))); a = root.get(a); } return a; };
     for (const p of doc.meshes[node.mesh].primitives) {
       const v = read(p.attributes.POSITION), n = read(p.attributes.NORMAL), index = p.indices === undefined ? v.map((_, i) => i) : read(p.indices).map(([i]) => i);
       if (p.attributes.COLOR_0 === undefined) { console.log(`  !! ${node.name} has no vertex colours`); bad++; }
       triangles += index.length / 3; corners += v.length;
       for (const q of v) for (let k = 0; k < 3; k++) { low[k] = Math.min(low[k], q[k]); high[k] = Math.max(high[k], q[k]); }
       const key = v.map((q) => q.map((x) => Math.round(x * 2000)).join());
-      const edges = new Map(), root = new Map();
-      const find = (a) => { while (root.get(a) !== a) { root.set(a, root.get(root.get(a))); a = root.get(a); } return a; };
-      for (const k of key) root.set(k, k);
+      for (const k of key) if (!root.has(k)) root.set(k, k);
       for (let t = 0; t < index.length; t += 3) {
         const [a, b, c] = index.slice(t, t + 3);
         for (const [i, j] of [[a, b], [b, c], [c, a]]) {
           const id = key[i] < key[j] ? `${key[i]}|${key[j]}` : `${key[j]}|${key[i]}`;
-          edges.set(id, (edges.get(id) ?? 0) + 1); root.set(find(key[i]), find(key[j]));
+          edges.set(id, (edges.get(id) ?? 0) + 1); ways.set(id, (ways.get(id) ?? 0) + (key[i] < key[j] ? 1 : -1)); root.set(find(key[i]), find(key[j]));
         }
+        solid.push([key[a], v[a], v[b], v[c]]);
         const u = [0, 1, 2].map((k) => v[b][k] - v[a][k]), w = [0, 1, 2].map((k) => v[c][k] - v[a][k]);
         const face = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
         if (face[0] * n[a][0] + face[1] * n[a][1] + face[2] * n[a][2] < 0) inside++;
       }
-      open += [...edges.values()].filter((times) => times !== 2).length;
-      parts += new Set([...root.keys()].map(find)).size;
     }
-    if (open || inside) bad++;
+    open = [...edges.values()].filter((times) => times !== 2).length;
+    // Neighbours run along their shared edge in opposite ways, and a closed part has its outside outside.
+    const wire = node.name.endsWith('_mesh');
+    const turned = wire ? 0 : [...ways.values()].filter((sum) => sum !== 0).length;
+    for (const [k, a, b, c] of solid) volume.set(find(k), (volume.get(find(k)) ?? 0) + a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]));
+    const hollow = wire ? 0 : [...volume.values()].filter((x) => x < -1e-6).length;
+    parts = new Set([...root.keys()].map(find)).size;
+    if (open || inside || turned || hollow) bad++;
     const size = high.map((x, k) => (x - low[k]).toFixed(2));
-    console.log(`  ${node.name}: ${triangles} triangles, ${corners} corners, ${parts} parts, size ${size.join(' x ')} (width, height, depth), from ${low.map((x) => x.toFixed(2)).join(', ')}, origin at ${at.join(', ')}${open && !node.name.endsWith('_mesh') ? `  !! ${open} edges without two faces` : ''}${inside ? `  !! ${inside} faces against their normal` : ''}`);
+    console.log(`  ${node.name}: ${triangles} triangles, ${corners} corners, ${parts} parts, size ${size.join(' x ')} (width, height, depth), from ${low.map((x) => x.toFixed(2)).join(', ')}, origin at ${at.join(', ')}${open && !node.name.endsWith('_mesh') ? `  !! ${open} edges without two faces` : ''}${inside ? `  !! ${inside} faces against their normal` : ''}${turned ? `  !! ${turned} edges where a face looks inwards beside one that looks outwards` : ''}${hollow ? `  !! ${hollow} parts inside out` : ''}`);
   }
 }
 process.exit(bad ? 1 : 0);
