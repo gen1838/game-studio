@@ -1,0 +1,71 @@
+extends RefCounted
+## Effects of a flight that has ended hear nothing more. A signal that ends the flight still goes on to the
+## old effects in the same tick, before they are freed.
+
+class Level:
+	extends RefCounted
+	func think(_kite: Node3D, _delta: float) -> KiteInput:
+		return KiteInput.new()
+
+
+## Everything a fight says, from one kite to another.
+func _tell_all(me: Node3D, other: Node3D) -> void:
+	Events.attack_warned.emit(other, me)
+	Events.bolt_fired.emit(other, Vector3(0, 300, 0), Vector3(0, 0, 90))
+	Events.bolt_hit.emit(me, other, 1.0, Vector3(0, 300, 0))
+	Events.hull_changed.emit(me, 40.0)
+	Events.kite_slipped.emit(me, Vector2.RIGHT)
+	Events.bell_rung.emit(other, Vector3(0, 300, 0))
+	Events.bell_answered.emit(other, Vector3(0, 300, 0), false)
+	Events.attack_ended.emit(other)
+
+
+## Only the effects are judged here: sound speaks up about kites outside the tree as well.
+func _no_error(t: Check, when: String) -> void:
+	for error: String in t.errors():
+		t.ok("look/effects" not in error, "%s: %s" % [when, error])
+
+
+func _begin(t: Check) -> Array[Node3D]:
+	# Real steam, seeds and wakes.
+	Game.start_flight("pascos_stairs", 1)
+	Game.world.flight["wake"] = true
+	var other := Game.world.add_kite(&"check_other", Level.new(), {"position": [0, 330, -40]})
+	await t.ticks(20)
+	_tell_all(Game.world.player, other)
+	await t.ticks(5)
+	return [Game.world.player, other]
+
+
+## Still in the tick in which the flight ends.
+func test_signals_after_the_end(t: Check) -> void:
+	for way: String in ["restart", "harbour", "title"]:
+		var kites := await _begin(t)
+		var old := Game.world.get_node(^"Effects")
+		match way:
+			"harbour": Game.to_harbour()
+			"title": Game.to_title()
+			"restart": Game.restart()
+		t.ok(not old.is_inside_tree(), "%s: the old effects have left the tree" % way)
+		_tell_all(kites[0], kites[1])
+		_no_error(t, way)
+		await t.ticks(3)
+		t.ok(not is_instance_valid(old), "%s: the old effects are gone" % way)
+	Game.to_harbour()
+
+
+## The signal itself ends the flight: whoever listens after that still gets it.
+func test_a_signal_ends_the_flight(t: Check) -> void:
+	for called: String in ["bolt_fired", "bolt_hit", "hull_changed", "bell_rung", "attack_warned", "kite_slipped"]:
+		var end := func(..._values: Array) -> void: Game.to_harbour()
+		# Connected before the flight, so it is asked before the effects.
+		Events.connect(called, end, CONNECT_ONE_SHOT)
+		Game.start_flight("pascos_stairs", 1)
+		await t.ticks(3)
+		var me := Game.world.player
+		var other := Game.world.add_kite(&"check_other", Level.new(), {"position": [0, 330, -40]})
+		_tell_all(me, other)
+		_no_error(t, called)
+		await t.ticks(3)
+		t.ok(Game.world.get_node_or_null(^"Effects") == null, "%s ended the flight" % called)
+	Game.to_harbour()

@@ -42,20 +42,29 @@ func _ready() -> void:
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
 		return
-	events.connect(&"bolt_fired", _on_bolt_fired)
-	events.connect(&"bolt_hit", _on_bolt_hit)
-	events.connect(&"kite_slipped", func(kite: Node3D, _way: Vector2) -> void: streaks.start(kite))
-	events.connect(&"bell_rung", _on_bell_rung)
-	events.connect(&"bell_answered", func(_kite: Node3D, at: Vector3, false_bell: bool) -> void: bells.ring(at, false_bell))
-	events.connect(&"hull_changed", _on_hull_changed)
+	_hear(events, &"bolt_fired", _on_bolt_fired)
+	_hear(events, &"bolt_hit", _on_bolt_hit)
+	_hear(events, &"kite_slipped", func(kite: Node3D, _way: Vector2) -> void: streaks.start(kite))
+	_hear(events, &"bell_rung", _on_bell_rung)
+	_hear(events, &"bell_answered", func(_kite: Node3D, at: Vector3, false_bell: bool) -> void: bells.ring(at, false_bell))
+	_hear(events, &"hull_changed", _on_hull_changed)
 	# Each warning has exactly one end, also when he breaks off, falls or is removed. No seconds are counted here.
-	events.connect(&"attack_warned", func(kite: Node3D, _target: Node3D) -> void: _warn(kite, true))
-	events.connect(&"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
-	events.connect(&"kite_removed", _on_kite_removed)
-	events.connect(&"flight_started", func(_flight: String, _seed: int) -> void: clear())
+	_hear(events, &"attack_warned", func(kite: Node3D, _target: Node3D) -> void: _warn(kite, true))
+	_hear(events, &"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
+	_hear(events, &"kite_removed", _on_kite_removed)
+	_hear(events, &"flight_started", func(_flight: String, _seed: int) -> void: clear())
 	# The settings can only change while the game is not flying.
-	events.connect(&"phase_changed", func(_from: StringName, _to: StringName) -> void: _read_settings())
+	_hear(events, &"phase_changed", func(_from: StringName, _to: StringName) -> void: _read_settings())
 	_read_settings()
+
+
+## World takes the effects of a flight out of the tree and frees them only at the end of the tick. What is still
+## said until then belongs to the next flight or to nobody. Disconnecting would not do: a signal that ends the
+## flight has already chosen whom it calls.
+func _hear(events: Node, called: StringName, todo: Callable) -> void:
+	events.connect(called, func(...values: Array) -> void:
+		if is_inside_tree():
+			todo.callv(values))
 
 
 func _read_settings() -> void:

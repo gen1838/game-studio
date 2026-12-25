@@ -72,8 +72,8 @@ varying float gap;
 
 // It swings a little on its way, or a near one would look like a rod.
 vec3 swung(vec3 foot, float turn, float off, float up) {
-	float wave = up * 0.17 + turn * 40.0;
-	return seed_path(foot, turn, off, up) + vec3(sin(wave), 0.0, cos(wave * 0.8)) * mix(1.5, 0.5, calm);
+	float seed_sway = up * 0.17 + turn * 40.0;
+	return seed_path(foot, turn, off, up) + vec3(sin(seed_sway), 0.0, cos(seed_sway * 0.8)) * mix(1.5, 0.5, calm);
 }
 
 void vertex() {
