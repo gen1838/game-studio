@@ -1,12 +1,27 @@
 # Pilots
 
-`rival.gd` is the first rival; `barnaby.gd` is built on him. A flight's file names them: `"pilot": "rival"`, `"pilot": "barnaby"`. Numbers: `rules/numbers.json`, then `habits.json`. The states are explained at the top of `rival.gd`.
+A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/numbers.json`, then `habits.json`. Each file begins with what its pilot does.
+
+| `"pilot"` | Who | Fields of his own |
+|---|---|---|
+| `rival` | The first rival | see below |
+| `barnaby` | Attacks out of the sun, rolls, shuns cloud | |
+| `vesna` | Flight 4: like `rival`, not showing off. Her long shots of 16 and 18 are not built | |
+| `fergus` | Hides in the nearest cloud with a false bell; from half hull comes to yours. States `hide`, `comes_out` | |
+| `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird` |
+| `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost` | `behind`, `reach`, `torn` |
+| `lost` | Rings in cloud, answers, bolts once. `state`: `calling`, `bolting`, `found`; then give the kite a `follower` | `place` |
+| `patrol` | Must not see you: `sees` 0 to 1, `state` `flying`, `looking`, `caught` | `path`, `loop`, `speed`, `looks` (`around`, `ahead`, `back`), `lamp` (false: a mirror), `kind` |
 
 ## What others can use
 
 - **Events:** `attack_warned(rival, target)` pennant up and whistle; `attack_ended(rival)` pennant down, once for each `attack_warned`; `attack_dodged(target, rival)`; `kite_opened(rival, longest seconds)`; `kite_closed(rival)`. An opening ends with `kite_closed`: the seconds are only the longest it can last.
 - **On the pilot** (`kite.pilot`): `state`, `open`, `head_on`, `aim`, and the signals `state_changed`, `warning_ended`, `volley_begun`, `passed`. Barnaby also `rolled`, `roll` (0 to 1, for turning his kite round itself) and `in_sun()`.
-- `target` is the player unless a flight sets another kite.
+- `target` is the player, unless the flight names another kite: `"target": "barnaby"`. `"friend": true` fights the player's enemies. `"introduces_himself": false` leaves out the showing off.
+- **Taking turns:** rivals with the same target raise one pennant at a time, `fight.next_warning` after the last volley, never while one of them is open. The last one lets the others go first.
+- **Out of the sun** (from flight 6, or `"surprise": true`): whoever hits him with the sun behind dazzles him. State `dazzled`, open for `later.surprise_open_time`. The flight sets `sun` on every pilot.
+- **Second turn:** with `habit_at` below his start hull his hull stops there once (`hull_floor`), the opening ends and he climbs away.
+- `warm_air` is the flight's whole "air". `waits_above` uses its warm columns, Fergus its clouds.
 
 ## Habits for second turns
 
@@ -14,7 +29,7 @@ A flight switches one on by name. Whoever builds the kite calls `pilot.setup(ent
 
 | Field | Means |
 |---|---|
-| `habit` | `waits_above`: high behind you until you are within 40 m of his height, or for 30 s. `comes_to_bell`: silent at `place` until you ring within 400 m, then he comes; after 60 s he comes anyway. `guards`: round `place`, attacks within 220 m of it, turns back beyond 350 m; your bell draws him off for 15 s |
+| `habit` | `waits_above`: over the warm air nearest to you until you are within 40 m of his height, or for 30 s; no flight uses it now. `comes_to_bell`: silent at `place` until you ring within 400 m, then he comes; after 60 s he comes anyway. `guards`: round `place`, attacks within 220 m of it, turns back beyond 350 m; your bell draws him off for 15 s |
 | `habit_at` | From which share of his hull on: 0.5 is half hull. Without it from the start |
 | `place` | `[x, y, z]` in metres in the world, for the last two |
 | `start_hull` | Share of his hull after a checkpoint, such as 0.5 |

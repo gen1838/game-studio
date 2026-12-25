@@ -13,6 +13,8 @@
     "sun_memory": { "value": 1.5, "unit": "s: a hit counts as out of the sun so long after you were in it", "reason": "npc simulation: at the moment of the hit alone the rule almost never came true, because he moves on while bolts fly" },
     "surprise_from_flight": { "value": 6, "unit": "number of the flight", "reason": "numbers.json, later: from flight 6. Flights 3 to 5 were measured without it" },
     "turn_yields": { "value": 30, "unit": "s after his own volley in which he lets the others attack first", "reason": "npc simulation: without it a heron attacked five times for each time of the gannet" },
+    "run_speed": { "value": 56, "unit": "m/s, once his last bolt has left, and while you are further than dive_from", "reason": "npc simulation: at fergus.dive_speed 45 he failed to pass in 59 of 71 attacks" },
+    "run_pull": { "value": 8, "unit": "m/s2 until then", "reason": "npc simulation" },
     "patience": { "value": 20, "unit": "s without an attack, then he attacks from any side", "reason": "Or who circles is never attacked: up to 150 s of silence" },
     "dive_time": { "value": 20, "unit": "s, then he breaks off", "reason": "With 15 he once gave up 1 m short, and 64 s went by without a pennant" },
     "judge_after": { "value": 0.8, "unit": "s after the last bolt, if you did not slip", "reason": "So long until the last bolt has passed" },
@@ -50,9 +52,18 @@
     "cloud_look_ahead": { "value": 3, "unit": "s of flight he watches for cloud", "reason": "Guess. He brakes and goes round" }
   },
   "raider": {
-    "heron_volley": { "value": 1, "unit": "bolts", "reason": "numbers.json: heron_damage, one bolt" },
+    "heron_follow": { "value": 40, "unit": "degrees/s while shooting", "reason": "Each bolt goes to the circle. At 8 the later ones lag behind it" },
+    "heron_cross": { "value": 55, "unit": "degrees between your way and the line to him, at most, to begin", "reason": "npc simulation: when you crossed in front of him, turning the other way did not help" },
+    "heron_nearest": { "value": 170, "unit": "m, to begin; from straight behind attack_distance_min", "reason": "npc simulation: with the usual 270 he turned in, was too near, and drew off again for 40 s" },
+    "heron_no_choice": { "value": 40, "unit": "s since his last attack, then from any side", "reason": "npc simulation: else up to 62 s of silence" },
+    "heron_eye": { "value": 1, "unit": "s over which he evens out your turn", "reason": "Guess. Shorter, and a small twitch misleads him" },
     "wren_warning": { "value": 1.2, "unit": "s", "reason": "npc simulation: from so near a bolt hit 1.4 s after the pennant with 0.9; no other rival is under 1.67" },
     "wren_nearest": { "value": 75, "unit": "m", "reason": "attack_distance_min for wren_distance 90" }
+  },
+  "patrol": {
+    "sweep": { "value": 90, "unit": "degrees from side to side", "reason": "numbers.json, lamp_turn: sweeps 90 degrees in 6 s" },
+    "listens": { "value": 8, "unit": "s in which the lamp turns to a bell and stays there", "reason": "Guess" },
+    "near": { "value": 40, "unit": "m from a point of his path, then the next", "reason": "Guess" }
   },
   "fergus": {
     "lure_near": { "value": 130, "unit": "m from his cracked bell: there he strikes first", "reason": "Guess" },
@@ -60,8 +71,6 @@
     "lure_patience": { "value": 12, "unit": "s in hiding while you keep away, then he comes out", "reason": "Longer, and a fight has 60 s of silence" },
     "lure_alone": { "value": 5, "unit": "s in hiding when you are too far to hear his bell", "reason": "npc simulation: else whoever flies straight away has 76 s of peace" },
     "seen_first": { "value": 3.5, "unit": "s from leaving his cloud to his whistle, at least", "reason": "Story: at least three seconds, for a line" },
-    "run_speed": { "value": 56, "unit": "m/s, once his last bolt has left, and while you are further than dive_from", "reason": "npc simulation: at fergus.dive_speed 45 he failed to pass in 59 of 71 attacks" },
-    "run_pull": { "value": 8, "unit": "m/s2 until then", "reason": "npc simulation" },
     "hide_radius": { "value": 45, "unit": "m, circling in his cloud", "reason": "Guess" }
   },
   "follower": {
