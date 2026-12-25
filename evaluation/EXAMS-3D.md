@@ -64,3 +64,25 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | environment | 4 | **All six attempts scored** | With notes 60.0, 53.0, 48.9 (average 54.0). Without 58.7, 58.2, 52.4 (average 56.4). **No difference shown.** "Telling shapes apart" (16 points) gave every attempt 0 to 0.2, so it could not tell the sides apart. Files in `3d-results/environment.json` |
 | npc | 4 | Repaired | Hull a side shoots from itself no longer counts; a sunk barge wins only if the player's side did the work. The tricks now score 3 to 7 below honest flying. The lucky row is cut to 2 points. Reference 42.8, naive 6.1 |
 | npc | 4 | New plain agent | 45.7. **Locked**, hash `80aced97d1904dc1` |
+| npc | 4 | **All six attempts scored** | With notes 54.8, 54.1, 47.0 (average 52.0). Without 63.9, 54.2, 53.1 (average 57.1). **No difference shown.** Files in `3d-results/npc.json` |
+
+## Result, 2026-12-25
+
+**No difference shown, leaning against the notes.** All 24 attempts were delivered and all count. There were no reruns.
+
+| Exam | With notes | Without | Gap | Verdict |
+|---|---|---|---|---|
+| Interface | 76.5 | 76.9 | -0.5 | No difference shown |
+| Economy | 71.8 | 74.7 | -3.0 | No difference shown |
+| Environment | 54.0 | 56.4 | -2.5 | No difference shown |
+| NPC | 52.0 | 57.1 | -5.1 | No difference shown: one attempt with notes beat two without |
+| **Mean** | | | **-2.7** | **No difference shown** |
+
+- **Close to "hurt".** That verdict needs a mean gap of -3 or worse and at most 5% of shuffles as bad. The result is -2.7 and 5.06%. With the recount of the turning question the gap is -2.9.
+- **A useful gain is unlikely.** A rough 95% range for the mean gap runs from -6.3 to +0.8. The bar for "help" was +3.
+- **Cost.** With notes 278,000 tokens and 39 minutes on average, without 258,000 and 40.
+- **Advice, as fixed beforehand:** do not add the field notes to what agents must read.
+
+**Limits.** Four roles of 21, one game, three attempts a side. Authors, reviewers, candidates and judges are the same family of model. In the environment exam "Telling shapes apart" gave nobody points, so 16 of 100 points could not show a difference.
+
+**What nobody got right, notes or not.** Interface: an arrow that shows where a shot is flying was read by many judges as "turn this way". Environment: rock in front of rock is nearly invisible at flying speed. NPC: dodging a fair warning hardly pays.

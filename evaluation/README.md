@@ -35,7 +35,8 @@ Four harder exams followed the same day, each taken three times with a role's no
 - The other 17 roles have not been tested this way.
 - Three attempts a side can only show a large effect, and candidates, authors and judges are the same family of model.
 - Method, every score and the mistakes both sides made: `HARD-EXAMS.md` and `hard-results/`.
-- Next, if the owner agrees: shorter notes about specific mistakes, tested on new exams.
+
+**Shorter notes about specific mistakes did not help either.** On 2026-12-25 the same four roles took new 3D exams, 24 attempts, with rules fixed beforehand. The mean gap was -2.7 points, against the notes and just short of the bar for "hurt". Method, scores and limits: `EXAMS-3D.md` and `3d-results/`.
 
 ## Planted defects
 
