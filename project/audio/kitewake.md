@@ -8,12 +8,12 @@ Puffs 0:00, valve 0:01, gears 0:05, then Doorstep 0:12, Shrug 0:17, Sunday 0:24,
 
 ## The tune: six notes
 
-**F#5, E5, A4, B4, D5, A5** (`sound/theme.json`). A dive, then a climb ending higher. Any two sound well together, however slowly the player rings them.
+**F#5, E5, A4, B4, D5, A5** (`sound/theme.json`). A dive, then a climb ending higher. Any two sound well together.
 
-## The list: 115 files, 19 MB
+## The list: 116 files, 19 MB
 
 - **Air:** three winds, flutter near stall, rivals passing, harbour.
-- **Kites:** whistle, crossbow, winding clicks that rise as it fills, passing bolts, hits, tear, slip, stall, landing, line, falls.
+- **Kites:** whistle; a friend's "got him", two short falling notes (Vesna, 16); crossbow, winding clicks that rise as it fills, passing bolts, hits, tear, slip, stall, landing, line, falls.
 - **Bells:** eight pilots, each with its own note *and* rhythm; seven harbours; six theme bells; the great bell; the false one, which goes flat.
 - **People:** eight personal sounds; text tick; tin horn.
 - **Music:** title, harbour, flying, fight (3 layers), cloud, fall, crossing (4 layers), end. No bells in cloud music: there a bell is information.
@@ -30,7 +30,7 @@ Puffs 0:00, valve 0:01, gears 0:05, then Doorstep 0:12, Shrug 0:17, Sunday 0:24,
 | Whistle | -13 | -13 |
 | Peak | -1 dB | -1, held by a limiter |
 
-**In the engine:** at the busiest moment I could stage, the whistle stood 28 dB above everything else in its band; Ilka's bell, 400 m off in cloud, 24 dB, and 22 dB beside Shrug's belt. **In the files:** no clicks where loops join; bells within 6 cents. **Not checked:** real speakers, real flights, hours of repetition.
+**In the engine:** at the busiest staged moment, the whistle stood 28 dB above everything else in its band; Ilka's bell, 400 m off in cloud, 24 dB, and 22 dB beside Shrug's belt. **In the files:** no clicks where loops join; bells within 6 cents. **Not checked:** real speakers, real flights, hours of repetition.
 
 ## What I need from others
 
@@ -50,6 +50,7 @@ Puffs 0:00, valve 0:01, gears 0:05, then Doorstep 0:12, Shrug 0:17, Sunday 0:24,
 | Whose bell | Name on the ring | ux | In code |
 | Great bell | Whole cloud lights | art | In code |
 | Whistle at a friend | Mark on his attacker | ux | In code |
+| Friend's "got him" | Red pennant on her: wrong | ux | To repair |
 | Stall flutter | Speed bar, "stall" | ux | In code |
 | Hit, tear | Hull bar, vibration | ux | In code |
 | Rival open | Mark on him | ux | In code |

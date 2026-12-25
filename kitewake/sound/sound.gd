@@ -453,7 +453,11 @@ func _warned(kite: Node3D, target: Node3D) -> void:
 	if not _is_here(kite):
 		return
 	if not _is_player(target):
-		_play_at("whistle_other", kite.global_position, 250.0)
+		# A friend's call is no attack whistle, or you would slip away from your own help. It carries farther.
+		if kite.has_method(&"is_friend") and kite.call(&"is_friend"):
+			_play_at("got_him", kite.global_position, 500.0)
+		else:
+			_play_at("whistle_other", kite.global_position, 250.0)
 		return
 	var ear := _ear()
 	var way := ear.basis.inverse() * (kite.global_position - ear.origin)

@@ -27,6 +27,7 @@
     "whistle_behind": { "files": ["whistle_behind.wav"], "db": 7, "bus": "Warning", "tier": 0 },
     "whistle_right": { "files": ["whistle_right.wav"], "db": 7, "bus": "Warning", "tier": 0 },
     "whistle_other": { "files": ["whistle_behind.wav"], "db": -3, "bus": "Kites", "tier": 1, "pitch": 0.7, "about": "aimed at somebody else: lower and softer" },
+    "got_him": { "files": ["got_him.wav"], "db": 4, "bus": "Kites", "tier": 1, "about": "a friend, such as Vesna in flight 16, is about to shoot at a rival for you" },
 
     "slip": { "files": ["slip.wav"], "db": -3, "bus": "Kites", "tier": 1, "vary": 0.03 },
     "stall": { "files": ["stall.wav"], "db": -1, "bus": "Kites", "tier": 1 },

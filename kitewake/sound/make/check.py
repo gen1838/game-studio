@@ -1,7 +1,7 @@
 """Measures what the ear cannot be asked here: levels, clicks, seams, notes, and whether the whistle and the bells stay audible.
 
     make.py check                 every file, the notes of the bells, the whistle against everything else
-    make.py check whistle         one part: files, tuning or whistle
+    make.py check whistle         one part: files, tuning, whistle or call
     make.py check <folder>        a recording of the running game, made with listen/ (see there)"""
 import json
 import sys
@@ -148,6 +148,33 @@ def whistle():
     return bad
 
 
+def call():
+    """A friend's two notes: against the winds at her usual places, and side by side with the attack whistle."""
+    bad = []
+    cue = MIX["cues"]["got_him"]
+    x = read(FILES / "got_him.wav")
+    centres = [hz("D6"), hz("F#6")]
+    print("\na friend's call, dB above each wind at its loudest, in the band of its clearer note:")
+    for far in (25, 100, 200):
+        heard = bands(x * db(cue["db"] - 24 * far / 500), centres)
+        clear = {k: float(np.max(heard - bands(read(FILES / f"wind_{k}.ogg") * db(MIX["air"][k]["db"]), centres))) for k in ("calm", "level", "fast")}
+        print(f"  {far:3} m: " + ", ".join(f"{k} {d:.1f}" for k, d in clear.items()))
+        bad += [f"got_him: only {d:.1f} dB above wind_{k} at {far} m" for k, d in clear.items() if d < 6]
+    for name, slow in (("got_him", 1), ("whistle_behind", 1), ("whistle_other", MIX["cues"]["whistle_other"]["pitch"])):
+        y = read(FILES / MIX["cues"][name]["files"][0])
+        hop = secs(0.005)
+        env = np.array([np.sqrt(np.mean(y[i:i + hop] ** 2)) for i in range(0, len(y) - hop, hop)])
+        parts = [(a * hop, b * hop) for a, b in runs(env > env.max() * 0.2) if b - a > 4]
+        tones = []
+        for a, b in parts:
+            s = np.abs(np.fft.rfft(y[a:b].mean(1) * np.hanning(b - a), 2 ** 18))
+            tones.append(np.argmax(s) * SR / 2 ** 18 * slow)
+        print(f"  {name:15} " + ", then ".join(f"{(b - a) / SR / slow:.2f} s at {f:.0f} Hz" for (a, b), f in zip(parts, tones)))
+        if name == "got_him" and (len(parts) != 2 or tones[0] <= tones[1] or max(tones) > WHISTLE[0] * 0.85 or max(b - a for a, b in parts) > secs(0.15)):
+            bad.append("got_him: not two short falling notes below the whistle")
+    return bad
+
+
 def runs(mask):
     edges = np.flatnonzero(np.diff(np.concatenate([[0], mask.astype(int), [0]])))
     return list(zip(edges[::2], edges[1::2]))
@@ -200,7 +227,7 @@ def picture(x, path, title=""):
 
 def main():
     what = sys.argv[2] if len(sys.argv) > 2 else ""
-    parts = {"files": files, "tuning": tuning, "whistle": whistle}
+    parts = {"files": files, "tuning": tuning, "whistle": whistle, "call": call}
     bad = []
     if what in parts:
         bad = parts[what]()

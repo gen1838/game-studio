@@ -305,6 +305,19 @@ def whistle(side):
     return np.stack([far, y] if side > 0 else [y, far], 1)
 
 
+def got_him():
+    """A friend has your attacker in her sights: two short notes of the same length, falling, on a plain wooden pipe.
+    Everything the attack whistle is not: that one rises, holds its second note and rattles. It also stays below
+    the whistle's band, and is over before anybody could wait for more."""
+    y = np.zeros(secs(0.42))
+    for at, note in ((0, "F#6"), (0.19, "D6")):
+        n = secs(0.12)
+        f = curve(n, [(0, hz(note) * 0.985), (0.012, hz(note)), (0.12, hz(note))])
+        e = curve(n, [(0, 0), (0.008, 1), (0.085, 0.85), (0.12, 0)])
+        put(y, (tone(f) + 0.10 * tone(f * 2) + 0.03 * tone(f * 3) + 0.05 * noise(n, "got" + note, band(1300, 0.6))) * e, at)
+    return ends(y, 0.002, 0.02)
+
+
 # ---- bells --------------------------------------------------------------------------------------------
 
 def strokes(note, times, ring, beat, bright, name, kind=HAND, tail=None):
@@ -466,7 +479,7 @@ LOOPS = {
 }
 SHOTS = {
     "whistle_left.wav": lambda: whistle(-1), "whistle_behind.wav": lambda: whistle(0), "whistle_right.wav": lambda: whistle(1),
-    "slip.wav": slip, "stall.wav": stall, "recover.wav": recover, "cloud_in.wav": lambda: cloud(True), "cloud_out.wav": lambda: cloud(False),
+    "got_him.wav": got_him, "slip.wav": slip, "stall.wav": stall, "recover.wav": recover, "cloud_in.wav": lambda: cloud(True), "cloud_out.wav": lambda: cloud(False),
     "tear.wav": tear, "take_off.wav": take_off, "line_throw.wav": lambda: rope(False), "line_catch.wav": lambda: rope(True),
     "spring_burst.wav": burst, "spring_full.wav": lambda: ends(put(np.zeros(secs(0.2)), knock(520, "full", 0.07), 0), 0.0006, 0.03),
     "spring_empty.wav": lambda: ends(put(np.zeros(secs(0.12)), knock(300, "empty", 0.03, 0.7), 0), 0.0006, 0.02),
