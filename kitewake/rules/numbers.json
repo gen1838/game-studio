@@ -242,6 +242,7 @@
   "lead": {
     "lost_after": { "value": 3, "unit": "s with a gap above later.wake_length", "try": [2, 5], "from": "flight 7", "reason": "Forgives a short mistake. His bell rings once when he drops off" },
     "rejoin_distance": { "value": 30, "unit": "m", "try": [20, 40], "from": "flight 7", "reason": "Pass this close and he joins the end of the line" },
+    "answered_reach": { "value": 50, "unit": "m, instead of later.wake_length, for a kite with a lamp from the post", "try": [46, 60], "from": "flight 25", "reason": "Two missing neighbours leave a gap of 45. See project/kitewake/design/second-turns.md" },
     "launch_group": { "value": 4, "unit": "kites", "try": [3, 4], "from": "flight 27", "reason": "From levels" },
     "ringer_spacing": { "value": 700, "unit": "m", "try": [500, 750], "from": "flight 27", "reason": "Less than twice bell_reach, so one bell is always heard" },
     "roll_call_time": { "value": 3, "unit": "s", "try": [2, 5], "from": "flight 27", "reason": "Ring, and twelve small lamps on the mirror's brass rim light up, front to back. Each family has its own place. A dark lamp is somebody" },
@@ -284,7 +285,7 @@
     "reading_minutes": { "value": 33, "unit": "minutes in harbours", "try": [25, 45], "from": "plan", "reason": "The finished text" },
     "retry_minutes": { "value": 35, "unit": "minutes", "try": [15, 70], "from": "plan", "reason": "Guess: lost fights 20, falls and missed landings 15" },
     "main_total": { "value": 198, "unit": "minutes (3.3 hours)", "try": [148, 293], "from": "plan", "reason": "130 + 33 + 35. The owner asked for 5 to 7 hours" },
-    "added_total": { "value": 300, "unit": "minutes (5 hours)", "try": [220, 400], "from": "plan", "reason": "Only with all three additions in length.md: 60 + 30 + 12. Not approved" },
+    "added_total": { "value": 275, "unit": "minutes (4.6 hours)", "try": [205, 385], "from": "plan", "reason": "198 + 47 for second turns + 30 for the post, the two additions the lead decided to build. The drowned street would add 12" },
     "fallback_total": { "value": 90, "unit": "minutes (1.5 hours)", "try": [70, 135], "from": "plan", "reason": "The 13 flights built first, 85 of the table's 190 minutes. Far below the owner's floor, so only the owner may choose it" }
   }
 }
