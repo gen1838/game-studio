@@ -29,7 +29,9 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 
-**Flight 3 worked if** the player climbs unasked before the third attack.
+**A turn at half hull cannot be skipped** (3, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
+
+**Flight 3 worked if** the player climbs unasked before the third attack. **Open:** climbing pays in npc's simulation, but not yet in the real sky. Simulated beginners who chase him wait 54 s for the first whistle, so one of the four new air lines is for them: after 10 s of chasing, Barnaby sends the player to the warm air.
 
 **Shared parts.** Late? Then the flight ships without its turn.
 

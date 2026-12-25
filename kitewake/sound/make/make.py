@@ -4,7 +4,7 @@
     python3 kitewake/sound/make/make.py effects    only the effects; add a word to filter: effects bell_
     python3 kitewake/sound/make/make.py music fly  one piece
     python3 kitewake/sound/make/make.py check      measure what was made
-    python3 kitewake/sound/make/make.py sampler    project/audio/kitewake-sampler.mp3
+    python3 kitewake/sound/make/make.py sampler    project/audio/kitewake-sampler.mp3; with the word steam: kitewake-steam.mp3
 The same numpy and ffmpeg give the same bytes: every random number starts from synth.SEED."""
 import sys
 
@@ -21,4 +21,4 @@ if __name__ == "__main__":
         sys.exit(check.main())
     if what == "sampler":
         import sampler
-        sampler.main()
+        (sampler.steam if only == "steam" else sampler.main)()

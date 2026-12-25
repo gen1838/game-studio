@@ -92,7 +92,7 @@ async function units(list, home) {
     if (result) times.push([name, result.time]);
     if (result?.how === 'ok') passed++;
     else failed++;
-    if (!result && !lines.some((line) => line.startsWith(`FAIL ${name.split(':')[0]} does not load`))) say(`FAIL ${name} did not finish\n     ${tail(run.text, 4)}`);
+    if (!result && !lines.some((line) => line.startsWith(`FAIL ${name.split(':')[0]} does not load`))) say(`FAIL ${name} did not finish\n     ${tail(run.text, run.text.includes('handle_crash: ') ? 30 : 4)}`);
   }
 }
 

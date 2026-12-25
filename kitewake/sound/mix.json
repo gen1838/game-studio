@@ -66,6 +66,11 @@
     "letter": { "files": ["letter.wav"], "db": -4, "bus": "Voices", "tier": 2 },
     "sign": { "files": ["sign.wav"], "db": -5, "bus": "Voices", "tier": 2 },
 
+    "steam": { "files": ["steam_1.wav", "steam_2.wav", "steam_3.wav"], "db": -15, "bus": "Air", "tier": 3, "vary": 0.05, "wait": 0.4 },
+    "steam_valve": { "files": ["steam_valve.wav"], "db": -14, "bus": "Air", "tier": 3, "wait": 3 },
+    "machine_stops": { "files": ["machine_stops.ogg"], "db": -5, "bus": "Air", "tier": 1, "wait": 3 },
+    "tally": { "files": ["tally.wav"], "db": -6, "bus": "Voices", "tier": 1, "wait": 0.08 },
+
     "ui_move": { "files": ["ui_move.wav"], "db": -9, "bus": "Menu", "tier": 2, "wait": 0.04 },
     "ui_accept": { "files": ["ui_accept.wav"], "db": -11, "bus": "Menu", "tier": 2, "wait": 0.04 },
     "ui_back": { "files": ["ui_back.wav"], "db": -11, "bus": "Menu", "tier": 2, "wait": 0.04 },
@@ -91,6 +96,25 @@
     "harbour": { "db": -9 },
     "cloud_db": -7,
     "cloud_cut": 850
+  },
+  "machines": {
+    "about": "Each island's own machine (project/story/kitewake.md, 2b), a quiet place sound. near and far in metres: full, and gone. under_bell: db taken while a bell or the whistle sounds. until: the last flight in which it runs. stops: its end is heard. valve: enough steam for a safety valve",
+    "db": -8,
+    "near": 25,
+    "far": 240,
+    "under_bell": -14,
+    "harbour_db": -17,
+    "gears_db": -18,
+    "steam_every": [9, 22],
+    "islands": {
+      "doorstep": { "file": "machine_doorstep.ogg" },
+      "shrug": { "file": "machine_shrug.ogg", "until": 23 },
+      "sunday": { "file": "machine_sunday.ogg" },
+      "ladle": { "file": "machine_ladle.ogg", "until": 22, "stops": true, "valve": true },
+      "halfloaf": { "file": "machine_halfloaf.ogg", "valve": true },
+      "long_breath": { "file": "machine_long_breath.ogg", "valve": true },
+      "goat_island": { "file": "machine_goat_island.ogg" }
+    }
   },
   "music": {
     "title": { "files": ["music_title.ogg"], "db": -1, "fade_in": 0.3, "fade_out": 2.0 },

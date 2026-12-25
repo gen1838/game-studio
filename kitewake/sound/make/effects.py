@@ -492,10 +492,13 @@ for place in notes.HARBOURS:
 
 
 def make(only=""):
-    for name, build in {**LOOPS, **SHOTS}.items():
+    import steam  # here, because it is built from the pieces above
+    loops = LOOPS | steam.LOOPS
+    for name, build in {**loops, **SHOTS, **steam.SHOTS}.items():
         if only and only not in name:
             continue
-        loop = name in LOOPS
-        x = level(build(), LEVEL - (4 if loop else 0), -1.5, loudness if loop else momentary)
+        loop = name in loops
+        steady = loop and name not in steam.LOOPS  # a machine is mostly quiet, so its loudest moment counts
+        x = level(build(), LEVEL - (4 if steady else 0), -1.5, loudness if steady else momentary)
         write(name, x, 5)
-        print(f"{name:26} {len(x) / SR:5.2f} s  {(loudness if loop else momentary)(twice(x)):6.1f} LUFS  peak {peak(x):5.1f} dB", flush=True)
+        print(f"{name:26} {len(x) / SR:5.2f} s  {(loudness if steady else momentary)(twice(x)):6.1f} LUFS  peak {peak(x):5.1f} dB", flush=True)

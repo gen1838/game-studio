@@ -114,7 +114,7 @@ func test_pause_keeps_the_goal(check: Check) -> void:
 	t.equal((top() as UiPause).goal, WORDS["goal"]["text"], "the pause menu says the goal")
 	Game.resume()
 	await fly_high()
-	t.equal(display().prompt.goal, "", "a new flight starts without the old goal")
+	t.ok(display().prompt.goal != WORDS["goal"]["text"], "a new flight starts without the old goal, with its own or none")
 	await finish()
 
 
@@ -198,6 +198,7 @@ func test_nothing_covers_anything(check: Check) -> void:
 			Options.apply(t.tree)
 			var where := "%s, text %s" % [screen_size, text_size]
 			await fly_high()
+			t.near(display().size.x / display().size.y, float(screen_size.x) / screen_size.y, 0.02, "%s: the screen has that shape" % where)
 			var me := Game.world.player
 			var behind := Game.world.add_kite(&"barnaby", null, {})
 			var hunter := Game.world.add_kite(&"rival", null, {})

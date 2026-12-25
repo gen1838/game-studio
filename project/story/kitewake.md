@@ -22,6 +22,30 @@ By `narrative`, revised 2026-12-25. **Decided by the owner:** flying and fightin
 
 **The quarrel:** a few big safe lanes, or many small ones?
 
+## 2b. Steam
+
+**Decided by the owner (D24):** steampunk details; the kites have no engines. **Proposed:** the rest.
+
+**Steam is cloud that has been through a rock.** Cloud soaks into an island from below. Deep down the rock is hot, and the water comes up again as steam, in one spring. There is no coal and hardly any wood, so people pipe the spring. They call it *the kettle*.
+
+- **It weakens as the cloud climbs,** because cold cloud cools the spring. Act 1: machines run. Act 2: some only cough. Act 3: enough for a stove, not for a machine. Long Breath, the highest, never runs short. That is why people winter there.
+- **Ladle casts every boiler and pipe,** from the same scarce metal as the bells. Each island has a mender, who scrapes the lime out every week.
+- **When people leave, nobody scrapes.** After one winter the pipes are full of stone. A left island shows no puffs, green copper and a gauge needle lying at nothing. Its pipes are fetched for metal, like its bell.
+- **Nobody puts an engine on a kite.** The steam belongs to the rock. Away from it you need a fire, and a fire burns a chair a minute. And in cloud you fly by ear: behind an engine, nobody hears a bell. It was tried once, and got as far as the end of the dock. Kites carry clockwork only: the crossbow's spring.
+- **Machines hoist, hammer and count. People ring.** The great bell is struck by a steam hammer, always the same, so it cannot say who is there. A bell rung by hand can. Flights 26 and 27 turn on it.
+
+| Island | Machine, owner | You see | You hear | State |
+|---|---|---|---|---|
+| **Doorstep** | Honey hoist, Pasco | Copper boiler on the harbour house; cable and small box car beside the stairs. Boxes only, never people | A cough, then nothing | Never the same since Tam flew into it. Stopped in spring, when its mender moved to Halfloaf. Runs again in 28 |
+| **Shrug** | Wheel house, Barnaby's mother | One long belt turning nine potters' wheels | Slap of the belt, hum of clay | Runs; still from 24 |
+| **Sunday** | Harbour clock, Fergus | The only thing that moves on a dead island | A slow tick | Clockwork. He winds it. It is right |
+| **Ladle** | Furnace bellows, Ilka | Leather lungs as big as a house, copper throat | The furnace breathing in and out | Stops in 22, by her own hand |
+| **Halfloaf** | The Tally, Maud | A wall of brass number wheels: kites out, kites home | One clack for each kite | Last winter it ended nineteen apart. From 21 it also drives the great bell's hammer, and in Act 3 the hammer gets all the steam |
+| **Long Breath** | Warm floors, Wynn | Pipes from the bakery under every floor; no snow on the roofs | Pipes knocking at six in the morning | Never stops |
+| **Mind the Goat** | Wool carder, Otto | Its boiler was fetched for metal. Now a goat walks in the wheel | Hooves on wood | Works when the goat does |
+
+**To build from:** handmade, patched, copper, brass, leather, rope. No strong red on gauges: red means danger. House steam comes in small puffs with a beat and means somebody is home. It never lifts a kite; seeds show lift. Two things do lift: the bakery chimney in 14 and the furnace in 19.
+
 ## 3. You are Tamsin Doorstep
 
 Tam is nineteen. Your surname is the island you were born on.
@@ -104,7 +128,7 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 
 ## 6. How it is told
 
-**About 6,550 words,** all in `kitewake/story/lines.json`: harbour and letters 3,550, air 2,400, goals, hints and buttons 600. Harbour reading takes about half an hour (an estimate).
+**About 6,750 words** (an estimate), all in `kitewake/story/lines.json`: harbour and letters 3,670, air 2,480, goals, hints and buttons 600. Harbour reading takes about half an hour (an estimate).
 
 - **Harbour:** still portraits and text. Instead of a voice, each person has one sound: Ilka's spoon, Vesna's cough, Pasco's bee.
 - **Air:** pilots shout through tin horns. One line at a time, low on the screen, 38 characters at most, never red.

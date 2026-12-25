@@ -8,6 +8,8 @@ const FILE := "res://faces/faces.json"
 ## The part of a portrait that holds the head, for small pictures, as shares of its width and height.
 ## faces.json may give a person's own: "head": [x, y, width, height].
 const HEAD := [0.19, 0.08, 0.65, 0.52]
+## Whose head is somewhere else in the present pictures: Jory's is under the glider he carries.
+const HEADS := {"jory": [0.21, 0.28, 0.58, 0.48]}
 
 static var _people: Dictionary = {}
 static var _names: Dictionary = {}
@@ -64,7 +66,7 @@ func draw_head(on: CanvasItem, who: String, frame: Rect2) -> void:
 	var drawn := picture(who)
 	if drawn == null:
 		return
-	var at: Array = _people[who].get("head", HEAD)
+	var at: Array = _people[who].get("head", HEADS.get(who, HEAD))
 	var full := drawn.get_size()
 	var head := Rect2(at[0] * full.x, at[1] * full.y, at[2] * full.x, at[3] * full.y)
 	var part := head

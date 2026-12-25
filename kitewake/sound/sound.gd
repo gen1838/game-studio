@@ -11,12 +11,18 @@ extends Node
 ##   Sound.music("fall")            fixes the music until the next flight or phase; "" is silence
 ##   Sound.music_auto()             gives the choice back
 ##   Sound.layers(3)                how many layers of the crossing (or a fight) play, 1 to 4
+##   Sound.harbour("ladle")         whose machine turns in the harbour; without it, the last island you were near
+##   Sound.machine_stops("ladle")   Ilka lets the bellows go: heard once, then quiet. Any other machine just fades
+##   Sound.play("tally")            one clack of the Tally, for one kite home
 ## A flight may name its music in its own file: "music": "crossing", or "" for silence.
+## Every island with a machine in mix.json has its voice at its harbour by itself, up to the flight named there.
+## A flight keeps one quiet with "changes": {"sunday": {"machine": "stopped"}}.
 
 const FILES := "res://sound/files/"
 const PILOTS: Array[String] = ["maud", "fergus", "ilka", "pasco", "barnaby", "tam", "vesna", "jory"]
 ## Notes above or below Tam's bell for people without a bell of their own, all from the same five notes.
 const STRANGERS: Array[int] = [-12, -10, -7, -5, -3, 0, 2, 5]
+const MAP := "res://flights/map.json"
 const SILENT := -80.0
 const FLAT_VOICES := 20
 const PLACED_VOICES := 16
@@ -56,6 +62,20 @@ var _fixed := false
 var _layers := 1
 var _fight_until := -1.0
 var _fight_from := 0.0
+
+## Attackers whose warning is on, by instance id.
+var _attackers: Dictionary[int, bool] = {}
+## The player that carries the whistle now, or null.
+var _whistle: AudioStreamPlayer = null
+
+## Island machines of this flight: {"id", "place", "player"}.
+var _machines: Array[Dictionary] = []
+var _stopped: Dictionary[String, bool] = {}
+## The present or last flight's place in the story, from its file.
+var _order := 1
+var _near_island := "doorstep"
+var _home_machine: AudioStreamPlayer = null
+var _next_steam := 0.0
 
 var _bolts: Array[Dictionary] = []
 var _shots := -1
@@ -146,6 +166,17 @@ static func layers(count: int) -> void:
 		_it._layers = clampi(count, 1, 4)
 
 
+## Whose machine is heard in the harbour. The id of the island in flights/map.json.
+static func harbour(island: String) -> void:
+	if _it != null:
+		_it._near_island = island
+
+
+static func machine_stops(island: String) -> void:
+	if _it != null:
+		_it._stop_machine(island)
+
+
 # ---- Setting up ---------------------------------------------------------------------------------
 
 func _make_buses() -> void:
@@ -221,13 +252,17 @@ func _looped(file: String) -> AudioStream:
 
 
 func _make_loops() -> void:
-	for each: Array in [["calm", "wind_calm.ogg"], ["level", "wind_level.ogg"], ["fast", "wind_fast.ogg"], ["flutter", "flutter.ogg"], ["harbour", "harbour_air.ogg"]]:
+	for each: Array in [["calm", "wind_calm.ogg"], ["level", "wind_level.ogg"], ["fast", "wind_fast.ogg"], ["flutter", "flutter.ogg"], ["harbour", "harbour_air.ogg"], ["gears", "gears.ogg"]]:
 		var player := AudioStreamPlayer.new()
 		player.stream = _looped(each[1])
 		player.bus = &"Kites" if each[0] == "flutter" else &"Air"
 		player.volume_db = SILENT
 		add_child(player)
 		_loops[each[0]] = player
+	_home_machine = AudioStreamPlayer.new()
+	_home_machine.bus = &"Air"
+	_home_machine.volume_db = SILENT
+	add_child(_home_machine)
 
 
 func _make_pieces() -> void:
@@ -286,6 +321,7 @@ func _listen() -> void:
 		if _is_player(kite):
 			_play("spring_empty"))
 	Events.attack_warned.connect(_warned)
+	Events.attack_ended.connect(_attack_ended)
 	Events.attack_dodged.connect(func(kite: Node3D, _by: Node3D) -> void:
 		if _is_player(kite):
 			_play("spring_burst"))
@@ -342,6 +378,8 @@ func _flight_started(_flight: String, _seed_value: int) -> void:
 	_quiet()
 	_fixed = false
 	_layers = 1
+	_stopped.clear()
+	_place_machines()
 	_choose_music()
 
 
@@ -352,6 +390,9 @@ func _quiet() -> void:
 	_bolts.clear()
 	_in_cloud = false
 	_fight_until = -1.0
+	_attackers.clear()
+	_end_whistle()
+	_clear_machines()
 	_shots = -1
 	_hurt = 0
 	_was_hit = 0
@@ -396,12 +437,33 @@ func _warned(kite: Node3D, target: Node3D) -> void:
 	var ear := _ear()
 	var way := ear.basis.inverse() * (kite.global_position - ear.origin)
 	var side := way.x / maxf(Vector2(way.x, way.z).length(), 0.001)
+	_attackers[kite.get_instance_id()] = true
 	_play("whistle_behind" if absf(side) < 0.17 else ("whistle_right" if side > 0.0 else "whistle_left"))
 	_duck("warning")
 	if _fight_until < _air_now:
 		_fight_from = _air_now
 	_fight_until = _air_now + float(_mix["music"]["fight_over_after"])
 	_choose_music()
+
+
+## The danger is over. A whistle that still sounds would now be a lie, so it fades, and the rest comes back.
+func _attack_ended(kite: Node3D) -> void:
+	if not _attackers.erase(kite.get_instance_id()):
+		return
+	if _attackers.is_empty():
+		_end_whistle()
+		_duck_until.erase("warning")
+	if _fight_until > 0.0:
+		_fight_until = _air_now + float(_mix["music"]["fight_over_after"])
+
+
+func _end_whistle() -> void:
+	if _whistle != null and _whistle.playing and _whistle.bus == &"Warning":
+		var fading := _whistle
+		var fade := create_tween()
+		fade.tween_property(fading, ^"volume_db", SILENT, 0.08)
+		fade.tween_callback(fading.stop)
+	_whistle = null
 
 
 func _bolt_fired(kite: Node3D, from: Vector3, velocity: Vector3) -> void:
@@ -537,6 +599,8 @@ func _play(cue: String, db := 0.0, pitch := 1.0, file := "") -> void:
 		return
 	var player := _voice(_flat, int(how["tier"]))
 	if player != null:
+		if how["bus"] == "Warning":
+			_whistle = player
 		_start(player, _take(cue, how) if file.is_empty() else file, float(how["db"]) + db, pitch * _pitch(how), StringName(how["bus"]))
 
 
@@ -625,7 +689,7 @@ func _physics_process(delta: float) -> void:
 	if _hurt == 1 and _was_hit == 0:
 		_play("rock")
 	if _fight_until > 0.0:
-		if _air_now > _fight_until:
+		if _air_now > _fight_until and _attackers.is_empty():
 			_fight_until = -1.0
 			_choose_music()
 		elif _wanted == "fight" and not _fixed:
@@ -704,6 +768,7 @@ func _blend_air(delta: float) -> void:
 			_loops[kind].pitch_scale = 1.0 + (speed - 34.0) / 10.0 * float(air["pitch_per_10"])
 			part = sin(part * PI * 0.5)
 		_fade(_loops[kind], part, float(air[kind]["db"]), delta, 0.25)
+	_blend_machines(delta, flying)
 	_fade(_loops["harbour"], 1.0 if Game.phase == Game.HARBOUR else (0.5 if Game.phase == Game.TITLE else 0.0), float(air["harbour"]["db"]), delta, 1.5)
 
 	_cloud_part = move_toward(_cloud_part, 1.0 if _in_cloud and flying else 0.0, delta / 0.6)
@@ -760,6 +825,104 @@ func _on_line(points: Array, at: float) -> float:
 	return points[-1][1]
 
 
+# ---- Machines -----------------------------------------------------------------------------------
+
+func _clear_machines() -> void:
+	for machine: Dictionary in _machines:
+		machine["player"].queue_free()
+	_machines.clear()
+
+
+## The file of an island's machine if it still runs at this point of the story, else "".
+func _voice_of(island: String) -> String:
+	var known: Dictionary = _mix["machines"]["islands"].get(island, {})
+	if known.is_empty() or _order > int(known.get("until", 99)) or _stopped.has(island):
+		return ""
+	return known["file"]
+
+
+## One voice for each island of this flight that has a machine, at its harbour deck or else its middle.
+func _place_machines() -> void:
+	if Game.world == null:
+		return
+	var flight := Game.world.flight
+	_order = int(flight.get("order", 1))
+	if not FileAccess.file_exists(MAP):
+		return
+	var map: Variant = JSON.parse_string(FileAccess.get_file_as_string(MAP))
+	if not map is Dictionary:
+		return
+	for id: String in flight.get("islands", []):
+		if _voice_of(id).is_empty():
+			continue
+		var island: Dictionary = map.get("islands", {}).get(id, {}).duplicate(true)
+		island.merge(flight.get("changes", {}).get(id, {}), true)
+		var drowned: bool = island.has("gone_at") and Game.world.sea_level >= float(island["gone_at"])
+		var at: Variant = island.get("decks", {}).get("harbour", {}).get("at", island.get("centre"))
+		if drowned or island.get("machine") == "stopped" or not at is Array:
+			continue
+		var player := AudioStreamPlayer3D.new()
+		player.stream = _looped(_voice_of(id))
+		player.bus = &"Air"
+		player.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+		player.panning_strength = 1.5
+		player.volume_db = SILENT
+		add_child(player)
+		player.global_position = Vector3(at[0], at[1], at[2])
+		_machines.append({"id": id, "place": player.global_position, "player": player})
+
+
+func _stop_machine(island: String) -> void:
+	if _voice_of(island).is_empty():
+		return
+	_stopped[island] = true
+	if not _mix["machines"]["islands"][island].get("stops", false):
+		return
+	for machine: Dictionary in _machines:
+		if machine["id"] == island:
+			_play_at("machine_stops", machine["place"], float(_mix["machines"]["far"]))
+			return
+	_play("machine_stops")
+
+
+func _blend_machines(delta: float, flying: bool) -> void:
+	var rules: Dictionary = _mix["machines"]
+	var ear := _ear().origin
+	var nearest := INF
+	# Bells and the whistle win: a machine steps back at once, more than the wind does.
+	var step_back := ["warning", "bell", "great"].any(func(why: String) -> bool: return _now < _duck_until.get(why, 0.0))
+	for machine: Dictionary in _machines:
+		var player: AudioStreamPlayer3D = machine["player"]
+		player.stream_paused = Game.phase == Game.PAUSED
+		var far := ear.distance_to(machine["place"])
+		if flying and far < nearest:
+			nearest = far
+			_near_island = machine["id"]
+		var near := 1.0 - clampf(inverse_lerp(float(rules["near"]), float(rules["far"]), far), 0.0, 1.0)
+		var loud := near * near if flying and not _stopped.has(machine["id"]) else 0.0
+		player.volume_db = move_toward(player.volume_db, linear_to_db(maxf(loud, 0.0001)) + float(rules["db"]) + (float(rules["under_bell"]) if step_back else 0.0), delta * 160.0)
+		if loud > 0.001:
+			if not player.playing and player.stream != null:
+				player.play(_rng.randf_range(0.0, player.stream.get_length()))
+		elif player.playing and player.volume_db < -70.0:
+			player.stop()
+
+	var home := Game.phase == Game.HARBOUR
+	_fade(_loops["gears"], 1.0 if home else 0.0, float(rules["gears_db"]), delta, 1.5)
+	var file := _voice_of(_near_island)
+	if home and not file.is_empty() and _home_machine.stream != _streams.get(file):
+		_home_machine.stop()
+		_home_machine.stream = _looped(file)
+	_fade(_home_machine, 1.0 if home and not file.is_empty() else 0.0, float(rules["harbour_db"]), delta, 0.5)
+	if home and _now > _next_steam:
+		if _next_steam > 0.0:
+			var big: bool = rules["islands"].get(_near_island, {}).get("valve", false)
+			_play("steam_valve" if big and _rng.randf() < 0.3 else "steam")
+		_next_steam = _now + _rng.randf_range(float(rules["steam_every"][0]), float(rules["steam_every"][1]))
+	elif not home:
+		_next_steam = 0.0
+
+
 # ---- Making room --------------------------------------------------------------------------------
 
 func _duck(why: String) -> void:
@@ -798,7 +961,7 @@ func _choose_music() -> void:
 			var own := str(Game.world.flight.get("music", "fly")) if Game.world != null else "fly"
 			if own != "fly":
 				_want(own)
-			elif _fight_until > _air_now:
+			elif _fight_until > _air_now or not _attackers.is_empty():
 				_want("fight")
 			else:
 				_want("cloud" if _in_cloud else "fly")

@@ -52,7 +52,8 @@ def seam(x):
 def files():
     bad = []
     total = 0
-    loops = {f for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]} | {"wind_calm.ogg", "wind_level.ogg", "wind_fast.ogg", "flutter.ogg", "kite_rush.ogg", "harbour_air.ogg"}
+    loops = {f for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]} | {"wind_calm.ogg", "wind_level.ogg", "wind_fast.ogg", "flutter.ogg", "kite_rush.ogg", "harbour_air.ogg", "gears.ogg"}
+    loops |= {m["file"] for m in MIX["machines"]["islands"].values()}
     used = {f for c in MIX["cues"].values() for f in c["files"]} | loops
     print("file                         sec   LUFS   peak  seam jump/noise")
     for path in sorted(FILES.glob("*.*")):
@@ -72,7 +73,7 @@ def files():
             # An OGG may start up to 0.02 early into a bell's own stroke, which hides it.
             if np.abs(x[0]).max() > (0.02 if path.suffix == ".ogg" else 0.004) or np.abs(x[-1]).max() > 0.004:
                 bad.append(f"{path.name}: does not start and end in silence")
-            grows = ("bolt_pass", "cloud_")  # come nearer first, on purpose
+            grows = ("bolt_pass", "cloud_", "machine_stops")  # come nearer first, on purpose
             if np.argmax(np.abs(x).max(1) > 0.02) > secs(0.05) and not path.name.startswith(grows):
                 bad.append(f"{path.name}: starts late")
             if path.name not in used and not path.name.startswith(("bell_", "pilot_", "theme_bell_", "harbour_", "speaker_")):
@@ -115,6 +116,7 @@ def whistle():
     plays = [(f, c["db"], c["bus"]) for n, c in MIX["cues"].items() if "whistle" not in n for f in c["files"]]
     plays += [(f, m["db"], "Music") for m in MIX["music"].values() if isinstance(m, dict) for f in m["files"]]
     plays += [(f"wind_{k}.ogg", MIX["air"][k]["db"], "Air") for k in ("calm", "level", "fast")] + [("flutter.ogg", MIX["air"]["flutter"]["db"], "Kites"), ("kite_rush.ogg", MIX["air"]["rush"]["db"], "Kites")]
+    plays += [(m["file"], MIX["machines"]["db"], "Air") for m in MIX["machines"]["islands"].values()] + [("gears.ogg", MIX["machines"]["gears_db"], "Air")]
     plays += [(f"pilot_{k}.ogg", MIX["bells"]["db"], "Bells") for k in notes.PILOTS] + [("bell_great.ogg", MIX["bells"]["db"] + 2, "Bells")]
     for f, gain, bus in plays:
         x = read(FILES / f) * db(gain) * volume.get(bus, 1.0)
@@ -122,12 +124,27 @@ def whistle():
         rows.append((max(bands(x[i:i + secs(0.4)], [BANDS[top]])[0] for i in range(0, max(1, len(x) - step + 1), step)) - level_w[top], f))
     for d, f in sorted(rows, reverse=True)[:12]:
         print(f"  {f:24} {d:6.1f} dB")
+    print("  steam and machines, the nearest: %.1f dB (%s)" % max((d, f) for d, f in rows if f.startswith(("steam", "machine", "gears", "tally"))))
     for d, f in rows:
         if d > -6:
             bad.append(f"{f}: only {-d:.1f} dB below the whistle in its own band")
     left, right = read(FILES / "whistle_left.wav").T
     lag = np.argmax(np.correlate(right[4000:14000], left[4000:14000], "full")[9999 - 60:9999 + 61]) - 60
     print(f"  left whistle: left ear {20 * np.log10(np.std(left) / np.std(right)):.1f} dB louder, right ear {lag / SR * 1000:.2f} ms later")
+    low_bell = ("ilka", "maud")  # the lowest pilots' bells lie nearest to breath and machines
+    for who in low_bell:
+        b = read(FILES / f"pilot_{who}.ogg") * db(MIX["bells"]["db"] - 14.6)  # as heard from 400 m
+        f0 = [hz(notes.PILOTS[who][0]) * k for k in (1, 2, 3)]
+        lb = bands(b[: secs(.4)], f0)
+        far = []
+        for f, gain in [(m["file"], MIX["machines"]["db"]) for m in MIX["machines"]["islands"].values()] + [(f, MIX["cues"][c]["db"]) for c in ("steam", "steam_valve", "machine_stops") for f in MIX["cues"][c]["files"]]:
+            x = read(FILES / f) * db(gain + MIX["ducks"]["bell"]["Air"]) * .8
+            clear_by = min(np.max(lb - bands(x[i:i + secs(.4)], f0)) for i in range(0, len(x) - secs(.4), secs(.4)))
+            far.append((clear_by, f))
+        d, f = min(far)
+        print(f"  {who}'s bell from 400 m, with a machine 25 m away: at least {d:.1f} dB clear in one of its three lowest tones ({f})")
+        if d < 6:
+            bad.append(f"{f}: covers {who}'s bell")
     return bad
 
 

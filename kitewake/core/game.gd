@@ -136,6 +136,16 @@ func load_progress(path: String) -> void:
 	save_problem = _save.problem
 
 
+## Works round a crash in Godot 4.8 (github.com/godotengine/godot/issues/124217). Each change of a playing
+## sound's volume retires a piece of memory that the audio thread may still be copying, and the engine frees
+## it two pictures later without asking. The audio thread holds this lock while it mixes, so once a picture
+## we wait until the present mix is over. Then nobody uses the old piece any more when it is freed.
+## Remove this once the engine has fixed it.
+func _process(_delta: float) -> void:
+	AudioServer.lock()
+	AudioServer.unlock()
+
+
 func _physics_process(_delta: float) -> void:
 	if phase == FLYING or phase == DOWN:
 		tick += 1

@@ -152,7 +152,11 @@ func _shows_kite(kite: Node3D) -> bool:
 
 ## A name in the sky, beside everything that is there already.
 func _name(words: String, at: Vector2) -> void:
-	parts["sky %d" % parts.size()] = UiLook.name_tag(self, words, at, Rect2(Vector2.ZERO, size).grow(-8.0), Array(parts.values(), TYPE_RECT2, &"", null))
+	parts["sky %d" % parts.size()] = UiLook.name_tag(self, words, at, Rect2(Vector2.ZERO, size).grow(-8.0), _parts_taken())
+
+
+func _parts_taken() -> Array[Rect2]:
+	return Array(parts.values(), TYPE_RECT2, &"", null)
 
 
 func _draw() -> void:
@@ -358,9 +362,14 @@ func _draw_friends_attackers() -> void:
 		var place := kite.get_global_transform_interpolated().origin
 		var above := clampf(size.y * 3.0 / camera.global_position.distance_to(place), 14.0, 90.0)
 		var at := _to_screen(camera, place) - Vector2(0.0, above + 48.0)
-		at = at.clamp(Vector2(INSET, INSET), size - Vector2(INSET, INSET + 48.0))
+		# The pennant and the name above it stay together, and both stay off the mirror.
+		var name_high := UiLook.size(UiLook.SMALL) + 16.0
+		var box := Rect2(at - Vector2(19.0, name_high), Vector2(38.0, name_high + 48.0))
+		box = UiLook.free_place(box, Rect2(Vector2.ZERO, size).grow(-INSET), _parts_taken())
+		at = box.position + Vector2(19.0, name_high)
+		parts["pennant %d" % parts.size()] = Rect2(at - Vector2(19.0, 0.0), Vector2(38.0, 48.0))
 		UiLook.pennant(self, at, 30.0, 42.0)
-		_name(mirror.others[kite], at - Vector2(0.0, UiLook.size(UiLook.SMALL) + 16.0))
+		_name(mirror.others[kite], at - Vector2(0.0, name_high))
 
 
 ## A bell, for players who do not hear it: rings round the place it came from, tighter when nearer, and whose

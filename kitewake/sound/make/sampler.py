@@ -126,5 +126,23 @@ def main():
     return y
 
 
+def steam():
+    """The machines alone, louder than in the game, where they stay in the background."""
+    y = np.zeros((secs(66), 2))
+    at = 0.0
+    for name, start, length, what in (
+            ("steam_3.wav", 0, 1.3, "House steam: three small puffs"), ("steam_valve.wav", 0, 2.9, "Safety valve"), ("gears.ogg", 3, 6, "Harbour gear and winch"),
+            ("machine_doorstep.ogg", 0.5, 5, "Doorstep: the honey hoist coughs"), ("machine_shrug.ogg", 0, 6, "Shrug: belt and clay"), ("machine_sunday.ogg", 0, 5, "Sunday: the clock"),
+            ("machine_halfloaf.ogg", 1, 4, "Halfloaf: the Tally"), ("machine_long_breath.ogg", 0.5, 4, "Long Breath: warm pipes"), ("machine_goat_island.ogg", 0, 7, "Mind the Goat: the wheel"),
+            ("machine_ladle.ogg", 0, 6.4, "Ladle: the bellows"), ("machine_stops.ogg", 0, 9.5, "Flight 22: the bellows stop")):
+        x = ends(read(FILES / name)[secs(start):secs(start + length)], 0.02, 0.05 if length < 3 else 0.5)
+        i = secs(at)
+        y[i:i + len(x)] += x
+        print(f"{int(at // 60)}:{at % 60:04.1f}  {what}")
+        at += length + 0.6
+    write("kitewake-steam.mp3", y, 2, OUT)
+    print(f"{loudness(y):.1f} LUFS, peak {peak(y):.1f} dB")
+
+
 if __name__ == "__main__":
     main()
