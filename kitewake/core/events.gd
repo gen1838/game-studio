@@ -26,6 +26,9 @@ signal bolt_fired(kite: Node3D, position: Vector3, velocity: Vector3)
 signal bolt_hit(kite: Node3D, by: Node3D, damage: float, position: Vector3)
 signal shots_empty(kite: Node3D)
 signal attack_warned(kite: Node3D, target: Node3D)
+## The danger is over: `kite` is the attacker. Once for each attack_warned, however the attack ends, and
+## before attack_dodged or kite_opened. Show the warning until then and count no seconds of your own.
+signal attack_ended(kite: Node3D)
 signal attack_dodged(kite: Node3D, by: Node3D)
 signal kite_opened(kite: Node3D, seconds: float)
 signal kite_closed(kite: Node3D)

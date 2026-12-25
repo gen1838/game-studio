@@ -22,6 +22,15 @@ var runner: Node = null
 
 var _sky_flight := ""
 var _kites: Array[Node3D] = []
+## Kites whose attack has been warned of and has not ended.
+var _attackers: Array[Node3D] = []
+
+
+func _ready() -> void:
+	Events.attack_warned.connect(func(kite: Node3D, _target: Node3D) -> void:
+		if kite not in _attackers:
+			_attackers.append(kite))
+	Events.attack_ended.connect(func(kite: Node3D) -> void: _attackers.erase(kite))
 
 
 ## Builds the flight. A restart keeps the sky, because building islands may be slow.
@@ -74,6 +83,9 @@ func add_kite(id: StringName, pilot: Object, place: Dictionary = {}) -> Node3D:
 
 func remove_kite(kite: Node3D) -> void:
 	_kites.erase(kite)
+	# His pilot will not think again, so nobody else can say it.
+	if kite in _attackers:
+		Events.attack_ended.emit(kite)
 	Events.kite_removed.emit(kite)
 	kite.queue_free()
 
@@ -110,6 +122,7 @@ func _clear_kites() -> void:
 			remove_child(child)
 			child.queue_free()
 	_kites.clear()
+	_attackers.clear()
 	player = null
 	camera = null
 	runner = null

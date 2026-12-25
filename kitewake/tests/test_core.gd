@@ -219,6 +219,34 @@ func test_kites_come_and_go(t: Check) -> void:
 	t.ok(not is_instance_valid(rival), "and freed")
 
 
+## An attacker who is taken out of the air cannot end his attack himself.
+func test_a_removed_attacker_ends_his_attack(t: Check) -> void:
+	Game.start_flight("first_flight", 7)
+	var heard: Array[String] = []
+	var ended := func(kite: Node3D) -> void: heard.append("ended " + kite.name)
+	var removed := func(kite: Node3D) -> void: heard.append("removed " + kite.name)
+	Events.attack_ended.connect(ended)
+	Events.kite_removed.connect(removed)
+	var there := {"position": [0, 300, 0]}
+	var one := Game.world.add_kite(&"one", null, there)
+	Events.attack_warned.emit(one, Game.world.player)
+	Game.world.remove_kite(one)
+	t.equal(heard, ["ended one", "removed one"] as Array[String], "removed during his attack")
+	heard.clear()
+	var two := Game.world.add_kite(&"two", null, there)
+	Events.attack_warned.emit(two, Game.world.player)
+	Events.attack_ended.emit(two)
+	Game.world.remove_kite(two)
+	t.equal(heard, ["ended two", "removed two"] as Array[String], "his pilot had ended it: only once")
+	heard.clear()
+	Events.attack_warned.emit(Game.world.add_kite(&"three", null, there), Game.world.player)
+	Game.restart()
+	t.equal(heard, [] as Array[String], "a restart clears without a word")
+	Events.attack_ended.disconnect(ended)
+	Events.kite_removed.disconnect(removed)
+	Game.to_harbour()
+
+
 ## A part that does not load is an error, and the game goes on with the stand-in.
 func test_a_broken_part_is_reported(t: Check) -> void:
 	var made: Variant = Parts.make("res://rules/numbers.json", "res://core/standin/camera.gd")

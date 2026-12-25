@@ -32,6 +32,7 @@ Put a file at the path below and the game uses it. Until then `core/standin/` fi
 - Chance comes from `Game.random("your part")`. Ask once when the flight starts. Never `randf()`.
 - Time comes from `Game.seconds()`. Never `Time` or `Timer`.
 - `Events` tell what has happened. If one is missing, ask the architect. Emit once, on change.
+- A pilot who emits `Events.attack_warned(kite, target)` also emits `Events.attack_ended(kite)`, once, however the attack ends. Show a warning until then, never for a fixed time.
 - When a kite falls, emit `Events.kite_fell(kite, reason)`. For the player, `Game` goes `down` and restarts after `sky.restart_time`.
 - `Game` handles the `pause` and `restart` actions. The ui only shows the result.
 - Yaw 0 looks along -Z and 90 along +X. Pitch above 0 is nose up. The cloud sea's top is at `sea_level`.

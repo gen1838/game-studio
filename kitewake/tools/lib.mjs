@@ -222,7 +222,8 @@ export function stage(ws, kind, sources = gather(ws)) {
     return kindOf ? `custom_template/${kindOf}="${template(platform, kindOf).replaceAll('\\', '/')}"` : line;
   }).join('\n')));
 
-  // Only what changed is written, so Godot imports only that. Its own .uid and .import files stay.
+  // Only what changed is written, so Godot imports only that. Its .import file goes too, or Godot may keep
+  // what it made of the file before. Settings that belong to the sources are written again.
   const listFile = join(folder, '.godot', 'kitewake-stage.json');
   const before = JSON.parse(readIf(listFile) || '{}');
   const now = {};
@@ -232,6 +233,9 @@ export function stage(ws, kind, sources = gather(ws)) {
     if (before[path] === now[path] && existsSync(target)) continue;
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, bytes);
+    const settings = files.get(`${path}.import`);
+    if (settings) writeFileSync(`${target}.import`, settings);
+    else rmSync(`${target}.import`, { force: true });
   }
   for (const path of Object.keys(before)) {
     if (!now[path]) for (const end of ['', '.uid', '.import']) rmSync(join(folder, path + end), { force: true });
@@ -253,6 +257,12 @@ export async function exportStage(staged, platform, mode, target) {
   // The first look at a project only registers its class names. Without it the export sees errors.
   const known = join(staged.folder, '.godot', 'global_script_class_cache.cfg');
   if (!existsSync(known)) await godot(['--import']);
+  // Godot marks a file that did not import and then leaves it out without a word. Without the mark the
+  // export tries again, and says so if it fails again.
+  for (const path of staged.files) {
+    const mark = join(staged.folder, `${path}.import`);
+    if (/^valid=false/m.test(readIf(mark))) rmSync(mark, { force: true });
+  }
   const run = await godot([`--export-${mode}`, preset, target]);
   const errors = errorsIn(run.text);
   const made = run.code === 0 && existsSync(target);
