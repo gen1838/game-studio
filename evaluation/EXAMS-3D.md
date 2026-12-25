@@ -63,3 +63,4 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | npc | 3 | Second fairness check | Foes could shoot their own side to fake a close fight (+2 to +5). One row was mostly luck. Both being repaired |
 | environment | 4 | **All six attempts scored** | With notes 60.0, 53.0, 48.9 (average 54.0). Without 58.7, 58.2, 52.4 (average 56.4). **No difference shown.** "Telling shapes apart" (16 points) gave every attempt 0 to 0.2, so it could not tell the sides apart. Files in `3d-results/environment.json` |
 | npc | 4 | Repaired | Hull a side shoots from itself no longer counts; a sunk barge wins only if the player's side did the work. The tricks now score 3 to 7 below honest flying. The lucky row is cut to 2 points. Reference 42.8, naive 6.1 |
+| npc | 4 | New plain agent | 45.7. **Locked**, hash `80aced97d1904dc1` |
