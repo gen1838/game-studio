@@ -6,13 +6,14 @@
   "next": "first_whistle",
   "sea_level": 0,
   "time_of_day": 11,
-  "islands": ["doorstep", "doorstep_low", "washing_rock", "dark_rock"],
+  "islands": ["doorstep", "doorstep_low", "washing_rock", "dark_rock", "sun_rock_first"],
   "start": {"position": [0, 158, -45], "yaw": 0, "pitch": 6, "speed": 27},
 
   "air": [
     {"id": "first_air", "kind": "warm", "at": [60, -230], "top": 187, "shows": "many drifting seeds"},
     {"id": "washing_air", "kind": "warm", "at": [-160, -330], "radius": 55, "top": 250, "lift": 5, "seeds": 6, "shows": "a washing line blowing upwards, and a seed or two"},
-    {"id": "dark_air", "kind": "warm", "at": [-430, -70], "top": 300, "seeds": 0, "shows": "nothing but dark rock in full sun"}
+    {"id": "dark_air", "kind": "warm", "at": [-430, -70], "top": 300, "seeds": 0, "shows": "nothing but dark rock in full sun"},
+    {"id": "home_air", "kind": "warm", "at": [-73, 170], "top": 300, "after": "hives", "shows": "seeds over the roofs of the lower street, which the sun has warmed by now"}
   ],
 
   "steps": [
@@ -44,7 +45,7 @@
     {"say": "a1_f2_200", "when": {"in": "dark_air", "after": "a1_f2_190"}},
     {"say": "a1_f2_220", "when": {"done": "hives"}},
     {"say": "a1_f2_230", "when": {"step": "down", "spilling": 0.2}, "repeat": 8, "most": 2},
-    {"say": "a1_f2_240", "when": [{"step": "down", "in": "first_air"}, {"step": "down", "in": "washing_air"}, {"step": "down", "in": "dark_air"}]},
+    {"say": "a1_f2_240", "when": {"step": "down", "in": "home_air"}},
     {"say": "a1_f2_250", "when": {"spilt": 2}, "repeat": 6, "must": true}
   ],
   "places": {"dark_rock_view": [-430, 235, -70]}

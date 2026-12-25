@@ -27,6 +27,8 @@ var _groups: Array[String] = []
 var _times: Dictionary = {}
 var _voice_free := 0.0
 var _hint_at := INF
+var _sun: DirectionalLight3D = null
+var _sun_moves := false
 ## Steps whose hint was shown.
 var _hinted: Array[String] = []
 var _over_at := INF
@@ -46,6 +48,7 @@ func _ready() -> void:
 	facts = FlightFacts.new(LaneMap.new(flight))
 	facts.player = _world.player
 	facts.bout = FlightBout.new(_world.player)
+	facts.bells = FlightBells.new(flight.get("bells", []), _world, _world.player)
 	_lines = flight.get("lines", [])
 	for line: Dictionary in _lines:
 		_musts.append(_must(line))
@@ -55,8 +58,7 @@ func _ready() -> void:
 		_resume = _kept
 		_resume.erase("fell_at")
 	_kept = {}
-	for kite: Dictionary in flight.get("kites", []):
-		_add_kite(kite)
+	_bring_kites("")
 	Events.landed.connect(_on_landed)
 	Events.kite_stalled.connect(func(kite: Node3D) -> void: facts.stalls += int(kite == facts.player))
 	Events.hull_changed.connect(_on_hull_changed)
@@ -71,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		_begin()
 	facts.update(delta)
 	_watch_race()
+	_tell_sun()
 	if piece != null:
 		match piece.tick(delta):
 			FlightPiece.DONE:
@@ -105,6 +108,38 @@ func back_to_checkpoint() -> void:
 	_restore(_kept)
 
 
+## For checks and for trying a flight out: goes straight to a step with a checkpoint, as if all before were done.
+func skip_to(id: String) -> void:
+	for one: Dictionary in flight["steps"]:
+		if one["id"] == id:
+			break
+		if one["id"] not in facts.done:
+			facts.done.append(one["id"])
+	_began = true
+	_turn_air()
+	_take(facts.done.size())
+	back_to_checkpoint()
+
+
+## The hour of the last step that names one, or the flight's own.
+func _show_hour() -> void:
+	var hour := float(flight.get("time_of_day", 9.0))
+	for i in step + 1:
+		hour = flight["steps"][i].get("time_of_day", hour)
+	if _sun_moves:
+		_world.sky.call(&"show_hour", hour)
+
+
+## A pilot who dives out of the sun must know where it stands now.
+func _tell_sun() -> void:
+	if _sun == null:
+		return
+	facts.sun = _sun.global_basis.z.normalized()
+	for pilot: Object in facts.pilots.values():
+		if &"sun" in pilot:
+			pilot.set(&"sun", facts.sun)
+
+
 ## Air that begins ("after") or ends ("until") when a step is done.
 func _turn_air() -> void:
 	for air: Dictionary in facts.map.air():
@@ -116,12 +151,18 @@ func _turn_air() -> void:
 				map.turn(air["id"], on)
 		if _world.sky.has_method(&"show_air"):
 			_world.sky.call(&"show_air", air["id"], on)
+	for id: String in facts.pilots:
+		_give_air(facts.pilots[id])
 
 
 # Steps
 
 func _begin() -> void:
 	_turn_air()
+	# In runs without a window there is a light too, and pilots who use the sun look at it.
+	for light: Node in _world.sky.find_children("*", "DirectionalLight3D", true, false):
+		_sun = light
+	_sun_moves = _world.sky.has_method(&"show_hour") and flight["steps"].any(func(one: Dictionary) -> bool: return one.has("time_of_day"))
 	if _resume.is_empty():
 		_take(0)
 	else:
@@ -140,6 +181,13 @@ func _take(number: int) -> void:
 		return
 	var now: Dictionary = flight["steps"][step]
 	facts.step = now["id"]
+	_bring_kites(facts.step)
+	_change_others(now.get("others", {}))
+	_show_hour()
+	if now.has("music"):
+		_play_music(now["music"])
+	if now.has("rings"):
+		facts.bells.ring_alone(now["rings"])
 	piece = FlightPiece.make(now, facts)
 	if now.has("checkpoint") or step == 0:
 		_keep(now.get("checkpoint", flight.get("start", {})))
@@ -147,6 +195,18 @@ func _take(number: int) -> void:
 		Events.goal_changed.emit(now["goal"])
 	if now.has("hint") and not now.has("hint_when"):
 		_hint_at = facts.seconds + (GOAL_SECONDS if now.has("goal") else 0.0)
+
+
+## A piece of music by its name in sound/mix.json, "" for silence, "auto" to give the choice back. By name,
+## so that flights also load without sound/. It holds until another step says something else.
+func _play_music(piece_name: String) -> void:
+	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
+	if part == null or not part.has_method(&"music"):
+		return
+	if piece_name == "auto":
+		part.call(&"music_auto")
+	else:
+		part.call(&"music", piece_name)
 
 
 ## "button" is an input action, or "steer". The display shows the right key or gamepad button before the
@@ -207,7 +267,6 @@ func _keep_said() -> void:
 		if facts.said[key] <= facts.seconds and not before["said"].has(key):
 			before["said"][key] = before["seconds"]
 	_kept["fought"] = _kept["fought"] or facts.bout.over > 0
-	_kept["hinted"] = _hinted
 
 
 func _restore(kept: Dictionary) -> void:
@@ -217,12 +276,17 @@ func _restore(kept: Dictionary) -> void:
 	_times = kept["times"]
 	facts.spilt = kept["spilt"]
 	facts.spilling = 0.0
-	_hinted.assign(kept.get("hinted", _hinted))
+	_hinted.clear()
 	_turn_air()
 	_voice_free = facts.seconds
 	_lost = 0.0
 	_over_at = INF
 	_world.put(facts.player, kept["place"])
+	for id: String in kept["kites"]:
+		if not facts.kites.has(id):
+			_bring_kites(id)
+	for i: int in kept["step"]:
+		_change_others(flight["steps"][i].get("others", {}))
 	for id: String in kept["kites"]:
 		_world.put(facts.kites[id], kept["kites"][id])
 		if kept["kites"][id]["index"] != null:
@@ -230,7 +294,8 @@ func _restore(kept: Dictionary) -> void:
 		if &"start_hull" in facts.pilots[id]:
 			facts.pilots[id].set(&"start_hull", kept["kites"][id]["hull"])
 			# He shows how it goes only once.
-			facts.pilots[id].set(&"introduces_himself", not kept["fought"])
+			if kept["fought"]:
+				facts.pilots[id].set(&"introduces_himself", false)
 	_take(kept["step"])
 	_kept = kept
 
@@ -263,18 +328,64 @@ func _islands() -> Array[Dictionary]:
 
 # Other kites
 
+## A kite with "from" joins when that step begins. `step_or_name`: the step, or who is needed.
+func _bring_kites(step_or_name: String) -> void:
+	for kite: Dictionary in flight.get("kites", []):
+		if step_or_name in [kite.get("from", ""), kite["id"]] and not facts.kites.has(kite["id"]):
+			_add_kite(kite)
+
+
+## What the others do from this step on: {"barnaby": {"path": [...]}} is a new way for a racer,
+## {"barnaby": {"pilot": "lost", ...}} another pilot in the same kite, {"raider": {"leaves": true}} sends him home.
+func _change_others(others: Dictionary) -> void:
+	for id: String in others:
+		var data: Dictionary = others[id]
+		var kite: Node3D = facts.kites.get(id)
+		if not is_instance_valid(kite):
+			continue
+		if data.get("leaves", false):
+			facts.kites.erase(id)
+			facts.pilots.erase(id)
+			_world.remove_kite(kite)
+			continue
+		var pilot := _make_pilot(data)
+		if pilot != null:
+			facts.pilots[id] = pilot
+			kite.set(&"pilot", pilot)
+			if pilot is Node:
+				kite.add_child(pilot)
+
+
 func _add_kite(data: Dictionary) -> void:
+	var pilot := _make_pilot(data)
+	if pilot != null:
+		facts.pilots[data["id"]] = pilot
+		facts.kites[data["id"]] = _world.add_kite(StringName(data["id"]), pilot, data.get("start", {}))
+
+
+func _make_pilot(data: Dictionary) -> Object:
 	var pilot: Object = Racer.new(data, facts.map)
 	if data.has("pilot") and data["pilot"] != "racer":
 		var script := "res://pilots/%s.gd" % data["pilot"]
 		if not ResourceLoader.exists(script):
 			push_error("Flight: no pilot is called \"%s\"" % data["pilot"])
-			return
+			return null
 		pilot = (load(script) as GDScript).new()
 		if pilot.has_method(&"setup"):
 			pilot.call(&"setup", data)
-	facts.pilots[data["id"]] = pilot
-	facts.kites[data["id"]] = _world.add_kite(StringName(data["id"]), pilot, data.get("start", {}))
+		_give_air(pilot)
+	# His first volley goes wide, to show the player what a pennant means. Not every rival has to.
+	if data.has("introduces_himself"):
+		pilot.set(&"introduces_himself", data["introduces_himself"])
+	if data.has("target"):
+		pilot.set(&"target", facts.kites.get(data["target"]))
+	return pilot
+
+
+## Some rivals wait over warm air: they get the columns that blow now, again whenever one begins or ends.
+func _give_air(pilot: Object) -> void:
+	if &"warm_air" in pilot:
+		pilot.set(&"warm_air", facts.map.air().filter(func(air: Dictionary) -> bool: return not air.get("off", false)))
 
 
 ## A racer sees how far ahead he is, as you see him in front of you or in the mirror.
@@ -300,15 +411,19 @@ func _on_kite_fell(kite: Node3D, reason: String) -> void:
 	if kite == facts.player and not _kept.is_empty():
 		_keep_said()
 		_kept["fell_at"] = Engine.get_physics_frames()
+		_kept["facts"]["falls"] = facts.falls + 1
 		facts.fell = reason
-		_speak()
+		_speak(true)
 
 
 # Words
 
-func _speak() -> void:
+## `of_the_fall`: only what somebody says to the player's fall.
+func _speak(of_the_fall := false) -> void:
 	for i in _lines.size():
 		var line: Dictionary = _lines[i]
+		if of_the_fall != (line["when"] is Dictionary and line["when"].has("fell")):
+			continue
 		var key: String = line.get("say", "line_%d" % i)
 		if facts.said.has(key) and (not line.has("repeat") or facts.seconds < facts.said[key] + float(line["repeat"])):
 			continue

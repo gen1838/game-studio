@@ -2,14 +2,13 @@
 
 By `designer`, 2026-12-25. The lead decided to build both. Details are **proposed**; minutes are guesses for an average player.
 
-## 1. Second turns: 16 flights, not 20
+## 1. Second turns: 15 flights, not 20
 
 **Test for each:** a scripted pilot who repeats his first answer must fail or need 20 s longer. Otherwise leave the turn out.
 
 | | First | Returns changed | New decision | Pieces | Checkpoint | Min |
 |---|---|---|---|---|---|---|
 | **2** | Climb with empty boxes | Down with full ones: above 32 m/s the honey runs, and warm air holds you up | Lose height steeply with wings spread, or go the long way? | Carry | Top hives | 1 |
-| **3** | Slip and shoot | He stays 90 m above. Climb to within 40 m and he must attack without a dive: he is then open for 6 s, dodge or not. Do not climb, and he dives after 15 s | Chase steeply and stall, or climb in warm air and have a dive ready? | Climb, fight | Half hull | 4 |
 | **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
 | **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake near the stall, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
 | **10** | Avoid the double flicker | Two choices too far off to tell, but the false bell moves between rings | Go at once, or ring twice and compare? | Ring | Fourth choice | 3 |
@@ -25,18 +24,18 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
 | **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
 
-**46 minutes at most:** 26 in flights 2 to 14, 20 after. **Measured so far, flight 2 only** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. If the others shrink like that, the sum is about 23. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
+**42 minutes at most:** 22 in flights 2 to 14, 20 after. **Measured so far, flight 2 only** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. If the others shrink like that, the sum is about 21. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 
-**A turn at half hull cannot be skipped** (3, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
+**A turn at half hull cannot be skipped** (6, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
 
-**Flight 3 worked if** the player climbs unasked before the third attack. **Open:** climbing pays in npc's simulation, but not yet in the real sky. Simulated beginners who chase him wait 54 s for the first whistle, so one of the four new air lines is for them: after 10 s of chasing, Barnaby sends the player to the warm air.
+**Taken out of 3:** Barnaby waiting high above. In the real sky climbing took clumsy simulated players 199 s and not climbing 144, so it failed the test above. He now fights the second half like the first. The warm air, the checkpoint at half hull and the new lines stay: they point to climbing. **Flight 3 worked if** a real player climbs unasked before the third attack in the second half. Nothing shows that yet.
 
 **Shared parts.** Late? Then the flight ships without its turn.
 
 - *levels, sky:* air and sun change at a step (6, 15, 19, and 4 anyway).
-- *npc:* a rival waits above (3), comes to your bell (11), guards a place (14, 20).
+- *npc:* a rival comes to your bell (11), guards a place (14, 20).
 - *sound, sky:* a rock's echo, with a glimmer to see (12).
 
 ## 2. The post: 11 letters

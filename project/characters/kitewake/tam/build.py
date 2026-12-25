@@ -102,6 +102,7 @@ def rigged():
         cnt=[len(v.groups) for v in ob.data.vertices];assert min(cnt)>0 and max(cnt)<=4,(n,min(cnt),max(cnt))
     ar.animation_data_create()
     for pn,(R,T) in D['poses'].items():
+        if pn=='rest': continue
         act=bpy.data.actions.new(pn);act.use_fake_user=True;ar.animation_data.action=act
         for pb in ar.pose.bones: pb.rotation_mode='QUATERNION';pb.matrix_basis.identity()
         for b in ORD:
@@ -114,12 +115,12 @@ def rigged():
     ar.animation_data.action=bpy.data.actions['stand']
     export(OUT+'/tam.glb',export_animations=True,export_animation_mode='ACTIONS',export_skins=True,export_all_influences=False)
     bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=OUT+'/tam.blend',compress=True)
-def still():
-    """standing, no bones, scarf laid in the wind: only for looking at her with the game's ink"""
+def still(name,pose,waves):
+    """no bones, scarf laid in the wind: only for looking at her with the game's ink"""
     reset();mt=material('paint');mf=material('face',FACE)
-    for n in('pilot','head','bell'): make(n,by(n),[mt,mf] if n=='head' else [mt],np.zeros(3),'stand')
-    for i,V in enumerate(D['waves']):
+    for n in('pilot','head','bell'): make(n,by(n),[mt,mf] if n=='head' else [mt],np.zeros(3),pose)
+    for i,V in enumerate(D[waves]):
         k=iter([V]);make('scarf%d'%i,by('scarf'),[mt],np.zeros(3),None,lambda v:V)
-    export(OUT+'/tam_still.glb')
-if '--still' in sys.argv: still()
+    export(OUT+name)
+if '--still' in sys.argv: still('/tam_still.glb','stand','waves');still('/tam_turn.glb','rest','trail')
 else: pilot();rigged()

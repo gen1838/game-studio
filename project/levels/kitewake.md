@@ -69,7 +69,7 @@ Three roads, over 1,000 m. **High:** climb 110 m in warm air, then cross; 45 s, 
 Built: `kitewake/flights/the_letter.json`. Two and a half kilometres.
 
 - **0:00** At 280 m, towards a dark, unnamed island: Sunday. Nothing can hurt you.
-- **0:20** Air falls behind Sunday. Dive under it through a 40 m arch: 5 s quicker than staying high.
+- **0:20** What rose over Shrug falls here. Dive under it through a 40 m arch: 5 s quicker than staying high.
 - **0:45** Shrug's bowl. Leave over its 205 m rim with the dive's speed, or circle up where seeds rise.
 - **1:10** A small cloud. Barnaby goes round it, always.
 - **1:25** Doorstep's 60 m deck. Land under 22 m/s, or go round.

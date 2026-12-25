@@ -16,24 +16,25 @@ const PEOPLE := {
 const WAIT := &"wait"
 const CLIMB := &"climb"
 const CHASE := &"chase"
-## Circles up in the nearest warm air between attacks. Needs a WarmSky.
+## Flies to the warm air between attacks and circles up in it. Needs a WarmSky.
 const WARM := &"warm"
 ## m/s. A dive ends here: who dives longer cannot be passed, and gets no opening.
 const FAST_ENOUGH := 42.0
 
 
-## Columns of warm air, one every 300 m, as strong and as wide as the rules say.
+## One column of warm air, as in flight 3, beside the way of a player who flies straight on.
 class WarmSky:
 	extends Node
-	const APART := 300.0
+	const MIDDLE := Vector3(130.0, 0.0, -150.0)
+	const RADIUS := 80.0
+	## As far above the players' start as in flight 3.
+	const TOP := 315.0
+	## As a flight's file says it.
+	const AIR := [{"kind": "sink", "at": [0, 0]}, {"kind": "warm", "at": [900, 900], "top": 900}, {"kind": "warm", "at": [130, -150], "top": 315}]
 	var _lift := Rules.num("sky.column_lift")
-	var _radius := Rules.num("sky.column_radius")
-
-	static func nearest(at: Vector3) -> Vector3:
-		return Vector3(roundf(at.x / APART) * APART, at.y, roundf(at.z / APART) * APART)
 
 	func sample_air(at: Vector3, out: Air) -> void:
-		out.lift = _lift if at.distance_to(nearest(at)) < _radius else 0.0
+		out.lift = _lift if at.y < TOP and Vector2(at.x - MIDDLE.x, at.z - MIDDLE.z).length() < RADIUS else 0.0
 
 
 ## What World gives a pilot, without a scene.
@@ -158,8 +159,7 @@ class Person:
 			if plan == CLIMB and calm and kite.position.y < 290.0:
 				wish = Rival._pitched(wish, 12.0 if model.speed > 23.0 else (8.0 if model.speed > 20.0 else 2.0))
 			if plan == WARM and rival.state in [Rival.GAIN, Rival.WAIT] and kite.position.y < 400.0:
-				var middle := WarmSky.nearest(kite.position)
-				var off_middle := Vector3(middle.x - kite.position.x, 0.0, middle.z - kite.position.z)
+				var off_middle := Vector3(WarmSky.MIDDLE.x - kite.position.x, 0.0, WarmSky.MIDDLE.z - kite.position.z)
 				var away := maxf(off_middle.length(), 1.0)
 				var inwards := asin(35.0 / away) if away > 35.0 else PI / 2.0 + (35.0 - away) / 35.0
 				wish = Rival._pitched((off_middle / away).rotated(Vector3.UP, inwards), 0.0 if model.speed > 22.0 else -6.0)
@@ -300,9 +300,10 @@ func _fly_bolts() -> void:
 		if Geometry3D.get_closest_point_to_segment(mark.position, from, bolt["at"]).distance_to(mark.position) < radius:
 			if mine:
 				var hurt: float = _damage * clampf(bolt["speed"] / _level, _force.x, _force.y) * (_open_times if rival.open else 1.0)
-				him.hull -= hurt
+				him.hull = maxf(him.hull - hurt, minf(him.hull, rival.hull_floor))
 				if not dealt.is_empty():
 					dealt[-1] += hurt
+				rival.struck_from(you.position)
 			else:
 				you.hull -= rival.bolt_damage()
 				lost[-1] += rival.bolt_damage()

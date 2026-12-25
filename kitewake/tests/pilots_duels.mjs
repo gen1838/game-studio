@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { explain, gather, needEngine, runGame, takeTurn, testProgram, workspace } from '../tools/lib.mjs';
 
 await needEngine();
-const ws = workspace('core,flight,pilots');
+const ws = workspace('core,flight,pilots,rules');
 const letGo = await takeTurn(ws);
 const test = await testProgram(ws, gather(ws));
 letGo();

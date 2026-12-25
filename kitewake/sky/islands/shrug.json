@@ -7,6 +7,9 @@
   "hill": {"pow": 0.82, "wobble": 0.08, "wild": 0.62, "wild_side": 1.4, "levels": [0, 21, 44, 68, 92, 118], "soft": 9},
   "root": {"rough": 7, "bed": 15, "pow": 0.6},
   "limewash": [[-7, -1, 0.95, 0.75]],
+  "machines": [
+    {"type": "belt", "count": 9, "from": [46, -58], "to": [-12, -58]}
+  ],
   "props": [
     {"type": "one", "what": "tower", "at": [-20, 16], "size": 0.5},
     {"type": "one", "what": "tower", "at": [-4, 34], "size": 0.56},
@@ -14,7 +17,7 @@
     {"type": "scatter", "what": "house", "count": 26, "x": [-105, 105], "z": [-95, 120], "y": [-4, 10], "clear": 15, "slope": 2.2},
     {"type": "scatter", "what": "house", "count": 20, "x": [-140, 140], "z": [-140, 110], "y": [18, 100], "clear": 14, "slope": 3.4},
     {"type": "scatter", "what": "gourd", "count": 150, "x": [-190, 190], "z": [-190, 150], "y": [-4, 146], "slope": 3, "size": [1.8, 3.4], "colour": "#ff8c1f", "clear": 6},
-    {"type": "scatter", "what": "tree", "count": 80, "x": [-195, 195], "z": [-195, 160], "y": [-4, 150], "slope": 3.4, "size": [8, 13], "colour": ["#5c8538", "#6b9040"], "clear": 9},
+    {"type": "scatter", "what": "fruit", "count": 14, "x": [-195, 195], "z": [-195, 160], "y": [-4, 150], "slope": 2.4, "size": [4.5, 6.5], "colour": ["#5c8538", "#6b9040"], "clear": 9},
     {"type": "rim", "gap": 4.2},
     {"type": "one", "what": "pennant", "at": [-60, 150], "size": 15, "colour": "#408073"},
     {"type": "one", "what": "pennant", "at": [60, 150], "size": 15, "colour": "#408073"},

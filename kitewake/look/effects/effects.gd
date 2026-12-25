@@ -53,6 +53,13 @@ func _ready() -> void:
 	events.connect(&"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
 	events.connect(&"kite_removed", _on_kite_removed)
 	events.connect(&"flight_started", func(_flight: String, _seed: int) -> void: clear())
+	# The settings can only change while the game is not flying.
+	events.connect(&"phase_changed", func(_from: StringName, _to: StringName) -> void: _read_settings())
+	_read_settings()
+
+
+func _read_settings() -> void:
+	SteamLook.be_calm(Options.on("reduce_motion"))
 
 
 func clear() -> void:

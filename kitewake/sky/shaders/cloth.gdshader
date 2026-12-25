@@ -17,7 +17,7 @@ void fragment() {
 	ALBEDO = COLOR.rgb * mix(0.86, 1.08, smoothstep(0.3, 0.7, m)) * mix(0.92, 1.06, weave);
 	EMISSION = ALBEDO * bounce.rgb * 0.55;
 	ROUGHNESS = 1.0;
-	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
+	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
 	KW_FINISH(h)
 }
 void light() {

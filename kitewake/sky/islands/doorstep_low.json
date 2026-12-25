@@ -1,7 +1,7 @@
 {
   "makes": "Doorstep's lower street. The last cloud covers it; only the chimney of the wax house stands out",
   "seed": 17,
-  "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f5edd9", "roof": "#ec9a3c", "trim": "#1a52a8"},
+  "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f7f4e8", "roof": "#dfc387", "trim": "#7ea4b8"},
   "band": 0.045,
   "props": [
     {"type": "one", "what": "tower", "at": [18, 44], "size": 0.72},
@@ -10,7 +10,7 @@
     {"type": "washing", "a": [-20, 7, 70], "b": [-36, 7, 64], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"], "size": 2.2},
     {"type": "washing", "a": [60, 7, 40], "b": [66, 7, 24], "colours": ["#f7f0db", "#4080bf", "#eb7350", "#f7cc66"], "size": 2.2},
     {"type": "scatter", "what": "hive", "count": 26, "x": [-88, 88], "z": [0, 90], "y": [-3, 4], "size": 1.25, "clear": 5, "slope": 2, "yaw": 0.0},
-    {"type": "scatter", "what": "tree", "count": 24, "x": [-90, 90], "z": [0, 92], "y": [-3, 4], "slope": 3, "size": [6, 10], "clear": 7, "colour": ["#5f8540", "#6f8f3f"]},
+    {"type": "scatter", "what": "fruit", "count": 7, "x": [-90, 90], "z": [0, 92], "y": [-3, 4], "slope": 2.2, "size": [4, 6], "clear": 7, "colour": ["#5f8540", "#6f8f3f"]},
     {"type": "scatter", "what": "bush", "count": 50, "x": [-90, 90], "z": [0, 92], "y": [-3, 4], "slope": 2.6, "size": [1.0, 2.2], "clear": 5.5, "colour": ["#8f5ca8", "#a873b0", "#6b8c40"]},
     {"type": "one", "what": "person", "at": [30, 60], "yaw": 0.4, "colour": "#738040"},
     {"type": "rim"},

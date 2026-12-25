@@ -112,8 +112,11 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3) 
 
 func _on_hull_changed(kite: Node3D, hull_left: float) -> void:
 	var pilot: Object = kite.get(&"pilot")
-	if kite != player and pilot != null and pilot.has_method(&"number"):
-		hulls[str(kite.name)] = hull_left / float(pilot.call(&"number", &"hull"))
+	if kite == player or pilot == null:
+		return
+	# A rival brings his own hull. Everybody else has one like the player's.
+	var full: float = pilot.call(&"number", &"hull") if pilot.has_method(&"number") else Rules.num("player_kite.hull")
+	hulls[str(kite.name)] = hull_left / full
 
 
 func _on_fell(kite: Node3D, _reason: String) -> void:

@@ -44,6 +44,16 @@ static func leaf_shape() -> ArrayMesh:
 	return st.commit()
 
 
+## A square for shaders that draw their shape themselves. UV goes from -1 to 1.
+static func card() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		st.set_uv(corner)
+		st.add_vertex(Vector3(corner.x, corner.y, 0))
+	return st.commit()
+
+
 ## Many copies in one draw call. Each gets four random numbers in INSTANCE_CUSTOM.
 static func crowd(shape: Mesh, count: int, paint: ShaderMaterial, chance: RandomNumberGenerator) -> MultiMeshInstance3D:
 	var many := MultiMesh.new()

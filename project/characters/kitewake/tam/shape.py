@@ -1,18 +1,18 @@
 """Tam, all shapes in the rest pose (A pose), metres, facing -Y, Z up, floor at 0. numpy only.
 Every part: V points, F faces, C colour of each face, A line alpha of each point, S sharp edges, W bone weights, obj."""
 import numpy as np
-COL=dict(hair='#cc6a40',skin='#fdd5ba',band='#f3e2c0',scarf='#e77c42',jacket='#3f5f61',trouser='#38352f',leather='#7e5238',glove='#4c3e36',bell='#b0905c',sole='#4a3428',zip='#6f7d78',paper='#f1e9d2',jacketB='#435f61',rib='#375456',ribB='#3b5456',dark='#5f3d2a')
+COL=dict(hair='#cc6a40',skin='#fdd5ba',band='#f3e2c0',scarf='#e77c42',jacket='#3f5f61',trouser='#38352f',leather='#7e5238',glove='#4c3e36',bell='#b0905c',sole='#4a3428',zip='#6f7d78',paper='#f1e9d2',jacketB='#436365',jacketC='#3b5b5d',jacketD='#435f61',rib='#375456',ribB='#3b5456',dark='#5f3d2a')
 nrm=lambda v:np.asarray(v,float)/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
 sm=lambda x:(lambda y:y*y*(3-2*y))(np.clip(x,0,1))
 J={'Hips':(0,0,.87),'Spine':(0,.010,.98),'Chest':(0,.015,1.09),'UpperChest':(0,.012,1.19),'Neck':(0,.012,1.315),'Head':(0,.004,1.375)}
 PAR={'Hips':None,'Spine':'Hips','Chest':'Spine','UpperChest':'Chest','Neck':'UpperChest','Head':'Neck','Satchel':'Hips','Bell':'UpperChest'}
 for s,x in(('Left',1),('Right',-1)):
-    J.update({s+'Shoulder':(x*.03,.012,1.285),s+'UpperArm':(x*.146,.014,1.256),s+'LowerArm':(x*.312,.014,1.090),s+'Hand':(x*.472,-.004,.932),
-      s+'Fingers1':(x*.531,-.014,.873),s+'Fingers2':(x*.558,-.019,.846),s+'Thumb1':(x*.489,-.034,.908),s+'Thumb2':(x*.509,-.058,.878),
-      s+'UpperLeg':(x*.085,.004,.845),s+'LowerLeg':(x*.094,-.006,.475),s+'Foot':(x*.098,.014,.105),s+'Toes':(x*.108,-.115,.035)})
+    J.update({s+'Shoulder':(x*.03,.012,1.285),s+'UpperArm':(x*.137,.012,1.258),s+'LowerArm':(x*.250,.012,1.062),s+'Hand':(x*.356,-.010,.870),
+      s+'Fingers1':(x*.396,-.020,.797),s+'Fingers2':(x*.414,-.025,.763),s+'Thumb1':(x*.366,-.042,.843),s+'Thumb2':(x*.378,-.068,.808),
+      s+'UpperLeg':(x*.090,.002,.845),s+'LowerLeg':(x*.103,-.006,.475),s+'Foot':(x*.121,.014,.105),s+'Toes':(x*.146,-.100,.035)})
     PAR.update({s+'Shoulder':'UpperChest',s+'UpperArm':s+'Shoulder',s+'LowerArm':s+'UpperArm',s+'Hand':s+'LowerArm',s+'Fingers1':s+'Hand',s+'Fingers2':s+'Fingers1',s+'Thumb1':s+'Hand',s+'Thumb2':s+'Thumb1',
       s+'UpperLeg':'Hips',s+'LowerLeg':s+'UpperLeg',s+'Foot':s+'LowerLeg',s+'Toes':s+'Foot'})
-J.update({'Satchel':(.13,-.02,.95),'Bell':(.012,-.125,1.25)})
+J.update({'Satchel':(.13,-.02,.95),'Bell':(.002,-.135,1.25)})
 J={k:np.array(v,float) for k,v in J.items()}
 HEAD=np.array([0,-.006,1.385])      # chin level, head parts are made around it
 parts=[]
@@ -46,32 +46,40 @@ def chainw(z,names,zs,soft):
 TORSO=dict(names=['Hips','Spine','Chest','UpperChest'],zs=[.965,1.075,1.175],soft=[.045,.05,.05])
 def torsow(V): return chainw(V[:,2],**TORSO)
 # ---------------------------------------------------------------- jacket
+#        z    half width, front, back: measured in the turnaround
+JACKET=[(.900,.137,.116,.092),(.907,.145,.125,.099),(.948,.147,.128,.101),(.956,.150,.136,.106),(.984,.151,.141,.109),(1.022,.139,.136,.108),(1.058,.126,.130,.106),(1.092,.121,.130,.106),(1.124,.131,.136,.108),
+      (1.158,.139,.141,.110),(1.190,.139,.138,.112),(1.222,.139,.126,.112),(1.250,.133,.110,.108),(1.277,.116,.092,.098),(1.302,.090,.074,.084),(1.320,.068,.060,.066),(1.328,.048,.045,.048)]
+def torso_y(x,z,front):
+    """where the jacket's surface is"""
+    q=np.array(JACKET);w,f,b=(np.interp(z,q[:,0],q[:,i]) for i in(1,2,3));k=np.clip(1-np.abs(np.asarray(x)/w)**2.5,0,1)**(1/2.5);return .004-f*k if front else .004+b*k
 def jacket():
     n=36
-    rows=[(.905,.128,.098,.096),(.912,.136,.106,.104),(.955,.139,.109,.107),(.962,.150,.121,.119),(.988,.154,.126,.123),(1.026,.147,.121,.116),(1.068,.139,.116,.109),(1.106,.138,.121,.109),(1.138,.143,.130,.113),
-      (1.170,.149,.135,.118),(1.200,.155,.130,.121),(1.228,.154,.120,.119),(1.252,.147,.106,.113),(1.276,.128,.090,.102),(1.300,.098,.074,.086),(1.318,.074,.060,.066),(1.326,.050,.045,.048)]
+    rows=JACKET
     R=np.stack([ring((0,.004,z),X,Y,w,w,f,b,n,2.5) for z,w,f,b in rows]);m=len(rows);V,F0=loft(R)
     F=[];C=[];j0,b1=COL['jacket'],COL['jacketB']
     def quilt(i,j):
         a=(j+.5)/n*360;front=a<90 or a>270;d=min(a,360-a)           # degrees from the front middle
         z=(rows[i][0]+rows[i+1][0])/2
-        if front: return z>1.135+.055*np.clip((40-d)/40,0,1)**.7 and i<m-2
-        return z>1.150-.0*d and i<m-2
+        if front: return z>1.170+.035*np.clip((40-d)/40,0,1)**.7 and i<m-2
+        return z>1.195 and i<m-2
     for i in range(m-1):
         for j in range(n):
             a,b,c,d=F0[i*n+j]
             if quilt(i,j):   # lines run along the diagonals between odd points: diamonds
                 if (i+j)%2: tr=[((a,b,c),(i,j+1)),((a,c,d),(i+1,j))]
                 else: tr=[((a,b,d),(i,j)),((b,c,d),(i+1,j+1))]
-                for t,(ci,cj) in tr: F.append(t);C.append(j0 if (cj%n)%2 else b1)
+                for t,(ci,cj) in tr: F.append(t);C.append(COL['jacketC'] if (cj%n)%2 else b1)
             else:
                 F.append((a,b,c,d))
                 if i in(0,1): C.append(COL['rib'] if j%2 else COL['ribB'])
-                else: C.append(j0)
+                else: C.append(j0 if (sum(j>=e for e in(4,9,14,18,22,27,32))%2) else COL['jacketD'])     # a line where the colour steps: back seam, side seams
     F+=F0[-2:];C+=[COL['rib'],j0];S=rowedges(2,n)+rowedges(1,n)
     A=np.ones(len(V));part('pilot','jacket',V,F,C,torsow(V),A,S)
     # zip and collar
-    pr=[((0,.004-f-.001,z)) for z,w,f,b in rows[1:-3]];ribbon('zip',pr,[(0,-1,.0)]*len(pr),.011,.006,COL['zip'])
+    pr=[((0,.004-f-.001,z)) for z,w,f,b in rows[1:-3]];
+    for x in(-1,1):   # slanted front pockets
+        q=[(x*(.062+.026*t),1.052-.070*t) for t in(0,.5,1)];ribbon('pocket',[(a,float(torso_y(a,z,True))+.0005,z) for a,z in q],[(x*.45,-1,0)]*3,.012,.0035,COL['jacket'])
+    ribbon('zip',pr,[(0,-1,.0)]*len(pr),.011,.006,COL['zip'])
     n=20;R=[]
     for z,r,k in((1.300,.060,.004),(1.330,.062,.006),(1.362,.066,.004),(1.366,.063,-.002),(1.362,.058,-.004),(1.325,.052,0),(1.298,.050,0)): R.append(ring((0,.008+k,z),X,Y,r,r,r*.98,r*1.02,n,2))
     V,F=loft(R,closed=True)
@@ -87,8 +95,8 @@ def ribbon(name,p,nn,w,t,col,W=None,obj='pilot',closed=False,prof=None,sharp=Tru
     if not closed:S+=rowedges(0,k)+rowedges(m-1,k)
     return part(obj,name,V,F,col,torsow(V) if W is None else (W(V) if callable(W) else W),S=S)
 def sleeves():
-    n=14
-    rows=[(-.055,.040),(-.035,.060),(-.008,.069),(.022,.071),(.052,.068),(.082,.065),(.112,.062),(.142,.060),(.175,.058),(.205,.060),(.232,.056),(.258,.060),(.29,.058),(.325,.058),(.36,.059),(.392,.058),(.408,.050),(.414,.041),(.448,.040),(.455,.034)]
+    n=16;PJ=[2,3,4,5];patch=lambda j:j in PJ    # columns at the back of the arm
+    rows=[(-.050,.034),(-.032,.050),(-.008,.0585),(.020,.058),(.048,.057),(.076,.0555),(.104,.053),(.132,.051),(.162,.050),(.188,.050),(.212,.049),(.236,.049),(.264,.050),(.296,.0515),(.330,.053),(.368,.053),(.388,.047),(.394,.0415),(.430,.041),(.438,.034)]
     for s,x in(('Left',1),('Right',-1)):
         a,b,c=J[s+'UpperArm'],J[s+'LowerArm'],J[s+'Hand'];L1=np.linalg.norm(b-a);d1,d2=nrm(b-a),nrm(c-b);R=[];ss=[]
         for q,r in rows:
@@ -98,11 +106,16 @@ def sleeves():
         for i in range(m-1):
             for j in range(n):
                 q=F0[i*n+j];z=(ss[i]+ss[i+1])/2;ang=min((j+.5)/n*360,360-(j+.5)/n*360)
-                if .0<z<.150 and ang<130 and i>=2:
+                if .0<z<.110 and ang<150 and i>=2:
                     a_,b_,c_,d_=q
                     if (i+j)%2: tr=[((a_,b_,c_),j+1),((a_,c_,d_),j)]
                     else: tr=[((a_,b_,d_),j),((b_,c_,d_),j+1)]
-                    for t,cj in tr:F.append(t);C.append(COL['jacket'] if (cj%n)%2 else COL['jacketB'])
+                    for t,cj in tr:F.append(t);C.append(COL['jacketC'] if (cj%n)%2 else COL['jacketB'])
+                elif 8<=i<=12 and patch(j):
+                    a_,b_,c_,d_=q;J0,J1=COL['jacketB'],COL['jacket'];corner=(i in(8,12),j in(PJ[0],PJ[-1]))
+                    if all(corner):   # cut corners: (outside, inside)
+                        o,n_={(8,PJ[0]):((a_,b_,d_),(b_,c_,d_)),(12,PJ[0]):((a_,c_,d_),(a_,b_,c_)),(8,PJ[-1]):((a_,b_,c_),(a_,c_,d_)),(12,PJ[-1]):((b_,c_,d_),(a_,b_,d_))}[(i,j)];F+=[o,n_];C+=[J1,J0]
+                    else: F.append(q);C.append(J0)
                 else: F.append(q);C.append((COL['rib'] if j%2 else COL['ribB']) if i>=m-3 else COL['jacket'])
         F+=F0[-2:];C+=[COL['jacket'],COL['rib']];st=np.repeat(ss,n)
         k=sm((st-L1+.045)/.09);sh=.35*sm((.03-st)/.07);W={s+'Shoulder':(1-k)*sh,s+'UpperArm':(1-k)*(1-sh),s+'LowerArm':k}
@@ -112,7 +125,7 @@ FOLD='#2c2722'   # trouser colour in the shade tone of the look: fold shapes pai
 def legs():
     n=20
     #      z    inner  outer  front  back
-    rows=[(.945,0,.128,.094,.092),(.90,0,.140,.101,.106),(.86,0,.153,.103,.123),(.82,0,.159,.101,.127),(.785,.001,.159,.096,.119),(.75,.007,.155,.090,.102),(.69,.015,.152,.085,.090),(.62,.024,.149,.078,.080),(.575,.030,.148,.075,.074),(.545,.032,.149,.077,.070),(.522,.034,.150,.077,.067),(.500,.035,.149,.072,.067),(.474,.033,.151,.071,.073),(.448,.031,.154,.072,.079),(.424,.030,.156,.073,.081),(.402,.028,.158,.075,.083),(.380,.030,.157,.074,.080),(.360,.030,.157,.075,.079),(.342,.036,.152,.070,.073),(.328,.046,.143,.060,.062),(.318,.056,.132,.050,.052)]
+    rows=[(.945,0,.116,.092,.080),(.90,0,.134,.106,.090),(.86,0,.152,.112,.112),(.82,0,.163,.112,.116),(.785,.002,.169,.114,.110),(.75,.008,.175,.115,.098),(.69,.015,.175,.114,.084),(.62,.027,.170,.104,.074),(.575,.032,.167,.099,.070),(.545,.035,.166,.096,.068),(.522,.037,.165,.093,.067),(.500,.040,.165,.088,.069),(.474,.043,.167,.081,.074),(.448,.044,.171,.076,.081),(.424,.043,.176,.073,.087),(.402,.042,.179,.072,.089),(.380,.045,.177,.071,.085),(.360,.046,.180,.071,.083),(.342,.046,.184,.070,.082),(.328,.054,.180,.062,.070),(.318,.066,.166,.052,.056)]
     # painted folds: row, first column, how many columns, both ends pointed. Columns run from the front to her left
     def cols(x,c): return c%n if x>0 else (-c)%n
     # as in the approved picture: a wedge from each side at the knee, three slanting ones over the boot. The middle is two rows high
@@ -145,22 +158,24 @@ def legs():
         C=[c for c,f in zip(C,F) if f is not None];F=[f for f in F if f is not None]
         z=V[:,2];k=sm((.475+.05-z)/.10);W={'Hips':sm((z-.80)/.10)*.9+.1*sm((z-.74)/.05),s+'UpperLeg':0,s+'LowerLeg':0};W[s+'UpperLeg']=(1-W['Hips'])*(1-k);W[s+'LowerLeg']=(1-W['Hips'])*k
         part('pilot','leg'+s,V,F,C,W,A)
+        # welt of the back pocket
+        p=np.array([[x*q,0,.866-.004*abs(q-.07)/.03] for q in(.042,.070,.098)]);w_,b_=.156,.115;p[:,1]=.002+b_*(1-np.abs(np.abs(p[:,0])-.078)**2.6/.078**2.6)**(1/2.6)+.0005;ribbon('welt',p,[(0,1,.05)]*3,.011,.0035,COL['trouser'],{'Hips':1.})
 def boots():
     n=16
     for s,x in(('Left',1),('Right',-1)):
-        a=J[s+'Foot'];fd=nrm(np.array([x*.10,-1,0]));sd=np.array([-fd[1],fd[0],0])*1.
+        a=J[s+'Foot'];fd=nrm(np.array([x*.20,-1,0]));sd=np.array([-fd[1],fd[0],0])*1.
         #  forward, height, tilt, half width, front, back
-        q=[(0,.330,0,.054,.055,.055),(0,.322,0,.058,.059,.059),(0,.27,0,.056,.057,.060),(0,.215,2,.052,.053,.058),(0,.165,4,.047,.050,.053),(.002,.130,10,.046,.053,.052),(.008,.104,25,.045,.058,.060),(.022,.085,48,.046,.060,.085),(.052,.066,72,.048,.051,.062),(.090,.055,86,.052,.045,.046),(.130,.051,90,.054,.040,.042),(.165,.047,90,.051,.035,.038),(.190,.043,92,.040,.027,.034),(.203,.040,94,.020,.014,.024)]
+        q=[(0,.330,0,.054,.055,.055),(0,.322,0,.058,.059,.059),(0,.27,0,.056,.057,.060),(0,.215,2,.052,.053,.058),(0,.165,4,.047,.050,.053),(.002,.130,10,.046,.053,.052),(.008,.104,25,.045,.058,.060),(.022,.085,48,.046,.060,.085),(.052,.066,72,.048,.051,.062),(.082,.057,84,.052,.047,.046),(.116,.052,90,.054,.042,.042),(.146,.048,90,.052,.037,.038),(.168,.044,92,.042,.029,.034),(.180,.041,94,.022,.015,.024)]
         R=[]
         for f,h,t,w,fr,bk in q:
             t=np.radians(t);d=fd*np.cos(t)+Z*np.sin(t);c=np.array([a[0],a[1],0])+fd*f+Z*h;R.append(ring(c,sd,-d,w,w,fr,bk,n,2.3))
         R=np.array(R);R[...,2]=np.maximum(R[...,2],.018);V,F=loft(R);g=(V-np.array([a[0],a[1],0]))@fd
         k=sm((.135-V[:,2]+.02)/.05)*sm((g+.2)/.1);toe=sm((g-.105)/.05)*(V[:,2]<.12);W={s+'LowerLeg':1-k,s+'Foot':k*(1-toe),s+'Toes':k*toe}
-        part('pilot','boot'+s,V,F,COL['leather'],W)
+        part('pilot','boot'+s,V,F,[COL['leather'] if (i%n)<n//2 else '#82563c' for i in range(len(F)-2)]+[COL['leather']]*2,W)
         # sole
         n2=22;t=np.linspace(0,2*np.pi,n2,endpoint=False);out=[]
         for u in t:
-            c,sn=-np.cos(u),np.sin(u);L=.142 if c>0 else .126;w=.050+.008*np.clip(c,0,1)-.010*np.exp(-((c+.15)/.3)**2);e=.82;out.append(np.array([a[0],a[1],0])+fd*(.076+L*np.sign(c)*abs(c)**e)+sd*(w*np.sign(sn)*abs(sn)**e))
+            c,sn=-np.cos(u),np.sin(u);L=.120 if c>0 else .126;w=.050+.008*np.clip(c,0,1)-.010*np.exp(-((c+.15)/.3)**2);e=.82;out.append(np.array([a[0],a[1],0])+fd*(.076+L*np.sign(c)*abs(c)**e)+sd*(w*np.sign(sn)*abs(sn)**e))
         out=np.array(out);g=(out-np.array([a[0],a[1],0]))@fd;arch=np.exp(-((g-.035)/.030)**4)*.013;lo=out+Z*(arch[:,None]);V,F=loft([lo,out+Z*.026,out*1+Z*.030-(out-out.mean(0))*.06])
         g=(V-np.array([a[0],a[1],0]))@fd;toe=sm((g-.105)/.05);part('pilot','sole'+s,V,F,COL['sole'],{s+'Foot':1-toe,s+'Toes':toe},S=rowedges(0,n2)+rowedges(1,n2))
         # straps
@@ -191,16 +206,17 @@ def hands():
         V,F=loft(R);g=(V-a)@dt;f1=sm((g+.012)/.02);f2=sm((g-L+.008)/.016);part('pilot','thumb'+s,V,F,[COL['glove']]*14+[COL['skin']]*28+[COL['glove'],COL['skin']],{s+'Hand':1-f1,s+'Thumb1':f1*(1-f2),s+'Thumb2':f1*f2})
 # ---------------------------------------------------------------- scarf, bell, satchel
 def wrap():
-    """two loose turns round the neck: the lower one hangs in front"""
-    n=30;m=10
-    for k,(z,rx,rf,rb,hz,th,drop,tilt) in enumerate(((1.352,.094,.096,.090,.036,.026,.018,.2),(1.318,.114,.110,.104,.036,.028,.036,.5))):
+    """three loose rolls round the neck: the lowest one hangs in front"""
+    n=16;V,F=loft([ring((0,.006,z),X,Y,r,r,r+f,r,n,2) for z,r,f in((1.300,.080,.0),(1.302,.090,.004),(1.345,.088,.004),(1.375,.080,.002),(1.378,.070,.002))]);part('pilot','wrapin',V,F,COL['scarf'],{'UpperChest':.6,'Neck':.4})   # so that nothing shows between them
+    n=30;m=8
+    for k,(z,rx,rf,rb,hz,th,drop,tilt) in enumerate(((1.384,.080,.086,.074,.025,.019,.013,.10),(1.354,.095,.097,.085,.025,.024,.025,.25),(1.324,.105,.107,.092,.025,.025,.040,.45))):
         t=np.linspace(0,2*np.pi,n,endpoint=False);R=[]
         for a in t:
             s,c=np.sin(a),-np.cos(a);f=np.clip(-c,0,1);o=np.array([s*rx,c*(rf if c<0 else rb),0]);o=o*(1+.030*np.sin(2*a+k*2)+.018*np.sin(5*a+k));cc=np.array([0,.010,z-drop*f**1.5+.012*(1-f)*(k==0)+.006*np.sin(3*a+k*2)])+o;u=nrm(o)
             q=np.linspace(0,2*np.pi,m,endpoint=False);tw=tilt*f+.25*np.sin(2*a+k);h=hz*(1+.12*np.sin(3*a+1+k));w=th*(1+.10*np.sin(4*a+k*3))
             x=np.cos(q)*w*(1+.10*np.cos(3*q+2*a));y=np.sin(q)*h;R.append(cc+np.outer(x*np.cos(tw)-y*np.sin(tw)*-1*0+y*np.sin(tw)*.55,u)+np.outer(y*np.cos(tw)-x*np.sin(tw)*.4,Z))
-        V,F=loft(R,closed=True);part('pilot','wrap%d'%k,V,F,COL['scarf'],{'UpperChest':.75-.25*(k==0),'Neck':.25+.25*(k==0)})
-SCARF0=np.array([.035,.112,1.322])
+        V,F=loft(R,closed=True);part('pilot','wrap%d'%k,V,F,COL['scarf'],{'UpperChest':(.45,.65,.8)[k],'Neck':(.55,.35,.2)[k]})
+SCARF0=np.array([-.050,.106,1.335])
 def tail(cuts=48,L=2.6):
     """dead straight. Gathered where it leaves the wrap; one long soft pleat gives the shade a clean edge"""
     R=[];g=np.array([(-1,0),(-.6,.5),(0,.5),(.6,.5),(1,0),(.6,-.5),(0,-.5),(-.6,-.5)])
@@ -208,15 +224,15 @@ def tail(cuts=48,L=2.6):
         s=i/cuts;w=.085+.175*sm(s/.30)+.06*s;y=s*L+(.045*g[:,0] if i==cuts else 0)*np.ones(8);h=(.020*(1-sm(s/.45))+.007)*np.cos(g[:,0]*2.6)
         R.append(SCARF0+np.stack([g[:,0]*w/2,y,g[:,1]*.015+h-h.mean()],1))
     V,F=loft(R);part('scarf','scarf',V,F,COL['scarf'],{'UpperChest':1.},S=[(i*8+j,(i+1)*8+j) for i in range(cuts) for j in(0,4)]+rowedges(cuts,8))
-BELL0=np.array([.012,-.140,1.236])
+BELL0=np.array([.002,-.152,1.232])
 def bell():
     c=BELL0;r=.024;n=14;R=[ring(c+Z*z,X,Y,w,w,w,w,n,2) for z,w in((-.052,.007),(-.050,.015),(-.040,.0225),(-.0285,.0245),(-.0275,.0268),(-.0225,.0268),(-.0215,.0245),(-.010,.0215),(-.001,.013),(.003,.005),(.012,.0055),(.014,.002))]
     V,F=loft(R);part('bell','bell',V,F,COL['bell'],{'Bell':1.},S=rowedges(4,n)+rowedges(5,n))
     # slot
     V,F=loft([ring(c+Z*-.050+np.array([0,-.0,0])+Y*y,X,Z,.0045,.0045,.0045,.0045,6,2) for y in(-.021,.021)]);part('bell','slot',V,F,'#2e2019',{'Bell':1.})
     for x in(-1,1):
-        p=np.array([[x*.055,-.118,1.300],[x*.036+.006,-.136,1.272],[x*.010+.011,-.146,1.246]]);ribbon('cord',p,[(0,-1,.2)]*3,.0075,.007,COL['dark'])
-BAG=dict(c=np.array([.158,-.098,.800]),n=nrm(np.array([.42,-.90,.05])),w=.235,h=.195,d=.082)
+        p=np.array([[x*.055,-.112,1.296],[x*.034,-.132,1.268],[x*.009+.002,-.150,1.242]]);ribbon('cord',p,[(0,-1,.2)]*3,.0075,.007,COL['dark'])
+BAG=dict(c=np.array([.190,-.138,.806]),n=nrm(np.array([.50,-.86,.05])),w=.200,h=.215,d=.078)
 def satchel():
     B=BAG;c,n=B['c'],B['n'];up=nrm(np.array([.10,.05,1.]));up=nrm(up-n*(up@n));sd=nrm(np.cross(up,n));w,h,d=B['w'],B['h'],B['d'];W={'Satchel':1.};lea=COL['leather'];m=20
     # body: rings from back to front
@@ -241,9 +257,16 @@ def satchel():
 def sling(c,n,up,sd,w,h,d):
     """one band: right shoulder, over the chest and the back, down to both ends of the bag"""
     e0=c+up*h*.50-sd*w*.47-n*d*.0;e1=c+up*h*.50+sd*w*.47-n*d*.1;fr=e0 if e0[0]<e1[0] else e1;bk=e1 if fr is e0 else e0
-    P=[fr-up*.02,fr+up*.03,(.045,-.139,.985),(.018,-.137,1.045),(-.012,-.134,1.105),(-.045,-.139,1.165),(-.072,-.130,1.215),(-.090,-.104,1.262),(-.096,-.062,1.302),(-.094,-.012,1.322),(-.088,.045,1.312),(-.072,.092,1.272),(-.045,.122,1.215),(-.005,.128,1.150),(.045,.126,1.085),(.095,.116,1.020),(.140,.082,.970),(.172,.020,.935),bk+up*.03,bk-up*.02]
+    P=[fr-up*.02,fr+up*.03];y=lambda x,z,f:float(torso_y(x,z,f))
+    P+=[(x,y(x,z,1)-.003,z) for x,z in((.088,.985),(.062,1.040),(.035,1.095),(.006,1.150),(-.026,1.205),(-.052,1.250))]
+    P+=[(-.076,-.070,1.296),(-.082,-.012,1.318),(-.076,.045,1.308)]
+    P+=[(x,y(x,z,0)+.003,z) for x,z in((-.050,1.265),(-.020,1.212),(.012,1.158),(.044,1.104),(.076,1.050),(.106,1.000))]
+    P+=[(.150,.040,.955),bk+up*.03,bk-up*.02]
     P=np.array(P,float);cc=np.array([0,.0,1.1]);s=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]);t=np.linspace(0,s[-1],44);Q=np.stack([np.interp(t,s,P[:,k]) for k in range(3)],1)
     for _ in range(3):Q[1:-1]=.5*Q[1:-1]+.25*(Q[2:]+Q[:-2])
+    # stay outside the jacket
+    for q in Q:
+        if .95<q[2]<1.27 and abs(q[0])<.115: f=q[1]<0;y_=y(q[0],q[2],f);q[1]=min(q[1],y_-.002) if f else max(q[1],y_+.002)
     nn=nrm(Q-np.stack([Q[:,0]*.15,0*Q[:,0]+.004,np.minimum(Q[:,2],1.21)],1));nn=nrm(nn+np.where(((Q[:,2]<.97))[:,None],n*.5,0))
     def W(V):
         w_=torsow(V);k=sm((.985-V[:,2])/.05);k=np.maximum(k*(V[:,0]>.02),0);o={b:v*(1-k) for b,v in w_.items()};o['Satchel']=k;sh=.0;return o

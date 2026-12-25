@@ -8,4 +8,6 @@ import numpy as np
 R,Tr=G.bones(G.stand());at=G.skin(dict(V=S.SCARF0[None],W={'UpperChest':np.ones(1)}),R,Tr)[0];s0=[p for p in P if p['obj']=='scarf'][0];o['waves']=[]
 for d in((.93,.38,0),(.60,.80,0)):
     t=np.linspace(0,1,120);d=S.nrm(np.array(d,float));r=np.cross([0,0,1.],d);z=-.27*np.sin(np.pi*np.clip(t/.62,0,1))**2+.05*np.sin(np.pi*np.clip((t-.5)/.45,0,1))-.16*S.sm((t-.82)/.18);o['waves'].append(G.wave(s0,at,np.outer(t*2.15,d)+np.outer(z,[0,0,1.])+np.outer(.12*np.sin(t*7),r))['V'])
+R,Tr=G.bones(({},{},np.zeros(3)));o['poses']['rest']=(R,Tr);at=S.SCARF0;t=np.linspace(0,1,120)
+o['trail']=[G.wave(s0,at,np.outer(t*1.9,S.nrm(np.array(d,float)))+np.outer(-.62*S.sm(t*1.3)-.0*t,[0,0,1.])+np.outer(.05*np.sin(t*7),[1,0,0]))['V'] for d in((-.45,.90,0),(-.86,.50,0))]
 pickle.dump(o,open('parts.pkl','wb'));print('tris',T.tris(P))

@@ -1,6 +1,6 @@
 {
   "seed": 9,
-  "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f5edd9", "roof": "#ec9a3c", "trim": "#1a52a8"},
+  "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f7f4e8", "roof": "#dfc387", "trim": "#7ea4b8"},
   "props": [
     {"type": "rim"},
     {"type": "washing", "a": [-16, 7, -8], "b": [14, 7, -12], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"], "size": 2.8},

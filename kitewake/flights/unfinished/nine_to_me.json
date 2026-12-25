@@ -1,0 +1,83 @@
+{
+  "order": 7,
+  "title": "Nine to Me",
+  "about": "Race {barnaby} to {shrug}. Then find him.",
+  "story": "a2_f7",
+  "harbour": "shrug",
+  "sea_level": 0,
+  "time_of_day": 9,
+  "islands": ["doorstep", "doorstep_low", "washing_rock", "shrug", "arch", "sunday"],
+  "start": {"position": [-20, 255, -1500], "yaw": 180, "pitch": 0, "speed": 34},
+  "race_to": "shrug_pass",
+  "places": {"sunlight": [-420, 230, 1120]},
+
+  "air": [
+    {"id": "bank", "kind": "cloud", "at": [100, 330, 760], "size": [1300, 700, 900],
+      "note": "White from the cloud sea to beyond the ceiling, over the north half of Shrug. No way out upwards. Straight through is the short way; Barnaby goes round the east side."}
+  ],
+
+  "kites": [
+    {"id": "barnaby", "pilot": "racer", "patience": 40, "start": {"position": [15, 262, -1450], "yaw": 180, "speed": 34},
+      "path": [
+        {"name": "off", "fly": [60, 260, 0], "within": 60},
+        {"name": "wide", "fly": [420, 255, 210], "within": 70},
+        {"name": "edge", "fly": [800, 250, 420], "within": 70},
+        {"fly": [880, 250, 700], "within": 60},
+        {"fly": [860, 250, 1100], "within": 60},
+        {"fly": [620, 250, 1500], "within": 60},
+        {"fly": [200, 250, 1700], "within": 60}
+      ]},
+    {"id": "raider", "from": "raider", "pilot": "rival", "target": "barnaby", "introduces_himself": false, "start": {"position": [980, 330, 250], "yaw": 200, "speed": 38}}
+  ],
+
+  "bells": [{"id": "shrug", "place": [40, 100, 1130], "after": "lead"}],
+
+  "steps": [
+    {"id": "race", "piece": "until", "when": {"kite": "barnaby", "reached": "wide"}, "goal": "a2_f7_goal", "hint": "a2_f7_hint"},
+    {"id": "wide", "piece": "until", "when": {"after": "a2_f7_060", "wait": 2}},
+    {"id": "raider", "piece": "until", "when": [{"kite": "barnaby", "hull_below": 0.75}, {"since": 45}], "music": "",
+      "checkpoint": {"position": [730, 262, 330], "yaw": 140, "speed": 34, "kites": {"barnaby": {"position": [785, 250, 395], "yaw": 150, "pitch": 0, "speed": 34}}}},
+    {"id": "sink", "piece": "until", "when": [{"kite": "barnaby", "reached": "white"}, {"since": 20}],
+      "others": {
+        "barnaby": {"path": [{"name": "white", "fly": [560, 220, 690], "within": 50}, {"fly": [450, 240, 640], "within": 60}]},
+        "raider": {"path": [{"fly": [1500, 300, 300]}, {"fly": [2600, 300, -400]}]}
+      }},
+    {"id": "call", "piece": "until", "when": {"after": "a2_f7_070"},
+      "others": {"barnaby": {"pilot": "lost", "place": [450, 240, 640]}},
+      "checkpoint": {"position": [800, 250, 700], "yaw": 270, "speed": 34, "kites": {"barnaby": {"position": [450, 240, 600], "yaw": 90, "pitch": 0, "speed": 26}}}},
+    {"id": "search", "piece": "search", "kite": "barnaby", "goal": "a2_f7_goal_2", "hint": "a2_f7_hint_2", "button": "bell",
+      "others": {"raider": {"leaves": true}},
+      "checkpoint": {"position": [800, 250, 700], "yaw": 270, "speed": 34, "kites": {"barnaby": {"position": [450, 240, 600], "yaw": 90, "pitch": 0, "speed": 26}}}},
+    {"id": "lead", "piece": "lead", "kite": "barnaby", "place": "sunlight", "within": 120, "goal": "a2_f7_goal_3", "hint": "a2_f7_hint_3",
+      "others": {"barnaby": {"pilot": "follower", "behind": "player", "torn": true}}},
+    {"id": "wind", "piece": "until", "when": {"since": 4}},
+    {"id": "home", "piece": "until", "when": {"after": "a2_f7_230"}, "rings": "shrug"}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f7_010", "when": {"at": 1.5}},
+    {"say": "a2_f7_020", "when": {"after": "a2_f7_010"}},
+    {"say": "a2_f7_030", "when": {"step": "race", "after": "a2_f7_020", "kite": "barnaby", "close": 90, "in_front": "barnaby", "no_wake": true}},
+    {"say": "a2_f7_040", "when": {"step": "race", "wake": 3}},
+    {"say": "a2_f7_050", "when": {"step": "wide"}},
+    {"say": "a2_f7_060", "when": {"after": "a2_f7_050"}},
+    {"say": "a2_f7_070", "when": {"step": "call", "since": 10}},
+    {"say": "a2_f7_080", "when": [{"step": "search", "cloud": true}, {"step": "search", "since": 8}]},
+    {"say": "a2_f7_090", "when": {"step": "search", "kite": "barnaby", "answers": 2}},
+    {"say": "a2_f7_100", "when": {"step": "search", "kite": "barnaby", "state": "bolting"}},
+    {"say": "a2_f7_110", "when": {"after": "a2_f7_100"}},
+    {"say": "a2_f7_120", "when": {"step": "search", "since": 15, "no_ring": 15, "after": "a2_f7_080"}, "repeat": 20, "most": 2},
+    {"say": "a2_f7_200", "when": {"step": "search", "back": 6, "falls": 1}},
+    {"say": "a2_f7_210", "when": {"step": "search", "back": 6, "after": "a2_f7_200", "wait": 15}, "repeat": 20},
+    {"say": "a2_f7_130", "when": {"step": "lead", "since": 1}},
+    {"say": "a2_f7_140", "when": [{"after": "a2_f7_130", "wait": 10, "step": "lead"}, {"after": "a2_f7_130", "step": "lead", "kite": "barnaby", "state": "fading"}]},
+    {"say": "a2_f7_150", "when": {"step": "lead", "after": "a2_f7_140", "wait": 3, "kite": "barnaby", "state": "fading"}, "repeat": 15, "most": 2},
+    {"say": "a2_f7_160", "when": {"step": "lead", "kite": "barnaby", "state": "lost"}, "repeat": 20, "most": 2},
+    {"say": "a2_f7_170", "when": {"step": "lead", "since": 20, "after": "a2_f7_140", "kite": "barnaby", "state": "with"}},
+    {"say": "a2_f7_180", "when": {"after": "a2_f7_170"}},
+    {"say": "a2_f7_190", "when": {"after": "a2_f7_180", "wait": 2}},
+    {"say": "a2_f7_220", "when": {"step": "home", "since": 1.5}},
+    {"say": "a2_f7_230", "when": {"after": "a2_f7_220"}}
+  ]
+}

@@ -3,12 +3,16 @@ extends FlightPiece
 ## Done when nobody of them has more than that share of his hull left; without "until" they must fall.
 ## A fight in two halves is two steps, the second with a checkpoint. There "kites" says where he begins:
 ## {"position": ..., "yaw": ..., "speed": ..., "kites": {"barnaby": {"position": ...}}}. He keeps his hull.
+## "habit": from now on he has this habit (pilots/README.md), or none with "".
 
 var _names: Array = []
 
 
 func begin() -> void:
 	_names = step["against"] if step["against"] is Array else [step["against"]]
+	if step.has("habit"):
+		for id: String in _names:
+			facts.pilots[id].set(&"habit", StringName(step["habit"]))
 
 
 func tick(_delta: float) -> StringName:

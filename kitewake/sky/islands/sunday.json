@@ -2,7 +2,7 @@
   "makes": "Dyed wing cloth, until its lane closed nine years ago",
   "seed": 31,
   "state": "closed",
-  "colours": {"rock_a": "#9e8c9e", "rock_b": "#695c75", "crack": "#302942", "grass_a": "#827c62", "grass_b": "#5c5d52", "wall": "#a59ca6", "roof": "#735978", "trim": "#805c6b"},
+  "colours": {"rock_a": "#9e8c9e", "rock_b": "#695c75", "crack": "#302942", "grass_a": "#827c62", "grass_b": "#5c5d52", "wall": "#a59ca6", "roof": "#735978", "trim": "#805c6b", "rim": "#d6d2cc"},
   "band": 0.06,
   "hill": {"levels": [0, 13, 26, 38], "wild": 0.4, "pow": 1.0},
   "shelf": null,
@@ -15,6 +15,9 @@
     {"kind": "slab", "at": [30, -106, 0], "size": [24, 16, 20], "wobble": 9, "rough": 3.4, "bed": 9, "soft": 1}
   ],
   "limewash": [[-5, -0.5, 0.62, 0.8]],
+  "machines": [
+    {"type": "one", "what": "clock", "at": [4, 58], "size": 1.15}
+  ],
   "props": [
     {"type": "racks", "count": 9, "x": -114, "z": -20, "step": 10.5, "h": 34, "rags": [1, 4, 5], "colours": ["#b82e47", "#734080", "#cc8040"]},
     {"type": "scatter", "what": "house", "count": 9, "x": [-110, -14], "z": [34, 58], "y": [-3, 3], "clear": 11, "slope": 1.8, "yaw": 0.0, "crooked": false},

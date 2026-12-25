@@ -11,6 +11,8 @@ const CAP_ABOVE := 45.0
 const CAP_SIZE := [84.0, 26.0, 60.0]
 ## Seconds in which the signs of an air appear or go, when a flight turns it on or off.
 const TURN := 1.5
+## Seconds of flight in which the light moves to another hour.
+const HOUR_TURN := 20.0
 
 ## True: draw also without a window, for checks.
 static var always_visible := false
@@ -19,14 +21,22 @@ var map: LaneMap = null
 var light: SkyLight = null
 
 var _air: Array = []
+## The light moves from one hour to another, starting at a second of the flight.
+var _hour_from := 9.0
+var _hour_way := 0.0
+var _hour_start := 0.0
+var _grey := 0.0
 ## By the name of an air: the small cloud over it, whether it is on, how much of its signs is there, and those signs.
 var _caps: Dictionary[String, Dictionary] = {}
 var _on: Dictionary[String, bool] = {}
 var _there: Dictionary[String, float] = {}
+## Clear rooms inside clouds: [the cloud without its hole, middle, half the size].
+var _rooms: Array[Array] = []
 var _signs: Dictionary[String, Node3D] = {}
 var _paints: Dictionary[String, Array] = {}
 var _sea := 0.0
 var _sight := 25.0
+var _shape_sight := 60.0
 
 
 func setup(flight: Dictionary) -> void:
@@ -34,25 +44,37 @@ func setup(flight: Dictionary) -> void:
 	_air = map.air()
 	_sea = flight.get("sea_level", 0.0)
 	_sight = Rules.num("sky.cloud_sight")
+	_shape_sight = Rules.num("cloud.shape_sight")
 	var seen := always_visible or DisplayServer.get_name() != "headless"
+	var weather: Dictionary = flight.get("weather", {})
+	_grey = weather.get("grey", 0.0)
+	light = SkyLight.new()
+	add_child(light)
 	if seen:
-		var weather: Dictionary = flight.get("weather", {})
-		light = SkyLight.new()
-		add_child(light)
-		light.set_hour(flight.get("time_of_day", 9.0), weather.get("grey", 0.0))
+		light.dress()
 		light.set_sea(_sea)
 		light.set_falling(weather.get("falling", ""))
 		_far_clouds(flight)
+	_hour_from = flight.get("time_of_day", 9.0)
+	light.set_hour(_hour_from, _grey)
 	for i in _air.size():
 		var air: Dictionary = _air[i]
 		_on[air["id"]] = true
+		if air.has("hole"):
+			var whole := air.duplicate()
+			whole.erase("hole")
+			_rooms.append([whole, LaneMap.point(air["hole"]["at"]), LaneMap.point(air["hole"]["size"]) * 0.5])
 		if air["kind"] == "warm" and int(air.get("seeds", SEEDS)) >= SEEDS and air["top"] - _sea >= CAP_FROM:
 			_caps[air["id"]] = {"kind": "cloud", "at": [air["at"][0], air["top"] + CAP_ABOVE, air["at"][1]], "size": CAP_SIZE}
 		if seen:
 			_show_signs(air, i)
 	var islands := map.islands()
+	# Steam is cloud that has been through a rock. The higher the cloud, the cooler the springs (story, 2b). Where
+	# the cloud takes an island before that, its machines stop then.
+	var warm := _air.filter(func(air: Dictionary) -> bool: return air["kind"] == "warm")
 	for id: String in islands:
-		add_child(SkyIsland.make(id, islands[id], seen))
+		var steam := clampf(1.0 - _sea / float(islands[id].get("gone_at", 120.0)), 0.0, 1.0)
+		add_child(SkyIsland.make(id, islands[id], seen, steam, warm))
 	set_process(seen)
 
 
@@ -73,6 +95,31 @@ func sample_air(at: Vector3, out: Air) -> void:
 	var ceiling := Rules.num("sky.ceiling")
 	if at.y > ceiling:
 		out.lift -= Rules.num("sky.ceiling_sink") * smoothstep(ceiling, ceiling + 15.0, at.y)
+
+
+## Moves the light to another hour by the shorter way round the clock, at once when a flight starts. It goes by
+## the flight's own seconds and also without a window, because pilots ask where the sun stands.
+func show_hour(hour: float) -> void:
+	var now := hour_now()
+	_hour_from = now
+	_hour_way = wrapf(hour - now, -12.0, 12.0)
+	_hour_start = Game.seconds()
+	if _hour_start < 0.1:
+		_hour_from = hour
+		_hour_way = 0.0
+		light.set_hour(hour, _grey)
+
+
+func hour_now() -> float:
+	return fposmod(_hour_from + _hour_way * clampf((Game.seconds() - _hour_start) / HOUR_TURN, 0.0, 1.0), 24.0)
+
+
+func _physics_process(_delta: float) -> void:
+	if _hour_way != 0.0:
+		light.set_hour(hour_now(), _grey)
+		if Game.seconds() - _hour_start >= HOUR_TURN:
+			_hour_from = hour_now()
+			_hour_way = 0.0
 
 
 ## Air that begins or ends during a flight. The runner turns its entry in `map`, which is what sample_air
@@ -108,16 +155,35 @@ func _process(delta: float) -> void:
 	var here := Air.new()
 	sample_air(eye, here)
 	var clear := 8.0
+	var below := SkyLight.NO_KITE
 	var player: Node3D = Game.world.player if Game.world != null else null
 	if is_instance_valid(player):
-		var kite := player.get_global_transform_interpolated().origin
+		var wing := player.get_global_transform_interpolated()
+		var kite := wing.origin
+		below = Vector4(kite.x, kite.y, kite.z, atan2(wing.basis.x.z, wing.basis.x.x))
 		if kite.distance_to(eye) < 60.0:
 			# The whole kite stays clear, and what the rules say at the kite is what the player sees.
 			clear = kite.distance_to(eye) + 5.0
 			var there := Air.new()
 			sample_air(kite, there)
 			here.cloud = (here.cloud + there.cloud) * 0.5
-	light.set_inside_cloud(here.cloud, _sight, clear)
+	SkyLight.tell(&"kite_at", below)
+	for room: Array in _rooms:
+		# In a clear room inside a cloud the white begins at the room's wall, wherever the camera looks.
+		var around := LaneMap.amount(room[0], eye)
+		var wall := _way_out(room[1], room[2], eye, -camera.get_global_transform_interpolated().basis.z)
+		if around > here.cloud and wall > 0.0:
+			clear = lerpf(clear, maxf(clear, wall), clampf((around - here.cloud) / around, 0.0, 1.0))
+			here.cloud = around
+	light.set_inside_cloud(here.cloud, _sight, clear, _shape_sight)
+
+
+## Metres from a point inside an egg to its shell, along a direction. 0 from outside.
+static func _way_out(middle: Vector3, half: Vector3, from: Vector3, way: Vector3) -> float:
+	var p := (from - middle) / half
+	var d := way / half
+	var inside := 1.0 - p.length_squared()
+	return 0.0 if inside <= 0.0 else (-p.dot(d) + sqrt(p.dot(d) * p.dot(d) + d.length_squared() * inside)) / d.length_squared()
 
 
 func _show_signs(air: Dictionary, number: int) -> void:

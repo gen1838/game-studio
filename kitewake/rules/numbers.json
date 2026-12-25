@@ -105,14 +105,14 @@
     "front_above": { "value": 10, "unit": "m above you", "try": [0, 20], "from": "step 2", "reason": "From npc" },
     "front_after": { "value": 3, "unit": "s of your nose towards him", "try": [2, 5], "from": "step 2", "reason": "Then he gives up your tail" },
     "front_wait": { "value": 8, "unit": "s after the last opening", "try": [5, 12], "from": "step 2", "reason": "No head-on attack sooner" },
-    "wait_time": { "value": 15, "unit": "s, then he comes anyway", "try": [10, 25], "from": "flight 3", "reason": "Habit waits_above, second half of flight 3. Was 30, too long a pause. Watch it: far from the column, up to 77 s passed without a whistle (npc simulation). The clock stands still while you rise faster than wait_rise" },
+    "wait_time": { "value": 15, "unit": "s, then he comes anyway", "try": [10, 25], "from": "not planned", "reason": "Habit waits_above, with the other wait_ numbers and no_dive_open_time. Taken out of flight 3: in the real sky climbing was slower, 199 s against 144 (levels, 20 fights each, clumsy). No flight uses it now. The clock stands still while you rise faster than wait_rise" },
     "wait_rise": { "value": 2, "unit": "m/s upwards", "try": [1, 3], "from": "flight 3", "reason": "Whoever climbs is not hurried. Less than the best climb without warm air, 2.9" },
     "wait_most": { "value": 30, "unit": "s, climbing or not", "try": [25, 45], "from": "flight 3", "reason": "Guess. No fight may stand still. 30 or 40 makes no difference that npc's simulation can measure" },
     "wait_above": { "value": 90, "unit": "m above you, where he waits", "try": [70, 110], "from": "flight 3", "reason": "Was 110. Leaves 50 m to climb until wait_near: 6 s of warm air" },
     "wait_under_top": { "value": 40, "unit": "m below the top of the warm air, at least", "try": [30, 60], "from": "flight 3", "reason": "He waits over the warm column nearest to the player, so that he shows where to climb, and never so high that the lift ends below him. In flight 3 the air rises to 400, below sky.ceiling, so he waits at 360 at most" },
     "wait_near": { "value": 40, "unit": "m below his height, then he comes", "try": [30, 50], "from": "flight 3", "reason": "As close as you must climb" },
-    "no_dive_open_time": { "value": 6, "unit": "s open, whether you dodged or not", "try": [5, 8], "from": "flight 3", "reason": "New rule: you climbed to him, so he attacks without a dive and is always open afterwards. Climbing then pays without good aim or timing. With him waiting over the column, half a hull by climbing: clumsy 120 s and 87% won, against 20% won within 240 s without climbing; beginner 33 s against 120 (npc simulation, 40 fights each). 8 s gained nothing. Not shown in the real sky yet" },
-    "habit_ends_opening": { "value": 1, "unit": "yes", "try": [0, 1], "from": "flight 3", "reason": "When a rival reaches the hull at which his habit begins, the opening ends, his hull stops there and he climbs away. The player gets dodge.clean_dodge_refill shots. Otherwise one good opening skips the second turn. Proposed by levels, not measured" },
+    "no_dive_open_time": { "value": 6, "unit": "s open, whether you dodged or not", "try": [5, 8], "from": "not planned", "reason": "Part of waits_above: you climbed to him, so he attacks without a dive and is always open afterwards. Climbing paid in npc's simulation but not in the real sky, see wait_time" },
+    "habit_ends_opening": { "value": 1, "unit": "yes", "try": [0, 1], "from": "flight 6", "reason": "When a rival reaches the hull at which his habit begins, the opening ends, his hull stops there and he climbs away. The player gets dodge.clean_dodge_refill shots. Otherwise one good opening skips the second turn. Proposed by levels, not measured" },
     "weave_angle": { "value": 30, "unit": "degrees", "try": [20, 40], "from": "step 2", "reason": "He weaves when aimed at and never while open. Straight flight means: shoot now" },
     "weave_every": { "value": [0.7, 1.1], "unit": "s", "try": "0.5 to 1.5", "from": "step 2", "reason": "As above" },
     "weave_if_nose_within": { "value": 12, "unit": "degrees", "try": [8, 20], "from": "step 2", "reason": "As above" },
@@ -265,7 +265,7 @@
   },
   "later": {
     "sun_angle": { "value": 12, "unit": "degrees from the sun", "try": [8, 18], "from": "flight 6", "reason": "Guess" },
-    "surprise_open_time": { "value": 2, "unit": "s", "try": [1, 3], "from": "flight 6", "reason": "Guess. Attacks from sun or cloud leave a rival open" },
+    "surprise_open_time": { "value": 2, "unit": "s", "try": [1, 3], "from": "flight 6", "reason": "Guess. An attack out of the sun leaves a rival open. Seldom works (0 to 11 of 40 tries), then costs him 12 to 107 of 150 hull (npc simulation, few cases). In flight 6 his hull stops at half once, so the second half cannot be skipped. Only the sun: attacks out of cloud are dropped" },
     "cloud_lose_you": { "value": 1.5, "unit": "s inside cloud", "try": [1, 3], "from": "flight 6", "reason": "Guess" },
     "wake_lift": { "value": 2, "unit": "m/s upwards", "try": [1, 3], "from": "flight 7", "reason": "Held level with the nose slightly down, it gives you 38 m/s instead of 34. Not in steps 1 or 2" },
     "wake_length": { "value": 40, "unit": "m behind a kite", "try": [25, 60], "from": "flight 7", "reason": "Guess. About one second of flight" },
@@ -291,7 +291,7 @@
     "reading_minutes": { "value": 33, "unit": "minutes in harbours", "try": [25, 45], "from": "plan", "reason": "The finished text" },
     "retry_minutes": { "value": 35, "unit": "minutes", "try": [15, 70], "from": "plan", "reason": "Guess: lost fights 20, falls and missed landings 15" },
     "main_total": { "value": 198, "unit": "minutes (3.3 hours)", "try": [148, 293], "from": "plan", "reason": "130 + 33 + 35. The owner asked for 5 to 7 hours" },
-    "added_total": { "value": 251, "unit": "minutes (4.2 hours)", "try": [190, 385], "from": "plan", "reason": "198 + 23 for second turns + 30 for the post, the two additions the lead decided to build. 274 if the turns last as long as planned; the only one measured took half. The drowned street would add 12" },
+    "added_total": { "value": 249, "unit": "minutes (4.2 hours)", "try": [190, 385], "from": "plan", "reason": "198 + 21 for second turns + 30 for the post, the two additions the lead decided to build. 270 if the turns last as long as planned; the only one measured took half. The drowned street would add 12" },
     "fallback_total": { "value": 90, "unit": "minutes (1.5 hours)", "try": [70, 135], "from": "plan", "reason": "The 13 flights built first, 85 of the table's 190 minutes. Far below the owner's floor, so only the owner may choose it" }
   }
 }

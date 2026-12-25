@@ -24,9 +24,9 @@ def curl(D,s,a1,a2,t1=15,t2=20):
     t=nrm(J[s+'Thumb2']-J[s+'Thumb1']);y=np.cross(t,p+ .6*nrm(np.cross(p,x)) if False else p*.8+f*.3);D[s+'Thumb1']=ax(y,t1);D[s+'Thumb2']=ax(y,t2)
 def stand():
     """like the approved picture"""
-    D={'Hips':ry(3)@rz(3),'Spine':ry(-2)@rx(-1),'Chest':ry(-2)@rx(-3)@rz(-2),'UpperChest':ry(-1.5),'Neck':rx(6),'Head':rx(-5)@ry(-2)@rz(2),'LeftShoulder':ry(4),'RightShoulder':ry(-4)};A={};root=np.array([-.012,0,-.006])
+    D={'Hips':ry(3)@rz(3),'Spine':ry(-2)@rx(-1),'Chest':ry(-2)@rx(-3)@rz(-2),'UpperChest':ry(-1.5),'Neck':rx(6),'Head':rx(-5)@ry(-2)@rz(2),'LeftShoulder':ry(6),'RightShoulder':ry(-6)};A={};root=np.array([-.012,0,-.006])
     A['LeftFoot']=rz(20);A['RightFoot']=rz(-24);A['LeftToes']=A['LeftFoot'];A['RightToes']=A['RightFoot']
-    limb(D,A,root,'RightUpperLeg','RightLowerLeg','RightFoot',(-.112,.030,.105),(-.25,-1,0));limb(D,A,root,'LeftUpperLeg','LeftLowerLeg','LeftFoot',(.150,-.060,.105),(.30,-1,0))
+    limb(D,A,root,'RightUpperLeg','RightLowerLeg','RightFoot',(-.122,.030,.105),(-.25,-1,0));limb(D,A,root,'LeftUpperLeg','LeftLowerLeg','LeftFoot',(.150,-.060,.105),(.30,-1,0))
     limb(D,A,root,'RightUpperArm','RightLowerArm','RightHand',(-.262,-.030,.828),(-.6,1,.1));limb(D,A,root,'LeftUpperArm','LeftLowerArm','LeftHand',(.135,-.205,.945),(1,.35,-.45))
     hand(A,'Right',(.08,-.22,-1),(1,.1,.1));hand(A,'Left',(-.78,-.50,-.32),(.25,.25,-1));curl(D,'Right',14,22,6,10);curl(D,'Left',28,40,4,8);return D,A,root
 def afraid():

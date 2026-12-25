@@ -9,8 +9,6 @@ extends Rival
 
 signal rolled()
 
-## Towards the sun. Taken from the sky's light unless a check sets it.
-var sun := Vector3.ZERO
 ## For looks: his kite should turn once round itself while this goes from 0 to 1.
 var roll := 0.0
 
@@ -28,11 +26,16 @@ func number(key: StringName) -> float:
 
 ## True while you would have to look into the sun to see him.
 func in_sun() -> bool:
-	return sun != Vector3.ZERO and rad_to_deg(sun.angle_to(-_to)) < Rules.num("later.sun_angle")
+	return is_in_sun(_at, _you)
 
 
 func _is_low() -> bool:
-	return _kite != null and float(_kite.get(&"hull")) < super.number(&"hull") * 0.5
+	return _kite != null and float(_kite.get(&"hull")) <= super.number(&"hull") * 0.5 + 0.01
+
+
+func _end_attack() -> void:
+	super()
+	roll = 0.0
 
 
 func _begin(kite: Node3D, model: FlightModel) -> void:
@@ -88,7 +91,7 @@ func _leave(delta: float) -> Vector3:
 
 
 func _open_anyway() -> bool:
-	return roll > 0.0
+	return super() or roll > 0.0
 
 
 func _may_attack() -> bool:

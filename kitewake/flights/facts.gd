@@ -4,23 +4,33 @@ extends RefCounted
 ## Lines, steps and failures in a flight's file all use these conditions. Every field of one must hold:
 ##
 ##   at: seconds since the start            after: a line is said and read       wait: seconds more than that
+##   unsaid: a line has not been said
 ##   near / within: closer to a place       passed / within: was that near, now moving away
 ##   in, left: inside a column or cloud, or fallen out of it      been_in, never_in: has been, or not
 ##   above, below: metres above the cloud   faster, slower: m/s
 ##   step: is under way                     done: is finished
 ##   kite / reached: a pilot got to that name in his path
 ##   landed: "player" or a kite's name      first_down: who landed first
-##   overshot, bumps, stalls: at least so many missed landings, knocks on rock, stalls
+##   not_done: is not finished yet
+##   overshot, bumps, stalls, falls: at least so many missed landings, knocks on rock, stalls, falls
 ##   missed: a landing was missed in the last so many seconds
 ##   back: was put back at a checkpoint, after a fall or for getting lost, in the last so many seconds
 ##   spilling: at least this share of what you carry is spoilt, 0 to 1
 ##   spilt: all of it was, and you were put back, in the last so many seconds
+##   no_lift: so many seconds of this step without warm air
 ##   since: seconds since the step began     fell: the player falls now, "bolt", "rock" or "cloud_sea"
+##   cloud: the player is inside cloud, or not
+## With bells: heard_after, heard_within: an answer has just come, after at least, or at most, so many seconds
+##   behind: that answer came from behind    rang_early: pressed again before it came, in the last so many seconds
+##   no_ring: so many seconds without ringing   kite / answers: he has answered the player's bell so many times
+##   wake: so many seconds in another kite's wake, in all      no_wake: not yet
 ## In a fight, `kite` names the rival:
 ##   attacks: pennants since the step began  attacks_over: attacks ended since the start      quiet: none under way
 ##   dodge: how he met the last one, "clean", "early", "late" or "stayed", for a moment after it
 ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
 ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
+##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
+##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
 ## A list of conditions means: any one of them.
 
@@ -44,9 +54,16 @@ var spilling := 0.0
 var bumps := 0
 ## The fight, and seconds since the step began.
 var bout: FlightBout = null
+var bells: FlightBells = null
 var in_step := 0.0
+var lifted_at := -INF
 var fell := ""
+## Towards the sun.
+var sun := Vector3.ZERO
 var stalls := 0
+var falls := 0
+## Seconds spent in another kite's wake.
+var in_wake := 0.0
 ## Seconds spent in each column and cloud.
 var time_in: Dictionary[String, float] = {}
 var player: Node3D = null
@@ -72,11 +89,17 @@ func update(delta: float) -> void:
 	in_step += delta
 	if bout != null:
 		bout.update(delta)
+	if bells != null:
+		bells.update(seconds, done)
+	if is_instance_valid(player.get(&"wake_of")):
+		in_wake += delta
 	for air: Dictionary in map.air():
 		var id: String = air["id"]
 		_inside[id] = map.touches(id, player.position)
 		if _inside[id]:
 			time_in[id] = time_in.get(id, 0.0) + delta
+			if air["kind"] == "warm":
+				lifted_at = seconds
 	for id: String in _nearest:
 		_nearest[id] = minf(_nearest[id], _flat(id))
 	for id: String in decks:
@@ -96,6 +119,11 @@ func height(kite: Node3D) -> float:
 	return kite.position.y - _sea
 
 
+## A kite may join later, or have left.
+func is_here(id: String) -> bool:
+	return is_instance_valid(kites.get(id))
+
+
 func inside(id: String) -> bool:
 	return _inside.get(id, false)
 
@@ -103,7 +131,7 @@ func inside(id: String) -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"overshot": overshot, "bumps": bumps, "stalls": stalls, "time_in": time_in.duplicate()}
+			"overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "time_in": time_in.duplicate()}
 
 
 func recall(kept: Dictionary) -> void:
@@ -113,9 +141,9 @@ func recall(kept: Dictionary) -> void:
 
 ## Fields a condition may have, for the check that finds slips of the pen.
 static func known() -> Array[String]:
-	return ["at", "after", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "higher", "not_higher", "stalled"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -124,6 +152,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return seconds >= value
 		"after":
 			return said.has(value) and seconds >= said[value] + float(when.get("wait", 0.0))
+		"unsaid":
+			return not said.has(value)
 		"near":
 			return player.position.distance_to(map.place(value)) <= float(when.get("within", 60.0))
 		"passed":
@@ -149,6 +179,10 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return step == value
 		"done":
 			return value in done
+		"not_done":
+			return value not in done
+		"falls":
+			return falls >= value
 		"reached":
 			return _reached(when.get("kite", ""), value)
 		"landed":
@@ -171,6 +205,26 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return stalls >= value
 		"since":
 			return in_step >= value
+		"no_lift":
+			return minf(in_step, seconds - lifted_at) >= value
+		"cloud":
+			return (Air.sample(player.position).cloud > 0.5) == value
+		"heard_after":
+			return seconds - bells.heard_at < 2.0 and bells.took >= value
+		"heard_within":
+			return seconds - bells.heard_at < 2.0 and bells.took <= value
+		"behind":
+			return seconds - bells.heard_at < 2.0 and bells.behind == value
+		"rang_early":
+			return seconds - bells.early_at <= value
+		"no_ring":
+			return seconds - bells.rang_at >= value
+		"answers":
+			return bells.answers.get(when["kite"], 0) >= value
+		"wake":
+			return in_wake >= value
+		"no_wake":
+			return (in_wake == 0.0) == value
 		"fell":
 			return fell == value
 		"attacks":
@@ -182,19 +236,27 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 		"dodge":
 			return bout.answered(value)
 		"open":
-			return kites[value].call(&"is_open")
+			return is_here(value) and kites[value].call(&"is_open")
 		"in_front":
-			return rad_to_deg(Steering.heading(player).angle_to(kites[value].position - player.position)) < 45.0
+			return is_here(value) and rad_to_deg(Steering.heading(player).angle_to(kites[value].position - player.position)) < 45.0
 		"fallen":
 			return value in bout.fallen
 		"struck":
 			return bout.struck.get(when["kite"], 0) >= value
 		"hull_below":
 			return bout.hull(when["kite"]) < value
+		"sunny":
+			return is_here(value) and sun != Vector3.ZERO and rad_to_deg(sun.angle_to(player.position - kites[value].position)) < Rules.num("later.sun_angle")
+		"close":
+			return is_here(when["kite"]) and kites[when["kite"]].position.distance_to(player.position) <= value
+		"far":
+			return is_here(when["kite"]) and kites[when["kite"]].position.distance_to(player.position) >= value
+		"state":
+			return pilots.has(when["kite"]) and str(pilots[when["kite"]].get(&"state")) == value
 		"higher":
-			return kites[when["kite"]].position.y - player.position.y >= value
+			return is_here(when["kite"]) and kites[when["kite"]].position.y - player.position.y >= value
 		"not_higher":
-			return kites[when["kite"]].position.y - player.position.y <= value
+			return is_here(when["kite"]) and kites[when["kite"]].position.y - player.position.y <= value
 		"stalled":
 			return bout.stalled_within(value)
 		"wait", "within", "kite":
