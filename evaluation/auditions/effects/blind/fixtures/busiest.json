@@ -1,0 +1,12 @@
+{
+  "from": "playtest 14, 3 against 3, the last push on the bridge",
+  "walls": [{ "x": -4.2, "y": -1.9, "w": 2.6, "d": 0.5 }, { "x": 1.7, "y": -1.2, "w": 0.5, "d": 2.8 }, { "x": -2.4, "y": 1.9, "w": 2.2, "d": 0.5 }],
+  "flasks": [
+    { "x": 0.3, "y": 0.2, "start": 0, "side": "theirs" },
+    { "x": -1.5, "y": 0.7, "start": 170, "side": "ours" },
+    { "x": 0.8, "y": -0.9, "start": 340, "side": "theirs" },
+    { "x": -0.6, "y": 1.1, "start": 520, "side": "theirs" },
+    { "x": -2.0, "y": -0.4, "start": 690, "side": "ours" },
+    { "x": 0.1, "y": 0.9, "start": 860, "side": "theirs" }
+  ]
+}
