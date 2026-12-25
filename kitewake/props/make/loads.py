@@ -1,15 +1,19 @@
 """The drifting crates of flight 8. By props.
-Run: PROPS_OUT=<folder> <python with bpy> loads.py [folder/goose.glb]
-crate.glb and crate_goose.glb. Origin: the middle of the crate, 1.8 m wide. Objects: `crate`; `cloth`, the open float-cloth;
-`cloth_folded`, tied over the crate once it is caught. Show one of the two cloths. No far_ objects: they are small."""
+Run: PROPS_OUT=<folder> <python with bpy> loads.py
+crate.glb and crate_goose.glb. Origin: the middle of the crate, 1.3 m wide. Objects: `crate`; `cloth`, the open float-cloth;
+`cloth_folded`, tied over the crate once it is caught. Show one of the two cloths. No far_ objects: they are small.
+The goose's crate also has `goose`, its body, and `pose_calm`, `pose_angry`, `pose_wings`: show one of the three (goose_poses.gd)."""
 import random
 
 from kit import *
 from harbour_things import WOODS, BRASS_LIGHT
+import goose as bird
 
 PLUM, PLUM_2, LINEN = "#6f4f6d", "#5d4160", "#ead9bf"
 MUSTARD, MUSTARD_2 = "#c08f3c", "#a97b32"
 H = .9
+SMALL = 1.3 / 1.8                                     # drawn 1.8 m wide, and made smaller once the kites were
+STRAW = Vector((0, 0, .24))                         # where the goose stands
 
 
 def boot(m, at, colour, sole="#4a3b31", big=1.0):
@@ -76,14 +80,14 @@ def crate(goose=False):
             a = math.tau * i / 9 + .3
             o = Vector((math.cos(a), math.sin(a), 0))
             k = .86 / max(abs(o.x), abs(o.y))
-            m.beam(o * .45 + Vector((0, 0, .46)), o * (k + .34) + Vector((0, 0, 1.0 + .12 * (i % 3))), .05, .03, "#d8bd78")
+            m.beam(o * k * .90 + Vector((0, 0, .60)), o * (k + .34) + Vector((0, 0, 1.0 + .12 * (i % 3))), .05, .03, "#d8bd78")
     return m
 
 
 def cloth(goose=False):
     """A round puffed cloth that pulls upward, open below. Nothing in this sky that flies by wings has this shape."""
     m, r = Model(), random.Random(3)
-    n, wide, foot, top = 24, 2.55, 3.05, 5.35
+    n, wide, foot, top = 24, 1.70, 2.15, 3.70
     outline = [(1.0, 0), (1.04, .30), (.93, .60), (.66, .85), (.30, .98)]
     a, b, c = (MUSTARD, LINEN, "#8f6a35") if goose else (PLUM, LINEN, "#4b3750")
     p, f, col, soft = [], [], [], set()
@@ -92,9 +96,9 @@ def cloth(goose=False):
             puff = 1.0 if i % 3 else .93
             z = foot + (top - foot) * h * (1 if i % 3 else .985)
             if t == 0:
-                z += .0 if i % 3 == 0 else .26         # scallops between the ropes
+                z += .0 if i % 3 == 0 else .17         # scallops between the ropes
                 if goose and i in (19, 20):
-                    z += .62                           # torn
+                    z += .42                           # torn
             ang = math.tau * i / n
             p.append((wide * s * puff * math.cos(ang), wide * s * puff * math.sin(ang), z))
     p.append((0, 0, top))
@@ -125,33 +129,46 @@ def cloth(goose=False):
             soft.add((last + i, crown))
         soft |= {(last + i, last + j), (k0 + last + i, k0 + crown), (k0 + last + i, k0 + last + j)}
     m.part(p, f, col, soft)
-    m.lathe([(0, top - .03), (.22, top - .06), (.16, top + .10), (0, top + .14)], 8, BRASS_LIGHT)
+    m.lathe([(0, top - .03), (.15, top - .05), (.11, top + .07), (0, top + .10)], 8, BRASS_LIGHT)
     for q in range(8):                                 # eight ropes to the four corners
         ang = math.tau * (q * 3) / n
         x, y = wide * .93 * math.cos(ang), wide * .93 * math.sin(ang)
-        cx, cy = math.copysign(.80, math.cos(ang + .01)), math.copysign(.80, math.sin(ang + .01))
-        m.tube([(x * .985, y * .985, foot + .06), (cx, cy, .95)], .032, 4, ROPE)
+        cx, cy = math.copysign(.80 * SMALL, math.cos(ang + .01)), math.copysign(.80 * SMALL, math.sin(ang + .01))
+        m.tube([(x * .985, y * .985, foot + .06), (cx, cy, .95 * SMALL)], .026, 4, ROPE)
     if goose:                                          # the torn strip trails beside it
-        m.plate([(0, 0), (.42, .05), (.50, -.9), (.30, -1.35), (.22, -1.0), (.06, -1.25)], .05, a, Matrix.Translation((.62, -2.36, foot + .75)) @ Matrix.Rotation(math.radians(98), 4, "X"))
+        m.plate([(0, 0), (.28, .03), (.33, -.6), (.20, -.9), (.15, -.67), (.04, -.83)], .035, a, Matrix.Translation((.41, -1.575, foot + .51)) @ Matrix.Rotation(math.radians(98), 4, "X"))
+    return m
+
+
+def smaller(m):
+    m.parts = [([q * SMALL for q in part[0]], *part[1:]) for part in m.parts]
     return m
 
 
 def folded(goose=False):
-    """Once caught: the cloth lies in a roll across the crate."""
+    """Once caught: the cloth lies in a roll across the crate, or tied to its side where a goose needs the room."""
     m = Model()
     a = MUSTARD if goose else PLUM
-    y, z = (.62, 1.14) if goose else (.42, 1.50)
+    y, z = (1.30, .62) if goose else (.42, 1.50)
     m.lathe([(0, -1.12), (.17, -1.08), (.25, -.86), (.25, .86), (.17, 1.08), (0, 1.12)], 10, [other(a, 8), a, a, a, other(a, 8)], turned("X", (0, y, z)))
     for x in (-.55, .0, .55):
         m.lathe([(.23, -.05), (.285, -.05), (.285, .05), (.23, .05)], 10, LINEN if x == 0 else ROPE, turned("X", (x, y, z)), ring=True)
+        if goose and x:                                # its two cords go over the rim
+            m.tube([(x, y - .02, z + .26), (x, 1.05, z + .36), (x, .86, .90), (x, .80, .60)], .035, 5, ROPE)
     return m
 
 
-def write(name, goose, animal=None):
+def write(name, goose):
     start()
-    crate(goose).object("crate")
-    cloth(goose).object("cloth")
-    folded(goose).object("cloth_folded")
+    things = {"crate": smaller(crate(goose)), "cloth": cloth(goose), "cloth_folded": smaller(folded(goose))}
+    if goose:
+        things["goose"] = bird.body()
+        for called in ("calm", "angry", "wings"):
+            things["pose_" + called] = bird.pose(called)
+        for called in list(things)[3:]:
+            things[called].parts = [([q + STRAW for q in part[0]], *part[1:]) for part in things[called].parts]
+    for called, m in things.items():
+        m.object(called)
     export(name + ".glb")
 
 

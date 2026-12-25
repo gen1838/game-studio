@@ -299,8 +299,11 @@ class Model:
 
     # ---- joining
 
-    def object(self, name, origin=(0, 0, 0), material="paint"):
+    def object(self, name, origin=(0, 0, 0), material="paint", pictures=None):
+        """pictures: {"wall": (file, uv, cuts)}. uv(point, normal, colour, middle of the face) gives a corner's place in the picture. Faces are cut level at
+        the heights `cuts`, where the picture starts again. What follows the six digits of a colour is for uv to read."""
         origin = Vector(origin)
+        pictures = pictures or {}
         points, faces, colours, soft, quiet = [], [], [], set(), set()
         for p, f, c, s, q in self.parts:
             k = len(points)
@@ -319,23 +322,38 @@ class Model:
         paint = work.faces.layers.int.new("paint")
         for f in work.faces:
             f[paint] = f.index
+        hush = work.verts.layers.float.new("hush")          # a cut gives its new corners what lies between the old ones
+        work.verts.ensure_lookup_table()
+        for i in quiet:
+            work.verts[i][hush] = 1.0
+        if pictures:
+            kept = work.edges.layers.int.new("kept")
+            for e in work.edges:
+                e[kept] = 1 if tuple(sorted((e.verts[0].index, e.verts[1].index))) in soft else 2
+            for own, (_, _, cuts) in pictures.items():
+                for z in cuts:
+                    mine = [f for f in work.faces if colours[f[paint]].startswith(own + ":") and min(v.co.z for v in f.verts) < z - 1e-4 and max(v.co.z for v in f.verts) > z + 1e-4]
+                    # The neighbours of a cut edge get its new points too, so nothing opens.
+                    bmesh.ops.bisect_plane(work, geom=list({x for f in mine for x in (f, *f.edges, *f.verts)}), plane_co=(0, 0, z), plane_no=(0, 0, 1), dist=1e-5)
+            work.normal_update()
         bmesh.ops.triangulate(work, faces=[f for f in work.faces if len(f.verts) > 3], quad_method="BEAUTY", ngon_method="BEAUTY")
         work.verts.index_update()
         for e in work.edges:
             pair = tuple(sorted((e.verts[0].index, e.verts[1].index)))
             flat = len(e.link_faces) == 2 and e.link_faces[0].normal.dot(e.link_faces[1].normal) > 0.9999
-            e.smooth = pair in soft or pair not in old or flat
+            e.smooth = (e[kept] != 2 or flat) if pictures else (pair in soft or pair not in old or flat)
         which = [f[paint] for f in work.faces]
+        quiet = {v.index for v in work.verts if v[hush] > .99}
         work.to_mesh(mesh)
         work.free()
-        paints = mesh.attributes.get("paint")
-        if paints is not None:
-            mesh.attributes.remove(paints)
+        for spare in ("paint", "kept", "hush"):
+            if mesh.attributes.get(spare) is not None:
+                mesh.attributes.remove(mesh.attributes[spare])
         mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
         shade = mesh.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
         values, others = [], []
         for f, source in zip(mesh.polygons, which):
-            own, _, hexed = colours[source].rpartition(":")
+            own, _, hexed = colours[source].rpartition(":")         # hexed: #rrggbb, and perhaps more
             if own and own not in others:
                 others.append(own)
             f.material_index = others.index(own) + 1 if own else 0
@@ -343,6 +361,13 @@ class Model:
             for v in f.vertices:
                 values += [*rgb, 0.0 if v in quiet else 1.0]
         shade.data.foreach_set("color_srgb", values)
+        if pictures:
+            lay = mesh.uv_layers.new(name="UVMap").data
+            for f, source in zip(mesh.polygons, which):
+                own = colours[source].rpartition(":")[0]
+                if own in pictures:
+                    for i in f.loop_indices:
+                        lay[i].uv = pictures[own][1](mesh.vertices[mesh.loops[i].vertex_index].co + origin, f.normal, colours[source], f.center + origin)
         mesh.color_attributes.active_color = shade
         mesh.color_attributes.render_color_index = 0
         for called in [material] + others:
@@ -353,6 +378,10 @@ class Model:
             node.inputs["Base Color"].default_value = (1, 1, 1, 1)
             node.inputs["Roughness"].default_value = 1.0
             node.inputs["Metallic"].default_value = 0.0
+            if called in pictures and not any(n.type == "TEX_IMAGE" for n in paint.node_tree.nodes):
+                image = paint.node_tree.nodes.new("ShaderNodeTexImage")
+                image.image = bpy.data.images.load(os.path.abspath(pictures[called][0]))
+                paint.node_tree.links.new(image.outputs["Color"], node.inputs["Base Color"])
             mesh.materials.append(paint)
         mesh.update()
         made = bpy.data.objects.new(name, mesh)
@@ -392,5 +421,5 @@ def export(name):
     folder = os.environ.get("PROPS_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     path = os.path.abspath(os.path.join(folder, name))
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=True, export_animations=False,
-                              export_vertex_color="ACTIVE", export_normals=True, export_texcoords=False, export_extras=False)
+                              export_vertex_color="ACTIVE", export_normals=True, export_texcoords=any(m.uv_layers for m in bpy.data.meshes), export_extras=False)
     print("WROTE", path)

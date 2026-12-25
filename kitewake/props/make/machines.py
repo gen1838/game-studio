@@ -56,12 +56,143 @@ def quoins(m, x, y, z0, z1, r, big=1.0, stones=(BARE, "#c2b9a7", "#d5cdb9"), mid
         k += 1
 
 
-def save(name, near, far=None):
+def save(name, near, far=None, pictures=None):
     start()
-    near.object(name)
+    near.object(name, pictures=pictures)
     if far:
-        far.object("far_" + name)
+        far.object("far_" + name, pictures=pictures)
     export(name + ".glb")
+
+
+# ---- walls that carry the pictures of the island's houses, so that a machine house and its neighbours are one family
+# The pictures belong to the house builder: project/environment/kitewake/<island>-house/. What stands in them is written in pictures.py there.
+
+HOUSES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../project/environment/kitewake")
+CLAY, CLAY_2, CLAY_3 = "#c57a55", "#b86d4b", "#d28c64"   # fired, as Shrug's pots
+
+
+def fold(z, lo, hi):
+    """Up to hi as it is, then down to lo and up again: a picture goes on without a seam, and its foot comes only once."""
+    if z <= hi:
+        return z
+    k = (z - hi) % (2 * (hi - lo))
+    return hi - k if k < hi - lo else 2 * lo - hi + k
+
+
+def along(p, n):
+    return p.y if abs(n.x) > abs(n.y) else p.x
+
+
+PATCH = {}                                             # worn places: origin, along, up, name in worn.py, how many times as large
+
+
+FLOOR_2, GABLE_AT = 5.12, 11.01                        # brick courses hide where the picture starts afresh
+
+
+def plaster(p, n, c, mid):
+    u = along(p, n)
+    if mid.z < 0:
+        return u / 5.5 + .37, .01
+    if mid.z < FLOOR_2:
+        return u / 5.5 + .37, p.z / 5.5
+    if mid.z < GABLE_AT:
+        return u / 7 + .71, (.8 + (p.z - FLOOR_2) / 1.41) / 5
+    return u / 5 + .12, (.9 + p.z - GABLE_AT) / 5
+
+
+def worn_uv(p, n, c, mid):
+    o, a, up, name, k = PATCH[c.split("@")[1]]
+    return worn_places().field(name, (p - o).dot(a) / k, (p - o).dot(up) / k)
+
+
+def worn_places():
+    if "worn" not in sys.modules:
+        sys.path.insert(0, os.path.join(HOUSES, "shrug-house"))
+    import worn
+    return worn
+
+
+def worn_corner(m, at, side, front, k):
+    """Bare stone round a corner, painted: two flat skins a hair before the wall, without ink. side, front: which way each wall looks."""
+    for name, way, out, keep in (("corner_gable", Vector((side, 0, 0)), Vector((0, front, 0)), -1), ("corner_long", Vector((0, -front, 0)), Vector((side, 0, 0)), 1)):
+        key = "%d" % len(PATCH)
+        PATCH[key] = (Vector(at), way, Vector((0, 0, 1)), name, k)
+        line = [(min(a * k, .006) if keep < 0 else max(a * k, -.004), b * k) for a, b in worn_places().WORN[name][2]]
+        line = [q for i, q in enumerate(line) if q != line[i - 1]]
+        n = len(line)
+        pts = [Vector(at) + way * a + Vector((0, 0, b)) + out * d for d in (.006, -.02 - .004 * keep) for a, b in line]
+        flat = tessellate_polygon([[Vector((a, b, 0)) for a, b in line]])
+        f = [tuple(q) for q in flat] + [tuple(n + i for i in q)[::-1] for q in flat] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)]
+        # One way round for all of them.
+        area = sum(line[q[0]][0] * (line[q[1]][1] - line[q[2]][1]) + line[q[1]][0] * (line[q[2]][1] - line[q[0]][1]) + line[q[2]][0] * (line[q[0]][1] - line[q[1]][1]) for q in flat)
+        ring = sum(line[i - 1][0] * line[i][1] - line[i][0] * line[i - 1][1] for i in range(n))
+        if area * ring < 0:
+            f[:len(flat)], f[len(flat):2 * len(flat)] = [q[::-1] for q in f[:len(flat)]], [q[::-1] for q in f[len(flat):2 * len(flat)]]
+        m.part(pts, f, "worn:#ffffff@" + key, [(a, b) for q in flat for a, b in zip(q, (*q[1:], q[0]))], quiet=range(2 * n))
+
+
+SHRUG_WALLS = lambda: {"wall": (os.path.join(HOUSES, "shrug-house/plaster.png"), plaster, (0, FLOOR_2, GABLE_AT)), "worn": (os.path.join(HOUSES, "harbour-house/worn.png"), worn_uv, ())}
+
+# Sunday's rubble, half as large again as on the houses: the clock is the island's great work.
+STONE_K, STONE_P, STONE_H, STONE_STRIP, STONE_W = 1.5, 3.3, 3.9, (3.96, 4.52), .46
+
+
+def rubble(p, n, c, mid):
+    z, middle = p.z / STONE_K, mid.z / STONE_K
+    if "@" in c:                                       # a strip of large stones beside the corner x, y
+        x, y = (float(q) for q in c.split("@")[1].split(","))
+        side = abs(n.x) > abs(n.y)
+        away = abs(p.y - y) if side else abs(p.x - x)
+        return fold(z, .6, 4.9) / 5, (STONE_STRIP[side] + min(away / STONE_K, STONE_W - .01)) / 5
+    k = max(0, math.ceil((middle - STONE_H) / STONE_P)) if middle > 0 else math.floor(middle / STONE_P)
+    return along(p, n) / STONE_K / 5 + .13, (z - STONE_P * k) / 5
+
+
+SUNDAY_WALLS = lambda: {"wall": (os.path.join(HOUSES, "sunday-house/stone.png"), rubble, sorted(
+    [STONE_K * STONE_P * k for k in (-2, -1, 0)] + [STONE_K * (STONE_H + STONE_P * k) for k in range(6)] + [STONE_K * (4.9 + 4.3 * k) for k in range(4)]))}
+
+
+def corner_stones(m, x, y, z0, z1, middle):
+    """Painted, not modelled: a skin round the corner, a hair before the wall. middle: a point inside the wall."""
+    w, sx, sy = STONE_W * STONE_K, (1 if x > middle[0] else -1), (1 if y > middle[1] else -1)
+    a, b, c, d = x + sx * .012, x - sx * w, y + sy * .012, y - sy * w
+    m.box((min(a, b), min(c, d), z0), (max(a, b), max(c, d), z1), "wall:#ffffff@%.3f,%.3f" % (x, y), quiet=True)
+
+
+def tiles_round(m, ridge, eave, y0, y1, rows, pitch, tones, dice):
+    """Half-round tiles in columns down one side of a roof, each lying on the next. ridge, eave: (x, z)."""
+    a, b = Vector((ridge[0], 0, ridge[1])), Vector((eave[0], 0, eave[1]))
+    down, long = (b - a).normalized(), (b - a).length
+    up = Vector((down.z, 0, -down.x)) * (1 if down.x < 0 else -1)
+    up = up if up.z > 0 else -up
+    cols = round((y1 - y0) / pitch)
+    pitch, step = (y1 - y0) / cols, long / rows
+    arch5 = ((-1, 0), (-.72, .72), (0, 1), (.72, .72), (1, 0))
+    for i in range(cols):
+        for k in range(rows):
+            y = y0 + pitch * (i + .5) + dice.uniform(-.012, .012)
+            pts = []
+            for d, w, h, lift in ((step * k, .40, .105, .0), (step * (k + 1) + .07, .47, .15, .055)):
+                pts += [a + down * d + up * (lift + q * h) + Vector((0, y + s * w * pitch, 0)) for s, q in arch5]
+            f = [(j, j + 1, j + 6, j + 5) for j in range(4)] + [(0, 5, 9, 4), (0, 4, 3, 2, 1), (5, 6, 7, 8, 9)]
+            m.part(pts, f, tones[dice.choice((0, 0, 1, 1, 2, 3))], [(j, j + 5) for j in (1, 2, 3)])
+
+
+def slates(m, ridge, eave, y0, y1, rows, cols, tones, dice, thick=.10):
+    """Real slates, one closed wedge each, half a slate shifted in every other row."""
+    a, b = Vector((ridge[0], 0, ridge[1])), Vector((eave[0], 0, eave[1]))
+    down, long = (b - a).normalized(), (b - a).length
+    up = Vector((-down.z, 0, down.x))
+    up = up if up.z > 0 else -up
+    wide, step = (y1 - y0) / cols, long / rows
+    for k in range(rows):
+        edges = [y0 + wide * i for i in range(cols + 1)] if k % 2 else [y0] + [y0 + wide * (i + .5) for i in range(cols)] + [y1]
+        for l, h in zip(edges, edges[1:]):
+            q, w = dice.uniform(-.05, .05), dice.uniform(-.05, .05)
+            top, low = a + down * (step * k), a + down * (step * (k + 1) + .16)
+            pts = [top + Vector((0, l + .006, 0)), top + Vector((0, h - .006, 0)), low + down * q + up * thick + Vector((0, l + .006, 0)), low + down * w + up * thick + Vector((0, h - .006, 0)),
+                   low + down * (q - .02) + up * .02 + Vector((0, l + .006, 0)), low + down * (w - .02) + up * .02 + Vector((0, h - .006, 0))]
+            m.part(pts, [(0, 1, 3, 2), (0, 4, 5, 1), (2, 3, 5, 4), (0, 2, 4), (1, 5, 3)], tones[dice.choice((0, 0, 0, 1, 1, 2, 2, 3, 4))])
 
 
 # ---- the clock of Sunday: a gate
@@ -69,7 +200,9 @@ def save(name, near, far=None):
 SPRING, HALF = 7.2, 3.4                                # the opening: 6.8 m wide, 10.6 m high in the middle
 DEEP = 2.5
 FACE = 17.8
-SLATE, SLATE_2 = "#8d8790", "#9b949c"
+SLATE, SLATE_2 = "#94938c", "#a5a297"                  # cut stone, as the sills and steps of the dyers' house
+S_OAK = ("#82735f", "#72644f")                        # their oak
+SLATES = ("roof:#ffffff", "roof:#e9ebec", "roof:#f6f4ec", "roof:#dcdfe1", "roof:#d0dae6")
 
 
 def arch(half, spring, n):
@@ -91,7 +224,8 @@ def clock():
             m.box((min(s * (HALF - .10), s * 4.75), y0, SPRING - .50), (max(s * (HALF - .10), s * 4.75), y1, SPRING - .03), SLATE_2)
     for x in (-7, 7):
         for y in (-DEEP, DEEP):
-            quoins(m, x, y, .1, 24.6, r, 1.25, ("#b9b2b7", "#aca5ab", "#c4bdc0"))
+            corner_stones(m, x, y, .56, 24.75, (0, 0))
+            corner_stones(m, math.copysign(HALF, x), y, .56, SPRING - .51, (math.copysign(5, x), 0))
         s = 1 if x > 0 else -1
         m.box((min(s * 3.25, s * 7.25), -DEEP - .25, -8), (max(s * 3.25, s * 7.25), DEEP + .25, .55), SLATE)
     # The face. Its brass is polished: the only bright metal on a left island.
@@ -106,20 +240,17 @@ def clock():
         at = Vector((0, front - .24, FACE))
         m.beam(at + o * (4.95 - long), at + o * 4.95, wide, .10, "#3b3833", (0, 1, 0))
     disc(m, .55, front - .42, front, BRASS_LIGHT, 14, (0, 0, FACE))
-    # Slates: four courses to a side, each over the one below. At the back they reach out over the works.
+    # Real slates on boards. At the back they reach out over the works.
     for s in (-1, 1):
-        for k in range(4):
-            a, b = Vector((s * 7.75, 0, 24.88)), Vector((s * .01, 0, 27.95))
-            p, q = a.lerp(b, k / 4), a.lerp(b, (k + 1) / 4 + (.05 if k < 3 else 0))
-            up = Vector((s * .37, 0, .93))
-            y0, y1 = -3.35, 5.35
-            lift = up * .10
-            pts = [Vector((v.x, y, v.z)) + w for v, w in ((p, lift), (q, up * 0), (q, -up * .30), (p, lift - up * .30)) for y in (y0, y1)]
-            m.part(pts, [(0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6), (6, 7, 1, 0), (0, 2, 4, 6), (1, 7, 5, 3)], (ROOF, "roof:#ece6ee")[k % 2])
+        a, b = Vector((s * 7.52, 0, 24.96)), Vector((s * .01, 0, 27.95))
+        up = Vector((s * .37, 0, .93))
+        pts = [Vector((v.x, y, v.z)) + w for v, w in ((a, up * -.01), (b, up * -.01), (b, -up * .24), (a, -up * .24)) for y in (-3.25, 5.25)]
+        m.part(pts, [(0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6), (6, 7, 1, 0), (0, 2, 4, 6), (1, 7, 5, 3)], S_OAK[1])
+        slates(m, (s * .06, 27.96), (s * 7.58, 24.95), -3.35, 5.35, 7, 7, SLATES, r)
     m.beam((0, -3.5, 28.0), (0, 5.5, 28.0), .62, .42, SLATE)
     for x in (-6.6, 6.6):                              # brackets under the long eave
-        m.beam((x, DEEP, 21.7), (x, 4.9, 24.7), .34, .36, WOODS[1])
-        m.beam((x, DEEP, 24.75), (x, 5.1, 24.75), .34, .34, WOODS[0])
+        m.beam((x, DEEP, 21.7), (x, 4.9, 24.7), .34, .36, S_OAK[1])
+        m.beam((x, DEEP, 24.75), (x, 5.1, 24.75), .34, .34, S_OAK[0])
     works(m)
     return m
 
@@ -296,7 +427,7 @@ def clock_boxes():
 
 def make_clock():
     BOXES["clock"] = clock_boxes()
-    save("clock", clock(), far_clock())
+    save("clock", clock(), far_clock(), SUNDAY_WALLS())
     save("clock_hand", sweep_hand(), sweep_hand(True))
     save("clock_hand_minute", hand(4.7, .30, 1.2, 0, .10, "#3b3833"), far_hand(4.7, .30, 1.2, 0, "#3b3833"))
     save("clock_hand_hour", hand(3.2, .42, .9, 0, .10, "#3b3833"), far_hand(3.2, .42, .9, 0, "#3b3833"))
@@ -545,15 +676,20 @@ def hoist_head_wheel():
     return m
 
 
+CABLE = 58.3                                           # measured on the finished island, sky/baked/doorstep.res
+
+
 def hoist_car():
     """Hangs from its origin, on one cable. For boxes only. One corner is new wood: Tam flew into it."""
     m, r = Model(), random.Random(8)
-    # One wheel, right over the load: it sits on the cable at any slope, and the car hangs upright.
-    m.lathe([(0, -.15), (.62, -.15), (.62, -.10), (.46, 0), (.62, .10), (.62, .15), (0, .15)], 18, BRASS_LIGHT, turned("X", (0, 0, .46 + .15)))
-    m.rod((-.34, 0, .61), (.34, 0, .61), .10, 8, IRON)
+    # One wheel, right over the load, so the car hangs upright. Doorstep's cable climbs at CABLE degrees and is .3 thick:
+    # the axle stands so high that the groove rests on it.
+    axle = (.46 + .16) / math.cos(math.radians(CABLE))
+    m.lathe([(0, -.24), (.62, -.24), (.62, -.20), (.46, -.17), (.46, .17), (.62, .20), (.62, .24), (0, .24)], 18, BRASS_LIGHT, turned("X", (0, 0, axle)))
+    m.rod((-.42, 0, axle), (.42, 0, axle), .10, 8, IRON)
     for s in (-1, 1):
-        m.box((s * .28 - .05, -.14, -.72), (s * .28 + .05, .14, .82), IRON)
-    m.box((-.40, -.18, -.90), (.40, .18, -.70), IRON)
+        m.box((s * .33 - .05, -.14, -.72), (s * .33 + .05, .14, axle + .21), IRON)
+    m.box((-.44, -.18, -.90), (.44, .18, -.70), IRON)
     m.beam((0, 0, -.88), (0, 0, -2.0), .16, .16, IRON, (0, 1, 0))
     m.beam((-1.5, 0, -2.0), (1.5, 0, -2.0), .24, .22, WOODS[1])
     for s in (-1, 1):
@@ -652,41 +788,67 @@ def belt_house():
     y = -BACK                                          # the belt's plane in the file
     x0, x1, half, top = -19.5, -12.5, 3.5, 11.0
     slot0, slot1 = y - .55, y + .55
-    m.box((x0, y - half, -8), (x1, y + half, 5.7), WALL)
-    m.box((x0, y - half, 5.72), (x1, slot0, top), WALL)
-    m.box((x0, slot1, 5.72), (x1, y + half, top), WALL)
-    m.box((x0, slot0 - .02, 5.72), (-15.7, slot1 + .02, top - .02), WALL_2)
+    m.box((x0, y - half, -8), (x1, y + half, 5.11), WALL)
+    m.box((x0, y - half, 5.13), (x1, slot0, top), WALL)
+    m.box((x0, slot1, 5.13), (x1, y + half, top), WALL)
+    m.box((x0, slot0 - .02, 5.13), (-15.7, slot1 + .02, top - .02), WALL_2)
     # The gables, over the slot too.
     m.plate([(x0, top + .02), (x1, top + .02), (x1, 11.34), ((x0 + x1) / 2, 14.78), (x0, 11.34)], 2 * half - .1, WALL, Matrix.Translation((0, y + half - .05, 0)) @ FLAT)
-    m.box((x1 - .3, slot0 - .5, 5.35), (x1 + .16, slot1 + .5, 5.80), WOODS[0])
+    m.box((x1 - .3, slot0 - .5, 5.24), (x1 + .16, slot1 + .5, 5.80), WOODS[0])
     m.box((x1 - .3, slot0 - .5, top - .45), (x1 + .12, slot1 + .5, top - .05), WOODS[0])
-    for x in (x0, x1):
-        for yy in (y - half, y + half):
-            quoins(m, x, yy, .1, top - 1.05, r, 1.0, ("#c98f6b", "#bd8362", "#d39b78"), ((x0 + x1) / 2, y))
-    m.box((x0 - .14, y - half - .14, -8), (x1 + .14, y + half + .14, .4), "#b98467")
-    # Tiles: Shrug's own, in thick courses.
-    mid = (x0 + x1) / 2
+    f, mid = y - half, (x0 + x1) / 2
+    # Two courses of brick, one at the upper floor all round, one under each gable.
+    for a, b in ((x0 - .07, x0 + .1), (x1 - .1, x1 + .07)):
+        m.box((a, f + .102, 5.024), (b, y + half - .102, 5.226), "#cf8f69")
+    for a, b in ((f - .07, f + .1), (y + half - .1, y + half + .07)):
+        m.box((x0 - .07, a, 5.02), (x1 + .07, b, 5.23), "#cf8f69")
+        m.box((x0 - .07, a, 10.92), (x1 + .07, b, 11.12), "#cf8f69")
+    worn_corner(m, (x1, f, 0), 1, -1, 1.7)
+    worn_corner(m, (x0, f, 6.5), -1, -1, 1.9)
+    worn_corner(m, (x1, y + half, 7.0), 1, 1, 1.6)
+    # Boards, and on them the potter's round tiles. Purlins and verge boards carry them past the gables.
     for s in (-1, 1):
-        for k in range(5):
-            a, b = Vector((mid + s * 4.45, 0, 10.55)), Vector((mid + s * .02, 0, 14.9))
-            p, q = a.lerp(b, k / 5), a.lerp(b, (k + 1) / 5 + (.04 if k < 4 else 0))
-            up = Vector((s * .70, 0, .714))
-            pts = [Vector((v.x, yy, v.z)) + w for v, w in ((p, up * .13), (q, up * .01), (q, -up * .24), (p, -up * .12)) for yy in (y - half - .7, y + half + .7)]
-            m.part(pts, [(0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6), (6, 7, 1, 0), (0, 2, 4, 6), (1, 7, 5, 3)], ("roof:#ffffff", "roof:#f0e2da")[k % 2])
-    m.beam((mid, y - half - .85, 14.98), (mid, y + half + .85, 14.98), .5, .34, "roof:#e6d4ca")
-    # Door and windows look to the front.
-    f = y - half
-    m.box((-17.3, f - .10, 0), (-14.7, f + .1, 3.0), "#c98f6b")
-    m.box((-17.0, f - .17, .05), (-15.0, f - .02, 2.7), "trim:#ffffff")
-    m.box((-17.6, f - .22, 2.72), (-14.4, f + .1, 3.08), WOODS[1])
-    for x, z in ((-17.0, 3.95), (-14.9, 3.95), (-17.3, 7.7)):
-        m.box((x - .42, f - .06, z), (x + .42, f + .1, z + 1.2), "#51606b")
-        m.beam((x, f - .09, z), (x, f - .09, z + 1.2), .09, .06, WOODS[1], (0, 1, 0))
-        m.box((x - .62, f - .18, z - .2), (x + .62, f + .1, z), "#c98f6b")
-        m.box((x - .62, f - .14, z + 1.2), (x + .62, f + .1, z + 1.42), WOODS[1])
-    # Twelve drums stand on this shelf. Their steam goes along the wall into the round engine case; its shaft is the pulley's.
+        a, b = Vector((mid + s * 4.40, 0, 10.58)), Vector((mid + s * .01, 0, 14.88))
+        up = Vector((s * .70, 0, .714))
+        pts = [Vector((v.x, yy, v.z)) + w for v, w in ((a, up * 0), (b, up * 0), (b, -up * .16), (a, -up * .16)) for yy in (f - .66, y + half + .66)]
+        m.part(pts, [(0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6), (6, 7, 1, 0), (0, 2, 4, 6), (1, 7, 5, 3)], WOODS[1])
+        tiles_round(m, (mid + s * .03, 14.90), (mid + s * 4.42, 10.60), f - .68, y + half + .68, 6, .47, ("roof:#ffffff", "roof:#f7ece6", "roof:#fff6ea", "roof:#eedcd4"), r)
+        for yy in (f - .74, y + half + .69):
+            low, high = Vector((mid + s * 4.42, yy + .025, 10.50)), Vector((mid + s * .02, yy + .025, 14.80))
+            m.beam(low, high, .05, .30, WOODS[0], up)
+        for q in (.12, .52, .90):
+            v = b.lerp(a, q) - up * .30
+            for y2, y3 in ((f - .60, f + .10), (y + half - .10, y + half + .60)):
+                m.beam((v.x, y2, v.z), (v.x, y3, v.z), .24, .24, WOODS[2], up)
+    for k in range(8):                                 # ridge tiles, one over the next
+        q = (2 * half + 1.44) / 8
+        yy = f - .72 + k * q
+        pts = [Vector((mid + w * c, yy + d, 14.90 + h * e)) for d, w, h in ((0, .27, .27), (q + .06, .24, .23)) for c, e in ((-1, 0), (-.7, .72), (0, 1), (.7, .72), (1, 0))]
+        m.part(pts, [(j, j + 1, j + 6, j + 5) for j in range(4)] + [(0, 5, 9, 4), (0, 4, 3, 2, 1), (5, 6, 7, 8, 9)], ("roof:#ffffff", "roof:#eedcd4")[k % 2], [(j, j + 5) for j in (1, 2, 3)])
+    # An arched door with its ring of stones, and windows, as on the potter's house.
+    dx, dr, dz = -16.0, .92, 1.85
+    m.plate([(dx - dr, -.1), (dx + dr, -.1)] + [(dx + a, dz + b) for a, b in arch(dr, 0, 8)], .12, "#5b4336", Matrix.Translation((0, f + .10, 0)) @ FLAT)
+    for i in range(5):
+        a, b = dx - dr + .05 + (2 * dr - .1) * i / 5, dx - dr + .05 + (2 * dr - .1) * (i + 1) / 5
+        z2 = lambda v: dz + math.sqrt(max(0, (dr - .05) ** 2 - (v - dx) ** 2))
+        m.plate([(a + .006, -.05), (b - .006, -.05), (b - .006, z2(b - .006)), (a + .006, z2(a + .006))], .06, WOODS[i % 3], Matrix.Translation((0, f - .015, 0)) @ FLAT)
+    for z in (.45, 1.70):
+        m.box((dx - .80, f - .11, z), (dx + .35, f - .078, z + .11), IRON)
+    for i in range(9):
+        a, b = math.pi * i / 9 + .01, math.pi * (i + 1) / 9 - .01
+        m.plate([(dx + q * math.cos(v), dz + q * math.sin(v)) for q, v in ((dr + .005, a), (dr + .40, a), (dr + .40, b), (dr + .005, b))], .20, ("#d99a72", "#cf8f69")[i % 2], Matrix.Translation((0, f + .10, 0)) @ FLAT)
+    m.box((dx - 1.25, f - .75, -.6), (dx + 1.25, f + .1, .07), "#a59a8e")
+    for x, z in ((-18.1, 3.22), (-13.9, 3.22), (-17.3, 7.9)):
+        m.box((x - .458, f - .05, z), (x + .458, f + .1, z + 1.25), "#4d5155")
+        m.beam((x, f - .07, z + .01), (x, f - .07, z + 1.24), .08, .06, WOODS[1], (0, 1, 0))
+        m.beam((x - .45, f - .07, z + .66), (x + .45, f - .07, z + .66), .055, .08, WOODS[1])
+        for s in (-1, 1):
+            m.box((x + s * .51 - .05, f - .10, z), (x + s * .51 + .05, f + .1, z + 1.25), WOODS[0])
+        m.box((x - .68, f - .20, z - .18), (x + .68, f + .1, z - .005), "#cdb698")
+        m.box((x - .74, f - .14, z + 1.255), (x + .74, f + .1, z + 1.50), WOODS[2])
+    # Twelve vessels of clay tiles (drum_clay) stand on this shelf. Their steam goes along the wall into the round engine case; its shaft is the pulley's.
     sx0, sx1, sy0, sy1, shelf = -27.6, -21.4, y - 2.1, y + 2.1, 3.1
-    m.box((sx0 - .15, sy0 - .15, -8), (sx1 + .15, sy1 + .15, .0), "#b98467")
+    m.box((sx0 - .15, sy0 - .15, -8), (sx1 + .15, sy1 + .15, .0), "#a87452")
     for x in (sx0 + .16, (sx0 + sx1) / 2, sx1 - .16):
         for yy in (sy0 + .16, sy1 - .16):
             m.beam((x, yy, 0), (x, yy, shelf - .40), .30, .30, WOODS[1], (1, 0, 0))
@@ -695,24 +857,34 @@ def belt_house():
     for k in range(6):
         a = sx0 + (sx1 - sx0) * k / 6
         m.box((a + .012, sy0 - .08, shelf - .128), (a + (sx1 - sx0) / 6 - .012, sy1 + .08, shelf - .005), WOODS[k % 3])
-    pipe = "#af7e5d"
+    pipe = CLAY_2                                      # fired clay, in lengths, with a collar at each joint
     for x in (-26.5, -24.5, -22.5):
         for yy in (y - 1, y + 1):
             m.rod((x, yy, 2.12), (x, yy, shelf - .13), .11, 5, pipe)
             m.tube([(x, yy, shelf + 2.1), (x, yy, 5.85), (x, y, 5.85)], .11, 5, pipe, .25, 2)
     ex, ez, wall = TOWER_AT.x, TOWER_AT.y, y - half
     m.tube([(-26.7, y, 5.85), (-20.4, y, 5.85), (-20.4, wall - .55, 5.85), (ex - 1.9, wall - .55, 5.85), (ex - 1.9, wall - .55, ez), (ex - .9, wall - .55, ez)], .20, 8, pipe, .5, 3)
-    for x in (-18.9, -16.4):
-        m.box((x - .09, wall - .55, 5.60), (x + .09, wall, 5.74), IRON)
-    m.lathe([(0, .16), (.95, .16), (1.08, .30), (1.08, .92), (.95, 1.06), (0, 1.06)], 16, ["#a27253", "#af7e5d", "#af7e5d", "#bd8b68", "#a27253"], turned((0, -1, 0), (ex, wall, ez)))
-    m.lathe([(0, 1.04), (.30, 1.04), (.30, 1.24), (0, 1.24)], 10, BRASS_LIGHT, turned((0, -1, 0), (ex, wall, ez)))
+    for x in (-25.5, -23.5, -21.7):
+        m.rod((x - .10, y, 5.85), (x + .10, y, 5.85), .27, 8, CLAY_3)
+    for x in (-19.2, -17.4, -15.8):
+        m.rod((x - .10, wall - .55, 5.85), (x + .10, wall - .55, 5.85), .27, 8, CLAY_3)
+    m.rod((ex - 1.9, wall - .55, 6.75), (ex - 1.9, wall - .55, 6.95), .27, 8, CLAY_3)
+    for x in (-18.6, -16.6):
+        m.box((x - .09, wall - .55, 5.56), (x + .09, wall + .05, 5.70), IRON)
+    # The engine case: a drum of timber, as a barrel is made, with two thin hoops and a cap of brass.
+    case = turned((0, -1, 0), (ex, wall, ez))
+    m.lathe([(0, .16), (1.0, .16), (1.08, .60), (1.0, 1.04), (.93, 1.04), (.93, .99), (0, .99)], 16, [WOODS[1], WOODS[0], WOODS[2], WOODS[1], WOODS[1], WOODS[0]], case)
+    for z in (.30, .82):
+        m.lathe([(1.0, z), (1.075, z), (1.075, z + .09), (1.0, z + .09)], 16, BRASS_LIGHT, case, ring=True)
+    m.boards(.90, .04, WOODS, case @ Matrix.Translation((0, 0, .995)))
+    m.lathe([(0, 1.03), (.30, 1.03), (.30, 1.20), (0, 1.20)], 10, BRASS_LIGHT, case)
     m.box((ex - .9, wall - 1.05, ez - 1.36), (ex + .7, wall, ez - 1.10), WOODS[0])
     for x in (ex - .7, ex + .5):
         m.beam((x, wall, ez - 2.5), (x, wall - .95, ez - 1.3), .20, .20, WOODS[1], (1, 0, 0))
     m.rod((ex, wall, ez), (ex, slot1 + .6, ez), .14, 8, IRON)
     # Used steam leaves over the roof.
     m.rod((-18.3, y + 1.8, 11.2), (-18.3, y + 1.8, 15.2), .28, 8, pipe)
-    m.lathe([(0, 15.1), (.40, 15.1), (.40, 15.36), (.26, 15.36), (.26, 15.22), (0, 15.22)], 8, BRASS_LIGHT, Matrix.Translation((-18.3, y + 1.8, 0)))
+    m.lathe([(0, 15.1), (.40, 15.1), (.40, 15.36), (.26, 15.36), (.26, 15.22), (0, 15.22)], 8, CLAY_3, Matrix.Translation((-18.3, y + 1.8, 0)))
     # The belt, and two posts with rollers that keep it from flapping.
     loop, high, low = belt_loop()
     strap(m, loop, .46, .07, BELT, y)
@@ -740,7 +912,7 @@ def stand(m):
     m.beam((x, -1.75, 1.42), (x, 1.95, 1.42), .24, .20, WOODS[0])
     m.beam((x - .62, -1.75, 1.30), (x + .62, -1.75, 1.30), .16, .16, WOODS[0])
     m.beam((x - .62, 1.95, 1.30), (x + .62, 1.95, 1.30), .16, .16, WOODS[0])
-    m.lathe([(0, -4), (.50, -4), (.38, ROW - .30), (0, ROW - .30)], 8, "#b98467", Matrix.Translation((x, 0, 0)))
+    m.lathe([(0, -4), (.50, -4), (.38, ROW - .30), (0, ROW - .30)], 8, "#a87452", Matrix.Translation((x, 0, 0)))
     m.rod((x, -1.95, JACK_HIGH), (x, 2.15, JACK_HIGH), .08, 8, IRON)
 
 
@@ -748,9 +920,10 @@ def far_belt_house():
     m = Model()
     y = -BACK
     m.box((-19.5, y - 3.5, -8), (-12.5, y + 3.5, 11), WALL)
+    m.box((-19.58, y - 3.58, 5.0), (-12.42, y + 3.58, 5.24), "#cf8f69")
     m.plate([(-20.4, 10.6), (-11.6, 10.6), (-16, 15)], 8.4, ROOF, Matrix.Translation((0, y + 4.2, 0)) @ FLAT)
     m.box((-27.6, y - 2.1, 2.7), (-21.4, y + 2.1, 3.1), WOODS[0])
-    m.box((-27.7, y - 2.2, -8), (-21.3, y + 2.2, 0), "#b98467")
+    m.box((-27.7, y - 2.2, -8), (-21.3, y + 2.2, 0), "#a87452")
     loop, high, low = belt_loop()
     for run in (high, low):
         m.beam((run[0][0], y, run[0][1]), (run[1][0], y, run[1][1]), .46, .10, BELT)
@@ -807,7 +980,8 @@ def belt_drive():
 def make_belt():
     BOXES["belt_house"] = [box(-19.6, -12.4, -4, 11, BACK - 3.6, BACK + 3.6), box(-19, -13, 11, 13, BACK - 4.1, BACK + 4.1), box(-17.5, -14.5, 13, 14.9, BACK - 4.1, BACK + 4.1), box(-27.6, -21.4, -2, 5.3, BACK - 2.1, BACK + 2.1),
                            box(.5, 2.7, 0, 3.1, -2.1, 1.9), box(-8.8, -8.4, -2, belt_top(-8.6), BACK - .7, BACK + .7), box(-4.4, -4.0, -2, belt_top(-4.2), BACK - .7, BACK + .7)]
-    save("belt_house", belt_house(), far_belt_house())
+    save("belt_house", belt_house(), far_belt_house(), SHRUG_WALLS())
+    save("drum_clay", drum_clay(), far_drum_clay())
     save("belt_pulley", belt_pulley())
     save("belt_jack", belt_jack())
     save("belt_drive", belt_drive())
@@ -816,6 +990,34 @@ def make_belt():
 def belt_top(x):
     _, high, _ = belt_loop()
     return round(high[0][1] + (high[1][1] - high[0][1]) * (x - high[0][0]) / (high[1][0] - high[0][0]) + .8, 2)
+
+
+def drum_clay():
+    """The boiler of islands without copper: tiles of fired clay round a pot. Steam and water part in it, no fire. Size of `drum`."""
+    m, n = Model(), 12
+    rows = [(.0, .02), (.60, .02), (.69, .20), (.72, .56), (.72, .94), (.67, 1.28), (.52, 1.58), (.30, 1.80), (.17, 1.88), (.14, 2.20), (0, 2.20)]
+    p = [Vector((q * math.cos(math.tau * i / n), q * math.sin(math.tau * i / n), z)) for q, z in rows[1:-1] for i in range(n)]
+    f, c = [], []
+    for k in range(len(rows) - 3):
+        for i in range(n):
+            e = (i + 1) % n
+            f.append((k * n + i, k * n + e, (k + 1) * n + e, (k + 1) * n + i))
+            c.append("#8f5a45" if k in (0, 7) else "#e3cdb0" if k == 6 else ("#c98763", "#b0694d", "#e0b08f", "#bd7a59")[(i * 3 + k * 2 + (i * k) // 3) % 4])
+    last = (len(rows) - 3) * n
+    f += [tuple(range(n))[::-1], tuple(last + i for i in range(n))]
+    soft = [(6 * n + i, 7 * n + i) for i in range(n)] + [(7 * n + i, 8 * n + i) for i in range(n)]
+    m.part(p, f, c + [CLAY_2, CLAY_2], soft)
+    for z, q in ((.36, .70), (1.10, .70)):             # two iron hoops, against the steam
+        m.lathe([(q - .02, z - .03), (q + .035, z - .03), (q + .035, z + .03), (q - .02, z + .03)], n, IRON, ring=True)
+    m.box((-.20, -.76, .50), (.20, -.62, .92), "#7a5a47")      # the small door for scraping
+    m.box((-.03, -.775, .66), (.03, -.755, .76), IRON)
+    return m
+
+
+def far_drum_clay():
+    m = Model()
+    m.lathe([(0, 0), (.68, .1), (.72, .9), (0, 2.2)], 6, CLAY)
+    return m
 
 
 # ---- the bell furnace of Ladle: granite, a wide hood in Shrug's tiles, no wood where sparks fly
@@ -1005,7 +1207,14 @@ def bellows():
         for y in (-4.5, 4.5):
             m.box((min(x, x - (1.3 if x > 0 else -1.3)) - (.06 if x < 0 else 0), y - (.06 if y < 0 else .9), .02), (max(x, x - (1.3 if x > 0 else -1.3)) + (.06 if x > 0 else 0), y + (.06 if y > 0 else .9), .70), GRANITE_2)
     # The air goes through the plinth and this pipe into the oven.
-    m.tube([(7.9, LUNG_Y, AIR_Z), (9.78, LUNG_Y, AIR_Z)], .62, 12, COPPER)
+    m.tube([(7.9, LUNG_Y, AIR_Z), (9.78, LUNG_Y, AIR_Z)], .62, 12, COPPER)      # the copper throat, the only copper left here
+    for x0, x1, a0, a1, c in ((8.42, 8.98, 100, 175, "#a27253"), (8.62, 9.22, 20, 80, "#9a7a5e"), (8.36, 8.70, -70, -10, "#a27253")):   # patched, patch over patch
+        ends = [(LUNG_Y + rr * math.cos(math.radians(a)), AIR_Z + rr * math.sin(math.radians(a))) for rr in (.655, .59) for a in ([a0 + (a1 - a0) * k / 3 for k in range(4)] if rr > .6 else [a1 - (a1 - a0) * k / 3 for k in range(4)])]
+        m.plate(ends, x1 - x0, c, Matrix(((0, 0, 1, x0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))), soft_round=30)
+        for x in (x0 + .08, x1 - .08):
+            for a in (a0 + 10, a1 - 10):
+                q = Vector((0, math.cos(math.radians(a)), math.sin(math.radians(a))))
+                m.rod(Vector((x, LUNG_Y, AIR_Z)) + q * .60, Vector((x, LUNG_Y, AIR_Z)) + q * .685, .032, 5, BRASS_LIGHT)
     for x in (8.05, 9.40):
         m.lathe([(0, 0), (.80, 0), (.80, .2), (0, .2)], 12, BRASS_LIGHT, turned((1, 0, 0), (x, LUNG_Y, AIR_Z)))
     # Two granite pillars, and between them the beam's shaft.
@@ -1023,22 +1232,22 @@ def bellows():
     for s in (-1, 1):
         m.rod((s * ARM, LUNG_Y, 3.85), (s * ARM, LUNG_Y, BEAM_Z + .02), .10, 6, ROPE)
     # Three drums stand at the back. Their steam goes over the top into the round engine case at the front.
-    pipe = COPPER
+    pipe = CLAY_2                                      # fired in Shrug: metal is too scarce for pipes
     y = DRUMS_Y
     for x in (-2.3, 0, 2.3):
         m.tube([(x, y, 3.1), (x, y, 4.3)], .11, 6, pipe)
-        m.rod((x, y, 4.02), (x, y, 4.22), .19, 8, BRASS_LIGHT)
+        m.rod((x, y, 3.80), (x, y, 3.98), .17, 8, CLAY_3)
     m.tube([(-2.55, y, 4.3), (2.55, y, 4.3)], .20, 8, pipe)
     m.tube([(0, y, 4.3), (0, y, 12.75), (0, LUNG_Y - 2.35, 12.75), (0, LUNG_Y - 2.35, 11.6)], .20, 8, pipe, .55, 3)
     for z in (6.6, 9.6):
         m.box((-.10, LUNG_Y + 1.4, z), (.10, y - .1, z + .16), IRON)
         m.rod((0, y, z - .04), (0, y, z + .20), .28, 8, IRON)
-    m.lathe([(0, 0), (1.05, 0), (1.18, .14), (1.18, .82), (1.02, .98), (0, .98)], 18, ["#a27253", "#a27253", COPPER, "#bd8b68", "#a27253"], turned((0, -1, 0), (0, LUNG_Y - 1.86, BEAM_Z)))
-    m.lathe([(0, .9), (.30, .9), (.30, 1.18), (0, 1.18)], 10, BRASS_LIGHT, turned((0, -1, 0), (0, LUNG_Y - 1.86, BEAM_Z)))
+    m.lathe([(0, 0), (1.05, 0), (1.18, .14), (1.18, .82), (1.02, .98), (0, .98)], 18, ["#5f5b59", "#5f5b59", "#6a6562", "#787370", "#5f5b59"], turned((0, -1, 0), (0, LUNG_Y - 1.86, BEAM_Z)))
+    m.lathe([(0, .9), (.52, .9), (.52, 1.04), (.36, 1.20), (0, 1.26)], 12, BRASS_LIGHT, turned((0, -1, 0), (0, LUNG_Y - 1.86, BEAM_Z)))
     for i in range(8):
         a = math.tau * (i + .5) / 8
         q = Vector((.84 * math.cos(a), LUNG_Y - 1.86, BEAM_Z + .84 * math.sin(a)))
-        m.rod(q - Vector((0, .9, 0)), q - Vector((0, 1.06, 0)), .075, 6, BRASS_LIGHT)
+        m.rod(q - Vector((0, .9, 0)), q - Vector((0, 1.06, 0)), .075, 6, IRON)
     m.box((-1.0, LUNG_Y - 2.9, BEAM_Z - 1.42), (1.0, LUNG_Y - 1.5, BEAM_Z - 1.16), IRON)
     for s in (-1, 1):
         m.beam((s * .42, LUNG_Y - 1.5, BEAM_Z - 2.7), (s * .72, LUNG_Y - 2.75, BEAM_Z - 1.40), .16, .16, IRON, (1, 0, 0))
@@ -1055,9 +1264,9 @@ def far_bellows():
         m.beam((0, y, .9), (0, y, 12), 1.1, 1.1, GRANITE, (0, 1, 0))
     for s in (-1, 1):
         m.rod((s * ARM, LUNG_Y, 3.85), (s * ARM, LUNG_Y, BEAM_Z), .12, 4, ROPE)
-    m.rod((0, LUNG_Y - 2.8, BEAM_Z), (0, LUNG_Y - 1.5, BEAM_Z), 1.15, 8, COPPER)
-    m.beam((0, DRUMS_Y, 4), (0, DRUMS_Y, 12.7), .4, .4, COPPER, (0, 1, 0))
-    m.beam((0, DRUMS_Y, 12.7), (0, LUNG_Y - 2.4, 12.7), .4, .4, COPPER)
+    m.rod((0, LUNG_Y - 2.8, BEAM_Z), (0, LUNG_Y - 1.5, BEAM_Z), 1.15, 8, "#6a6562")
+    m.beam((0, DRUMS_Y, 4), (0, DRUMS_Y, 12.7), .4, .4, CLAY_2, (0, 1, 0))
+    m.beam((0, DRUMS_Y, 12.7), (0, LUNG_Y - 2.4, 12.7), .4, .4, CLAY_2)
     m.rod((7.9, LUNG_Y, AIR_Z), (9.7, LUNG_Y, AIR_Z), .62, 6, COPPER)
     return m
 

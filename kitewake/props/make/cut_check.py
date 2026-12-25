@@ -74,10 +74,10 @@ MACHINES = {
     "hoist": ([("hoist_house", lambda t: T(0, 0, 0)), ("hoist_wheel", lambda t: T(0, 8.45, 0) @ LAY @ Z(t / 30)), ("hoist_pinion", lambda t: T(3.2, 7.67, 0) @ LAY @ Z(-t / 10))], range(24)),
     "hoist head": ([("hoist_head", lambda t: T(0, 0, 0)), ("hoist_head_wheel", lambda t: T(0, 7, 0) @ LAY @ Z(t / 18))], range(4)),
     "belt": ([("belt_house", lambda t: T(0, 0, 0)), ("belt_pulley", lambda t: T(-13.2, 8.05, -1.3) @ Z(-.04 * t)), ("belt_jack", lambda t: T(1.6, 2.75, 0) @ Z(-.08 * t)), ("belt_drive", lambda t: T(1.6, .6, 0) @ LAY @ Z(.16 * t))]
-             + [("drum", lambda t, x=x, y=y, z=z: T(x, y, z)) for x in (-26.5, -24.5, -22.5) for y in (0, 3.1) for z in (-2.3, -.3)], [k * .03 for k in range(27)]),
+             + [("drum_clay", lambda t, x=x, y=y, z=z: T(x, y, z)) for x in (-26.5, -24.5, -22.5) for y in (0, 3.1) for z in (-2.3, -.3)], [k * .03 for k in range(27)]),
     "furnace and bellows": ([("furnace", lambda t: T(18, 0, 0)), ("furnace_fire", lambda t: T(18, 0, 0) @ S(1 + .08 * sin(t))), ("bellows", lambda t: T(0, 0, 0)), ("bellows_lung", lambda t: T(4.2, 1, 1.2) @ S(1 + .33 * sin(t))),
                              ("bellows_lung", lambda t: T(-4.2, 1, 1.2) @ S(1 - .33 * sin(t))), ("bellows_beam", lambda t: T(0, 11, 1.2) @ Z(.05627 * sin(t)))]
-                            + [("drum", lambda t, x=x: T(x, 1, -3.35)) for x in (-2.3, 0, 2.3)], [k * .3125 for k in range(16)]),
+                            + [("drum_clay", lambda t, x=x: T(x, 1, -3.35)) for x in (-2.3, 0, 2.3)], [k * .3125 for k in range(16)]),
     "tally": ([("tally", lambda t: T(0, 0, 0)), ("tally_drive", lambda t: T(4.548, 0, 1.124) @ Y(-1.1 * t))]
               + [p for y in (9.2, 3.9) for p in (
                   [("tally_8", lambda t, y=y, k=k: T(3.3 - 3.3 * k, y, 0) @ YR(carried(t)[0][k])) for k in range(3)]
@@ -86,6 +86,8 @@ MACHINES = {
               [k / 16 for k in range(16)] + [9 + k / 40 for k in range(40)] + [99.3 + k / 60 for k in range(25)]),
     "copper wheel": ([("harbour_winch", lambda t: T(0, 0, 0)), ("wheel_copper", lambda t: T(0, 8, 0) @ Z(.04 * t)), ("wheel_copper_gear", lambda t: T(-7.9, 4.983, 0) @ Z(-.14 * t))], [k * .1 for k in range(12)]),
     "wooden wheel": ([("harbour_winch", lambda t: T(0, 0, 0)), ("wheel", lambda t: T(0, 8, 0) @ Z(.04 * t)), ("wheel_gear", lambda t: T(-7.9, 4.983, 0) @ Z(-.14 * t))], [k * .05 for k in range(12)]),
+    "steam hammer": ([("great_bell_frame", lambda t: T(0, 0, 0)), ("great_bell", lambda t: T(0, 8, 0)), ("great_hammer", lambda t: T(5.35, 1.05, 0) @ Z(-t / 360)),
+                      ("great_hammer_rod", lambda t: T(5.35 + 1.05 * math.sin(math.radians(t)), 2.1, 0))], [26 - k for k in range(27)]),
     "great bell": ([("bell_frame", lambda t: T(0, 0, 0)), ("bell", lambda t: T(0, 9.6, 0)), ("bell_clapper", lambda t: T(0, 8.3, 0) @ Z(.0585 * sin(t))), ("bell_rope", lambda t: T(3.27 * math.sin(.0585 * math.tau * sin(t)), 8.3 - 3.27 * math.cos(.0585 * math.tau * sin(t)), 0))], [0, .6, 1.25, 3.75]),
 }
 only = [a for a in sys.argv[1:] if a in MACHINES]

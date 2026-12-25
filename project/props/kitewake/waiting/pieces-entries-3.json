@@ -172,7 +172,7 @@
    9.4
   ],
   "solid": true,
-  "triangles": 1204,
+  "triangles": 1514,
   "boxes": [
    [
     [
@@ -273,7 +273,7 @@
     ]
    },
    {
-    "what": "drum",
+    "what": "drum_clay",
     "at": [
      -2.3,
      1,
@@ -281,7 +281,7 @@
     ]
    },
    {
-    "what": "drum",
+    "what": "drum_clay",
     "at": [
      0,
      1,
@@ -289,7 +289,7 @@
     ]
    },
    {
-    "what": "drum",
+    "what": "drum_clay",
     "at": [
      2.3,
      1,

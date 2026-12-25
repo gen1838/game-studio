@@ -88,7 +88,7 @@ func _turn(turn: Dictionary) -> void:
 func _thing(thing: Dictionary) -> void:
 	var root := (load("res://props/" + thing["file"]) as PackedScene).instantiate() as Node3D
 	root.position = _vec(thing.get("at", [0, 0, 0]))
-	root.rotation_degrees = Vector3(thing.get("pitch", 0.0), thing.get("yaw", 0.0), 0.0)
+	root.rotation_degrees = Vector3(thing.get("pitch", 0.0), thing.get("yaw", 0.0), thing.get("roll", 0.0))
 	root.scale = Vector3.ONE * float(thing.get("size", 1.0))
 	add_child(root)
 	var skin := {}

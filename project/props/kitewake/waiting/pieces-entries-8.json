@@ -1,0 +1,176 @@
+{
+ "about": "By props, eighth list: Halfloaf's great bell with its steam hammer, from flight 21 on. The frame stands on the ground, front to +Z, with the hammer at its right. Before 21 the place is empty. THE BLOW: great_hammer turns about its Z. -26 degrees is drawn back, 0 touches the bell. great_hammer_rod moves along X with it: x = 5.35 - 1.05 * sin(angle). Proposal: rest at -26; 0.18 s forward, faster and faster; at 0 in the same frame Sound.ring('bell_great', place) and Effects.great_bell(place), and the vent puffs; 1.5 s slowly back. The bell itself hardly moves. No clapper and no rope, on purpose: people ring, machines hammer. For flight 21, great_bell.glb alone hangs from its origin, 5.9 m high, 5.4 m wide.",
+ "great_bell_frame": {
+  "file": "res://props/great_bell_frame.glb",
+  "size": [
+   15.6,
+   12.5,
+   8.6
+  ],
+  "solid": true,
+  "triangles": 5476,
+  "boxes": [
+   [
+    [
+     -3.9,
+     4.5,
+     2.8
+    ],
+    [
+     1,
+     9,
+     1
+    ]
+   ],
+   [
+    [
+     -3.9,
+     4.5,
+     -2.8
+    ],
+    [
+     1,
+     9,
+     1
+    ]
+   ],
+   [
+    [
+     3.9,
+     4.5,
+     2.8
+    ],
+    [
+     1,
+     9,
+     1
+    ]
+   ],
+   [
+    [
+     3.9,
+     4.5,
+     -2.8
+    ],
+    [
+     1,
+     9,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     9.8,
+     0
+    ],
+    [
+     10.6,
+     1.7,
+     8.2
+    ]
+   ],
+   [
+    [
+     0,
+     11.4,
+     0
+    ],
+    [
+     10.6,
+     1.6,
+     4
+    ]
+   ],
+   [
+    [
+     0,
+     5.0,
+     0
+    ],
+    [
+     4.6,
+     5.4,
+     4.6
+    ]
+   ],
+   [
+    [
+     7.4,
+     1.6,
+     0
+    ],
+    [
+     5.6,
+     3.2,
+     2.6
+    ]
+   ]
+  ],
+  "vents": [
+   [
+    8.25,
+    4.8,
+    0,
+    0.35,
+    "pipe"
+   ]
+  ],
+  "parts": [
+   {
+    "what": "great_bell",
+    "at": [
+     0,
+     8,
+     0
+    ]
+   },
+   {
+    "what": "great_hammer",
+    "at": [
+     5.35,
+     1.05,
+     0
+    ]
+   },
+   {
+    "what": "great_hammer_rod",
+    "at": [
+     5.35,
+     2.1,
+     0
+    ]
+   }
+  ]
+ },
+ "great_bell": {
+  "file": "res://props/great_bell.glb",
+  "size": [
+   5.4,
+   5.9,
+   5.4
+  ],
+  "solid": false,
+  "triangles": 1136
+ },
+ "great_hammer": {
+  "file": "res://props/great_hammer.glb",
+  "size": [
+   3.4,
+   2.9,
+   1.1
+  ],
+  "solid": false,
+  "triangles": 560
+ },
+ "great_hammer_rod": {
+  "file": "res://props/great_hammer_rod.glb",
+  "size": [
+   3.3,
+   0.4,
+   0.4
+  ],
+  "solid": false,
+  "triangles": 64
+ }
+}
