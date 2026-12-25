@@ -1,6 +1,6 @@
 # Kitewake: plan for the first playable
 
-**Status: approved by the owner on 2026-12-25. Nothing is built yet.** The work happens on the owner's main PC: see `start-on-pc.md`.
+**Status: approved by the owner on 2026-12-25, then sped up the same day.** Dates and scope are now in `ten-days.md`, which wins where the two disagree.
 
 **Promise to the player.** You fly a small kite of cloth and wood between floating islands, and win fights by reading the wind and the other pilot.
 

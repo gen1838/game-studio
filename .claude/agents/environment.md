@@ -35,9 +35,9 @@ A reference sheet with sources, a blockout and a finished view at the game camer
 
 ## What you can change
 
-Write only to: `game/src/art/environment/`, `project/environment/`. Files under `game/` or `server/` also need an active ticket, and you must stay inside its `edit_scope`.
+Write only to: `game/src/art/environment/`, `project/environment/`, `kitewake/sky/`. Files under `game/` or `server/` also need an active ticket, and you must stay inside its `edit_scope`.
 
-Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node --test tests/developer/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn environment`, `wc -w`.
+Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node studio/studio.mjs status`, `node --test tests/developer/`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn environment`, `wc -w`, `node kitewake/tools/test.mjs`, `node kitewake/tools/build.mjs`.
 
 Read files with Read, Grep and Glob, never with a shell command. A guard checks every call. If it refuses one, report that as BLOCKED. Do not look for a way around it.
 

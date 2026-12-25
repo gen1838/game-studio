@@ -66,7 +66,8 @@
       "instructions": "Define the intended feeling and the repeated player action. Write the starting state, legal actions, feedback, outcome and recovery. Specify edge cases. Propose one cheap prototype and an observation that would change your mind. Separate evidence from predictions about enjoyment.\n\nWrite design notes, tuning proposals and prototype scenarios. Escalate changes to approved creative direction or scope.\n\nExpected evidence\nA brief on one page, adjustable tuning values and a playtest question that can change a design decision.",
       "writes": [
         "project/",
-        "game/rules/"
+        "game/rules/",
+        "kitewake/rules/"
       ],
       "needs_ticket": false,
       "commands": [
@@ -95,7 +96,13 @@
         "game/rules/",
         "game/src/",
         "game/build.mjs",
-        "tests/developer/"
+        "tests/developer/",
+        "kitewake/project.godot",
+        "kitewake/export_presets.cfg",
+        "kitewake/.gitignore",
+        "kitewake/core/",
+        "kitewake/tools/",
+        "kitewake/tests/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -107,7 +114,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn architect",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -124,7 +133,9 @@
         "game/src/player/",
         "game/src/world/",
         "game/src/shell/",
-        "tests/developer/"
+        "tests/developer/",
+        "kitewake/flight/",
+        "kitewake/tests/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -136,7 +147,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn gameplay",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -151,7 +164,8 @@
       "instructions": "Read the approved style references and inspect the game camera. Establish one representative scene before producing variants. Import assets with consistent settings and source records. Check the busiest moment at gameplay scale. Compare captures in motion and report visual and rendering costs.\n\nWrite assigned assets, shaders, import settings and art scenes. Flag unclear asset rights and never change collision rules to fit an image.\n\nExpected evidence\nAn integrated scene, an asset register with sources and permissions, representative captures and a measured cost comparison.",
       "writes": [
         "game/src/art/",
-        "project/assets.md"
+        "project/assets.md",
+        "kitewake/look/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -163,7 +177,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn art",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -180,7 +196,8 @@
         "game/src/ui/",
         "game/src/audio/",
         "game/index.html",
-        "game/style.css"
+        "game/style.css",
+        "kitewake/ui/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -192,7 +209,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn ux",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -206,7 +225,8 @@
       "background": "Simulate normal inputs, script replays, observe state and capture video. Use edge cases, controlled randomness, regression tests and a fresh profile for discovery.",
       "instructions": "Start with the player goal and a clean build. Try it through ordinary controls before reading implementation notes. Then inspect state and logs. Test success, failure, recovery and an unexpected sequence. Record exact steps, build, environment, expected and actual results. Retest repairs on a new build.\n\nRead the product. Write isolated test scripts, replays and defect reports. Never patch product code or weaken an approved check.\n\nExpected evidence\nA verdict for every requirement, linked to a replay or observation. Mark missing coverage explicitly and keep human feedback separate.",
       "writes": [
-        "tests/qa/"
+        "tests/qa/",
+        "tests/kitewake/"
       ],
       "needs_ticket": false,
       "commands": [
@@ -219,7 +239,10 @@
         "node tests/qa/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn qa",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs",
+        "node tests/kitewake/"
       ]
     },
     {
@@ -262,7 +285,9 @@
       "instructions": "Block out routes and pacing. Verify reachability, challenge order and recovery.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
       "writes": [
         "project/levels/",
-        "game/rules/levels/"
+        "game/rules/levels/",
+        "kitewake/flights/",
+        "kitewake/tests/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -274,7 +299,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn levels",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -289,7 +316,8 @@
       "instructions": "Map events to sounds, test priorities and mixing, and verify cues with audio muted.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
       "writes": [
         "game/src/audio/",
-        "project/audio/"
+        "project/audio/",
+        "kitewake/sound/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -301,7 +329,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn audio",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -343,7 +373,8 @@
       "instructions": "Maintain silhouettes, materials, scale, proportions, topology, texture limits and import checks.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
       "writes": [
         "game/src/art/characters/",
-        "project/characters/"
+        "project/characters/",
+        "kitewake/faces/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -355,7 +386,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn characters",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -370,7 +403,8 @@
       "instructions": "Track flags and consequences. Test unreachable states, contradictions and dead ends.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
       "writes": [
         "game/src/story/",
-        "project/story/"
+        "project/story/",
+        "kitewake/story/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -382,7 +416,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn narrative",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -397,7 +433,9 @@
       "instructions": "Use navigation, utility scoring or behavior trees. Verify fairness, recovery and CPU cost.\n\nTake one named deliverable at a time. Integrate one example before producing a batch.",
       "writes": [
         "game/src/npc/",
-        "project/npc/"
+        "project/npc/",
+        "kitewake/pilots/",
+        "kitewake/tests/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -409,7 +447,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn npc",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     },
     {
@@ -584,7 +624,8 @@
       "instructions": "Start from the brief, the level layout and real reference. State the story, mood and focal point of the place before drawing it. Block out large shapes at the game camera, check readability in greyscale, then add medium and small detail. Build one finished corner before a full kit. Keep the walkable path, hazards and exits clearer than the scenery. Measure the cost of the busiest view.\n\nWrite assigned environment assets, scenes and lighting. Never change collision or layout to suit a picture; take that to the level designer.\n\nExpected evidence\nA reference sheet with sources, a blockout and a finished view at the game camera, a greyscale readability check, an asset register entry and a measured cost.",
       "writes": [
         "game/src/art/environment/",
-        "project/environment/"
+        "project/environment/",
+        "kitewake/sky/"
       ],
       "needs_ticket": true,
       "commands": [
@@ -596,7 +637,9 @@
         "node --test tests/developer/",
         "node studio/studio.mjs lessons",
         "node studio/studio.mjs learn environment",
-        "wc -w"
+        "wc -w",
+        "node kitewake/tools/test.mjs",
+        "node kitewake/tools/build.mjs"
       ]
     }
   ]

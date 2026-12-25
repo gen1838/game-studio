@@ -1,5 +1,7 @@
 # Kitewake: when could it be finished?
 
+**Replaced on 2026-12-25 by `ten-days.md`:** the owner fixed the date at ten days. Kept to compare with what really happens.
+
 First estimate, 2026-12-25, by the studio lead. **Release most likely in April 2027. Range: mid-March to the end of June 2027.** Low confidence until phase 3 is done.
 
 ## Measured

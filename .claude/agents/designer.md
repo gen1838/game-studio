@@ -35,7 +35,7 @@ A brief on one page, adjustable tuning values and a playtest question that can c
 
 ## What you can change
 
-Write only to: `project/`, `game/rules/`.
+Write only to: `project/`, `game/rules/`, `kitewake/rules/`.
 
 Run only these commands, one at a time and without chaining: `git status`, `git diff`, `git log`, `ls`, `node project/sims/`, `node studio/studio.mjs status`, `node studio/studio.mjs lessons`, `node studio/studio.mjs learn designer`, `wc -w`.
 

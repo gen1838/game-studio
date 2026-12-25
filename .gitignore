@@ -6,3 +6,9 @@ builds/next.html
 *.webm
 !evidence/**/*.webm
 evidence/scratch/
+
+# Kitewake: programs and caches
+kitewake/.godot/
+kitewake/.tools/
+kitewake/builds/
+*.pck

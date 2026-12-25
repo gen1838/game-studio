@@ -17,3 +17,6 @@
 | D13 | Every future blind exam also runs a plain agent with no playbook | On the first four comparisons both scored 8/8, so a pass alone does not show that the notes help | Owner |
 | D14 | *Kitewake* will be made in Godot and sold on Steam first | The owner chose Steam over the browser. The owner approved the plan in `project/kitewake/plan.md` on 2026-12-25 | Owner |
 | D15 | Kitewake is built on the owner's main PC, in a `Kitewake` folder in Documents | The owner asked for it. Speed and feel can only be tested on a real computer | Owner |
+| D16 | Kitewake's story lasts 5 to 7 hours, optional flights are cut, and the game is finished in ten days, by 4 January 2027 | The owner set the length and the date. Steam's own waits come after it. Plan: `project/kitewake/ten-days.md` | Owner |
+| D17 | The build starts in the cloud now, and the main PC is for playing. This replaces D15 | The owner wants work to start at once, and this cloud session cannot reach the PC | Owner |
+| D18 | The island and surname "Nearly" become "Doorstep". Names are kept in one file | The owner asked for a new name. The lead chose it, and the owner may change it | Owner |

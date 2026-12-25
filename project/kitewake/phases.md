@@ -1,5 +1,7 @@
 # Kitewake: phases and who works in each
 
+**The phases stay, but overlap.** Dates are in `ten-days.md`.
+
 Draft by the studio lead, 2026-12-25. Six phases. Each ends with something the owner can see or play, and a decision. Later phases stay coarse on purpose: phase 2 may change them.
 
 | Phase | What comes out | Leads | Also working | It ends when |
