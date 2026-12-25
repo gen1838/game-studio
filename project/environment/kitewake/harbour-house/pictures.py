@@ -26,10 +26,10 @@ def thatch():
 def plaster():
     r=np.random.default_rng(12); a=np.ones((N,N,3))*255.
     def patch(cells,limit,c): n=noise(r,cells); m=np.clip((n-np.quantile(n,1-limit))/.035,0,1)[...,None]; a[:]=a*(1-m)+np.array(c)*m
-    patch(3,.20,(249,248,245)); patch(4,.10,(243,239,233)); patch(5,.09,(245,246,246)); patch(9,.03,(235,229,220))
+    patch(3,.20,(249,246,239)); patch(4,.10,(242,235,223)); patch(5,.09,(245,246,246)); patch(9,.03,(233,224,209))
     im=Image.fromarray(np.uint8(a)).resize((M,M),Image.LANCZOS); d=ImageDraw.Draw(im); pm=M/5.
     for i in range(9): # rain stains
-        x,y=r.uniform(0,5,2); l=r.uniform(.35,.95); w=r.uniform(.03,.075); tiled(d.polygon,[(p*pm,q*pm) for p,q in ((x-w,y),(x-w*.8,y+l*.6),(x-w*.1,y+l),(x+w*.5,y+l*.7),(x+w,y+.03))],fill=(239,235,228))
+        x,y=r.uniform(0,5,2); l=r.uniform(.35,.95); w=r.uniform(.03,.075); tiled(d.polygon,[(p*pm,q*pm) for p,q in ((x-w,y),(x-w*.8,y+l*.6),(x-w*.1,y+l),(x+w*.5,y+l*.7),(x+w,y+.03))],fill=(238,231,218))
     def crack(x,y,a0,n,w):
         P=[(x,y)]
         for i in range(n): a0+=r.normal(0,.55); s=r.uniform(.07,.16); x+=s*math.sin(a0); y+=s*math.cos(a0); a0*=.8; P.append((x,y)); (n>4 and i in (2,4)) and crack(x,y,a0+r.choice((-1,1))*1.1,3,w*.7)
