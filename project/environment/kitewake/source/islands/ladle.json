@@ -1,0 +1,28 @@
+{
+  "name": "Ladle",
+  "makes": "Bells, and rainwater",
+  "seed": 61,
+  "cell": 1.9,
+  "reach": 1.3,
+  "bounds": [[-104, -72, -70], [160, 118, 70]],
+  "band": 0.03,
+  "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#ebebe0", "roof": "#4d9987", "trim": "#b36b33"},
+  "shape": [
+    {"kind": "ball", "at": [-30, 8, 0], "size": [62, 66, 58], "rough": 2.6, "bed": 12},
+    {"kind": "slab", "at": [0, -94, 0], "size": [300, 100, 200], "wobble": 5, "mode": "keep", "soft": 1},
+    {"kind": "ball", "at": [-30, 14, 0], "size": [47, 34, 43], "mode": "cut", "soft": 3},
+    {"kind": "chain", "points": [[18, -6, 0], [62, 6, 0], [104, 34, 0], [134, 72, 0], [142, 92, 0], [132, 101, 0], [122, 93, 0]], "radii": [15, 11, 9, 8, 7, 6, 4.5], "rough": 2.2, "bed": 12, "soft": 10}
+  ],
+  "limewash": [[1, 9, 1, 2]],
+  "grass_above": 200,
+  "props": [
+    {"type": "scatter", "what": "house", "count": 13, "x": [-90, 26], "z": [-54, 54], "y": [1, 9], "from": 20, "clear": 11, "slope": 2.5, "h": [5, 8]},
+    {"type": "bell_frame", "at": [62, 17, 0], "yaw": 1.57, "size": 9},
+    {"type": "bell_frame", "at": [83, 29, 0], "yaw": 1.57, "size": 8, "bell": false},
+    {"type": "bell_frame", "at": [104, 43, 0], "yaw": 1.57, "size": 7},
+    {"type": "big_bell", "at": [121, 90, 0], "size": 15},
+    {"type": "tower", "at": [-52, 4, -46], "h": 32, "r": 5, "r1": 2.6, "colour": "#997361"},
+    {"type": "deck", "at": [-30, 5.5, 54], "length": 60, "width": 15, "strut": 24, "bell": 11},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "far": 110, "size": [4, 13], "colour": ["#5d8a74", "#4d7565"]}
+  ]
+}
