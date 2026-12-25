@@ -55,3 +55,4 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | environment | 4 | Repaired | Enemy tried in six places; the tool counts as the scorer does. Of 50 measured: first candidate's answer 22.3, reference 19.0, naive 9.3, sample 3.0 |
 | economy | 2 | Plain agent | 72.4. **Locked**, hash `566397fdd590a1e2` |
 | environment | 4 | New plain agent, three judges | 44.2 (measured 9.3 of 50, judged 34.9 of 50). All news, trades, fortunes and elders read correctly by all three. **Locked**, hash `8741cf6b66518043` |
+| ux | 2 | **All six attempts scored** | With notes 77.8, 76.3, 75.4 (average 76.5). Without 81.6, 76.9, 72.3 (average 76.9). **No difference shown.** Recount of the turning question: 76.8 to 76.9 (one judge gave no itemised marks) against 77.9, the same verdict. Files in `3d-results/ux.json` |
