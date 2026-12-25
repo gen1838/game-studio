@@ -1,0 +1,117 @@
+# Kitewake: the flights
+
+By `levels`, 2026-12-25. **Decided by the owner:** 5–7 hours; no optional flights in the first release. **Proposed:** everything else. **Unknown:** fun; nobody has flown it.
+
+## 1. The main game: 28 flights
+
+★ build first (13, the fallback). L lesson. Cost S, M, L; a piece's first flight pays for it.
+
+No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose | Pieces, cost
+---|---|---|---|---|---|---
+1★ | **The Letter.** A race | Dive, climb once, land | Sunday to Doorstep; sun | Barnaby; the lane will close | 4; teaches flying | Race, land. M
+2★L | **Pasco's Stairs.** Only up | Climb three ever fainter columns | Doorstep; warm | Honey; Pasco almost tells you | 5; teaches warm air | Race, land. S
+3★L | **First Whistle.** Stand your ground | Slip volleys; the first misses | Shrug; clear | Barnaby bets two pies | 6; teaches slip | Fight. L
+4★ | **Five in a Day.** One gap, five laps | Warm air moves; find new roads | Doorstep; noon to dusk | Vesna; "five *different* pilots" | 7; tests 2, 3 | Race, fight. S
+5★ | **Ring for Ladle.** Land by ear | Ring, wait, creep closer | Ladle's bowl, full of cloud | Ilka melts a bell | 7; teaches bell | Ring, land. M
+6★ | **Out of the Sun.** He hides in light | Fight for the sunny side | Shrug; low sun | Barnaby duels for his signature | 7; teaches sun | Fight. M
+7★ | **Nine to Me.** Rescue | Find him, lead him out | Cloud bank | Barnaby's fear; he signs | 7; teaches wake | Race, ring, lead. L
+8L | **The Goose.** Catching | Hook drifting crates, slow and straight | Halfloaf; light wind | One crate is furious | 6; teaches line | Carry. M
+9 | **Stop, Thief.** Chase, no shooting | Weave through washing, hook dropped post | Halfloaf's roofs; clear | Fergus corrects letters | 6; tests line | Race, carry. M
+10L | **Two Bells.** Which one lies? | Four choices; wrong costs time | Reef in cloud | Ilka tests your ear | 5; teaches false bell | Ring. S
+11 | **Wrong Note.** The trap | Refuse the lure, force him out | Cloud banks | Fergus strikes from white | 8; tests 10 | Ring, fight. M
+12 | **Heavy Thief.** A passenger | Climb slowly, turn wide; he directs | Sunday, dark; weak warm air | Fergus's home; he signs | 7; tests planning | Carry, land. S
+13 | **Nobody Saw.** Not being counted | Shadow to cloud, between lamps | Closed lane; night | Maud's patrol | 8; teaches hiding | Follow. M
+14 | **Lamp at Sunday.** Two at once | Climb to it while two take turns | Sunday; one column | Raiders; one night's light | 8; tests region | Fight. M
+15L | **The Toll.** Air that sinks | Cross it fast, high or around | Mind the Goat; sheltered side | Goat feed | 6; teaches sinking air | Carry. S
+16 | **Kind Regards.** Being guarded | No slipping; keep raiders in Vesna's sights | Goat to Halfloaf; wind | Paid to remove a bell | 8; shows long shots | Carry, fight. M
+17 | **Soup.** Following unseen | Close, but never in her mirror | Dusk; sinking air | Vesna's father | 7; tests 13, 15 | Follow. S
+18 | **Please Bank Left.** Closing in | Rock to rock under long shots | Five rocks, open sky | Vesna signs her full name | 9; tests long shots | Fight. M
+19 | **Furnace Breath.** Air with a beat | Ride puffs of lift | Ladle; hot | Charcoal for the great bell | 7; tests timing | Carry, land. S
+20 | **Everyone Wants Metal.** They ignore you | Stop raiders reaching Ilka's slow kite | Ladle; two columns | Ilka cannot hear them | 8; tests attack | Fight. S
+21 | **Two Kites, One Bell.** Sharing a load | Match Barnaby's height and speed | Ladle to Halfloaf; gusts | The bell Maud will use | 7; teaches steadiness | Carry, lead. M
+22 | **Her Mother's Tune.** Flying a melody | Brush six bells in time | Ladle; evening calm | Ilka stops melting | 5; a rest | Race. S
+23★ | **The Crack.** A stunt, then silence | Dive through a cliff; then listen | Doorstep; cloud | Jory falls; Pasco's answer | 8; tests dive | Race, search. M
+24★ | **Seven Doors.** Asking | Seven small landings, no clock | Doorstep, half drowned; still | Tam asks each household | 6; tests landing | Land. S
+25★L | **Three Behind.** Leading | Climb gently, weave, look back | Doorstep to Long Breath; cloud above | First families leave | 7; teaches followers | Lead. M
+26★ | **As Agreed.** A shrinking sky | Duel while high cloud comes down | Doorstep | Maud wants the bell | 9; last fight | Fight. M
+27★ | **The Worst Pilot's Pace.** Leading blind | See section 4 | Whole lane; white | Twelve villagers; Maud signs | 8; tests 5, 25 | Lead, ring. L
+28★ | **Spring.** Being led | Fly in Jory's wake | Lane; sun, one island lit | Maud's blank page | 4; a rest | Race. S
+
+**Sum:** 190 minutes flying, plus 5 each for retries and harbour: 5.5 hours. The fallback is 2.5, under the owner's floor: only the owner can choose it.
+
+**Closest pair: 7 and 23,** both searching cloud for a bell. In 7 you ring and he answers. In 23 nobody does: silence your bell and stay under 25 m/s, or Jory's glow fades.
+
+## 2. Rhythm
+
+Pressure, 0 to 5:
+
+**1–7:** 1-1-2-3-1-3-3. **8–14:** 1-2-1-4-1-3-4. **15–23:** 2-3-2-4-1-3-2-0-5. **24–28:** 0-2-5-4-0.
+
+Hardest: 11, 14, 18, 23, 26. Flights 22 and 24 are the quiet on either side of Jory's fall. The last duel precedes the crossing, so the game ends on care.
+
+## 3. Laying out a region
+
+Three roads, over 1,000 m. **High:** climb 110 m in warm air, then cross; 45 s, and you keep a 100 m dive. **Low:** level, through sinking air; 29 s, and 35 m lost. **Risky:** 700 m through cloud or a crack; 21 s.
+
+**Heights above the first cloud.** Warm air ends at 300; the high road is 230–290. Cloud top is 0, 40, 80, then 120 (from flights 1, 8, 15, 24). The low road runs 30–70 above it. Harbours: 150 or more.
+
+- **Warm columns:** 500 m apart; in fights 300, 5 s between edges.
+- **Sinking air:** at most 200 m wide.
+- **Cracks:** 50 m wide (a slip is 20); bends of 80 m radius (a fast turn needs 65).
+- **Rock in cloud:** you see 25 m; reacting and slipping takes 27. Show dark shapes from 60.
+- **No traps:** outside sinking air you can always climb.
+
+## 4. Three flights
+
+### The Letter
+
+Two kilometres: 1:45 perfectly, perhaps 4:00 for beginners.
+
+- **0:00** Flying at 280 m, over a dark, unnamed island: Sunday. Nothing can hurt you.
+- **0:20** Barnaby dives through a 40 m arch. Follow.
+- **0:50** You are low. Seeds spiral up beside Shrug: circle 20–27 s to rise 160 m. A gentle climb also works.
+- **1:40** A small cloud. He avoids it; straight through takes 9 s.
+- **2:20** Doorstep's 60 m deck. Land under 22 m/s, or go round.
+- **3:30** Win or lose, Pasco reads the letter.
+
+### Nine to Me
+
+1. **Race, 2 minutes.** Beside his wing you fly 38, not 34.
+2. **Raider, 40 s.** He aims only at Barnaby, who sinks. Music stops.
+3. **Search, 1–2 minutes.** His bell is 350 m off. Ring: he answers after 2 s, then 1, then at once. He bolts once.
+4. **Lead, 1–2 minutes.** His torn wing cannot climb, so go 1,000 m sideways, around two rocks, into sun. Fly level and he drops off in 11 s; weave and he stays.
+
+He rings until found. If you fall, restart at the cloud's edge.
+
+### The Worst Pilot's Pace
+
+Four kilometres: flight 1 backwards, then 25. Bells carry 400 m; ringers wait 700 apart.
+
+Flying too straight, tight or steep loses people. They fly 15 m apart; a wake reaches 40. One missing leaves 30, which closes. Two neighbours missing leaves 45: all behind are lost.
+
+**Roll call (new):** ring, and twelve lamps light in your mirror. A dark one is a person.
+
+- **0–1** They launch by fours. Leave early and the last trail.
+- **1–2** Doorstep's bell fades; Maud's comes from everywhere. Trust your heading?
+- **2–3** Shrug's dark rock: wide and slow, or tight and lose someone?
+- **3–4** Fergus's bell. Turn back for the missing, and risk the others?
+- **4–5** Vesna's straight 300 m gap uses 20 of your 25 m of slack. Close up first.
+- **5–6** Barnaby rings in panic. Answer slowly, or he bolts.
+- **6–7** Long Breath has sun, so warm air. One wide circle holds all twelve.
+- **7–8** They land. You count. Maud comes last, with whoever you left.
+
+**Nobody dies;** the lost wait and ring. With under eight behind you, the next bell stays silent. Tension: a decision every 20 s, and caring about a lamp.
+
+**Plain-shape test, once "lead" exists:** white fog, boxes, three followers then six, minutes 2–5, the owner and a newcomer. **Good:** they turn back unasked, knowing who is missing. **Dull:** twice they change nothing for 20 s. Shorten it once; still dull, make it a 2-minute scene.
+
+## 5. Cuts and contradictions
+
+**Cut in order:** 13, 9 (5.1 hours left), then, only if the owner agrees, 21, 10, 20. **Never:** 1, 7, 23, 24, 27.
+
+- **First prototype:** the design says 120 m up needs warm air. By my sums, a pull-up then a gentle climb gains 137 over 500 m. Use 160.
+- **Fallback:** regions one and four hold 12 flights, not 13; I added 23. Ilka and Jory must replace Fergus's and Vesna's bells.
+- **Lost in cloud:** only 60 m deep, so anyone climbs out in 21 s. Flight 7 needs a 250 m bank; the last day, white above the warm air.
+- **Duel:** the story's cloud rises mid-flight; the design forbids that. High cloud comes *down*.
+- **Vesna** attacks before long shots are taught. In flight 4 she uses none.
+- **The lane's end** is unnamed. Use Doorstep, Shrug, Sunday, Long Breath.
+- **Opening race:** the story cuts it early. Keep it; it teaches the last route.
