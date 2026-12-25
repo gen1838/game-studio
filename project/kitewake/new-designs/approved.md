@@ -29,3 +29,7 @@ The older portraits and kites from before these pictures are stand-ins until the
 - **Eight second expressions** ("Approve all eight"): `barnaby-lost-`, `vesna-caught-`, `fergus-sorry-`, `maud-thaw-`, `ilka-awake-`, `jory-hurt-`, `pasco-honest-` and `tam-afraid-gemini`. Fergus, Ilka and Pasco fade out at the chest: crop above it. The portraits have slightly different sizes: scale them to match the calm ones.
 - **Tam's scarf stays one single long scarf.** The second end in `tam-afraid` is a slip of the drawing.
 - Files: the full PNG pictures are in the owner's private picture page; copies follow here.
+
+## Approved by the owner on 2026-12-25, in the main conversation
+
+- **Halfloaf's bell tower:** `halfloaf-bell-tower.jpeg` ("Build this tower"). The owner was told these differences and agreed to them: the bell is about 5.4 m wide, and tower and arches grow with it; the hammer strikes the thick rim; the ledge with the boiler has strong support down to the ground and a ladder; pipes are iron and brass, because copper belongs to Doorstep. The floating rock below is only the drawing's.
