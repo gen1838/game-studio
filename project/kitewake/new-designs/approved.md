@@ -14,5 +14,5 @@ The older portraits and kites from before these pictures are stand-ins until the
 ## Working views, 2026-12-25 (made from the approved pictures; the owner has not commented on them yet)
 
 - `tam-turnaround-gemini.png`: front, side and back at one scale. For the scarf's length, `tam-final-gemini.png` wins.
-- `house-back-gemini.png`: the back, which the approved picture never showed. Its back door, windows, rope and barrel are new. The woodpile is left out of the game, because wood is scarce and never burnt (`project/environment/kitewake/logic.md`, scarce things).
+- `house-back-gemini.png`: the back, which the approved picture never showed. Its back door and windows are new. On 2026-12-25 the owner asked for everything along its back wall: woodpile, both rope coils and barrel. The woodpile is mending wood for decks and wings, not firewood, so it fits the scarce wood in `project/environment/kitewake/logic.md`.
 - `house-side-gemini.png`: the staircase wall, flat. Its balcony is longer than approved; `house-final-gemini.png` wins.

@@ -107,7 +107,7 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 
 ### The approved house, explained
 
-The drum is law 5: the pipe at its foot comes from the spring, the upper one warms the wall. The chimney is mostly a steam vent, safe under thatch (p). Ropes and stones answer the wind; the vane shows it to pilots. The balcony crane is Pasco's hand winch for sacks (p), not the harbour's. The net stops what the wind rolls (p). The small rock beneath only frames the picture: on Doorstep the house stands on the rim.
+The drum is law 5: the pipe at its foot comes from the spring, the upper one warms the wall. The chimney is mostly a steam vent, safe under thatch (p). Ropes and stones answer the wind; the vane shows it to pilots. The balcony crane is Pasco's hand winch for sacks (p), not the harbour's. The net stops what the wind rolls (p). The woodpile behind the house is mending wood for deck and wings, never fuel. The small rock beneath only frames the picture: on Doorstep the house stands on the rim.
 
 ## 3. Where today's design breaks its own logic
 
