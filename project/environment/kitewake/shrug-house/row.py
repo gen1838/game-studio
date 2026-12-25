@@ -8,6 +8,7 @@ TILES=['roof:#ffffff','roof:#f7ece6','roof:#fff6ea','roof:#eedcd4','paint:#dcae8
 class Clay(House):
     """the clay plaster picture has its damp foot at the bottom, so it stands on the ground: 5 m high, and mirrored above 4.6 m"""
     def uv(s,c,p,fn,o):
+        if c.startswith('worn'): return o['field'](p,fn)
         if not c.startswith('wall'): return (0,0)
         z=p[2]+o.get('up',0.); z=max(0.,z if z<4.6 else 9.2-z); return ((p[1]/5+.13) if abs(fn[0])>=abs(fn[1]) else (p[0]/5+.52),.012+z/5.1)
 def split(o,z):

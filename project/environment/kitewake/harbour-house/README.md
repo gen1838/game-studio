@@ -11,6 +11,7 @@ The back follows `house-back-gemini.png`; where pictures differ, the final one w
 | `house_tall.glb` | 996 | 188 | Narrow village house, two floors; the chimney ends just below its steam vent |
 | `house_stilts.glb` | 992 | 200 | House on a platform with two posts |
 
+- **Worn plaster is painted, never modelled, unless the drawing shows real depth.** This holds for the houses of every island. No stones, no holes, no ink line round it: a flat, ragged patch with one or two soft tones and a thin broken edge.
 - Triangles are without ink. Each file has two objects, `<name>` and `far_<name>`. Show only one of them at a time.
 - Origin in the middle of the base at ground level. The door side is -Y in Blender, +Z in Godot. Metres.
 - Village houses keep the place, size and door side of the stand-ins in `kitewake/sky/kit.gd`. Bases go 8 m down, for slopes.

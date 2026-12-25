@@ -4,6 +4,7 @@ import sys,os,math,numpy as np
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','harbour-house'))
 import parts; from parts import *
 from row import KIND,small,nm,split,clean,Clay as House
+from worn import WORN,FRONT,EDGE,field
 parts.PICTURES=os.path.dirname(os.path.abspath(__file__))
 W,L=6.17,9.04; XR=-W/2; ORIGIN=(XR,L/2,0.); Y0,Y1=-.34,9.72; AP,S=5.33,.633; EAVE=3.42; C_,S_=1/math.hypot(1,S),S/math.hypot(1,S)
 zt=lambda d:AP-S*d
@@ -136,31 +137,28 @@ def house():
     window(h,R_,2.02,3.31,1.09,2.27,cuts,(2,3),(.25,.17),(-.0,.015)); shutter(h,R_,1.31,2.0,1.02,2.22,False); shutter(h,R_,3.34,4.05,1.04,2.24,True)
     # sides that the picture does not show: plain, from the same pieces
     window(h,L_,2.0,2.9,1.2,2.2,cuts,(2,2)); window(h,L_,6.0,6.9,1.2,2.2,cuts,(2,2)); window(h,B_,-3.45,-2.75,3.38,4.03,cuts,(2,2)); window(h,B_,-2.2,-1.2,1.2,2.25,cuts,(2,2))
-    cuts+=[hole(h,G_,P) for P in BARE['gable']]+[hole(h,R_,P) for P in BARE['long']]; h.carve(body,cuts); nm(body,'wall')
+    h.carve(body,cuts); worn(h,body,('corner_gable','corner_long','door_gable','door_side')); nm(body,'wall')
     clean(split(body,0.))
     # masonry bench for pumpkins, bare stones
-    bench=h.hull([(x,y,z) for x,y in ((-.08,1.05),(.78,1.05),(.78,4.08),(-.08,4.08)) for z in (-2.,.40)]+[(x,y,.50) for x,y in ((-.08,1.08),(.70,1.12),(.70,4.0),(-.08,4.05))],WALL); bench['c']=[PALE if np.mean(bench['v'][q],0)[2]>.42 else WALL for q in bench['f']]; h.carve(bench,[hole(h,F_,P) for P in BARE['bench']]); nm(bench,'bench'); clean(split(bench,0.))
-    stones(h)
+    bench=h.hull([(x,y,z) for x,y in ((-.08,1.05),(.78,1.05),(.78,4.08),(-.08,4.08)) for z in (-2.,.40)]+[(x,y,.50) for x,y in ((-.08,1.08),(.70,1.12),(.70,4.0),(-.08,4.05))],WALL); top=lambda p,fn:field('bench_front',p[1],(FRONT-p[0])+max(0,p[2]-EDGE)*.6)
+    bench['c']=['worn:#ffffff' if np.mean(bench['v'][q],0)[2]>.42 else WALL for q in bench['f']]; bench['q']=lambda p:p[0]>.6 and p[2]>.39 and p[1]<3.9
+    worn(h,bench,('bench_front','bench_side','bench_end')); nm(bench,'bench'); clean(split(bench,0.)); side=bench['field']; bench['field']=lambda p,fn:top(p,fn) if fn[2]>.3 else side(p,fn)
     chimney(h); pipes(h); marks(h); return h
-F_=(V(.78,0,0),V(0,1,0),V(1,0,0)) # front of the bench
-JOINT='paint:#7d5a45'; ROCK=['paint:#dcb894','paint:#cda781','paint:#e3c5a4']
-BARE=dict( # ragged holes in the plaster, 4 cm deep
- gable=[[(-3.95,1.44),(-3.87,1.38),(-3.835,1.14),(-3.86,.93),(-3.94,.78),(-4.01,.84),(-4.03,.98),(-4.20,1.08),(-4.11,1.22),(-3.99,1.27)],
-        [(.3,1.02),(-.08,1.0),(-.21,.90),(-.26,.76),(-.37,.66),(-.31,.53),(-.13,.47),(-.09,.33),(.3,.30)]],
- long=[[(-.3,1.02),(.09,.99),(.24,.91),(.40,.86),(.44,.70),(.35,.58),(.16,.52),(.11,.36),(-.3,.30)]],
- bench=[[(.7,.7),(1.66,.7),(1.60,.35),(1.46,.27),(1.40,.15),(1.21,.11),(.7,.17)],[(3.52,.7),(4.4,.7),(4.4,.09),(3.99,.13),(3.86,.25),(3.65,.31)]])
-def hole(h,pl,P): return plate(h,pl,P,-.05,.3,JOINT)
-def stones(h):
-    """stones with joints behind the holes: the plaster is broken away over them"""
-    s=lambda pl,P,c:plate(h,pl,P,-.12,-.024,ROCK[c],'bare stone')
-    s(G_,[(-4.22,1.115),(-3.82,1.145),(-3.82,1.46),(-4.0,1.46)],0); s(G_,[(-4.22,1.04),(-4.015,.82),(-4.0,1.09),(-4.22,1.09)],1); s(G_,[(-3.975,.77),(-3.85,.77),(-3.82,1.115),(-3.965,1.095)],2)
-    b=-.024
-    for z0,z1,a,l,c in ((.28,.565,.36,.37,1),(.595,.80,.39,.23,0),(.83,1.04,.29,.42,2)): nm(h.box((-a,-b,z0),(b,l,z1),ROCK[c]),'bare stone') # corner stones, seen on both walls
-    nm(h.box((-.12,.265,.60),(b,.46,.795),ROCK[2]),'bare stone')
-    k=.78+b
-    for y0,y1,z0,z1,c in ((1.065,1.31,.02,.39,0),(1.34,1.75,.02,.39,2),(3.80,4.065,.02,.39,1),(3.4,3.77,.02,.39,0)): nm(h.box((.68,y0,z0),(k,y1,z1),ROCK[c]),'bare stone')
-    for o in h.solids:
-        if o['name']=='bare stone': o['q']=lambda p:True # the holes have the lines; those of the stones would show through the plaster
+def worn(h,o,names,depth=.05):
+    """lay the outlines of worn.py flat into the wall: cut them in, then push their floor back up to the plaster. No line there but the painted one"""
+    pl={n:[V(*q) for q in WORN[n][0]] for n in names}; h.carve(o,[plate(h,(pl[n][0],pl[n][1],pl[n][3]),[(a+0*b,b) if pl[n][2][2]==1 and pl[n][0][2]==0 else (a,b) for a,b in WORN[n][2]],-depth,.3 if not n.startswith('bench') else .2,'worn:#ffffff') for n in names])
+    ids={i for q,c in zip(o['f'],o['c']) if c.startswith('worn') for i in q}
+    for i in ids:
+        p=o['v'][i]
+        for O,U_,Z_,N in pl.values():
+            if abs((p-O)@N+depth)<2e-4: p+=N*depth
+    pts=np.array([o['v'][i] for i in ids]); bm=bmesh.new(); mats=sorted(set(o['c'])); w=[bm.verts.new(p) for p in o['v']]
+    for q,c in zip(o['f'],o['c']): bm.faces.new([w[i] for i in q]).material_index=mats.index(c)
+    bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=3e-4); bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=2e-4); bm.verts.index_update(); o['v']=np.array([q.co[:] for q in bm.verts]); o['f']=[[q.index for q in f.verts] for f in bm.faces]; o['c']=[mats[f.material_index] for f in bm.faces]; bm.free()
+    old=o['q']; o['q']=lambda p:bool(old and old(p)) or np.linalg.norm(pts-p,axis=1).min()<2e-3
+    def at(p,fn):
+        n=max(names,key=lambda n:(fn@pl[n][3]>.7)*10-min(np.linalg.norm(V((p-pl[n][0])@pl[n][1]-a,(p-pl[n][0])@pl[n][2]-b)) for a,b in WORN[n][2])); O,U_,Z_,N=pl[n]; return field(n,(p-O)@U_,(p-O)@Z_)
+    o['field']=at; return o
 def chimney(h):
     x0,x1,y0,y1=-2.53,-1.64,5.70,6.92; v=[]; xm=(x0+x1)/2; ym=(y0+y1)/2
     edge=[5.36,5.20,4.82,4.90,5.22,5.36,5.24,4.92,4.60,4.62,4.86,4.8,4.9,5.2,5.3,5.42,5.4,5.52,5.42,5.45] # the ragged end of the bare foot, round from the front left corner
@@ -227,8 +225,8 @@ def house_far():
     bx(h,R_,1.31,2.0,-.05,.07,1.02,2.22,OAKL); bx(h,R_,3.34,4.05,-.05,.07,1.04,2.24,OAKL); h.box((-.1,1.05,-2.),(.78,4.08,.5),WALL); h.box((-W-.6,-.42,2.75),(-W-.4,L+.7,2.95),GREY); h.box((-3.86,-.6,-.3),(-2.2,.1,.06),STEPS); return h
 # pairs of parts that are let into each other on purpose; every other crossing is a fault and build.py names it
 J=lambda a,*b:{tuple(sorted((a,q))) for q in b}
-JOINED=(J('wall','iron','boards','rafter','purlin','door','arch stone','step','window','lintel','sill','bench','bare stone','chimney','pipe clip')
+JOINED=(J('wall','iron','boards','rafter','purlin','door','arch stone','step','window','lintel','sill','bench','chimney','pipe clip')
  |J('boards','tile','eave tiles','verge','eave board','rafter','purlin','chimney','wall')|J('eave tiles','tile','verge','eave board')|J('tile','verge','ridge bed','chimney')|J('eave board','rafter')
- |J('ridge tile','ridge bed','ridge tile')|J('iron','door','iron')|J('door','step','door')|J('window','window')|J('shutter','shutter')|J('bench','bare stone')
+ |J('ridge tile','ridge bed','ridge tile')|J('iron','door','iron')|J('door','step','door')|J('window','window')|J('shutter','shutter')
  |J('chimney','bare stone','chimney boards','chimney tile')|J('chimney tile','chimney boards','chimney tile')|J('pipe clip','copper pipe','down pipe')|J('copper pipe','tap')|J('gutter','down pipe')|J('plinth','wall','step','door','window')|J('shutter','window','sill','lintel')|J('window','sill','lintel')|J('boards','arch stone')|J('door','arch stone')|J('cap','chimney')|J('tile','ridge tile')|J('ridge tile','boards','verge')|J('step','arch stone')|J('step','step')|J('bare stone','bare stone')|J('shutter','wall')|J('chimney','chimney')|J('purlin','verge'))
 BUILD=dict(shrug_house=(house,house_far,ORIGIN)); BUILD.update({k:(lambda k=k,i=i:small(k,False,20+i),lambda k=k:small(k,True),(0,0,0)) for i,k in enumerate(KIND)})

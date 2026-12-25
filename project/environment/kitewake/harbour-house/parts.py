@@ -146,11 +146,11 @@ class House:
                         else: n=o['n'](v[i],fn)
                         uv.append(s.uv(c,v[i],fn,o)); ns.append(n/max(np.linalg.norm(n),1e-9)); al.append(0. if q[i] else 1.)
             vs.append(v-origin); off+=len(v)
-        me=bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in np.concatenate(vs)],[],fs); mats=['wall','roof','trim','lamp','paint']; used=[m for m in mats if any(c.startswith(m+':') for c in cs)]
+        me=bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in np.concatenate(vs)],[],fs); mats=['wall','roof','trim','lamp','paint','worn']; used=[m for m in mats if any(c.startswith(m+':') for c in cs)]
         for m in used:
             x=bpy.data.materials.get(m) or bpy.data.materials.new(m); x.use_nodes=True; b=x.node_tree.nodes.get('Principled BSDF'); b.inputs['Base Color'].default_value=(1,1,1,1); b.inputs['Roughness'].default_value=1; b.inputs['Metallic'].default_value=0
             if m=='lamp': b.inputs['Emission Color'].default_value=(1,.76,.4,1); b.inputs['Emission Strength'].default_value=1
-            f=os.path.join(PICTURES,{'wall':'plaster.png','roof':'thatch.png'}.get(m,'-'))
+            f=os.path.join(PICTURES,{'wall':'plaster.png','roof':'thatch.png','worn':'worn.png'}.get(m,'-'))
             if os.path.exists(f) and not name.startswith('far_') and not b.inputs['Base Color'].is_linked: t=x.node_tree.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f,check_existing=True); x.node_tree.links.new(t.outputs[0],b.inputs['Base Color'])
             me.materials.append(x)
         me.polygons.foreach_set('material_index',[used.index(c.split(':')[0]) for c in cs])
