@@ -27,11 +27,11 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 
 - **Water, heat:** a spring near the harbour; a short pipe to the harbour house, a long one to the hoist. Stoves burn heather stalks (p).
 - **Food:** honey, beans, hens (p); flour from Halfloaf.
-- **Moving:** 212 steps, a hoist for boxes, kites.
+- **Moving:** 212 steps, a hoist for boxes, kites. The harbour winch has the islands' only copper wheel, made from every household's best pan before metal ran short (n). It is safe from the furnace while the lane is open (n).
 - **Harbour here because** the hill breaks the wind.
 - **Danger:** the crest is windiest. Cloud takes the lower street in 24.
 - **Built with** its own stone and lime, straw from Halfloaf (p), short beams.
-- **You see:** hives beside heather, flags pointing out over the deck, a dead hoist.
+- **You see:** hives beside heather, flags pointing out over the deck, a dead hoist, a patched copper wheel with one round, hive-blue plate (n).
 
 ### Shrug: clay, tiles, pumpkins
 
@@ -116,7 +116,7 @@ Computed from the files; nothing was flown.
 | # | Break | Smallest change | Role |
 |---|---|---|---|
 | 1 | **Six warm columns stand over nothing,** 115 m or more off any rim: `first_air` in flight 2; `north`, `east`, `west` in 3; `north`, `east` in 6 | A low, bare, sunlit rock under the four in 2 and 3. Flight 6 moves its two columns, about 200 m, onto the rocks of 3 | levels, environment |
-| 2 | **Scarce metal is everywhere.** Each harbour wheel is a 14 m copper gear, about 380 tonnes as drawn. Kilns wear copper. Many houses own a drum | Wooden wheels, thin brass teeth; tiled kilns; one shared pipe for each row | props, environment |
+| 2 | **Scarce metal is everywhere.** Each harbour wheel is a 14 m copper gear, about 380 tonnes as drawn. Kilns wear copper. Many houses own a drum | Copper on Doorstep only (the owner's choice), as thin plates over timber (p); elsewhere wooden wheels, thin brass teeth; tiled kilns; one shared pipe for each row | props, environment |
 | 3 | **Flight 1's falling air** is called Sunday's sheltered side, but lies 470 m along the lane; the wind blows across | Keep the air. Say that it rose over Shrug (law 8) | levels |
 | 4 | **212 steps climb 114 m:** 54 cm each, for a man of seventy | Steps of 18 cm with long sloping treads | environment |
 | 5 | **Shrug's wheels stop at cloud 120,** but the bowl drowns at 80 | Stop them at `gone_at`; no bowl air from 15 | environment, levels |
