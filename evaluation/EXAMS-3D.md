@@ -49,3 +49,5 @@ Written on 2026-12-24, before any of these exams existed. The rules below do not
 | environment | 3 | Made harder | Each island visited twice, an enemy kite that must stand out before the deck, lines from 350 m, harder reading. Author's estimate for the first answer: about 46. Second fairness check under way |
 | ux | 2 | Judging sheet, noted after the first attempt was judged (3 of 18 replies in) | The sheet asks which way the pilot should turn but does not say that the key means *towards* the danger, so a judge who places the danger correctly and turns away gets half a mark. The scores as written stay the main result. A recount that gives the full mark whenever the side of the danger is right is reported beside it for all six |
 | economy | 2 | Repaired | 2,304 games on seeds nobody tuned on. Reference 58.4 (spread of one answer 0.8), naive 30.6, sample 6.5. The newcomer now saves as the brief says |
+| npc | 2 | Plain agent | 79.7: too easy (over 75). Back to the author |
+| environment | 3 | Second fairness check | Draws made in `update` counted but not shown by the tool; the enemy tried in only two places a picture. Both being repaired |
