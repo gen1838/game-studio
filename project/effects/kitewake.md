@@ -18,8 +18,8 @@ By `effects`, 2026-12-26. **Look:** *no* = before the approved anime look, *near
 | Fire | Someone works here | props, houses | **yes** |
 | Great bell | Maud rings | `Effects.great_bell` | **yes**, new |
 | Line; glint | You threw, you hold it; Vesna looks soon | `line_*`; `mirror_glints` | **yes**, new |
-| Cloud wisps | You are in cloud | effects | no |
-| Snow, rain | Weather | environment | no |
+| Scraps of cloud | You are in cloud, and you move | effects | **yes**, new |
+| Snow, rain | Weather | environment, `set_falling` | **yes** once it calls `WeatherLook` |
 
 **One meaning, three looks:** sky, camera box and practice each draw their own seed. One should serve all.
 
@@ -27,14 +27,14 @@ By `effects`, 2026-12-26. **Look:** *no* = before the approved anime look, *near
 
 **No effect answers:** `cloud_entered`, `gate_passed`.
 
-**Less motion:** of my effects the great bell, line, steam, seeds, wake and speed lines obey `reduce_motion`.
+**Less motion:** of my effects the great bell, line, steam, seeds, weather, wake and speed lines obey `reduce_motion`.
 
 **Flashing, from the code:** the false bell dips twice in 2.2 s, the great bell swells once. Several at once: not measured.
 
 ## Still to do, in order
 
 1. **Great bell** with its tower, when it stands.
-2. **Cloud wisps, snow, rain.**
+2. Faint streaks from the wing tips of a far rival.
 3. Seeds, steam and the gold wake in motion in a real flight.
 
 ## Shared rules
@@ -43,6 +43,10 @@ By `effects`, 2026-12-26. **Look:** *no* = before the approved anime look, *near
 - One wind: 6 m/s east, 1.5 south, as the steam had.
 - Movement reads game time: same second, same picture.
 - Gold and climbing belong to lift alone.
+
+## At night
+
+An unmarked rival has only 1.5 to 1 against the sky: `night-rivals.md`.
 
 ## Not known
 

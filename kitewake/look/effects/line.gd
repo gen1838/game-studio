@@ -10,8 +10,10 @@ const CRATES := &"crates"
 const TAKEN := &"on_a_line"
 ## Metres from the middle of a crate up to its lid, where the hook holds.
 const LID := 0.65
+## On a node of CRATES that hangs there from the start, without a throw: where the rope ends, from its origin.
+const TIED := &"tied"
 const PLACES := 17
-## Metres: `later.hook_reach`, and how far off a crate still draws the throw.
+## Metres: `carry.hook_reach`, and how far off a crate still draws the throw.
 const OUT := 8.0
 const SEES := 30.0
 ## Seconds: it flies out, hangs for as long as it can catch (LINE_SECONDS in flights/pieces/hook.gd), and comes in.
@@ -50,6 +52,7 @@ func be_calm(calm: bool) -> void:
 
 
 func clear() -> void:
+	_paint.set_shader_parameter(&"hooked", true)
 	_kite = null
 	_held = null
 	visible = false
@@ -81,6 +84,15 @@ func caught(kite: Node3D) -> void:
 	_age = 0.0
 
 
+## `load_` hangs on the kite already: no throw, no trembling.
+func tie(kite: Node3D, load_: Node3D) -> void:
+	_kite = kite
+	_held = load_
+	_held.set_meta(TAKEN, true)
+	_age = 10.0
+	_paint.set_shader_parameter(&"hooked", false)
+
+
 func follow(delta: float) -> void:
 	if not is_instance_valid(_kite) or not _kite.is_inside_tree():
 		clear()
@@ -96,7 +108,8 @@ func follow(delta: float) -> void:
 	var swing: float
 	var arc := 0.0
 	if _held != null:
-		to = _held.get_global_transform_interpolated().origin + Vector3.UP * LID
+		var there := _held.get_global_transform_interpolated()
+		to = there * (_held.get_meta(TIED) as Vector3) if _held.has_meta(TIED) else there.origin + Vector3.UP * LID
 		# It snaps tight and trembles, then hangs in a slight bow.
 		slack = lerpf(0.02, 0.07, minf(_age, 1.0)) * from.distance_to(to)
 		swing = 0.0 if _calm else 0.45 * exp(-_age * 4.5) * cos(_age * 34.0)

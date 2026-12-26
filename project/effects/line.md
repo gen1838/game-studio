@@ -18,6 +18,7 @@ Caught: trembles | about 0.5, then a slight bow
 - Nobody calls it. It answers `line_thrown` and `line_caught`.
 - Whoever makes a crate puts its node into the group `crates`, with its origin in the middle of the box. The line ends 0.65 m above that, on the lid.
 - It holds its crate as long as the node lives. A second crate gets a line of its own.
+- A thing in `crates` that hangs beside him from the start gets the meta `tied`: a Vector3, where the rope ends, from its origin. It then has a rope without a throw, and no hook.
 - Without a crate it flies straight ahead.
 - Less motion: no waves, no trembling.
 - One draw for each line, none while it is in.
@@ -36,5 +37,7 @@ Both at the game's camera on clear sky | PASS by eye; the first version failed: 
 Less motion | PASS by eye
 New ways of drawing in flight | PASS for these, in a private check
 In cloud or at night | NOT_RUN
-A real crate in flight 8, Vesna in flight 17 | NOT_RUN
+Flight 8: thrown and caught three times, two crates and the goose held at once | PASS by eye
+Flight 16: the tied bell at 1, 3 and 30 s | PASS by eye; the first version failed: a hook stood out above the yoke
+Vesna in flight 17 | NOT_RUN
 Frame time on a player's computer | NOT_RUN

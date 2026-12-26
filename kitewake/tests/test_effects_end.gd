@@ -279,3 +279,55 @@ func _beside(bells: BellGlow, place: Vector3) -> float:
 	var camera := bells.get_viewport().get_camera_3d().get_global_transform_interpolated().origin
 	var light: Node3D = bells._ringing[-1]["shown"]
 	return rad_to_deg((light.global_position - camera).angle_to(place - camera))
+
+
+## What hangs beside him from the start, marked "tied", has its rope without a throw, and leaves the thrown line free.
+func test_a_tied_load_has_a_rope(t: Check) -> void:
+	Game.start_flight("first_flight", 7)
+	var me := Game.world.player
+	me.pilot = Level.new()
+	var bell := Node3D.new()
+	bell.set_meta(LineLook.TIED, Vector3(0.0, 0.1, 0.0))
+	Game.world.add_child(bell)
+	bell.add_to_group(LineLook.CRATES)
+	bell.position = me.position + Vector3(2.3, 0.2, 0.0)
+	await t.ticks(5)
+	await _as_drawn(t)
+	var effects := Game.world.get_node(^"Effects")
+	var rope: LineLook = effects.line
+	t.ok(rope.visible and rope._held == bell, "the rope is there by itself")
+	Events.line_thrown.emit(me)
+	await t.ticks(3)
+	await _as_drawn(t)
+	t.ok(effects.line != rope and effects.line.visible and rope.visible, "a throw takes another line")
+	bell.free()
+	await t.ticks(3)
+	await _as_drawn(t)
+	t.ok(not rope.visible, "no bell, no rope")
+	Game.to_harbour()
+
+
+## Scraps of cloud only inside a cloud; "Less motion" reaches what already falls and what comes later.
+func test_scraps_only_in_cloud(t: Check) -> void:
+	Game.load_progress("")
+	Options.put("reduce_motion", true)
+	Game.start_flight("the_letter", 1)
+	var me := Game.world.player
+	me.pilot = Level.new()
+	var mist: WeatherLook = Game.world.get_node(^"Effects").mist
+	var clear := Vector3(0, 262, 200)
+	var inside := Vector3(10, 205, 690)
+	t.ok(Air.sample(clear).cloud < 0.05 and Air.sample(inside).cloud > 0.9, "the two places are clear and in cloud")
+	for place: Vector3 in [clear, inside, clear]:
+		Game.world.put(me, {"position": [place.x, place.y, place.z], "yaw": 0, "speed": 26})
+		await t.ticks(5)
+		await _as_drawn(t)
+		var there := Air.sample(mist.get_viewport().get_camera_3d().get_global_transform_interpolated().origin).cloud
+		t.equal(mist.visible, there > 0.5, "scraps where the cloud is %.2f" % there)
+	var snow := WeatherLook.snow()
+	Game.world.add_child(snow)
+	t.equal((snow.material_override as ShaderMaterial).get_shader_parameter(&"calm"), 1.0, "less motion: snow that comes later")
+	WeatherLook.be_calm(false)
+	t.equal((snow.material_override as ShaderMaterial).get_shader_parameter(&"calm"), 0.0, "and back, while it falls")
+	Game.to_harbour()
+	Game.load_progress("")

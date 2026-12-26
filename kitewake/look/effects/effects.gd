@@ -20,6 +20,8 @@ var _full: Array[LineLook] = []
 var cloud_light := CloudLight.new()
 var seeds := SeedsLook.round_view()
 var leaves := LeavesLook.round_view()
+## Scraps of the cloud you are in: they show that you move.
+var mist := WeatherLook.scraps()
 
 ## Full hull of each kite: the most ever seen.
 var _hull: Dictionary = {}
@@ -49,7 +51,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line]:
+	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line, mist]:
 		add_child(part)
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
@@ -96,6 +98,7 @@ func _read_settings() -> void:
 	speed_lines.be_calm(calm)
 	marks.be_calm(calm)
 	line.be_calm(calm)
+	WeatherLook.be_calm(calm)
 	for held in _full:
 		held.be_calm(calm)
 
@@ -125,6 +128,8 @@ func _process(delta: float) -> void:
 	seeds.follow(maxf(air.lift - 0.5, 0.0), delta)
 	leaves.follow(maxf(-air.lift - 0.5, 0.0), delta)
 	_shine(delta)
+	mist.follow(air.cloud)
+	_tie_loads()
 	line.follow(delta)
 	for held in _full:
 		held.follow(delta)
@@ -207,6 +212,13 @@ func _free_line() -> LineLook:
 		line.be_calm(Options.on("reduce_motion"))
 		add_child(line)
 	return line
+
+
+## What hangs beside the player from the start gets its rope without a throw.
+func _tie_loads() -> void:
+	for load_: Node in get_tree().get_nodes_in_group(LineLook.CRATES):
+		if load_ is Node3D and load_.has_meta(LineLook.TIED) and not load_.has_meta(LineLook.TAKEN) and _player() != null:
+			_free_line().tie(_player(), load_)
 
 
 func _on_kite_removed(kite: Node3D) -> void:

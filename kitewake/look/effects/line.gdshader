@@ -10,6 +10,8 @@ uniform vec4 cord : source_color = vec4(0.93, 0.85, 0.68, 1.0);
 uniform vec4 iron : source_color = vec4(0.45, 0.47, 0.52, 1.0);
 uniform vec4 edge : source_color = vec4(0.13, 0.11, 0.13, 1.0);
 
+uniform bool hooked = true; // false: tied to what hangs there, with no hook to be seen
+
 varying flat float part;
 varying vec2 spot;   // the rope: metres along it and pixels aside; the hook: its own card, -1 to 1
 varying float half_; // of the rope, in pixels
@@ -30,7 +32,7 @@ void vertex() {
 	} else {
 		vec3 way = normalize(rope[16] - rope[14] + vec3(0.0, 0.0, 1e-4));
 		float pixel = max(distance(rope[16], CAMERA_POSITION_WORLD), 0.1) * 2.0 / (1080.0 * zoom);
-		float size = max(0.55, 17.0 * pixel);
+		float size = hooked ? max(0.55, 17.0 * pixel) : 0.0;
 		vec3 aside = normalize(cross(way, rope[16] - CAMERA_POSITION_WORLD) + vec3(1e-5));
 		p = rope[16] + (way * (UV.y + 0.75) + aside * UV.x) * size;
 		spot = UV;
