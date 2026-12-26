@@ -12,6 +12,7 @@ func press(part: String) -> void:
 			return
 	d.note("NOT FOUND " + part)
 func play() -> void:
+	d.free_drawing = true
 	RenderingServer.render_loop_enabled = true
 	var a: float = Time.get_ticks_msec(); var t0: int = Engine.get_process_frames(); var p0: int = d.ticks
 	await d.wait(0.5)
@@ -31,7 +32,7 @@ func look(name: String) -> void:
 	var last: Image = null
 	var began: int = d.ticks
 	for i: int in 400:
-		if d.ticks - began > 215 or (not slow and i >= 24): break
+		if d.ticks - began > 215 and not Game.preparing or (not slow and i >= 24): break
 		await RenderingServer.frame_post_draw
 		var im: Image = get_viewport().get_texture().get_image()
 		im.convert(Image.FORMAT_RGB8)

@@ -1,0 +1,175 @@
+   0.02 LOADING COVER gone, wall 1.3 s
+   0.02 BUILD kite-ed9416344001 size (1280, 720)
+   0.05 TEXT+ Fly   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Settings   <@Button@25>
+   0.05 TEXT+ Leave the game   <@Button@26>
+   0.05 TEXT+ Choose   <@Label@28>
+   0.92 LOADING COVER up, wall 1.3 s
+   0.93 EVENT kite_added player
+   0.93 EVENT kite_added barnaby
+   0.93 EVENT phase_changed title flying
+   0.93 EVENT flight_started the_letter 1
+   0.95 TEXT+ The Letter   <@Control@86>
+   1.00 TEXT- Fly
+   1.00 TEXT- Practise flying
+   1.00 TEXT- Settings
+   1.00 TEXT- Leave the game
+   1.00 TEXT- Choose
+   1.00 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   1.47 flying true
+   1.47 EVENT goal_changed a1_f1_goal_dive
+   1.47 STEP
+   1.48 LOADING COVER gone, wall 27.5 s
+   1.48 LESSON SHOWS dive, height 170 speed 34
+   1.50 TEXT- The Letter
+   1.50 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+   1.50 STATE flying pos=(0,170,3649) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3529) v=34 hull=100.00 []
+   1.97 EVENT line_spoken barnaby a1_f1_005
+   2.00 AIR barnaby: Warm up first! I want no excuses.
+   2.00 STATE flying pos=(0,169,3632) v=34.1 hull=100.00 flags=[] | barnaby (-32,176,3512) v=34 hull=100.00 []
+   2.17 PICTURE clumsy_dive  wall 31 s
+   2.50 STATE flying pos=(1,169,3615) v=34.1 hull=100.00 flags=[] | barnaby (-32,176,3495) v=34 hull=100.00 []
+   3.00 STATE flying pos=(1,168,3598) v=34.2 hull=100.00 flags=[] | barnaby (-32,176,3478) v=34 hull=100.00 []
+   3.50 STATE flying pos=(1,162,3582) v=35.3 hull=100.00 flags=[] | barnaby (-32,176,3461) v=34 hull=100.00 []
+   4.00 STATE flying pos=(1,151,3567) v=37.7 hull=100.00 flags=[] | barnaby (-32,176,3444) v=34 hull=100.00 []
+   4.50 STATE flying pos=(1,138,3553) v=40.5 hull=100.00 flags=[] | barnaby (-32,176,3427) v=34 hull=100.00 []
+   5.00 STATE flying pos=(1,123,3538) v=43.3 hull=100.00 flags=[] | barnaby (-32,176,3410) v=34 hull=100.00 []
+   5.17 LESSON SHOWS done, height 118 speed 44
+   5.20 LESSON Dive for speed | Done
+   5.40 AIR (gone)
+   5.50 STATE flying pos=(0,108,3522) v=45.8 hull=100.00 flags=[] | barnaby (-32,172,3394) v=34 hull=100.00 []
+   5.53 EVENT line_spoken barnaby a1_f1_006
+   5.60 AIR barnaby: Nose down! Watch me drop!
+   5.85 PICTURE clumsy_done  wall 37 s
+   6.00 STATE flying pos=(-0,93,3504) v=47.4 hull=100.00 flags=[] | barnaby (-32,162,3380) v=36 hull=100.00 []
+   6.35 EVENT gate_passed player 0
+   6.35 EVENT goal_changed a1_f1_goal_climb
+   6.35 STEP
+   6.35 EVENT line_spoken barnaby a1_f1_007
+   6.37 LESSON SHOWS climb, height 85 speed 47
+   6.40 LESSON Pull up and gain height | Hold the nose up. Speed turns into height.
+   6.50 STATE flying pos=(-0,84,3482) v=47.1 hull=100.00 flags=[] | barnaby (-32,150,3365) v=39 hull=100.00 []
+   7.00 STATE flying pos=(1,81,3459) v=46.2 hull=100.00 flags=[] | barnaby (-32,144,3347) v=38 hull=100.00 []
+   7.05 PICTURE clumsy_climb  wall 42 s
+   7.50 STATE flying pos=(0,80,3436) v=45.5 hull=100.00 flags=[] | barnaby (-32,148,3329) v=35 hull=100.00 []
+   8.00 STATE flying pos=(-2,79,3414) v=44.4 hull=100.00 flags=[] | barnaby (-32,157,3315) v=32 hull=100.00 []
+   8.40 AIR (gone)
+   8.50 STATE flying pos=(-3,85,3393) v=41.3 hull=100.00 flags=[] | barnaby (-32,165,3301) v=30 hull=100.00 []
+   8.60 AIR barnaby: Now up! Spend all that speed!
+   9.00 STATE flying pos=(-3,97,3378) v=36.9 hull=100.00 flags=[] | barnaby (-32,173,3289) v=28 hull=100.00 []
+   9.50 STATE flying pos=(-3,110,3366) v=33.1 hull=100.00 flags=[] | barnaby (-32,179,3277) v=26 hull=100.00 []
+   9.97 LESSON SHOWS done, height 119 speed 30
+  10.00 LESSON Pull up and gain height | Done
+  10.00 STATE flying pos=(-3,120,3354) v=30.0 hull=100.00 flags=[] | barnaby (-32,184,3266) v=24 hull=100.00 []
+  10.50 STATE flying pos=(-4,128,3342) v=27.6 hull=100.00 flags=[] | barnaby (-32,187,3254) v=23 hull=100.00 []
+  10.65 PICTURE clumsy_done  wall 46 s
+  11.00 STATE flying pos=(-4,133,3330) v=25.7 hull=100.00 flags=[] | barnaby (-32,189,3243) v=23 hull=100.00 []
+  11.15 EVENT gate_passed player 1
+  11.15 EVENT goal_changed a1_f1_goal_seeds
+  11.15 STEP
+  11.15 EVENT line_spoken barnaby a1_f1_008
+  11.17 LESSON SHOWS circle, height 134 speed 26
+  11.20 AIR barnaby: Up for free! Circle in the seeds!
+  11.20 LESSON Circle where the golden seeds rise | Keep turning among the seeds. The air lifts you.
+  11.50 STATE flying pos=(-4,135,3318) v=25.4 hull=100.00 flags=[] | barnaby (-32,189,3232) v=21 hull=100.00 []
+  11.85 PICTURE clumsy_circle  wall 50 s
+  12.00 STATE flying pos=(-4,134,3305) v=25.8 hull=100.00 flags=[] | barnaby (-32,189,3222) v=19 hull=100.00 []
+  12.50 STATE flying pos=(-4,132,3292) v=26.8 hull=100.00 flags=[] | barnaby (-33,188,3212) v=19 hull=100.00 []
+  13.00 STATE flying pos=(-3,132,3278) v=27.3 hull=100.00 flags=[] | barnaby (-33,187,3203) v=19 hull=100.00 []
+  13.50 STATE flying pos=(-3,133,3265) v=27.2 hull=100.00 flags=[] | barnaby (-34,186,3194) v=19 hull=100.00 []
+  14.00 STATE flying pos=(-4,134,3251) v=27.2 hull=100.00 flags=[] | barnaby (-34,186,3184) v=19 hull=100.00 []
+  14.50 AIR (gone)
+  14.50 STATE flying pos=(-4,135,3238) v=27.1 hull=100.00 flags=[] | barnaby (-34,185,3175) v=19 hull=100.00 []
+  15.00 STATE flying pos=(-3,136,3224) v=27.2 hull=100.00 flags=[] | barnaby (-35,184,3165) v=19 hull=100.00 []
+  15.50 STATE flying pos=(-3,136,3211) v=27.5 hull=100.00 flags=[] | barnaby (-35,183,3156) v=19 hull=100.00 []
+  16.00 STATE flying pos=(-3,136,3197) v=27.8 hull=100.00 flags=[] | barnaby (-36,182,3146) v=19 hull=100.00 []
+  16.50 STATE flying pos=(-4,136,3183) v=28.3 hull=100.00 flags=[] | barnaby (-36,182,3137) v=19 hull=100.00 []
+  17.00 STATE flying pos=(-4,136,3169) v=28.5 hull=100.00 flags=[] | barnaby (-37,181,3127) v=19 hull=100.00 []
+  17.50 STATE flying pos=(-3,136,3154) v=28.8 hull=100.00 flags=[] | barnaby (-37,180,3118) v=19 hull=100.00 []
+  18.00 STATE flying pos=(-3,136,3140) v=29.0 hull=100.00 flags=[] | barnaby (-38,179,3108) v=19 hull=100.00 []
+  18.50 STATE flying pos=(-3,137,3125) v=29.0 hull=100.00 flags=[] | barnaby (-38,178,3099) v=19 hull=100.00 []
+  19.00 STATE flying pos=(-3,137,3111) v=29.1 hull=100.00 flags=[] | barnaby (-38,177,3090) v=19 hull=100.00 []
+  19.50 STATE flying pos=(-3,138,3096) v=29.0 hull=100.00 flags=[] | barnaby (-39,177,3080) v=19 hull=100.00 []
+  20.00 STATE flying pos=(-2,139,3082) v=29.1 hull=100.00 flags=[] | barnaby (-39,176,3071) v=19 hull=100.00 []
+  20.50 STATE flying pos=(-1,139,3067) v=29.4 hull=100.00 flags=[] | barnaby (-40,175,3061) v=19 hull=100.00 []
+  21.00 STATE flying pos=(-2,140,3053) v=28.6 hull=100.00 flags=[] | barnaby (-40,174,3052) v=19 hull=100.00 []
+  21.50 SIGN rise
+  21.50 STATE flying pos=(-9,141,3040) v=28.3 hull=100.00 flags=[] | barnaby (-41,173,3042) v=19 hull=100.00 []
+  22.00 STATE flying pos=(-18,145,3030) v=28.6 hull=100.00 flags=[] | barnaby (-41,174,3033) v=19 hull=100.00 []
+  22.50 STATE flying pos=(-28,149,3019) v=28.6 hull=100.00 flags=[] | barnaby (-42,176,3023) v=19 hull=100.00 []
+  23.00 STATE flying pos=(-36,152,3007) v=28.9 hull=100.00 flags=[] | barnaby (-42,180,3014) v=19 hull=100.00 []
+  23.50 STATE flying pos=(-42,156,2994) v=29.1 hull=100.00 flags=[] | barnaby (-42,183,3004) v=19 hull=100.00 []
+  24.00 STATE flying pos=(-44,160,2980) v=29.0 hull=100.00 flags=[] | barnaby (-43,186,2995) v=19 hull=100.00 []
+  24.50 STATE flying pos=(-45,164,2965) v=29.2 hull=100.00 flags=[] | barnaby (-43,189,2986) v=19 hull=100.00 []
+  25.00 STATE flying pos=(-45,169,2950) v=29.3 hull=100.00 flags=[] | barnaby (-43,192,2976) v=19 hull=100.00 []
+  25.50 STATE flying pos=(-43,173,2936) v=29.1 hull=100.00 flags=[] | barnaby (-41,195,2967) v=19 hull=100.00 []
+  26.00 STATE flying pos=(-36,176,2924) v=28.7 hull=100.00 flags=[] | barnaby (-41,199,2957) v=19 hull=100.00 []
+  26.50 STATE flying pos=(-25,180,2914) v=28.6 hull=100.00 flags=[] | barnaby (-41,202,2948) v=19 hull=100.00 []
+  27.00 STATE flying pos=(-12,184,2909) v=28.7 hull=100.00 flags=[] | barnaby (-39,205,2938) v=19 hull=100.00 []
+  27.50 STATE flying pos=(2,188,2907) v=28.5 hull=100.00 flags=[] | barnaby (-36,208,2930) v=19 hull=100.00 []
+  28.00 STATE flying pos=(16,193,2909) v=27.9 hull=100.00 flags=[] | barnaby (-31,211,2922) v=19 hull=100.00 []
+  28.50 STATE flying pos=(28,197,2916) v=27.3 hull=100.00 flags=[] | barnaby (-24,215,2915) v=19 hull=100.00 []
+  29.00 STATE flying pos=(36,202,2927) v=26.7 hull=100.00 flags=[] | barnaby (-16,218,2910) v=19 hull=100.00 []
+  29.50 STATE flying pos=(40,207,2939) v=26.1 hull=100.00 flags=[] | barnaby (-7,221,2907) v=19 hull=100.00 []
+  30.00 STATE flying pos=(41,212,2952) v=26.2 hull=100.00 flags=[] | barnaby (3,224,2906) v=20 hull=100.00 []
+  30.50 STATE flying pos=(40,216,2965) v=26.0 hull=100.00 flags=[] | barnaby (13,227,2908) v=21 hull=100.00 []
+  31.00 STATE flying pos=(36,221,2977) v=25.6 hull=100.00 flags=[] | barnaby (22,231,2912) v=21 hull=100.00 []
+  31.50 STATE flying pos=(27,225,2987) v=25.5 hull=100.00 flags=[] | barnaby (31,234,2918) v=21 hull=100.00 []
+  32.00 STATE flying pos=(17,229,2993) v=25.0 hull=100.00 flags=[] | barnaby (38,237,2926) v=22 hull=100.00 []
+  32.02 LESSON SHOWS done, height 229 speed 25
+  32.10 LESSON Circle where the golden seeds rise | Done
+  32.50 STATE flying pos=(5,234,2996) v=24.2 hull=100.00 flags=[] | barnaby (42,241,2936) v=22 hull=100.00 []
+  32.70 PICTURE clumsy_done  wall 58 s
+  33.00 STATE flying pos=(-7,238,2993) v=23.2 hull=100.00 flags=[] | barnaby (44,245,2947) v=22 hull=100.00 []
+  33.20 EVENT gate_passed player 2
+  33.20 EVENT goal_changed a1_f1_goal
+  33.20 STEP
+  33.20 EVENT line_spoken barnaby a1_f1_010
+  33.22 RESULT lesson over true after 33 s
+  33.25 TEXT+ Race Barnaby to Doorstep   <@Control@14>
+  33.30 AIR barnaby: First to Doorstep wins!
+  33.30 LESSON (gone)
+  33.50 STATE flying pos=(-16,242,2986) v=22.6 hull=100.00 flags=[] | barnaby (44,248,2958) v=22 hull=100.00 []
+  34.00 STATE flying pos=(-22,246,2977) v=21.9 hull=100.00 flags=[] | barnaby (38,252,2967) v=21 hull=100.00 []
+  34.50 STATE flying pos=(-23,250,2966) v=21.6 hull=100.00 flags=[] | barnaby (30,255,2973) v=20 hull=100.00 []
+  35.00 STATE flying pos=(-24,253,2955) v=22.5 hull=100.00 flags=[] | barnaby (21,258,2975) v=19 hull=100.00 []
+  35.50 STATE flying pos=(-23,256,2944) v=23.6 hull=100.00 flags=[] | barnaby (12,261,2973) v=18 hull=100.00 []
+  35.90 AIR (gone)
+  36.00 STATE flying pos=(-22,259,2932) v=24.4 hull=100.00 flags=[] | barnaby (4,265,2968) v=17 hull=100.00 []
+  36.10 EVENT line_spoken tam a1_f1_020
+  36.20 AIR tam: What does the winner get?
+  36.50 STATE flying pos=(-21,263,2920) v=25.1 hull=100.00 flags=[] | barnaby (-1,268,2961) v=17 hull=100.00 []
+  37.00 STATE flying pos=(-20,266,2907) v=26.0 hull=100.00 flags=[] | barnaby (-3,271,2953) v=17 hull=100.00 []
+  37.50 STATE flying pos=(-19,269,2894) v=26.8 hull=100.00 flags=[] | barnaby (-5,274,2945) v=18 hull=100.00 []
+  38.00 STATE flying pos=(-18,272,2880) v=27.3 hull=100.00 flags=[] | barnaby (-6,277,2935) v=19 hull=100.00 []
+  38.50 STATE flying pos=(-18,276,2867) v=27.7 hull=100.00 flags=[] | barnaby (-7,280,2925) v=21 hull=100.00 []
+  39.00 AIR (gone)
+  39.00 STATE flying pos=(-18,278,2853) v=28.3 hull=100.00 flags=[] | barnaby (-8,283,2915) v=22 hull=100.00 []
+  39.13 EVENT line_spoken barnaby a1_f1_030
+  39.20 AIR barnaby: To be me, usually.
+  39.25 TEXT- Race Barnaby to Doorstep
+  39.30 SIGN (gone)
+  39.50 STATE flying pos=(-18,277,2838) v=28.8 hull=100.00 flags=[] | barnaby (-9,286,2904) v=23 hull=100.00 []
+  39.72 EVENT goal_changed [steer] Dive for speed. Golden seeds lift you fastest.
+  39.72 STEP
+  39.75 TEXT+ Dive for speed. Golden seeds lift you fastest.   <@Control@14>
+  40.00 STATE flying pos=(-17,277,2824) v=29.1 hull=100.00 flags=[] | barnaby (-9,289,2892) v=24 hull=100.00 []
+  40.50 STATE flying pos=(-17,277,2809) v=29.5 hull=100.00 flags=[] | barnaby (-10,291,2880) v=25 hull=100.00 []
+  41.00 STATE flying pos=(-17,276,2794) v=30.0 hull=100.00 flags=[] | barnaby (-11,293,2867) v=26 hull=100.00 []
+  41.50 AIR (gone)
+  41.50 STATE flying pos=(-16,276,2779) v=30.4 hull=100.00 flags=[] | barnaby (-12,295,2854) v=27 hull=100.00 []
+  41.70 EVENT line_spoken tam a1_f1_040
+  41.80 AIR tam: Nobody's lit that island in years.
+  42.00 STATE flying pos=(-16,275,2764) v=30.6 hull=100.00 flags=[] | barnaby (-13,293,2840) v=29 hull=100.00 []
+  42.50 STATE flying pos=(-15,273,2749) v=31.4 hull=100.00 flags=[] | barnaby (-14,291,2825) v=29 hull=100.00 []
+  43.00 STATE flying pos=(-15,272,2733) v=31.9 hull=100.00 flags=[] | barnaby (-15,289,2811) v=30 hull=100.00 []
+  43.50 STATE flying pos=(-14,272,2717) v=32.1 hull=100.00 flags=[] | barnaby (-17,287,2795) v=31 hull=100.00 []
+  44.00 STATE flying pos=(-13,270,2701) v=32.5 hull=100.00 flags=[] | barnaby (-18,285,2780) v=32 hull=100.00 []
+  44.50 STATE flying pos=(-12,268,2684) v=33.2 hull=100.00 flags=[] | barnaby (-19,283,2764) v=33 hull=100.00 []
+  45.00 TEXT- Dive for speed. Golden seeds lift you fastest.
+  45.00 STATE flying pos=(-10,266,2668) v=33.8 hull=100.00 flags=[] | barnaby (-20,280,2747) v=34 hull=100.00 []
+  45.20 AIR (gone)
+  45.22 GO ended early: flying to (0,180,1700)
+  45.22 SAVE FILE 
+  45.22 END errors=0

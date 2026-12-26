@@ -1,0 +1,1585 @@
+   0.02 LOADING COVER gone, wall 3.2 s
+   0.02 BUILD kite-6b823e88cc20 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Choose a flight   <@Button@25>
+   0.05 TEXT+ Settings   <@Button@26>
+   0.05 TEXT+ Leave the game   <@Button@27>
+   0.05 TEXT+ Choose   <@Label@29>
+   0.60 EVENT phase_changed title harbour
+   0.65 TEXT+ Harbour   <@Control@90>
+   0.65 TEXT+ Next   <@Label@92>
+   0.65 TEXT+ First Whistle   <@Control@93>
+   0.65 TEXT+ Fight Barnaby for the lane book.   <@Label@94>
+   0.65 TEXT+ The lane book   <@Button@97>
+   0.65 TEXT+ Title screen   <@Button@101>
+   0.65 TEXT- Leave the game
+   0.65 TEXT- Choose
+   1.35 TEXT+ Skip the talk   <@Button@105>
+   1.35 TEXT+ Back   <@Button@106>
+   1.35 TEXT- Harbour
+   1.35 TEXT- First Whistle
+   1.35 TEXT- Fight Barnaby for the lane book.
+   1.35 TEXT- Fly on
+   1.35 TEXT- The lane book
+   1.35 TEXT- Choose a flight
+   1.35 TEXT- Practise flying
+   1.35 TEXT- Settings
+   1.35 TEXT- Title screen
+   1.40 TALK barnaby: Mother says you can have the lane book for two pies. She had to shout it over the wheels.
+   2.13 LOADING COVER up, wall 4.9 s
+   2.15 TEXT+ First Whistle   <@Control@93>
+   2.15 TEXT+ Harbour   <@Control@90>
+   2.15 TEXT+ Fight Barnaby for the lane book.   <@Label@94>
+   2.15 TEXT+ Fly on   <@Button@95>
+   2.15 TEXT+ The lane book   <@Button@97>
+   2.15 TEXT+ Choose a flight   <@Button@98>
+   2.15 TEXT+ Practise flying   <@Button@99>
+   2.15 TEXT+ Settings   <@Button@100>
+   2.15 TEXT+ Title screen   <@Button@101>
+   2.15 TEXT- Skip the talk
+   2.15 TEXT- Back
+   2.15 EVENT kite_added player
+   2.15 EVENT kite_added barnaby
+   2.15 EVENT phase_changed harbour flying
+   2.15 EVENT flight_started first_whistle 1
+   2.20 TEXT- Harbour
+   2.20 TEXT- Next
+   2.20 TEXT- Fight Barnaby for the lane book.
+   2.20 TEXT- Fly on
+   2.20 TEXT- The lane book
+   2.20 TEXT- Choose a flight
+   2.20 TEXT- Practise flying
+   2.20 TEXT- Settings
+   2.20 TEXT- Title screen
+   2.50 STATE flying pos=(40,250,1580) v=34.0 hull=100.00 flags=[] | barnaby (75,285,1490) v=34 hull=100.00 []
+   2.68 EVENT goal_changed a1_f3_goal
+   2.68 EVENT hull_changed barnaby 150.00
+   2.70 LOADING COVER gone, wall 68.8 s
+   2.70 TEXT+ Beat Barnaby   <@Control@14>
+   2.70 TEXT- First Whistle
+   2.75 STATE flying pos=(40,250,1578) v=34.0 hull=100.00 flags=[] | barnaby (75,285,1488) v=34 hull=150.00 []
+   3.00 STATE flying pos=(40,250,1569) v=33.8 hull=100.00 flags=[] | barnaby (74,285,1479) v=35 hull=150.00 []
+   3.23 EVENT goal_changed a1_f3_hint_wait
+   3.25 TEXT+ Whistle first! Wait for Barnaby's.   <@Control@14>
+   3.25 TEXT- Beat Barnaby
+   3.25 STATE flying pos=(41,252,1561) v=33.2 hull=100.00 flags=[] | barnaby (71,285,1471) v=35 hull=150.00 []
+   3.50 STATE flying pos=(42,254,1553) v=32.6 hull=100.00 flags=[] | barnaby (69,285,1462) v=36 hull=150.00 []
+   3.75 STATE flying pos=(43,255,1545) v=32.1 hull=100.00 flags=[] | barnaby (67,286,1453) v=37 hull=150.00 []
+   4.00 STATE flying pos=(44,257,1538) v=31.6 hull=100.00 flags=[] | barnaby (67,287,1444) v=37 hull=150.00 []
+   4.18 EVENT line_spoken barnaby a1_f3_100
+   4.25 STATE flying pos=(45,259,1530) v=31.1 hull=100.00 flags=[] | barnaby (66,288,1435) v=38 hull=150.00 []
+   4.30 AIR barnaby: First one's wide. I'm a gentleman.
+   4.50 STATE flying pos=(46,261,1523) v=30.7 hull=100.00 flags=[] | barnaby (66,290,1426) v=38 hull=150.00 []
+   4.75 STATE flying pos=(47,262,1515) v=30.2 hull=100.00 flags=[] | barnaby (66,291,1416) v=39 hull=150.00 []
+   5.00 STATE flying pos=(48,264,1508) v=29.8 hull=100.00 flags=[] | barnaby (66,293,1406) v=39 hull=150.00 []
+   5.25 STATE flying pos=(49,266,1501) v=29.5 hull=100.00 flags=[] | barnaby (66,294,1397) v=40 hull=150.00 []
+   5.50 STATE flying pos=(50,267,1494) v=29.1 hull=100.00 flags=[] | barnaby (67,296,1387) v=40 hull=150.00 []
+   5.75 STATE flying pos=(51,268,1487) v=28.8 hull=100.00 flags=[] | barnaby (67,298,1377) v=40 hull=150.00 []
+   6.00 STATE flying pos=(52,270,1480) v=28.5 hull=100.00 flags=[] | barnaby (68,299,1367) v=41 hull=150.00 []
+   6.25 STATE flying pos=(53,271,1473) v=28.1 hull=100.00 flags=[] | barnaby (69,301,1357) v=41 hull=150.00 []
+   6.50 STATE flying pos=(53,273,1466) v=27.8 hull=100.00 flags=[] | barnaby (70,303,1347) v=41 hull=150.00 []
+   6.75 STATE flying pos=(54,274,1459) v=27.5 hull=100.00 flags=[] | barnaby (71,305,1337) v=41 hull=150.00 []
+   7.00 STATE flying pos=(55,275,1453) v=27.3 hull=100.00 flags=[] | barnaby (73,307,1327) v=41 hull=150.00 []
+   7.25 STATE flying pos=(56,277,1446) v=27.0 hull=100.00 flags=[] | barnaby (78,310,1318) v=40 hull=150.00 []
+   7.50 STATE flying pos=(57,278,1440) v=26.6 hull=100.00 flags=[] | barnaby (84,313,1311) v=39 hull=150.00 []
+   7.60 AIR (gone)
+   7.75 STATE flying pos=(58,280,1433) v=26.3 hull=100.00 flags=[] | barnaby (90,316,1304) v=39 hull=150.00 []
+   8.00 STATE flying pos=(60,281,1427) v=25.9 hull=100.00 flags=[] | barnaby (95,319,1297) v=38 hull=150.00 []
+   8.25 STATE flying pos=(61,283,1421) v=25.6 hull=100.00 flags=[] | barnaby (97,322,1288) v=37 hull=150.00 []
+   8.50 STATE flying pos=(62,284,1415) v=25.2 hull=100.00 flags=[] | barnaby (98,326,1279) v=37 hull=150.00 []
+   8.75 STATE flying pos=(64,286,1409) v=24.9 hull=100.00 flags=[] | barnaby (102,329,1272) v=36 hull=150.00 []
+   9.00 STATE flying pos=(65,287,1403) v=24.5 hull=100.00 flags=[] | barnaby (108,332,1266) v=35 hull=150.00 []
+   9.25 STATE flying pos=(67,289,1397) v=24.1 hull=100.00 flags=[] | barnaby (115,335,1262) v=35 hull=150.00 []
+   9.30 TEXT- Whistle first! Wait for Barnaby's.
+   9.50 STATE flying pos=(69,289,1392) v=23.9 hull=100.00 flags=[] | barnaby (122,338,1258) v=35 hull=150.00 []
+   9.75 STATE flying pos=(71,289,1386) v=24.2 hull=100.00 flags=[] | barnaby (129,341,1254) v=35 hull=150.00 []
+  10.00 STATE flying pos=(73,289,1381) v=24.5 hull=100.00 flags=[] | barnaby (136,344,1250) v=35 hull=150.00 []
+  10.25 STATE flying pos=(75,288,1375) v=24.9 hull=100.00 flags=[] | barnaby (144,347,1246) v=35 hull=150.00 []
+  10.50 STATE flying pos=(78,288,1369) v=25.2 hull=100.00 flags=[] | barnaby (151,350,1242) v=35 hull=150.00 []
+  10.75 STATE flying pos=(81,288,1364) v=25.6 hull=100.00 flags=[] | barnaby (158,353,1238) v=35 hull=150.00 []
+  11.00 STATE flying pos=(84,287,1358) v=25.9 hull=100.00 flags=[] | barnaby (166,356,1234) v=35 hull=150.00 []
+  11.25 STATE flying pos=(88,287,1352) v=26.2 hull=100.00 flags=[] | barnaby (174,358,1233) v=34 hull=150.00 []
+  11.50 STATE flying pos=(91,287,1347) v=26.5 hull=100.00 flags=[] | barnaby (182,360,1235) v=34 hull=150.00 []
+  11.75 STATE flying pos=(95,287,1342) v=26.7 hull=100.00 flags=[] | barnaby (189,361,1239) v=33 hull=150.00 []
+  12.00 STATE flying pos=(100,286,1337) v=27.0 hull=100.00 flags=[] | barnaby (195,363,1245) v=33 hull=150.00 []
+  12.25 STATE flying pos=(105,286,1332) v=27.2 hull=100.00 flags=[] | barnaby (198,364,1252) v=33 hull=150.00 []
+  12.50 STATE flying pos=(110,286,1328) v=27.2 hull=100.00 flags=[] | barnaby (199,365,1260) v=33 hull=150.00 []
+  12.75 STATE flying pos=(116,287,1324) v=26.6 hull=100.00 flags=[] | barnaby (198,365,1268) v=32 hull=150.00 []
+  13.00 STATE flying pos=(121,289,1321) v=26.0 hull=100.00 flags=[] | barnaby (194,366,1275) v=32 hull=150.00 []
+  13.25 STATE flying pos=(127,291,1318) v=25.5 hull=100.00 flags=[] | barnaby (188,366,1280) v=32 hull=150.00 []
+  13.50 STATE flying pos=(132,293,1315) v=25.0 hull=100.00 flags=[] | barnaby (181,366,1284) v=33 hull=150.00 []
+  13.75 STATE flying pos=(137,295,1312) v=24.5 hull=100.00 flags=[] | barnaby (173,367,1288) v=34 hull=150.00 []
+  14.00 STATE flying pos=(142,295,1309) v=24.3 hull=100.00 flags=[] | barnaby (166,367,1293) v=35 hull=150.00 []
+  14.25 STATE flying pos=(147,295,1306) v=24.6 hull=100.00 flags=[] | barnaby (158,368,1297) v=36 hull=150.00 []
+  14.50 STATE flying pos=(152,294,1302) v=24.5 hull=100.00 flags=[] | barnaby (151,368,1302) v=36 hull=150.00 []
+  14.75 STATE flying pos=(156,294,1298) v=24.3 hull=100.00 flags=[] | barnaby (144,369,1308) v=37 hull=150.00 []
+  15.00 STATE flying pos=(159,294,1292) v=24.0 hull=100.00 flags=[] | barnaby (138,368,1315) v=37 hull=150.00 []
+  15.25 STATE flying pos=(161,294,1287) v=23.6 hull=100.00 flags=[] | barnaby (132,365,1322) v=38 hull=150.00 []
+  15.50 STATE flying pos=(161,293,1281) v=23.3 hull=100.00 flags=[] | barnaby (126,362,1329) v=40 hull=150.00 []
+  15.75 STATE flying pos=(160,293,1275) v=23.1 hull=100.00 flags=[] | barnaby (120,359,1337) v=41 hull=150.00 []
+  16.00 STATE flying pos=(158,293,1270) v=22.8 hull=100.00 flags=[] | barnaby (114,357,1345) v=43 hull=150.00 []
+  16.25 STATE flying pos=(155,293,1265) v=22.5 hull=100.00 flags=[] | barnaby (109,354,1354) v=44 hull=150.00 []
+  16.50 STATE flying pos=(151,292,1261) v=22.2 hull=100.00 flags=[] | barnaby (104,351,1364) v=45 hull=150.00 []
+  16.75 STATE flying pos=(146,292,1258) v=21.9 hull=100.00 flags=[] | barnaby (99,348,1374) v=46 hull=150.00 []
+  17.00 STATE flying pos=(141,292,1256) v=21.7 hull=100.00 flags=[] | barnaby (95,346,1384) v=47 hull=150.00 []
+  17.25 STATE flying pos=(136,292,1255) v=21.4 hull=100.00 flags=[] | barnaby (91,344,1395) v=48 hull=150.00 []
+  17.50 STATE flying pos=(131,291,1255) v=21.2 hull=100.00 flags=[] | barnaby (88,341,1407) v=49 hull=150.00 []
+  17.75 STATE flying pos=(125,291,1256) v=20.9 hull=100.00 flags=[] | barnaby (84,339,1418) v=50 hull=150.00 []
+  18.00 STATE flying pos=(121,291,1258) v=20.7 hull=100.00 flags=[] | barnaby (81,337,1430) v=51 hull=150.00 []
+  18.25 STATE flying pos=(116,291,1261) v=20.5 hull=100.00 flags=[] | barnaby (78,335,1442) v=51 hull=150.00 []
+  18.50 STATE flying pos=(113,291,1265) v=20.2 hull=100.00 flags=[] | barnaby (76,333,1455) v=52 hull=150.00 []
+  18.75 STATE flying pos=(110,290,1269) v=20.1 hull=100.00 flags=[] | barnaby (73,331,1468) v=52 hull=150.00 []
+  19.00 STATE flying pos=(107,290,1273) v=20.3 hull=100.00 flags=[] | barnaby (71,329,1480) v=53 hull=150.00 []
+  19.25 STATE flying pos=(105,290,1278) v=20.6 hull=100.00 flags=[] | barnaby (69,327,1493) v=54 hull=150.00 []
+  19.50 STATE flying pos=(103,290,1283) v=21.1 hull=100.00 flags=[] | barnaby (66,326,1507) v=54 hull=150.00 []
+  19.75 STATE flying pos=(102,289,1288) v=21.5 hull=100.00 flags=[] | barnaby (64,324,1520) v=54 hull=150.00 []
+  20.00 STATE flying pos=(100,289,1293) v=21.9 hull=100.00 flags=[] | barnaby (62,323,1533) v=55 hull=150.00 []
+  20.25 STATE flying pos=(99,289,1298) v=22.3 hull=100.00 flags=[] | barnaby (60,321,1547) v=55 hull=150.00 []
+  20.50 STATE flying pos=(98,289,1304) v=22.7 hull=100.00 flags=[] | barnaby (58,320,1560) v=55 hull=150.00 []
+  20.75 STATE flying pos=(96,288,1309) v=23.1 hull=100.00 flags=[] | barnaby (56,319,1574) v=55 hull=150.00 []
+  21.00 STATE flying pos=(95,288,1315) v=23.5 hull=100.00 flags=[] | barnaby (53,317,1587) v=55 hull=150.00 []
+  21.25 STATE flying pos=(94,288,1321) v=23.9 hull=100.00 flags=[] | barnaby (51,316,1601) v=55 hull=150.00 []
+  21.50 STATE flying pos=(92,288,1327) v=24.3 hull=100.00 flags=[] | barnaby (49,315,1614) v=55 hull=150.00 []
+  21.75 STATE flying pos=(91,287,1333) v=24.7 hull=100.00 flags=[] | barnaby (47,314,1628) v=55 hull=150.00 []
+  22.00 STATE flying pos=(90,287,1339) v=25.1 hull=100.00 flags=[] | barnaby (45,313,1642) v=55 hull=150.00 []
+  22.25 STATE flying pos=(88,287,1345) v=25.4 hull=100.00 flags=[] | barnaby (43,312,1655) v=55 hull=150.00 []
+  22.50 STATE flying pos=(87,286,1351) v=25.8 hull=100.00 flags=[] | barnaby (41,311,1669) v=55 hull=150.00 []
+  22.75 STATE flying pos=(86,286,1357) v=26.1 hull=100.00 flags=[] | barnaby (39,310,1682) v=55 hull=150.00 []
+  23.00 STATE flying pos=(84,286,1364) v=26.4 hull=100.00 flags=[] | barnaby (37,309,1696) v=55 hull=150.00 []
+  23.25 STATE flying pos=(83,286,1370) v=26.8 hull=100.00 flags=[] | barnaby (36,309,1709) v=55 hull=150.00 []
+  23.50 STATE flying pos=(82,285,1377) v=27.1 hull=100.00 flags=[] | barnaby (34,308,1723) v=55 hull=150.00 []
+  23.75 STATE flying pos=(80,285,1384) v=27.3 hull=100.00 flags=[] | barnaby (32,307,1737) v=55 hull=150.00 []
+  24.00 STATE flying pos=(79,285,1390) v=27.6 hull=100.00 flags=[] | barnaby (30,306,1750) v=55 hull=150.00 []
+  24.25 STATE flying pos=(77,285,1397) v=27.7 hull=100.00 flags=[] | barnaby (28,306,1764) v=55 hull=150.00 []
+  24.50 STATE flying pos=(76,285,1404) v=27.9 hull=100.00 flags=[] | barnaby (26,305,1778) v=55 hull=150.00 []
+  24.75 STATE flying pos=(75,285,1411) v=28.1 hull=100.00 flags=[] | barnaby (24,304,1791) v=55 hull=150.00 []
+  25.00 STATE flying pos=(73,285,1418) v=28.2 hull=100.00 flags=[] | barnaby (23,304,1805) v=55 hull=150.00 []
+  25.25 STATE flying pos=(72,285,1425) v=28.4 hull=100.00 flags=[] | barnaby (20,303,1818) v=55 hull=150.00 []
+  25.50 STATE flying pos=(70,285,1431) v=28.5 hull=100.00 flags=[] | barnaby (16,303,1831) v=54 hull=150.00 []
+  25.75 STATE flying pos=(69,285,1439) v=28.7 hull=100.00 flags=[] | barnaby (10,303,1843) v=53 hull=150.00 []
+  26.00 STATE flying pos=(67,285,1446) v=28.8 hull=100.00 flags=[] | barnaby (1,303,1853) v=53 hull=150.00 []
+  26.25 STATE flying pos=(66,285,1453) v=29.0 hull=100.00 flags=[] | barnaby (-9,303,1861) v=52 hull=150.00 []
+  26.50 STATE flying pos=(64,285,1460) v=29.1 hull=100.00 flags=[] | barnaby (-20,303,1867) v=51 hull=150.00 []
+  26.75 STATE flying pos=(62,285,1467) v=29.2 hull=100.00 flags=[] | barnaby (-32,303,1871) v=50 hull=150.00 []
+  27.00 STATE flying pos=(60,286,1474) v=29.3 hull=100.00 flags=[] | barnaby (-45,303,1871) v=50 hull=150.00 []
+  27.25 STATE flying pos=(57,286,1480) v=29.3 hull=100.00 flags=[] | barnaby (-57,304,1870) v=49 hull=150.00 []
+  27.50 STATE flying pos=(54,286,1487) v=29.4 hull=100.00 flags=[] | barnaby (-68,304,1865) v=48 hull=150.00 []
+  27.75 STATE flying pos=(50,286,1493) v=29.4 hull=100.00 flags=[] | barnaby (-79,304,1859) v=48 hull=150.00 []
+  28.00 STATE flying pos=(47,286,1500) v=29.5 hull=100.00 flags=[] | barnaby (-87,305,1850) v=47 hull=150.00 []
+  28.25 STATE flying pos=(43,287,1506) v=29.5 hull=100.00 flags=[] | barnaby (-93,305,1840) v=47 hull=150.00 []
+  28.50 STATE flying pos=(39,287,1512) v=29.6 hull=100.00 flags=[] | barnaby (-97,305,1829) v=46 hull=150.00 []
+  28.75 STATE flying pos=(34,287,1518) v=29.6 hull=100.00 flags=[] | barnaby (-98,304,1818) v=46 hull=150.00 []
+  29.00 STATE flying pos=(30,287,1524) v=29.7 hull=100.00 flags=[] | barnaby (-96,304,1807) v=45 hull=150.00 []
+  29.00 EVENT attack_warned barnaby player
+  29.25 STATE flying pos=(26,288,1530) v=29.7 hull=100.00 flags=[] | barnaby (-93,303,1796) v=45 hull=150.00 []
+  29.38 EVENT kite_slipped player (-1.0, 0.0)
+  29.50 STATE flying pos=(29,288,1541) v=24.9 hull=100.00 flags=["slipping"] | barnaby (-91,303,1785) v=45 hull=150.00 []
+  29.58 COVER speed_over_wing: [P: (28.0, 614.0), S: (264.0, 78.0)] over [P: (252.8065, 320.054), S: (229.1413, 316.4251)], alpha 1.00
+  29.60 PICTURE cover_speed_over_wing  wall 102 s
+  29.75 STATE flying pos=(34,287,1552) v=25.2 hull=100.00 flags=["slipping"] | barnaby (-88,302,1774) v=44 hull=150.00 []
+  29.93 EVENT bolt_fired barnaby (-86,301,1766) (46,-12,-142)
+  30.00 STATE flying pos=(31,287,1558) v=25.6 hull=100.00 flags=[] | barnaby (-85,301,1764) v=44 hull=150.00 []
+  30.17 EVENT bolt_fired barnaby (-82,300,1756) (44,-12,-143)
+  30.25 STATE flying pos=(28,287,1563) v=25.9 hull=100.00 flags=[] | barnaby (-81,300,1753) v=44 hull=150.00 []
+  30.42 EVENT bolt_fired barnaby (-79,300,1746) (43,-13,-143)
+  30.50 STATE flying pos=(24,287,1568) v=26.2 hull=100.00 flags=[] | barnaby (-78,299,1743) v=44 hull=150.00 []
+  30.67 EVENT bolt_fired barnaby (-76,299,1735) (42,-13,-143)
+  30.75 STATE flying pos=(20,286,1574) v=26.6 hull=100.00 flags=[] | barnaby (-75,298,1733) v=43 hull=150.00 []
+  30.92 EVENT bolt_fired barnaby (-73,298,1725) (43,-14,-143)
+  30.97 EVENT attack_ended barnaby
+  30.97 EVENT attack_dodged player barnaby
+  30.97 EVENT kite_opened barnaby 16.00
+  30.98 EVENT line_spoken barnaby a1_f3_110
+  30.98 EVENT line_spoken barnaby a1_f3_130
+  31.00 STATE flying pos=(17,286,1579) v=26.9 hull=100.00 flags=[] | barnaby (-72,298,1722) v=43 hull=150.00 ["open"]
+  31.10 AIR barnaby: Pennant. Whistle. Then bolts. Always.
+  31.25 STATE flying pos=(13,286,1585) v=27.2 hull=100.00 flags=[] | barnaby (-69,298,1712) v=42 hull=150.00 ["open"]
+  31.50 STATE flying pos=(9,286,1590) v=27.3 hull=100.00 flags=[] | barnaby (-66,299,1702) v=42 hull=150.00 ["open"]
+  31.72 EVENT bolt_fired player (5,286,1596) (-88,22,119)
+  31.75 STATE flying pos=(5,286,1596) v=27.1 hull=100.00 flags=[] | barnaby (-63,301,1692) v=41 hull=150.00 ["open"]
+  31.92 EVENT bolt_fired player (2,287,1600) (-89,26,118)
+  32.00 STATE flying pos=(1,288,1601) v=26.9 hull=100.00 flags=[] | barnaby (-60,302,1683) v=40 hull=150.00 ["open"]
+  32.25 STATE flying pos=(-3,289,1606) v=26.6 hull=100.00 flags=[] | barnaby (-58,304,1673) v=40 hull=150.00 ["open"]
+  32.50 STATE flying pos=(-7,290,1611) v=26.3 hull=100.00 flags=[] | barnaby (-55,305,1664) v=39 hull=150.00 ["open"]
+  32.75 STATE flying pos=(-12,292,1616) v=25.9 hull=100.00 flags=[] | barnaby (-52,306,1654) v=39 hull=150.00 ["open"]
+  33.00 STATE flying pos=(-16,294,1620) v=25.4 hull=100.00 flags=[] | barnaby (-49,308,1645) v=38 hull=150.00 ["open"]
+  33.25 STATE flying pos=(-21,295,1624) v=24.8 hull=100.00 flags=[] | barnaby (-47,309,1636) v=38 hull=150.00 ["open"]
+  33.50 STATE flying pos=(-26,297,1627) v=24.0 hull=100.00 flags=[] | barnaby (-44,310,1627) v=37 hull=150.00 ["open"]
+  33.75 STATE flying pos=(-31,299,1629) v=22.9 hull=100.00 flags=[] | barnaby (-42,312,1618) v=37 hull=150.00 ["open"]
+  34.00 STATE flying pos=(-36,300,1630) v=21.8 hull=100.00 flags=[] | barnaby (-39,313,1610) v=37 hull=150.00 ["open"]
+  34.25 STATE flying pos=(-41,301,1630) v=21.1 hull=100.00 flags=[] | barnaby (-36,314,1601) v=36 hull=150.00 ["open"]
+  34.50 STATE flying pos=(-47,301,1629) v=20.6 hull=100.00 flags=[] | barnaby (-34,315,1593) v=33 hull=150.00 ["open"]
+  34.60 AIR (gone)
+  34.75 STATE flying pos=(-51,301,1627) v=20.2 hull=100.00 flags=[] | barnaby (-32,315,1585) v=31 hull=150.00 ["open"]
+  34.82 EVENT line_spoken barnaby a1_f3_120
+  34.82 EVENT goal_changed [slip] Red pennant, whistle, then slip aside.
+  34.85 TEXT+ Red pennant, whistle, then slip aside.   <@Control@14>
+  34.90 AIR barnaby: Don't look at my pennant!
+  35.00 STATE flying pos=(-55,301,1624) v=19.8 hull=100.00 flags=[] | barnaby (-30,315,1578) v=28 hull=150.00 ["open"]
+  35.25 STATE flying pos=(-59,301,1620) v=19.5 hull=100.00 flags=[] | barnaby (-28,315,1571) v=26 hull=150.00 ["open"]
+  35.50 STATE flying pos=(-62,301,1616) v=19.1 hull=100.00 flags=[] | barnaby (-26,315,1565) v=26 hull=150.00 ["open"]
+  35.75 STATE flying pos=(-64,301,1612) v=18.8 hull=100.00 flags=[] | barnaby (-24,315,1559) v=26 hull=150.00 ["open"]
+  36.00 STATE flying pos=(-65,301,1608) v=18.5 hull=100.00 flags=[] | barnaby (-22,315,1553) v=26 hull=150.00 ["open"]
+  36.25 STATE flying pos=(-66,301,1603) v=18.2 hull=100.00 flags=[] | barnaby (-20,315,1547) v=26 hull=150.00 ["open"]
+  36.50 STATE flying pos=(-65,301,1599) v=17.9 hull=100.00 flags=[] | barnaby (-19,315,1540) v=26 hull=150.00 ["open"]
+  36.75 STATE flying pos=(-65,301,1594) v=17.8 hull=100.00 flags=[] | barnaby (-17,315,1534) v=26 hull=150.00 ["open"]
+  37.00 STATE flying pos=(-64,301,1590) v=17.9 hull=100.00 flags=[] | barnaby (-15,315,1528) v=26 hull=150.00 ["open"]
+  37.25 STATE flying pos=(-62,301,1586) v=18.2 hull=100.00 flags=[] | barnaby (-13,315,1522) v=26 hull=150.00 ["open"]
+  37.50 STATE flying pos=(-60,301,1581) v=18.6 hull=100.00 flags=[] | barnaby (-11,315,1515) v=26 hull=150.00 ["open"]
+  37.70 AIR (gone)
+  37.75 STATE flying pos=(-58,301,1577) v=18.9 hull=100.00 flags=[] | barnaby (-9,315,1509) v=26 hull=150.00 ["open"]
+  37.90 AIR barnaby: Next one's real. Be elsewhere.
+  38.00 STATE flying pos=(-56,301,1573) v=19.3 hull=100.00 flags=[] | barnaby (-8,315,1503) v=26 hull=150.00 ["open"]
+  38.25 STATE flying pos=(-54,301,1569) v=19.6 hull=100.00 flags=[] | barnaby (-6,315,1497) v=26 hull=150.00 ["open"]
+  38.50 STATE flying pos=(-52,301,1564) v=20.0 hull=100.00 flags=[] | barnaby (-4,315,1491) v=26 hull=150.00 ["open"]
+  38.75 STATE flying pos=(-49,301,1560) v=20.4 hull=100.00 flags=[] | barnaby (-2,315,1484) v=26 hull=150.00 ["open"]
+  39.00 STATE flying pos=(-47,301,1555) v=20.7 hull=100.00 flags=[] | barnaby (-0,315,1478) v=26 hull=150.00 ["open"]
+  39.25 STATE flying pos=(-45,301,1550) v=21.0 hull=100.00 flags=[] | barnaby (1,315,1472) v=26 hull=150.00 ["open"]
+  39.50 STATE flying pos=(-42,301,1546) v=21.4 hull=100.00 flags=[] | barnaby (3,315,1466) v=26 hull=150.00 ["open"]
+  39.75 STATE flying pos=(-40,301,1541) v=21.7 hull=100.00 flags=[] | barnaby (5,315,1459) v=26 hull=150.00 ["open"]
+  40.00 STATE flying pos=(-37,301,1536) v=22.0 hull=100.00 flags=[] | barnaby (7,315,1453) v=26 hull=150.00 ["open"]
+  40.03 EVENT kite_closed barnaby
+  40.25 STATE flying pos=(-35,301,1531) v=22.3 hull=100.00 flags=[] | barnaby (9,315,1447) v=27 hull=150.00 []
+  40.50 STATE flying pos=(-32,301,1526) v=22.7 hull=100.00 flags=[] | barnaby (13,316,1441) v=27 hull=150.00 []
+  40.75 STATE flying pos=(-30,301,1521) v=23.0 hull=100.00 flags=[] | barnaby (17,318,1437) v=26 hull=150.00 []
+  41.00 AIR (gone)
+  41.00 STATE flying pos=(-27,301,1516) v=23.3 hull=100.00 flags=[] | barnaby (23,320,1434) v=26 hull=150.00 []
+  41.25 STATE flying pos=(-24,301,1511) v=23.5 hull=100.00 flags=[] | barnaby (27,322,1430) v=26 hull=150.00 []
+  41.50 STATE flying pos=(-21,301,1506) v=23.8 hull=100.00 flags=[] | barnaby (32,324,1426) v=27 hull=150.00 []
+  41.75 STATE flying pos=(-18,301,1501) v=24.1 hull=100.00 flags=[] | barnaby (36,326,1421) v=27 hull=150.00 []
+  42.00 STATE flying pos=(-15,301,1495) v=24.3 hull=100.00 flags=[] | barnaby (40,329,1416) v=27 hull=150.00 []
+  42.25 STATE flying pos=(-12,302,1490) v=24.2 hull=100.00 flags=[] | barnaby (45,331,1412) v=28 hull=150.00 []
+  42.50 STATE flying pos=(-9,303,1485) v=23.9 hull=100.00 flags=[] | barnaby (50,333,1408) v=27 hull=150.00 []
+  42.75 STATE flying pos=(-5,304,1481) v=23.6 hull=100.00 flags=[] | barnaby (56,336,1407) v=26 hull=150.00 []
+  43.00 STATE flying pos=(-2,305,1476) v=23.4 hull=100.00 flags=[] | barnaby (62,338,1407) v=26 hull=150.00 []
+  43.25 STATE flying pos=(2,305,1471) v=23.5 hull=100.00 flags=[] | barnaby (69,340,1408) v=27 hull=150.00 []
+  43.50 STATE flying pos=(6,305,1467) v=23.7 hull=100.00 flags=[] | barnaby (75,342,1409) v=27 hull=150.00 []
+  43.75 STATE flying pos=(10,305,1463) v=23.9 hull=100.00 flags=[] | barnaby (81,345,1410) v=27 hull=150.00 []
+  44.00 STATE flying pos=(15,305,1459) v=24.1 hull=100.00 flags=[] | barnaby (88,347,1411) v=28 hull=150.00 []
+  44.25 STATE flying pos=(19,306,1455) v=24.2 hull=100.00 flags=[] | barnaby (94,349,1412) v=28 hull=150.00 []
+  44.50 STATE flying pos=(24,306,1452) v=24.0 hull=100.00 flags=[] | barnaby (100,351,1415) v=27 hull=150.00 []
+  44.75 STATE flying pos=(29,308,1449) v=23.6 hull=100.00 flags=[] | barnaby (105,353,1419) v=27 hull=150.00 []
+  45.00 STATE flying pos=(35,308,1446) v=23.2 hull=100.00 flags=[] | barnaby (108,354,1425) v=27 hull=150.00 []
+  45.25 STATE flying pos=(40,309,1444) v=23.2 hull=100.00 flags=[] | barnaby (109,355,1432) v=27 hull=150.00 []
+  45.50 STATE flying pos=(46,309,1443) v=23.3 hull=100.00 flags=[] | barnaby (108,356,1438) v=26 hull=150.00 []
+  45.75 STATE flying pos=(51,309,1442) v=23.4 hull=100.00 flags=[] | barnaby (106,357,1444) v=26 hull=150.00 []
+  46.00 STATE flying pos=(57,309,1442) v=23.6 hull=100.00 flags=[] | barnaby (101,358,1449) v=26 hull=150.00 []
+  46.25 STATE flying pos=(63,308,1442) v=23.7 hull=100.00 flags=[] | barnaby (96,359,1452) v=26 hull=150.00 []
+  46.50 STATE flying pos=(69,308,1443) v=23.9 hull=100.00 flags=[] | barnaby (90,360,1454) v=26 hull=150.00 []
+  46.75 STATE flying pos=(75,308,1445) v=23.8 hull=100.00 flags=[] | barnaby (83,361,1453) v=26 hull=150.00 []
+  47.00 STATE flying pos=(79,308,1449) v=23.5 hull=100.00 flags=[] | barnaby (77,361,1451) v=26 hull=150.00 []
+  47.25 STATE flying pos=(84,307,1453) v=23.2 hull=100.00 flags=[] | barnaby (72,362,1448) v=26 hull=150.00 []
+  47.50 STATE flying pos=(87,307,1458) v=22.9 hull=100.00 flags=[] | barnaby (68,363,1443) v=26 hull=150.00 []
+  47.75 STATE flying pos=(89,307,1463) v=22.6 hull=100.00 flags=[] | barnaby (65,364,1437) v=26 hull=150.00 []
+  48.00 STATE flying pos=(90,307,1468) v=22.3 hull=100.00 flags=[] | barnaby (64,365,1431) v=26 hull=150.00 []
+  48.25 STATE flying pos=(89,306,1474) v=22.1 hull=100.00 flags=[] | barnaby (64,366,1424) v=27 hull=150.00 []
+  48.50 STATE flying pos=(88,306,1479) v=21.8 hull=100.00 flags=[] | barnaby (66,367,1418) v=27 hull=150.00 []
+  48.75 STATE flying pos=(86,306,1484) v=21.5 hull=100.00 flags=[] | barnaby (70,368,1412) v=27 hull=150.00 []
+  49.00 STATE flying pos=(82,306,1488) v=21.3 hull=100.00 flags=[] | barnaby (75,369,1408) v=27 hull=150.00 []
+  49.25 STATE flying pos=(78,305,1492) v=21.0 hull=100.00 flags=[] | barnaby (81,370,1405) v=27 hull=150.00 []
+  49.50 STATE flying pos=(74,305,1495) v=20.8 hull=100.00 flags=[] | barnaby (88,371,1404) v=27 hull=150.00 []
+  49.75 STATE flying pos=(69,305,1496) v=20.6 hull=100.00 flags=[] | barnaby (94,372,1404) v=28 hull=150.00 []
+  50.00 STATE flying pos=(64,305,1497) v=20.3 hull=100.00 flags=[] | barnaby (101,372,1405) v=28 hull=150.00 []
+  50.25 STATE flying pos=(59,305,1497) v=20.1 hull=100.00 flags=[] | barnaby (108,373,1408) v=29 hull=150.00 []
+  50.50 STATE flying pos=(54,304,1496) v=19.9 hull=100.00 flags=[] | barnaby (114,374,1412) v=30 hull=150.00 []
+  50.75 STATE flying pos=(50,304,1495) v=19.6 hull=100.00 flags=[] | barnaby (119,374,1417) v=30 hull=150.00 []
+  51.00 STATE flying pos=(45,304,1492) v=19.4 hull=100.00 flags=[] | barnaby (123,375,1424) v=31 hull=150.00 []
+  51.25 STATE flying pos=(42,304,1489) v=19.2 hull=100.00 flags=[] | barnaby (127,376,1431) v=32 hull=150.00 []
+  51.50 STATE flying pos=(39,303,1485) v=19.0 hull=100.00 flags=[] | barnaby (129,376,1438) v=32 hull=150.00 []
+  51.75 STATE flying pos=(36,303,1481) v=18.8 hull=100.00 flags=[] | barnaby (130,377,1446) v=33 hull=150.00 []
+  52.00 STATE flying pos=(35,303,1477) v=18.6 hull=100.00 flags=[] | barnaby (130,377,1455) v=34 hull=150.00 []
+  52.25 STATE flying pos=(34,303,1473) v=18.4 hull=100.00 flags=[] | barnaby (129,377,1463) v=34 hull=150.00 []
+  52.50 STATE flying pos=(33,303,1468) v=18.2 hull=100.00 flags=[] | barnaby (126,378,1471) v=35 hull=150.00 []
+  52.75 STATE flying pos=(34,302,1463) v=18.0 hull=100.00 flags=[] | barnaby (122,378,1479) v=36 hull=150.00 []
+  53.00 STATE flying pos=(35,302,1459) v=17.8 hull=100.00 flags=[] | barnaby (117,379,1487) v=36 hull=150.00 []
+  53.25 STATE flying pos=(37,302,1455) v=17.6 hull=100.00 flags=[] | barnaby (114,379,1495) v=36 hull=150.00 []
+  53.50 STATE flying pos=(39,302,1451) v=17.5 hull=100.00 flags=[] | barnaby (113,379,1504) v=36 hull=150.00 []
+  53.75 STATE flying pos=(42,302,1448) v=17.3 hull=100.00 flags=[] | barnaby (114,379,1513) v=36 hull=150.00 []
+  54.00 STATE flying pos=(45,301,1445) v=17.1 hull=100.00 flags=[] | barnaby (117,377,1521) v=37 hull=150.00 []
+  54.25 STATE flying pos=(49,301,1443) v=16.9 hull=100.00 flags=[] | barnaby (122,374,1528) v=38 hull=150.00 []
+  54.50 STATE flying pos=(53,301,1441) v=16.8 hull=100.00 flags=[] | barnaby (129,371,1535) v=39 hull=150.00 []
+  54.75 STATE flying pos=(57,301,1440) v=16.6 hull=100.00 flags=[] | barnaby (135,368,1543) v=41 hull=150.00 []
+  55.00 STATE flying pos=(61,301,1440) v=16.4 hull=100.00 flags=[] | barnaby (141,365,1550) v=42 hull=150.00 []
+  55.25 STATE flying pos=(65,301,1440) v=16.3 hull=100.00 flags=[] | barnaby (147,364,1559) v=43 hull=150.00 []
+  55.50 STATE flying pos=(69,300,1440) v=16.1 hull=100.00 flags=[] | barnaby (153,363,1568) v=45 hull=150.00 []
+  55.75 STATE flying pos=(73,300,1441) v=15.9 hull=100.00 flags=[] | barnaby (159,363,1577) v=46 hull=150.00 []
+  56.00 STATE flying pos=(76,300,1443) v=15.8 hull=100.00 flags=[] | barnaby (165,362,1586) v=47 hull=150.00 []
+  56.25 STATE flying pos=(80,300,1445) v=15.7 hull=100.00 flags=[] | barnaby (171,361,1596) v=48 hull=150.00 []
+  56.50 STATE flying pos=(83,300,1447) v=15.8 hull=100.00 flags=[] | barnaby (177,359,1606) v=49 hull=150.00 []
+  56.75 STATE flying pos=(86,299,1450) v=16.2 hull=100.00 flags=[] | barnaby (183,356,1617) v=50 hull=150.00 []
+  57.00 STATE flying pos=(89,299,1453) v=16.6 hull=100.00 flags=[] | barnaby (190,354,1627) v=51 hull=150.00 []
+  57.25 STATE flying pos=(92,299,1456) v=17.0 hull=100.00 flags=[] | barnaby (196,351,1638) v=52 hull=150.00 []
+  57.50 STATE flying pos=(95,299,1459) v=17.5 hull=100.00 flags=[] | barnaby (202,348,1649) v=52 hull=150.00 []
+  57.75 STATE flying pos=(97,299,1462) v=18.0 hull=100.00 flags=[] | barnaby (208,346,1661) v=53 hull=150.00 []
+  58.00 STATE flying pos=(100,298,1466) v=18.5 hull=100.00 flags=[] | barnaby (215,344,1672) v=54 hull=150.00 []
+  58.25 STATE flying pos=(103,298,1470) v=19.0 hull=100.00 flags=[] | barnaby (221,342,1684) v=54 hull=150.00 []
+  58.50 STATE flying pos=(106,298,1474) v=19.5 hull=100.00 flags=[] | barnaby (228,340,1695) v=55 hull=150.00 []
+  58.75 STATE flying pos=(108,298,1478) v=19.9 hull=100.00 flags=[] | barnaby (235,338,1707) v=55 hull=150.00 []
+  59.00 STATE flying pos=(111,298,1482) v=20.4 hull=100.00 flags=[] | barnaby (241,336,1719) v=55 hull=150.00 []
+  59.25 STATE flying pos=(114,297,1486) v=20.9 hull=100.00 flags=[] | barnaby (248,334,1731) v=55 hull=150.00 []
+  59.50 STATE flying pos=(117,297,1491) v=21.3 hull=100.00 flags=[] | barnaby (254,333,1743) v=55 hull=150.00 []
+  59.75 STATE flying pos=(120,297,1495) v=21.7 hull=100.00 flags=[] | barnaby (261,331,1755) v=55 hull=150.00 []
+  60.00 STATE flying pos=(123,297,1500) v=22.2 hull=100.00 flags=[] | barnaby (267,330,1767) v=55 hull=150.00 []
+  60.25 STATE flying pos=(126,296,1505) v=22.6 hull=100.00 flags=[] | barnaby (274,328,1779) v=55 hull=150.00 []
+  60.50 STATE flying pos=(129,296,1509) v=23.0 hull=100.00 flags=[] | barnaby (280,327,1791) v=55 hull=150.00 []
+  60.75 STATE flying pos=(132,296,1514) v=23.4 hull=100.00 flags=[] | barnaby (287,326,1803) v=55 hull=150.00 []
+  61.00 STATE flying pos=(135,296,1519) v=23.8 hull=100.00 flags=[] | barnaby (293,324,1816) v=55 hull=150.00 []
+  61.25 STATE flying pos=(138,295,1524) v=24.2 hull=100.00 flags=[] | barnaby (300,323,1828) v=55 hull=150.00 []
+  61.50 STATE flying pos=(141,295,1530) v=24.6 hull=100.00 flags=[] | barnaby (306,322,1840) v=55 hull=150.00 []
+  61.75 STATE flying pos=(145,295,1535) v=24.9 hull=100.00 flags=[] | barnaby (313,321,1852) v=55 hull=150.00 []
+  62.00 STATE flying pos=(148,295,1540) v=25.3 hull=100.00 flags=[] | barnaby (319,320,1864) v=55 hull=150.00 []
+  62.25 STATE flying pos=(151,294,1546) v=25.6 hull=100.00 flags=[] | barnaby (325,319,1876) v=55 hull=150.00 []
+  62.50 STATE flying pos=(155,294,1551) v=26.0 hull=100.00 flags=[] | barnaby (332,318,1888) v=55 hull=150.00 []
+  62.75 STATE flying pos=(158,294,1557) v=26.3 hull=100.00 flags=[] | barnaby (338,317,1900) v=55 hull=150.00 []
+  63.00 STATE flying pos=(161,294,1562) v=26.6 hull=100.00 flags=[] | barnaby (346,317,1912) v=54 hull=150.00 []
+  63.20 SIGN rise
+  63.25 STATE flying pos=(165,294,1568) v=27.0 hull=100.00 flags=[] | barnaby (355,316,1921) v=54 hull=150.00 []
+  63.50 STATE flying pos=(168,295,1574) v=27.3 hull=100.00 flags=[] | barnaby (366,316,1929) v=53 hull=150.00 []
+  63.75 STATE flying pos=(172,295,1580) v=27.5 hull=100.00 flags=[] | barnaby (378,316,1934) v=52 hull=150.00 []
+  64.00 STATE flying pos=(176,295,1585) v=27.7 hull=100.00 flags=[] | barnaby (391,316,1937) v=52 hull=150.00 []
+  64.20 SIGN (gone)
+  64.25 STATE flying pos=(180,296,1591) v=27.8 hull=100.00 flags=[] | barnaby (404,316,1937) v=51 hull=150.00 []
+  64.50 STATE flying pos=(184,296,1597) v=27.9 hull=100.00 flags=[] | barnaby (416,316,1934) v=50 hull=150.00 []
+  64.75 STATE flying pos=(189,296,1602) v=28.0 hull=100.00 flags=[] | barnaby (428,316,1929) v=49 hull=150.00 []
+  65.00 STATE flying pos=(194,296,1607) v=28.1 hull=100.00 flags=[] | barnaby (438,316,1922) v=49 hull=150.00 []
+  65.25 STATE flying pos=(199,296,1612) v=28.2 hull=100.00 flags=[] | barnaby (446,316,1913) v=48 hull=150.00 []
+  65.50 STATE flying pos=(204,296,1616) v=28.3 hull=100.00 flags=[] | barnaby (452,317,1903) v=48 hull=150.00 []
+  65.75 STATE flying pos=(210,297,1621) v=28.3 hull=100.00 flags=[] | barnaby (455,317,1891) v=47 hull=150.00 []
+  66.00 STATE flying pos=(215,297,1625) v=28.4 hull=100.00 flags=[] | barnaby (456,317,1880) v=47 hull=150.00 []
+  66.25 STATE flying pos=(221,297,1629) v=28.5 hull=100.00 flags=[] | barnaby (454,317,1868) v=46 hull=150.00 []
+  66.50 STATE flying pos=(227,298,1633) v=28.5 hull=100.00 flags=[] | barnaby (450,316,1857) v=46 hull=150.00 []
+  66.62 EVENT attack_warned barnaby player
+  66.75 STATE flying pos=(233,298,1637) v=28.6 hull=100.00 flags=[] | barnaby (444,316,1848) v=45 hull=150.00 []
+  67.00 STATE flying pos=(239,298,1641) v=28.7 hull=100.00 flags=[] | barnaby (436,315,1840) v=45 hull=150.00 []
+  67.00 EVENT kite_slipped player (1.0, 0.0)
+  67.20 COVER kite_over_wing: [P: (988.0, 614.0), S: (264.0, 78.0)] over [P: (811.4606, 314.0273), S: (211.4946, 331.7044)], alpha 1.00
+  67.22 PICTURE cover_kite_over_wing  wall 164 s
+  67.25 STATE flying pos=(235,298,1657) v=24.0 hull=100.00 flags=["slipping"] | barnaby (428,314,1832) v=44 hull=150.00 []
+  67.50 STATE flying pos=(237,298,1664) v=24.3 hull=100.00 flags=[] | barnaby (420,313,1824) v=44 hull=150.00 []
+  67.55 EVENT bolt_fired barnaby (418,313,1822) (-101,-11,-110)
+  67.75 TEXT- Red pennant, whistle, then slip aside.
+  67.75 STATE flying pos=(242,298,1668) v=24.7 hull=100.00 flags=[] | barnaby (412,312,1817) v=44 hull=150.00 []
+  67.78 EVENT bolt_fired barnaby (411,312,1815) (-101,-11,-110)
+  68.00 STATE flying pos=(247,297,1672) v=25.1 hull=100.00 flags=[] | barnaby (404,311,1810) v=44 hull=150.00 []
+  68.03 EVENT bolt_fired barnaby (402,311,1808) (-101,-11,-110)
+  68.25 STATE flying pos=(252,297,1676) v=25.4 hull=100.00 flags=[] | barnaby (396,310,1802) v=44 hull=150.00 []
+  68.28 EVENT bolt_fired barnaby (394,310,1801) (-101,-11,-110)
+  68.50 STATE flying pos=(257,297,1679) v=25.8 hull=100.00 flags=[] | barnaby (388,309,1795) v=44 hull=150.00 []
+  68.53 EVENT bolt_fired barnaby (386,309,1794) (-101,-11,-110)
+  68.58 EVENT attack_ended barnaby
+  68.58 EVENT attack_dodged player barnaby
+  68.58 EVENT kite_opened barnaby 16.00
+  68.60 EVENT line_spoken barnaby a1_f3_130
+  68.70 AIR barnaby: Don't look at my pennant!
+  68.75 STATE flying pos=(262,296,1683) v=26.1 hull=100.00 flags=[] | barnaby (380,309,1788) v=43 hull=150.00 ["open"]
+  69.00 STATE flying pos=(267,296,1687) v=26.4 hull=100.00 flags=[] | barnaby (372,310,1781) v=42 hull=150.00 ["open"]
+  69.25 STATE flying pos=(273,297,1691) v=26.3 hull=100.00 flags=[] | barnaby (364,311,1774) v=42 hull=150.00 ["open"]
+  69.30 EVENT bolt_fired player (274,297,1693) (117,21,91)
+  69.50 STATE flying pos=(278,298,1695) v=26.1 hull=100.00 flags=[] | barnaby (357,313,1767) v=41 hull=150.00 ["open"]
+  69.50 EVENT bolt_fired player (278,298,1696) (116,27,90)
+  69.70 EVENT bolt_fired player (282,299,1699) (116,31,90)
+  69.75 STATE flying pos=(283,299,1699) v=25.8 hull=100.00 flags=[] | barnaby (349,314,1760) v=40 hull=150.00 ["open"]
+  69.90 EVENT bolt_fired player (286,300,1702) (115,33,90)
+  70.00 STATE flying pos=(288,300,1703) v=25.5 hull=100.00 flags=[] | barnaby (342,316,1753) v=40 hull=150.00 ["open"]
+  70.25 STATE flying pos=(292,302,1707) v=25.1 hull=100.00 flags=[] | barnaby (335,317,1747) v=39 hull=150.00 ["open"]
+  70.50 STATE flying pos=(297,304,1711) v=24.7 hull=100.00 flags=[] | barnaby (328,318,1740) v=39 hull=150.00 ["open"]
+  70.75 STATE flying pos=(302,305,1715) v=24.2 hull=100.00 flags=[] | barnaby (321,320,1734) v=38 hull=150.00 ["open"]
+  71.00 STATE flying pos=(306,307,1718) v=23.8 hull=100.00 flags=[] | barnaby (314,321,1727) v=38 hull=150.00 ["open"]
+  71.25 STATE flying pos=(310,309,1722) v=23.3 hull=100.00 flags=[] | barnaby (307,322,1721) v=37 hull=150.00 ["open"]
+  71.50 AIR (gone)
+  71.50 STATE flying pos=(314,309,1727) v=22.5 hull=100.00 flags=[] | barnaby (300,323,1715) v=35 hull=150.00 ["open"]
+  71.75 STATE flying pos=(316,310,1731) v=22.0 hull=100.00 flags=[] | barnaby (294,323,1710) v=32 hull=150.00 ["open"]
+  72.00 STATE flying pos=(318,310,1737) v=21.6 hull=100.00 flags=[] | barnaby (288,323,1704) v=30 hull=150.00 ["open"]
+  72.25 STATE flying pos=(319,310,1742) v=21.2 hull=100.00 flags=[] | barnaby (283,323,1700) v=27 hull=150.00 ["open"]
+  72.50 STATE flying pos=(318,310,1747) v=20.8 hull=100.00 flags=[] | barnaby (278,323,1695) v=26 hull=150.00 ["open"]
+  72.75 STATE flying pos=(317,310,1752) v=20.4 hull=100.00 flags=[] | barnaby (273,323,1691) v=26 hull=150.00 ["open"]
+  73.00 STATE flying pos=(315,310,1757) v=20.1 hull=100.00 flags=[] | barnaby (269,323,1686) v=26 hull=150.00 ["open"]
+  73.25 STATE flying pos=(312,310,1761) v=19.7 hull=100.00 flags=[] | barnaby (264,323,1682) v=26 hull=150.00 ["open"]
+  73.50 STATE flying pos=(308,310,1764) v=19.4 hull=100.00 flags=[] | barnaby (259,323,1678) v=26 hull=150.00 ["open"]
+  73.75 STATE flying pos=(304,310,1767) v=19.1 hull=100.00 flags=[] | barnaby (254,323,1673) v=26 hull=150.00 ["open"]
+  74.00 STATE flying pos=(300,310,1769) v=18.8 hull=100.00 flags=[] | barnaby (249,323,1669) v=26 hull=150.00 ["open"]
+  74.25 STATE flying pos=(296,310,1770) v=18.5 hull=100.00 flags=[] | barnaby (245,323,1665) v=26 hull=150.00 ["open"]
+  74.50 STATE flying pos=(291,310,1771) v=18.1 hull=100.00 flags=[] | barnaby (240,323,1660) v=26 hull=150.00 ["open"]
+  74.75 STATE flying pos=(286,310,1770) v=17.8 hull=100.00 flags=[] | barnaby (235,323,1656) v=26 hull=150.00 ["open"]
+  75.00 STATE flying pos=(282,310,1769) v=17.5 hull=100.00 flags=[] | barnaby (230,323,1652) v=26 hull=150.00 ["open"]
+  75.20 EVENT goal_changed [fire]
+  75.20 EVENT line_spoken tam a1_f3_140
+  75.25 TEXT+ Hold to shoot   <@Control@14>
+  75.25 STATE flying pos=(278,310,1768) v=17.3 hull=100.00 flags=[] | barnaby (225,323,1647) v=26 hull=150.00 ["open"]
+  75.30 AIR tam: He's in front now. Go!
+  75.50 STATE flying pos=(274,310,1766) v=17.0 hull=100.00 flags=[] | barnaby (221,323,1643) v=26 hull=150.00 ["open"]
+  75.75 STATE flying pos=(271,310,1764) v=16.9 hull=100.00 flags=[] | barnaby (216,323,1638) v=26 hull=150.00 ["open"]
+  76.00 STATE flying pos=(268,310,1761) v=17.0 hull=100.00 flags=[] | barnaby (211,323,1634) v=26 hull=150.00 ["open"]
+  76.25 STATE flying pos=(265,310,1758) v=17.3 hull=100.00 flags=[] | barnaby (206,323,1630) v=26 hull=150.00 ["open"]
+  76.50 STATE flying pos=(262,310,1754) v=17.6 hull=100.00 flags=[] | barnaby (202,323,1625) v=26 hull=150.00 ["open"]
+  76.75 STATE flying pos=(259,310,1751) v=18.0 hull=100.00 flags=[] | barnaby (197,323,1621) v=26 hull=150.00 ["open"]
+  77.00 STATE flying pos=(256,310,1747) v=18.4 hull=100.00 flags=[] | barnaby (192,323,1617) v=26 hull=150.00 ["open"]
+  77.25 STATE flying pos=(254,310,1743) v=18.8 hull=100.00 flags=[] | barnaby (187,323,1612) v=26 hull=150.00 ["open"]
+  77.33 EVENT bolt_fired player (253,310,1742) (-87,0,-122)
+  77.50 STATE flying pos=(251,310,1740) v=19.1 hull=100.00 flags=[] | barnaby (182,323,1608) v=26 hull=150.00 ["open"]
+  77.53 EVENT bolt_fired player (250,310,1739) (-86,0,-123)
+  77.73 EVENT bolt_fired player (248,310,1736) (-85,0,-124)
+  77.75 STATE flying pos=(248,310,1736) v=19.5 hull=100.00 flags=[] | barnaby (178,323,1604) v=26 hull=150.00 ["open"]
+  77.90 AIR (gone)
+  77.93 EVENT bolt_fired player (246,310,1732) (-85,0,-124)
+  78.00 STATE flying pos=(245,310,1732) v=19.9 hull=100.00 flags=[] | barnaby (173,324,1599) v=26 hull=150.00 ["open"]
+  78.25 STATE flying pos=(243,310,1727) v=20.2 hull=100.00 flags=[] | barnaby (168,326,1595) v=26 hull=150.00 ["open"]
+  78.50 STATE flying pos=(240,310,1723) v=20.6 hull=100.00 flags=[] | barnaby (163,328,1590) v=26 hull=150.00 ["open"]
+  78.70 TEXT- Hold to shoot
+  78.75 STATE flying pos=(237,310,1719) v=20.9 hull=100.00 flags=[] | barnaby (158,330,1586) v=26 hull=150.00 ["open"]
+  79.00 STATE flying pos=(234,310,1715) v=21.3 hull=100.00 flags=[] | barnaby (154,332,1582) v=26 hull=150.00 ["open"]
+  79.03 EVENT kite_closed barnaby
+  79.25 STATE flying pos=(231,310,1710) v=21.6 hull=100.00 flags=[] | barnaby (149,334,1578) v=27 hull=150.00 []
+  79.50 STATE flying pos=(228,310,1706) v=22.0 hull=100.00 flags=[] | barnaby (143,337,1575) v=26 hull=150.00 []
+  79.75 STATE flying pos=(224,310,1701) v=22.4 hull=100.00 flags=[] | barnaby (136,341,1573) v=27 hull=150.00 []
+  80.00 STATE flying pos=(221,309,1696) v=22.8 hull=100.00 flags=[] | barnaby (130,345,1572) v=27 hull=150.00 []
+  80.25 STATE flying pos=(218,309,1692) v=23.2 hull=100.00 flags=[] | barnaby (124,349,1571) v=27 hull=150.00 []
+  80.50 STATE flying pos=(214,309,1687) v=23.6 hull=100.00 flags=[] | barnaby (118,354,1569) v=28 hull=150.00 []
+  80.75 STATE flying pos=(211,309,1683) v=24.0 hull=100.00 flags=[] | barnaby (111,358,1568) v=28 hull=150.00 []
+  81.00 STATE flying pos=(207,308,1678) v=24.3 hull=100.00 flags=[] | barnaby (105,362,1567) v=28 hull=150.00 []
+  81.25 STATE flying pos=(203,308,1673) v=24.7 hull=100.00 flags=[] | barnaby (98,367,1566) v=29 hull=150.00 []
+  81.50 STATE flying pos=(198,308,1669) v=25.0 hull=100.00 flags=[] | barnaby (91,371,1564) v=29 hull=150.00 []
+  81.75 STATE flying pos=(194,308,1664) v=25.4 hull=100.00 flags=[] | barnaby (85,376,1563) v=29 hull=150.00 []
+  82.00 STATE flying pos=(189,307,1660) v=25.7 hull=100.00 flags=[] | barnaby (78,379,1562) v=30 hull=150.00 []
+  82.25 STATE flying pos=(185,307,1656) v=26.1 hull=100.00 flags=[] | barnaby (71,382,1561) v=30 hull=150.00 []
+  82.50 STATE flying pos=(180,307,1651) v=26.4 hull=100.00 flags=[] | barnaby (64,385,1559) v=30 hull=150.00 []
+  82.75 STATE flying pos=(175,306,1647) v=26.7 hull=100.00 flags=[] | barnaby (57,387,1558) v=30 hull=150.00 []
+  83.00 STATE flying pos=(169,306,1643) v=27.0 hull=100.00 flags=[] | barnaby (50,390,1557) v=31 hull=150.00 []
+  83.25 STATE flying pos=(164,306,1639) v=27.3 hull=100.00 flags=[] | barnaby (43,392,1556) v=31 hull=150.00 []
+  83.50 STATE flying pos=(158,307,1635) v=27.3 hull=100.00 flags=[] | barnaby (36,394,1556) v=30 hull=150.00 []
+  83.60 SIGN rise
+  83.75 STATE flying pos=(153,309,1631) v=27.3 hull=100.00 flags=[] | barnaby (29,396,1560) v=30 hull=150.00 []
+  84.00 STATE flying pos=(147,312,1627) v=27.2 hull=100.00 flags=[] | barnaby (24,398,1565) v=30 hull=150.00 []
+  84.25 STATE flying pos=(141,315,1624) v=27.1 hull=100.00 flags=[] | barnaby (21,399,1572) v=29 hull=150.00 []
+  84.50 STATE flying pos=(135,317,1622) v=27.0 hull=100.00 flags=[] | barnaby (21,400,1579) v=29 hull=150.00 []
+  84.75 STATE flying pos=(128,320,1620) v=26.8 hull=100.00 flags=[] | barnaby (23,400,1586) v=29 hull=150.00 []
+  85.00 STATE flying pos=(122,323,1618) v=26.5 hull=100.00 flags=[] | barnaby (27,401,1592) v=29 hull=150.00 []
+  85.25 STATE flying pos=(116,327,1617) v=26.0 hull=100.00 flags=[] | barnaby (33,401,1596) v=29 hull=150.00 []
+  85.50 STATE flying pos=(110,331,1615) v=25.5 hull=100.00 flags=[] | barnaby (40,401,1598) v=30 hull=150.00 []
+  85.75 STATE flying pos=(104,335,1614) v=25.0 hull=100.00 flags=[] | barnaby (47,402,1600) v=30 hull=150.00 []
+  86.00 STATE flying pos=(98,339,1613) v=24.5 hull=100.00 flags=[] | barnaby (55,402,1601) v=31 hull=150.00 []
+  86.25 STATE flying pos=(93,342,1612) v=24.0 hull=100.00 flags=[] | barnaby (62,403,1603) v=32 hull=150.00 []
+  86.50 STATE flying pos=(87,346,1610) v=23.6 hull=100.00 flags=[] | barnaby (70,404,1605) v=33 hull=150.00 []
+  86.75 STATE flying pos=(82,349,1609) v=23.0 hull=100.00 flags=[] | barnaby (78,405,1607) v=34 hull=150.00 []
+  87.00 STATE flying pos=(76,351,1607) v=22.5 hull=100.00 flags=[] | barnaby (87,406,1609) v=34 hull=150.00 []
+  87.25 STATE flying pos=(72,353,1604) v=22.2 hull=100.00 flags=[] | barnaby (94,407,1613) v=35 hull=150.00 []
+  87.50 STATE flying pos=(68,355,1600) v=22.0 hull=100.00 flags=[] | barnaby (102,406,1616) v=35 hull=150.00 []
+  87.75 STATE flying pos=(65,356,1595) v=21.7 hull=100.00 flags=[] | barnaby (110,404,1620) v=37 hull=150.00 []
+  88.00 STATE flying pos=(62,356,1590) v=21.4 hull=100.00 flags=[] | barnaby (118,402,1624) v=38 hull=150.00 []
+  88.20 SIGN (gone)
+  88.25 STATE flying pos=(61,355,1585) v=21.2 hull=100.00 flags=[] | barnaby (126,400,1629) v=39 hull=150.00 []
+  88.50 STATE flying pos=(61,355,1580) v=20.9 hull=100.00 flags=[] | barnaby (134,399,1635) v=40 hull=150.00 []
+  88.75 STATE flying pos=(62,355,1575) v=20.7 hull=100.00 flags=[] | barnaby (142,397,1641) v=41 hull=150.00 []
+  89.00 STATE flying pos=(64,355,1570) v=20.5 hull=100.00 flags=[] | barnaby (150,396,1647) v=43 hull=150.00 []
+  89.25 STATE flying pos=(67,354,1566) v=20.2 hull=100.00 flags=[] | barnaby (158,394,1654) v=44 hull=150.00 []
+  89.50 STATE flying pos=(70,354,1562) v=20.0 hull=100.00 flags=[] | barnaby (166,393,1662) v=44 hull=150.00 []
+  89.75 STATE flying pos=(74,354,1559) v=19.8 hull=100.00 flags=[] | barnaby (174,391,1670) v=45 hull=150.00 []
+  90.00 STATE flying pos=(78,354,1556) v=19.5 hull=100.00 flags=[] | barnaby (182,390,1678) v=46 hull=150.00 []
+  90.25 STATE flying pos=(83,354,1555) v=19.3 hull=100.00 flags=[] | barnaby (189,388,1687) v=47 hull=150.00 []
+  90.50 STATE flying pos=(87,354,1554) v=19.1 hull=100.00 flags=[] | barnaby (197,387,1696) v=48 hull=150.00 []
+  90.75 STATE flying pos=(92,354,1554) v=18.9 hull=100.00 flags=[] | barnaby (204,386,1706) v=48 hull=150.00 []
+  90.80 SIGN rise
+  91.00 STATE flying pos=(97,355,1555) v=18.7 hull=100.00 flags=[] | barnaby (211,384,1716) v=49 hull=150.00 []
+  91.25 STATE flying pos=(101,357,1557) v=18.5 hull=100.00 flags=[] | barnaby (218,383,1726) v=50 hull=150.00 []
+  91.50 STATE flying pos=(105,359,1559) v=18.4 hull=100.00 flags=[] | barnaby (225,382,1736) v=50 hull=150.00 []
+  91.75 STATE flying pos=(109,361,1561) v=18.6 hull=100.00 flags=[] | barnaby (232,382,1746) v=51 hull=150.00 []
+  92.00 STATE flying pos=(112,362,1564) v=18.9 hull=100.00 flags=[] | barnaby (239,381,1757) v=51 hull=150.00 []
+  92.25 STATE flying pos=(116,364,1568) v=19.3 hull=100.00 flags=[] | barnaby (247,381,1768) v=52 hull=150.00 []
+  92.50 STATE flying pos=(119,366,1571) v=19.8 hull=100.00 flags=[] | barnaby (254,380,1779) v=52 hull=150.00 []
+  92.75 STATE flying pos=(122,368,1575) v=20.2 hull=100.00 flags=[] | barnaby (261,380,1789) v=52 hull=150.00 []
+  93.00 STATE flying pos=(126,370,1579) v=20.7 hull=100.00 flags=[] | barnaby (268,380,1800) v=52 hull=150.00 []
+  93.25 STATE flying pos=(129,371,1583) v=21.1 hull=100.00 flags=[] | barnaby (275,380,1812) v=53 hull=150.00 []
+  93.50 STATE flying pos=(132,373,1587) v=21.6 hull=100.00 flags=[] | barnaby (282,380,1823) v=53 hull=150.00 []
+  93.75 STATE flying pos=(136,375,1592) v=22.0 hull=100.00 flags=[] | barnaby (289,380,1834) v=53 hull=150.00 []
+  94.00 STATE flying pos=(139,377,1596) v=22.4 hull=100.00 flags=[] | barnaby (296,380,1845) v=53 hull=150.00 []
+  94.25 STATE flying pos=(142,378,1601) v=22.8 hull=100.00 flags=[] | barnaby (303,381,1856) v=53 hull=150.00 []
+  94.50 STATE flying pos=(146,380,1605) v=23.2 hull=100.00 flags=[] | barnaby (310,381,1868) v=53 hull=150.00 []
+  94.75 STATE flying pos=(149,382,1610) v=23.6 hull=100.00 flags=[] | barnaby (318,382,1879) v=54 hull=150.00 []
+  95.00 STATE flying pos=(152,384,1615) v=24.0 hull=100.00 flags=[] | barnaby (325,382,1890) v=54 hull=150.00 []
+  95.25 STATE flying pos=(156,385,1620) v=24.4 hull=100.00 flags=[] | barnaby (332,383,1902) v=54 hull=150.00 []
+  95.50 STATE flying pos=(160,387,1625) v=24.8 hull=100.00 flags=[] | barnaby (339,384,1913) v=54 hull=150.00 []
+  95.75 STATE flying pos=(163,388,1630) v=25.1 hull=100.00 flags=[] | barnaby (346,385,1924) v=54 hull=150.00 []
+  96.00 STATE flying pos=(167,389,1635) v=25.5 hull=100.00 flags=[] | barnaby (353,386,1936) v=54 hull=150.00 []
+  96.20 SIGN (gone)
+  96.25 STATE flying pos=(171,388,1640) v=25.8 hull=100.00 flags=[] | barnaby (360,386,1947) v=54 hull=150.00 []
+  96.50 STATE flying pos=(174,388,1646) v=26.2 hull=100.00 flags=[] | barnaby (367,387,1959) v=54 hull=150.00 []
+  96.75 STATE flying pos=(178,388,1651) v=26.5 hull=100.00 flags=[] | barnaby (374,388,1970) v=54 hull=150.00 []
+  97.00 STATE flying pos=(182,388,1656) v=26.8 hull=100.00 flags=[] | barnaby (381,388,1982) v=54 hull=150.00 []
+  97.25 STATE flying pos=(186,387,1662) v=27.1 hull=100.00 flags=[] | barnaby (388,389,1993) v=54 hull=150.00 []
+  97.50 STATE flying pos=(190,387,1667) v=27.4 hull=100.00 flags=[] | barnaby (396,389,2004) v=54 hull=150.00 []
+  97.75 STATE flying pos=(194,387,1673) v=27.7 hull=100.00 flags=[] | barnaby (405,390,2013) v=53 hull=150.00 []
+  98.00 STATE flying pos=(198,387,1679) v=27.9 hull=100.00 flags=[] | barnaby (416,390,2021) v=52 hull=150.00 []
+  98.25 STATE flying pos=(202,387,1684) v=28.0 hull=100.00 flags=[] | barnaby (428,391,2026) v=51 hull=150.00 []
+  98.50 STATE flying pos=(206,387,1690) v=28.2 hull=100.00 flags=[] | barnaby (441,392,2028) v=50 hull=150.00 []
+  98.75 STATE flying pos=(211,387,1696) v=28.4 hull=100.00 flags=[] | barnaby (453,392,2028) v=50 hull=150.00 []
+  99.00 STATE flying pos=(215,387,1701) v=28.5 hull=100.00 flags=[] | barnaby (465,393,2025) v=49 hull=150.00 []
+  99.25 STATE flying pos=(220,387,1706) v=28.7 hull=100.00 flags=[] | barnaby (476,393,2019) v=48 hull=150.00 []
+  99.50 STATE flying pos=(225,387,1711) v=28.8 hull=100.00 flags=[] | barnaby (485,394,2012) v=47 hull=150.00 []
+  99.75 STATE flying pos=(231,387,1716) v=28.9 hull=100.00 flags=[] | barnaby (493,394,2003) v=47 hull=150.00 []
+ 100.00 STATE flying pos=(237,387,1720) v=29.0 hull=100.00 flags=[] | barnaby (498,395,1993) v=46 hull=150.00 []
+ 100.25 STATE flying pos=(243,387,1724) v=29.1 hull=100.00 flags=[] | barnaby (500,395,1981) v=46 hull=150.00 []
+ 100.50 STATE flying pos=(249,387,1728) v=29.2 hull=100.00 flags=[] | barnaby (500,396,1970) v=45 hull=150.00 []
+ 100.75 STATE flying pos=(255,387,1732) v=29.3 hull=100.00 flags=[] | barnaby (498,396,1959) v=45 hull=150.00 []
+ 101.00 STATE flying pos=(261,387,1736) v=29.5 hull=100.00 flags=[] | barnaby (493,396,1949) v=44 hull=150.00 []
+ 101.07 EVENT attack_warned barnaby player
+ 101.25 STATE flying pos=(267,387,1740) v=29.6 hull=100.00 flags=[] | barnaby (486,395,1941) v=44 hull=150.00 []
+ 101.45 EVENT kite_slipped player (-1.0, 0.0)
+ 101.50 STATE flying pos=(275,387,1741) v=24.8 hull=100.00 flags=["slipping"] | barnaby (478,395,1933) v=43 hull=150.00 []
+ 101.75 STATE flying pos=(288,387,1733) v=25.1 hull=100.00 flags=["slipping"] | barnaby (471,395,1925) v=43 hull=150.00 []
+ 102.00 STATE flying pos=(294,387,1734) v=25.4 hull=100.00 flags=[] | barnaby (464,394,1917) v=43 hull=150.00 []
+ 102.00 EVENT bolt_fired barnaby (463,394,1917) (-106,-6,-106)
+ 102.23 EVENT bolt_fired barnaby (457,394,1909) (-106,-6,-106)
+ 102.25 STATE flying pos=(299,386,1738) v=25.7 hull=100.00 flags=[] | barnaby (457,394,1909) v=43 hull=150.00 []
+ 102.48 EVENT bolt_fired barnaby (450,393,1901) (-106,-6,-106)
+ 102.50 STATE flying pos=(304,386,1742) v=26.1 hull=100.00 flags=[] | barnaby (450,393,1901) v=42 hull=150.00 []
+ 102.73 EVENT bolt_fired barnaby (443,393,1893) (-106,-6,-106)
+ 102.75 STATE flying pos=(309,386,1747) v=26.4 hull=100.00 flags=[] | barnaby (443,393,1893) v=42 hull=150.00 []
+ 102.98 EVENT bolt_fired barnaby (436,392,1885) (-106,-6,-106)
+ 103.00 STATE flying pos=(314,386,1751) v=26.7 hull=100.00 flags=[] | barnaby (436,392,1885) v=42 hull=150.00 []
+ 103.03 EVENT attack_ended barnaby
+ 103.03 EVENT attack_dodged player barnaby
+ 103.03 EVENT kite_opened barnaby 16.00
+ 103.05 EVENT line_spoken barnaby a1_f3_130
+ 103.10 AIR barnaby: Don't look at my pennant!
+ 103.25 STATE flying pos=(319,385,1756) v=27.0 hull=100.00 flags=[] | barnaby (429,392,1878) v=41 hull=150.00 ["open"]
+ 103.50 STATE flying pos=(324,385,1760) v=27.3 hull=100.00 flags=[] | barnaby (422,394,1870) v=41 hull=150.00 ["open"]
+ 103.63 EVENT bolt_fired player (327,385,1763) (108,9,104)
+ 103.75 STATE flying pos=(329,385,1765) v=27.3 hull=100.00 flags=[] | barnaby (416,395,1862) v=40 hull=150.00 ["open"]
+ 103.83 EVENT bolt_fired player (331,386,1767) (107,16,104)
+ 104.00 STATE flying pos=(334,386,1770) v=27.2 hull=100.00 flags=[] | barnaby (409,396,1855) v=40 hull=150.00 ["open"]
+ 104.03 EVENT bolt_fired player (335,386,1771) (106,19,105)
+ 104.23 EVENT bolt_fired player (338,387,1775) (106,21,104)
+ 104.25 STATE flying pos=(338,387,1775) v=27.1 hull=100.00 flags=[] | barnaby (403,398,1848) v=39 hull=150.00 ["open"]
+ 104.43 EVENT bolt_fired player (342,388,1778) (105,23,104)
+ 104.50 STATE flying pos=(343,388,1779) v=26.9 hull=100.00 flags=[] | barnaby (397,399,1840) v=39 hull=150.00 ["open"]
+ 104.63 EVENT bolt_fired player (346,389,1782) (105,26,104)
+ 104.75 STATE flying pos=(348,389,1784) v=26.7 hull=100.00 flags=[] | barnaby (390,401,1833) v=38 hull=150.00 ["open"]
+ 104.83 EVENT bolt_fired player (350,390,1786) (103,30,105)
+ 105.00 STATE flying pos=(352,391,1789) v=26.3 hull=100.00 flags=[] | barnaby (384,402,1826) v=38 hull=150.00 ["open"]
+ 105.25 STATE flying pos=(357,392,1793) v=25.9 hull=100.00 flags=[] | barnaby (378,403,1819) v=37 hull=150.00 ["open"]
+ 105.50 STATE flying pos=(361,394,1798) v=25.4 hull=100.00 flags=[] | barnaby (372,404,1812) v=37 hull=150.00 ["open"]
+ 105.75 STATE flying pos=(365,396,1802) v=24.9 hull=100.00 flags=[] | barnaby (366,406,1806) v=36 hull=150.00 ["open"]
+ 105.90 AIR (gone)
+ 106.00 STATE flying pos=(369,398,1807) v=24.2 hull=100.00 flags=[] | barnaby (360,407,1799) v=35 hull=150.00 ["open"]
+ 106.25 STATE flying pos=(371,400,1812) v=23.1 hull=100.00 flags=[] | barnaby (355,407,1793) v=32 hull=150.00 ["open"]
+ 106.50 STATE flying pos=(372,401,1817) v=22.0 hull=100.00 flags=[] | barnaby (350,407,1787) v=30 hull=150.00 ["open"]
+ 106.75 STATE flying pos=(373,401,1822) v=21.3 hull=100.00 flags=[] | barnaby (345,407,1782) v=27 hull=150.00 ["open"]
+ 107.00 STATE flying pos=(372,401,1828) v=20.8 hull=100.00 flags=[] | barnaby (341,407,1777) v=26 hull=150.00 ["open"]
+ 107.25 STATE flying pos=(370,402,1833) v=20.4 hull=100.00 flags=[] | barnaby (337,407,1772) v=26 hull=150.00 ["open"]
+ 107.50 STATE flying pos=(368,402,1837) v=20.1 hull=100.00 flags=[] | barnaby (332,407,1767) v=26 hull=150.00 ["open"]
+ 107.75 STATE flying pos=(365,402,1841) v=19.7 hull=100.00 flags=[] | barnaby (328,407,1762) v=26 hull=150.00 ["open"]
+ 108.00 STATE flying pos=(361,402,1844) v=19.4 hull=100.00 flags=[] | barnaby (324,407,1757) v=26 hull=150.00 ["open"]
+ 108.25 STATE flying pos=(357,402,1846) v=19.0 hull=100.00 flags=[] | barnaby (319,407,1752) v=26 hull=150.00 ["open"]
+ 108.50 STATE flying pos=(353,402,1848) v=18.7 hull=100.00 flags=[] | barnaby (315,407,1747) v=26 hull=150.00 ["open"]
+ 108.75 STATE flying pos=(348,402,1849) v=18.4 hull=100.00 flags=[] | barnaby (311,407,1743) v=26 hull=150.00 ["open"]
+ 109.00 STATE flying pos=(343,402,1849) v=18.1 hull=100.00 flags=[] | barnaby (307,407,1738) v=26 hull=150.00 ["open"]
+ 109.25 STATE flying pos=(339,402,1849) v=17.8 hull=100.00 flags=[] | barnaby (302,407,1733) v=26 hull=150.00 ["open"]
+ 109.50 STATE flying pos=(335,402,1848) v=17.5 hull=100.00 flags=[] | barnaby (298,407,1728) v=26 hull=150.00 ["open"]
+ 109.75 STATE flying pos=(331,402,1846) v=17.2 hull=100.00 flags=[] | barnaby (294,407,1723) v=26 hull=150.00 ["open"]
+ 110.00 STATE flying pos=(327,402,1844) v=16.9 hull=100.00 flags=[] | barnaby (290,407,1718) v=26 hull=150.00 ["open"]
+ 110.25 STATE flying pos=(324,402,1841) v=16.6 hull=100.00 flags=[] | barnaby (285,407,1713) v=26 hull=150.00 ["open"]
+ 110.50 STATE flying pos=(321,402,1838) v=16.7 hull=100.00 flags=[] | barnaby (281,407,1708) v=26 hull=150.00 ["open"]
+ 110.75 STATE flying pos=(318,402,1835) v=16.9 hull=100.00 flags=[] | barnaby (277,407,1704) v=26 hull=150.00 ["open"]
+ 111.00 STATE flying pos=(316,402,1832) v=17.2 hull=100.00 flags=[] | barnaby (272,407,1699) v=26 hull=150.00 ["open"]
+ 111.25 STATE flying pos=(314,402,1828) v=17.6 hull=100.00 flags=[] | barnaby (268,407,1694) v=26 hull=150.00 ["open"]
+ 111.50 STATE flying pos=(311,402,1824) v=18.0 hull=100.00 flags=[] | barnaby (264,407,1689) v=26 hull=150.00 ["open"]
+ 111.72 EVENT bolt_fired player (309,402,1820) (-74,0,-131)
+ 111.75 STATE flying pos=(309,402,1820) v=18.4 hull=100.00 flags=[] | barnaby (260,407,1684) v=26 hull=150.00 ["open"]
+ 111.92 EVENT bolt_fired player (307,402,1817) (-72,0,-131)
+ 112.00 STATE flying pos=(307,402,1816) v=18.7 hull=100.00 flags=[] | barnaby (255,407,1679) v=26 hull=150.00 ["open"]
+ 112.12 EVENT bolt_fired player (306,402,1814) (-71,0,-132)
+ 112.25 STATE flying pos=(304,402,1812) v=19.1 hull=100.00 flags=[] | barnaby (251,407,1674) v=26 hull=150.00 ["open"]
+ 112.32 EVENT bolt_fired player (304,402,1811) (-70,0,-133)
+ 112.50 STATE flying pos=(302,402,1808) v=19.5 hull=100.00 flags=[] | barnaby (247,407,1669) v=26 hull=150.00 ["open"]
+ 112.52 EVENT bolt_fired player (302,402,1807) (-70,0,-133)
+ 112.72 EVENT bolt_fired player (300,402,1804) (-70,0,-133)
+ 112.75 STATE flying pos=(300,402,1803) v=19.8 hull=100.00 flags=[] | barnaby (243,407,1664) v=26 hull=150.00 ["open"]
+ 112.92 EVENT shots_empty player
+ 113.00 STATE flying pos=(298,402,1799) v=20.2 hull=100.00 flags=[] | barnaby (238,407,1660) v=26 hull=150.00 ["open"]
+ 113.25 STATE flying pos=(295,402,1794) v=20.6 hull=100.00 flags=[] | barnaby (234,407,1655) v=26 hull=150.00 ["open"]
+ 113.50 STATE flying pos=(293,402,1790) v=20.9 hull=100.00 flags=[] | barnaby (230,407,1650) v=26 hull=150.00 ["open"]
+ 113.63 EVENT kite_closed barnaby
+ 113.75 STATE flying pos=(290,402,1785) v=21.2 hull=100.00 flags=[] | barnaby (226,407,1645) v=26 hull=150.00 []
+ 114.00 STATE flying pos=(288,402,1780) v=21.6 hull=100.00 flags=[] | barnaby (222,408,1639) v=27 hull=150.00 []
+ 114.25 STATE flying pos=(285,402,1776) v=22.0 hull=100.00 flags=[] | barnaby (220,409,1633) v=26 hull=150.00 []
+ 114.50 STATE flying pos=(283,401,1771) v=22.4 hull=100.00 flags=[] | barnaby (220,411,1627) v=26 hull=150.00 []
+ 114.75 STATE flying pos=(280,401,1766) v=22.8 hull=100.00 flags=[] | barnaby (222,413,1621) v=26 hull=150.00 []
+ 115.00 STATE flying pos=(278,401,1760) v=23.2 hull=100.00 flags=[] | barnaby (223,414,1615) v=26 hull=150.00 []
+ 115.25 STATE flying pos=(276,401,1755) v=23.6 hull=100.00 flags=[] | barnaby (223,415,1608) v=26 hull=150.00 []
+ 115.50 STATE flying pos=(273,400,1749) v=24.0 hull=100.00 flags=[] | barnaby (220,416,1602) v=26 hull=150.00 []
+ 115.75 STATE flying pos=(271,400,1744) v=24.4 hull=100.00 flags=[] | barnaby (217,417,1597) v=26 hull=150.00 []
+ 116.00 STATE flying pos=(269,400,1738) v=24.7 hull=100.00 flags=[] | barnaby (216,419,1590) v=26 hull=150.00 []
+ 116.25 STATE flying pos=(266,400,1732) v=25.1 hull=100.00 flags=[] | barnaby (216,420,1584) v=26 hull=150.00 []
+ 116.50 STATE flying pos=(264,399,1727) v=25.5 hull=100.00 flags=[] | barnaby (218,422,1578) v=26 hull=150.00 []
+ 116.75 STATE flying pos=(262,399,1721) v=25.8 hull=100.00 flags=[] | barnaby (218,423,1572) v=26 hull=150.00 []
+ 117.00 STATE flying pos=(260,399,1714) v=26.1 hull=100.00 flags=[] | barnaby (217,425,1565) v=26 hull=150.00 []
+ 117.25 STATE flying pos=(258,398,1708) v=26.5 hull=100.00 flags=[] | barnaby (215,426,1559) v=27 hull=150.00 []
+ 117.50 STATE flying pos=(256,398,1702) v=26.8 hull=100.00 flags=[] | barnaby (213,428,1553) v=27 hull=150.00 []
+ 117.75 STATE flying pos=(254,398,1695) v=27.1 hull=100.00 flags=[] | barnaby (211,430,1547) v=27 hull=150.00 []
+ 118.00 STATE flying pos=(252,398,1689) v=27.4 hull=100.00 flags=[] | barnaby (208,433,1542) v=27 hull=150.00 []
+ 118.25 STATE flying pos=(249,398,1682) v=27.4 hull=100.00 flags=[] | barnaby (203,434,1537) v=26 hull=150.00 []
+ 118.50 STATE flying pos=(247,398,1676) v=27.4 hull=100.00 flags=[] | barnaby (198,436,1534) v=26 hull=150.00 []
+ 118.75 STATE flying pos=(245,399,1670) v=27.3 hull=100.00 flags=[] | barnaby (192,437,1533) v=26 hull=150.00 []
+ 119.00 STATE flying pos=(242,400,1663) v=27.2 hull=100.00 flags=[] | barnaby (185,438,1534) v=26 hull=150.00 []
+ 119.25 STATE flying pos=(240,401,1657) v=27.1 hull=100.00 flags=[] | barnaby (179,439,1536) v=26 hull=150.00 []
+ 119.50 STATE flying pos=(237,402,1651) v=26.7 hull=100.00 flags=[] | barnaby (174,439,1540) v=26 hull=150.00 []
+ 119.75 STATE flying pos=(234,404,1646) v=26.3 hull=100.00 flags=[] | barnaby (171,440,1545) v=26 hull=150.00 []
+ 120.00 STATE flying pos=(230,405,1640) v=25.8 hull=100.00 flags=[] | barnaby (169,440,1552) v=26 hull=150.00 []
+ 120.25 STATE flying pos=(227,407,1635) v=25.3 hull=100.00 flags=[] | barnaby (169,441,1558) v=26 hull=150.00 []
+ 120.50 STATE flying pos=(223,409,1631) v=24.8 hull=100.00 flags=[] | barnaby (170,441,1565) v=27 hull=150.00 []
+ 120.75 STATE flying pos=(220,411,1626) v=24.3 hull=100.00 flags=[] | barnaby (171,442,1571) v=28 hull=150.00 []
+ 121.00 STATE flying pos=(216,413,1622) v=23.8 hull=100.00 flags=[] | barnaby (172,444,1578) v=28 hull=150.00 []
+ 121.25 STATE flying pos=(212,414,1617) v=23.4 hull=100.00 flags=[] | barnaby (175,445,1584) v=28 hull=150.00 []
+ 121.50 STATE flying pos=(208,415,1613) v=22.9 hull=100.00 flags=[] | barnaby (179,447,1590) v=28 hull=150.00 []
+ 121.75 STATE flying pos=(204,416,1609) v=23.0 hull=100.00 flags=[] | barnaby (184,448,1595) v=29 hull=150.00 []
+ 122.00 STATE flying pos=(200,415,1606) v=23.3 hull=100.00 flags=[] | barnaby (188,450,1600) v=29 hull=150.00 []
+ 122.25 STATE flying pos=(195,415,1602) v=23.4 hull=100.00 flags=[] | barnaby (191,451,1607) v=28 hull=150.00 []
+ 122.50 STATE flying pos=(190,415,1599) v=23.2 hull=100.00 flags=[] | barnaby (191,451,1614) v=29 hull=150.00 []
+ 122.75 STATE flying pos=(184,415,1598) v=22.9 hull=100.00 flags=[] | barnaby (192,451,1621) v=29 hull=150.00 []
+ 123.00 STATE flying pos=(178,414,1598) v=22.6 hull=100.00 flags=[] | barnaby (194,449,1628) v=30 hull=150.00 []
+ 123.25 STATE flying pos=(173,414,1599) v=22.3 hull=100.00 flags=[] | barnaby (197,448,1635) v=32 hull=150.00 []
+ 123.50 STATE flying pos=(168,414,1601) v=22.0 hull=100.00 flags=[] | barnaby (202,447,1641) v=33 hull=150.00 []
+ 123.75 STATE flying pos=(163,414,1604) v=21.8 hull=100.00 flags=[] | barnaby (207,446,1648) v=34 hull=150.00 []
+ 124.00 STATE flying pos=(159,413,1607) v=21.5 hull=100.00 flags=[] | barnaby (213,445,1654) v=35 hull=150.00 []
+ 124.25 STATE flying pos=(156,413,1612) v=21.3 hull=100.00 flags=[] | barnaby (220,444,1660) v=37 hull=150.00 []
+ 124.50 STATE flying pos=(154,413,1617) v=21.0 hull=100.00 flags=[] | barnaby (227,443,1665) v=38 hull=150.00 []
+ 124.75 STATE flying pos=(153,413,1622) v=20.8 hull=100.00 flags=[] | barnaby (235,442,1671) v=39 hull=150.00 []
+ 125.00 STATE flying pos=(153,412,1627) v=20.5 hull=100.00 flags=[] | barnaby (244,441,1676) v=40 hull=150.00 []
+ 125.25 STATE flying pos=(153,412,1632) v=20.3 hull=100.00 flags=[] | barnaby (252,440,1680) v=41 hull=150.00 []
+ 125.50 STATE flying pos=(155,412,1637) v=20.1 hull=100.00 flags=[] | barnaby (262,439,1685) v=42 hull=150.00 []
+ 125.75 STATE flying pos=(157,412,1641) v=19.8 hull=100.00 flags=[] | barnaby (271,439,1689) v=43 hull=150.00 []
+ 126.00 STATE flying pos=(160,412,1645) v=19.7 hull=100.00 flags=[] | barnaby (281,438,1694) v=43 hull=150.00 []
+ 126.25 STATE flying pos=(164,411,1648) v=19.9 hull=100.00 flags=[] | barnaby (291,437,1698) v=44 hull=150.00 []
+ 126.50 STATE flying pos=(168,411,1651) v=20.1 hull=100.00 flags=[] | barnaby (302,436,1702) v=45 hull=150.00 []
+ 126.75 STATE flying pos=(172,411,1654) v=20.4 hull=100.00 flags=[] | barnaby (312,435,1706) v=46 hull=150.00 []
+ 127.00 STATE flying pos=(176,411,1657) v=20.8 hull=100.00 flags=[] | barnaby (323,435,1710) v=46 hull=150.00 []
+ 127.25 STATE flying pos=(181,411,1659) v=21.2 hull=100.00 flags=[] | barnaby (334,434,1714) v=47 hull=150.00 []
+ 127.50 STATE flying pos=(186,411,1662) v=21.6 hull=100.00 flags=[] | barnaby (345,433,1718) v=48 hull=150.00 []
+ 127.75 STATE flying pos=(191,410,1664) v=22.0 hull=100.00 flags=[] | barnaby (356,432,1722) v=48 hull=150.00 []
+ 128.00 STATE flying pos=(196,410,1667) v=22.5 hull=100.00 flags=[] | barnaby (367,432,1728) v=48 hull=150.00 []
+ 128.25 STATE flying pos=(201,410,1669) v=22.9 hull=100.00 flags=[] | barnaby (376,431,1736) v=48 hull=150.00 []
+ 128.50 STATE flying pos=(206,410,1671) v=23.3 hull=100.00 flags=[] | barnaby (383,430,1745) v=48 hull=150.00 []
+ 128.75 STATE flying pos=(211,409,1674) v=23.7 hull=100.00 flags=[] | barnaby (390,430,1754) v=48 hull=150.00 []
+ 129.00 STATE flying pos=(217,409,1676) v=24.1 hull=100.00 flags=[] | barnaby (399,429,1763) v=48 hull=150.00 []
+ 129.25 STATE flying pos=(222,409,1679) v=24.4 hull=100.00 flags=[] | barnaby (409,429,1770) v=48 hull=150.00 []
+ 129.50 STATE flying pos=(228,409,1682) v=24.8 hull=100.00 flags=[] | barnaby (420,428,1774) v=47 hull=150.00 []
+ 129.75 STATE flying pos=(233,408,1685) v=25.2 hull=100.00 flags=[] | barnaby (431,428,1776) v=47 hull=150.00 []
+ 130.00 STATE flying pos=(239,408,1687) v=25.5 hull=100.00 flags=[] | barnaby (443,427,1778) v=47 hull=150.00 []
+ 130.25 STATE flying pos=(245,408,1690) v=25.9 hull=100.00 flags=[] | barnaby (454,427,1781) v=47 hull=150.00 []
+ 130.50 STATE flying pos=(251,408,1693) v=26.2 hull=100.00 flags=[] | barnaby (465,426,1786) v=47 hull=150.00 []
+ 130.75 STATE flying pos=(257,407,1695) v=26.5 hull=100.00 flags=[] | barnaby (476,426,1791) v=48 hull=150.00 []
+ 131.00 STATE flying pos=(263,407,1698) v=26.8 hull=100.00 flags=[] | barnaby (487,425,1796) v=48 hull=150.00 []
+ 131.25 STATE flying pos=(269,407,1701) v=27.2 hull=100.00 flags=[] | barnaby (498,425,1801) v=49 hull=150.00 []
+ 131.50 STATE flying pos=(275,406,1704) v=27.4 hull=100.00 flags=[] | barnaby (509,424,1806) v=49 hull=150.00 []
+ 131.75 STATE flying pos=(281,406,1707) v=27.6 hull=100.00 flags=[] | barnaby (520,424,1811) v=50 hull=150.00 []
+ 132.00 STATE flying pos=(288,406,1710) v=27.8 hull=100.00 flags=[] | barnaby (532,423,1816) v=50 hull=150.00 []
+ 132.25 STATE flying pos=(294,407,1713) v=27.9 hull=100.00 flags=[] | barnaby (543,423,1821) v=51 hull=150.00 []
+ 132.50 STATE flying pos=(300,407,1715) v=28.1 hull=100.00 flags=[] | barnaby (555,423,1826) v=51 hull=150.00 []
+ 132.75 STATE flying pos=(307,407,1718) v=28.2 hull=100.00 flags=[] | barnaby (567,422,1831) v=51 hull=150.00 []
+ 133.00 STATE flying pos=(313,407,1721) v=28.4 hull=100.00 flags=[] | barnaby (579,422,1836) v=52 hull=150.00 []
+ 133.25 STATE flying pos=(320,407,1724) v=28.5 hull=100.00 flags=[] | barnaby (591,422,1841) v=52 hull=150.00 []
+ 133.50 STATE flying pos=(326,407,1727) v=28.6 hull=100.00 flags=[] | barnaby (603,421,1846) v=52 hull=150.00 []
+ 133.75 STATE flying pos=(333,407,1730) v=28.8 hull=100.00 flags=[] | barnaby (615,421,1852) v=53 hull=150.00 []
+ 134.00 STATE flying pos=(339,407,1733) v=28.9 hull=100.00 flags=[] | barnaby (627,421,1857) v=53 hull=150.00 []
+ 134.25 STATE flying pos=(346,407,1736) v=29.1 hull=100.00 flags=[] | barnaby (639,421,1862) v=53 hull=150.00 []
+ 134.50 STATE flying pos=(352,407,1739) v=29.2 hull=100.00 flags=[] | barnaby (651,420,1867) v=53 hull=150.00 []
+ 134.75 STATE flying pos=(359,407,1742) v=29.4 hull=100.00 flags=[] | barnaby (664,420,1873) v=54 hull=150.00 []
+ 135.00 STATE flying pos=(366,407,1746) v=29.5 hull=100.00 flags=[] | barnaby (676,420,1878) v=54 hull=150.00 []
+ 135.25 STATE flying pos=(372,407,1749) v=29.6 hull=100.00 flags=[] | barnaby (688,420,1883) v=54 hull=150.00 []
+ 135.50 STATE flying pos=(379,407,1752) v=29.8 hull=100.00 flags=[] | barnaby (701,420,1888) v=54 hull=150.00 []
+ 135.75 STATE flying pos=(386,407,1755) v=29.9 hull=100.00 flags=[] | barnaby (713,420,1894) v=54 hull=150.00 []
+ 136.00 STATE flying pos=(393,407,1758) v=30.0 hull=100.00 flags=[] | barnaby (726,419,1899) v=55 hull=150.00 []
+ 136.25 STATE flying pos=(400,407,1761) v=30.1 hull=100.00 flags=[] | barnaby (739,419,1904) v=55 hull=150.00 []
+ 136.50 STATE flying pos=(406,407,1764) v=30.2 hull=100.00 flags=[] | barnaby (751,419,1910) v=55 hull=150.00 []
+ 136.75 STATE flying pos=(413,407,1767) v=30.4 hull=100.00 flags=[] | barnaby (764,419,1915) v=55 hull=150.00 []
+ 137.00 STATE flying pos=(420,407,1771) v=30.5 hull=100.00 flags=[] | barnaby (776,419,1920) v=55 hull=150.00 []
+ 137.25 STATE flying pos=(427,407,1774) v=30.6 hull=100.00 flags=[] | barnaby (789,419,1926) v=55 hull=150.00 []
+ 137.50 STATE flying pos=(434,407,1777) v=30.7 hull=100.00 flags=[] | barnaby (802,419,1931) v=55 hull=150.00 []
+ 137.75 STATE flying pos=(441,407,1780) v=30.8 hull=100.00 flags=[] | barnaby (814,419,1937) v=55 hull=150.00 []
+ 138.00 STATE flying pos=(448,407,1783) v=30.9 hull=100.00 flags=[] | barnaby (826,419,1944) v=54 hull=150.00 []
+ 138.25 STATE flying pos=(455,407,1787) v=31.0 hull=100.00 flags=[] | barnaby (835,419,1954) v=53 hull=150.00 []
+ 138.50 STATE flying pos=(462,407,1790) v=31.1 hull=100.00 flags=[] | barnaby (842,419,1965) v=52 hull=150.00 []
+ 138.75 STATE flying pos=(469,407,1793) v=31.1 hull=100.00 flags=[] | barnaby (847,419,1977) v=52 hull=150.00 []
+ 139.00 STATE flying pos=(476,407,1797) v=31.2 hull=100.00 flags=[] | barnaby (850,419,1989) v=51 hull=150.00 []
+ 139.25 STATE flying pos=(483,407,1801) v=31.2 hull=100.00 flags=[] | barnaby (850,420,2002) v=50 hull=150.00 []
+ 139.50 STATE flying pos=(489,407,1806) v=31.3 hull=100.00 flags=[] | barnaby (847,420,2014) v=49 hull=150.00 []
+ 139.75 STATE flying pos=(495,407,1810) v=31.3 hull=100.00 flags=[] | barnaby (842,421,2025) v=49 hull=150.00 []
+ 140.00 STATE flying pos=(501,408,1815) v=31.3 hull=100.00 flags=[] | barnaby (834,421,2035) v=48 hull=150.00 []
+ 140.25 STATE flying pos=(507,408,1821) v=31.3 hull=100.00 flags=[] | barnaby (825,422,2042) v=47 hull=150.00 []
+ 140.50 STATE flying pos=(512,408,1826) v=31.3 hull=100.00 flags=[] | barnaby (815,422,2048) v=47 hull=150.00 []
+ 140.75 STATE flying pos=(518,408,1832) v=31.4 hull=100.00 flags=[] | barnaby (804,422,2051) v=46 hull=150.00 []
+ 141.00 STATE flying pos=(523,408,1838) v=31.4 hull=100.00 flags=[] | barnaby (792,422,2051) v=46 hull=150.00 []
+ 141.25 STATE flying pos=(528,408,1844) v=31.4 hull=100.00 flags=[] | barnaby (781,422,2049) v=45 hull=150.00 []
+ 141.47 EVENT attack_warned barnaby player
+ 141.50 STATE flying pos=(533,409,1850) v=31.4 hull=100.00 flags=[] | barnaby (771,422,2044) v=45 hull=150.00 []
+ 141.75 STATE flying pos=(538,409,1856) v=31.4 hull=100.00 flags=[] | barnaby (762,421,2038) v=44 hull=150.00 []
+ 141.85 EVENT kite_slipped player (1.0, 0.0)
+ 142.00 STATE flying pos=(535,409,1868) v=26.6 hull=100.00 flags=["slipping"] | barnaby (753,421,2031) v=44 hull=150.00 []
+ 142.25 STATE flying pos=(533,409,1879) v=26.9 hull=100.00 flags=["slipping"] | barnaby (744,420,2025) v=44 hull=150.00 []
+ 142.38 EVENT bolt_fired barnaby (738,420,2021) (-121,-8,-89)
+ 142.50 STATE flying pos=(537,408,1884) v=27.1 hull=100.00 flags=[] | barnaby (735,419,2019) v=44 hull=150.00 []
+ 142.62 EVENT bolt_fired barnaby (730,419,2016) (-121,-8,-89)
+ 142.75 STATE flying pos=(542,408,1889) v=27.4 hull=100.00 flags=[] | barnaby (726,419,2013) v=43 hull=150.00 []
+ 142.87 EVENT bolt_fired barnaby (721,418,2010) (-121,-8,-89)
+ 143.00 STATE flying pos=(547,408,1893) v=27.6 hull=100.00 flags=[] | barnaby (716,418,2008) v=43 hull=150.00 []
+ 143.12 EVENT bolt_fired barnaby (712,418,2004) (-121,-8,-89)
+ 143.25 STATE flying pos=(553,408,1898) v=27.7 hull=100.00 flags=[] | barnaby (707,417,2002) v=43 hull=150.00 []
+ 143.37 EVENT bolt_fired barnaby (703,417,1999) (-121,-8,-89)
+ 143.42 EVENT attack_ended barnaby
+ 143.42 EVENT attack_dodged player barnaby
+ 143.42 EVENT kite_opened barnaby 16.00
+ 143.43 EVENT line_spoken barnaby a1_f3_130
+ 143.50 AIR barnaby: Don't look at my pennant!
+ 143.50 STATE flying pos=(558,408,1902) v=27.8 hull=100.00 flags=[] | barnaby (698,417,1996) v=43 hull=150.00 ["open"]
+ 143.52 EVENT bolt_fired player (559,408,1902) (119,4,91)
+ 143.72 EVENT bolt_fired player (563,409,1906) (119,7,91)
+ 143.75 STATE flying pos=(564,409,1906) v=27.9 hull=100.00 flags=[] | barnaby (690,418,1990) v=42 hull=150.00 ["open"]
+ 143.92 EVENT bolt_fired player (568,409,1909) (119,12,90)
+ 144.00 STATE flying pos=(569,409,1910) v=27.9 hull=100.00 flags=[] | barnaby (681,419,1985) v=41 hull=150.00 ["open"]
+ 144.12 EVENT bolt_fired player (572,409,1913) (119,16,90)
+ 144.25 STATE flying pos=(575,410,1914) v=27.8 hull=100.00 flags=[] | barnaby (673,421,1979) v=41 hull=150.00 ["open"]
+ 144.32 EVENT bolt_fired player (576,410,1916) (119,19,90)
+ 144.50 STATE flying pos=(580,411,1919) v=27.7 hull=100.00 flags=[] | barnaby (664,422,1974) v=40 hull=150.00 ["open"]
+ 144.52 EVENT bolt_fired player (581,411,1919) (118,22,90)
+ 144.72 EVENT bolt_fired player (585,412,1922) (118,25,89)
+ 144.75 STATE flying pos=(586,412,1923) v=27.5 hull=100.00 flags=[] | barnaby (656,423,1968) v=39 hull=150.00 ["open"]
+ 144.92 EVENT bolt_fired player (590,413,1926) (118,28,88)
+ 145.00 STATE flying pos=(591,413,1927) v=27.2 hull=100.00 flags=[] | barnaby (648,425,1963) v=39 hull=150.00 ["open"]
+ 145.12 EVENT bolt_fired player (594,414,1929) (118,32,87)
+ 145.25 STATE flying pos=(596,414,1931) v=26.9 hull=100.00 flags=[] | barnaby (640,426,1958) v=38 hull=150.00 ["open"]
+ 145.50 STATE flying pos=(601,416,1934) v=26.4 hull=100.00 flags=[] | barnaby (632,427,1953) v=38 hull=150.00 ["open"]
+ 145.75 STATE flying pos=(607,418,1938) v=25.9 hull=100.00 flags=[] | barnaby (624,429,1948) v=37 hull=150.00 ["open"]
+ 146.00 STATE flying pos=(612,420,1941) v=25.4 hull=100.00 flags=[] | barnaby (616,430,1943) v=37 hull=150.00 ["open"]
+ 146.25 STATE flying pos=(617,422,1944) v=24.6 hull=100.00 flags=[] | barnaby (609,431,1938) v=36 hull=150.00 ["open"]
+ 146.30 AIR (gone)
+ 146.50 STATE flying pos=(622,424,1946) v=23.5 hull=100.00 flags=[] | barnaby (601,432,1933) v=33 hull=150.00 ["open"]
+ 146.75 STATE flying pos=(628,425,1946) v=22.4 hull=100.00 flags=[] | barnaby (595,432,1929) v=30 hull=150.00 ["open"]
+ 147.00 STATE flying pos=(633,426,1946) v=21.4 hull=100.00 flags=[] | barnaby (589,432,1925) v=28 hull=150.00 ["open"]
+ 147.25 STATE flying pos=(638,426,1944) v=20.8 hull=100.00 flags=[] | barnaby (583,432,1921) v=26 hull=150.00 ["open"]
+ 147.50 STATE flying pos=(643,427,1942) v=20.4 hull=100.00 flags=[] | barnaby (577,432,1918) v=26 hull=150.00 ["open"]
+ 147.75 STATE flying pos=(647,427,1939) v=20.0 hull=100.00 flags=[] | barnaby (572,432,1914) v=26 hull=150.00 ["open"]
+ 148.00 STATE flying pos=(650,427,1935) v=19.7 hull=100.00 flags=[] | barnaby (567,432,1911) v=26 hull=150.00 ["open"]
+ 148.25 STATE flying pos=(652,427,1931) v=19.3 hull=100.00 flags=[] | barnaby (561,432,1907) v=26 hull=150.00 ["open"]
+ 148.50 STATE flying pos=(654,427,1926) v=19.0 hull=100.00 flags=[] | barnaby (556,432,1904) v=26 hull=150.00 ["open"]
+ 148.75 STATE flying pos=(655,427,1922) v=18.7 hull=100.00 flags=[] | barnaby (550,432,1900) v=26 hull=150.00 ["open"]
+ 149.00 STATE flying pos=(655,427,1917) v=18.3 hull=100.00 flags=[] | barnaby (545,432,1897) v=26 hull=150.00 ["open"]
+ 149.25 STATE flying pos=(655,427,1912) v=18.0 hull=100.00 flags=[] | barnaby (539,432,1893) v=26 hull=150.00 ["open"]
+ 149.50 STATE flying pos=(654,427,1908) v=17.7 hull=100.00 flags=[] | barnaby (534,432,1890) v=26 hull=150.00 ["open"]
+ 149.75 STATE flying pos=(652,427,1904) v=17.4 hull=100.00 flags=[] | barnaby (528,432,1886) v=26 hull=150.00 ["open"]
+ 150.00 STATE flying pos=(649,427,1901) v=17.1 hull=100.00 flags=[] | barnaby (523,432,1883) v=26 hull=150.00 ["open"]
+ 150.25 STATE flying pos=(647,427,1897) v=16.8 hull=100.00 flags=[] | barnaby (518,432,1879) v=26 hull=150.00 ["open"]
+ 150.50 STATE flying pos=(643,427,1895) v=16.6 hull=100.00 flags=[] | barnaby (512,432,1876) v=26 hull=150.00 ["open"]
+ 150.75 STATE flying pos=(640,427,1892) v=16.7 hull=100.00 flags=[] | barnaby (507,432,1872) v=26 hull=150.00 ["open"]
+ 151.00 STATE flying pos=(636,427,1890) v=17.0 hull=100.00 flags=[] | barnaby (501,432,1869) v=26 hull=150.00 ["open"]
+ 151.25 STATE flying pos=(633,427,1888) v=17.3 hull=100.00 flags=[] | barnaby (496,432,1865) v=26 hull=150.00 ["open"]
+ 151.50 STATE flying pos=(629,427,1886) v=17.7 hull=100.00 flags=[] | barnaby (490,432,1862) v=26 hull=150.00 ["open"]
+ 151.75 STATE flying pos=(624,427,1885) v=18.1 hull=100.00 flags=[] | barnaby (485,432,1858) v=26 hull=150.00 ["open"]
+ 151.97 EVENT bolt_fired player (620,427,1883) (-140,0,-54)
+ 152.00 STATE flying pos=(620,427,1883) v=18.4 hull=100.00 flags=[] | barnaby (479,432,1854) v=26 hull=150.00 ["open"]
+ 152.17 EVENT bolt_fired player (617,427,1882) (-141,0,-52)
+ 152.25 STATE flying pos=(616,427,1881) v=18.8 hull=100.00 flags=[] | barnaby (474,432,1851) v=26 hull=150.00 ["open"]
+ 152.37 EVENT bolt_fired player (613,427,1880) (-141,0,-51)
+ 152.50 STATE flying pos=(611,427,1880) v=19.2 hull=100.00 flags=[] | barnaby (469,432,1847) v=26 hull=150.00 ["open"]
+ 152.57 EVENT bolt_fired player (610,427,1879) (-142,0,-50)
+ 152.75 STATE flying pos=(607,427,1878) v=19.6 hull=100.00 flags=[] | barnaby (463,432,1844) v=26 hull=150.00 ["open"]
+ 152.77 EVENT shots_empty player
+ 153.00 STATE flying pos=(602,427,1876) v=19.9 hull=100.00 flags=[] | barnaby (458,432,1840) v=26 hull=150.00 ["open"]
+ 153.25 STATE flying pos=(597,427,1875) v=20.3 hull=100.00 flags=[] | barnaby (452,432,1837) v=26 hull=150.00 ["open"]
+ 153.50 STATE flying pos=(593,427,1873) v=20.6 hull=100.00 flags=[] | barnaby (447,432,1833) v=26 hull=150.00 ["open"]
+ 153.75 STATE flying pos=(588,427,1871) v=21.0 hull=100.00 flags=[] | barnaby (441,432,1830) v=26 hull=150.00 ["open"]
+ 153.85 EVENT kite_closed barnaby
+ 154.00 STATE flying pos=(583,427,1870) v=21.3 hull=100.00 flags=[] | barnaby (436,432,1826) v=26 hull=150.00 []
+ 154.25 STATE flying pos=(578,427,1868) v=21.7 hull=100.00 flags=[] | barnaby (430,432,1824) v=27 hull=150.00 []
+ 154.50 STATE flying pos=(572,427,1866) v=22.1 hull=100.00 flags=[] | barnaby (423,434,1823) v=26 hull=150.00 []
+ 154.75 STATE flying pos=(567,427,1864) v=22.5 hull=100.00 flags=[] | barnaby (417,436,1825) v=26 hull=150.00 []
+ 155.00 STATE flying pos=(562,426,1863) v=22.9 hull=100.00 flags=[] | barnaby (411,437,1827) v=26 hull=150.00 []
+ 155.25 STATE flying pos=(556,426,1861) v=23.3 hull=100.00 flags=[] | barnaby (405,438,1829) v=26 hull=150.00 []
+ 155.50 STATE flying pos=(551,426,1859) v=23.7 hull=100.00 flags=[] | barnaby (399,440,1829) v=26 hull=150.00 []
+ 155.75 STATE flying pos=(545,426,1858) v=24.1 hull=100.00 flags=[] | barnaby (393,441,1827) v=26 hull=150.00 []
+ 156.00 STATE flying pos=(539,425,1857) v=24.4 hull=100.00 flags=[] | barnaby (387,442,1824) v=26 hull=150.00 []
+ 156.25 STATE flying pos=(533,425,1855) v=24.8 hull=100.00 flags=[] | barnaby (381,443,1822) v=26 hull=150.00 []
+ 156.50 STATE flying pos=(527,425,1854) v=25.2 hull=100.00 flags=[] | barnaby (375,444,1821) v=26 hull=150.00 []
+ 156.75 STATE flying pos=(521,424,1852) v=25.5 hull=100.00 flags=[] | barnaby (369,446,1823) v=26 hull=150.00 []
+ 157.00 STATE flying pos=(514,424,1851) v=25.9 hull=100.00 flags=[] | barnaby (363,447,1825) v=26 hull=150.00 []
+ 157.25 STATE flying pos=(508,424,1849) v=26.2 hull=100.00 flags=[] | barnaby (357,448,1827) v=26 hull=150.00 []
+ 157.50 STATE flying pos=(502,424,1848) v=26.5 hull=100.00 flags=[] | barnaby (350,450,1828) v=26 hull=150.00 []
+ 157.75 STATE flying pos=(495,423,1847) v=26.8 hull=100.00 flags=[] | barnaby (344,452,1827) v=27 hull=150.00 []
+ 158.00 STATE flying pos=(488,423,1846) v=27.2 hull=100.00 flags=[] | barnaby (338,454,1827) v=27 hull=150.00 []
+ 158.25 STATE flying pos=(482,423,1845) v=27.3 hull=100.00 flags=[] | barnaby (332,456,1828) v=27 hull=150.00 []
+ 158.50 STATE flying pos=(475,423,1844) v=27.3 hull=100.00 flags=[] | barnaby (325,457,1829) v=27 hull=150.00 []
+ 158.75 STATE flying pos=(468,424,1843) v=27.2 hull=100.00 flags=[] | barnaby (319,458,1828) v=27 hull=150.00 []
+ 159.00 STATE flying pos=(462,425,1842) v=27.1 hull=100.00 flags=[] | barnaby (313,458,1825) v=27 hull=150.00 []
+ 159.25 STATE flying pos=(455,426,1841) v=27.1 hull=100.00 flags=[] | barnaby (307,458,1822) v=27 hull=150.00 []
+ 159.50 STATE flying pos=(448,426,1840) v=27.0 hull=100.00 flags=[] | barnaby (300,458,1821) v=27 hull=150.00 []
+ 159.75 STATE flying pos=(442,427,1839) v=27.0 hull=100.00 flags=[] | barnaby (294,458,1822) v=27 hull=150.00 []
+ 160.00 STATE flying pos=(435,428,1838) v=26.9 hull=100.00 flags=[] | barnaby (287,458,1823) v=28 hull=150.00 []
+ 160.25 STATE flying pos=(428,428,1837) v=27.1 hull=100.00 flags=[] | barnaby (280,458,1822) v=28 hull=150.00 []
+ 160.50 STATE flying pos=(422,427,1836) v=27.3 hull=100.00 flags=[] | barnaby (274,458,1820) v=28 hull=150.00 []
+ 160.75 STATE flying pos=(415,428,1835) v=27.3 hull=100.00 flags=[] | barnaby (268,457,1815) v=28 hull=150.00 []
+ 161.00 STATE flying pos=(408,428,1834) v=27.2 hull=100.00 flags=[] | barnaby (265,457,1809) v=28 hull=150.00 []
+ 161.25 STATE flying pos=(401,429,1833) v=27.1 hull=100.00 flags=[] | barnaby (263,457,1803) v=28 hull=150.00 []
+ 161.50 STATE flying pos=(395,430,1832) v=26.9 hull=100.00 flags=[] | barnaby (264,457,1796) v=28 hull=150.00 []
+ 161.75 STATE flying pos=(388,431,1830) v=26.7 hull=100.00 flags=[] | barnaby (266,457,1789) v=28 hull=150.00 []
+ 162.00 STATE flying pos=(382,432,1828) v=26.5 hull=100.00 flags=[] | barnaby (271,457,1784) v=29 hull=150.00 []
+ 162.25 STATE flying pos=(376,433,1826) v=26.3 hull=100.00 flags=[] | barnaby (275,457,1778) v=29 hull=150.00 []
+ 162.50 STATE flying pos=(370,434,1823) v=26.0 hull=100.00 flags=[] | barnaby (277,457,1771) v=29 hull=150.00 []
+ 162.75 STATE flying pos=(365,435,1820) v=25.9 hull=100.00 flags=[] | barnaby (277,456,1764) v=29 hull=150.00 []
+ 163.00 STATE flying pos=(359,436,1816) v=25.8 hull=100.00 flags=[] | barnaby (274,455,1757) v=30 hull=150.00 []
+ 163.18 EVENT bolt_fired player (355,437,1814) (-124,14,-83)
+ 163.25 STATE flying pos=(354,437,1813) v=25.8 hull=100.00 flags=[] | barnaby (270,455,1750) v=31 hull=150.00 []
+ 163.38 EVENT bolt_fired player (351,437,1811) (-123,13,-85)
+ 163.50 STATE flying pos=(349,437,1809) v=25.8 hull=100.00 flags=[] | barnaby (265,454,1745) v=31 hull=150.00 []
+ 163.58 EVENT bolt_fired player (347,438,1808) (-122,13,-86)
+ 163.75 STATE flying pos=(343,438,1806) v=25.8 hull=100.00 flags=[] | barnaby (258,453,1741) v=31 hull=150.00 []
+ 163.78 EVENT bolt_fired player (342,438,1805) (-122,12,-86)
+ 163.98 EVENT shots_empty player
+ 164.00 STATE flying pos=(338,438,1802) v=25.8 hull=100.00 flags=[] | barnaby (251,453,1740) v=32 hull=150.00 []
+ 164.23 EVENT bolt_hit barnaby player 5.30 (244,451,1738)
+ 164.23 EVENT hull_changed barnaby 144.70
+ 164.25 STATE flying pos=(333,439,1798) v=25.9 hull=100.00 flags=[] | barnaby (243,453,1738) v=32 hull=144.70 []
+ 164.25 EVENT line_spoken barnaby a1_f3_180
+ 164.30 AIR barnaby: Not the ribbons!
+ 164.50 STATE flying pos=(328,439,1795) v=26.0 hull=100.00 flags=[] | barnaby (236,452,1734) v=33 hull=144.70 []
+ 164.65 EVENT bolt_hit barnaby player 5.31 (233,451,1730)
+ 164.65 EVENT hull_changed barnaby 139.38
+ 164.68 EVENT bolt_fired player (323,440,1792) (-123,9,-85)
+ 164.75 STATE flying pos=(322,440,1791) v=26.0 hull=100.00 flags=[] | barnaby (231,452,1727) v=33 hull=139.38 []
+ 165.00 STATE flying pos=(317,440,1787) v=26.1 hull=100.00 flags=[] | barnaby (226,452,1720) v=33 hull=139.38 []
+ 165.25 STATE flying pos=(312,441,1783) v=26.2 hull=100.00 flags=[] | barnaby (221,452,1714) v=34 hull=139.38 []
+ 165.50 STATE flying pos=(306,441,1780) v=26.3 hull=100.00 flags=[] | barnaby (214,452,1709) v=34 hull=139.38 []
+ 165.75 STATE flying pos=(301,441,1776) v=26.4 hull=100.00 flags=[] | barnaby (206,452,1707) v=34 hull=139.38 []
+ 166.00 STATE flying pos=(296,441,1772) v=26.5 hull=100.00 flags=[] | barnaby (197,452,1706) v=35 hull=139.38 []
+ 166.25 STATE flying pos=(290,442,1768) v=26.6 hull=100.00 flags=[] | barnaby (189,451,1704) v=35 hull=139.38 []
+ 166.50 AIR (gone)
+ 166.50 STATE flying pos=(285,442,1764) v=26.8 hull=100.00 flags=[] | barnaby (181,451,1700) v=35 hull=139.38 []
+ 166.75 STATE flying pos=(279,442,1761) v=26.9 hull=100.00 flags=[] | barnaby (175,451,1693) v=36 hull=139.38 []
+ 166.85 EVENT bolt_fired player (276,442,1759) (-124,5,-84)
+ 167.00 STATE flying pos=(273,442,1757) v=27.0 hull=100.00 flags=[] | barnaby (168,451,1688) v=36 hull=139.38 []
+ 167.25 STATE flying pos=(268,443,1753) v=27.1 hull=100.00 flags=[] | barnaby (160,451,1684) v=36 hull=139.38 []
+ 167.50 STATE flying pos=(262,443,1749) v=27.3 hull=100.00 flags=[] | barnaby (151,451,1683) v=36 hull=139.38 []
+ 167.75 STATE flying pos=(256,443,1746) v=27.4 hull=100.00 flags=[] | barnaby (142,451,1680) v=36 hull=139.38 []
+ 168.00 STATE flying pos=(251,443,1742) v=27.5 hull=100.00 flags=[] | barnaby (135,451,1675) v=36 hull=139.38 []
+ 168.25 STATE flying pos=(245,443,1738) v=27.6 hull=100.00 flags=[] | barnaby (129,451,1668) v=36 hull=139.38 []
+ 168.50 STATE flying pos=(239,444,1735) v=27.8 hull=100.00 flags=[] | barnaby (124,452,1660) v=37 hull=139.38 []
+ 168.73 EVENT bolt_fired player (233,444,1731) (-126,3,-82)
+ 168.75 STATE flying pos=(233,444,1731) v=27.9 hull=100.00 flags=[] | barnaby (118,452,1654) v=37 hull=139.38 []
+ 169.00 STATE flying pos=(227,444,1727) v=28.0 hull=100.00 flags=[] | barnaby (110,452,1648) v=37 hull=139.38 []
+ 169.25 STATE flying pos=(221,444,1723) v=28.1 hull=100.00 flags=[] | barnaby (102,452,1645) v=37 hull=139.38 []
+ 169.50 STATE flying pos=(215,444,1719) v=28.3 hull=100.00 flags=[] | barnaby (94,452,1641) v=37 hull=139.38 []
+ 169.75 STATE flying pos=(210,444,1715) v=28.4 hull=100.00 flags=[] | barnaby (87,452,1634) v=37 hull=139.38 []
+ 170.00 STATE flying pos=(204,444,1712) v=28.5 hull=100.00 flags=[] | barnaby (82,452,1626) v=38 hull=139.38 []
+ 170.08 EVENT shots_empty player
+ 170.25 STATE flying pos=(198,445,1707) v=28.6 hull=100.00 flags=[] | barnaby (77,452,1618) v=38 hull=139.38 []
+ 170.50 STATE flying pos=(192,445,1703) v=28.7 hull=100.00 flags=[] | barnaby (71,452,1611) v=38 hull=139.38 []
+ 170.75 STATE flying pos=(186,445,1699) v=28.8 hull=100.00 flags=[] | barnaby (63,452,1606) v=38 hull=139.38 []
+ 171.00 STATE flying pos=(180,445,1695) v=29.0 hull=100.00 flags=[] | barnaby (54,452,1604) v=38 hull=139.38 []
+ 171.25 STATE flying pos=(174,445,1691) v=29.1 hull=100.00 flags=[] | barnaby (44,452,1602) v=38 hull=139.38 []
+ 171.50 STATE flying pos=(168,445,1686) v=29.2 hull=100.00 flags=[] | barnaby (35,452,1599) v=38 hull=139.38 []
+ 171.75 STATE flying pos=(162,445,1682) v=29.3 hull=100.00 flags=[] | barnaby (28,452,1593) v=38 hull=139.38 []
+ 172.00 STATE flying pos=(156,445,1678) v=29.4 hull=100.00 flags=[] | barnaby (21,452,1586) v=39 hull=139.38 []
+ 172.25 STATE flying pos=(150,445,1674) v=29.5 hull=100.00 flags=[] | barnaby (13,452,1580) v=39 hull=139.38 []
+ 172.50 STATE flying pos=(144,445,1670) v=29.6 hull=100.00 flags=[] | barnaby (4,452,1577) v=38 hull=139.38 []
+ 172.75 STATE flying pos=(138,445,1666) v=29.7 hull=100.00 flags=[] | barnaby (-5,452,1576) v=39 hull=139.38 []
+ 173.00 STATE flying pos=(131,445,1662) v=29.8 hull=100.00 flags=[] | barnaby (-15,452,1575) v=39 hull=139.38 []
+ 173.25 STATE flying pos=(125,446,1658) v=29.9 hull=100.00 flags=[] | barnaby (-24,452,1571) v=39 hull=139.38 []
+ 173.50 STATE flying pos=(119,446,1654) v=30.0 hull=100.00 flags=[] | barnaby (-32,453,1566) v=39 hull=139.38 []
+ 173.75 STATE flying pos=(112,446,1650) v=30.2 hull=100.00 flags=[] | barnaby (-38,453,1559) v=39 hull=139.38 []
+ 174.00 STATE flying pos=(106,446,1646) v=30.2 hull=100.00 flags=[] | barnaby (-45,453,1551) v=39 hull=139.38 []
+ 174.25 STATE flying pos=(99,446,1642) v=30.3 hull=100.00 flags=[] | barnaby (-52,453,1545) v=39 hull=139.38 []
+ 174.50 STATE flying pos=(93,446,1638) v=30.4 hull=100.00 flags=[] | barnaby (-61,453,1541) v=39 hull=139.38 []
+ 174.75 STATE flying pos=(87,446,1634) v=30.5 hull=100.00 flags=[] | barnaby (-71,453,1540) v=39 hull=139.38 []
+ 175.00 STATE flying pos=(80,446,1630) v=30.6 hull=100.00 flags=[] | barnaby (-81,453,1539) v=39 hull=139.38 []
+ 175.25 STATE flying pos=(73,446,1626) v=30.7 hull=100.00 flags=[] | barnaby (-90,453,1536) v=39 hull=139.38 []
+ 175.50 STATE flying pos=(67,446,1622) v=30.8 hull=100.00 flags=[] | barnaby (-98,453,1530) v=39 hull=139.38 []
+ 175.75 STATE flying pos=(60,446,1619) v=30.9 hull=100.00 flags=[] | barnaby (-104,453,1522) v=39 hull=139.38 []
+ 176.00 STATE flying pos=(53,446,1615) v=31.0 hull=100.00 flags=[] | barnaby (-110,453,1515) v=39 hull=139.38 []
+ 176.25 STATE flying pos=(47,446,1611) v=31.1 hull=100.00 flags=[] | barnaby (-118,453,1509) v=39 hull=139.38 []
+ 176.50 STATE flying pos=(40,446,1607) v=31.1 hull=100.00 flags=[] | barnaby (-127,453,1505) v=39 hull=139.38 []
+ 176.75 STATE flying pos=(33,446,1603) v=31.2 hull=100.00 flags=[] | barnaby (-136,453,1504) v=39 hull=139.38 []
+ 177.00 STATE flying pos=(27,446,1599) v=31.3 hull=100.00 flags=[] | barnaby (-146,453,1501) v=39 hull=139.38 []
+ 177.25 STATE flying pos=(20,446,1595) v=31.4 hull=100.00 flags=[] | barnaby (-155,453,1497) v=39 hull=139.38 []
+ 177.50 STATE flying pos=(13,446,1591) v=31.4 hull=100.00 flags=[] | barnaby (-162,453,1491) v=39 hull=139.38 []
+ 177.75 STATE flying pos=(6,446,1587) v=31.5 hull=100.00 flags=[] | barnaby (-170,453,1485) v=40 hull=139.38 []
+ 178.00 STATE flying pos=(-1,446,1583) v=31.6 hull=100.00 flags=[] | barnaby (-179,453,1481) v=39 hull=139.38 []
+ 178.25 STATE flying pos=(-8,446,1579) v=31.7 hull=100.00 flags=[] | barnaby (-189,453,1480) v=39 hull=139.38 []
+ 178.50 STATE flying pos=(-14,446,1575) v=31.7 hull=100.00 flags=[] | barnaby (-199,453,1480) v=40 hull=139.38 []
+ 178.75 STATE flying pos=(-22,446,1572) v=31.8 hull=100.00 flags=[] | barnaby (-209,453,1479) v=40 hull=139.38 []
+ 179.00 STATE flying pos=(-29,446,1568) v=31.8 hull=100.00 flags=[] | barnaby (-218,453,1476) v=40 hull=139.38 []
+ 179.25 STATE flying pos=(-36,446,1565) v=31.9 hull=100.00 flags=[] | barnaby (-227,453,1471) v=40 hull=139.38 []
+ 179.50 STATE flying pos=(-43,446,1561) v=32.0 hull=100.00 flags=[] | barnaby (-234,453,1465) v=40 hull=139.38 []
+ 179.75 STATE flying pos=(-50,446,1558) v=32.0 hull=100.00 flags=[] | barnaby (-243,453,1460) v=40 hull=139.38 []
+ 180.00 STATE flying pos=(-57,446,1554) v=32.1 hull=100.00 flags=[] | barnaby (-253,453,1458) v=40 hull=139.38 []
+ 180.25 STATE flying pos=(-65,446,1551) v=32.2 hull=100.00 flags=[] | barnaby (-263,453,1458) v=40 hull=139.38 []
+ 180.50 STATE flying pos=(-72,446,1548) v=32.2 hull=100.00 flags=[] | barnaby (-273,453,1458) v=40 hull=139.38 []
+ 180.75 STATE flying pos=(-79,446,1544) v=32.3 hull=100.00 flags=[] | barnaby (-283,453,1456) v=40 hull=139.38 []
+ 181.00 STATE flying pos=(-87,446,1541) v=32.3 hull=100.00 flags=[] | barnaby (-292,453,1452) v=40 hull=139.38 []
+ 181.25 STATE flying pos=(-94,446,1538) v=32.4 hull=100.00 flags=[] | barnaby (-300,453,1447) v=40 hull=139.38 []
+ 181.50 STATE flying pos=(-102,446,1535) v=32.4 hull=100.00 flags=[] | barnaby (-310,453,1444) v=40 hull=139.38 []
+ 181.75 STATE flying pos=(-109,446,1532) v=32.5 hull=100.00 flags=[] | barnaby (-320,453,1444) v=40 hull=139.38 []
+ 182.00 STATE flying pos=(-117,446,1528) v=32.5 hull=100.00 flags=[] | barnaby (-330,453,1445) v=41 hull=139.38 []
+ 182.25 STATE flying pos=(-124,446,1525) v=32.6 hull=100.00 flags=[] | barnaby (-340,453,1445) v=41 hull=139.38 []
+ 182.50 STATE flying pos=(-132,446,1523) v=32.6 hull=100.00 flags=[] | barnaby (-350,453,1444) v=41 hull=139.38 []
+ 182.75 STATE flying pos=(-139,446,1520) v=32.6 hull=100.00 flags=[] | barnaby (-360,453,1441) v=41 hull=139.38 []
+ 183.00 STATE flying pos=(-147,446,1517) v=32.7 hull=100.00 flags=[] | barnaby (-370,453,1437) v=42 hull=139.38 []
+ 183.25 STATE flying pos=(-155,446,1514) v=32.7 hull=100.00 flags=[] | barnaby (-379,453,1433) v=43 hull=139.38 []
+ 183.50 STATE flying pos=(-163,446,1512) v=32.8 hull=100.00 flags=[] | barnaby (-390,453,1430) v=43 hull=139.38 []
+ 183.75 STATE flying pos=(-170,446,1509) v=32.8 hull=100.00 flags=[] | barnaby (-400,453,1426) v=44 hull=139.38 []
+ 184.00 STATE flying pos=(-178,446,1506) v=32.8 hull=100.00 flags=[] | barnaby (-410,453,1422) v=44 hull=139.38 []
+ 184.25 STATE flying pos=(-186,446,1503) v=32.9 hull=100.00 flags=[] | barnaby (-421,453,1418) v=45 hull=139.38 []
+ 184.50 STATE flying pos=(-193,446,1500) v=32.9 hull=100.00 flags=[] | barnaby (-431,453,1415) v=45 hull=139.38 []
+ 184.75 STATE flying pos=(-201,446,1498) v=33.0 hull=100.00 flags=[] | barnaby (-442,453,1411) v=46 hull=139.38 []
+ 185.00 STATE flying pos=(-209,446,1495) v=33.0 hull=100.00 flags=[] | barnaby (-453,453,1407) v=46 hull=139.38 []
+ 185.25 STATE flying pos=(-217,446,1492) v=33.0 hull=100.00 flags=[] | barnaby (-464,453,1403) v=47 hull=139.38 []
+ 185.50 STATE flying pos=(-225,446,1489) v=33.1 hull=100.00 flags=[] | barnaby (-475,453,1399) v=47 hull=139.38 []
+ 185.75 STATE flying pos=(-232,446,1486) v=33.1 hull=100.00 flags=[] | barnaby (-486,453,1395) v=48 hull=139.38 []
+ 186.00 STATE flying pos=(-240,446,1484) v=33.1 hull=100.00 flags=[] | barnaby (-497,453,1391) v=48 hull=139.38 []
+ 186.25 STATE flying pos=(-248,446,1481) v=33.1 hull=100.00 flags=[] | barnaby (-509,453,1387) v=49 hull=139.38 []
+ 186.50 STATE flying pos=(-256,446,1478) v=33.2 hull=100.00 flags=[] | barnaby (-520,453,1382) v=49 hull=139.38 []
+ 186.75 STATE flying pos=(-263,446,1475) v=33.2 hull=100.00 flags=[] | barnaby (-532,453,1378) v=49 hull=139.38 []
+ 187.00 STATE flying pos=(-271,446,1472) v=33.2 hull=100.00 flags=[] | barnaby (-544,453,1374) v=50 hull=139.38 []
+ 187.25 STATE flying pos=(-279,446,1470) v=33.2 hull=100.00 flags=[] | barnaby (-555,453,1370) v=50 hull=139.38 []
+ 187.50 STATE flying pos=(-287,446,1467) v=33.3 hull=100.00 flags=[] | barnaby (-567,453,1365) v=50 hull=139.38 []
+ 187.75 STATE flying pos=(-295,446,1464) v=33.3 hull=100.00 flags=[] | barnaby (-579,453,1361) v=51 hull=139.38 []
+ 188.00 STATE flying pos=(-303,446,1461) v=33.3 hull=100.00 flags=[] | barnaby (-591,453,1357) v=51 hull=139.38 []
+ 188.25 STATE flying pos=(-310,446,1458) v=33.3 hull=100.00 flags=[] | barnaby (-603,453,1353) v=51 hull=139.38 []
+ 188.50 STATE flying pos=(-318,446,1455) v=33.4 hull=100.00 flags=[] | barnaby (-615,453,1348) v=51 hull=139.38 []
+ 188.75 STATE flying pos=(-326,446,1453) v=33.4 hull=100.00 flags=[] | barnaby (-627,453,1344) v=52 hull=139.38 []
+ 189.00 STATE flying pos=(-334,446,1450) v=33.4 hull=100.00 flags=[] | barnaby (-639,453,1339) v=52 hull=139.38 []
+ 189.25 STATE flying pos=(-342,446,1447) v=33.4 hull=100.00 flags=[] | barnaby (-652,453,1335) v=52 hull=139.38 []
+ 189.50 STATE flying pos=(-350,446,1444) v=33.4 hull=100.00 flags=[] | barnaby (-664,453,1330) v=52 hull=139.38 []
+ 189.75 STATE flying pos=(-358,446,1441) v=33.5 hull=100.00 flags=[] | barnaby (-676,453,1326) v=53 hull=139.38 []
+ 190.00 STATE flying pos=(-365,446,1438) v=33.5 hull=100.00 flags=[] | barnaby (-689,453,1322) v=53 hull=139.38 []
+ 190.25 STATE flying pos=(-373,446,1436) v=33.5 hull=100.00 flags=[] | barnaby (-701,453,1317) v=53 hull=139.38 []
+ 190.50 STATE flying pos=(-381,446,1433) v=33.5 hull=100.00 flags=[] | barnaby (-714,453,1312) v=53 hull=139.38 []
+ 190.75 STATE flying pos=(-389,446,1430) v=33.5 hull=100.00 flags=[] | barnaby (-726,453,1308) v=53 hull=139.38 []
+ 191.00 STATE flying pos=(-397,446,1427) v=33.5 hull=100.00 flags=[] | barnaby (-739,453,1303) v=53 hull=139.38 []
+ 191.25 STATE flying pos=(-405,446,1424) v=33.6 hull=100.00 flags=[] | barnaby (-751,453,1299) v=54 hull=139.38 []
+ 191.50 STATE flying pos=(-413,446,1421) v=33.6 hull=100.00 flags=[] | barnaby (-764,453,1294) v=54 hull=139.38 []
+ 191.75 STATE flying pos=(-421,446,1419) v=33.6 hull=100.00 flags=[] | barnaby (-777,453,1290) v=54 hull=139.38 []
+ 192.00 STATE flying pos=(-429,446,1416) v=33.6 hull=100.00 flags=[] | barnaby (-789,453,1285) v=54 hull=139.38 []
+ 192.25 STATE flying pos=(-436,446,1413) v=33.6 hull=100.00 flags=[] | barnaby (-802,453,1280) v=54 hull=139.38 []
+ 192.50 STATE flying pos=(-444,446,1410) v=33.6 hull=100.00 flags=[] | barnaby (-815,453,1276) v=54 hull=139.38 []
+ 192.75 STATE flying pos=(-452,446,1407) v=33.6 hull=100.00 flags=[] | barnaby (-828,453,1271) v=54 hull=139.38 []
+ 193.00 STATE flying pos=(-460,446,1404) v=33.7 hull=100.00 flags=[] | barnaby (-840,453,1267) v=54 hull=139.38 []
+ 193.25 STATE flying pos=(-468,446,1402) v=33.7 hull=100.00 flags=[] | barnaby (-853,453,1262) v=55 hull=139.38 []
+ 193.50 STATE flying pos=(-476,446,1399) v=33.7 hull=100.00 flags=[] | barnaby (-866,453,1259) v=54 hull=139.38 []
+ 193.75 STATE flying pos=(-484,446,1396) v=33.7 hull=100.00 flags=[] | barnaby (-880,453,1258) v=53 hull=139.38 []
+ 194.00 STATE flying pos=(-492,446,1393) v=33.7 hull=100.00 flags=[] | barnaby (-893,454,1260) v=52 hull=139.38 []
+ 194.25 STATE flying pos=(-500,446,1390) v=33.7 hull=100.00 flags=[] | barnaby (-905,454,1264) v=51 hull=139.38 []
+ 194.50 STATE flying pos=(-508,446,1388) v=33.7 hull=100.00 flags=[] | barnaby (-916,454,1271) v=51 hull=139.38 []
+ 194.75 STATE flying pos=(-516,446,1386) v=33.7 hull=100.00 flags=[] | barnaby (-925,454,1280) v=50 hull=139.38 []
+ 195.00 STATE flying pos=(-525,446,1385) v=33.7 hull=100.00 flags=[] | barnaby (-932,454,1290) v=49 hull=139.38 []
+ 195.25 STATE flying pos=(-533,446,1384) v=33.6 hull=100.00 flags=[] | barnaby (-937,454,1301) v=49 hull=139.38 []
+ 195.50 STATE flying pos=(-541,446,1383) v=33.6 hull=100.00 flags=[] | barnaby (-939,455,1313) v=48 hull=139.38 []
+ 195.75 STATE flying pos=(-550,446,1383) v=33.6 hull=100.00 flags=[] | barnaby (-938,455,1325) v=47 hull=139.38 []
+ 196.00 STATE flying pos=(-558,446,1383) v=33.6 hull=100.00 flags=[] | barnaby (-935,455,1336) v=47 hull=139.38 []
+ 196.25 STATE flying pos=(-566,446,1384) v=33.6 hull=100.00 flags=[] | barnaby (-930,455,1346) v=46 hull=139.38 []
+ 196.50 STATE flying pos=(-575,446,1385) v=33.6 hull=100.00 flags=[] | barnaby (-922,455,1355) v=46 hull=139.38 []
+ 196.75 STATE flying pos=(-583,446,1385) v=33.6 hull=100.00 flags=[] | barnaby (-913,454,1362) v=45 hull=139.38 []
+ 197.00 STATE flying pos=(-591,446,1386) v=33.6 hull=100.00 flags=[] | barnaby (-903,454,1366) v=45 hull=139.38 []
+ 197.03 EVENT attack_warned barnaby player
+ 197.25 STATE flying pos=(-600,446,1387) v=33.6 hull=100.00 flags=[] | barnaby (-892,453,1368) v=44 hull=139.38 []
+ 197.42 EVENT kite_slipped player (-1.0, 0.0)
+ 197.50 STATE flying pos=(-607,446,1394) v=28.7 hull=100.00 flags=["slipping"] | barnaby (-881,453,1369) v=44 hull=139.38 []
+ 197.75 STATE flying pos=(-613,446,1407) v=29.0 hull=100.00 flags=["slipping"] | barnaby (-870,452,1370) v=43 hull=139.38 []
+ 197.95 EVENT bolt_fired barnaby (-861,452,1372) (149,-6,18)
+ 198.00 STATE flying pos=(-620,446,1409) v=29.1 hull=100.00 flags=[] | barnaby (-860,452,1372) v=43 hull=139.38 []
+ 198.18 EVENT bolt_fired barnaby (-851,452,1374) (149,-6,18)
+ 198.25 STATE flying pos=(-627,446,1409) v=29.3 hull=100.00 flags=[] | barnaby (-849,451,1374) v=43 hull=139.38 []
+ 198.43 EVENT bolt_fired barnaby (-841,451,1376) (149,-6,18)
+ 198.50 STATE flying pos=(-635,446,1409) v=29.4 hull=100.00 flags=[] | barnaby (-839,451,1376) v=43 hull=139.38 []
+ 198.68 EVENT bolt_fired barnaby (-830,451,1378) (149,-6,18)
+ 198.75 STATE flying pos=(-642,446,1408) v=29.6 hull=100.00 flags=[] | barnaby (-828,451,1378) v=42 hull=139.38 []
+ 198.93 EVENT bolt_fired barnaby (-820,450,1380) (149,-6,18)
+ 198.98 EVENT attack_ended barnaby
+ 198.98 EVENT attack_dodged player barnaby
+ 198.98 EVENT kite_opened barnaby 16.00
+ 199.00 STATE flying pos=(-649,446,1407) v=29.7 hull=100.00 flags=[] | barnaby (-818,450,1380) v=42 hull=139.38 ["open"]
+ 199.00 EVENT line_spoken barnaby a1_f3_130
+ 199.03 EVENT bolt_fired player (-651,446,1407) (-149,0,-14)
+ 199.10 AIR barnaby: Don't look at my pennant!
+ 199.23 EVENT bolt_fired player (-657,446,1407) (-149,2,-14)
+ 199.25 STATE flying pos=(-657,446,1407) v=29.8 hull=100.00 flags=[] | barnaby (-808,451,1382) v=41 hull=139.38 ["open"]
+ 199.43 EVENT bolt_fired player (-663,446,1406) (-149,8,-14)
+ 199.50 STATE flying pos=(-664,446,1406) v=29.8 hull=100.00 flags=[] | barnaby (-798,452,1384) v=41 hull=139.38 ["open"]
+ 199.63 EVENT bolt_fired player (-669,446,1406) (-149,12,-14)
+ 199.75 STATE flying pos=(-672,447,1405) v=29.7 hull=100.00 flags=[] | barnaby (-788,454,1386) v=40 hull=139.38 ["open"]
+ 199.83 EVENT bolt_fired player (-675,447,1405) (-149,14,-15)
+ 200.00 STATE flying pos=(-679,447,1405) v=29.6 hull=100.00 flags=[] | barnaby (-778,455,1387) v=40 hull=139.38 ["open"]
+ 200.03 EVENT bolt_fired player (-680,447,1404) (-149,14,-15)
+ 200.23 EVENT bolt_fired player (-686,448,1404) (-148,15,-16)
+ 200.25 STATE flying pos=(-686,448,1404) v=29.5 hull=100.00 flags=[] | barnaby (-768,456,1389) v=39 hull=139.38 ["open"]
+ 200.43 EVENT bolt_fired player (-692,449,1403) (-148,17,-17)
+ 200.50 STATE flying pos=(-694,449,1403) v=29.4 hull=100.00 flags=[] | barnaby (-759,457,1391) v=39 hull=139.38 ["open"]
+ 200.63 EVENT bolt_fired player (-698,449,1402) (-147,21,-18)
+ 200.75 STATE flying pos=(-701,450,1402) v=29.2 hull=100.00 flags=[] | barnaby (-750,457,1392) v=38 hull=139.38 ["open"]
+ 200.83 EVENT bolt_fired player (-704,450,1402) (-147,24,-20)
+ 200.92 EVENT bolt_hit barnaby player 15.08 (-743,457,1395)
+ 200.92 EVENT hull_changed barnaby 124.30
+ 201.00 STATE flying pos=(-708,451,1401) v=28.9 hull=100.00 flags=[] | barnaby (-740,458,1394) v=38 hull=124.30 ["open"]
+ 201.05 EVENT bolt_hit barnaby player 14.98 (-738,457,1396)
+ 201.05 EVENT hull_changed barnaby 109.32
+ 201.25 STATE flying pos=(-715,453,1400) v=28.5 hull=100.00 flags=[] | barnaby (-731,458,1396) v=37 hull=109.32 ["open"]
+ 201.50 STATE flying pos=(-721,454,1399) v=27.9 hull=100.00 flags=[] | barnaby (-722,459,1397) v=37 hull=109.32 ["open"]
+ 201.75 STATE flying pos=(-728,456,1397) v=27.0 hull=100.00 flags=[] | barnaby (-714,459,1399) v=34 hull=109.32 ["open"]
+ 201.90 AIR (gone)
+ 202.00 SIGN sink
+ 202.00 STATE flying pos=(-733,457,1394) v=25.9 hull=100.00 flags=[] | barnaby (-705,458,1400) v=32 hull=109.32 ["open"]
+ 202.02 EVENT line_spoken barnaby a1_f3_190
+ 202.10 AIR barnaby: Mother sewed that!
+ 202.25 STATE flying pos=(-738,457,1390) v=24.9 hull=100.00 flags=[] | barnaby (-698,457,1402) v=29 hull=109.32 ["open"]
+ 202.50 STATE flying pos=(-741,457,1385) v=24.3 hull=100.00 flags=[] | barnaby (-691,456,1403) v=27 hull=109.32 ["open"]
+ 202.75 STATE flying pos=(-743,456,1379) v=23.9 hull=100.00 flags=[] | barnaby (-684,456,1404) v=26 hull=109.32 ["open"]
+ 203.00 STATE flying pos=(-744,456,1373) v=23.5 hull=100.00 flags=[] | barnaby (-678,455,1405) v=26 hull=109.32 ["open"]
+ 203.25 STATE flying pos=(-744,455,1367) v=23.1 hull=100.00 flags=[] | barnaby (-672,455,1406) v=26 hull=109.32 ["open"]
+ 203.30 SIGN (gone)
+ 203.50 STATE flying pos=(-742,455,1362) v=22.7 hull=100.00 flags=[] | barnaby (-665,455,1407) v=26 hull=109.32 ["open"]
+ 203.75 STATE flying pos=(-740,454,1357) v=22.3 hull=100.00 flags=[] | barnaby (-659,454,1409) v=26 hull=109.32 ["open"]
+ 204.00 STATE flying pos=(-736,454,1353) v=22.0 hull=100.00 flags=[] | barnaby (-653,454,1410) v=26 hull=109.32 ["open"]
+ 204.25 STATE flying pos=(-732,454,1349) v=21.6 hull=100.00 flags=[] | barnaby (-646,454,1411) v=26 hull=109.32 ["open"]
+ 204.40 AIR (gone)
+ 204.50 STATE flying pos=(-727,454,1347) v=21.2 hull=100.00 flags=[] | barnaby (-640,454,1412) v=26 hull=109.32 ["open"]
+ 204.75 STATE flying pos=(-722,453,1345) v=20.9 hull=100.00 flags=[] | barnaby (-633,453,1413) v=26 hull=109.32 ["open"]
+ 205.00 STATE flying pos=(-717,453,1345) v=20.5 hull=100.00 flags=[] | barnaby (-627,453,1414) v=26 hull=109.32 ["open"]
+ 205.25 STATE flying pos=(-712,453,1345) v=20.3 hull=100.00 flags=[] | barnaby (-621,453,1415) v=26 hull=109.32 ["open"]
+ 205.50 STATE flying pos=(-707,453,1346) v=20.4 hull=100.00 flags=[] | barnaby (-614,453,1416) v=26 hull=109.32 ["open"]
+ 205.75 STATE flying pos=(-702,453,1348) v=20.6 hull=100.00 flags=[] | barnaby (-608,453,1418) v=26 hull=109.32 ["open"]
+ 206.00 STATE flying pos=(-697,453,1350) v=20.9 hull=100.00 flags=[] | barnaby (-602,453,1419) v=26 hull=109.32 ["open"]
+ 206.25 STATE flying pos=(-692,453,1352) v=21.2 hull=100.00 flags=[] | barnaby (-595,452,1420) v=26 hull=109.32 ["open"]
+ 206.28 EVENT bolt_fired player (-691,452,1352) (136,-0,63)
+ 206.48 EVENT bolt_fired player (-688,452,1354) (135,-0,65)
+ 206.50 STATE flying pos=(-688,452,1354) v=21.5 hull=100.00 flags=[] | barnaby (-589,452,1421) v=26 hull=109.32 ["open"]
+ 206.68 EVENT bolt_fired player (-684,452,1356) (135,-0,66)
+ 206.75 STATE flying pos=(-683,452,1356) v=21.9 hull=100.00 flags=[] | barnaby (-582,452,1422) v=26 hull=109.32 ["open"]
+ 206.88 EVENT bolt_fired player (-680,452,1358) (134,-0,67)
+ 207.00 STATE flying pos=(-678,452,1359) v=22.2 hull=100.00 flags=[] | barnaby (-576,452,1423) v=26 hull=109.32 ["open"]
+ 207.08 EVENT shots_empty player
+ 207.25 STATE flying pos=(-673,452,1361) v=22.5 hull=100.00 flags=[] | barnaby (-570,452,1424) v=26 hull=109.32 ["open"]
+ 207.50 STATE flying pos=(-668,452,1364) v=22.8 hull=100.00 flags=[] | barnaby (-563,452,1426) v=26 hull=109.32 ["open"]
+ 207.75 STATE flying pos=(-663,452,1366) v=23.1 hull=100.00 flags=[] | barnaby (-557,452,1427) v=26 hull=109.32 ["open"]
+ 208.00 STATE flying pos=(-657,452,1369) v=23.4 hull=100.00 flags=[] | barnaby (-550,452,1428) v=26 hull=109.32 ["open"]
+ 208.25 STATE flying pos=(-652,452,1372) v=23.7 hull=100.00 flags=[] | barnaby (-544,452,1429) v=26 hull=109.32 ["open"]
+ 208.50 STATE flying pos=(-647,452,1374) v=24.0 hull=100.00 flags=[] | barnaby (-538,452,1430) v=26 hull=109.32 ["open"]
+ 208.65 EVENT bolt_fired player (-643,452,1376) (134,-0,67)
+ 208.72 EVENT kite_closed barnaby
+ 208.75 STATE flying pos=(-641,452,1377) v=24.2 hull=100.00 flags=[] | barnaby (-531,452,1431) v=26 hull=109.32 []
+ 209.00 STATE flying pos=(-636,452,1380) v=24.5 hull=100.00 flags=[] | barnaby (-525,452,1432) v=27 hull=109.32 []
+ 209.25 STATE flying pos=(-630,452,1382) v=24.8 hull=100.00 flags=[] | barnaby (-518,453,1431) v=26 hull=109.32 []
+ 209.50 STATE flying pos=(-625,452,1385) v=25.0 hull=100.00 flags=[] | barnaby (-513,455,1428) v=26 hull=109.32 []
+ 209.75 STATE flying pos=(-619,452,1387) v=25.2 hull=100.00 flags=[] | barnaby (-508,456,1424) v=26 hull=109.32 []
+ 210.00 STATE flying pos=(-613,452,1390) v=25.3 hull=100.00 flags=[] | barnaby (-504,457,1419) v=26 hull=109.32 []
+ 210.25 STATE flying pos=(-607,452,1391) v=25.5 hull=100.00 flags=[] | barnaby (-499,457,1415) v=26 hull=109.32 []
+ 210.50 STATE flying pos=(-601,452,1393) v=25.6 hull=100.00 flags=[] | barnaby (-493,458,1412) v=26 hull=109.32 []
+ 210.62 EVENT shots_empty player
+ 210.75 STATE flying pos=(-595,452,1395) v=25.8 hull=100.00 flags=[] | barnaby (-487,458,1411) v=26 hull=109.32 []
+ 211.00 STATE flying pos=(-588,452,1396) v=25.9 hull=100.00 flags=[] | barnaby (-481,458,1410) v=26 hull=109.32 []
+ 211.25 STATE flying pos=(-582,452,1397) v=26.1 hull=100.00 flags=[] | barnaby (-475,459,1407) v=26 hull=109.32 []
+ 211.50 STATE flying pos=(-575,452,1398) v=26.2 hull=100.00 flags=[] | barnaby (-471,460,1402) v=26 hull=109.32 []
+ 211.75 STATE flying pos=(-569,453,1399) v=26.3 hull=100.00 flags=[] | barnaby (-467,460,1397) v=26 hull=109.32 []
+ 212.00 STATE flying pos=(-562,453,1399) v=26.4 hull=100.00 flags=[] | barnaby (-463,460,1392) v=26 hull=109.32 []
+ 212.25 STATE flying pos=(-556,453,1399) v=26.5 hull=100.00 flags=[] | barnaby (-458,460,1388) v=26 hull=109.32 []
+ 212.38 EVENT bolt_fired player (-552,453,1399) (150,6,-7)
+ 212.50 STATE flying pos=(-549,453,1399) v=26.6 hull=100.00 flags=[] | barnaby (-452,460,1387) v=26 hull=109.32 []
+ 212.58 EVENT shots_empty player
+ 212.75 STATE flying pos=(-542,453,1398) v=26.7 hull=100.00 flags=[] | barnaby (-446,460,1385) v=26 hull=109.32 []
+ 213.00 STATE flying pos=(-536,453,1398) v=26.8 hull=100.00 flags=[] | barnaby (-440,460,1383) v=27 hull=109.32 []
+ 213.25 STATE flying pos=(-529,453,1397) v=27.0 hull=100.00 flags=[] | barnaby (-433,460,1382) v=27 hull=109.32 []
+ 213.43 EVENT bolt_fired player (-524,453,1397) (149,5,-15)
+ 213.50 STATE flying pos=(-522,453,1396) v=27.1 hull=100.00 flags=[] | barnaby (-426,460,1382) v=27 hull=109.32 []
+ 213.75 STATE flying pos=(-516,453,1396) v=27.2 hull=100.00 flags=[] | barnaby (-420,460,1380) v=27 hull=109.32 []
+ 214.00 STATE flying pos=(-509,453,1395) v=27.3 hull=100.00 flags=[] | barnaby (-414,459,1376) v=27 hull=109.32 []
+ 214.25 STATE flying pos=(-502,453,1394) v=27.5 hull=100.00 flags=[] | barnaby (-411,459,1370) v=27 hull=109.32 []
+ 214.50 STATE flying pos=(-495,453,1393) v=27.6 hull=100.00 flags=[] | barnaby (-409,458,1364) v=27 hull=109.32 []
+ 214.75 STATE flying pos=(-489,453,1391) v=27.7 hull=100.00 flags=[] | barnaby (-409,458,1357) v=27 hull=109.32 []
+ 215.00 STATE flying pos=(-482,453,1389) v=27.7 hull=100.00 flags=[] | barnaby (-411,458,1350) v=27 hull=109.32 []
+ 215.25 STATE flying pos=(-476,453,1386) v=27.8 hull=100.00 flags=[] | barnaby (-415,458,1345) v=27 hull=109.32 []
+ 215.50 STATE flying pos=(-470,453,1382) v=27.8 hull=100.00 flags=[] | barnaby (-421,458,1341) v=27 hull=109.32 []
+ 215.75 STATE flying pos=(-464,453,1378) v=27.8 hull=100.00 flags=[] | barnaby (-427,458,1339) v=27 hull=109.32 []
+ 216.00 STATE flying pos=(-459,453,1373) v=27.7 hull=100.00 flags=[] | barnaby (-433,459,1339) v=26 hull=109.32 []
+ 216.25 STATE flying pos=(-454,454,1368) v=27.5 hull=100.00 flags=[] | barnaby (-439,460,1341) v=26 hull=109.32 []
+ 216.50 STATE flying pos=(-450,455,1363) v=27.1 hull=100.00 flags=[] | barnaby (-445,461,1344) v=26 hull=109.32 []
+ 216.75 STATE flying pos=(-447,456,1357) v=26.3 hull=100.00 flags=[] | barnaby (-449,461,1348) v=26 hull=109.32 []
+ 217.00 SIGN sink
+ 217.00 STATE flying pos=(-445,457,1352) v=25.2 hull=100.00 flags=[] | barnaby (-453,461,1353) v=26 hull=109.32 []
+ 217.25 STATE flying pos=(-445,458,1346) v=24.1 hull=100.00 flags=[] | barnaby (-459,460,1357) v=27 hull=109.32 []
+ 217.50 STATE flying pos=(-446,457,1340) v=23.3 hull=100.00 flags=[] | barnaby (-464,459,1361) v=28 hull=109.32 []
+ 217.75 STATE flying pos=(-448,457,1334) v=23.0 hull=100.00 flags=[] | barnaby (-469,459,1366) v=28 hull=109.32 []
+ 218.00 STATE flying pos=(-451,456,1329) v=22.7 hull=100.00 flags=[] | barnaby (-472,458,1372) v=29 hull=109.32 []
+ 218.25 STATE flying pos=(-455,455,1325) v=22.4 hull=100.00 flags=[] | barnaby (-476,458,1379) v=30 hull=109.32 []
+ 218.30 SIGN (gone)
+ 218.50 STATE flying pos=(-459,454,1322) v=22.1 hull=100.00 flags=[] | barnaby (-479,457,1386) v=31 hull=109.32 []
+ 218.75 STATE flying pos=(-464,454,1320) v=21.9 hull=100.00 flags=[] | barnaby (-481,457,1394) v=32 hull=109.32 []
+ 219.00 STATE flying pos=(-470,453,1319) v=21.6 hull=100.00 flags=[] | barnaby (-483,456,1402) v=33 hull=109.32 []
+ 219.25 STATE flying pos=(-475,453,1319) v=21.3 hull=100.00 flags=[] | barnaby (-484,456,1410) v=34 hull=109.32 []
+ 219.50 STATE flying pos=(-480,453,1320) v=21.1 hull=100.00 flags=[] | barnaby (-485,456,1418) v=35 hull=109.32 []
+ 219.75 STATE flying pos=(-485,452,1322) v=20.9 hull=100.00 flags=[] | barnaby (-485,456,1427) v=36 hull=109.32 []
+ 220.00 STATE flying pos=(-489,452,1325) v=20.6 hull=100.00 flags=[] | barnaby (-486,456,1436) v=36 hull=109.32 []
+ 220.25 STATE flying pos=(-493,452,1328) v=20.4 hull=100.00 flags=[] | barnaby (-485,455,1445) v=37 hull=109.32 []
+ 220.50 STATE flying pos=(-496,451,1332) v=20.1 hull=100.00 flags=[] | barnaby (-485,455,1455) v=38 hull=109.32 []
+ 220.75 STATE flying pos=(-498,451,1337) v=19.9 hull=100.00 flags=[] | barnaby (-484,455,1464) v=39 hull=109.32 []
+ 221.00 STATE flying pos=(-500,451,1342) v=20.0 hull=100.00 flags=[] | barnaby (-483,455,1474) v=39 hull=109.32 []
+ 221.25 STATE flying pos=(-501,451,1347) v=20.2 hull=100.00 flags=[] | barnaby (-481,455,1484) v=40 hull=109.32 []
+ 221.50 STATE flying pos=(-501,451,1352) v=20.5 hull=100.00 flags=[] | barnaby (-480,455,1494) v=41 hull=109.32 []
+ 221.75 STATE flying pos=(-502,451,1357) v=20.9 hull=100.00 flags=[] | barnaby (-479,455,1504) v=41 hull=109.32 []
+ 222.00 STATE flying pos=(-502,450,1362) v=21.2 hull=100.00 flags=[] | barnaby (-479,455,1514) v=41 hull=109.32 []
+ 222.25 STATE flying pos=(-502,450,1367) v=21.6 hull=100.00 flags=[] | barnaby (-481,455,1524) v=41 hull=109.32 []
+ 222.50 STATE flying pos=(-502,450,1373) v=22.0 hull=100.00 flags=[] | barnaby (-485,455,1534) v=42 hull=109.32 []
+ 222.75 STATE flying pos=(-501,450,1378) v=22.5 hull=100.00 flags=[] | barnaby (-489,455,1544) v=42 hull=109.32 []
+ 223.00 STATE flying pos=(-501,450,1384) v=22.9 hull=100.00 flags=[] | barnaby (-491,455,1554) v=42 hull=109.32 []
+ 223.25 STATE flying pos=(-501,449,1390) v=23.3 hull=100.00 flags=[] | barnaby (-491,454,1564) v=42 hull=109.32 []
+ 223.50 STATE flying pos=(-501,449,1396) v=23.7 hull=100.00 flags=[] | barnaby (-488,454,1574) v=42 hull=109.32 []
+ 223.75 STATE flying pos=(-501,449,1402) v=24.1 hull=100.00 flags=[] | barnaby (-486,454,1584) v=42 hull=109.32 []
+ 224.00 STATE flying pos=(-501,449,1408) v=24.4 hull=100.00 flags=[] | barnaby (-486,454,1595) v=41 hull=109.32 []
+ 224.25 STATE flying pos=(-500,448,1414) v=24.8 hull=100.00 flags=[] | barnaby (-488,454,1605) v=42 hull=109.32 []
+ 224.50 STATE flying pos=(-500,448,1420) v=25.2 hull=100.00 flags=[] | barnaby (-490,454,1615) v=42 hull=109.32 []
+ 224.75 STATE flying pos=(-500,448,1426) v=25.5 hull=100.00 flags=[] | barnaby (-490,454,1625) v=41 hull=109.32 []
+ 225.00 STATE flying pos=(-499,447,1433) v=25.9 hull=100.00 flags=[] | barnaby (-487,454,1635) v=41 hull=109.32 []
+ 225.25 STATE flying pos=(-499,447,1439) v=26.2 hull=100.00 flags=[] | barnaby (-484,454,1646) v=42 hull=109.32 []
+ 225.50 STATE flying pos=(-499,447,1446) v=26.5 hull=100.00 flags=[] | barnaby (-484,454,1656) v=41 hull=109.32 []
+ 225.75 STATE flying pos=(-498,447,1453) v=26.9 hull=100.00 flags=[] | barnaby (-487,454,1666) v=41 hull=109.32 []
+ 226.00 STATE flying pos=(-498,446,1459) v=27.2 hull=100.00 flags=[] | barnaby (-491,454,1675) v=41 hull=109.32 []
+ 226.25 STATE flying pos=(-498,446,1466) v=27.4 hull=100.00 flags=[] | barnaby (-495,454,1685) v=42 hull=109.32 []
+ 226.50 STATE flying pos=(-497,446,1473) v=27.7 hull=100.00 flags=[] | barnaby (-498,454,1695) v=41 hull=109.32 []
+ 226.75 STATE flying pos=(-497,446,1480) v=27.8 hull=100.00 flags=[] | barnaby (-497,453,1705) v=41 hull=109.32 []
+ 227.00 STATE flying pos=(-497,446,1487) v=28.0 hull=100.00 flags=[] | barnaby (-495,453,1715) v=41 hull=109.32 []
+ 227.25 STATE flying pos=(-497,446,1494) v=28.2 hull=100.00 flags=[] | barnaby (-494,453,1725) v=42 hull=109.32 []
+ 227.50 STATE flying pos=(-497,446,1501) v=28.3 hull=100.00 flags=[] | barnaby (-494,453,1736) v=42 hull=109.32 []
+ 227.75 STATE flying pos=(-497,446,1508) v=28.5 hull=100.00 flags=[] | barnaby (-494,453,1746) v=43 hull=109.32 []
+ 228.00 STATE flying pos=(-497,446,1515) v=28.7 hull=100.00 flags=[] | barnaby (-494,453,1757) v=43 hull=109.32 []
+ 228.25 STATE flying pos=(-497,446,1522) v=28.8 hull=100.00 flags=[] | barnaby (-493,453,1768) v=44 hull=109.32 []
+ 228.50 STATE flying pos=(-497,446,1530) v=29.0 hull=100.00 flags=[] | barnaby (-493,453,1779) v=45 hull=109.32 []
+ 228.75 STATE flying pos=(-497,446,1537) v=29.1 hull=100.00 flags=[] | barnaby (-493,453,1790) v=45 hull=109.32 []
+ 229.00 STATE flying pos=(-497,446,1544) v=29.3 hull=100.00 flags=[] | barnaby (-493,453,1802) v=46 hull=109.32 []
+ 229.25 STATE flying pos=(-497,446,1552) v=29.4 hull=100.00 flags=[] | barnaby (-493,453,1813) v=46 hull=109.32 []
+ 229.50 STATE flying pos=(-497,446,1559) v=29.5 hull=100.00 flags=[] | barnaby (-492,453,1825) v=47 hull=109.32 []
+ 229.75 STATE flying pos=(-497,446,1566) v=29.7 hull=100.00 flags=[] | barnaby (-492,453,1837) v=47 hull=109.32 []
+ 230.00 STATE flying pos=(-497,446,1574) v=29.8 hull=100.00 flags=[] | barnaby (-492,453,1848) v=48 hull=109.32 []
+ 230.25 STATE flying pos=(-497,446,1581) v=29.9 hull=100.00 flags=[] | barnaby (-492,453,1860) v=48 hull=109.32 []
+ 230.50 STATE flying pos=(-497,446,1589) v=30.1 hull=100.00 flags=[] | barnaby (-492,453,1872) v=48 hull=109.32 []
+ 230.75 STATE flying pos=(-496,446,1596) v=30.2 hull=100.00 flags=[] | barnaby (-491,453,1885) v=49 hull=109.32 []
+ 231.00 STATE flying pos=(-496,446,1604) v=30.3 hull=100.00 flags=[] | barnaby (-491,453,1897) v=49 hull=109.32 []
+ 231.25 STATE flying pos=(-496,446,1611) v=30.4 hull=100.00 flags=[] | barnaby (-491,453,1909) v=50 hull=109.32 []
+ 231.50 STATE flying pos=(-496,446,1619) v=30.5 hull=100.00 flags=[] | barnaby (-491,453,1922) v=50 hull=109.32 []
+ 231.75 STATE flying pos=(-496,446,1627) v=30.6 hull=100.00 flags=[] | barnaby (-491,453,1934) v=50 hull=109.32 []
+ 232.00 STATE flying pos=(-496,446,1634) v=30.7 hull=100.00 flags=[] | barnaby (-490,453,1947) v=51 hull=109.32 []
+ 232.25 STATE flying pos=(-496,446,1642) v=30.8 hull=100.00 flags=[] | barnaby (-490,453,1959) v=51 hull=109.32 []
+ 232.50 STATE flying pos=(-496,446,1650) v=30.9 hull=100.00 flags=[] | barnaby (-490,453,1972) v=51 hull=109.32 []
+ 232.75 STATE flying pos=(-496,446,1658) v=31.0 hull=100.00 flags=[] | barnaby (-490,453,1985) v=51 hull=109.32 []
+ 233.00 STATE flying pos=(-496,446,1665) v=31.1 hull=100.00 flags=[] | barnaby (-489,453,1998) v=52 hull=109.32 []
+ 233.25 STATE flying pos=(-496,446,1673) v=31.2 hull=100.00 flags=[] | barnaby (-489,453,2011) v=52 hull=109.32 []
+ 233.50 STATE flying pos=(-496,446,1681) v=31.3 hull=100.00 flags=[] | barnaby (-489,453,2024) v=52 hull=109.32 []
+ 233.75 STATE flying pos=(-496,446,1689) v=31.4 hull=100.00 flags=[] | barnaby (-489,453,2037) v=52 hull=109.32 []
+ 234.00 STATE flying pos=(-496,446,1697) v=31.4 hull=100.00 flags=[] | barnaby (-488,453,2050) v=53 hull=109.32 []
+ 234.25 STATE flying pos=(-496,446,1704) v=31.5 hull=100.00 flags=[] | barnaby (-488,453,2063) v=53 hull=109.32 []
+ 234.50 STATE flying pos=(-495,446,1712) v=31.6 hull=100.00 flags=[] | barnaby (-488,453,2076) v=53 hull=109.32 []
+ 234.75 STATE flying pos=(-495,446,1720) v=31.7 hull=100.00 flags=[] | barnaby (-488,453,2090) v=53 hull=109.32 []
+ 235.00 STATE flying pos=(-495,446,1728) v=31.8 hull=100.00 flags=[] | barnaby (-487,453,2103) v=53 hull=109.32 []
+ 235.25 STATE flying pos=(-495,446,1736) v=31.8 hull=100.00 flags=[] | barnaby (-487,453,2116) v=53 hull=109.32 []
+ 235.50 STATE flying pos=(-495,446,1744) v=31.9 hull=100.00 flags=[] | barnaby (-487,453,2130) v=54 hull=109.32 []
+ 235.75 STATE flying pos=(-495,446,1752) v=32.0 hull=100.00 flags=[] | barnaby (-486,453,2143) v=54 hull=109.32 []
+ 236.00 STATE flying pos=(-495,446,1760) v=32.0 hull=100.00 flags=[] | barnaby (-486,453,2157) v=54 hull=109.32 []
+ 236.25 STATE flying pos=(-495,446,1768) v=32.1 hull=100.00 flags=[] | barnaby (-486,453,2170) v=54 hull=109.32 []
+ 236.50 STATE flying pos=(-495,446,1776) v=32.1 hull=100.00 flags=[] | barnaby (-486,453,2184) v=54 hull=109.32 []
+ 236.75 STATE flying pos=(-495,446,1784) v=32.2 hull=100.00 flags=[] | barnaby (-489,453,2197) v=53 hull=109.32 []
+ 237.00 STATE flying pos=(-495,446,1792) v=32.3 hull=100.00 flags=[] | barnaby (-494,453,2209) v=52 hull=109.32 []
+ 237.25 STATE flying pos=(-495,446,1800) v=32.3 hull=100.00 flags=[] | barnaby (-502,454,2219) v=51 hull=109.32 []
+ 237.50 STATE flying pos=(-495,446,1808) v=32.3 hull=100.00 flags=[] | barnaby (-511,454,2228) v=50 hull=109.32 []
+ 237.75 STATE flying pos=(-496,446,1816) v=32.4 hull=100.00 flags=[] | barnaby (-522,454,2234) v=50 hull=109.32 []
+ 238.00 STATE flying pos=(-497,446,1824) v=32.4 hull=100.00 flags=[] | barnaby (-533,454,2239) v=49 hull=109.32 []
+ 238.25 STATE flying pos=(-499,446,1832) v=32.4 hull=100.00 flags=[] | barnaby (-545,454,2240) v=48 hull=109.32 []
+ 238.50 STATE flying pos=(-501,446,1840) v=32.5 hull=100.00 flags=[] | barnaby (-557,454,2239) v=48 hull=109.32 []
+ 238.75 STATE flying pos=(-503,446,1848) v=32.5 hull=100.00 flags=[] | barnaby (-568,455,2235) v=47 hull=109.32 []
+ 239.00 STATE flying pos=(-506,446,1856) v=32.5 hull=100.00 flags=[] | barnaby (-578,455,2230) v=47 hull=109.32 []
+ 239.25 STATE flying pos=(-509,446,1863) v=32.5 hull=100.00 flags=[] | barnaby (-587,455,2222) v=46 hull=109.32 []
+ 239.50 STATE flying pos=(-512,446,1871) v=32.6 hull=100.00 flags=[] | barnaby (-593,455,2212) v=45 hull=109.32 []
+ 239.75 STATE flying pos=(-515,446,1878) v=32.6 hull=100.00 flags=[] | barnaby (-597,454,2202) v=45 hull=109.32 []
+ 240.00 STATE flying pos=(-519,446,1885) v=32.6 hull=100.00 flags=[] | barnaby (-599,454,2190) v=45 hull=109.32 []
+ 240.08 EVENT attack_warned barnaby player
+ 240.25 STATE flying pos=(-522,446,1893) v=32.7 hull=100.00 flags=[] | barnaby (-597,454,2179) v=44 hull=109.32 []
+ 240.47 EVENT kite_slipped player (1.0, 0.0)
+ 240.50 STATE flying pos=(-528,446,1899) v=27.8 hull=100.00 flags=["slipping"] | barnaby (-595,453,2169) v=44 hull=109.32 []
+ 240.75 STATE flying pos=(-543,446,1900) v=28.0 hull=100.00 flags=["slipping"] | barnaby (-593,452,2158) v=43 hull=109.32 []
+ 241.00 STATE flying pos=(-549,446,1905) v=28.1 hull=100.00 flags=[] | barnaby (-591,452,2148) v=43 hull=109.32 []
+ 241.00 EVENT bolt_fired barnaby (-591,452,2147) (30,-5,-147)
+ 241.23 EVENT bolt_fired barnaby (-590,452,2137) (30,-5,-147)
+ 241.25 STATE flying pos=(-551,446,1911) v=28.3 hull=100.00 flags=[] | barnaby (-590,452,2137) v=43 hull=109.32 []
+ 241.48 EVENT bolt_fired barnaby (-588,451,2126) (30,-5,-147)
+ 241.50 STATE flying pos=(-553,446,1918) v=28.5 hull=100.00 flags=[] | barnaby (-588,451,2126) v=42 hull=109.32 []
+ 241.73 EVENT bolt_fired barnaby (-587,451,2116) (30,-5,-147)
+ 241.75 STATE flying pos=(-555,446,1925) v=28.6 hull=100.00 flags=[] | barnaby (-587,451,2116) v=42 hull=109.32 []
+ 241.98 EVENT bolt_fired barnaby (-586,451,2106) (30,-5,-147)
+ 242.00 STATE flying pos=(-557,446,1932) v=28.8 hull=100.00 flags=[] | barnaby (-586,451,2106) v=42 hull=109.32 []
+ 242.03 EVENT attack_ended barnaby
+ 242.03 EVENT attack_dodged player barnaby
+ 242.03 EVENT kite_opened barnaby 16.00
+ 242.05 EVENT line_spoken barnaby a1_f3_130
+ 242.10 AIR barnaby: Don't look at my pennant!
+ 242.12 EVENT bolt_fired player (-558,446,1936) (-34,0,146)
+ 242.25 STATE flying pos=(-559,446,1939) v=28.9 hull=100.00 flags=[] | barnaby (-584,451,2095) v=41 hull=109.32 ["open"]
+ 242.32 EVENT bolt_fired player (-559,446,1941) (-33,3,146)
+ 242.50 STATE flying pos=(-560,446,1946) v=29.0 hull=100.00 flags=[] | barnaby (-583,452,2085) v=41 hull=109.32 ["open"]
+ 242.52 EVENT bolt_fired player (-560,446,1947) (-33,8,146)
+ 242.72 EVENT bolt_fired player (-562,446,1953) (-33,12,146)
+ 242.75 STATE flying pos=(-562,447,1953) v=29.0 hull=100.00 flags=[] | barnaby (-581,454,2075) v=40 hull=109.32 ["open"]
+ 242.92 EVENT bolt_fired player (-563,447,1958) (-33,14,146)
+ 243.00 STATE flying pos=(-563,447,1960) v=28.9 hull=100.00 flags=[] | barnaby (-580,455,2065) v=40 hull=109.32 ["open"]
+ 243.12 EVENT bolt_fired player (-564,448,1964) (-33,14,146)
+ 243.25 STATE flying pos=(-565,448,1967) v=28.8 hull=100.00 flags=[] | barnaby (-578,456,2056) v=39 hull=109.32 ["open"]
+ 243.32 EVENT bolt_fired player (-566,448,1969) (-32,16,146)
+ 243.50 STATE flying pos=(-567,449,1974) v=28.7 hull=100.00 flags=[] | barnaby (-577,456,2046) v=39 hull=109.32 ["open"]
+ 243.52 EVENT bolt_fired player (-567,449,1975) (-31,18,146)
+ 243.72 EVENT bolt_fired player (-568,449,1981) (-30,20,146)
+ 243.75 STATE flying pos=(-568,450,1981) v=28.6 hull=100.00 flags=[] | barnaby (-576,457,2037) v=38 hull=109.32 ["open"]
+ 243.90 EVENT bolt_hit barnaby player 14.77 (-576,457,2031)
+ 243.90 EVENT hull_changed barnaby 94.55
+ 243.92 EVENT bolt_fired player (-569,450,1986) (-28,24,145)
+ 244.00 STATE flying pos=(-569,451,1988) v=28.3 hull=100.00 flags=[] | barnaby (-574,458,2028) v=38 hull=94.55 ["open"]
+ 244.02 EVENT bolt_hit barnaby player 14.71 (-575,457,2027)
+ 244.02 EVENT hull_changed barnaby 79.85
+ 244.13 EVENT bolt_hit barnaby player 14.62 (-574,457,2022)
+ 244.13 EVENT hull_changed barnaby 75.00
+ 244.13 EVENT kite_closed barnaby
+ 244.15 HALF STRENGTH: hull 75.00 open false
+ 244.15 AFTER HALF 0.0 s: open false, distance 31 m, hull 75.0, words 'Don't look at my pennant!'
+ 244.15 EVENT gate_passed player 0
+ 244.15 EVENT goal_changed a1_f3_goal_2
+ 244.15 EVENT line_spoken barnaby a1_f3_200
+ 244.17 PICTURE half_0  wall 390 s
+ 244.20 TEXT+ Bring Barnaby down   <@Control@14>
+ 244.20 AIR barnaby: I'm not losing! My spring's stuck!
+ 244.25 STATE flying pos=(-571,452,1995) v=28.0 hull=100.00 flags=[] | barnaby (-573,458,2019) v=37 hull=75.00 []
+ 244.42 AFTER HALF 0.3 s: open false, distance 15 m, hull 75.0, words 'I'm not losing! My spring's stuck!'
+ 244.43 PICTURE half_1  wall 393 s
+ 244.50 STATE flying pos=(-572,454,2001) v=27.5 hull=100.00 flags=[] | barnaby (-573,459,2009) v=37 hull=75.00 []
+ 244.68 AFTER HALF 0.5 s: open false, distance 6 m, hull 75.0, words 'I'm not losing! My spring's stuck!'
+ 244.70 PICTURE half_2  wall 396 s
+ 244.75 STATE flying pos=(-573,455,2008) v=26.8 hull=100.00 flags=[] | barnaby (-575,461,2001) v=37 hull=75.00 []
+ 245.00 STATE flying pos=(-575,457,2013) v=25.7 hull=100.00 flags=[] | barnaby (-577,463,1992) v=37 hull=75.00 []
+ 245.10 SIGN sink
+ 245.20 AFTER HALF 1.1 s: open false, distance 33 m, hull 75.0, words 'I'm not losing! My spring's stuck!'
+ 245.22 PICTURE half_3  wall 400 s
+ 245.25 STATE flying pos=(-579,458,2018) v=24.6 hull=100.00 flags=[] | barnaby (-579,465,1984) v=37 hull=75.00 []
+ 245.50 STATE flying pos=(-583,458,2022) v=23.6 hull=100.00 flags=[] | barnaby (-580,466,1975) v=37 hull=75.00 []
+ 245.75 STATE flying pos=(-588,458,2025) v=22.9 hull=100.00 flags=[] | barnaby (-582,468,1967) v=37 hull=75.00 []
+ 246.00 STATE flying pos=(-594,457,2027) v=22.5 hull=100.00 flags=[] | barnaby (-584,470,1958) v=37 hull=75.00 []
+ 246.22 AFTER HALF 2.1 s: open false, distance 79 m, hull 75.0, words 'I'm not losing! My spring's stuck!'
+ 246.23 PICTURE half_4  wall 409 s
+ 246.25 STATE flying pos=(-599,456,2028) v=22.3 hull=100.00 flags=[] | barnaby (-586,471,1949) v=37 hull=75.00 []
+ 246.50 STATE flying pos=(-605,455,2027) v=22.0 hull=100.00 flags=[] | barnaby (-588,473,1941) v=37 hull=75.00 []
+ 246.60 SIGN (gone)
+ 246.75 STATE flying pos=(-610,455,2025) v=21.7 hull=100.00 flags=[] | barnaby (-590,475,1932) v=37 hull=75.00 []
+ 247.00 STATE flying pos=(-615,454,2023) v=21.5 hull=100.00 flags=[] | barnaby (-592,476,1924) v=37 hull=75.00 []
+ 247.23 AFTER HALF 3.1 s: open false, distance 110 m, hull 75.0, words 'I'm not losing! My spring's stuck!'
+ 247.25 STATE flying pos=(-619,454,2019) v=21.2 hull=100.00 flags=[] | barnaby (-594,478,1915) v=38 hull=75.00 []
+ 247.25 PICTURE half_5  wall 414 s
+ 247.50 STATE flying pos=(-622,453,2015) v=21.0 hull=100.00 flags=[] | barnaby (-596,480,1906) v=38 hull=75.00 []
+ 247.60 AIR (gone)
+ 247.75 STATE flying pos=(-624,453,2011) v=20.7 hull=100.00 flags=[] | barnaby (-598,482,1898) v=38 hull=75.00 []
+ 248.00 STATE flying pos=(-626,452,2006) v=20.6 hull=100.00 flags=[] | barnaby (-599,483,1889) v=38 hull=75.00 []
+ 248.25 STATE flying pos=(-627,452,2001) v=20.8 hull=100.00 flags=[] | barnaby (-601,485,1881) v=38 hull=75.00 []
+ 248.50 STATE flying pos=(-628,452,1996) v=21.2 hull=100.00 flags=[] | barnaby (-605,486,1872) v=37 hull=75.00 []
+ 248.75 STATE flying pos=(-628,452,1990) v=21.5 hull=100.00 flags=[] | barnaby (-610,487,1865) v=36 hull=75.00 []
+ 249.00 STATE flying pos=(-628,452,1985) v=21.9 hull=100.00 flags=[] | barnaby (-617,488,1860) v=36 hull=75.00 []
+ 249.25 STATE flying pos=(-629,451,1979) v=22.2 hull=100.00 flags=[] | barnaby (-625,488,1857) v=35 hull=75.00 []
+ 249.25 AFTER HALF 5.1 s: open false, distance 128 m, hull 75.0, words ''
+ 249.27 PICTURE half_6  wall 423 s
+ 249.50 STATE flying pos=(-629,451,1974) v=22.6 hull=100.00 flags=[] | barnaby (-634,488,1857) v=35 hull=75.00 []
+ 249.75 STATE flying pos=(-630,451,1968) v=22.9 hull=100.00 flags=[] | barnaby (-642,488,1859) v=34 hull=75.00 []
+ 250.00 STATE flying pos=(-630,451,1962) v=23.1 hull=100.00 flags=[] | barnaby (-649,487,1863) v=34 hull=75.00 []
+ 250.20 TEXT- Bring Barnaby down
+ 250.25 STATE flying pos=(-632,451,1957) v=23.4 hull=100.00 flags=[] | barnaby (-655,487,1870) v=34 hull=75.00 []
+ 250.50 STATE flying pos=(-633,451,1951) v=23.6 hull=100.00 flags=[] | barnaby (-658,487,1878) v=33 hull=75.00 []
+ 250.75 STATE flying pos=(-635,451,1945) v=23.9 hull=100.00 flags=[] | barnaby (-658,486,1886) v=33 hull=75.00 []
+ 251.00 STATE flying pos=(-637,451,1940) v=24.2 hull=100.00 flags=[] | barnaby (-656,486,1894) v=33 hull=75.00 []
+ 251.25 STATE flying pos=(-639,451,1934) v=24.5 hull=100.00 flags=[] | barnaby (-653,486,1901) v=33 hull=75.00 []
+ 251.50 STATE flying pos=(-641,451,1928) v=24.8 hull=100.00 flags=[] | barnaby (-650,487,1909) v=34 hull=75.00 []
+ 251.75 STATE flying pos=(-644,450,1923) v=25.2 hull=100.00 flags=[] | barnaby (-647,487,1917) v=34 hull=75.00 []
+ 252.00 STATE flying pos=(-646,450,1917) v=25.4 hull=100.00 flags=[] | barnaby (-644,487,1924) v=35 hull=75.00 []
+ 252.25 STATE flying pos=(-650,450,1911) v=25.2 hull=100.00 flags=[] | barnaby (-640,488,1932) v=35 hull=75.00 []
+ 252.50 STATE flying pos=(-654,450,1907) v=24.9 hull=100.00 flags=[] | barnaby (-636,487,1940) v=35 hull=75.00 []
+ 252.75 STATE flying pos=(-659,449,1904) v=24.6 hull=100.00 flags=[] | barnaby (-632,484,1947) v=36 hull=75.00 []
+ 253.00 STATE flying pos=(-665,449,1902) v=24.2 hull=100.00 flags=[] | barnaby (-627,482,1955) v=37 hull=75.00 []
+ 253.25 STATE flying pos=(-671,449,1902) v=23.9 hull=100.00 flags=[] | barnaby (-621,479,1963) v=38 hull=75.00 []
+ 253.27 AFTER HALF 9.1 s: open false, distance 85 m, hull 75.0, words ''
+ 253.28 PICTURE half_7  wall 431 s
+ 253.50 STATE flying pos=(-677,449,1902) v=23.6 hull=100.00 flags=[] | barnaby (-615,477,1970) v=39 hull=75.00 []
+ 253.75 STATE flying pos=(-683,448,1904) v=23.3 hull=100.00 flags=[] | barnaby (-609,474,1978) v=40 hull=75.00 []
+ 254.00 STATE flying pos=(-687,448,1908) v=23.0 hull=100.00 flags=[] | barnaby (-601,472,1985) v=41 hull=75.00 []
+ 254.25 STATE flying pos=(-691,448,1912) v=22.7 hull=100.00 flags=[] | barnaby (-594,470,1992) v=42 hull=75.00 []
+ 254.50 STATE flying pos=(-694,448,1916) v=22.5 hull=100.00 flags=[] | barnaby (-586,468,1999) v=43 hull=75.00 []
+ 254.75 STATE flying pos=(-696,447,1922) v=22.2 hull=100.00 flags=[] | barnaby (-577,466,2005) v=44 hull=75.00 []
+ 255.00 STATE flying pos=(-697,447,1927) v=21.9 hull=100.00 flags=[] | barnaby (-568,464,2012) v=44 hull=75.00 []
+ 255.25 STATE flying pos=(-697,447,1932) v=21.7 hull=100.00 flags=[] | barnaby (-559,462,2018) v=45 hull=75.00 []
+ 255.50 STATE flying pos=(-696,447,1938) v=21.4 hull=100.00 flags=[] | barnaby (-549,460,2024) v=46 hull=75.00 []
+ 255.75 STATE flying pos=(-694,446,1942) v=21.2 hull=100.00 flags=[] | barnaby (-539,459,2030) v=46 hull=75.00 []
+ 256.00 STATE flying pos=(-691,446,1947) v=21.0 hull=100.00 flags=[] | barnaby (-529,458,2035) v=47 hull=75.00 []
+ 256.15 EVENT line_spoken barnaby a1_f3_230
+ 256.20 AIR barnaby: The view's better from first place!
+ 256.25 STATE flying pos=(-687,446,1951) v=21.2 hull=100.00 flags=[] | barnaby (-519,457,2041) v=47 hull=75.00 []
+ 256.50 STATE flying pos=(-683,446,1954) v=21.5 hull=100.00 flags=[] | barnaby (-508,456,2047) v=48 hull=75.00 []
+ 256.75 STATE flying pos=(-679,445,1958) v=21.9 hull=100.00 flags=[] | barnaby (-497,456,2052) v=48 hull=75.00 []
+ 257.00 STATE flying pos=(-675,445,1961) v=22.3 hull=100.00 flags=[] | barnaby (-488,455,2059) v=48 hull=75.00 []
+ 257.25 STATE flying pos=(-670,445,1964) v=22.8 hull=100.00 flags=[] | barnaby (-480,455,2068) v=47 hull=75.00 []
+ 257.50 STATE flying pos=(-665,445,1967) v=23.2 hull=100.00 flags=[] | barnaby (-474,455,2078) v=48 hull=75.00 []
+ 257.75 STATE flying pos=(-660,444,1971) v=23.6 hull=100.00 flags=[] | barnaby (-466,454,2088) v=47 hull=75.00 []
+ 258.00 STATE flying pos=(-656,444,1974) v=24.0 hull=100.00 flags=[] | barnaby (-457,454,2095) v=47 hull=75.00 []
+ 258.25 STATE flying pos=(-651,444,1977) v=24.3 hull=100.00 flags=[] | barnaby (-447,454,2102) v=47 hull=75.00 []
+ 258.50 STATE flying pos=(-646,444,1981) v=24.7 hull=100.00 flags=[] | barnaby (-437,454,2108) v=48 hull=75.00 []
+ 258.75 STATE flying pos=(-640,443,1984) v=25.1 hull=100.00 flags=[] | barnaby (-427,453,2114) v=48 hull=75.00 []
+ 259.00 STATE flying pos=(-635,443,1988) v=25.4 hull=100.00 flags=[] | barnaby (-417,453,2120) v=49 hull=75.00 []
+ 259.25 STATE flying pos=(-630,443,1992) v=25.8 hull=100.00 flags=[] | barnaby (-406,453,2126) v=49 hull=75.00 []
+ 259.28 AFTER HALF 15.1 s: open false, distance 262 m, hull 75.0, words 'The view's better from first place!'
+ 259.30 PICTURE half_8  wall 441 s
+ 259.50 STATE flying pos=(-625,442,1995) v=26.1 hull=100.00 flags=[] | barnaby (-396,453,2133) v=49 hull=75.00 []
+ 259.70 AIR (gone)
+ 259.75 STATE flying pos=(-619,442,1999) v=26.4 hull=100.00 flags=[] | barnaby (-385,453,2139) v=50 hull=75.00 []
+ 259.83 EVENT line_spoken tam a1_f3_240
+ 259.90 AIR tam: Straight up? I'd be a slow target.
+ 260.00 STATE flying pos=(-614,442,2003) v=26.8 hull=100.00 flags=[] | barnaby (-374,452,2146) v=50 hull=75.00 []
+ 260.25 STATE flying pos=(-608,442,2006) v=27.1 hull=100.00 flags=[] | barnaby (-363,452,2152) v=51 hull=75.00 []
+ 260.50 STATE flying pos=(-603,441,2010) v=27.4 hull=100.00 flags=[] | barnaby (-353,452,2159) v=51 hull=75.00 []
+ 260.75 STATE flying pos=(-597,441,2014) v=27.6 hull=100.00 flags=[] | barnaby (-342,452,2165) v=51 hull=75.00 []
+ 261.00 STATE flying pos=(-591,441,2018) v=27.8 hull=100.00 flags=[] | barnaby (-331,452,2172) v=51 hull=75.00 []
+ 261.25 STATE flying pos=(-585,441,2022) v=28.0 hull=100.00 flags=[] | barnaby (-319,452,2178) v=52 hull=75.00 []
+ 261.50 STATE flying pos=(-580,441,2026) v=28.1 hull=100.00 flags=[] | barnaby (-308,452,2185) v=52 hull=75.00 []
+ 261.75 STATE flying pos=(-574,441,2030) v=28.3 hull=100.00 flags=[] | barnaby (-297,452,2191) v=52 hull=75.00 []
+ 262.00 STATE flying pos=(-568,441,2034) v=28.4 hull=100.00 flags=[] | barnaby (-286,452,2198) v=53 hull=75.00 []
+ 262.25 STATE flying pos=(-562,441,2038) v=28.6 hull=100.00 flags=[] | barnaby (-274,452,2204) v=53 hull=75.00 []
+ 262.50 STATE flying pos=(-556,441,2042) v=28.8 hull=100.00 flags=[] | barnaby (-263,451,2211) v=53 hull=75.00 []
+ 262.75 STATE flying pos=(-550,441,2046) v=28.9 hull=100.00 flags=[] | barnaby (-251,451,2218) v=53 hull=75.00 []
+ 263.00 STATE flying pos=(-544,441,2050) v=29.1 hull=100.00 flags=[] | barnaby (-240,451,2224) v=53 hull=75.00 []
+ 263.25 STATE flying pos=(-538,441,2054) v=29.2 hull=100.00 flags=[] | barnaby (-228,451,2231) v=54 hull=75.00 []
+ 263.30 AIR (gone)
+ 263.50 STATE flying pos=(-532,441,2058) v=29.4 hull=100.00 flags=[] | barnaby (-216,451,2238) v=54 hull=75.00 []
+ 263.75 STATE flying pos=(-526,441,2062) v=29.5 hull=100.00 flags=[] | barnaby (-205,451,2244) v=54 hull=75.00 []
+ 264.00 STATE flying pos=(-520,441,2066) v=29.6 hull=100.00 flags=[] | barnaby (-193,451,2251) v=54 hull=75.00 []
+ 264.25 STATE flying pos=(-513,441,2070) v=29.8 hull=100.00 flags=[] | barnaby (-181,451,2258) v=54 hull=75.00 []
+ 264.50 STATE flying pos=(-507,441,2074) v=29.9 hull=100.00 flags=[] | barnaby (-169,451,2264) v=54 hull=75.00 []
+ 264.75 STATE flying pos=(-501,441,2078) v=30.0 hull=100.00 flags=[] | barnaby (-157,451,2271) v=55 hull=75.00 []
+ 265.00 STATE flying pos=(-495,441,2083) v=30.1 hull=100.00 flags=[] | barnaby (-146,451,2278) v=55 hull=75.00 []
+ 265.25 STATE flying pos=(-488,441,2087) v=30.2 hull=100.00 flags=[] | barnaby (-135,451,2286) v=54 hull=75.00 []
+ 265.50 STATE flying pos=(-482,441,2091) v=30.4 hull=100.00 flags=[] | barnaby (-126,451,2296) v=53 hull=75.00 []
+ 265.75 STATE flying pos=(-475,441,2095) v=30.5 hull=100.00 flags=[] | barnaby (-119,451,2307) v=52 hull=75.00 []
+ 266.00 STATE flying pos=(-469,441,2099) v=30.6 hull=100.00 flags=[] | barnaby (-114,452,2319) v=52 hull=75.00 []
+ 266.25 STATE flying pos=(-463,441,2103) v=30.7 hull=100.00 flags=[] | barnaby (-112,452,2332) v=51 hull=75.00 []
+ 266.50 STATE flying pos=(-457,441,2108) v=30.7 hull=100.00 flags=[] | barnaby (-113,452,2344) v=50 hull=75.00 []
+ 266.75 STATE flying pos=(-451,441,2113) v=30.8 hull=100.00 flags=[] | barnaby (-116,453,2356) v=49 hull=75.00 []
+ 267.00 STATE flying pos=(-445,441,2118) v=30.9 hull=100.00 flags=[] | barnaby (-122,453,2367) v=49 hull=75.00 []
+ 267.25 STATE flying pos=(-440,441,2124) v=30.9 hull=100.00 flags=[] | barnaby (-129,453,2376) v=48 hull=75.00 []
+ 267.50 STATE flying pos=(-434,442,2129) v=31.0 hull=100.00 flags=[] | barnaby (-139,454,2384) v=47 hull=75.00 []
+ 267.75 STATE flying pos=(-430,442,2135) v=31.0 hull=100.00 flags=[] | barnaby (-149,454,2389) v=47 hull=75.00 []
+ 268.00 STATE flying pos=(-425,442,2142) v=31.1 hull=100.00 flags=[] | barnaby (-161,454,2391) v=46 hull=75.00 []
+ 268.25 STATE flying pos=(-421,442,2148) v=31.1 hull=100.00 flags=[] | barnaby (-172,454,2391) v=46 hull=75.00 []
+ 268.50 STATE flying pos=(-416,442,2154) v=31.2 hull=100.00 flags=[] | barnaby (-183,453,2388) v=45 hull=75.00 []
+ 268.75 STATE flying pos=(-412,442,2161) v=31.2 hull=100.00 flags=[] | barnaby (-193,453,2383) v=45 hull=75.00 []
+ 268.78 EVENT attack_warned barnaby player
+ 269.00 STATE flying pos=(-408,442,2167) v=31.3 hull=100.00 flags=[] | barnaby (-202,452,2376) v=44 hull=75.00 []
+ 269.17 EVENT kite_slipped player (-1.0, 0.0)
+ 269.25 STATE flying pos=(-398,442,2170) v=26.4 hull=100.00 flags=["slipping"] | barnaby (-210,452,2369) v=44 hull=75.00 []
+ 269.50 STATE flying pos=(-385,442,2169) v=26.7 hull=100.00 flags=["slipping"] | barnaby (-217,451,2361) v=44 hull=75.00 []
+ 269.72 EVENT bolt_fired barnaby (-224,451,2354) (-110,-7,-101)
+ 269.75 STATE flying pos=(-379,442,2173) v=27.0 hull=100.00 flags=[] | barnaby (-225,451,2353) v=43 hull=75.00 []
+ 269.95 EVENT bolt_fired barnaby (-231,450,2346) (-110,-7,-101)
+ 270.00 STATE flying pos=(-375,441,2179) v=27.3 hull=100.00 flags=[] | barnaby (-232,450,2345) v=43 hull=75.00 []
+ 270.20 EVENT bolt_fired barnaby (-238,450,2338) (-110,-7,-101)
+ 270.25 STATE flying pos=(-371,441,2184) v=27.5 hull=100.00 flags=[] | barnaby (-239,450,2337) v=43 hull=75.00 []
+ 270.45 EVENT bolt_fired barnaby (-245,449,2330) (-110,-7,-101)
+ 270.50 STATE flying pos=(-367,441,2190) v=27.7 hull=100.00 flags=[] | barnaby (-246,449,2329) v=43 hull=75.00 []
+ 270.70 EVENT bolt_fired barnaby (-252,449,2322) (-110,-7,-101)
+ 270.75 STATE flying pos=(-363,441,2195) v=27.8 hull=100.00 flags=[] | barnaby (-253,448,2321) v=43 hull=75.00 []
+ 270.75 EVENT attack_ended barnaby
+ 270.75 EVENT attack_dodged player barnaby
+ 270.75 EVENT kite_opened barnaby 16.00
+ 270.77 EVENT line_spoken barnaby a1_f3_130
+ 270.78 EVENT bolt_fired player (-362,441,2196) (90,2,120)
+ 270.80 AIR barnaby: Don't look at my pennant!
+ 270.98 EVENT bolt_fired player (-359,442,2201) (90,3,120)
+ 271.00 STATE flying pos=(-359,442,2201) v=28.0 hull=100.00 flags=[] | barnaby (-260,449,2313) v=42 hull=75.00 ["open"]
+ 271.18 EVENT bolt_fired player (-355,442,2205) (91,9,119)
+ 271.25 STATE flying pos=(-354,442,2206) v=28.0 hull=100.00 flags=[] | barnaby (-267,450,2306) v=41 hull=75.00 ["open"]
+ 271.38 EVENT bolt_fired player (-352,442,2210) (91,14,119)
+ 271.50 STATE flying pos=(-350,442,2212) v=28.0 hull=100.00 flags=[] | barnaby (-274,452,2298) v=41 hull=75.00 ["open"]
+ 271.58 EVENT bolt_fired player (-348,443,2214) (91,18,118)
+ 271.75 STATE flying pos=(-346,443,2217) v=27.8 hull=100.00 flags=[] | barnaby (-281,453,2291) v=40 hull=75.00 ["open"]
+ 271.78 EVENT bolt_fired player (-345,443,2219) (91,20,117)
+ 271.98 EVENT bolt_fired player (-342,444,2223) (92,22,117)
+ 272.00 STATE flying pos=(-342,444,2223) v=27.7 hull=100.00 flags=[] | barnaby (-287,454,2283) v=39 hull=75.00 ["open"]
+ 272.18 EVENT bolt_fired player (-338,445,2227) (92,24,116)
+ 272.25 STATE flying pos=(-337,445,2228) v=27.5 hull=100.00 flags=[] | barnaby (-294,455,2276) v=39 hull=75.00 ["open"]
+ 272.38 EVENT bolt_fired player (-335,446,2231) (92,27,115)
+ 272.50 STATE flying pos=(-333,447,2233) v=27.2 hull=100.00 flags=[] | barnaby (-300,456,2269) v=38 hull=75.00 ["open"]
+ 272.53 EVENT bolt_hit barnaby player 14.16 (-302,455,2269)
+ 272.53 EVENT hull_changed barnaby 60.84
+ 272.67 EVENT bolt_hit barnaby player 14.06 (-305,456,2265)
+ 272.67 EVENT hull_changed barnaby 46.77
+ 272.75 STATE flying pos=(-329,448,2239) v=26.9 hull=100.00 flags=[] | barnaby (-306,457,2262) v=38 hull=46.77 ["open"]
+ 273.00 STATE flying pos=(-325,450,2244) v=26.4 hull=100.00 flags=[] | barnaby (-313,457,2255) v=37 hull=46.77 ["open"]
+ 273.25 STATE flying pos=(-321,452,2248) v=25.8 hull=100.00 flags=[] | barnaby (-319,458,2248) v=37 hull=46.77 ["open"]
+ 273.50 STATE flying pos=(-316,454,2252) v=25.0 hull=100.00 flags=[] | barnaby (-325,458,2242) v=35 hull=46.77 ["open"]
+ 273.60 AIR (gone)
+ 273.75 STATE flying pos=(-311,455,2255) v=23.8 hull=100.00 flags=[] | barnaby (-330,457,2235) v=32 hull=46.77 ["open"]
+ 274.00 STATE flying pos=(-306,456,2257) v=22.8 hull=100.00 flags=[] | barnaby (-336,457,2230) v=30 hull=46.77 ["open"]
+ 274.25 STATE flying pos=(-300,456,2257) v=22.1 hull=100.00 flags=[] | barnaby (-340,456,2224) v=27 hull=46.77 ["open"]
+ 274.50 STATE flying pos=(-295,455,2257) v=21.6 hull=100.00 flags=[] | barnaby (-345,456,2219) v=26 hull=46.77 ["open"]
+ 274.75 STATE flying pos=(-290,455,2255) v=21.3 hull=100.00 flags=[] | barnaby (-349,455,2215) v=26 hull=46.77 ["open"]
+ 275.00 STATE flying pos=(-285,455,2253) v=20.9 hull=100.00 flags=[] | barnaby (-353,455,2210) v=26 hull=46.77 ["open"]
+ 275.25 STATE flying pos=(-281,454,2249) v=20.5 hull=100.00 flags=[] | barnaby (-358,454,2205) v=26 hull=46.77 ["open"]
+ 275.50 STATE flying pos=(-278,454,2246) v=20.2 hull=100.00 flags=[] | barnaby (-362,454,2200) v=26 hull=46.77 ["open"]
+ 275.75 STATE flying pos=(-275,454,2241) v=19.8 hull=100.00 flags=[] | barnaby (-366,454,2195) v=26 hull=46.77 ["open"]
+ 276.00 STATE flying pos=(-274,454,2237) v=19.5 hull=100.00 flags=[] | barnaby (-371,454,2191) v=26 hull=46.77 ["open"]
+ 276.25 STATE flying pos=(-273,453,2232) v=19.2 hull=100.00 flags=[] | barnaby (-375,453,2186) v=26 hull=46.77 ["open"]
+ 276.50 STATE flying pos=(-273,453,2227) v=18.9 hull=100.00 flags=[] | barnaby (-379,453,2181) v=26 hull=46.77 ["open"]
+ 276.75 STATE flying pos=(-273,453,2223) v=18.5 hull=100.00 flags=[] | barnaby (-384,453,2176) v=26 hull=46.77 ["open"]
+ 277.00 STATE flying pos=(-275,453,2218) v=18.2 hull=100.00 flags=[] | barnaby (-388,453,2171) v=26 hull=46.77 ["open"]
+ 277.25 STATE flying pos=(-277,453,2214) v=17.9 hull=100.00 flags=[] | barnaby (-392,453,2166) v=26 hull=46.77 ["open"]
+ 277.50 STATE flying pos=(-279,453,2211) v=17.8 hull=100.00 flags=[] | barnaby (-397,453,2162) v=26 hull=46.77 ["open"]
+ 277.75 STATE flying pos=(-282,453,2207) v=17.9 hull=100.00 flags=[] | barnaby (-401,453,2157) v=26 hull=46.77 ["open"]
+ 278.00 STATE flying pos=(-286,452,2204) v=18.1 hull=100.00 flags=[] | barnaby (-405,452,2152) v=26 hull=46.77 ["open"]
+ 278.25 STATE flying pos=(-289,452,2201) v=18.5 hull=100.00 flags=[] | barnaby (-410,452,2147) v=26 hull=46.77 ["open"]
+ 278.50 STATE flying pos=(-293,452,2198) v=18.8 hull=100.00 flags=[] | barnaby (-414,452,2142) v=26 hull=46.77 ["open"]
+ 278.75 STATE flying pos=(-297,452,2196) v=19.2 hull=100.00 flags=[] | barnaby (-418,452,2137) v=26 hull=46.77 ["open"]
+ 278.77 EVENT bolt_fired player (-297,452,2195) (-122,0,-87)
+ 278.97 EVENT bolt_fired player (-300,452,2193) (-123,0,-86)
+ 279.00 STATE flying pos=(-301,452,2193) v=19.5 hull=100.00 flags=[] | barnaby (-423,452,2133) v=26 hull=46.77 ["open"]
+ 279.17 EVENT bolt_fired player (-304,452,2191) (-124,0,-84)
+ 279.25 STATE flying pos=(-305,452,2190) v=19.9 hull=100.00 flags=[] | barnaby (-427,452,2128) v=26 hull=46.77 ["open"]
+ 279.37 EVENT bolt_fired player (-307,452,2188) (-125,0,-83)
+ 279.50 STATE flying pos=(-309,452,2187) v=20.3 hull=100.00 flags=[] | barnaby (-431,452,2123) v=26 hull=46.77 ["open"]
+ 279.57 EVENT shots_empty player
+ 279.75 STATE flying pos=(-313,452,2184) v=20.6 hull=100.00 flags=[] | barnaby (-436,452,2118) v=26 hull=46.77 ["open"]
+ 280.00 STATE flying pos=(-317,452,2181) v=21.0 hull=100.00 flags=[] | barnaby (-440,452,2113) v=26 hull=46.77 ["open"]
+ 280.25 STATE flying pos=(-322,452,2179) v=21.3 hull=100.00 flags=[] | barnaby (-444,452,2109) v=26 hull=46.77 ["open"]
+ 280.50 STATE flying pos=(-326,452,2176) v=21.6 hull=100.00 flags=[] | barnaby (-449,452,2104) v=26 hull=46.77 ["open"]
+ 280.75 STATE flying pos=(-331,452,2173) v=21.9 hull=100.00 flags=[] | barnaby (-453,452,2099) v=26 hull=46.77 ["open"]
+ 280.87 EVENT kite_closed barnaby
+ 281.00 STATE flying pos=(-335,452,2170) v=22.3 hull=100.00 flags=[] | barnaby (-457,452,2094) v=26 hull=46.77 []
+ 281.25 STATE flying pos=(-340,452,2166) v=22.6 hull=100.00 flags=[] | barnaby (-461,452,2088) v=27 hull=46.77 []
+ 281.50 STATE flying pos=(-345,451,2163) v=22.9 hull=100.00 flags=[] | barnaby (-463,454,2082) v=26 hull=46.77 []
+ 281.75 STATE flying pos=(-350,451,2160) v=23.2 hull=100.00 flags=[] | barnaby (-463,455,2076) v=26 hull=46.77 []
+ 282.00 STATE flying pos=(-354,451,2157) v=23.5 hull=100.00 flags=[] | barnaby (-463,457,2070) v=26 hull=46.77 []
+ 282.25 STATE flying pos=(-359,451,2153) v=23.7 hull=100.00 flags=[] | barnaby (-464,458,2064) v=26 hull=46.77 []
+ 282.28 EVENT bolt_fired player (-360,451,2152) (-117,0,-93)
+ 282.48 EVENT shots_empty player
+ 282.50 STATE flying pos=(-364,451,2149) v=24.0 hull=100.00 flags=[] | barnaby (-467,459,2058) v=26 hull=46.77 []
+ 282.75 STATE flying pos=(-368,451,2145) v=24.3 hull=100.00 flags=[] | barnaby (-471,459,2053) v=26 hull=46.77 []
+ 283.00 STATE flying pos=(-373,451,2142) v=24.5 hull=100.00 flags=[] | barnaby (-473,458,2047) v=26 hull=46.77 []
+ 283.25 STATE flying pos=(-378,451,2137) v=24.7 hull=100.00 flags=[] | barnaby (-474,459,2041) v=26 hull=46.77 []
+ 283.50 STATE flying pos=(-382,452,2133) v=24.9 hull=100.00 flags=[] | barnaby (-473,459,2034) v=26 hull=46.77 []
+ 283.75 STATE flying pos=(-387,452,2129) v=25.1 hull=100.00 flags=[] | barnaby (-474,460,2028) v=26 hull=46.77 []
+ 283.80 EVENT shots_empty player
+ 284.00 STATE flying pos=(-391,452,2124) v=25.2 hull=100.00 flags=[] | barnaby (-476,460,2022) v=26 hull=46.77 []
+ 284.25 STATE flying pos=(-395,452,2120) v=25.4 hull=100.00 flags=[] | barnaby (-480,461,2017) v=26 hull=46.77 []
+ 284.50 STATE flying pos=(-399,452,2115) v=25.5 hull=100.00 flags=[] | barnaby (-483,461,2012) v=26 hull=46.77 []
+ 284.75 STATE flying pos=(-404,452,2110) v=25.7 hull=100.00 flags=[] | barnaby (-485,461,2005) v=26 hull=46.77 []
+ 285.00 STATE flying pos=(-408,452,2105) v=25.9 hull=100.00 flags=[] | barnaby (-485,461,1999) v=26 hull=46.77 []
+ 285.25 STATE flying pos=(-412,452,2100) v=26.0 hull=100.00 flags=[] | barnaby (-483,461,1993) v=26 hull=46.77 []
+ 285.50 STATE flying pos=(-416,452,2095) v=26.1 hull=100.00 flags=[] | barnaby (-481,460,1987) v=26 hull=46.77 []
+ 285.75 STATE flying pos=(-419,453,2089) v=26.3 hull=100.00 flags=[] | barnaby (-476,460,1982) v=26 hull=46.77 []
+ 286.00 STATE flying pos=(-423,453,2084) v=26.4 hull=100.00 flags=[] | barnaby (-470,460,1979) v=26 hull=46.77 []
+ 286.25 STATE flying pos=(-425,453,2078) v=26.5 hull=100.00 flags=[] | barnaby (-464,459,1977) v=26 hull=46.77 []
+ 286.50 STATE flying pos=(-428,453,2072) v=26.6 hull=100.00 flags=[] | barnaby (-458,459,1978) v=26 hull=46.77 []
+ 286.75 STATE flying pos=(-430,453,2065) v=26.7 hull=100.00 flags=[] | barnaby (-452,459,1980) v=26 hull=46.77 []
+ 287.00 STATE flying pos=(-432,453,2059) v=26.8 hull=100.00 flags=[] | barnaby (-447,459,1984) v=26 hull=46.77 []
+ 287.25 STATE flying pos=(-433,453,2052) v=26.8 hull=100.00 flags=[] | barnaby (-442,460,1989) v=27 hull=46.77 []
+ 287.50 STATE flying pos=(-435,454,2046) v=26.8 hull=100.00 flags=[] | barnaby (-438,461,1994) v=27 hull=46.77 []
+ 287.75 STATE flying pos=(-436,454,2039) v=26.6 hull=100.00 flags=[] | barnaby (-435,461,1999) v=27 hull=46.77 []
+ 288.00 STATE flying pos=(-436,455,2033) v=26.4 hull=100.00 flags=[] | barnaby (-433,462,2006) v=26 hull=46.77 []
+ 288.25 STATE flying pos=(-436,456,2026) v=26.0 hull=100.00 flags=[] | barnaby (-434,463,2012) v=26 hull=46.77 []
+ 288.50 SIGN sink
+ 288.50 STATE flying pos=(-436,457,2020) v=25.5 hull=100.00 flags=[] | barnaby (-435,462,2018) v=26 hull=46.77 []
+ 288.75 STATE flying pos=(-436,458,2014) v=24.8 hull=100.00 flags=[] | barnaby (-436,462,2024) v=27 hull=46.77 []
+ 289.00 STATE flying pos=(-434,458,2008) v=23.8 hull=100.00 flags=[] | barnaby (-437,463,2031) v=27 hull=46.77 []
+ 289.25 STATE flying pos=(-432,458,2003) v=23.2 hull=100.00 flags=[] | barnaby (-438,463,2037) v=27 hull=46.77 []
+ 289.50 STATE flying pos=(-428,457,1999) v=22.9 hull=100.00 flags=[] | barnaby (-439,462,2044) v=28 hull=46.77 []
+ 289.75 STATE flying pos=(-424,456,1995) v=22.6 hull=100.00 flags=[] | barnaby (-440,461,2051) v=29 hull=46.77 []
+ 290.00 STATE flying pos=(-419,455,1992) v=22.4 hull=100.00 flags=[] | barnaby (-442,460,2058) v=30 hull=46.77 []
+ 290.10 SIGN (gone)
+ 290.25 STATE flying pos=(-414,455,1991) v=22.1 hull=100.00 flags=[] | barnaby (-445,459,2065) v=31 hull=46.77 []
+ 290.50 STATE flying pos=(-408,454,1990) v=21.8 hull=100.00 flags=[] | barnaby (-448,458,2072) v=32 hull=46.77 []
+ 290.75 STATE flying pos=(-403,454,1991) v=21.6 hull=100.00 flags=[] | barnaby (-452,458,2080) v=33 hull=46.77 []
+ 291.00 STATE flying pos=(-398,453,1992) v=21.3 hull=100.00 flags=[] | barnaby (-456,457,2087) v=34 hull=46.77 []
+ 291.25 STATE flying pos=(-393,453,1995) v=21.1 hull=100.00 flags=[] | barnaby (-460,457,2094) v=35 hull=46.77 []
+ 291.50 STATE flying pos=(-389,452,1998) v=20.8 hull=100.00 flags=[] | barnaby (-465,456,2102) v=36 hull=46.77 []
+ 291.75 STATE flying pos=(-386,452,2002) v=20.6 hull=100.00 flags=[] | barnaby (-470,456,2109) v=36 hull=46.77 []
+ 292.00 STATE flying pos=(-383,452,2007) v=20.3 hull=100.00 flags=[] | barnaby (-476,456,2116) v=37 hull=46.77 []
+ 292.25 STATE flying pos=(-382,451,2011) v=20.1 hull=100.00 flags=[] | barnaby (-482,456,2123) v=38 hull=46.77 []
+ 292.50 STATE flying pos=(-381,451,2016) v=19.9 hull=100.00 flags=[] | barnaby (-488,455,2130) v=39 hull=46.77 []
+ 292.75 STATE flying pos=(-381,451,2021) v=19.7 hull=100.00 flags=[] | barnaby (-495,455,2138) v=40 hull=46.77 []
+ 293.00 STATE flying pos=(-382,451,2026) v=19.4 hull=100.00 flags=[] | barnaby (-502,455,2145) v=40 hull=46.77 []
+ 293.25 STATE flying pos=(-384,451,2031) v=19.4 hull=100.00 flags=[] | barnaby (-509,455,2152) v=41 hull=46.77 []
+ 293.50 STATE flying pos=(-386,450,2035) v=19.7 hull=100.00 flags=[] | barnaby (-517,455,2159) v=42 hull=46.77 []
+ 293.75 STATE flying pos=(-388,450,2039) v=20.0 hull=100.00 flags=[] | barnaby (-524,455,2166) v=42 hull=46.77 []
+ 294.00 STATE flying pos=(-391,450,2043) v=20.5 hull=100.00 flags=[] | barnaby (-532,455,2174) v=43 hull=46.77 []
+ 294.25 STATE flying pos=(-394,450,2047) v=20.9 hull=100.00 flags=[] | barnaby (-539,455,2182) v=43 hull=46.77 []
+ 294.50 STATE flying pos=(-398,449,2051) v=21.3 hull=100.00 flags=[] | barnaby (-544,455,2191) v=43 hull=46.77 []
+ 294.75 STATE flying pos=(-401,449,2056) v=21.8 hull=100.00 flags=[] | barnaby (-547,454,2201) v=43 hull=46.77 []
+ 295.00 STATE flying pos=(-405,449,2060) v=22.2 hull=100.00 flags=[] | barnaby (-550,454,2212) v=43 hull=46.77 []
+ 295.25 STATE flying pos=(-408,449,2064) v=22.6 hull=100.00 flags=[] | barnaby (-556,454,2221) v=43 hull=46.77 []
+ 295.50 STATE flying pos=(-412,448,2068) v=23.0 hull=100.00 flags=[] | barnaby (-563,454,2229) v=43 hull=46.77 []
+ 295.75 STATE flying pos=(-416,448,2073) v=23.4 hull=100.00 flags=[] | barnaby (-572,454,2235) v=42 hull=46.77 []
+ 296.00 STATE flying pos=(-420,448,2077) v=23.8 hull=100.00 flags=[] | barnaby (-581,454,2239) v=43 hull=46.77 []
+ 296.25 STATE flying pos=(-424,448,2082) v=24.2 hull=100.00 flags=[] | barnaby (-589,454,2246) v=42 hull=46.77 []
+ 296.50 STATE flying pos=(-428,447,2086) v=24.6 hull=100.00 flags=[] | barnaby (-597,454,2253) v=43 hull=46.77 []
+ 296.75 STATE flying pos=(-432,447,2091) v=24.9 hull=100.00 flags=[] | barnaby (-605,454,2261) v=44 hull=46.77 []
+ 297.00 STATE flying pos=(-436,447,2095) v=25.3 hull=100.00 flags=[] | barnaby (-612,454,2269) v=44 hull=46.77 []
+ 297.25 STATE flying pos=(-441,447,2100) v=25.6 hull=100.00 flags=[] | barnaby (-620,454,2277) v=45 hull=46.77 []
+ 297.50 STATE flying pos=(-445,446,2104) v=26.0 hull=100.00 flags=[] | barnaby (-628,454,2285) v=45 hull=46.77 []
+ 297.75 STATE flying pos=(-450,446,2109) v=26.3 hull=100.00 flags=[] | barnaby (-637,454,2293) v=46 hull=46.77 []
+ 298.00 STATE flying pos=(-454,446,2114) v=26.6 hull=100.00 flags=[] | barnaby (-645,453,2301) v=46 hull=46.77 []
+ 298.25 STATE flying pos=(-459,445,2119) v=27.0 hull=100.00 flags=[] | barnaby (-653,453,2309) v=47 hull=46.77 []
+ 298.50 STATE flying pos=(-463,445,2124) v=27.3 hull=100.00 flags=[] | barnaby (-662,453,2317) v=47 hull=46.77 []
+ 298.75 STATE flying pos=(-468,445,2129) v=27.5 hull=100.00 flags=[] | barnaby (-670,453,2325) v=48 hull=46.77 []
+ 299.00 STATE flying pos=(-473,445,2134) v=27.7 hull=100.00 flags=[] | barnaby (-679,453,2334) v=48 hull=46.77 []
+ 299.25 STATE flying pos=(-478,445,2139) v=27.9 hull=100.00 flags=[] | barnaby (-687,453,2342) v=49 hull=46.77 []
+ 299.50 STATE flying pos=(-482,445,2144) v=28.1 hull=100.00 flags=[] | barnaby (-696,453,2351) v=49 hull=46.77 []
+ 299.75 STATE flying pos=(-487,445,2149) v=28.2 hull=100.00 flags=[] | barnaby (-705,453,2359) v=49 hull=46.77 []
+ 300.00 STATE flying pos=(-492,445,2154) v=28.4 hull=100.00 flags=[] | barnaby (-714,453,2368) v=50 hull=46.77 []
+ 300.25 STATE flying pos=(-497,445,2159) v=28.6 hull=100.00 flags=[] | barnaby (-723,453,2376) v=50 hull=46.77 []
+ 300.50 STATE flying pos=(-502,445,2165) v=28.7 hull=100.00 flags=[] | barnaby (-732,453,2385) v=50 hull=46.77 []
+ 300.75 STATE flying pos=(-507,445,2170) v=28.9 hull=100.00 flags=[] | barnaby (-741,453,2394) v=51 hull=46.77 []
+ 301.00 STATE flying pos=(-512,445,2175) v=29.0 hull=100.00 flags=[] | barnaby (-750,453,2403) v=51 hull=46.77 []
+ 301.25 STATE flying pos=(-517,445,2180) v=29.2 hull=100.00 flags=[] | barnaby (-759,453,2412) v=51 hull=46.77 []
+ 301.50 STATE flying pos=(-522,445,2186) v=29.3 hull=100.00 flags=[] | barnaby (-769,453,2420) v=52 hull=46.77 []
+ 301.75 STATE flying pos=(-527,445,2191) v=29.5 hull=100.00 flags=[] | barnaby (-778,453,2429) v=52 hull=46.77 []
+ 302.00 STATE flying pos=(-532,445,2196) v=29.6 hull=100.00 flags=[] | barnaby (-788,453,2438) v=52 hull=46.77 []
+ 302.25 STATE flying pos=(-537,445,2202) v=29.7 hull=100.00 flags=[] | barnaby (-797,453,2447) v=52 hull=46.77 []
+ 302.50 STATE flying pos=(-542,445,2207) v=29.9 hull=100.00 flags=[] | barnaby (-807,453,2456) v=53 hull=46.77 []
+ 302.68 RESULT phase flying, half at 244.15, fell at -0.02
+ 302.68 COVER RESULT {"all":299.9,"kite_over_wing":0.5,"speed_over_wing":1.1}
+ 302.75 STATE flying pos=(-547,445,2213) v=30.0 hull=100.00 flags=[] | barnaby (-816,453,2465) v=53 hull=46.77 []
+ 303.00 STATE flying pos=(-553,445,2218) v=30.1 hull=100.00 flags=[] | barnaby (-826,453,2474) v=53 hull=46.77 []
+ 303.25 STATE flying pos=(-558,445,2224) v=30.2 hull=100.00 flags=[] | barnaby (-835,453,2483) v=53 hull=46.77 []
+ 303.50 STATE flying pos=(-563,445,2229) v=30.3 hull=100.00 flags=[] | barnaby (-845,453,2493) v=53 hull=46.77 []
+ 303.70 PICTURE end  wall 490 s
+ 303.70 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0.0,
+				"flight": "the_letter",
+				"seconds": 144.0
+			},
+			{
+				"falls": 0,
+				"flight": "pascos_stairs",
+				"seconds": 99.0
+			}
+		],
+		"the_letter_first_down": "barnaby"
+	},
+	"flights": {
+		"pascos_stairs": {
+			"best_seconds": 99.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 143.55,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+ 303.70 END errors=0
+ 303.75 STATE flying pos=(-568,445,2235) v=30.5 hull=100.00 flags=[] | barnaby (-855,453,2502) v=53 hull=46.77 []

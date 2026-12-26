@@ -28,6 +28,7 @@ var session: Node
 var state_every := 30
 var held := {}
 var drawing := false
+var free_drawing := false
 
 func _init() -> void:
 	OS.add_logger(watch)
@@ -44,6 +45,7 @@ func _ready() -> void:
 	for s: Dictionary in Events.get_script().get_script_signal_list():
 		var n: String = s["name"]
 		Events.connect(n, func(...v: Array) -> void: note("EVENT %s %s" % [n, " ".join(v.map(plain))]))
+	Events.gate_passed.connect(func(k: Node3D, _i: Variant) -> void: if k == P: gates += 1)
 	var g := GDScript.new()
 	g.source_code = FileAccess.get_file_as_string(path)
 	if g.reload() != OK:
@@ -76,6 +78,10 @@ func note(s: String) -> void:
 func _physics_process(_d: float) -> void:
 	if f == null: return
 	ticks += 1
+	# The loading cover waits for real pictures.
+	if Game.preparing != RenderingServer.render_loop_enabled and not free_drawing:
+		RenderingServer.render_loop_enabled = Game.preparing
+		note("LOADING COVER %s, wall %.1f s" % ["up" if Game.preparing else "gone", Time.get_ticks_msec() / 1000.0])
 	while told_errors < watch.errors.size():
 		note(watch.errors[told_errors]); told_errors += 1
 	if ticks % 3 == 0: read_screen()
@@ -176,6 +182,8 @@ func axis(a: int, v: float) -> void:
 var air_text := ""
 var talk_text := ""
 var stamp := 0
+var gates := 0
+var more := {}
 func more_words() -> void:
 	var ui: Node = get_tree().root.find_child("Ui", true, false)
 	for n: Node in get_tree().root.find_children("*", "Control", true, false):
@@ -184,6 +192,14 @@ func more_words() -> void:
 			var s := "%s: %s" % [l.get("who", ""), l.get("text", "")]
 			if s != talk_text:
 				talk_text = s; note("TALK " + s.replace("\n", " / "))
+		if n is UiLesson or n is UiAirSign:
+			var c := ""
+			if n is UiLesson and n.is_visible_in_tree() and not n.now.is_empty():
+				c = "LESSON %s | %s" % [Words.text(n.now["goal"]), "Done" if n.is_done() else Words.text(n.now["hint"])]
+			elif n is UiAirSign and n.is_visible_in_tree(): c = "SIGN " + n.what
+			var called := "lesson" if n is UiLesson else "sign"
+			if c != more.get(called, ""):
+				more[called] = c; note(c if c else called.to_upper() + " (gone)")
 		if n is UiAirLine:
 			var a := ""
 			if n.visible and not n._now.is_empty(): a = "%s: %s" % [n._now["who"], n._now["text"]]
@@ -199,7 +215,7 @@ var clumsy := 0.0      # 0 good .. 1 bad
 var rng := RandomNumberGenerator.new()
 var _want := Vector2.ZERO
 var _next_look := 0
-func flying() -> bool: return Game.phase == &"flying" and P != null
+func flying() -> bool: return Game.phase == &"flying" and P != null and not Game.preparing
 ## Steer towards a yaw (degrees, 0 = towards Doorstep, 90 = right) and a pitch. Hands look again only every `react` ticks.
 func steer_to(yaw_deg: float, pitch_deg: float, react: int = 10) -> void:
 	if not flying(): return
@@ -222,9 +238,16 @@ func hands() -> void:
 			var dy := clampf(-(_want.y - rad_to_deg(aim)) / 0.13, -35, 35)
 			if absf(dx) + absf(dy) > 1: mouse(roundf(dx), roundf(dy))
 		"keys":
-			key(KEY_LEFT, _want.x < -0.25); key(KEY_RIGHT, _want.x > 0.25)
+			if OS.get_environment("QA_FINE") == "2":   # short taps, as a practised hand does
+				var up: float = clampf((_want.y - rad_to_deg(m.pitch)) / 12.0, -1, 1)
+				key(KEY_LEFT, _want.x < pilot._keys.x - 0.12); key(KEY_RIGHT, _want.x > pilot._keys.x + 0.12)
+				key(KEY_UP, up > pilot._keys.y + 0.12); key(KEY_DOWN, up < pilot._keys.y - 0.12)
+				return
+			var fine := 0.06 if OS.get_environment("QA_FINE") else 0.25
+			key(KEY_LEFT, _want.x < -fine); key(KEY_RIGHT, _want.x > fine)
 			var pe: float = _want.y - rad_to_deg(m.pitch)
-			key(KEY_UP, pe > 5); key(KEY_DOWN, pe < -5)
+			var few := 1.5 if OS.get_environment("QA_FINE") else 5.0
+			key(KEY_UP, pe > few); key(KEY_DOWN, pe < -few)
 		"pad":
 			var pe2: float = _want.y - rad_to_deg(m.pitch)
 			axis(0, _want.x); axis(1, clampf(-pe2 / 15.0, -1, 1))
@@ -437,17 +460,53 @@ func watch_words(seconds_each: float = 0.1) -> void:
 			if k != P and k.position.distance_to(P.position) < 700 and k.has_node("Look"):
 				var b := screen_box(k.get_node("Look").tip_points() + [k.global_position])
 				if b != Rect2(): things["rival"] = b.grow(3)
-		for part: String in disp.parts:
+		var parts: Dictionary = disp.parts.duplicate()
+		for part: String in parts:
 			var alpha := 1.0
 			if part == "goal": alpha = disp.prompt.modulate.a
 			if part == "talk": alpha = disp.air_line.modulate.a
 			for what: String in things:
-				if disp.parts[part].intersects(things[what]):
+				if parts[part].intersects(things[what]):
 					var name := "%s_over_%s" % [part.get_slice(" ", 0), what] + ("_thin" if alpha < 0.9 else "")
 					cover[name] = cover.get(name, 0.0) + seconds_each
 					if cover[name] < seconds_each * 1.5 or (what != "wing" and is_equal_approx(cover[name], 1.0)):
-						note("COVER %s: %s over %s, alpha %.2f" % [name, disp.parts[part], things[what], alpha])
+						note("COVER %s: %s over %s, alpha %.2f" % [name, parts[part], things[what], alpha])
 						await snap("cover_" + name)
 func words_result() -> void:
 	cover_on = false
 	note("COVER RESULT %s" % JSON.stringify(cover))
+
+# ---- the lesson of flight 1, done as its card says. The player looks at the card, then moves.
+func lesson_move() -> String:
+	var r: Variant = Game.world.runner.get(&"lesson") if flying() and is_instance_valid(Game.world.runner) else null
+	return r["move"] if r is Dictionary and not r.is_empty() and float(r["share"]) < 1.0 else ("done" if r is Dictionary and not r.is_empty() else "")
+func learn(at: Vector3, limit: float = 150, pictures: bool = true) -> bool:
+	await until(func() -> bool: return lesson_move() != "", 3)
+	var end := ticks + int(limit * 60)
+	var last := ""
+	var since := 0
+	var shots := {}
+	while ticks < end and flying():
+		var m := lesson_move()
+		if m == "": return true
+		if m != last:
+			note("DOING %s" % m); last = m; since = ticks
+		var here := rad_to_deg(-P.model.yaw)
+		if ticks - since < 60 and m != "circle": steer_to(aim_at(at).x, 0)
+		elif m == "dive": steer_to(aim_at(at).x, -30)
+		elif m == "climb": steer_to(aim_at(at).x, 30)
+		elif m == "circle":
+			var v: Vector3 = P.position - at; v.y = 0
+			if v.length() > 120: steer_to(aim_at(at).x, 3)
+			else:
+				var dir: Vector3 = Vector3(-v.z, 0, v.x).normalized() - v.normalized() * clampf((v.length() - 34) / 25.0, -1, 1)
+				steer_to(rad_to_deg(atan2(dir.x, -dir.z)), 2, 4)
+		if pictures and ticks - since == 90 and not shots.has(m): shots[m] = 1; await snap("lesson_%s_a" % m)
+		elif pictures and ticks - since == 330 and not shots.has(m + "b"): shots[m + "b"] = 1; await snap("lesson_%s_b" % m)
+		await get_tree().physics_frame
+	return false
+## One press of whatever says "yes" on this device, on the button with these words.
+func choose(words: String) -> void:
+	if style == "mouse": await click_on(words)
+	elif style == "pad": await pad_tap(JOY_BUTTON_A)
+	else: await tap(KEY_ENTER)

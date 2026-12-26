@@ -1,0 +1,2157 @@
+   0.02 LOADING COVER gone, wall 3.2 s
+   0.02 BUILD kite-6b823e88cc20 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Choose a flight   <@Button@25>
+   0.05 TEXT+ Settings   <@Button@26>
+   0.05 TEXT+ Leave the game   <@Button@27>
+   0.05 TEXT+ Choose   <@Label@29>
+   0.60 EVENT phase_changed title harbour
+   0.65 TEXT+ Harbour   <@Control@90>
+   0.65 TEXT+ Next   <@Label@92>
+   0.65 TEXT+ Pasco's Stairs   <@Control@93>
+   0.65 TEXT+ Carry the honey boxes up to the top hives.   <@Label@94>
+   0.65 TEXT+ The lane book   <@Button@97>
+   0.65 TEXT+ Title screen   <@Button@101>
+   0.65 TEXT- Leave the game
+   0.65 TEXT- Choose
+   1.35 TEXT+ Skip the talk   <@Button@105>
+   1.35 TEXT+ Back   <@Button@106>
+   1.35 TEXT- Harbour
+   1.35 TEXT- Pasco's Stairs
+   1.35 TEXT- Carry the honey boxes up to the top hives.
+   1.35 TEXT- Fly on
+   1.35 TEXT- The lane book
+   1.35 TEXT- Choose a flight
+   1.35 TEXT- Practise flying
+   1.35 TEXT- Settings
+   1.35 TEXT- Title screen
+   1.40 TALK pasco: The hoist's still cold, love. Before you save us all, would you run these boxes up to the top hives?
+   2.18 LOADING COVER up, wall 4.5 s
+   2.20 TEXT+ Pasco's Stairs   <@Control@93>
+   2.20 TEXT+ Harbour   <@Control@90>
+   2.20 TEXT+ Carry the honey boxes up to the top hives.   <@Label@94>
+   2.20 TEXT+ Fly on   <@Button@95>
+   2.20 TEXT+ The lane book   <@Button@97>
+   2.20 TEXT+ Choose a flight   <@Button@98>
+   2.20 TEXT+ Practise flying   <@Button@99>
+   2.20 TEXT+ Settings   <@Button@100>
+   2.20 TEXT+ Title screen   <@Button@101>
+   2.20 TEXT- Skip the talk
+   2.20 TEXT- Back
+   2.20 EVENT kite_added player
+   2.20 EVENT phase_changed harbour flying
+   2.20 EVENT flight_started pascos_stairs 1
+   2.25 TEXT- Harbour
+   2.25 TEXT- Next
+   2.25 TEXT- Carry the honey boxes up to the top hives.
+   2.25 TEXT- Fly on
+   2.25 TEXT- The lane book
+   2.25 TEXT- Choose a flight
+   2.25 TEXT- Practise flying
+   2.25 TEXT- Settings
+   2.25 TEXT- Title screen
+   2.50 STATE flying pos=(0,158,-45) v=27.0 hull=100.00 flags=[]
+   2.73 flying true
+   2.73 EVENT goal_changed a1_f2_goal
+   2.75 LOADING COVER gone, wall 74.5 s
+   2.75 TEXT+ Reach the top hives   <@Control@14>
+   2.75 TEXT- Pasco's Stairs
+   3.00 STATE flying pos=(-0,159,-52) v=26.8 hull=100.00 flags=[]
+   3.50 STATE flying pos=(-5,160,-64) v=25.9 hull=100.00 flags=[]
+   4.00 STATE flying pos=(-11,160,-76) v=26.2 hull=100.00 flags=[]
+   4.23 EVENT line_spoken pasco a1_f2_100
+   4.30 AIR pasco: First one's easy. Look for seeds.
+   4.50 STATE flying pos=(-16,160,-88) v=26.4 hull=100.00 flags=[]
+   5.00 STATE flying pos=(-21,160,-100) v=26.8 hull=100.00 flags=[]
+   5.50 STATE flying pos=(-25,160,-113) v=27.1 hull=100.00 flags=[]
+   6.00 STATE flying pos=(-28,160,-126) v=27.3 hull=100.00 flags=[]
+   6.50 STATE flying pos=(-30,160,-140) v=27.7 hull=100.00 flags=[]
+   7.00 STATE flying pos=(-31,160,-154) v=27.9 hull=100.00 flags=[]
+   7.50 STATE flying pos=(-31,160,-168) v=28.2 hull=100.00 flags=[]
+   7.60 AIR (gone)
+   7.73 AT (-31,160,-174) height 160, piece first turned <null>, way (inf,inf,inf), goal shown 'true'
+   8.00 STATE flying pos=(-29,160,-182) v=28.4 hull=100.00 flags=[]
+   8.50 STATE flying pos=(-27,160,-196) v=28.6 hull=100.00 flags=[]
+   8.80 TEXT- Reach the top hives
+   9.00 STATE flying pos=(-21,160,-209) v=28.6 hull=100.00 flags=[]
+   9.23 EVENT goal_changed a1_f2_hint
+   9.25 TEXT+ Warm air lifts you. Stay inside it.   <@Control@14>
+   9.50 STATE flying pos=(-14,160,-221) v=28.9 hull=100.00 flags=[]
+  10.00 STATE flying pos=(-6,160,-233) v=28.6 hull=100.00 flags=[]
+  10.50 STATE flying pos=(5,161,-242) v=28.9 hull=100.00 flags=[]
+  10.80 SIGN rise
+  11.00 STATE flying pos=(16,163,-252) v=29.2 hull=100.00 flags=[]
+  11.50 STATE flying pos=(27,167,-261) v=29.1 hull=100.00 flags=[]
+  12.00 STATE flying pos=(40,171,-268) v=29.4 hull=100.00 flags=[]
+  12.12 EVENT gate_passed player 0
+  12.12 EVENT line_spoken pasco a1_f2_130
+  12.20 AIR pasco: Whose washing is blowing upwards?
+  12.50 STATE flying pos=(54,175,-272) v=28.6 hull=100.00 flags=[]
+  12.73 AT (61,177,-271) height 177, piece washing turned <null>, way (inf,inf,inf), goal shown 'true'
+  13.00 STATE flying pos=(68,178,-270) v=28.8 hull=100.00 flags=[]
+  13.50 STATE flying pos=(81,180,-264) v=27.8 hull=100.00 flags=[]
+  14.00 STATE flying pos=(92,182,-255) v=28.0 hull=100.00 flags=[]
+  14.50 STATE flying pos=(98,183,-243) v=26.9 hull=100.00 flags=[]
+  15.00 SIGN (gone)
+  15.00 STATE flying pos=(101,183,-230) v=27.1 hull=100.00 flags=[]
+  15.30 TEXT- Warm air lifts you. Stay inside it.
+  15.50 AIR (gone)
+  15.50 STATE flying pos=(99,184,-217) v=26.0 hull=100.00 flags=[]
+  16.00 STATE flying pos=(93,184,-206) v=26.3 hull=100.00 flags=[]
+  16.50 STATE flying pos=(83,185,-197) v=25.3 hull=100.00 flags=[]
+  17.00 STATE flying pos=(72,185,-191) v=25.6 hull=100.00 flags=[]
+  17.50 STATE flying pos=(60,185,-189) v=24.6 hull=100.00 flags=[]
+  17.73 AT (54,185,-190) height 185, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  18.00 STATE flying pos=(47,185,-192) v=24.9 hull=100.00 flags=[]
+  18.50 STATE flying pos=(37,185,-197) v=23.9 hull=100.00 flags=[]
+  19.00 STATE flying pos=(28,185,-205) v=24.3 hull=100.00 flags=[]
+  19.50 STATE flying pos=(22,186,-216) v=23.3 hull=100.00 flags=[]
+  20.00 STATE flying pos=(19,186,-227) v=23.7 hull=100.00 flags=[]
+  20.50 STATE flying pos=(21,186,-239) v=23.0 hull=100.00 flags=[]
+  21.00 STATE flying pos=(24,186,-249) v=23.0 hull=100.00 flags=[]
+  21.50 STATE flying pos=(31,186,-258) v=22.5 hull=100.00 flags=[]
+  22.00 STATE flying pos=(40,186,-265) v=22.6 hull=100.00 flags=[]
+  22.40 NOW nose up in a wide ring round the hives
+  22.50 STATE flying pos=(51,186,-269) v=22.0 hull=100.00 flags=[]
+  22.73 AT (56,186,-270) height 186, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  23.00 STATE flying pos=(61,186,-273) v=21.6 hull=100.00 flags=[]
+  23.50 STATE flying pos=(68,185,-280) v=20.7 hull=100.00 flags=[]
+  24.00 STATE flying pos=(72,185,-290) v=19.9 hull=100.00 flags=[]
+  24.50 STATE flying pos=(71,184,-299) v=18.9 hull=100.00 flags=[]
+  25.00 STATE flying pos=(67,183,-307) v=18.0 hull=100.00 flags=[]
+  25.50 STATE flying pos=(61,183,-313) v=17.1 hull=100.00 flags=[]
+  26.00 STATE flying pos=(54,182,-317) v=16.2 hull=100.00 flags=[]
+  26.50 STATE flying pos=(46,182,-317) v=16.0 hull=100.00 flags=[]
+  27.00 STATE flying pos=(37,182,-317) v=17.1 hull=100.00 flags=[]
+  27.50 STATE flying pos=(29,181,-317) v=18.2 hull=100.00 flags=[]
+  27.73 AT (24,181,-317) height 181, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  28.00 STATE flying pos=(19,181,-317) v=19.2 hull=100.00 flags=[]
+  28.50 STATE flying pos=(9,180,-317) v=20.2 hull=100.00 flags=[]
+  29.00 STATE flying pos=(-1,180,-317) v=21.2 hull=100.00 flags=[]
+  29.50 STATE flying pos=(-12,179,-317) v=22.1 hull=100.00 flags=[]
+  30.00 STATE flying pos=(-23,179,-317) v=22.8 hull=100.00 flags=[]
+  30.50 STATE flying pos=(-34,180,-317) v=22.5 hull=100.00 flags=[]
+  31.00 STATE flying pos=(-45,182,-317) v=22.0 hull=100.00 flags=[]
+  31.50 STATE flying pos=(-56,185,-317) v=21.5 hull=100.00 flags=[]
+  32.00 STATE flying pos=(-66,185,-317) v=21.0 hull=100.00 flags=[]
+  32.50 STATE flying pos=(-77,183,-317) v=22.4 hull=100.00 flags=[]
+  32.73 AT (-82,183,-317) height 183, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  33.00 STATE flying pos=(-88,183,-317) v=23.2 hull=100.00 flags=[]
+  33.50 STATE flying pos=(-100,184,-317) v=22.7 hull=100.00 flags=[]
+  33.93 EVENT line_spoken tam a1_f2_140
+  34.00 AIR tam: Those are your drawers, Pasco.
+  34.00 STATE flying pos=(-110,187,-317) v=22.2 hull=100.00 flags=[]
+  34.30 SIGN rise
+  34.50 STATE flying pos=(-121,191,-317) v=21.6 hull=100.00 flags=[]
+  35.00 STATE flying pos=(-132,195,-317) v=21.0 hull=100.00 flags=[]
+  35.50 STATE flying pos=(-142,196,-317) v=21.9 hull=100.00 flags=[]
+  36.00 STATE flying pos=(-153,197,-317) v=23.1 hull=100.00 flags=[]
+  36.50 STATE flying pos=(-165,200,-317) v=22.9 hull=100.00 flags=[]
+  36.95 EVENT line_spoken pasco a1_f2_160
+  37.00 STATE flying pos=(-176,206,-317) v=22.3 hull=100.00 flags=[]
+  37.10 AIR (gone)
+  37.40 AIR pasco: Tam? About these stairs.
+  37.50 STATE flying pos=(-187,211,-317) v=21.8 hull=100.00 flags=[]
+  37.73 AT (-191,213,-317) height 213, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  38.00 STATE flying pos=(-197,215,-317) v=21.2 hull=100.00 flags=[]
+  38.50 STATE flying pos=(-208,217,-317) v=21.4 hull=100.00 flags=[]
+  38.90 SIGN (gone)
+  39.00 STATE flying pos=(-219,216,-317) v=22.8 hull=100.00 flags=[]
+  39.50 STATE flying pos=(-230,215,-317) v=23.1 hull=100.00 flags=[]
+  40.00 STATE flying pos=(-241,217,-317) v=22.5 hull=100.00 flags=[]
+  40.10 AIR (gone)
+  40.25 EVENT line_spoken pasco a1_f2_110
+  40.25 EVENT line_spoken tam a1_f2_170
+  40.30 AIR pasco: Small circles, love. Don't fall out.
+  40.50 STATE flying pos=(-252,220,-317) v=22.0 hull=100.00 flags=[]
+  41.00 STATE flying pos=(-263,223,-317) v=21.4 hull=100.00 flags=[]
+  41.50 STATE flying pos=(-273,223,-317) v=21.0 hull=100.00 flags=[]
+  42.00 STATE flying pos=(-284,221,-317) v=22.4 hull=100.00 flags=[]
+  42.50 STATE flying pos=(-295,220,-317) v=23.2 hull=100.00 flags=[]
+  42.73 AT (-301,221,-317) height 221, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  43.00 STATE flying pos=(-307,222,-316) v=22.7 hull=100.00 flags=[]
+  43.50 STATE flying pos=(-317,224,-315) v=22.1 hull=100.00 flags=[]
+  43.80 AIR (gone)
+  44.00 STATE flying pos=(-328,227,-314) v=21.6 hull=100.00 flags=[]
+  44.10 AIR tam: What about them?
+  44.50 STATE flying pos=(-338,228,-313) v=21.0 hull=100.00 flags=[]
+  45.00 STATE flying pos=(-349,227,-312) v=21.9 hull=100.00 flags=[]
+  45.50 STATE flying pos=(-360,225,-311) v=22.9 hull=100.00 flags=[]
+  46.00 STATE flying pos=(-371,226,-308) v=22.6 hull=100.00 flags=[]
+  46.30 AIR (gone)
+  46.43 EVENT line_spoken pasco a1_f2_150
+  46.50 AIR pasco: Aren't they doing well.
+  46.50 STATE flying pos=(-381,228,-304) v=22.1 hull=100.00 flags=[]
+  47.00 STATE flying pos=(-391,231,-301) v=21.6 hull=100.00 flags=[]
+  47.50 STATE flying pos=(-401,232,-299) v=20.3 hull=100.00 flags=[]
+  47.73 AT (-406,232,-299) height 232, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+  48.00 STATE flying pos=(-411,231,-300) v=19.6 hull=100.00 flags=[]
+  48.50 STATE flying pos=(-419,230,-305) v=18.9 hull=100.00 flags=[]
+  49.00 STATE flying pos=(-425,229,-312) v=18.1 hull=100.00 flags=[]
+  49.20 AIR (gone)
+  49.33 EVENT line_spoken tam any_astray_1
+  49.40 AIR tam: Wrong way. Turn round.
+  49.43 EVENT line_spoken pasco a1_f2_180
+  49.50 STATE flying pos=(-427,229,-320) v=17.1 hull=100.00 flags=[]
+  50.00 STATE flying pos=(-427,228,-329) v=16.3 hull=100.00 flags=[]
+  50.50 STATE flying pos=(-424,228,-336) v=15.4 hull=100.00 flags=[]
+  51.00 STATE flying pos=(-419,227,-342) v=14.9 hull=100.00 flags=[]
+  51.50 STATE flying pos=(-413,226,-346) v=14.8 hull=100.00 flags=[]
+  51.80 SIGN turn
+  52.00 AIR (gone)
+  52.00 STATE flying pos=(-406,224,-348) v=14.8 hull=100.00 flags=[]
+  52.20 AIR pasco: They're very well made.
+  52.50 STATE flying pos=(-399,222,-348) v=14.8 hull=100.00 flags=[]
+  52.73 AT (-395,222,-347) height 222, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  53.00 STATE flying pos=(-392,221,-346) v=14.8 hull=100.00 flags=[]
+  53.50 STATE flying pos=(-386,219,-342) v=14.8 hull=100.00 flags=[]
+  54.00 STATE flying pos=(-381,218,-337) v=14.8 hull=100.00 flags=[]
+  54.50 STATE flying pos=(-378,216,-331) v=14.8 hull=100.00 flags=[]
+  54.90 AIR (gone)
+  55.00 STATE flying pos=(-377,215,-323) v=14.8 hull=100.00 flags=[]
+  55.50 STATE flying pos=(-377,213,-316) v=14.8 hull=100.00 flags=[]
+  56.00 STATE flying pos=(-380,212,-310) v=14.8 hull=100.00 flags=[]
+  56.30 SIGN (gone)
+  56.50 STATE flying pos=(-385,210,-304) v=14.8 hull=100.00 flags=[]
+  57.00 STATE flying pos=(-391,208,-300) v=14.8 hull=100.00 flags=[]
+  57.50 STATE flying pos=(-398,207,-298) v=14.8 hull=100.00 flags=[]
+  57.73 AT (-401,206,-297) height 206, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  58.00 STATE flying pos=(-405,205,-298) v=14.8 hull=100.00 flags=[]
+  58.50 STATE flying pos=(-412,204,-299) v=14.8 hull=100.00 flags=[]
+  59.00 STATE flying pos=(-418,202,-303) v=14.8 hull=100.00 flags=[]
+  59.50 STATE flying pos=(-423,201,-308) v=14.8 hull=100.00 flags=[]
+  60.00 STATE flying pos=(-426,199,-315) v=14.8 hull=100.00 flags=[]
+  60.50 STATE flying pos=(-427,198,-322) v=14.8 hull=100.00 flags=[]
+  61.00 STATE flying pos=(-427,196,-329) v=14.8 hull=100.00 flags=[]
+  61.50 STATE flying pos=(-424,194,-336) v=14.8 hull=100.00 flags=[]
+  62.00 STATE flying pos=(-419,193,-341) v=14.8 hull=100.00 flags=[]
+  62.40 GO ended early: flying to (-400,320,-300)
+  62.50 STATE flying pos=(-413,191,-345) v=14.8 hull=100.00 flags=[]
+  62.73 AT (-410,191,-347) height 191, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  63.00 STATE flying pos=(-407,190,-348) v=14.8 hull=100.00 flags=[]
+  63.50 STATE flying pos=(-399,188,-348) v=14.8 hull=100.00 flags=[]
+  64.00 STATE flying pos=(-392,187,-346) v=14.8 hull=100.00 flags=[]
+  64.50 STATE flying pos=(-386,185,-343) v=14.8 hull=100.00 flags=[]
+  65.00 STATE flying pos=(-381,183,-338) v=14.8 hull=100.00 flags=[]
+  65.50 STATE flying pos=(-378,182,-331) v=14.8 hull=100.00 flags=[]
+  66.00 STATE flying pos=(-377,180,-324) v=14.8 hull=100.00 flags=[]
+  66.50 STATE flying pos=(-377,179,-317) v=16.0 hull=100.00 flags=[]
+  67.00 STATE flying pos=(-377,177,-309) v=17.5 hull=100.00 flags=[]
+  67.50 STATE flying pos=(-378,176,-299) v=18.8 hull=100.00 flags=[]
+  67.73 AT (-378,176,-295) height 176, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  68.00 STATE flying pos=(-379,176,-290) v=19.9 hull=100.00 flags=[]
+  68.50 STATE flying pos=(-380,175,-280) v=20.9 hull=100.00 flags=[]
+  69.00 STATE flying pos=(-380,175,-269) v=21.9 hull=100.00 flags=[]
+  69.50 STATE flying pos=(-381,174,-258) v=22.7 hull=100.00 flags=[]
+  70.00 STATE flying pos=(-382,175,-247) v=22.8 hull=100.00 flags=[]
+  70.50 STATE flying pos=(-383,177,-236) v=22.3 hull=100.00 flags=[]
+  71.00 STATE flying pos=(-384,179,-225) v=21.8 hull=100.00 flags=[]
+  71.50 STATE flying pos=(-385,181,-214) v=21.3 hull=100.00 flags=[]
+  72.00 STATE flying pos=(-385,180,-204) v=21.7 hull=100.00 flags=[]
+  72.50 STATE flying pos=(-386,179,-193) v=23.0 hull=100.00 flags=[]
+  72.73 AT (-387,178,-187) height 178, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+  73.00 STATE flying pos=(-387,178,-181) v=23.3 hull=100.00 flags=[]
+  73.50 STATE flying pos=(-388,181,-170) v=22.7 hull=100.00 flags=[]
+  74.00 STATE flying pos=(-389,184,-159) v=22.0 hull=100.00 flags=[]
+  74.50 STATE flying pos=(-390,186,-149) v=21.5 hull=100.00 flags=[]
+  75.00 STATE flying pos=(-391,186,-138) v=21.0 hull=100.00 flags=[]
+  75.50 STATE flying pos=(-391,184,-127) v=22.4 hull=100.00 flags=[]
+  76.00 STATE flying pos=(-392,183,-116) v=23.3 hull=100.00 flags=[]
+  76.50 SIGN rise
+  76.50 STATE flying pos=(-393,186,-105) v=22.8 hull=100.00 flags=[]
+  77.00 STATE flying pos=(-394,193,-94) v=22.2 hull=100.00 flags=[]
+  77.50 STATE flying pos=(-395,200,-83) v=21.7 hull=100.00 flags=[]
+  77.73 AT (-395,203,-78) height 203, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  78.00 STATE flying pos=(-396,205,-73) v=21.0 hull=100.00 flags=[]
+  78.50 STATE flying pos=(-396,207,-62) v=21.9 hull=100.00 flags=[]
+  79.00 STATE flying pos=(-397,210,-51) v=23.1 hull=100.00 flags=[]
+  79.50 STATE flying pos=(-398,214,-40) v=23.0 hull=100.00 flags=[]
+  80.00 STATE flying pos=(-399,221,-28) v=22.4 hull=100.00 flags=[]
+  80.50 STATE flying pos=(-400,225,-18) v=21.8 hull=100.00 flags=[]
+  80.60 SIGN (gone)
+  81.00 STATE flying pos=(-401,227,-7) v=21.3 hull=100.00 flags=[]
+  81.50 STATE flying pos=(-401,226,3) v=21.4 hull=100.00 flags=[]
+  82.00 STATE flying pos=(-402,224,14) v=22.8 hull=100.00 flags=[]
+  82.50 STATE flying pos=(-403,224,26) v=23.2 hull=100.00 flags=[]
+  82.73 AT (-403,225,31) height 225, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  83.00 STATE flying pos=(-404,226,37) v=22.6 hull=100.00 flags=[]
+  83.50 STATE flying pos=(-405,229,48) v=22.0 hull=100.00 flags=[]
+  84.00 STATE flying pos=(-406,231,58) v=21.5 hull=100.00 flags=[]
+  84.50 STATE flying pos=(-406,232,69) v=21.0 hull=100.00 flags=[]
+  85.00 STATE flying pos=(-407,230,79) v=22.4 hull=100.00 flags=[]
+  85.50 STATE flying pos=(-408,229,91) v=23.3 hull=100.00 flags=[]
+  86.00 STATE flying pos=(-409,230,102) v=22.8 hull=100.00 flags=[]
+  86.50 STATE flying pos=(-409,233,113) v=22.2 hull=100.00 flags=[]
+  87.00 STATE flying pos=(-409,236,124) v=21.6 hull=100.00 flags=[]
+  87.50 STATE flying pos=(-409,237,134) v=21.0 hull=100.00 flags=[]
+  87.73 AT (-409,236,139) height 236, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+  88.00 STATE flying pos=(-408,235,145) v=21.9 hull=100.00 flags=[]
+  88.50 STATE flying pos=(-408,234,156) v=23.0 hull=100.00 flags=[]
+  88.52 EVENT line_spoken tam any_astray_2
+  88.60 AIR tam: It's behind me. Turn round, Tam.
+  89.00 STATE flying pos=(-407,235,167) v=22.9 hull=100.00 flags=[]
+  89.50 STATE flying pos=(-406,237,178) v=22.3 hull=100.00 flags=[]
+  90.00 STATE flying pos=(-404,240,189) v=21.4 hull=100.00 flags=[]
+  90.50 STATE flying pos=(-401,242,199) v=20.9 hull=100.00 flags=[]
+  91.00 STATE flying pos=(-397,241,208) v=20.3 hull=100.00 flags=[]
+  91.50 STATE flying pos=(-389,240,214) v=19.7 hull=100.00 flags=[]
+  91.80 AIR (gone)
+  92.00 STATE flying pos=(-380,239,217) v=18.8 hull=100.00 flags=[]
+  92.50 STATE flying pos=(-371,238,217) v=17.9 hull=100.00 flags=[]
+  92.73 AT (-367,238,215) height 238, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+  93.00 STATE flying pos=(-363,238,213) v=17.0 hull=100.00 flags=[]
+  93.50 STATE flying pos=(-358,237,207) v=16.1 hull=100.00 flags=[]
+  94.00 STATE flying pos=(-354,237,200) v=15.3 hull=100.00 flags=[]
+  94.50 STATE flying pos=(-353,236,193) v=14.9 hull=100.00 flags=[]
+  95.00 STATE flying pos=(-354,234,186) v=14.8 hull=100.00 flags=[]
+  95.30 SIGN turn
+  95.50 STATE flying pos=(-356,233,179) v=14.8 hull=100.00 flags=[]
+  96.00 STATE flying pos=(-361,231,174) v=14.8 hull=100.00 flags=[]
+  96.50 STATE flying pos=(-367,230,170) v=14.8 hull=100.00 flags=[]
+  97.00 STATE flying pos=(-374,228,167) v=14.8 hull=100.00 flags=[]
+  97.50 STATE flying pos=(-381,227,167) v=14.8 hull=100.00 flags=[]
+  97.73 AT (-384,226,168) height 226, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+  98.00 STATE flying pos=(-388,225,169) v=14.8 hull=100.00 flags=[]
+  98.50 STATE flying pos=(-394,224,173) v=14.8 hull=100.00 flags=[]
+  99.00 STATE flying pos=(-399,222,178) v=14.8 hull=100.00 flags=[]
+  99.50 STATE flying pos=(-402,220,184) v=14.8 hull=100.00 flags=[]
+  99.80 SIGN (gone)
+ 100.00 STATE flying pos=(-404,219,191) v=14.8 hull=100.00 flags=[]
+ 100.50 STATE flying pos=(-403,217,199) v=14.8 hull=100.00 flags=[]
+ 101.00 STATE flying pos=(-400,216,205) v=14.8 hull=100.00 flags=[]
+ 101.50 STATE flying pos=(-396,214,211) v=14.8 hull=100.00 flags=[]
+ 102.00 STATE flying pos=(-390,213,215) v=14.8 hull=100.00 flags=[]
+ 102.40 GO ended early: flying to (-400,320,200)
+ 102.50 STATE flying pos=(-383,211,217) v=14.8 hull=100.00 flags=[]
+ 102.73 AT (-380,210,218) height 210, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 103.00 STATE flying pos=(-376,209,218) v=15.4 hull=100.00 flags=[]
+ 103.50 STATE flying pos=(-368,208,218) v=17.0 hull=100.00 flags=[]
+ 104.00 STATE flying pos=(-359,207,217) v=18.4 hull=100.00 flags=[]
+ 104.50 STATE flying pos=(-350,206,217) v=19.6 hull=100.00 flags=[]
+ 105.00 STATE flying pos=(-339,206,217) v=20.6 hull=100.00 flags=[]
+ 105.50 STATE flying pos=(-329,205,216) v=21.5 hull=100.00 flags=[]
+ 106.00 STATE flying pos=(-318,204,216) v=22.5 hull=100.00 flags=[]
+ 106.50 STATE flying pos=(-307,204,215) v=22.9 hull=100.00 flags=[]
+ 107.00 STATE flying pos=(-295,206,215) v=22.5 hull=100.00 flags=[]
+ 107.50 STATE flying pos=(-285,208,215) v=22.1 hull=100.00 flags=[]
+ 107.73 AT (-279,209,214) height 209, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 108.00 STATE flying pos=(-274,210,214) v=21.8 hull=100.00 flags=[]
+ 108.50 STATE flying pos=(-263,211,214) v=21.4 hull=100.00 flags=[]
+ 109.00 STATE flying pos=(-252,209,214) v=22.8 hull=100.00 flags=[]
+ 109.50 STATE flying pos=(-241,209,213) v=23.2 hull=100.00 flags=[]
+ 110.00 STATE flying pos=(-229,211,213) v=22.6 hull=100.00 flags=[]
+ 110.50 STATE flying pos=(-219,213,212) v=22.1 hull=100.00 flags=[]
+ 111.00 STATE flying pos=(-208,216,212) v=21.6 hull=100.00 flags=[]
+ 111.50 STATE flying pos=(-197,217,212) v=21.0 hull=100.00 flags=[]
+ 112.00 STATE flying pos=(-187,215,211) v=22.1 hull=100.00 flags=[]
+ 112.50 STATE flying pos=(-175,214,211) v=23.2 hull=100.00 flags=[]
+ 112.73 AT (-170,214,211) height 214, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 113.00 STATE flying pos=(-164,214,210) v=23.1 hull=100.00 flags=[]
+ 113.50 STATE flying pos=(-153,217,210) v=22.4 hull=100.00 flags=[]
+ 114.00 STATE flying pos=(-142,220,210) v=21.9 hull=100.00 flags=[]
+ 114.50 STATE flying pos=(-132,222,209) v=21.3 hull=100.00 flags=[]
+ 115.00 STATE flying pos=(-121,221,209) v=21.4 hull=100.00 flags=[]
+ 115.50 STATE flying pos=(-110,219,209) v=22.8 hull=100.00 flags=[]
+ 116.00 STATE flying pos=(-99,219,208) v=23.2 hull=100.00 flags=[]
+ 116.17 EVENT line_spoken tam any_lost_1
+ 116.20 AIR tam: Not lost. Thorough.
+ 116.50 STATE flying pos=(-87,221,208) v=22.6 hull=100.00 flags=[]
+ 117.00 STATE flying pos=(-77,224,207) v=22.0 hull=100.00 flags=[]
+ 117.50 STATE flying pos=(-66,226,207) v=21.5 hull=100.00 flags=[]
+ 117.73 AT (-61,227,207) height 227, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 118.00 STATE flying pos=(-55,227,207) v=21.0 hull=100.00 flags=[]
+ 118.50 STATE flying pos=(-45,225,206) v=22.4 hull=100.00 flags=[]
+ 118.60 AIR (gone)
+ 119.00 STATE flying pos=(-33,224,206) v=23.3 hull=100.00 flags=[]
+ 119.50 STATE flying pos=(-22,225,206) v=22.8 hull=100.00 flags=[]
+ 120.00 STATE flying pos=(-11,228,205) v=22.2 hull=100.00 flags=[]
+ 120.50 STATE flying pos=(-0,231,205) v=21.7 hull=100.00 flags=[]
+ 121.00 STATE flying pos=(10,232,204) v=21.0 hull=100.00 flags=[]
+ 121.50 STATE flying pos=(21,230,204) v=21.9 hull=100.00 flags=[]
+ 122.00 STATE flying pos=(32,229,204) v=23.1 hull=100.00 flags=[]
+ 122.50 STATE flying pos=(43,229,203) v=23.0 hull=100.00 flags=[]
+ 122.73 AT (49,230,203) height 230, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 123.00 STATE flying pos=(54,232,203) v=22.4 hull=100.00 flags=[]
+ 123.50 STATE flying pos=(65,235,203) v=21.8 hull=100.00 flags=[]
+ 124.00 STATE flying pos=(76,237,202) v=21.3 hull=100.00 flags=[]
+ 124.50 STATE flying pos=(86,236,202) v=21.4 hull=100.00 flags=[]
+ 125.00 STATE flying pos=(97,234,201) v=22.8 hull=100.00 flags=[]
+ 125.50 STATE flying pos=(108,234,199) v=22.6 hull=100.00 flags=[]
+ 126.00 STATE flying pos=(118,235,194) v=21.4 hull=100.00 flags=[]
+ 126.50 STATE flying pos=(124,236,186) v=19.7 hull=100.00 flags=[]
+ 127.00 STATE flying pos=(127,236,177) v=18.8 hull=100.00 flags=[]
+ 127.50 STATE flying pos=(126,235,168) v=18.2 hull=100.00 flags=[]
+ 127.73 AT (125,234,164) height 234, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 128.00 STATE flying pos=(123,234,160) v=17.4 hull=100.00 flags=[]
+ 128.50 STATE flying pos=(117,233,154) v=16.5 hull=100.00 flags=[]
+ 129.00 STATE flying pos=(110,233,150) v=15.7 hull=100.00 flags=[]
+ 129.50 STATE flying pos=(102,232,149) v=15.0 hull=100.00 flags=[]
+ 130.00 STATE flying pos=(95,231,150) v=14.8 hull=100.00 flags=[]
+ 130.50 SIGN turn
+ 130.50 STATE flying pos=(88,229,153) v=14.8 hull=100.00 flags=[]
+ 131.00 STATE flying pos=(83,228,158) v=14.8 hull=100.00 flags=[]
+ 131.50 STATE flying pos=(79,226,164) v=14.8 hull=100.00 flags=[]
+ 132.00 STATE flying pos=(77,225,171) v=14.8 hull=100.00 flags=[]
+ 132.50 STATE flying pos=(77,223,178) v=14.8 hull=100.00 flags=[]
+ 132.73 AT (77,222,181) height 222, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 133.00 STATE flying pos=(79,222,185) v=14.8 hull=100.00 flags=[]
+ 133.50 STATE flying pos=(83,220,191) v=14.8 hull=100.00 flags=[]
+ 134.00 STATE flying pos=(88,218,196) v=14.8 hull=100.00 flags=[]
+ 134.50 STATE flying pos=(95,217,199) v=14.9 hull=100.00 flags=[]
+ 134.92 EVENT line_spoken tam any_astray_2
+ 135.00 AIR tam: It's behind me. Turn round, Tam.
+ 135.00 SIGN (gone)
+ 135.00 STATE flying pos=(102,215,201) v=16.4 hull=100.00 flags=[]
+ 135.50 STATE flying pos=(110,214,201) v=16.1 hull=100.00 flags=[]
+ 136.00 STATE flying pos=(118,213,199) v=15.6 hull=100.00 flags=[]
+ 136.50 STATE flying pos=(124,212,195) v=15.0 hull=100.00 flags=[]
+ 137.00 STATE flying pos=(129,211,190) v=14.8 hull=100.00 flags=[]
+ 137.50 STATE flying pos=(132,210,183) v=14.8 hull=100.00 flags=[]
+ 137.73 AT (133,209,180) height 209, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 138.00 STATE flying pos=(133,208,176) v=14.8 hull=100.00 flags=[]
+ 138.20 AIR (gone)
+ 138.50 STATE flying pos=(132,207,169) v=14.8 hull=100.00 flags=[]
+ 139.00 STATE flying pos=(129,205,162) v=14.8 hull=100.00 flags=[]
+ 139.50 STATE flying pos=(124,203,157) v=14.8 hull=100.00 flags=[]
+ 140.00 STATE flying pos=(118,202,153) v=14.8 hull=100.00 flags=[]
+ 140.50 STATE flying pos=(111,200,151) v=14.8 hull=100.00 flags=[]
+ 141.00 STATE flying pos=(104,199,151) v=14.8 hull=100.00 flags=[]
+ 141.50 STATE flying pos=(97,197,153) v=14.8 hull=100.00 flags=[]
+ 142.00 STATE flying pos=(91,196,157) v=14.8 hull=100.00 flags=[]
+ 142.40 GO ended early: flying to (100,320,200)
+ 142.50 STATE flying pos=(86,194,162) v=14.8 hull=100.00 flags=[]
+ 142.73 AT (84,193,165) height 193, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 143.00 STATE flying pos=(82,193,168) v=16.0 hull=100.00 flags=[]
+ 143.50 STATE flying pos=(77,191,174) v=15.7 hull=100.00 flags=[]
+ 144.00 STATE flying pos=(70,190,177) v=15.2 hull=100.00 flags=[]
+ 144.50 STATE flying pos=(63,189,179) v=14.9 hull=100.00 flags=[]
+ 145.00 STATE flying pos=(55,188,178) v=14.8 hull=100.00 flags=[]
+ 145.50 STATE flying pos=(49,186,175) v=14.8 hull=100.00 flags=[]
+ 146.00 STATE flying pos=(43,185,171) v=14.8 hull=100.00 flags=[]
+ 146.50 STATE flying pos=(39,183,165) v=14.8 hull=100.00 flags=[]
+ 147.00 STATE flying pos=(37,182,158) v=14.8 hull=100.00 flags=[]
+ 147.50 STATE flying pos=(36,180,151) v=14.9 hull=100.00 flags=[]
+ 147.73 AT (37,179,147) height 179, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 148.00 STATE flying pos=(37,178,143) v=16.5 hull=100.00 flags=[]
+ 148.50 STATE flying pos=(38,177,135) v=18.0 hull=100.00 flags=[]
+ 149.00 STATE flying pos=(40,176,125) v=19.2 hull=100.00 flags=[]
+ 149.50 STATE flying pos=(41,176,116) v=20.3 hull=100.00 flags=[]
+ 150.00 STATE flying pos=(42,175,105) v=21.2 hull=100.00 flags=[]
+ 150.50 STATE flying pos=(44,174,95) v=22.2 hull=100.00 flags=[]
+ 151.00 STATE flying pos=(45,174,84) v=22.9 hull=100.00 flags=[]
+ 151.50 STATE flying pos=(47,175,72) v=22.6 hull=100.00 flags=[]
+ 152.00 STATE flying pos=(48,178,62) v=22.1 hull=100.00 flags=[]
+ 152.50 STATE flying pos=(50,180,51) v=21.5 hull=100.00 flags=[]
+ 152.73 AT (50,181,46) height 181, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 153.00 STATE flying pos=(51,181,41) v=21.0 hull=100.00 flags=[]
+ 153.50 STATE flying pos=(52,179,30) v=22.4 hull=100.00 flags=[]
+ 154.00 STATE flying pos=(54,178,19) v=23.3 hull=100.00 flags=[]
+ 154.50 STATE flying pos=(55,179,7) v=22.8 hull=100.00 flags=[]
+ 155.00 STATE flying pos=(57,182,-4) v=22.2 hull=100.00 flags=[]
+ 155.50 STATE flying pos=(58,185,-14) v=21.7 hull=100.00 flags=[]
+ 156.00 STATE flying pos=(60,186,-25) v=21.1 hull=100.00 flags=[]
+ 156.50 STATE flying pos=(61,185,-35) v=21.9 hull=100.00 flags=[]
+ 157.00 STATE flying pos=(63,183,-46) v=23.1 hull=100.00 flags=[]
+ 157.50 STATE flying pos=(64,184,-58) v=23.0 hull=100.00 flags=[]
+ 157.73 AT (65,185,-63) height 185, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 158.00 STATE flying pos=(66,186,-68) v=22.4 hull=100.00 flags=[]
+ 158.50 STATE flying pos=(67,189,-79) v=21.8 hull=100.00 flags=[]
+ 159.00 STATE flying pos=(68,191,-90) v=21.3 hull=100.00 flags=[]
+ 159.50 STATE flying pos=(70,190,-100) v=21.4 hull=100.00 flags=[]
+ 160.00 STATE flying pos=(71,188,-111) v=22.8 hull=100.00 flags=[]
+ 160.50 STATE flying pos=(73,188,-122) v=23.2 hull=100.00 flags=[]
+ 161.00 STATE flying pos=(74,190,-133) v=22.6 hull=100.00 flags=[]
+ 161.50 STATE flying pos=(76,193,-144) v=22.0 hull=100.00 flags=[]
+ 162.00 STATE flying pos=(77,195,-155) v=21.5 hull=100.00 flags=[]
+ 162.50 STATE flying pos=(79,196,-165) v=21.0 hull=100.00 flags=[]
+ 162.73 AT (79,195,-170) height 195, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 163.00 STATE flying pos=(80,194,-176) v=22.4 hull=100.00 flags=[]
+ 163.50 STATE flying pos=(81,193,-187) v=23.3 hull=100.00 flags=[]
+ 164.00 STATE flying pos=(83,194,-198) v=22.8 hull=100.00 flags=[]
+ 164.50 STATE flying pos=(84,197,-209) v=22.2 hull=100.00 flags=[]
+ 165.00 STATE flying pos=(86,200,-220) v=21.7 hull=100.00 flags=[]
+ 165.50 STATE flying pos=(87,201,-230) v=21.0 hull=100.00 flags=[]
+ 166.00 STATE flying pos=(89,199,-241) v=21.9 hull=100.00 flags=[]
+ 166.50 STATE flying pos=(90,198,-252) v=23.1 hull=100.00 flags=[]
+ 167.00 STATE flying pos=(92,198,-263) v=23.0 hull=100.00 flags=[]
+ 167.50 STATE flying pos=(93,201,-274) v=22.4 hull=100.00 flags=[]
+ 167.73 AT (94,202,-279) height 202, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 168.00 STATE flying pos=(95,204,-285) v=21.7 hull=100.00 flags=[]
+ 168.50 STATE flying pos=(98,206,-294) v=20.7 hull=100.00 flags=[]
+ 169.00 STATE flying pos=(102,205,-304) v=20.9 hull=100.00 flags=[]
+ 169.50 STATE flying pos=(103,203,-314) v=20.5 hull=100.00 flags=[]
+ 170.00 STATE flying pos=(100,202,-324) v=19.7 hull=100.00 flags=[]
+ 170.50 STATE flying pos=(93,202,-331) v=18.7 hull=100.00 flags=[]
+ 171.00 STATE flying pos=(85,201,-334) v=17.8 hull=100.00 flags=[]
+ 171.50 STATE flying pos=(76,201,-335) v=16.9 hull=100.00 flags=[]
+ 172.00 STATE flying pos=(68,200,-333) v=16.0 hull=100.00 flags=[]
+ 172.50 STATE flying pos=(62,200,-328) v=15.2 hull=100.00 flags=[]
+ 172.73 AT (60,199,-326) height 199, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 173.00 STATE flying pos=(57,199,-323) v=14.9 hull=100.00 flags=[]
+ 173.50 STATE flying pos=(54,197,-316) v=14.8 hull=100.00 flags=[]
+ 173.70 SIGN turn
+ 174.00 STATE flying pos=(54,196,-309) v=14.8 hull=100.00 flags=[]
+ 174.50 STATE flying pos=(55,194,-302) v=14.8 hull=100.00 flags=[]
+ 175.00 STATE flying pos=(58,193,-295) v=14.8 hull=100.00 flags=[]
+ 175.50 STATE flying pos=(63,191,-290) v=14.8 hull=100.00 flags=[]
+ 176.00 STATE flying pos=(69,189,-286) v=14.8 hull=100.00 flags=[]
+ 176.50 STATE flying pos=(76,188,-284) v=14.8 hull=100.00 flags=[]
+ 177.00 STATE flying pos=(83,186,-285) v=14.8 hull=100.00 flags=[]
+ 177.50 STATE flying pos=(90,185,-287) v=14.8 hull=100.00 flags=[]
+ 177.73 AT (93,184,-288) height 184, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 178.00 STATE flying pos=(96,183,-291) v=14.8 hull=100.00 flags=[]
+ 178.20 SIGN (gone)
+ 178.50 STATE flying pos=(101,182,-296) v=14.8 hull=100.00 flags=[]
+ 179.00 STATE flying pos=(103,180,-303) v=14.8 hull=100.00 flags=[]
+ 179.50 STATE flying pos=(104,178,-310) v=14.8 hull=100.00 flags=[]
+ 180.00 STATE flying pos=(103,177,-317) v=14.8 hull=100.00 flags=[]
+ 180.50 STATE flying pos=(100,175,-324) v=14.8 hull=100.00 flags=[]
+ 181.00 STATE flying pos=(95,174,-329) v=14.8 hull=100.00 flags=[]
+ 181.50 STATE flying pos=(89,172,-333) v=14.8 hull=100.00 flags=[]
+ 182.00 STATE flying pos=(82,171,-335) v=14.8 hull=100.00 flags=[]
+ 182.40 GO ended early: flying to (100,320,-300)
+ 182.50 STATE flying pos=(75,169,-335) v=14.9 hull=100.00 flags=[]
+ 182.73 AT (72,168,-334) height 168, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 183.00 STATE flying pos=(68,168,-333) v=16.5 hull=100.00 flags=[]
+ 183.50 STATE flying pos=(59,166,-332) v=18.0 hull=100.00 flags=[]
+ 184.00 STATE flying pos=(50,165,-330) v=19.2 hull=100.00 flags=[]
+ 184.50 STATE flying pos=(40,165,-328) v=20.3 hull=100.00 flags=[]
+ 185.00 STATE flying pos=(30,164,-327) v=21.2 hull=100.00 flags=[]
+ 185.50 STATE flying pos=(20,164,-325) v=22.2 hull=100.00 flags=[]
+ 186.00 STATE flying pos=(9,163,-322) v=22.9 hull=100.00 flags=[]
+ 186.50 STATE flying pos=(-3,165,-320) v=22.6 hull=100.00 flags=[]
+ 187.00 STATE flying pos=(-13,167,-318) v=22.1 hull=100.00 flags=[]
+ 187.50 STATE flying pos=(-24,170,-316) v=21.5 hull=100.00 flags=[]
+ 187.73 AT (-29,170,-316) height 170, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 188.00 STATE flying pos=(-34,170,-315) v=21.0 hull=100.00 flags=[]
+ 188.50 STATE flying pos=(-45,168,-313) v=22.4 hull=100.00 flags=[]
+ 189.00 STATE flying pos=(-56,167,-311) v=23.3 hull=100.00 flags=[]
+ 189.50 STATE flying pos=(-67,168,-309) v=22.8 hull=100.00 flags=[]
+ 190.00 STATE flying pos=(-78,171,-308) v=22.2 hull=100.00 flags=[]
+ 190.50 STATE flying pos=(-89,174,-307) v=21.7 hull=100.00 flags=[]
+ 191.00 STATE flying pos=(-99,175,-306) v=21.0 hull=100.00 flags=[]
+ 191.50 STATE flying pos=(-110,174,-305) v=21.9 hull=100.00 flags=[]
+ 192.00 STATE flying pos=(-121,173,-304) v=23.1 hull=100.00 flags=[]
+ 192.10 SIGN rise
+ 192.50 STATE flying pos=(-132,176,-302) v=23.0 hull=100.00 flags=[]
+ 192.73 AT (-137,178,-302) height 178, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 193.00 STATE flying pos=(-143,181,-301) v=22.4 hull=100.00 flags=[]
+ 193.50 STATE flying pos=(-154,186,-300) v=21.8 hull=100.00 flags=[]
+ 194.00 STATE flying pos=(-164,190,-299) v=21.3 hull=100.00 flags=[]
+ 194.50 STATE flying pos=(-175,192,-298) v=21.4 hull=100.00 flags=[]
+ 195.00 STATE flying pos=(-186,193,-297) v=22.8 hull=100.00 flags=[]
+ 195.50 STATE flying pos=(-197,195,-296) v=23.2 hull=100.00 flags=[]
+ 195.90 SIGN (gone)
+ 196.00 STATE flying pos=(-208,197,-295) v=22.6 hull=100.00 flags=[]
+ 196.50 STATE flying pos=(-219,200,-294) v=22.0 hull=100.00 flags=[]
+ 197.00 STATE flying pos=(-230,202,-293) v=21.5 hull=100.00 flags=[]
+ 197.50 STATE flying pos=(-240,203,-292) v=21.0 hull=100.00 flags=[]
+ 197.73 AT (-245,202,-291) height 202, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 198.00 STATE flying pos=(-251,201,-291) v=22.4 hull=100.00 flags=[]
+ 198.50 STATE flying pos=(-262,200,-291) v=23.2 hull=100.00 flags=[]
+ 199.00 STATE flying pos=(-274,201,-291) v=22.8 hull=100.00 flags=[]
+ 199.50 STATE flying pos=(-284,204,-291) v=22.2 hull=100.00 flags=[]
+ 200.00 STATE flying pos=(-295,206,-291) v=21.6 hull=100.00 flags=[]
+ 200.50 STATE flying pos=(-306,208,-291) v=21.0 hull=100.00 flags=[]
+ 201.00 STATE flying pos=(-316,206,-291) v=21.9 hull=100.00 flags=[]
+ 201.50 STATE flying pos=(-327,205,-290) v=23.1 hull=100.00 flags=[]
+ 202.00 STATE flying pos=(-339,205,-290) v=22.9 hull=100.00 flags=[]
+ 202.50 STATE flying pos=(-350,208,-291) v=22.3 hull=100.00 flags=[]
+ 202.63 EVENT line_spoken tam any_astray_2
+ 202.70 AIR tam: It's behind me. Turn round, Tam.
+ 202.73 AT (-355,209,-291) height 209, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 203.00 STATE flying pos=(-361,211,-292) v=21.7 hull=100.00 flags=[]
+ 203.50 STATE flying pos=(-371,213,-293) v=21.2 hull=100.00 flags=[]
+ 204.00 STATE flying pos=(-381,212,-295) v=21.1 hull=100.00 flags=[]
+ 204.50 STATE flying pos=(-392,211,-298) v=22.3 hull=100.00 flags=[]
+ 205.00 STATE flying pos=(-402,210,-301) v=23.0 hull=100.00 flags=[]
+ 205.50 STATE flying pos=(-413,212,-303) v=22.0 hull=100.00 flags=[]
+ 205.90 AIR (gone)
+ 206.00 STATE flying pos=(-424,214,-301) v=20.2 hull=100.00 flags=[]
+ 206.50 STATE flying pos=(-432,214,-296) v=18.8 hull=100.00 flags=[]
+ 207.00 STATE flying pos=(-437,213,-288) v=18.3 hull=100.00 flags=[]
+ 207.50 STATE flying pos=(-440,212,-280) v=17.6 hull=100.00 flags=[]
+ 207.73 AT (-440,212,-276) height 212, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 208.00 STATE flying pos=(-439,211,-271) v=16.8 hull=100.00 flags=[]
+ 208.50 STATE flying pos=(-436,211,-264) v=15.9 hull=100.00 flags=[]
+ 209.00 STATE flying pos=(-431,210,-258) v=15.2 hull=100.00 flags=[]
+ 209.50 STATE flying pos=(-425,209,-254) v=14.8 hull=100.00 flags=[]
+ 210.00 STATE flying pos=(-418,208,-252) v=14.8 hull=100.00 flags=[]
+ 210.20 SIGN turn
+ 210.50 STATE flying pos=(-411,206,-252) v=14.8 hull=100.00 flags=[]
+ 211.00 STATE flying pos=(-404,205,-254) v=14.8 hull=100.00 flags=[]
+ 211.50 STATE flying pos=(-398,203,-258) v=14.8 hull=100.00 flags=[]
+ 212.00 STATE flying pos=(-393,201,-264) v=14.8 hull=100.00 flags=[]
+ 212.50 STATE flying pos=(-390,200,-271) v=14.8 hull=100.00 flags=[]
+ 212.73 AT (-390,199,-274) height 199, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 213.00 STATE flying pos=(-389,198,-278) v=14.8 hull=100.00 flags=[]
+ 213.50 STATE flying pos=(-390,197,-285) v=14.8 hull=100.00 flags=[]
+ 214.00 STATE flying pos=(-393,195,-291) v=14.9 hull=100.00 flags=[]
+ 214.50 STATE flying pos=(-398,194,-298) v=16.5 hull=100.00 flags=[]
+ 214.70 SIGN (gone)
+ 215.00 STATE flying pos=(-403,192,-304) v=17.4 hull=100.00 flags=[]
+ 215.50 STATE flying pos=(-410,192,-309) v=16.7 hull=100.00 flags=[]
+ 216.00 STATE flying pos=(-418,191,-312) v=16.0 hull=100.00 flags=[]
+ 216.50 STATE flying pos=(-425,190,-312) v=15.2 hull=100.00 flags=[]
+ 217.00 STATE flying pos=(-432,189,-309) v=14.9 hull=100.00 flags=[]
+ 217.50 STATE flying pos=(-438,188,-305) v=14.8 hull=100.00 flags=[]
+ 217.73 AT (-441,187,-303) height 187, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 218.00 STATE flying pos=(-443,186,-300) v=14.8 hull=100.00 flags=[]
+ 218.50 STATE flying pos=(-446,185,-293) v=14.8 hull=100.00 flags=[]
+ 219.00 STATE flying pos=(-446,183,-286) v=14.8 hull=100.00 flags=[]
+ 219.50 STATE flying pos=(-445,182,-279) v=14.8 hull=100.00 flags=[]
+ 220.00 STATE flying pos=(-442,180,-272) v=14.8 hull=100.00 flags=[]
+ 220.50 STATE flying pos=(-437,178,-267) v=14.8 hull=100.00 flags=[]
+ 221.00 STATE flying pos=(-431,177,-263) v=14.8 hull=100.00 flags=[]
+ 221.50 STATE flying pos=(-424,175,-261) v=14.8 hull=100.00 flags=[]
+ 222.00 STATE flying pos=(-417,174,-261) v=14.8 hull=100.00 flags=[]
+ 222.40 GO ended early: flying to (-400,320,-300)
+ 222.50 STATE flying pos=(-410,172,-264) v=14.8 hull=100.00 flags=[]
+ 222.73 AT (-407,171,-265) height 171, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 223.00 STATE flying pos=(-403,171,-267) v=16.0 hull=100.00 flags=[]
+ 223.50 STATE flying pos=(-396,169,-269) v=15.7 hull=100.00 flags=[]
+ 224.00 STATE flying pos=(-388,169,-269) v=15.2 hull=100.00 flags=[]
+ 224.50 STATE flying pos=(-381,167,-266) v=14.9 hull=100.00 flags=[]
+ 225.00 STATE flying pos=(-375,166,-262) v=14.8 hull=100.00 flags=[]
+ 225.50 STATE flying pos=(-371,164,-256) v=14.8 hull=100.00 flags=[]
+ 226.00 STATE flying pos=(-368,163,-249) v=14.8 hull=100.00 flags=[]
+ 226.50 STATE flying pos=(-368,161,-242) v=14.9 hull=100.00 flags=[]
+ 227.00 STATE flying pos=(-368,160,-234) v=16.5 hull=100.00 flags=[]
+ 227.50 STATE flying pos=(-369,159,-226) v=18.0 hull=100.00 flags=[]
+ 227.73 AT (-370,158,-222) height 158, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 228.00 STATE flying pos=(-370,158,-217) v=19.2 hull=100.00 flags=[]
+ 228.50 STATE flying pos=(-371,157,-207) v=20.3 hull=100.00 flags=[]
+ 229.00 STATE flying pos=(-372,156,-197) v=21.2 hull=100.00 flags=[]
+ 229.50 STATE flying pos=(-373,156,-186) v=22.2 hull=100.00 flags=[]
+ 230.00 STATE flying pos=(-374,155,-175) v=22.9 hull=100.00 flags=[]
+ 230.50 STATE flying pos=(-375,157,-163) v=22.6 hull=100.00 flags=[]
+ 231.00 STATE flying pos=(-376,159,-153) v=22.0 hull=100.00 flags=[]
+ 231.50 STATE flying pos=(-377,162,-142) v=21.5 hull=100.00 flags=[]
+ 232.00 STATE flying pos=(-378,162,-132) v=21.0 hull=100.00 flags=[]
+ 232.50 STATE flying pos=(-379,160,-121) v=22.4 hull=100.00 flags=[]
+ 232.73 AT (-380,160,-116) height 160, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 233.00 STATE flying pos=(-381,159,-110) v=23.3 hull=100.00 flags=[]
+ 233.50 STATE flying pos=(-382,161,-98) v=22.8 hull=100.00 flags=[]
+ 233.80 SIGN rise
+ 234.00 STATE flying pos=(-383,166,-87) v=22.2 hull=100.00 flags=[]
+ 234.50 STATE flying pos=(-384,173,-77) v=21.7 hull=100.00 flags=[]
+ 235.00 STATE flying pos=(-385,178,-66) v=21.0 hull=100.00 flags=[]
+ 235.50 STATE flying pos=(-386,180,-56) v=21.9 hull=100.00 flags=[]
+ 236.00 STATE flying pos=(-387,183,-45) v=23.1 hull=100.00 flags=[]
+ 236.50 STATE flying pos=(-388,186,-33) v=23.0 hull=100.00 flags=[]
+ 236.90 SIGN (gone)
+ 237.00 STATE flying pos=(-389,189,-22) v=22.4 hull=100.00 flags=[]
+ 237.50 STATE flying pos=(-390,191,-11) v=21.8 hull=100.00 flags=[]
+ 237.73 AT (-391,193,-6) height 193, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 238.00 STATE flying pos=(-391,194,-1) v=21.3 hull=100.00 flags=[]
+ 238.50 STATE flying pos=(-392,193,10) v=21.4 hull=100.00 flags=[]
+ 239.00 STATE flying pos=(-393,191,20) v=22.8 hull=100.00 flags=[]
+ 239.50 STATE flying pos=(-394,191,32) v=23.2 hull=100.00 flags=[]
+ 240.00 STATE flying pos=(-395,193,43) v=22.6 hull=100.00 flags=[]
+ 240.50 STATE flying pos=(-396,196,54) v=22.0 hull=100.00 flags=[]
+ 241.00 STATE flying pos=(-398,198,64) v=21.5 hull=100.00 flags=[]
+ 241.50 STATE flying pos=(-399,198,75) v=21.0 hull=100.00 flags=[]
+ 242.00 STATE flying pos=(-400,196,86) v=22.4 hull=100.00 flags=[]
+ 242.50 STATE flying pos=(-401,195,97) v=23.3 hull=100.00 flags=[]
+ 242.73 AT (-401,196,102) height 196, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 243.00 STATE flying pos=(-402,197,108) v=22.8 hull=100.00 flags=[]
+ 243.50 STATE flying pos=(-403,200,119) v=22.2 hull=100.00 flags=[]
+ 244.00 STATE flying pos=(-404,202,130) v=21.7 hull=100.00 flags=[]
+ 244.50 STATE flying pos=(-405,204,140) v=20.9 hull=100.00 flags=[]
+ 245.00 STATE flying pos=(-405,202,151) v=21.8 hull=100.00 flags=[]
+ 245.50 STATE flying pos=(-405,201,162) v=23.0 hull=100.00 flags=[]
+ 246.00 STATE flying pos=(-405,201,173) v=22.9 hull=100.00 flags=[]
+ 246.12 EVENT line_spoken tam any_astray_2
+ 246.20 AIR tam: It's behind me. Turn round, Tam.
+ 246.50 STATE flying pos=(-403,203,184) v=22.1 hull=100.00 flags=[]
+ 247.00 STATE flying pos=(-401,206,195) v=21.6 hull=100.00 flags=[]
+ 247.50 STATE flying pos=(-399,207,205) v=21.0 hull=100.00 flags=[]
+ 247.73 AT (-398,207,210) height 207, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 248.00 STATE flying pos=(-399,206,215) v=20.5 hull=100.00 flags=[]
+ 248.50 STATE flying pos=(-403,205,224) v=19.8 hull=100.00 flags=[]
+ 249.00 STATE flying pos=(-411,204,230) v=18.9 hull=100.00 flags=[]
+ 249.40 AIR (gone)
+ 249.50 STATE flying pos=(-419,203,233) v=18.0 hull=100.00 flags=[]
+ 250.00 STATE flying pos=(-428,203,232) v=17.0 hull=100.00 flags=[]
+ 250.50 STATE flying pos=(-436,202,229) v=16.2 hull=100.00 flags=[]
+ 251.00 STATE flying pos=(-441,202,224) v=15.3 hull=100.00 flags=[]
+ 251.50 STATE flying pos=(-445,201,218) v=14.9 hull=100.00 flags=[]
+ 252.00 STATE flying pos=(-447,200,211) v=14.8 hull=100.00 flags=[]
+ 252.30 SIGN turn
+ 252.50 STATE flying pos=(-447,198,203) v=14.8 hull=100.00 flags=[]
+ 252.73 AT (-446,197,200) height 197, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 253.00 STATE flying pos=(-445,196,197) v=14.8 hull=100.00 flags=[]
+ 253.50 STATE flying pos=(-441,195,191) v=14.8 hull=100.00 flags=[]
+ 254.00 STATE flying pos=(-435,193,186) v=14.8 hull=100.00 flags=[]
+ 254.50 STATE flying pos=(-428,192,183) v=14.8 hull=100.00 flags=[]
+ 255.00 STATE flying pos=(-421,190,182) v=14.8 hull=100.00 flags=[]
+ 255.50 STATE flying pos=(-414,189,184) v=14.8 hull=100.00 flags=[]
+ 256.00 STATE flying pos=(-408,187,187) v=14.8 hull=100.00 flags=[]
+ 256.50 STATE flying pos=(-402,186,191) v=14.8 hull=100.00 flags=[]
+ 256.80 SIGN (gone)
+ 257.00 STATE flying pos=(-399,184,198) v=14.8 hull=100.00 flags=[]
+ 257.50 STATE flying pos=(-397,182,205) v=14.8 hull=100.00 flags=[]
+ 257.73 AT (-396,182,208) height 182, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 258.00 STATE flying pos=(-397,181,212) v=14.8 hull=100.00 flags=[]
+ 258.50 STATE flying pos=(-399,179,219) v=14.8 hull=100.00 flags=[]
+ 259.00 STATE flying pos=(-403,178,225) v=14.8 hull=100.00 flags=[]
+ 259.50 STATE flying pos=(-408,176,229) v=14.8 hull=100.00 flags=[]
+ 260.00 STATE flying pos=(-415,175,232) v=14.8 hull=100.00 flags=[]
+ 260.50 STATE flying pos=(-422,173,233) v=14.8 hull=100.00 flags=[]
+ 261.00 STATE flying pos=(-429,172,232) v=14.8 hull=100.00 flags=[]
+ 261.50 STATE flying pos=(-436,170,229) v=14.8 hull=100.00 flags=[]
+ 262.00 STATE flying pos=(-441,168,224) v=14.8 hull=100.00 flags=[]
+ 262.40 GO ended early: flying to (-400,320,200)
+ 262.50 STATE flying pos=(-445,167,218) v=14.8 hull=100.00 flags=[]
+ 262.73 AT (-446,166,215) height 166, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 263.00 STATE flying pos=(-447,165,211) v=14.8 hull=100.00 flags=[]
+ 263.50 STATE flying pos=(-447,164,204) v=14.8 hull=100.00 flags=[]
+ 264.00 STATE flying pos=(-445,162,197) v=14.8 hull=100.00 flags=[]
+ 264.50 STATE flying pos=(-441,161,191) v=14.8 hull=100.00 flags=[]
+ 265.00 STATE flying pos=(-436,159,186) v=14.8 hull=100.00 flags=[]
+ 265.50 STATE flying pos=(-429,157,183) v=14.8 hull=100.00 flags=[]
+ 266.00 STATE flying pos=(-422,156,182) v=14.9 hull=100.00 flags=[]
+ 266.50 STATE flying pos=(-414,154,183) v=16.5 hull=100.00 flags=[]
+ 267.00 STATE flying pos=(-406,153,183) v=18.0 hull=100.00 flags=[]
+ 267.50 STATE flying pos=(-396,152,183) v=19.2 hull=100.00 flags=[]
+ 267.73 AT (-392,152,183) height 152, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 268.00 STATE flying pos=(-387,152,183) v=20.3 hull=100.00 flags=[]
+ 268.50 STATE flying pos=(-376,151,184) v=21.2 hull=100.00 flags=[]
+ 269.00 STATE flying pos=(-365,150,184) v=22.2 hull=100.00 flags=[]
+ 269.50 STATE flying pos=(-354,150,184) v=22.9 hull=100.00 flags=[]
+ 270.00 STATE flying pos=(-343,151,184) v=22.6 hull=100.00 flags=[]
+ 270.50 STATE flying pos=(-332,154,185) v=22.1 hull=100.00 flags=[]
+ 271.00 STATE flying pos=(-321,156,185) v=21.5 hull=100.00 flags=[]
+ 271.50 STATE flying pos=(-311,157,185) v=21.0 hull=100.00 flags=[]
+ 272.00 STATE flying pos=(-300,155,186) v=22.4 hull=100.00 flags=[]
+ 272.50 STATE flying pos=(-289,154,186) v=23.3 hull=100.00 flags=[]
+ 272.73 AT (-283,154,186) height 154, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 273.00 STATE flying pos=(-277,155,186) v=22.8 hull=100.00 flags=[]
+ 273.50 STATE flying pos=(-266,158,187) v=22.2 hull=100.00 flags=[]
+ 274.00 STATE flying pos=(-256,161,187) v=21.7 hull=100.00 flags=[]
+ 274.50 STATE flying pos=(-245,162,187) v=21.1 hull=100.00 flags=[]
+ 275.00 STATE flying pos=(-235,160,187) v=21.9 hull=100.00 flags=[]
+ 275.50 STATE flying pos=(-223,159,188) v=23.1 hull=100.00 flags=[]
+ 276.00 STATE flying pos=(-212,159,188) v=23.0 hull=100.00 flags=[]
+ 276.50 STATE flying pos=(-201,162,188) v=22.4 hull=100.00 flags=[]
+ 277.00 STATE flying pos=(-190,165,189) v=21.8 hull=100.00 flags=[]
+ 277.50 STATE flying pos=(-180,167,189) v=21.3 hull=100.00 flags=[]
+ 277.73 AT (-175,167,189) height 167, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 278.00 STATE flying pos=(-169,166,189) v=21.4 hull=100.00 flags=[]
+ 278.50 STATE flying pos=(-158,164,190) v=22.8 hull=100.00 flags=[]
+ 279.00 STATE flying pos=(-147,164,190) v=23.2 hull=100.00 flags=[]
+ 279.50 STATE flying pos=(-135,166,190) v=22.6 hull=100.00 flags=[]
+ 280.00 STATE flying pos=(-125,169,190) v=22.0 hull=100.00 flags=[]
+ 280.50 STATE flying pos=(-114,171,191) v=21.5 hull=100.00 flags=[]
+ 281.00 STATE flying pos=(-104,172,191) v=21.0 hull=100.00 flags=[]
+ 281.50 STATE flying pos=(-93,170,191) v=22.4 hull=100.00 flags=[]
+ 282.00 STATE flying pos=(-81,169,192) v=23.3 hull=100.00 flags=[]
+ 282.50 STATE flying pos=(-70,170,192) v=22.8 hull=100.00 flags=[]
+ 282.73 AT (-65,171,192) height 171, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 283.00 STATE flying pos=(-59,173,192) v=22.2 hull=100.00 flags=[]
+ 283.50 STATE flying pos=(-48,176,192) v=21.7 hull=100.00 flags=[]
+ 284.00 STATE flying pos=(-38,177,193) v=21.0 hull=100.00 flags=[]
+ 284.50 STATE flying pos=(-27,175,193) v=21.9 hull=100.00 flags=[]
+ 285.00 STATE flying pos=(-16,174,193) v=23.1 hull=100.00 flags=[]
+ 285.50 STATE flying pos=(-5,174,194) v=23.0 hull=100.00 flags=[]
+ 286.00 STATE flying pos=(6,177,194) v=22.4 hull=100.00 flags=[]
+ 286.50 STATE flying pos=(17,180,194) v=21.8 hull=100.00 flags=[]
+ 287.00 STATE flying pos=(28,182,195) v=21.3 hull=100.00 flags=[]
+ 287.50 STATE flying pos=(38,181,195) v=21.4 hull=100.00 flags=[]
+ 287.73 AT (43,180,195) height 180, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 288.00 STATE flying pos=(49,179,195) v=22.8 hull=100.00 flags=[]
+ 288.50 STATE flying pos=(61,179,195) v=23.2 hull=100.00 flags=[]
+ 289.00 STATE flying pos=(72,181,196) v=22.6 hull=100.00 flags=[]
+ 289.50 STATE flying pos=(83,184,196) v=22.0 hull=100.00 flags=[]
+ 289.62 EVENT line_spoken tam any_astray_2
+ 289.70 AIR tam: It's behind me. Turn round, Tam.
+ 290.00 STATE flying pos=(93,186,198) v=20.9 hull=100.00 flags=[]
+ 290.50 STATE flying pos=(103,186,200) v=20.5 hull=100.00 flags=[]
+ 291.00 STATE flying pos=(112,185,205) v=20.7 hull=100.00 flags=[]
+ 291.50 STATE flying pos=(119,183,212) v=20.0 hull=100.00 flags=[]
+ 292.00 STATE flying pos=(122,183,221) v=19.1 hull=100.00 flags=[]
+ 292.50 STATE flying pos=(121,182,231) v=18.1 hull=100.00 flags=[]
+ 292.73 AT (119,182,235) height 182, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 292.90 AIR (gone)
+ 293.00 STATE flying pos=(117,182,238) v=17.2 hull=100.00 flags=[]
+ 293.50 STATE flying pos=(111,181,244) v=16.3 hull=100.00 flags=[]
+ 294.00 STATE flying pos=(104,181,247) v=15.5 hull=100.00 flags=[]
+ 294.50 STATE flying pos=(96,180,248) v=14.9 hull=100.00 flags=[]
+ 295.00 STATE flying pos=(89,179,247) v=14.8 hull=100.00 flags=[]
+ 295.40 SIGN turn
+ 295.50 STATE flying pos=(83,177,244) v=14.8 hull=100.00 flags=[]
+ 296.00 STATE flying pos=(77,175,239) v=14.8 hull=100.00 flags=[]
+ 296.50 STATE flying pos=(73,174,233) v=14.8 hull=100.00 flags=[]
+ 297.00 STATE flying pos=(71,172,226) v=14.8 hull=100.00 flags=[]
+ 297.50 STATE flying pos=(72,171,219) v=14.8 hull=100.00 flags=[]
+ 297.73 AT (72,170,216) height 170, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 298.00 STATE flying pos=(74,169,212) v=14.8 hull=100.00 flags=[]
+ 298.50 STATE flying pos=(78,168,206) v=14.8 hull=100.00 flags=[]
+ 299.00 STATE flying pos=(83,166,201) v=14.8 hull=100.00 flags=[]
+ 299.50 STATE flying pos=(90,165,198) v=14.8 hull=100.00 flags=[]
+ 299.90 SIGN (gone)
+ 300.00 STATE flying pos=(97,163,198) v=14.8 hull=100.00 flags=[]
+ 300.50 STATE flying pos=(104,161,199) v=14.8 hull=100.00 flags=[]
+ 301.00 STATE flying pos=(111,160,202) v=14.8 hull=100.00 flags=[]
+ 301.50 STATE flying pos=(116,158,206) v=14.8 hull=100.00 flags=[]
+ 302.00 STATE flying pos=(120,157,213) v=14.8 hull=100.00 flags=[]
+ 302.40 GO ended early: flying to (100,320,200)
+ 302.50 STATE flying pos=(122,155,219) v=14.8 hull=100.00 flags=[]
+ 302.73 AT (122,154,223) height 154, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 303.00 STATE flying pos=(123,154,227) v=16.0 hull=100.00 flags=[]
+ 303.50 STATE flying pos=(125,152,234) v=15.7 hull=100.00 flags=[]
+ 304.00 STATE flying pos=(130,151,240) v=15.2 hull=100.00 flags=[]
+ 304.50 STATE flying pos=(136,150,245) v=14.9 hull=100.00 flags=[]
+ 305.00 STATE flying pos=(143,149,247) v=14.8 hull=100.00 flags=[]
+ 305.50 STATE flying pos=(150,147,248) v=14.8 hull=100.00 flags=[]
+ 306.00 STATE flying pos=(157,146,246) v=14.8 hull=100.00 flags=[]
+ 306.50 STATE flying pos=(163,144,243) v=14.8 hull=100.00 flags=[]
+ 307.00 STATE flying pos=(168,143,237) v=14.8 hull=100.00 flags=[]
+ 307.50 STATE flying pos=(172,141,231) v=14.8 hull=100.00 flags=[]
+ 307.73 AT (173,140,228) height 140, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 308.00 STATE flying pos=(173,140,224) v=14.8 hull=100.00 flags=[]
+ 308.50 STATE flying pos=(173,138,217) v=15.4 hull=100.00 flags=[]
+ 309.00 STATE flying pos=(171,137,209) v=17.0 hull=100.00 flags=[]
+ 309.50 STATE flying pos=(170,135,200) v=18.4 hull=100.00 flags=[]
+ 310.00 STATE flying pos=(169,135,191) v=19.6 hull=100.00 flags=[]
+ 310.50 STATE flying pos=(167,134,181) v=20.6 hull=100.00 flags=[]
+ 311.00 STATE flying pos=(165,133,171) v=21.5 hull=100.00 flags=[]
+ 311.50 STATE flying pos=(164,133,160) v=22.5 hull=100.00 flags=[]
+ 312.00 STATE flying pos=(162,133,148) v=22.9 hull=100.00 flags=[]
+ 312.50 STATE flying pos=(160,135,137) v=22.4 hull=100.00 flags=[]
+ 312.73 AT (159,136,132) height 136, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 313.00 STATE flying pos=(158,137,127) v=21.9 hull=100.00 flags=[]
+ 313.50 STATE flying pos=(157,139,116) v=21.3 hull=100.00 flags=[]
+ 314.00 STATE flying pos=(155,139,106) v=21.5 hull=100.00 flags=[]
+ 314.50 STATE flying pos=(153,137,95) v=22.8 hull=100.00 flags=[]
+ 315.00 STATE flying pos=(152,137,84) v=23.3 hull=100.00 flags=[]
+ 315.50 STATE flying pos=(150,139,73) v=22.6 hull=100.00 flags=[]
+ 316.00 STATE flying pos=(148,142,62) v=22.0 hull=100.00 flags=[]
+ 316.50 STATE flying pos=(146,144,52) v=21.5 hull=100.00 flags=[]
+ 317.00 STATE flying pos=(145,144,41) v=21.0 hull=100.00 flags=[]
+ 317.50 STATE flying pos=(143,142,31) v=22.4 hull=100.00 flags=[]
+ 317.73 AT (142,142,25) height 142, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 318.00 STATE flying pos=(141,141,19) v=23.3 hull=100.00 flags=[]
+ 318.50 STATE flying pos=(140,143,8) v=22.8 hull=100.00 flags=[]
+ 319.00 STATE flying pos=(138,146,-3) v=22.2 hull=100.00 flags=[]
+ 319.50 STATE flying pos=(136,148,-13) v=21.7 hull=100.00 flags=[]
+ 320.00 STATE flying pos=(134,150,-24) v=21.0 hull=100.00 flags=[]
+ 320.50 STATE flying pos=(133,148,-34) v=21.9 hull=100.00 flags=[]
+ 321.00 STATE flying pos=(131,146,-45) v=23.1 hull=100.00 flags=[]
+ 321.50 STATE flying pos=(129,147,-57) v=23.0 hull=100.00 flags=[]
+ 322.00 STATE flying pos=(128,150,-67) v=22.4 hull=100.00 flags=[]
+ 322.50 STATE flying pos=(126,152,-78) v=21.8 hull=100.00 flags=[]
+ 322.73 AT (125,153,-83) height 153, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 323.00 STATE flying pos=(124,154,-89) v=21.3 hull=100.00 flags=[]
+ 323.50 STATE flying pos=(123,154,-99) v=21.4 hull=100.00 flags=[]
+ 324.00 STATE flying pos=(121,152,-110) v=22.8 hull=100.00 flags=[]
+ 324.50 STATE flying pos=(119,151,-121) v=23.2 hull=100.00 flags=[]
+ 325.00 STATE flying pos=(117,154,-132) v=22.6 hull=100.00 flags=[]
+ 325.50 STATE flying pos=(116,156,-143) v=22.0 hull=100.00 flags=[]
+ 326.00 STATE flying pos=(114,159,-153) v=21.5 hull=100.00 flags=[]
+ 326.50 STATE flying pos=(112,159,-164) v=21.0 hull=100.00 flags=[]
+ 327.00 STATE flying pos=(111,157,-174) v=22.4 hull=100.00 flags=[]
+ 327.50 STATE flying pos=(109,156,-186) v=23.3 hull=100.00 flags=[]
+ 327.73 AT (108,157,-191) height 157, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 328.00 STATE flying pos=(107,158,-197) v=22.8 hull=100.00 flags=[]
+ 328.40 SIGN rise
+ 328.50 STATE flying pos=(105,162,-208) v=22.2 hull=100.00 flags=[]
+ 329.00 STATE flying pos=(104,169,-218) v=21.7 hull=100.00 flags=[]
+ 329.50 STATE flying pos=(102,174,-229) v=21.0 hull=100.00 flags=[]
+ 330.00 STATE flying pos=(100,176,-239) v=21.9 hull=100.00 flags=[]
+ 330.50 STATE flying pos=(99,178,-250) v=23.0 hull=100.00 flags=[]
+ 331.00 STATE flying pos=(98,180,-261) v=23.0 hull=100.00 flags=[]
+ 331.50 SIGN (gone)
+ 331.50 STATE flying pos=(98,184,-272) v=22.4 hull=100.00 flags=[]
+ 332.00 STATE flying pos=(97,186,-283) v=21.5 hull=100.00 flags=[]
+ 332.50 STATE flying pos=(99,188,-293) v=20.9 hull=100.00 flags=[]
+ 332.73 AT (100,188,-298) height 188, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 333.00 STATE flying pos=(100,187,-304) v=21.2 hull=100.00 flags=[]
+ 333.50 STATE flying pos=(104,186,-314) v=21.3 hull=100.00 flags=[]
+ 334.00 STATE flying pos=(111,185,-321) v=20.5 hull=100.00 flags=[]
+ 334.50 STATE flying pos=(120,184,-325) v=19.5 hull=100.00 flags=[]
+ 335.00 STATE flying pos=(129,184,-325) v=18.6 hull=100.00 flags=[]
+ 335.50 STATE flying pos=(137,183,-321) v=17.6 hull=100.00 flags=[]
+ 336.00 STATE flying pos=(144,183,-315) v=16.7 hull=100.00 flags=[]
+ 336.50 STATE flying pos=(147,182,-308) v=15.9 hull=100.00 flags=[]
+ 337.00 STATE flying pos=(148,182,-301) v=15.1 hull=100.00 flags=[]
+ 337.50 STATE flying pos=(147,180,-293) v=14.8 hull=100.00 flags=[]
+ 337.73 AT (146,180,-290) height 180, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 338.00 STATE flying pos=(145,179,-287) v=14.8 hull=100.00 flags=[]
+ 338.10 SIGN turn
+ 338.33 EVENT line_spoken tam any_astray_2
+ 338.40 AIR tam: It's behind me. Turn round, Tam.
+ 338.50 STATE flying pos=(140,177,-281) v=14.8 hull=100.00 flags=[]
+ 339.00 STATE flying pos=(134,176,-277) v=14.8 hull=100.00 flags=[]
+ 339.50 STATE flying pos=(127,174,-275) v=14.8 hull=100.00 flags=[]
+ 340.00 STATE flying pos=(120,173,-275) v=14.8 hull=100.00 flags=[]
+ 340.50 STATE flying pos=(113,171,-277) v=14.8 hull=100.00 flags=[]
+ 341.00 STATE flying pos=(107,170,-281) v=14.8 hull=100.00 flags=[]
+ 341.50 STATE flying pos=(102,168,-286) v=14.8 hull=100.00 flags=[]
+ 341.70 AIR (gone)
+ 342.00 STATE flying pos=(99,166,-293) v=14.8 hull=100.00 flags=[]
+ 342.40 GO ended early: flying to (100,320,-300)
+ 342.50 STATE flying pos=(98,165,-300) v=14.8 hull=100.00 flags=[]
+ 342.60 SIGN (gone)
+ 342.73 AT (98,164,-303) height 164, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 343.00 STATE flying pos=(98,163,-308) v=16.0 hull=100.00 flags=[]
+ 343.50 STATE flying pos=(96,162,-315) v=15.7 hull=100.00 flags=[]
+ 344.00 STATE flying pos=(92,161,-322) v=15.2 hull=100.00 flags=[]
+ 344.50 STATE flying pos=(87,160,-327) v=14.9 hull=100.00 flags=[]
+ 345.00 STATE flying pos=(80,159,-330) v=14.8 hull=100.00 flags=[]
+ 345.50 STATE flying pos=(73,157,-332) v=14.8 hull=100.00 flags=[]
+ 346.00 STATE flying pos=(66,155,-331) v=16.0 hull=100.00 flags=[]
+ 346.50 STATE flying pos=(58,154,-330) v=17.5 hull=100.00 flags=[]
+ 347.00 STATE flying pos=(49,153,-330) v=18.8 hull=100.00 flags=[]
+ 347.50 STATE flying pos=(39,152,-329) v=19.9 hull=100.00 flags=[]
+ 347.73 AT (34,152,-328) height 152, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 348.00 STATE flying pos=(29,152,-328) v=20.9 hull=100.00 flags=[]
+ 348.50 STATE flying pos=(18,151,-327) v=21.9 hull=100.00 flags=[]
+ 349.00 STATE flying pos=(7,151,-326) v=22.7 hull=100.00 flags=[]
+ 349.50 STATE flying pos=(-4,151,-325) v=22.8 hull=100.00 flags=[]
+ 350.00 STATE flying pos=(-15,154,-324) v=22.2 hull=100.00 flags=[]
+ 350.50 STATE flying pos=(-26,156,-323) v=21.7 hull=100.00 flags=[]
+ 351.00 STATE flying pos=(-36,158,-322) v=21.1 hull=100.00 flags=[]
+ 351.50 STATE flying pos=(-47,156,-321) v=21.9 hull=100.00 flags=[]
+ 352.00 STATE flying pos=(-58,155,-320) v=23.1 hull=100.00 flags=[]
+ 352.50 STATE flying pos=(-69,155,-319) v=23.0 hull=100.00 flags=[]
+ 352.73 AT (-75,156,-319) height 156, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 353.00 STATE flying pos=(-80,158,-318) v=22.4 hull=100.00 flags=[]
+ 353.50 STATE flying pos=(-91,160,-317) v=21.8 hull=100.00 flags=[]
+ 354.00 STATE flying pos=(-102,163,-316) v=21.3 hull=100.00 flags=[]
+ 354.50 STATE flying pos=(-112,162,-315) v=21.4 hull=100.00 flags=[]
+ 354.80 SIGN rise
+ 355.00 STATE flying pos=(-123,162,-314) v=22.8 hull=100.00 flags=[]
+ 355.50 STATE flying pos=(-134,164,-313) v=23.2 hull=100.00 flags=[]
+ 356.00 STATE flying pos=(-146,169,-312) v=22.6 hull=100.00 flags=[]
+ 356.50 STATE flying pos=(-156,174,-311) v=22.0 hull=100.00 flags=[]
+ 357.00 STATE flying pos=(-167,179,-310) v=21.5 hull=100.00 flags=[]
+ 357.50 STATE flying pos=(-177,182,-309) v=21.0 hull=100.00 flags=[]
+ 357.73 AT (-182,182,-309) height 182, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 358.00 STATE flying pos=(-188,183,-308) v=22.4 hull=100.00 flags=[]
+ 358.50 STATE flying pos=(-199,184,-307) v=23.3 hull=100.00 flags=[]
+ 359.00 STATE flying pos=(-211,187,-306) v=22.8 hull=100.00 flags=[]
+ 359.10 SIGN (gone)
+ 359.50 STATE flying pos=(-222,189,-305) v=22.2 hull=100.00 flags=[]
+ 360.00 STATE flying pos=(-232,192,-305) v=21.7 hull=100.00 flags=[]
+ 360.50 STATE flying pos=(-243,193,-304) v=21.0 hull=100.00 flags=[]
+ 361.00 STATE flying pos=(-253,192,-303) v=21.9 hull=100.00 flags=[]
+ 361.50 STATE flying pos=(-264,190,-302) v=23.1 hull=100.00 flags=[]
+ 362.00 STATE flying pos=(-276,191,-301) v=23.0 hull=100.00 flags=[]
+ 362.50 STATE flying pos=(-287,193,-300) v=22.4 hull=100.00 flags=[]
+ 362.73 AT (-292,195,-299) height 195, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 363.00 STATE flying pos=(-298,196,-299) v=21.8 hull=100.00 flags=[]
+ 363.50 STATE flying pos=(-308,198,-298) v=21.3 hull=100.00 flags=[]
+ 364.00 STATE flying pos=(-319,197,-297) v=21.4 hull=100.00 flags=[]
+ 364.50 STATE flying pos=(-330,196,-296) v=22.8 hull=100.00 flags=[]
+ 365.00 STATE flying pos=(-341,195,-295) v=23.2 hull=100.00 flags=[]
+ 365.50 STATE flying pos=(-352,197,-295) v=22.6 hull=100.00 flags=[]
+ 366.00 STATE flying pos=(-363,200,-295) v=22.0 hull=100.00 flags=[]
+ 366.50 STATE flying pos=(-374,202,-295) v=21.3 hull=100.00 flags=[]
+ 367.00 STATE flying pos=(-384,203,-297) v=20.4 hull=100.00 flags=[]
+ 367.50 STATE flying pos=(-394,201,-299) v=21.8 hull=100.00 flags=[]
+ 367.73 AT (-399,200,-301) height 200, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 368.00 STATE flying pos=(-405,200,-301) v=22.3 hull=100.00 flags=[]
+ 368.50 STATE flying pos=(-416,200,-299) v=21.6 hull=100.00 flags=[]
+ 369.00 STATE flying pos=(-424,200,-294) v=20.4 hull=100.00 flags=[]
+ 369.50 STATE flying pos=(-430,199,-285) v=19.7 hull=100.00 flags=[]
+ 370.00 STATE flying pos=(-431,198,-276) v=18.9 hull=100.00 flags=[]
+ 370.50 STATE flying pos=(-430,197,-267) v=18.0 hull=100.00 flags=[]
+ 371.00 STATE flying pos=(-425,197,-260) v=17.1 hull=100.00 flags=[]
+ 371.50 STATE flying pos=(-418,196,-255) v=16.2 hull=100.00 flags=[]
+ 372.00 STATE flying pos=(-411,196,-252) v=15.3 hull=100.00 flags=[]
+ 372.50 STATE flying pos=(-403,195,-252) v=14.9 hull=100.00 flags=[]
+ 372.73 AT (-400,194,-253) height 194, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 373.00 STATE flying pos=(-396,194,-254) v=14.8 hull=100.00 flags=[]
+ 373.30 SIGN turn
+ 373.50 STATE flying pos=(-390,192,-258) v=14.8 hull=100.00 flags=[]
+ 374.00 STATE flying pos=(-385,190,-263) v=14.8 hull=100.00 flags=[]
+ 374.50 STATE flying pos=(-382,189,-270) v=14.8 hull=100.00 flags=[]
+ 375.00 STATE flying pos=(-381,187,-277) v=14.8 hull=100.00 flags=[]
+ 375.50 STATE flying pos=(-382,186,-284) v=14.8 hull=100.00 flags=[]
+ 376.00 STATE flying pos=(-385,184,-291) v=14.8 hull=100.00 flags=[]
+ 376.50 STATE flying pos=(-389,183,-296) v=14.8 hull=100.00 flags=[]
+ 377.00 STATE flying pos=(-395,181,-300) v=14.8 hull=100.00 flags=[]
+ 377.50 STATE flying pos=(-402,179,-302) v=14.8 hull=100.00 flags=[]
+ 377.73 AT (-405,179,-303) height 179, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 377.80 SIGN (gone)
+ 378.00 STATE flying pos=(-409,178,-303) v=14.8 hull=100.00 flags=[]
+ 378.50 STATE flying pos=(-416,176,-301) v=14.8 hull=100.00 flags=[]
+ 379.00 STATE flying pos=(-422,175,-297) v=14.8 hull=100.00 flags=[]
+ 379.50 STATE flying pos=(-427,173,-292) v=14.8 hull=100.00 flags=[]
+ 380.00 STATE flying pos=(-430,172,-285) v=14.8 hull=100.00 flags=[]
+ 380.50 STATE flying pos=(-432,170,-278) v=14.8 hull=100.00 flags=[]
+ 381.00 STATE flying pos=(-431,169,-271) v=14.8 hull=100.00 flags=[]
+ 381.50 STATE flying pos=(-428,167,-265) v=14.8 hull=100.00 flags=[]
+ 381.83 EVENT line_spoken tam any_astray_2
+ 381.90 AIR tam: It's behind me. Turn round, Tam.
+ 382.00 STATE flying pos=(-424,165,-259) v=14.8 hull=100.00 flags=[]
+ 382.40 GO ended early: flying to (-400,320,-300)
+ 382.50 STATE flying pos=(-418,164,-255) v=14.8 hull=100.00 flags=[]
+ 382.73 AT (-415,163,-253) height 163, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 383.00 STATE flying pos=(-411,162,-251) v=16.0 hull=100.00 flags=[]
+ 383.50 STATE flying pos=(-405,161,-247) v=15.7 hull=100.00 flags=[]
+ 384.00 STATE flying pos=(-401,160,-240) v=15.2 hull=100.00 flags=[]
+ 384.50 STATE flying pos=(-399,159,-233) v=14.9 hull=100.00 flags=[]
+ 385.00 STATE flying pos=(-398,158,-226) v=16.0 hull=100.00 flags=[]
+ 385.20 AIR (gone)
+ 385.50 STATE flying pos=(-398,156,-217) v=17.5 hull=100.00 flags=[]
+ 386.00 STATE flying pos=(-398,156,-208) v=18.8 hull=100.00 flags=[]
+ 386.50 STATE flying pos=(-398,155,-199) v=19.8 hull=100.00 flags=[]
+ 387.00 STATE flying pos=(-397,154,-189) v=20.8 hull=100.00 flags=[]
+ 387.50 STATE flying pos=(-397,154,-178) v=21.8 hull=100.00 flags=[]
+ 387.73 AT (-397,153,-173) height 153, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 388.00 STATE flying pos=(-397,153,-167) v=22.6 hull=100.00 flags=[]
+ 388.50 STATE flying pos=(-397,154,-156) v=22.6 hull=100.00 flags=[]
+ 389.00 STATE flying pos=(-396,156,-145) v=22.1 hull=100.00 flags=[]
+ 389.50 STATE flying pos=(-396,159,-134) v=21.6 hull=100.00 flags=[]
+ 390.00 STATE flying pos=(-396,160,-124) v=21.0 hull=100.00 flags=[]
+ 390.50 STATE flying pos=(-396,159,-113) v=21.9 hull=100.00 flags=[]
+ 390.70 SIGN rise
+ 391.00 STATE flying pos=(-395,161,-102) v=23.0 hull=100.00 flags=[]
+ 391.50 STATE flying pos=(-395,165,-90) v=22.9 hull=100.00 flags=[]
+ 392.00 STATE flying pos=(-395,172,-79) v=22.3 hull=100.00 flags=[]
+ 392.50 STATE flying pos=(-395,178,-69) v=21.8 hull=100.00 flags=[]
+ 392.73 AT (-394,181,-64) height 181, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 393.00 STATE flying pos=(-394,185,-58) v=21.2 hull=100.00 flags=[]
+ 393.50 STATE flying pos=(-394,188,-48) v=21.4 hull=100.00 flags=[]
+ 394.00 STATE flying pos=(-394,190,-37) v=22.8 hull=100.00 flags=[]
+ 394.50 STATE flying pos=(-394,192,-25) v=23.2 hull=100.00 flags=[]
+ 394.80 SIGN (gone)
+ 395.00 STATE flying pos=(-393,194,-14) v=22.5 hull=100.00 flags=[]
+ 395.50 STATE flying pos=(-393,197,-3) v=22.0 hull=100.00 flags=[]
+ 396.00 STATE flying pos=(-393,200,7) v=21.4 hull=100.00 flags=[]
+ 396.50 STATE flying pos=(-393,200,18) v=21.0 hull=100.00 flags=[]
+ 397.00 STATE flying pos=(-392,198,29) v=22.4 hull=100.00 flags=[]
+ 397.50 STATE flying pos=(-392,197,40) v=23.2 hull=100.00 flags=[]
+ 397.73 AT (-392,198,45) height 198, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 398.00 STATE flying pos=(-392,199,51) v=22.7 hull=100.00 flags=[]
+ 398.50 STATE flying pos=(-392,201,62) v=22.1 hull=100.00 flags=[]
+ 399.00 STATE flying pos=(-391,204,73) v=21.6 hull=100.00 flags=[]
+ 399.50 STATE flying pos=(-391,205,83) v=21.0 hull=100.00 flags=[]
+ 400.00 STATE flying pos=(-391,204,94) v=21.9 hull=100.00 flags=[]
+ 400.50 STATE flying pos=(-391,202,105) v=23.0 hull=100.00 flags=[]
+ 401.00 STATE flying pos=(-390,203,117) v=22.9 hull=100.00 flags=[]
+ 401.50 STATE flying pos=(-390,206,128) v=22.3 hull=100.00 flags=[]
+ 402.00 STATE flying pos=(-390,208,138) v=21.7 hull=100.00 flags=[]
+ 402.50 STATE flying pos=(-391,210,149) v=21.1 hull=100.00 flags=[]
+ 402.73 AT (-391,209,154) height 209, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 403.00 STATE flying pos=(-392,208,159) v=22.0 hull=100.00 flags=[]
+ 403.50 STATE flying pos=(-393,207,171) v=23.0 hull=100.00 flags=[]
+ 404.00 STATE flying pos=(-396,207,182) v=22.7 hull=100.00 flags=[]
+ 404.50 STATE flying pos=(-399,209,192) v=22.2 hull=100.00 flags=[]
+ 405.00 STATE flying pos=(-402,212,202) v=21.1 hull=100.00 flags=[]
+ 405.50 STATE flying pos=(-401,213,212) v=19.3 hull=100.00 flags=[]
+ 406.00 STATE flying pos=(-397,212,221) v=18.7 hull=100.00 flags=[]
+ 406.50 STATE flying pos=(-391,211,227) v=18.0 hull=100.00 flags=[]
+ 407.00 STATE flying pos=(-383,210,231) v=17.2 hull=100.00 flags=[]
+ 407.50 STATE flying pos=(-374,210,231) v=16.3 hull=100.00 flags=[]
+ 407.73 AT (-371,210,230) height 210, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 408.00 STATE flying pos=(-367,210,229) v=15.5 hull=100.00 flags=[]
+ 408.50 STATE flying pos=(-360,209,225) v=14.9 hull=100.00 flags=[]
+ 409.00 STATE flying pos=(-355,207,220) v=14.8 hull=100.00 flags=[]
+ 409.40 SIGN turn
+ 409.50 STATE flying pos=(-352,206,213) v=14.8 hull=100.00 flags=[]
+ 410.00 STATE flying pos=(-351,204,206) v=14.8 hull=100.00 flags=[]
+ 410.50 STATE flying pos=(-352,203,199) v=14.8 hull=100.00 flags=[]
+ 411.00 STATE flying pos=(-355,201,192) v=14.8 hull=100.00 flags=[]
+ 411.50 STATE flying pos=(-360,200,187) v=14.8 hull=100.00 flags=[]
+ 412.00 STATE flying pos=(-366,198,183) v=14.8 hull=100.00 flags=[]
+ 412.50 STATE flying pos=(-373,196,181) v=14.8 hull=100.00 flags=[]
+ 412.73 AT (-376,196,180) height 196, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 413.00 STATE flying pos=(-380,195,181) v=14.8 hull=100.00 flags=[]
+ 413.50 STATE flying pos=(-387,193,183) v=14.8 hull=100.00 flags=[]
+ 413.90 SIGN (gone)
+ 414.00 STATE flying pos=(-393,192,186) v=14.8 hull=100.00 flags=[]
+ 414.50 STATE flying pos=(-398,190,192) v=14.8 hull=100.00 flags=[]
+ 415.00 STATE flying pos=(-401,189,198) v=14.8 hull=100.00 flags=[]
+ 415.50 STATE flying pos=(-402,187,205) v=14.8 hull=100.00 flags=[]
+ 416.00 STATE flying pos=(-401,185,212) v=14.8 hull=100.00 flags=[]
+ 416.50 STATE flying pos=(-398,184,219) v=14.8 hull=100.00 flags=[]
+ 417.00 STATE flying pos=(-394,182,225) v=14.8 hull=100.00 flags=[]
+ 417.50 STATE flying pos=(-388,181,229) v=14.8 hull=100.00 flags=[]
+ 417.73 AT (-385,180,230) height 180, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 418.00 STATE flying pos=(-381,179,231) v=14.8 hull=100.00 flags=[]
+ 418.50 STATE flying pos=(-374,178,231) v=14.8 hull=100.00 flags=[]
+ 419.00 STATE flying pos=(-367,176,229) v=14.8 hull=100.00 flags=[]
+ 419.50 STATE flying pos=(-361,175,225) v=14.8 hull=100.00 flags=[]
+ 420.00 STATE flying pos=(-356,173,220) v=14.8 hull=100.00 flags=[]
+ 420.50 STATE flying pos=(-353,171,214) v=14.8 hull=100.00 flags=[]
+ 421.00 STATE flying pos=(-351,170,207) v=14.8 hull=100.00 flags=[]
+ 421.50 STATE flying pos=(-352,168,199) v=14.8 hull=100.00 flags=[]
+ 422.00 STATE flying pos=(-355,167,193) v=14.8 hull=100.00 flags=[]
+ 422.40 GO ended early: flying to (-400,320,200)
+ 422.50 STATE flying pos=(-359,165,187) v=14.8 hull=100.00 flags=[]
+ 422.73 AT (-362,164,185) height 164, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 423.00 STATE flying pos=(-365,164,182) v=16.0 hull=100.00 flags=[]
+ 423.50 STATE flying pos=(-370,163,176) v=15.7 hull=100.00 flags=[]
+ 424.00 STATE flying pos=(-372,162,169) v=15.2 hull=100.00 flags=[]
+ 424.50 STATE flying pos=(-372,160,161) v=14.9 hull=100.00 flags=[]
+ 425.00 STATE flying pos=(-370,159,154) v=14.8 hull=100.00 flags=[]
+ 425.50 STATE flying pos=(-366,157,148) v=14.8 hull=100.00 flags=[]
+ 426.00 STATE flying pos=(-361,156,143) v=14.8 hull=100.00 flags=[]
+ 426.50 STATE flying pos=(-355,154,140) v=14.8 hull=100.00 flags=[]
+ 427.00 STATE flying pos=(-348,153,139) v=14.8 hull=100.00 flags=[]
+ 427.50 STATE flying pos=(-340,151,139) v=16.0 hull=100.00 flags=[]
+ 427.73 AT (-336,150,140) height 150, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 428.00 STATE flying pos=(-332,150,140) v=17.5 hull=100.00 flags=[]
+ 428.50 STATE flying pos=(-323,149,141) v=18.8 hull=100.00 flags=[]
+ 429.00 STATE flying pos=(-313,148,142) v=19.9 hull=100.00 flags=[]
+ 429.50 STATE flying pos=(-303,148,143) v=20.9 hull=100.00 flags=[]
+ 430.00 STATE flying pos=(-293,147,145) v=21.9 hull=100.00 flags=[]
+ 430.50 STATE flying pos=(-281,146,146) v=22.7 hull=100.00 flags=[]
+ 431.00 STATE flying pos=(-270,147,147) v=22.8 hull=100.00 flags=[]
+ 431.50 STATE flying pos=(-259,149,148) v=22.2 hull=100.00 flags=[]
+ 432.00 STATE flying pos=(-249,152,149) v=21.7 hull=100.00 flags=[]
+ 432.50 STATE flying pos=(-238,153,150) v=21.1 hull=100.00 flags=[]
+ 432.52 EVENT line_spoken tam any_astray_2
+ 432.60 AIR tam: It's behind me. Turn round, Tam.
+ 432.73 AT (-233,153,151) height 153, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 433.00 STATE flying pos=(-228,152,151) v=22.0 hull=100.00 flags=[]
+ 433.50 STATE flying pos=(-216,150,153) v=23.1 hull=100.00 flags=[]
+ 434.00 STATE flying pos=(-205,151,154) v=23.0 hull=100.00 flags=[]
+ 434.50 STATE flying pos=(-194,153,155) v=22.4 hull=100.00 flags=[]
+ 435.00 STATE flying pos=(-183,156,156) v=21.8 hull=100.00 flags=[]
+ 435.50 STATE flying pos=(-173,158,157) v=21.3 hull=100.00 flags=[]
+ 435.80 AIR (gone)
+ 436.00 STATE flying pos=(-162,157,158) v=21.4 hull=100.00 flags=[]
+ 436.50 STATE flying pos=(-151,156,160) v=22.8 hull=100.00 flags=[]
+ 437.00 STATE flying pos=(-140,155,161) v=23.2 hull=100.00 flags=[]
+ 437.50 STATE flying pos=(-129,157,162) v=22.6 hull=100.00 flags=[]
+ 437.73 AT (-124,159,163) height 159, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 438.00 STATE flying pos=(-118,160,163) v=22.0 hull=100.00 flags=[]
+ 438.50 STATE flying pos=(-108,163,164) v=21.5 hull=100.00 flags=[]
+ 439.00 STATE flying pos=(-97,163,165) v=21.0 hull=100.00 flags=[]
+ 439.50 STATE flying pos=(-86,161,167) v=22.4 hull=100.00 flags=[]
+ 440.00 STATE flying pos=(-75,160,168) v=23.3 hull=100.00 flags=[]
+ 440.50 STATE flying pos=(-64,161,169) v=22.8 hull=100.00 flags=[]
+ 441.00 STATE flying pos=(-53,164,170) v=22.2 hull=100.00 flags=[]
+ 441.50 STATE flying pos=(-42,167,171) v=21.7 hull=100.00 flags=[]
+ 442.00 STATE flying pos=(-32,168,172) v=21.0 hull=100.00 flags=[]
+ 442.50 STATE flying pos=(-21,167,174) v=21.9 hull=100.00 flags=[]
+ 442.73 AT (-16,166,174) height 166, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 443.00 STATE flying pos=(-10,165,175) v=23.1 hull=100.00 flags=[]
+ 443.50 STATE flying pos=(1,166,176) v=23.0 hull=100.00 flags=[]
+ 444.00 STATE flying pos=(12,168,177) v=22.4 hull=100.00 flags=[]
+ 444.50 STATE flying pos=(23,171,178) v=21.8 hull=100.00 flags=[]
+ 445.00 STATE flying pos=(33,173,180) v=21.2 hull=100.00 flags=[]
+ 445.50 STATE flying pos=(44,172,182) v=21.4 hull=100.00 flags=[]
+ 446.00 STATE flying pos=(54,171,184) v=22.7 hull=100.00 flags=[]
+ 446.50 STATE flying pos=(66,170,187) v=23.1 hull=100.00 flags=[]
+ 447.00 STATE flying pos=(76,172,190) v=22.5 hull=100.00 flags=[]
+ 447.50 STATE flying pos=(87,175,193) v=21.8 hull=100.00 flags=[]
+ 447.73 AT (91,176,195) height 176, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 448.00 STATE flying pos=(96,177,197) v=21.1 hull=100.00 flags=[]
+ 448.50 STATE flying pos=(105,177,202) v=20.6 hull=100.00 flags=[]
+ 449.00 STATE flying pos=(112,176,209) v=20.3 hull=100.00 flags=[]
+ 449.50 STATE flying pos=(116,175,218) v=19.6 hull=100.00 flags=[]
+ 450.00 STATE flying pos=(116,174,228) v=18.7 hull=100.00 flags=[]
+ 450.50 STATE flying pos=(112,174,236) v=17.8 hull=100.00 flags=[]
+ 451.00 STATE flying pos=(106,173,242) v=16.9 hull=100.00 flags=[]
+ 451.50 STATE flying pos=(98,173,246) v=16.0 hull=100.00 flags=[]
+ 452.00 STATE flying pos=(91,172,247) v=15.2 hull=100.00 flags=[]
+ 452.50 STATE flying pos=(84,171,246) v=14.9 hull=100.00 flags=[]
+ 452.73 AT (80,170,244) height 170, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 453.00 STATE flying pos=(77,169,242) v=14.8 hull=100.00 flags=[]
+ 453.20 SIGN turn
+ 453.50 STATE flying pos=(72,168,237) v=14.8 hull=100.00 flags=[]
+ 454.00 STATE flying pos=(68,166,231) v=14.8 hull=100.00 flags=[]
+ 454.50 STATE flying pos=(66,165,224) v=14.8 hull=100.00 flags=[]
+ 455.00 STATE flying pos=(66,163,217) v=14.8 hull=100.00 flags=[]
+ 455.50 STATE flying pos=(68,162,210) v=14.8 hull=100.00 flags=[]
+ 456.00 STATE flying pos=(72,160,204) v=14.8 hull=100.00 flags=[]
+ 456.50 STATE flying pos=(78,159,200) v=14.8 hull=100.00 flags=[]
+ 457.00 STATE flying pos=(85,157,197) v=14.8 hull=100.00 flags=[]
+ 457.50 STATE flying pos=(92,155,196) v=14.8 hull=100.00 flags=[]
+ 457.70 SIGN (gone)
+ 457.73 AT (95,155,196) height 155, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 458.00 STATE flying pos=(99,154,197) v=14.8 hull=100.00 flags=[]
+ 458.50 STATE flying pos=(105,152,200) v=14.8 hull=100.00 flags=[]
+ 459.00 STATE flying pos=(111,151,205) v=14.8 hull=100.00 flags=[]
+ 459.50 STATE flying pos=(115,149,211) v=14.8 hull=100.00 flags=[]
+ 460.00 STATE flying pos=(117,148,218) v=14.8 hull=100.00 flags=[]
+ 460.50 STATE flying pos=(116,146,225) v=14.8 hull=100.00 flags=[]
+ 461.00 STATE flying pos=(114,144,232) v=14.8 hull=100.00 flags=[]
+ 461.50 STATE flying pos=(110,143,238) v=14.8 hull=100.00 flags=[]
+ 462.00 STATE flying pos=(105,141,243) v=14.8 hull=100.00 flags=[]
+ 462.40 GO ended early: flying to (100,320,200)
+ 462.50 STATE flying pos=(98,140,246) v=14.8 hull=100.00 flags=[]
+ 462.73 AT (95,139,246) height 139, piece washing turned <null>, way (-160,125,-330), goal shown 'false'
+ 463.00 STATE flying pos=(91,138,247) v=14.8 hull=100.00 flags=[]
+ 463.50 STATE flying pos=(84,137,246) v=14.8 hull=100.00 flags=[]
+ 464.00 STATE flying pos=(78,135,243) v=14.8 hull=100.00 flags=[]
+ 464.50 STATE flying pos=(72,134,238) v=14.8 hull=100.00 flags=[]
+ 465.00 STATE flying pos=(68,132,232) v=14.8 hull=100.00 flags=[]
+ 465.50 STATE flying pos=(66,130,225) v=14.8 hull=100.00 flags=[]
+ 466.00 STATE flying pos=(66,129,218) v=15.4 hull=100.00 flags=[]
+ 466.50 STATE flying pos=(67,127,210) v=17.0 hull=100.00 flags=[]
+ 467.00 STATE flying pos=(67,126,201) v=18.4 hull=100.00 flags=[]
+ 467.50 STATE flying pos=(68,126,192) v=19.6 hull=100.00 flags=[]
+ 467.73 AT (68,125,187) height 125, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 468.00 STATE flying pos=(69,125,182) v=20.6 hull=100.00 flags=[]
+ 468.50 STATE flying pos=(70,124,171) v=21.5 hull=100.00 flags=[]
+ 469.00 STATE flying pos=(70,124,160) v=22.5 hull=100.00 flags=[]
+ 469.50 STATE flying pos=(71,124,149) v=22.9 hull=100.00 flags=[]
+ 470.00 STATE flying pos=(72,126,138) v=22.4 hull=100.00 flags=[]
+ 470.50 STATE flying pos=(73,128,127) v=21.9 hull=100.00 flags=[]
+ 471.00 STATE flying pos=(74,130,116) v=21.3 hull=100.00 flags=[]
+ 471.50 STATE flying pos=(74,130,106) v=21.5 hull=100.00 flags=[]
+ 472.00 STATE flying pos=(75,128,95) v=22.8 hull=100.00 flags=[]
+ 472.50 STATE flying pos=(76,127,84) v=23.3 hull=100.00 flags=[]
+ 472.73 AT (77,128,78) height 128, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 473.00 STATE flying pos=(77,130,72) v=22.6 hull=100.00 flags=[]
+ 473.50 STATE flying pos=(78,132,62) v=22.0 hull=100.00 flags=[]
+ 474.00 STATE flying pos=(79,135,51) v=21.5 hull=100.00 flags=[]
+ 474.50 STATE flying pos=(79,135,40) v=21.0 hull=100.00 flags=[]
+ 475.00 STATE flying pos=(80,133,30) v=22.4 hull=100.00 flags=[]
+ 475.50 STATE flying pos=(81,132,18) v=23.3 hull=100.00 flags=[]
+ 476.00 STATE flying pos=(82,134,7) v=22.8 hull=100.00 flags=[]
+ 476.50 STATE flying pos=(83,136,-4) v=22.2 hull=100.00 flags=[]
+ 477.00 STATE flying pos=(84,139,-14) v=21.7 hull=100.00 flags=[]
+ 477.50 STATE flying pos=(84,140,-25) v=21.0 hull=100.00 flags=[]
+ 477.73 AT (85,140,-30) height 140, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 478.00 STATE flying pos=(85,139,-36) v=21.9 hull=100.00 flags=[]
+ 478.50 STATE flying pos=(86,137,-47) v=23.1 hull=100.00 flags=[]
+ 479.00 STATE flying pos=(87,138,-58) v=23.0 hull=100.00 flags=[]
+ 479.50 STATE flying pos=(88,140,-69) v=22.4 hull=100.00 flags=[]
+ 480.00 STATE flying pos=(89,143,-80) v=21.8 hull=100.00 flags=[]
+ 480.50 STATE flying pos=(89,145,-90) v=21.3 hull=100.00 flags=[]
+ 481.00 STATE flying pos=(90,144,-101) v=21.4 hull=100.00 flags=[]
+ 481.50 STATE flying pos=(91,143,-112) v=22.8 hull=100.00 flags=[]
+ 482.00 STATE flying pos=(92,142,-123) v=23.2 hull=100.00 flags=[]
+ 482.50 STATE flying pos=(93,144,-135) v=22.6 hull=100.00 flags=[]
+ 482.73 AT (93,146,-140) height 146, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 483.00 STATE flying pos=(93,147,-145) v=22.0 hull=100.00 flags=[]
+ 483.50 STATE flying pos=(94,150,-156) v=21.5 hull=100.00 flags=[]
+ 484.00 STATE flying pos=(95,150,-166) v=21.0 hull=100.00 flags=[]
+ 484.50 STATE flying pos=(96,148,-177) v=22.4 hull=100.00 flags=[]
+ 485.00 STATE flying pos=(97,147,-188) v=23.3 hull=100.00 flags=[]
+ 485.20 SIGN rise
+ 485.50 STATE flying pos=(98,152,-200) v=22.8 hull=100.00 flags=[]
+ 486.00 STATE flying pos=(98,158,-211) v=22.2 hull=100.00 flags=[]
+ 486.50 STATE flying pos=(99,165,-221) v=21.7 hull=100.00 flags=[]
+ 487.00 STATE flying pos=(100,170,-232) v=21.0 hull=100.00 flags=[]
+ 487.50 STATE flying pos=(101,173,-242) v=21.9 hull=100.00 flags=[]
+ 487.73 AT (101,174,-247) height 174, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 488.00 STATE flying pos=(102,175,-253) v=23.1 hull=100.00 flags=[]
+ 488.50 STATE flying pos=(102,178,-265) v=23.0 hull=100.00 flags=[]
+ 488.90 SIGN (gone)
+ 489.00 STATE flying pos=(103,181,-276) v=22.3 hull=100.00 flags=[]
+ 489.50 STATE flying pos=(102,184,-287) v=21.5 hull=100.00 flags=[]
+ 490.00 STATE flying pos=(101,185,-297) v=20.9 hull=100.00 flags=[]
+ 490.50 STATE flying pos=(99,183,-307) v=21.7 hull=100.00 flags=[]
+ 491.00 STATE flying pos=(95,182,-317) v=21.2 hull=100.00 flags=[]
+ 491.50 STATE flying pos=(87,181,-323) v=20.3 hull=100.00 flags=[]
+ 492.00 STATE flying pos=(77,181,-326) v=19.3 hull=100.00 flags=[]
+ 492.50 STATE flying pos=(68,180,-324) v=18.3 hull=100.00 flags=[]
+ 492.73 AT (64,180,-323) height 180, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 493.00 STATE flying pos=(60,180,-320) v=17.4 hull=100.00 flags=[]
+ 493.50 STATE flying pos=(55,179,-313) v=16.5 hull=100.00 flags=[]
+ 494.00 STATE flying pos=(52,179,-306) v=15.7 hull=100.00 flags=[]
+ 494.50 STATE flying pos=(52,178,-298) v=15.0 hull=100.00 flags=[]
+ 495.00 STATE flying pos=(54,177,-291) v=14.8 hull=100.00 flags=[]
+ 495.50 SIGN turn
+ 495.50 STATE flying pos=(57,175,-285) v=14.8 hull=100.00 flags=[]
+ 496.00 STATE flying pos=(63,176,-280) v=14.8 hull=100.00 flags=[]
+ 496.50 STATE flying pos=(69,178,-277) v=14.8 hull=100.00 flags=[]
+ 497.00 SIGN rise
+ 497.00 STATE flying pos=(76,179,-276) v=14.8 hull=100.00 flags=[]
+ 497.50 STATE flying pos=(83,179,-276) v=14.8 hull=100.00 flags=[]
+ 497.73 AT (86,179,-277) height 179, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 498.00 STATE flying pos=(90,179,-279) v=14.8 hull=100.00 flags=[]
+ 498.20 SIGN (gone)
+ 498.50 STATE flying pos=(96,177,-283) v=14.8 hull=100.00 flags=[]
+ 499.00 STATE flying pos=(100,175,-289) v=14.8 hull=100.00 flags=[]
+ 499.50 STATE flying pos=(102,174,-296) v=14.8 hull=100.00 flags=[]
+ 500.00 STATE flying pos=(102,172,-303) v=14.8 hull=100.00 flags=[]
+ 500.50 STATE flying pos=(101,171,-310) v=14.8 hull=100.00 flags=[]
+ 501.00 STATE flying pos=(97,169,-316) v=14.8 hull=100.00 flags=[]
+ 501.50 STATE flying pos=(92,168,-321) v=14.8 hull=100.00 flags=[]
+ 502.00 STATE flying pos=(86,166,-325) v=14.8 hull=100.00 flags=[]
+ 502.40 GO ended early: flying to (100,320,-300)
+ 502.50 STATE flying pos=(79,165,-326) v=14.8 hull=100.00 flags=[]
+ 502.73 AT (75,164,-326) height 164, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 503.00 STATE flying pos=(71,163,-326) v=14.8 hull=100.00 flags=[]
+ 503.40 GO ended early: flying to (27,195,-298)
+ 503.50 STATE flying pos=(65,161,-323) v=14.8 hull=100.00 flags=[]
+ 504.00 STATE flying pos=(59,160,-319) v=14.8 hull=100.00 flags=[]
+ 504.40 GO ended early: flying to (36,192,-272)
+ 504.50 STATE flying pos=(55,158,-313) v=14.8 hull=100.00 flags=[]
+ 505.00 STATE flying pos=(52,157,-306) v=14.8 hull=100.00 flags=[]
+ 505.40 GO ended early: flying to (58,189,-254)
+ 505.50 STATE flying pos=(52,155,-299) v=14.8 hull=100.00 flags=[]
+ 506.00 STATE flying pos=(53,154,-292) v=14.8 hull=100.00 flags=[]
+ 506.40 GO ended early: flying to (86,186,-251)
+ 506.50 STATE flying pos=(57,152,-286) v=14.8 hull=100.00 flags=[]
+ 506.70 SIGN rise
+ 507.00 STATE flying pos=(62,153,-281) v=14.8 hull=100.00 flags=[]
+ 507.40 GO ended early: flying to (112,183,-264)
+ 507.50 STATE flying pos=(68,156,-277) v=14.8 hull=100.00 flags=[]
+ 507.73 AT (71,157,-276) height 157, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 508.00 STATE flying pos=(75,158,-276) v=14.8 hull=100.00 flags=[]
+ 508.40 GO ended early: flying to (126,185,-289)
+ 508.50 STATE flying pos=(82,160,-276) v=14.8 hull=100.00 flags=[]
+ 509.00 STATE flying pos=(89,161,-279) v=14.8 hull=100.00 flags=[]
+ 509.30 SIGN (gone)
+ 509.40 GO ended early: flying to (125,190,-317)
+ 509.50 STATE flying pos=(95,159,-283) v=14.8 hull=100.00 flags=[]
+ 510.00 STATE flying pos=(99,158,-289) v=14.8 hull=100.00 flags=[]
+ 510.40 GO ended early: flying to (109,190,-340)
+ 510.50 STATE flying pos=(102,156,-295) v=14.8 hull=100.00 flags=[]
+ 511.00 STATE flying pos=(102,155,-303) v=14.8 hull=100.00 flags=[]
+ 511.40 GO ended early: flying to (83,187,-351)
+ 511.50 STATE flying pos=(101,153,-310) v=14.8 hull=100.00 flags=[]
+ 512.00 STATE flying pos=(98,152,-316) v=14.8 hull=100.00 flags=[]
+ 512.40 GO ended early: flying to (55,184,-346)
+ 512.50 STATE flying pos=(93,150,-321) v=14.8 hull=100.00 flags=[]
+ 512.73 AT (90,149,-323) height 149, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 513.00 STATE flying pos=(86,149,-325) v=14.8 hull=100.00 flags=[]
+ 513.40 GO ended early: flying to (34,180,-327)
+ 513.50 STATE flying pos=(79,147,-326) v=14.8 hull=100.00 flags=[]
+ 514.00 STATE flying pos=(72,145,-326) v=14.8 hull=100.00 flags=[]
+ 514.40 GO ended early: flying to (27,177,-300)
+ 514.50 STATE flying pos=(65,144,-323) v=14.8 hull=100.00 flags=[]
+ 515.00 STATE flying pos=(59,142,-319) v=14.8 hull=100.00 flags=[]
+ 515.40 GO ended early: flying to (35,174,-273)
+ 515.50 SIGN turn
+ 515.50 STATE flying pos=(55,141,-314) v=14.8 hull=100.00 flags=[]
+ 516.00 STATE flying pos=(52,139,-307) v=14.8 hull=100.00 flags=[]
+ 516.40 GO ended early: flying to (57,171,-255)
+ 516.50 STATE flying pos=(52,138,-300) v=14.8 hull=100.00 flags=[]
+ 517.00 STATE flying pos=(53,136,-293) v=14.8 hull=100.00 flags=[]
+ 517.40 GO ended early: flying to (85,168,-251)
+ 517.50 STATE flying pos=(56,135,-286) v=14.8 hull=100.00 flags=[]
+ 517.73 AT (59,135,-284) height 135, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 517.80 SIGN rise
+ 518.00 STATE flying pos=(61,135,-281) v=14.8 hull=100.00 flags=[]
+ 518.40 GO ended early: flying to (111,165,-263)
+ 518.50 STATE flying pos=(68,138,-277) v=14.8 hull=100.00 flags=[]
+ 519.00 STATE flying pos=(75,140,-276) v=14.8 hull=100.00 flags=[]
+ 519.40 GO ended early: flying to (126,167,-287)
+ 519.50 STATE flying pos=(82,142,-276) v=14.8 hull=100.00 flags=[]
+ 520.00 STATE flying pos=(89,143,-278) v=14.8 hull=100.00 flags=[]
+ 520.40 SIGN (gone)
+ 520.40 GO ended early: flying to (125,172,-315)
+ 520.50 STATE flying pos=(94,142,-282) v=14.8 hull=100.00 flags=[]
+ 521.00 STATE flying pos=(99,140,-288) v=14.8 hull=100.00 flags=[]
+ 521.40 GO ended early: flying to (110,172,-339)
+ 521.50 STATE flying pos=(102,139,-295) v=14.8 hull=100.00 flags=[]
+ 522.00 STATE flying pos=(103,137,-302) v=14.8 hull=100.00 flags=[]
+ 522.40 GO ended early: flying to (84,169,-351)
+ 522.50 STATE flying pos=(101,136,-309) v=14.8 hull=100.00 flags=[]
+ 522.73 AT (100,135,-312) height 135, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 523.00 STATE flying pos=(98,134,-315) v=14.8 hull=100.00 flags=[]
+ 523.40 GO ended early: flying to (56,166,-347)
+ 523.50 STATE flying pos=(93,132,-321) v=14.8 hull=100.00 flags=[]
+ 524.00 STATE flying pos=(87,131,-324) v=14.8 hull=100.00 flags=[]
+ 524.40 GO ended early: flying to (35,163,-328)
+ 524.50 STATE flying pos=(80,129,-326) v=14.8 hull=100.00 flags=[]
+ 525.00 STATE flying pos=(73,128,-326) v=14.8 hull=100.00 flags=[]
+ 525.40 GO ended early: flying to (27,160,-301)
+ 525.50 STATE flying pos=(66,126,-324) v=14.8 hull=100.00 flags=[]
+ 526.00 STATE flying pos=(60,125,-320) v=14.8 hull=100.00 flags=[]
+ 526.40 GO ended early: flying to (34,157,-274)
+ 526.50 STATE flying pos=(55,123,-314) v=14.8 hull=100.00 flags=[]
+ 527.00 STATE flying pos=(53,122,-308) v=14.8 hull=100.00 flags=[]
+ 527.40 GO ended early: flying to (56,153,-255)
+ 527.50 STATE flying pos=(52,120,-300) v=14.8 hull=100.00 flags=[]
+ 527.73 AT (52,119,-297) height 119, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 528.00 STATE flying pos=(53,118,-293) v=14.8 hull=100.00 flags=[]
+ 528.40 GO ended early: flying to (84,150,-251)
+ 528.50 STATE flying pos=(56,117,-287) v=14.8 hull=100.00 flags=[]
+ 528.80 SIGN rise
+ 529.00 STATE flying pos=(61,117,-281) v=14.8 hull=100.00 flags=[]
+ 529.40 GO ended early: flying to (109,147,-262)
+ 529.50 STATE flying pos=(67,120,-278) v=14.8 hull=100.00 flags=[]
+ 530.00 STATE flying pos=(74,122,-276) v=14.8 hull=100.00 flags=[]
+ 530.40 GO ended early: flying to (125,149,-286)
+ 530.50 STATE flying pos=(81,124,-276) v=14.8 hull=100.00 flags=[]
+ 531.00 STATE flying pos=(88,125,-278) v=14.8 hull=100.00 flags=[]
+ 531.40 SIGN (gone)
+ 531.40 GO ended early: flying to (126,154,-314)
+ 531.50 STATE flying pos=(94,124,-282) v=14.8 hull=100.00 flags=[]
+ 532.00 STATE flying pos=(99,123,-287) v=14.8 hull=100.00 flags=[]
+ 532.40 GO ended early: flying to (111,155,-338)
+ 532.50 STATE flying pos=(102,121,-294) v=14.8 hull=100.00 flags=[]
+ 532.73 AT (102,120,-297) height 120, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 533.00 STATE flying pos=(103,120,-301) v=14.8 hull=100.00 flags=[]
+ 533.40 GO ended early: flying to (86,151,-351)
+ 533.50 STATE flying pos=(101,118,-308) v=14.8 hull=100.00 flags=[]
+ 534.00 STATE flying pos=(98,116,-315) v=14.8 hull=100.00 flags=[]
+ 534.40 GO ended early: flying to (58,148,-347)
+ 534.50 STATE flying pos=(94,115,-320) v=14.8 hull=100.00 flags=[]
+ 535.00 STATE flying pos=(88,113,-324) v=14.8 hull=100.00 flags=[]
+ 535.40 GO ended early: flying to (36,145,-329)
+ 535.50 SIGN turn
+ 535.50 STATE flying pos=(81,112,-326) v=14.8 hull=100.00 flags=[]
+ 536.00 STATE flying pos=(74,110,-326) v=14.8 hull=100.00 flags=[]
+ 536.40 GO ended early: flying to (27,142,-303)
+ 536.50 STATE flying pos=(67,109,-324) v=14.8 hull=100.00 flags=[]
+ 537.00 STATE flying pos=(61,107,-320) v=14.8 hull=100.00 flags=[]
+ 537.40 GO ended early: flying to (34,139,-275)
+ 537.50 STATE flying pos=(56,105,-315) v=14.8 hull=100.00 flags=[]
+ 537.73 AT (54,105,-312) height 105, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 538.00 STATE flying pos=(53,104,-308) v=14.8 hull=100.00 flags=[]
+ 538.40 GO ended early: flying to (54,136,-256)
+ 538.50 STATE flying pos=(52,102,-301) v=14.8 hull=100.00 flags=[]
+ 539.00 STATE flying pos=(53,101,-294) v=14.8 hull=100.00 flags=[]
+ 539.40 GO ended early: flying to (82,133,-251)
+ 539.50 STATE flying pos=(56,99,-287) v=14.8 hull=100.00 flags=[]
+ 539.90 SIGN rise
+ 540.00 STATE flying pos=(60,99,-282) v=14.8 hull=100.00 flags=[]
+ 540.40 GO ended early: flying to (108,130,-261)
+ 540.50 STATE flying pos=(66,102,-278) v=14.8 hull=100.00 flags=[]
+ 541.00 STATE flying pos=(73,104,-276) v=14.8 hull=100.00 flags=[]
+ 541.40 GO ended early: flying to (125,131,-284)
+ 541.50 STATE flying pos=(80,106,-276) v=14.8 hull=100.00 flags=[]
+ 542.00 STATE flying pos=(87,108,-278) v=14.8 hull=100.00 flags=[]
+ 542.40 GO ended early: flying to (126,136,-313)
+ 542.50 SIGN (gone)
+ 542.50 STATE flying pos=(93,107,-281) v=14.8 hull=100.00 flags=[]
+ 542.73 AT (96,106,-284) height 106, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 543.00 STATE flying pos=(98,105,-287) v=14.8 hull=100.00 flags=[]
+ 543.40 GO ended early: flying to (112,137,-337)
+ 543.50 STATE flying pos=(101,103,-293) v=14.8 hull=100.00 flags=[]
+ 544.00 STATE flying pos=(103,102,-300) v=14.8 hull=100.00 flags=[]
+ 544.40 GO ended early: flying to (87,134,-350)
+ 544.50 STATE flying pos=(102,100,-307) v=14.8 hull=100.00 flags=[]
+ 545.00 STATE flying pos=(99,99,-314) v=14.8 hull=100.00 flags=[]
+ 545.40 GO ended early: flying to (59,131,-348)
+ 545.50 STATE flying pos=(94,97,-320) v=14.8 hull=100.00 flags=[]
+ 546.00 STATE flying pos=(88,96,-324) v=14.8 hull=100.00 flags=[]
+ 546.40 GO ended early: flying to (36,128,-331)
+ 546.50 STATE flying pos=(81,94,-326) v=14.8 hull=100.00 flags=[]
+ 547.00 STATE flying pos=(74,93,-326) v=14.8 hull=100.00 flags=[]
+ 547.40 GO ended early: flying to (27,124,-304)
+ 547.50 STATE flying pos=(67,91,-324) v=14.8 hull=100.00 flags=[]
+ 547.73 AT (64,90,-323) height 90, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 548.00 STATE flying pos=(61,89,-321) v=14.8 hull=100.00 flags=[]
+ 548.40 GO ended early: flying to (33,121,-277)
+ 548.50 STATE flying pos=(56,88,-315) v=14.8 hull=100.00 flags=[]
+ 549.00 STATE flying pos=(53,86,-309) v=14.8 hull=100.00 flags=[]
+ 549.40 GO ended early: flying to (53,118,-257)
+ 549.50 STATE flying pos=(52,85,-302) v=14.8 hull=100.00 flags=[]
+ 550.00 STATE flying pos=(52,83,-295) v=14.8 hull=100.00 flags=[]
+ 550.40 GO ended early: flying to (81,115,-251)
+ 550.50 STATE flying pos=(55,82,-288) v=14.8 hull=100.00 flags=[]
+ 550.90 SIGN rise
+ 551.00 STATE flying pos=(60,82,-282) v=14.8 hull=100.00 flags=[]
+ 551.40 GO ended early: flying to (107,112,-261)
+ 551.50 STATE flying pos=(66,84,-278) v=14.8 hull=100.00 flags=[]
+ 552.00 STATE flying pos=(72,86,-276) v=14.8 hull=100.00 flags=[]
+ 552.40 GO ended early: flying to (124,113,-283)
+ 552.50 STATE flying pos=(80,88,-276) v=14.8 hull=100.00 flags=[]
+ 552.73 AT (83,89,-276) height 89, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 553.00 STATE flying pos=(87,90,-277) v=14.8 hull=100.00 flags=[]
+ 553.40 GO ended early: flying to (126,118,-311)
+ 553.50 SIGN (gone)
+ 553.50 STATE flying pos=(93,89,-281) v=14.8 hull=100.00 flags=[]
+ 554.00 STATE flying pos=(98,87,-286) v=14.8 hull=100.00 flags=[]
+ 554.40 GO ended early: flying to (113,119,-336)
+ 554.50 STATE flying pos=(101,86,-293) v=14.8 hull=100.00 flags=[]
+ 555.00 STATE flying pos=(102,84,-300) v=14.8 hull=100.00 flags=[]
+ 555.40 GO ended early: flying to (88,116,-350)
+ 555.50 SIGN turn
+ 555.50 STATE flying pos=(102,83,-307) v=14.8 hull=100.00 flags=[]
+ 556.00 STATE flying pos=(99,81,-313) v=14.8 hull=100.00 flags=[]
+ 556.40 GO ended early: flying to (60,113,-348)
+ 556.50 STATE flying pos=(95,80,-319) v=14.8 hull=100.00 flags=[]
+ 557.00 STATE flying pos=(89,78,-323) v=14.8 hull=100.00 flags=[]
+ 557.40 GO ended early: flying to (37,110,-332)
+ 557.50 STATE flying pos=(82,76,-326) v=14.8 hull=100.00 flags=[]
+ 557.73 AT (79,76,-326) height 76, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 558.00 STATE flying pos=(75,75,-326) v=14.8 hull=100.00 flags=[]
+ 558.40 GO ended early: flying to (27,107,-306)
+ 558.50 STATE flying pos=(68,73,-325) v=14.8 hull=100.00 flags=[]
+ 559.00 STATE flying pos=(62,72,-321) v=14.8 hull=100.00 flags=[]
+ 559.40 GO ended early: flying to (32,104,-278)
+ 559.50 STATE flying pos=(57,70,-316) v=14.8 hull=100.00 flags=[]
+ 560.00 SIGN (gone)
+ 560.00 STATE flying pos=(53,69,-310) v=14.8 hull=100.00 flags=[]
+ 560.40 GO ended early: flying to (52,101,-257)
+ 560.50 STATE flying pos=(52,67,-303) v=14.8 hull=100.00 flags=[]
+ 561.00 STATE flying pos=(52,66,-295) v=14.8 hull=100.00 flags=[]
+ 561.40 GO ended early: flying to (79,97,-251)
+ 561.50 STATE flying pos=(55,64,-289) v=14.8 hull=100.00 flags=[]
+ 562.00 SIGN rise
+ 562.00 STATE flying pos=(59,64,-283) v=14.8 hull=100.00 flags=[]
+ 562.40 GO ended early: flying to (106,94,-260)
+ 562.50 STATE flying pos=(65,65,-279) v=14.8 hull=100.00 flags=[]
+ 562.73 AT (68,67,-277) height 67, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 563.00 STATE flying pos=(72,68,-276) v=14.8 hull=100.00 flags=[]
+ 563.40 GO ended early: flying to (124,95,-282)
+ 563.50 STATE flying pos=(79,70,-276) v=14.8 hull=100.00 flags=[]
+ 564.00 STATE flying pos=(86,72,-277) v=14.8 hull=100.00 flags=[]
+ 564.40 GO ended early: flying to (127,100,-310)
+ 564.50 STATE flying pos=(92,71,-281) v=14.8 hull=100.00 flags=[]
+ 564.60 SIGN (gone)
+ 565.00 STATE flying pos=(97,70,-286) v=14.8 hull=100.00 flags=[]
+ 565.40 GO ended early: flying to (114,102,-335)
+ 565.50 STATE flying pos=(101,68,-292) v=14.8 hull=100.00 flags=[]
+ 566.00 STATE flying pos=(102,67,-299) v=14.8 hull=100.00 flags=[]
+ 566.40 GO ended early: flying to (90,99,-350)
+ 566.50 STATE flying pos=(102,65,-306) v=14.8 hull=100.00 flags=[]
+ 567.00 STATE flying pos=(100,64,-313) v=14.8 hull=100.00 flags=[]
+ 567.40 GO ended early: flying to (62,95,-349)
+ 567.50 STATE flying pos=(95,62,-319) v=14.8 hull=100.00 flags=[]
+ 567.73 AT (93,61,-321) height 61, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 568.00 STATE flying pos=(90,60,-323) v=14.8 hull=100.00 flags=[]
+ 568.40 GO ended early: flying to (38,92,-333)
+ 568.50 STATE flying pos=(83,59,-326) v=14.8 hull=100.00 flags=[]
+ 569.00 STATE flying pos=(76,57,-326) v=14.8 hull=100.00 flags=[]
+ 569.40 GO ended early: flying to (27,89,-307)
+ 569.50 STATE flying pos=(69,56,-325) v=14.8 hull=100.00 flags=[]
+ 570.00 STATE flying pos=(62,54,-322) v=14.8 hull=100.00 flags=[]
+ 570.40 GO ended early: flying to (32,86,-279)
+ 570.50 STATE flying pos=(57,53,-317) v=14.8 hull=100.00 flags=[]
+ 571.00 STATE flying pos=(53,51,-310) v=14.8 hull=100.00 flags=[]
+ 571.40 GO ended early: flying to (51,83,-258)
+ 571.50 STATE flying pos=(52,50,-303) v=14.8 hull=100.00 flags=[]
+ 572.00 STATE flying pos=(52,48,-296) v=14.8 hull=100.00 flags=[]
+ 572.40 GO ended early: flying to (78,80,-251)
+ 572.50 STATE flying pos=(55,46,-289) v=14.8 hull=100.00 flags=[]
+ 572.73 AT (56,46,-286) height 46, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 573.00 SIGN rise
+ 573.00 STATE flying pos=(59,46,-283) v=14.8 hull=100.00 flags=[]
+ 573.40 GO ended early: flying to (105,77,-259)
+ 573.50 STATE flying pos=(64,47,-279) v=14.8 hull=100.00 flags=[]
+ 574.00 STATE flying pos=(71,50,-276) v=14.8 hull=100.00 flags=[]
+ 574.40 GO ended early: flying to (123,77,-280)
+ 574.50 STATE flying pos=(78,52,-276) v=14.8 hull=100.00 flags=[]
+ 575.00 STATE flying pos=(85,54,-277) v=14.8 hull=100.00 flags=[]
+ 575.40 GO ended early: flying to (127,82,-308)
+ 575.50 STATE flying pos=(92,54,-280) v=14.8 hull=100.00 flags=[]
+ 575.60 SIGN (gone)
+ 576.00 STATE flying pos=(97,52,-285) v=14.8 hull=100.00 flags=[]
+ 576.40 SIGN turn
+ 576.40 GO ended early: flying to (115,84,-334)
+ 576.50 STATE flying pos=(101,51,-291) v=14.8 hull=100.00 flags=[]
+ 577.00 STATE flying pos=(102,49,-298) v=14.8 hull=100.00 flags=[]
+ 577.40 GO ended early: flying to (91,81,-349)
+ 577.50 STATE flying pos=(102,47,-305) v=14.8 hull=100.00 flags=[]
+ 577.73 AT (101,47,-309) height 47, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 578.00 STATE flying pos=(100,46,-312) v=14.8 hull=100.00 flags=[]
+ 578.40 GO ended early: flying to (63,78,-349)
+ 578.50 STATE flying pos=(96,44,-318) v=14.8 hull=100.00 flags=[]
+ 579.00 STATE flying pos=(90,43,-323) v=14.8 hull=100.00 flags=[]
+ 579.40 GO ended early: flying to (39,75,-334)
+ 579.50 STATE flying pos=(84,41,-325) v=14.8 hull=100.00 flags=[]
+ 580.00 STATE flying pos=(76,40,-326) v=14.8 hull=100.00 flags=[]
+ 580.40 GO ended early: flying to (27,72,-308)
+ 580.50 STATE flying pos=(69,38,-325) v=14.8 hull=100.00 flags=[]
+ 580.90 SIGN (gone)
+ 581.00 STATE flying pos=(63,37,-322) v=14.8 hull=100.00 flags=[]
+ 581.40 GO ended early: flying to (31,68,-280)
+ 581.50 STATE flying pos=(57,35,-317) v=14.8 hull=100.00 flags=[]
+ 582.00 STATE flying pos=(54,33,-311) v=14.8 hull=100.00 flags=[]
+ 582.40 GO ended early: flying to (49,65,-259)
+ 582.50 STATE flying pos=(52,32,-304) v=14.8 hull=100.00 flags=[]
+ 582.73 AT (52,31,-301) height 31, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 583.00 STATE flying pos=(52,30,-297) v=14.8 hull=100.00 flags=[]
+ 583.40 GO ended early: flying to (76,62,-251)
+ 583.50 STATE flying pos=(54,29,-290) v=14.8 hull=100.00 flags=[]
+ 584.00 STATE flying pos=(58,28,-284) v=14.8 hull=100.00 flags=[]
+ 584.10 SIGN rise
+ 584.40 GO ended early: flying to (104,59,-258)
+ 584.50 STATE flying pos=(64,29,-279) v=14.8 hull=100.00 flags=[]
+ 585.00 STATE flying pos=(70,32,-276) v=14.8 hull=100.00 flags=[]
+ 585.40 GO ended early: flying to (123,59,-279)
+ 585.50 STATE flying pos=(77,34,-275) v=14.8 hull=100.00 flags=[]
+ 586.00 STATE flying pos=(85,36,-277) v=14.8 hull=100.00 flags=[]
+ 586.40 GO ended early: flying to (127,64,-307)
+ 586.50 STATE flying pos=(91,36,-280) v=14.8 hull=100.00 flags=[]
+ 586.70 SIGN (gone)
+ 587.00 STATE flying pos=(96,35,-284) v=14.8 hull=100.00 flags=[]
+ 587.40 GO ended early: flying to (116,66,-333)
+ 587.50 STATE flying pos=(100,33,-291) v=14.8 hull=100.00 flags=[]
+ 587.73 AT (101,32,-294) height 32, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 588.00 STATE flying pos=(102,31,-297) v=14.8 hull=100.00 flags=[]
+ 588.40 GO ended early: flying to (93,63,-349)
+ 588.50 STATE flying pos=(102,30,-305) v=14.8 hull=100.00 flags=[]
+ 589.00 STATE flying pos=(100,28,-312) v=14.8 hull=100.00 flags=[]
+ 589.40 GO ended early: flying to (64,60,-350)
+ 589.50 STATE flying pos=(96,27,-318) v=14.8 hull=100.00 flags=[]
+ 590.00 STATE flying pos=(91,25,-322) v=14.8 hull=100.00 flags=[]
+ 590.40 GO ended early: flying to (40,57,-335)
+ 590.50 STATE flying pos=(84,24,-325) v=14.8 hull=100.00 flags=[]
+ 591.00 STATE flying pos=(77,22,-326) v=14.8 hull=100.00 flags=[]
+ 591.40 GO ended early: flying to (28,54,-310)
+ 591.50 STATE flying pos=(70,21,-325) v=14.8 hull=100.00 flags=[]
+ 592.00 STATE flying pos=(63,19,-322) v=14.8 hull=100.00 flags=[]
+ 592.40 GO ended early: flying to (31,51,-282)
+ 592.50 STATE flying pos=(58,17,-318) v=14.8 hull=100.00 flags=[]
+ 592.73 AT (56,17,-315) height 17, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 593.00 STATE flying pos=(54,16,-312) v=14.8 hull=100.00 flags=[]
+ 593.40 GO ended early: flying to (48,48,-260)
+ 593.50 STATE flying pos=(52,14,-305) v=14.8 hull=100.00 flags=[]
+ 594.00 STATE flying pos=(52,13,-297) v=14.8 hull=100.00 flags=[]
+ 594.40 GO ended early: flying to (75,45,-251)
+ 594.50 STATE flying pos=(54,11,-291) v=14.8 hull=100.00 flags=[]
+ 595.00 STATE flying pos=(58,10,-284) v=14.8 hull=100.00 flags=[]
+ 595.10 SIGN rise
+ 595.40 GO ended early: flying to (102,41,-257)
+ 595.50 STATE flying pos=(63,11,-280) v=14.8 hull=100.00 flags=[]
+ 596.00 STATE flying pos=(70,14,-277) v=14.8 hull=100.00 flags=[]
+ 596.40 GO ended early: flying to (122,41,-278)
+ 596.50 STATE flying pos=(77,16,-275) v=14.8 hull=100.00 flags=[]
+ 597.00 STATE flying pos=(84,18,-276) v=14.8 hull=100.00 flags=[]
+ 597.40 GO ended early: flying to (127,46,-306)
+ 597.50 STATE flying pos=(90,18,-279) v=14.8 hull=100.00 flags=[]
+ 597.70 SIGN (gone)
+ 597.73 AT (93,18,-281) height 18, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 598.00 STATE flying pos=(96,17,-284) v=14.8 hull=100.00 flags=[]
+ 598.40 GO ended early: flying to (117,49,-332)
+ 598.50 SIGN turn
+ 598.50 STATE flying pos=(100,15,-290) v=14.8 hull=100.00 flags=[]
+ 599.00 STATE flying pos=(102,14,-297) v=14.8 hull=100.00 flags=[]
+ 599.40 GO ended early: flying to (94,46,-348)
+ 599.50 STATE flying pos=(102,12,-304) v=14.8 hull=100.00 flags=[]
+ 600.00 STATE flying pos=(100,11,-311) v=14.8 hull=100.00 flags=[]
+ 600.40 GO ended early: flying to (66,43,-350)
+ 600.50 STATE flying pos=(97,9,-317) v=14.8 hull=100.00 flags=[]
+ 601.00 STATE flying pos=(91,8,-322) v=14.8 hull=100.00 flags=[]
+ 601.40 GO ended early: flying to (41,39,-336)
+ 601.50 STATE flying pos=(85,6,-325) v=14.8 hull=100.00 flags=[]
+ 602.00 STATE flying pos=(78,4,-326) v=14.8 hull=100.00 flags=[]
+ 602.40 GO ended early: flying to (28,36,-311)
+ 602.50 STATE flying pos=(71,3,-325) v=14.8 hull=100.00 flags=[]
+ 602.73 AT (67,2,-324) height 2, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 603.00 SIGN (gone)
+ 603.00 STATE flying pos=(64,1,-323) v=14.8 hull=100.00 flags=[]
+ 603.40 GO ended early: flying to (30,33,-283)
+ 603.50 STATE flying pos=(58,-0,-318) v=14.8 hull=100.00 flags=[]
+ 604.00 STATE flying pos=(54,-2,-312) v=14.8 hull=100.00 flags=[]
+ 604.08 EVENT cloud_entered player
+ 604.40 GO ended early: flying to (47,30,-260)
+ 604.50 STATE flying pos=(52,-3,-305) v=14.8 hull=100.00 flags=["cloud"]
+ 605.00 STATE flying pos=(52,-5,-298) v=14.8 hull=100.00 flags=["cloud"]
+ 605.40 GO ended early: flying to (74,27,-251)
+ 605.50 STATE flying pos=(54,-6,-291) v=14.8 hull=100.00 flags=["cloud"]
+ 606.00 STATE flying pos=(57,-8,-285) v=14.8 hull=100.00 flags=["cloud"]
+ 606.20 SIGN rise
+ 606.40 GO ended early: flying to (101,24,-257)
+ 606.50 STATE flying pos=(63,-7,-280) v=14.8 hull=100.00 flags=["cloud"]
+ 607.00 STATE flying pos=(69,-4,-277) v=14.8 hull=100.00 flags=["cloud"]
+ 607.40 GO ended early: flying to (121,23,-277)
+ 607.50 STATE flying pos=(76,-2,-276) v=14.8 hull=100.00 flags=["cloud"]
+ 607.67 EVENT cloud_left player
+ 607.73 AT (79,-1,-276) height -1, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 608.00 STATE flying pos=(83,0,-276) v=14.8 hull=100.00 flags=[]
+ 608.40 GO ended early: flying to (127,28,-304)
+ 608.50 STATE flying pos=(90,1,-279) v=14.8 hull=100.00 flags=[]
+ 608.80 SIGN (gone)
+ 609.00 STATE flying pos=(96,-1,-283) v=14.8 hull=100.00 flags=[]
+ 609.40 GO ended early: flying to (118,31,-331)
+ 609.43 EVENT cloud_entered player
+ 609.50 STATE flying pos=(100,-2,-289) v=14.8 hull=100.00 flags=["cloud"]
+ 610.00 STATE flying pos=(102,-4,-296) v=14.8 hull=100.00 flags=["cloud"]
+ 610.40 GO ended early: flying to (95,28,-348)
+ 610.50 STATE flying pos=(102,-5,-303) v=14.8 hull=100.00 flags=["cloud"]
+ 611.00 STATE flying pos=(101,-7,-310) v=14.8 hull=100.00 flags=["cloud"]
+ 611.40 GO ended early: flying to (67,25,-350)
+ 611.50 STATE flying pos=(97,-8,-317) v=14.8 hull=100.00 flags=["cloud"]
+ 612.00 STATE flying pos=(92,-10,-322) v=14.8 hull=100.00 flags=["cloud"]
+ 612.40 GO ended early: flying to (42,22,-337)
+ 612.50 STATE flying pos=(86,-12,-325) v=14.8 hull=100.00 flags=["cloud"]
+ 612.73 AT (82,-12,-326) height -12, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 613.00 STATE flying pos=(79,-13,-326) v=14.8 hull=100.00 flags=["cloud"]
+ 613.40 GO ended early: flying to (28,19,-313)
+ 613.50 STATE flying pos=(71,-15,-326) v=14.8 hull=100.00 flags=["cloud"]
+ 614.00 STATE flying pos=(65,-16,-323) v=14.8 hull=100.00 flags=["cloud"]
+ 614.40 GO ended early: flying to (30,16,-284)
+ 614.50 STATE flying pos=(59,-18,-319) v=14.8 hull=100.00 flags=["cloud"]
+ 615.00 STATE flying pos=(55,-19,-313) v=14.8 hull=100.00 flags=["cloud"]
+ 615.40 GO ended early: flying to (46,12,-261)
+ 615.50 STATE flying pos=(52,-21,-306) v=14.8 hull=100.00 flags=["cloud"]
+ 616.00 STATE flying pos=(52,-23,-299) v=14.8 hull=100.00 flags=["cloud"]
+ 616.40 GO ended early: flying to (72,9,-251)
+ 616.50 STATE flying pos=(53,-24,-292) v=14.8 hull=100.00 flags=["cloud"]
+ 617.00 STATE flying pos=(57,-25,-286) v=14.8 hull=100.00 flags=["cloud"]
+ 617.20 SIGN rise
+ 617.40 GO ended early: flying to (100,6,-256)
+ 617.50 STATE flying pos=(62,-24,-281) v=14.8 hull=100.00 flags=["cloud"]
+ 617.73 AT (65,-23,-279) height -23, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 618.00 STATE flying pos=(68,-22,-277) v=14.8 hull=100.00 flags=["cloud"]
+ 618.40 GO ended early: flying to (120,5,-275)
+ 618.50 STATE flying pos=(75,-20,-276) v=14.8 hull=100.00 flags=["cloud"]
+ 619.00 STATE flying pos=(82,-17,-276) v=14.8 hull=100.00 flags=["cloud"]
+ 619.40 GO ended early: flying to (127,10,-303)
+ 619.50 STATE flying pos=(89,-17,-279) v=14.8 hull=100.00 flags=["cloud"]
+ 619.80 SIGN (gone)
+ 620.00 STATE flying pos=(95,-18,-283) v=14.8 hull=100.00 flags=["cloud"]
+ 620.40 GO ended early: flying to (119,13,-330)
+ 620.50 STATE flying pos=(99,-20,-289) v=14.8 hull=100.00 flags=["cloud"]
+ 620.60 SIGN turn
+ 621.00 STATE flying pos=(102,-21,-295) v=14.8 hull=100.00 flags=["cloud"]
+ 621.40 GO ended early: flying to (97,10,-347)
+ 621.50 STATE flying pos=(102,-23,-303) v=14.8 hull=100.00 flags=["cloud"]
+ 622.00 STATE flying pos=(101,-25,-310) v=14.8 hull=100.00 flags=["cloud"]
+ 622.40 GO ended early: flying to (69,7,-351)
+ 622.50 STATE flying pos=(98,-26,-316) v=14.8 hull=100.00 flags=["cloud"]
+ 622.73 AT (95,-27,-319) height -27, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 623.00 STATE flying pos=(93,-28,-321) v=14.8 hull=100.00 flags=["cloud"]
+ 623.40 GO ended early: flying to (43,4,-338)
+ 623.50 STATE flying pos=(86,-29,-325) v=14.8 hull=100.00 flags=["cloud"]
+ 624.00 STATE flying pos=(79,-31,-326) v=14.8 hull=100.00 flags=["cloud"]
+ 624.40 GO ended early: flying to (28,1,-314)
+ 624.50 STATE flying pos=(72,-32,-326) v=14.8 hull=100.00 flags=["cloud"]
+ 625.00 STATE flying pos=(65,-34,-323) v=14.8 hull=100.00 flags=["cloud"]
+ 625.10 SIGN (gone)
+ 625.40 GO ended early: flying to (29,-2,-286)
+ 625.50 STATE flying pos=(59,-35,-319) v=14.8 hull=100.00 flags=["cloud"]
+ 626.00 STATE flying pos=(55,-37,-314) v=14.8 hull=100.00 flags=["cloud"]
+ 626.40 GO ended early: flying to (45,-5,-262)
+ 626.50 STATE flying pos=(52,-39,-307) v=14.8 hull=100.00 flags=["cloud"]
+ 627.00 STATE flying pos=(52,-40,-300) v=14.8 hull=100.00 flags=["cloud"]
+ 627.40 GO ended early: flying to (71,-8,-251)
+ 627.50 STATE flying pos=(53,-42,-293) v=14.8 hull=100.00 flags=["cloud"]
+ 627.73 AT (54,-42,-289) height -42, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 628.00 STATE flying pos=(56,-43,-286) v=14.8 hull=100.00 flags=["cloud"]
+ 628.30 SIGN rise
+ 628.40 GO ended early: flying to (99,-11,-255)
+ 628.50 STATE flying pos=(61,-42,-281) v=14.8 hull=100.00 flags=["cloud"]
+ 629.00 STATE flying pos=(68,-40,-277) v=14.8 hull=100.00 flags=["cloud"]
+ 629.40 GO ended early: flying to (120,-13,-274)
+ 629.50 STATE flying pos=(75,-38,-276) v=14.8 hull=100.00 flags=["cloud"]
+ 630.00 STATE flying pos=(82,-35,-276) v=14.8 hull=100.00 flags=["cloud"]
+ 630.40 GO ended early: flying to (127,-8,-301)
+ 630.50 STATE flying pos=(89,-35,-278) v=14.8 hull=100.00 flags=["cloud"]
+ 630.90 SIGN (gone)
+ 631.00 STATE flying pos=(94,-36,-282) v=14.8 hull=100.00 flags=["cloud"]
+ 631.40 GO ended early: flying to (119,-5,-328)
+ 631.50 STATE flying pos=(99,-37,-288) v=14.8 hull=100.00 flags=["cloud"]
+ 632.00 STATE flying pos=(102,-39,-295) v=14.8 hull=100.00 flags=["cloud"]
+ 632.40 GO ended early: flying to (98,-7,-347)
+ 632.50 STATE flying pos=(103,-41,-302) v=14.8 hull=100.00 flags=["cloud"]
+ 632.73 AT (102,-41,-305) height -41, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 633.00 STATE flying pos=(101,-42,-309) v=14.8 hull=100.00 flags=["cloud"]
+ 633.40 GO ended early: flying to (70,-10,-351)
+ 633.50 STATE flying pos=(98,-44,-315) v=14.8 hull=100.00 flags=["cloud"]
+ 634.00 STATE flying pos=(93,-45,-321) v=14.8 hull=100.00 flags=["cloud"]
+ 634.40 GO ended early: flying to (44,-13,-339)
+ 634.50 STATE flying pos=(87,-47,-324) v=14.8 hull=100.00 flags=["cloud"]
+ 635.00 STATE flying pos=(80,-48,-326) v=14.8 hull=100.00 flags=["cloud"]
+ 635.40 GO ended early: flying to (29,-17,-315)
+ 635.50 STATE flying pos=(73,-50,-326) v=14.8 hull=100.00 flags=["cloud"]
+ 636.00 STATE flying pos=(66,-52,-324) v=14.8 hull=100.00 flags=["cloud"]
+ 636.40 GO ended early: flying to (29,-20,-287)
+ 636.50 STATE flying pos=(60,-53,-320) v=14.8 hull=100.00 flags=["cloud"]
+ 637.00 STATE flying pos=(55,-55,-314) v=14.8 hull=100.00 flags=["cloud"]
+ 637.40 GO ended early: flying to (44,-23,-263)
+ 637.50 STATE flying pos=(53,-56,-308) v=14.8 hull=100.00 flags=["cloud"]
+ 637.73 AT (52,-57,-304) height -57, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 638.00 STATE flying pos=(52,-58,-300) v=14.8 hull=100.00 flags=["cloud"]
+ 638.40 GO ended early: flying to (69,-26,-251)
+ 638.50 STATE flying pos=(53,-59,-293) v=14.8 hull=100.00 flags=["cloud"]
+ 638.72 EVENT kite_fell player cloud_sea
+ 638.73 EVENT phase_changed flying down
+ 638.73 EVENT bell_rung player (54,-60,-290)
+ 638.75 GO ended early: down to (97,-29,-255)
+ 638.77 PICTURE a_up_by_nose  wall 499 s
+ 638.77 GO ended early: down to (-150,292,0)
+ 639.00 STATE down pos=(56,-61,-287) v=15.6 hull=100.00 flags=["cloud", "fallen"]
+ 639.50 STATE down pos=(58,-61,-279) v=17.0 hull=100.00 flags=["cloud", "fallen"]
+ 639.78 PICTURE a_at_hives  wall 501 s
+ 640.00 STATE down pos=(60,-61,-271) v=18.0 hull=100.00 flags=["cloud", "fallen"]
+ 640.50 STATE down pos=(60,-61,-263) v=18.4 hull=100.00 flags=["cloud", "fallen"]
+ 640.75 EVENT bell_rung player (59,-61,-259)
+ 641.00 STATE down pos=(58,-61,-255) v=18.7 hull=100.00 flags=["cloud", "fallen"]
+ 641.23 EVENT kite_added player
+ 641.23 EVENT phase_changed down flying
+ 641.23 EVENT flight_started pascos_stairs 1
+ 641.25 EVENT line_spoken pasco a1_f2_210
+ 641.30 AIR pasco: Up you come, love. Mind the bees.
+ 641.50 STATE flying pos=(-8,176,-272) v=33.6 hull=100.00 flags=[]
+ 642.00 STATE flying pos=(-24,176,-270) v=31.7 hull=100.00 flags=[]
+ 642.50 STATE flying pos=(-35,176,-259) v=29.9 hull=100.00 flags=[]
+ 642.73 AT (-36,176,-253) height 176, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 643.00 STATE flying pos=(-36,176,-245) v=28.2 hull=100.00 flags=[]
+ 643.50 STATE flying pos=(-29,176,-234) v=26.6 hull=100.00 flags=[]
+ 644.00 STATE flying pos=(-17,176,-229) v=25.1 hull=100.00 flags=[]
+ 644.50 STATE flying pos=(-5,176,-231) v=23.6 hull=100.00 flags=[]
+ 644.60 AIR (gone)
+ 645.00 STATE flying pos=(4,176,-238) v=22.2 hull=100.00 flags=[]
+ 645.40 SIGN rise
+ 645.50 STATE flying pos=(8,177,-248) v=20.9 hull=100.00 flags=[]
+ 645.78 follows the sign to (inf,inf,inf)
+ 646.00 STATE flying pos=(8,178,-258) v=20.0 hull=100.00 flags=[]
+ 646.40 SIGN (gone)
+ 646.50 STATE flying pos=(4,177,-267) v=19.4 hull=100.00 flags=[]
+ 647.00 STATE flying pos=(-3,176,-273) v=18.5 hull=100.00 flags=[]
+ 647.50 STATE flying pos=(-11,176,-277) v=18.0 hull=100.00 flags=[]
+ 647.73 AT (-15,175,-278) height 175, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 648.00 STATE flying pos=(-20,175,-279) v=19.1 hull=100.00 flags=[]
+ 648.50 STATE flying pos=(-29,175,-282) v=20.1 hull=100.00 flags=[]
+ 649.00 STATE flying pos=(-39,174,-285) v=21.0 hull=100.00 flags=[]
+ 649.50 STATE flying pos=(-50,173,-287) v=22.0 hull=100.00 flags=[]
+ 650.00 STATE flying pos=(-61,173,-290) v=22.8 hull=100.00 flags=[]
+ 650.50 STATE flying pos=(-71,174,-293) v=22.6 hull=100.00 flags=[]
+ 651.00 STATE flying pos=(-82,176,-296) v=22.4 hull=100.00 flags=[]
+ 651.50 STATE flying pos=(-93,177,-299) v=22.3 hull=100.00 flags=[]
+ 652.00 STATE flying pos=(-103,179,-303) v=22.3 hull=100.00 flags=[]
+ 652.50 STATE flying pos=(-114,180,-307) v=22.4 hull=100.00 flags=[]
+ 652.73 AT (-119,181,-309) height 181, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 652.90 SIGN rise
+ 653.00 STATE flying pos=(-124,183,-311) v=22.4 hull=100.00 flags=[]
+ 653.20 PICTURE a_sign_0  wall 513 s
+ 653.50 STATE flying pos=(-134,187,-314) v=22.3 hull=100.00 flags=[]
+ 654.00 STATE flying pos=(-145,191,-315) v=20.9 hull=100.00 flags=[]
+ 654.50 STATE flying pos=(-155,194,-312) v=19.3 hull=100.00 flags=[]
+ 655.00 STATE flying pos=(-162,196,-306) v=19.0 hull=100.00 flags=[]
+ 655.50 STATE flying pos=(-170,199,-301) v=17.9 hull=100.00 flags=[]
+ 656.00 STATE flying pos=(-178,202,-300) v=16.7 hull=100.00 flags=[]
+ 656.50 STATE flying pos=(-186,204,-301) v=15.5 hull=100.00 flags=[]
+ 657.00 STATE flying pos=(-193,206,-304) v=15.1 hull=100.00 flags=[]
+ 657.50 STATE flying pos=(-199,207,-309) v=15.5 hull=100.00 flags=[]
+ 657.73 AT (-201,208,-312) height 208, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 658.00 STATE flying pos=(-203,209,-316) v=15.9 hull=100.00 flags=[]
+ 658.50 STATE flying pos=(-206,211,-323) v=16.0 hull=100.00 flags=[]
+ 659.00 STATE flying pos=(-208,212,-331) v=15.3 hull=100.00 flags=[]
+ 659.50 STATE flying pos=(-207,213,-338) v=15.3 hull=100.00 flags=[]
+ 660.00 STATE flying pos=(-204,214,-345) v=15.7 hull=100.00 flags=[]
+ 660.50 STATE flying pos=(-200,216,-352) v=15.9 hull=100.00 flags=[]
+ 661.00 STATE flying pos=(-194,218,-357) v=15.7 hull=100.00 flags=[]
+ 661.50 STATE flying pos=(-187,220,-362) v=16.7 hull=100.00 flags=[]
+ 662.00 STATE flying pos=(-180,222,-366) v=16.6 hull=100.00 flags=[]
+ 662.50 STATE flying pos=(-172,225,-368) v=17.5 hull=100.00 flags=[]
+ 662.73 AT (-168,226,-369) height 226, piece washing turned <null>, way (inf,inf,inf), goal shown 'false'
+ 663.00 STATE flying pos=(-163,227,-369) v=16.9 hull=100.00 flags=[]
+ 663.50 STATE flying pos=(-154,229,-369) v=17.6 hull=100.00 flags=[]
+ 664.00 STATE flying pos=(-146,231,-366) v=17.0 hull=100.00 flags=[]
+ 664.50 STATE flying pos=(-139,234,-362) v=17.5 hull=100.00 flags=[]
+ 664.57 EVENT gate_passed player 1
+ 664.57 EVENT line_spoken pasco a1_f2_190
+ 664.60 AIR pasco: Last one's shy. Dark rock, full sun.
+ 665.00 STATE flying pos=(-132,236,-357) v=16.9 hull=100.00 flags=[]
+ 665.50 STATE flying pos=(-127,238,-350) v=17.4 hull=100.00 flags=[]
+ 666.00 STATE flying pos=(-123,240,-342) v=16.5 hull=100.00 flags=[]
+ 666.50 STATE flying pos=(-122,242,-334) v=17.1 hull=100.00 flags=[]
+ 667.00 STATE flying pos=(-122,243,-326) v=16.2 hull=100.00 flags=[]
+ 667.50 STATE flying pos=(-123,244,-318) v=16.6 hull=100.00 flags=[]
+ 667.73 AT (-125,244,-314) height 244, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 668.00 STATE flying pos=(-127,245,-310) v=15.8 hull=100.00 flags=[]
+ 668.20 AIR (gone)
+ 668.20 SIGN (gone)
+ 668.50 STATE flying pos=(-132,245,-304) v=16.5 hull=100.00 flags=[]
+ 669.00 STATE flying pos=(-138,246,-299) v=15.6 hull=100.00 flags=[]
+ 669.50 STATE flying pos=(-145,246,-295) v=16.3 hull=100.00 flags=[]
+ 670.00 STATE flying pos=(-152,246,-292) v=15.9 hull=100.00 flags=[]
+ 670.50 STATE flying pos=(-160,246,-292) v=16.0 hull=100.00 flags=[]
+ 671.00 STATE flying pos=(-168,246,-292) v=16.1 hull=100.00 flags=[]
+ 671.50 STATE flying pos=(-176,246,-295) v=15.7 hull=100.00 flags=[]
+ 672.00 STATE flying pos=(-183,246,-299) v=16.3 hull=100.00 flags=[]
+ 672.50 STATE flying pos=(-188,246,-304) v=15.5 hull=100.00 flags=[]
+ 672.73 AT (-191,246,-307) height 246, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 673.00 STATE flying pos=(-193,246,-310) v=16.4 hull=100.00 flags=[]
+ 673.50 STATE flying pos=(-197,246,-318) v=15.7 hull=100.00 flags=[]
+ 674.00 STATE flying pos=(-198,246,-325) v=16.2 hull=100.00 flags=[]
+ 674.50 STATE flying pos=(-199,246,-333) v=15.9 hull=100.00 flags=[]
+ 675.00 STATE flying pos=(-197,246,-341) v=15.9 hull=100.00 flags=[]
+ 675.50 STATE flying pos=(-194,246,-349) v=16.2 hull=100.00 flags=[]
+ 676.00 STATE flying pos=(-189,246,-355) v=15.6 hull=100.00 flags=[]
+ 676.50 STATE flying pos=(-184,246,-361) v=16.4 hull=100.00 flags=[]
+ 677.00 STATE flying pos=(-177,246,-365) v=15.5 hull=100.00 flags=[]
+ 677.50 STATE flying pos=(-169,246,-367) v=16.4 hull=100.00 flags=[]
+ 677.73 AT (-166,246,-368) height 246, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 678.00 STATE flying pos=(-161,246,-369) v=15.8 hull=100.00 flags=[]
+ 678.22 PICTURE a_sign_0_after  wall 526 s
+ 678.50 STATE flying pos=(-154,246,-368) v=15.9 hull=100.00 flags=[]
+ 679.00 STATE flying pos=(-146,246,-365) v=15.3 hull=100.00 flags=[]
+ 679.50 STATE flying pos=(-140,246,-361) v=14.9 hull=100.00 flags=[]
+ 680.00 STATE flying pos=(-136,245,-355) v=14.8 hull=100.00 flags=[]
+ 680.30 SIGN turn
+ 680.50 STATE flying pos=(-133,244,-348) v=14.8 hull=100.00 flags=[]
+ 681.00 STATE flying pos=(-133,243,-341) v=15.4 hull=100.00 flags=[]
+ 681.50 STATE flying pos=(-133,243,-333) v=17.1 hull=100.00 flags=[]
+ 681.80 SIGN rise
+ 682.00 STATE flying pos=(-133,243,-324) v=18.5 hull=100.00 flags=[]
+ 682.50 STATE flying pos=(-133,243,-315) v=19.6 hull=100.00 flags=[]
+ 682.73 AT (-133,243,-310) height 243, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 683.00 STATE flying pos=(-133,244,-304) v=20.6 hull=100.00 flags=[]
+ 683.50 STATE flying pos=(-133,244,-294) v=21.6 hull=100.00 flags=[]
+ 683.90 SIGN (gone)
+ 684.00 STATE flying pos=(-133,244,-283) v=22.5 hull=100.00 flags=[]
+ 684.50 STATE flying pos=(-133,244,-272) v=22.9 hull=100.00 flags=[]
+ 685.00 STATE flying pos=(-133,245,-260) v=22.8 hull=100.00 flags=[]
+ 685.50 STATE flying pos=(-133,246,-249) v=23.0 hull=100.00 flags=[]
+ 686.00 STATE flying pos=(-133,247,-237) v=23.1 hull=100.00 flags=[]
+ 686.50 STATE flying pos=(-133,249,-226) v=23.2 hull=100.00 flags=[]
+ 687.00 STATE flying pos=(-133,250,-214) v=23.3 hull=100.00 flags=[]
+ 687.50 STATE flying pos=(-133,251,-203) v=23.3 hull=100.00 flags=[]
+ 687.73 AT (-133,251,-197) height 251, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 688.00 STATE flying pos=(-133,252,-191) v=23.4 hull=100.00 flags=[]
+ 688.50 STATE flying pos=(-133,253,-179) v=23.4 hull=100.00 flags=[]
+ 689.00 STATE flying pos=(-133,255,-168) v=23.4 hull=100.00 flags=[]
+ 689.50 STATE flying pos=(-133,256,-156) v=23.4 hull=100.00 flags=[]
+ 690.00 STATE flying pos=(-133,258,-145) v=23.3 hull=100.00 flags=[]
+ 690.50 STATE flying pos=(-133,259,-133) v=23.2 hull=100.00 flags=[]
+ 691.00 STATE flying pos=(-133,261,-122) v=23.2 hull=100.00 flags=[]
+ 691.50 STATE flying pos=(-133,262,-110) v=23.2 hull=100.00 flags=[]
+ 692.00 STATE flying pos=(-133,264,-99) v=23.0 hull=100.00 flags=[]
+ 692.50 STATE flying pos=(-134,265,-87) v=23.0 hull=100.00 flags=[]
+ 692.73 AT (-135,266,-82) height 266, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 693.00 STATE flying pos=(-135,267,-76) v=23.0 hull=100.00 flags=[]
+ 693.50 STATE flying pos=(-137,268,-65) v=22.9 hull=100.00 flags=[]
+ 694.00 STATE flying pos=(-138,269,-53) v=22.9 hull=100.00 flags=[]
+ 694.50 STATE flying pos=(-139,271,-42) v=22.9 hull=100.00 flags=[]
+ 694.80 EVENT line_spoken tam any_astray_2
+ 694.90 AIR tam: It's behind me. Turn round, Tam.
+ 695.00 STATE flying pos=(-141,272,-31) v=22.8 hull=100.00 flags=[]
+ 695.33 follows the sign to (-430,150,-70)
+ 695.50 STATE flying pos=(-143,274,-20) v=22.8 hull=100.00 flags=[]
+ 696.00 STATE flying pos=(-147,274,-9) v=21.8 hull=100.00 flags=[]
+ 696.38 EVENT hull_changed player 89.62
+ 696.50 STATE flying pos=(-153,276,-2) v=21.7 hull=89.62 flags=[]
+ 697.00 STATE flying pos=(-160,281,6) v=20.4 hull=89.62 flags=[]
+ 697.50 STATE flying pos=(-168,281,11) v=19.3 hull=89.62 flags=[]
+ 697.73 AT (-172,281,12) height 281, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 698.00 STATE flying pos=(-177,280,12) v=18.7 hull=89.62 flags=[]
+ 698.10 AIR (gone)
+ 698.50 STATE flying pos=(-186,279,11) v=18.7 hull=89.62 flags=[]
+ 699.00 STATE flying pos=(-195,279,8) v=19.7 hull=89.62 flags=[]
+ 699.50 STATE flying pos=(-205,278,5) v=20.7 hull=89.62 flags=[]
+ 700.00 STATE flying pos=(-215,277,2) v=21.6 hull=89.62 flags=[]
+ 700.50 STATE flying pos=(-226,277,-2) v=22.5 hull=89.62 flags=[]
+ 701.00 STATE flying pos=(-237,276,-5) v=23.3 hull=89.62 flags=[]
+ 701.50 STATE flying pos=(-248,276,-8) v=24.0 hull=89.62 flags=[]
+ 702.00 STATE flying pos=(-260,276,-12) v=24.6 hull=89.62 flags=[]
+ 702.50 STATE flying pos=(-271,276,-16) v=25.1 hull=89.62 flags=[]
+ 702.73 AT (-277,276,-17) height 276, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 703.00 STATE flying pos=(-284,276,-20) v=25.7 hull=89.62 flags=[]
+ 703.50 STATE flying pos=(-296,276,-23) v=26.1 hull=89.62 flags=[]
+ 704.00 STATE flying pos=(-309,276,-27) v=26.6 hull=89.62 flags=[]
+ 704.50 STATE flying pos=(-321,276,-31) v=27.0 hull=89.62 flags=[]
+ 705.00 STATE flying pos=(-334,276,-35) v=27.4 hull=89.62 flags=[]
+ 705.50 STATE flying pos=(-347,276,-39) v=27.8 hull=89.62 flags=[]
+ 706.00 STATE flying pos=(-361,276,-43) v=28.2 hull=89.62 flags=[]
+ 706.50 STATE flying pos=(-374,275,-48) v=28.6 hull=89.62 flags=[]
+ 706.58 EVENT line_spoken tam a1_f2_200
+ 706.70 AIR tam: Got you.
+ 706.90 SIGN rise
+ 707.00 STATE flying pos=(-388,277,-52) v=29.1 hull=89.62 flags=[]
+ 707.27 PICTURE a_sign_1  wall 577 s
+ 707.50 STATE flying pos=(-402,279,-56) v=30.0 hull=89.62 flags=[]
+ 707.73 AT (-409,280,-58) height 280, piece dark turned <null>, way (inf,inf,inf), goal shown 'false'
+ 708.00 STATE flying pos=(-417,282,-57) v=29.3 hull=89.62 flags=[]
+ 708.13 EVENT gate_passed player 2
+ 708.50 AIR (gone)
+ 708.50 STATE flying pos=(-429,286,-50) v=27.6 hull=89.62 flags=[]
+ 709.00 STATE flying pos=(-438,290,-40) v=27.0 hull=89.62 flags=[]
+ 709.50 STATE flying pos=(-451,293,-37) v=25.4 hull=89.62 flags=[]
+ 710.00 STATE flying pos=(-462,294,-40) v=23.9 hull=89.62 flags=[]
+ 710.50 STATE flying pos=(-470,296,-49) v=22.5 hull=89.62 flags=[]
+ 711.00 SIGN (gone)
+ 711.00 STATE flying pos=(-473,296,-59) v=21.1 hull=89.62 flags=[]
+ 711.50 STATE flying pos=(-472,297,-70) v=21.2 hull=89.62 flags=[]
+ 712.00 STATE flying pos=(-469,297,-80) v=21.5 hull=89.62 flags=[]
+ 712.50 STATE flying pos=(-464,298,-89) v=21.1 hull=89.62 flags=[]
+ 712.73 AT (-461,298,-94) height 298, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 713.00 STATE flying pos=(-458,298,-98) v=21.2 hull=89.62 flags=[]
+ 713.50 STATE flying pos=(-449,298,-104) v=21.0 hull=89.62 flags=[]
+ 714.00 STATE flying pos=(-440,298,-108) v=20.6 hull=89.62 flags=[]
+ 714.50 STATE flying pos=(-429,298,-109) v=20.7 hull=89.62 flags=[]
+ 715.00 STATE flying pos=(-419,298,-107) v=20.1 hull=89.62 flags=[]
+ 715.50 STATE flying pos=(-410,299,-103) v=20.1 hull=89.62 flags=[]
+ 716.00 STATE flying pos=(-402,299,-97) v=19.5 hull=89.62 flags=[]
+ 716.50 STATE flying pos=(-397,299,-89) v=19.7 hull=89.62 flags=[]
+ 717.00 STATE flying pos=(-393,299,-80) v=19.1 hull=89.62 flags=[]
+ 717.50 STATE flying pos=(-392,299,-71) v=19.3 hull=89.62 flags=[]
+ 717.73 AT (-392,299,-66) height 299, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 718.00 STATE flying pos=(-393,299,-61) v=18.5 hull=89.62 flags=[]
+ 718.50 STATE flying pos=(-396,299,-52) v=19.0 hull=89.62 flags=[]
+ 719.00 STATE flying pos=(-401,299,-45) v=18.0 hull=89.62 flags=[]
+ 719.50 STATE flying pos=(-408,299,-39) v=18.5 hull=89.62 flags=[]
+ 720.00 STATE flying pos=(-415,299,-34) v=17.6 hull=89.62 flags=[]
+ 720.50 STATE flying pos=(-424,299,-32) v=17.9 hull=89.62 flags=[]
+ 721.00 STATE flying pos=(-433,299,-32) v=17.3 hull=89.62 flags=[]
+ 721.50 STATE flying pos=(-441,299,-33) v=17.4 hull=89.62 flags=[]
+ 722.00 STATE flying pos=(-449,299,-37) v=17.0 hull=89.62 flags=[]
+ 722.50 STATE flying pos=(-456,299,-42) v=17.1 hull=89.62 flags=[]
+ 722.73 AT (-459,299,-44) height 299, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 723.00 STATE flying pos=(-461,299,-48) v=16.4 hull=89.62 flags=[]
+ 723.50 STATE flying pos=(-466,299,-55) v=16.5 hull=89.62 flags=[]
+ 724.00 STATE flying pos=(-468,299,-63) v=16.2 hull=89.62 flags=[]
+ 724.50 STATE flying pos=(-469,299,-71) v=16.3 hull=89.62 flags=[]
+ 725.00 STATE flying pos=(-467,299,-79) v=15.5 hull=89.62 flags=[]
+ 725.50 STATE flying pos=(-465,299,-86) v=16.2 hull=89.62 flags=[]
+ 726.00 STATE flying pos=(-461,299,-93) v=15.6 hull=89.62 flags=[]
+ 726.50 STATE flying pos=(-455,298,-99) v=16.4 hull=89.62 flags=[]
+ 727.00 STATE flying pos=(-449,298,-104) v=15.6 hull=89.62 flags=[]
+ 727.50 STATE flying pos=(-441,298,-107) v=16.3 hull=89.62 flags=[]
+ 727.73 AT (-438,298,-108) height 298, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 728.00 STATE flying pos=(-433,298,-108) v=15.8 hull=89.62 flags=[]
+ 728.50 STATE flying pos=(-426,298,-108) v=16.1 hull=89.62 flags=[]
+ 729.00 STATE flying pos=(-418,297,-107) v=16.1 hull=89.62 flags=[]
+ 729.50 STATE flying pos=(-411,297,-103) v=15.8 hull=89.62 flags=[]
+ 730.00 STATE flying pos=(-404,297,-99) v=16.3 hull=89.62 flags=[]
+ 730.50 STATE flying pos=(-399,297,-93) v=15.5 hull=89.62 flags=[]
+ 731.00 STATE flying pos=(-395,297,-86) v=16.4 hull=89.62 flags=[]
+ 731.50 STATE flying pos=(-392,297,-78) v=15.7 hull=89.62 flags=[]
+ 732.00 STATE flying pos=(-392,297,-70) v=16.3 hull=89.62 flags=[]
+ 732.28 PICTURE a_sign_1_after  wall 619 s
+ 732.50 STATE flying pos=(-392,297,-62) v=16.1 hull=89.62 flags=[]
+ 732.73 AT (-393,297,-58) height 297, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 733.00 STATE flying pos=(-394,297,-54) v=16.5 hull=89.62 flags=[]
+ 733.50 STATE flying pos=(-393,297,-46) v=15.7 hull=89.62 flags=[]
+ 734.00 STATE flying pos=(-390,297,-39) v=15.0 hull=89.62 flags=[]
+ 734.50 STATE flying pos=(-385,296,-34) v=14.8 hull=89.62 flags=[]
+ 735.00 SIGN turn
+ 735.00 STATE flying pos=(-379,294,-29) v=14.8 hull=89.62 flags=[]
+ 735.50 STATE flying pos=(-372,293,-27) v=15.1 hull=89.62 flags=[]
+ 736.00 STATE flying pos=(-365,291,-26) v=16.8 hull=89.62 flags=[]
+ 736.50 STATE flying pos=(-356,290,-24) v=18.2 hull=89.62 flags=[]
+ 737.00 STATE flying pos=(-347,289,-23) v=19.4 hull=89.62 flags=[]
+ 737.50 STATE flying pos=(-337,288,-21) v=20.4 hull=89.62 flags=[]
+ 737.70 SIGN (gone)
+ 737.73 AT (-332,288,-20) height 288, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 738.00 STATE flying pos=(-327,288,-19) v=21.4 hull=89.62 flags=[]
+ 738.50 STATE flying pos=(-316,287,-17) v=22.3 hull=89.62 flags=[]
+ 739.00 STATE flying pos=(-305,287,-15) v=23.1 hull=89.62 flags=[]
+ 739.50 STATE flying pos=(-293,286,-13) v=23.8 hull=89.62 flags=[]
+ 740.00 STATE flying pos=(-281,286,-11) v=24.4 hull=89.62 flags=[]
+ 740.50 STATE flying pos=(-269,286,-9) v=25.0 hull=89.62 flags=[]
+ 741.00 STATE flying pos=(-257,286,-6) v=25.5 hull=89.62 flags=[]
+ 741.50 STATE flying pos=(-244,286,-4) v=26.0 hull=89.62 flags=[]
+ 742.00 STATE flying pos=(-231,286,-2) v=26.5 hull=89.62 flags=[]
+ 742.50 STATE flying pos=(-218,286,-0) v=26.8 hull=89.62 flags=[]
+ 742.73 AT (-212,286,0) height 286, piece hives turned <null>, way (inf,inf,inf), goal shown 'false'
+ 743.00 STATE flying pos=(-205,286,1) v=27.2 hull=89.62 flags=[]
+ 743.50 STATE flying pos=(-191,286,2) v=27.6 hull=89.62 flags=[]
+ 743.92 follows the sign to (inf,inf,inf)
+ 744.00 STATE flying pos=(-177,286,3) v=27.8 hull=89.62 flags=[]
+ 744.00 EVENT gate_passed player 3
+ 744.00 EVENT goal_changed a1_f2_goal_2
+ 744.00 EVENT line_spoken pasco a1_f2_220
+ 744.05 TEXT+ Bring the honey down   <@Control@14>
+ 744.10 AIR pasco: Those are full, love. Walk, don't run.
+ 744.50 STATE flying pos=(-163,287,2) v=27.1 hull=89.62 flags=[]
+ 745.00 STATE flying pos=(-153,287,-6) v=25.5 hull=89.62 flags=[]
+ 745.50 STATE flying pos=(-148,287,-17) v=23.9 hull=89.62 flags=[]
+ 746.00 STATE flying pos=(-150,287,-29) v=23.5 hull=89.62 flags=[]
+ 746.50 STATE flying pos=(-151,287,-41) v=23.4 hull=89.62 flags=[]
+ 747.00 STATE flying pos=(-150,287,-52) v=24.0 hull=89.62 flags=[]
+ 747.50 STATE flying pos=(-149,287,-64) v=24.5 hull=89.62 flags=[]
+ 747.70 AIR (gone)
+ 747.73 AT (-149,287,-70) height 287, piece down turned <null>, way (inf,inf,inf), goal shown 'true'
+ 748.00 STATE flying pos=(-149,287,-77) v=25.0 hull=89.62 flags=[]
+ 748.50 STATE flying pos=(-148,287,-89) v=25.5 hull=89.62 flags=[]
+ 749.00 STATE flying pos=(-147,287,-102) v=26.0 hull=89.62 flags=[]
+ 749.50 STATE flying pos=(-146,287,-115) v=26.4 hull=89.62 flags=[]
+ 750.00 STATE flying pos=(-145,287,-129) v=26.8 hull=89.62 flags=[]
+ 750.05 TEXT- Bring the honey down
+ 750.30 EVENT line_spoken tam any_astray_2
+ 750.40 AIR tam: It's behind me. Turn round, Tam.
+ 750.50 STATE flying pos=(-144,287,-142) v=27.2 hull=89.62 flags=[]
+ 750.52 EVENT goal_changed [spread] Too fast and it runs. Spread your wings to brake.
+ 750.55 TEXT+ Too fast and it runs. Spread your wings to brake.   <@Control@14>
+ 751.00 STATE flying pos=(-144,287,-156) v=27.5 hull=89.62 flags=[]
+ 751.50 STATE flying pos=(-145,287,-170) v=27.9 hull=89.62 flags=[]
+ 752.00 STATE flying pos=(-145,287,-184) v=28.3 hull=89.62 flags=[]
+ 752.50 STATE flying pos=(-146,287,-198) v=28.6 hull=89.62 flags=[]
+ 752.73 AT (-146,287,-205) height 287, piece down turned <null>, way (0,150,0), goal shown 'true'
+ 753.00 STATE flying pos=(-147,287,-212) v=28.9 hull=89.62 flags=[]
+ 753.50 STATE flying pos=(-147,287,-227) v=29.2 hull=89.62 flags=[]
+ 753.60 AIR (gone)
+ 754.00 STATE flying pos=(-148,287,-241) v=29.5 hull=89.62 flags=[]
+ 754.50 STATE flying pos=(-149,287,-256) v=29.8 hull=89.62 flags=[]
+ 755.00 STATE flying pos=(-149,287,-271) v=30.0 hull=89.62 flags=[]
+ 755.50 STATE flying pos=(-150,287,-286) v=30.3 hull=89.62 flags=[]
+ 755.70 PICTURE a_sign_2  wall 657 s
+ 756.00 STATE flying pos=(-153,286,-301) v=30.7 hull=89.62 flags=[]
+ 756.50 STATE flying pos=(-160,286,-314) v=29.5 hull=89.62 flags=[]
+ 757.00 STATE flying pos=(-173,285,-320) v=27.9 hull=89.62 flags=[]
+ 757.50 STATE flying pos=(-187,285,-320) v=27.6 hull=89.62 flags=[]
+ 757.73 AT (-193,285,-322) height 285, piece down turned <null>, way (inf,inf,inf), goal shown 'true'
+ 758.00 STATE flying pos=(-198,285,-326) v=26.2 hull=89.62 flags=[]
+ 758.50 STATE flying pos=(-204,285,-337) v=24.7 hull=89.62 flags=[]
+ 759.00 STATE flying pos=(-204,285,-349) v=23.2 hull=89.62 flags=[]
+ 759.50 STATE flying pos=(-198,285,-358) v=21.8 hull=89.62 flags=[]
+ 760.00 STATE flying pos=(-189,285,-364) v=20.8 hull=89.62 flags=[]
+ 760.50 STATE flying pos=(-179,285,-367) v=21.5 hull=89.62 flags=[]
+ 761.00 STATE flying pos=(-168,285,-370) v=21.5 hull=89.62 flags=[]
+ 761.50 STATE flying pos=(-158,285,-369) v=21.4 hull=89.62 flags=[]
+ 762.00 STATE flying pos=(-147,285,-367) v=21.4 hull=89.62 flags=[]
+ 762.50 STATE flying pos=(-138,285,-362) v=21.1 hull=89.62 flags=[]
+ 762.73 AT (-134,285,-359) height 285, piece down turned <null>, way (inf,inf,inf), goal shown 'true'
+ 763.00 STATE flying pos=(-130,285,-355) v=20.8 hull=89.62 flags=[]
+ 763.50 STATE flying pos=(-125,285,-346) v=20.7 hull=89.62 flags=[]
+ 764.00 STATE flying pos=(-122,285,-337) v=20.2 hull=89.62 flags=[]
+ 764.00 EVENT goal_changed a1_f2_hint_down
+ 764.05 TEXT+ Nose down a little, and glide home.   <@Control@14>
+ 764.05 TEXT- Too fast and it runs. Spread your wings to brake.
+ 764.50 STATE flying pos=(-122,285,-327) v=20.4 hull=89.62 flags=[]
+ 765.00 STATE flying pos=(-124,285,-317) v=19.7 hull=89.62 flags=[]
+ 765.50 STATE flying pos=(-128,285,-308) v=19.9 hull=89.62 flags=[]
+ 766.00 STATE flying pos=(-135,285,-301) v=19.2 hull=89.62 flags=[]
+ 766.50 STATE flying pos=(-143,285,-296) v=19.4 hull=89.62 flags=[]
+ 767.00 STATE flying pos=(-152,285,-292) v=18.7 hull=89.62 flags=[]
+ 767.50 STATE flying pos=(-161,285,-292) v=18.9 hull=89.62 flags=[]
+ 767.73 AT (-166,285,-292) height 285, piece down turned <null>, way (inf,inf,inf), goal shown 'true'
+ 768.00 STATE flying pos=(-170,285,-293) v=18.2 hull=89.62 flags=[]
+ 768.50 STATE flying pos=(-179,285,-297) v=18.7 hull=89.62 flags=[]
+ 769.00 STATE flying pos=(-186,285,-302) v=17.7 hull=89.62 flags=[]
+ 769.50 STATE flying pos=(-192,285,-309) v=18.1 hull=89.62 flags=[]
+ 770.00 STATE flying pos=(-196,285,-317) v=17.3 hull=89.62 flags=[]
+ 770.05 TEXT- Nose down a little, and glide home.
+ 770.50 STATE flying pos=(-198,285,-325) v=17.7 hull=89.62 flags=[]
+ 771.00 STATE flying pos=(-198,285,-334) v=16.8 hull=89.62 flags=[]
+ 771.50 STATE flying pos=(-196,285,-342) v=17.3 hull=89.62 flags=[]
+ 772.00 STATE flying pos=(-193,285,-350) v=16.4 hull=89.62 flags=[]
+ 772.50 STATE flying pos=(-188,285,-356) v=16.8 hull=89.62 flags=[]
+ 772.73 AT (-185,285,-359) height 285, piece down turned <null>, way (inf,inf,inf), goal shown 'false'
+ 773.00 STATE flying pos=(-182,285,-362) v=15.9 hull=89.62 flags=[]
+ 773.50 STATE flying pos=(-175,285,-366) v=16.5 hull=89.62 flags=[]
+ 774.00 STATE flying pos=(-167,285,-368) v=15.6 hull=89.62 flags=[]
+ 774.50 STATE flying pos=(-159,285,-368) v=16.2 hull=89.62 flags=[]
+ 774.90 EVENT goal_changed a1_f2_goal_2
+ 774.95 TEXT+ Bring the honey down   <@Control@14>
+ 775.00 STATE flying pos=(-151,284,-367) v=15.7 hull=89.62 flags=[]
+ 775.50 STATE flying pos=(-144,284,-365) v=16.3 hull=89.62 flags=[]
+ 776.00 STATE flying pos=(-137,284,-361) v=15.9 hull=89.62 flags=[]
+ 776.50 STATE flying pos=(-131,283,-355) v=16.0 hull=89.62 flags=[]
+ 777.00 STATE flying pos=(-126,283,-349) v=16.1 hull=89.62 flags=[]
+ 777.50 STATE flying pos=(-123,282,-342) v=15.7 hull=89.62 flags=[]
+ 777.73 AT (-122,282,-338) height 282, piece down turned <null>, way (inf,inf,inf), goal shown 'true'
+ 778.00 STATE flying pos=(-122,282,-334) v=16.3 hull=89.62 flags=[]
+ 778.50 STATE flying pos=(-122,282,-326) v=15.5 hull=89.62 flags=[]
+ 779.00 STATE flying pos=(-123,281,-318) v=16.3 hull=89.62 flags=[]
+ 779.50 STATE flying pos=(-127,281,-311) v=15.7 hull=89.62 flags=[]
+ 780.00 STATE flying pos=(-131,280,-304) v=16.3 hull=89.62 flags=[]
+ 780.50 STATE flying pos=(-137,280,-299) v=15.9 hull=89.62 flags=[]
+ 780.72 PICTURE a_sign_2_after  wall 698 s
+ 780.95 TEXT- Bring the honey down
+ 781.00 STATE flying pos=(-144,280,-295) v=16.6 hull=89.62 flags=[]
+ 781.50 STATE flying pos=(-151,279,-290) v=16.7 hull=89.62 flags=[]
+ 782.00 STATE flying pos=(-157,279,-284) v=15.9 hull=89.62 flags=[]
+ 782.50 STATE flying pos=(-160,278,-277) v=15.1 hull=89.62 flags=[]
+ 782.73 AT (-160,278,-274) height 278, piece down turned <null>, way (inf,inf,inf), goal shown 'false'
+ 783.00 STATE flying pos=(-161,277,-270) v=15.4 hull=89.62 flags=[]
+ 783.50 STATE flying pos=(-161,276,-262) v=16.9 hull=89.62 flags=[]
+ 783.60 SIGN ease
+ 784.00 STATE flying pos=(-161,275,-253) v=18.2 hull=89.62 flags=[]
+ 784.50 STATE flying pos=(-161,274,-244) v=19.4 hull=89.62 flags=[]
+ 785.00 STATE flying pos=(-161,274,-234) v=20.4 hull=89.62 flags=[]
+ 785.50 STATE flying pos=(-161,273,-223) v=21.3 hull=89.62 flags=[]
+ 786.00 SIGN (gone)
+ 786.00 STATE flying pos=(-161,272,-212) v=22.2 hull=89.62 flags=[]
+ 786.50 STATE flying pos=(-161,272,-201) v=22.9 hull=89.62 flags=[]
+ 787.00 STATE flying pos=(-161,273,-190) v=23.2 hull=89.62 flags=[]
+ 787.50 STATE flying pos=(-161,273,-178) v=23.7 hull=89.62 flags=[]
+ 787.73 AT (-162,273,-172) height 273, piece down turned <null>, way (inf,inf,inf), goal shown 'false'
+ 788.00 STATE flying pos=(-162,273,-166) v=24.1 hull=89.62 flags=[]
+ 788.50 STATE flying pos=(-162,273,-154) v=24.6 hull=89.62 flags=[]
+ 789.00 STATE flying pos=(-162,274,-141) v=25.0 hull=89.62 flags=[]
+ 789.50 STATE flying pos=(-162,274,-129) v=25.3 hull=89.62 flags=[]
+ 790.00 STATE flying pos=(-162,275,-116) v=25.6 hull=89.62 flags=[]
+ 790.50 STATE flying pos=(-162,275,-103) v=25.8 hull=89.62 flags=[]
+ 791.00 STATE flying pos=(-162,276,-90) v=26.0 hull=89.62 flags=[]
+ 791.50 STATE flying pos=(-162,277,-77) v=26.0 hull=89.62 flags=[]
+ 792.00 STATE flying pos=(-161,278,-65) v=26.0 hull=89.62 flags=[]
+ 792.50 STATE flying pos=(-160,280,-52) v=25.9 hull=89.62 flags=[]
+ 792.73 AT (-159,280,-46) height 280, piece down turned <null>, way (inf,inf,inf), goal shown 'false'
+ 793.00 STATE flying pos=(-158,281,-39) v=25.7 hull=89.62 flags=[]
+ 793.43 RESULT gates 4, piece down turned <null>
+ 793.43 SAVE FILE {"flags": {"flown": [{"falls": 0, "flight": "the_letter", "seconds": 117.0}], "the_letter_first_down": "player"}, "flights": {"the_letter": {"best_seconds": 116.65, "won": true}}, "settings": {}, "version": 1}
+ 793.43 END errors=0
+ 793.50 STATE flying pos=(-157,283,-26) v=25.5 hull=89.62 flags=[]

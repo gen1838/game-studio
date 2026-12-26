@@ -1,0 +1,182 @@
+   0.02 LOADING COVER gone, wall 1.1 s
+   0.02 BUILD kite-ed9416344001 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Choose a flight   <@Button@25>
+   0.05 TEXT+ Settings   <@Button@26>
+   0.05 TEXT+ Leave the game   <@Button@27>
+   0.05 TEXT+ Choose   <@Label@29>
+   0.60 EVENT phase_changed title harbour
+   0.65 TEXT+ Harbour   <@Control@90>
+   0.65 TEXT+ Next   <@Label@92>
+   0.65 TEXT+ First Whistle   <@Control@93>
+   0.65 TEXT+ Fight Barnaby for the lane book.   <@Label@94>
+   0.65 TEXT+ The lane book   <@Button@97>
+   0.65 TEXT+ Title screen   <@Button@101>
+   0.65 TEXT- Leave the game
+   0.65 TEXT- Choose
+   1.35 TEXT+ Skip the talk   <@Button@105>
+   1.35 TEXT+ Back   <@Button@106>
+   1.35 TEXT- Harbour
+   1.35 TEXT- First Whistle
+   1.35 TEXT- Fight Barnaby for the lane book.
+   1.35 TEXT- Fly on
+   1.35 TEXT- The lane book
+   1.35 TEXT- Choose a flight
+   1.35 TEXT- Practise flying
+   1.35 TEXT- Settings
+   1.35 TEXT- Title screen
+   1.40 TALK barnaby: Mother says you can have the lane book for two pies. She had to shout it over the wheels.
+   2.13 LOADING COVER up, wall 1.3 s
+   2.15 TEXT+ First Whistle   <@Control@93>
+   2.15 TEXT+ Harbour   <@Control@90>
+   2.15 TEXT+ Fight Barnaby for the lane book.   <@Label@94>
+   2.15 TEXT+ Fly on   <@Button@95>
+   2.15 TEXT+ The lane book   <@Button@97>
+   2.15 TEXT+ Choose a flight   <@Button@98>
+   2.15 TEXT+ Practise flying   <@Button@99>
+   2.15 TEXT+ Settings   <@Button@100>
+   2.15 TEXT+ Title screen   <@Button@101>
+   2.15 TEXT- Skip the talk
+   2.15 TEXT- Back
+   2.15 EVENT kite_added player
+   2.15 EVENT kite_added barnaby
+   2.15 EVENT phase_changed harbour flying
+   2.15 EVENT flight_started first_whistle 1
+   2.20 TEXT- Harbour
+   2.20 TEXT- Next
+   2.20 TEXT- Fight Barnaby for the lane book.
+   2.20 TEXT- Fly on
+   2.20 TEXT- The lane book
+   2.20 TEXT- Choose a flight
+   2.20 TEXT- Practise flying
+   2.20 TEXT- Settings
+   2.20 TEXT- Title screen
+   2.50 STATE flying pos=(40,250,1580) v=34.0 hull=100.00 flags=[] | barnaby (75,285,1490) v=34 hull=100.00 []
+   2.68 EVENT goal_changed a1_f3_goal
+   2.68 EVENT hull_changed barnaby 150.00
+   2.70 LOADING COVER gone, wall 23.7 s
+   2.70 TEXT+ Beat Barnaby   <@Control@14>
+   2.70 TEXT- First Whistle
+   3.00 STATE flying pos=(40,250,1569) v=34.0 hull=100.00 flags=[] | barnaby (74,285,1479) v=35 hull=150.00 []
+   3.50 STATE flying pos=(40,250,1552) v=34.0 hull=100.00 flags=[] | barnaby (66,284,1463) v=36 hull=150.00 []
+   4.00 STATE flying pos=(40,250,1535) v=34.0 hull=100.00 flags=[] | barnaby (60,283,1446) v=38 hull=150.00 []
+   4.18 EVENT line_spoken barnaby a1_f3_100
+   4.30 AIR barnaby: First one's wide. I'm a gentleman.
+   4.50 STATE flying pos=(40,250,1518) v=34.0 hull=100.00 flags=[] | barnaby (54,282,1427) v=40 hull=150.00 []
+   5.00 STATE flying pos=(40,250,1501) v=34.0 hull=100.00 flags=[] | barnaby (50,281,1407) v=42 hull=150.00 []
+   5.50 STATE flying pos=(40,250,1484) v=34.0 hull=100.00 flags=[] | barnaby (47,281,1386) v=43 hull=150.00 []
+   6.00 STATE flying pos=(40,250,1467) v=34.0 hull=100.00 flags=[] | barnaby (44,281,1364) v=44 hull=150.00 []
+   6.50 STATE flying pos=(40,250,1450) v=34.0 hull=100.00 flags=[] | barnaby (43,280,1342) v=46 hull=150.00 []
+   7.00 STATE flying pos=(40,250,1433) v=34.0 hull=100.00 flags=[] | barnaby (41,281,1319) v=46 hull=150.00 []
+   7.50 STATE flying pos=(40,250,1416) v=34.0 hull=100.00 flags=[] | barnaby (40,288,1298) v=45 hull=150.00 []
+   7.60 AIR (gone)
+   8.00 STATE flying pos=(40,250,1399) v=34.0 hull=100.00 flags=[] | barnaby (39,296,1277) v=44 hull=150.00 []
+   8.50 STATE flying pos=(40,250,1382) v=34.0 hull=100.00 flags=[] | barnaby (38,304,1256) v=44 hull=150.00 []
+   8.68 EVENT hull_changed barnaby 75.00
+   8.68 EVENT gate_passed player 0
+   8.68 EVENT goal_changed a1_f3_goal_2
+   8.68 EVENT line_spoken barnaby a1_f3_200
+   8.70 TEXT+ Bring Barnaby down   <@Control@14>
+   8.70 TEXT- Beat Barnaby
+   8.80 AIR barnaby: I'm not losing! My spring's stuck!
+   8.93 EVENT line_spoken barnaby a1_f3_230
+   9.00 STATE flying pos=(40,250,1365) v=34.0 hull=100.00 flags=[] | barnaby (37,311,1235) v=44 hull=75.00 []
+   9.18 at half strength: hull 75
+   9.18 EVENT hull_changed barnaby 150.00
+   9.50 STATE flying pos=(300,22,489) v=34.0 hull=100.00 flags=[] | barnaby (300,9,421) v=30 hull=150.00 []
+   9.70 PICTURE before  wall 29 s
+   9.70 EVENT hull_changed barnaby 0.00
+   9.70 EVENT kite_fell barnaby bolt
+   9.70 HIT, less motion false
+   9.70 EVENT gate_passed player 1
+   9.70 EVENT line_spoken barnaby a1_f3_210
+   9.72 PICTURE fall_00  wall 33 s
+   9.72 FALL 00 he (300,12,415) flags ["fallen"] lights []
+  10.00 STATE flying pos=(300,22,472) v=34.0 hull=100.00 flags=[] | barnaby (300,15,407) v=29 hull=0.00 ["fallen"]
+  10.08 PICTURE fall_01  wall 36 s
+  10.08 FALL 01 he (301,15,404) flags ["fallen"] lights []
+  10.45 PICTURE fall_02  wall 41 s
+  10.45 FALL 02 he (304,15,395) flags ["fallen"] lights []
+  10.50 STATE flying pos=(300,19,455) v=34.5 hull=100.00 flags=[] | barnaby (304,14,394) v=27 hull=0.00 ["fallen"]
+  10.82 PICTURE fall_03  wall 44 s
+  10.82 FALL 03 he (308,11,387) flags ["fallen"] lights []
+  11.00 STATE flying pos=(300,18,438) v=34.6 hull=100.00 flags=[] | barnaby (312,9,383) v=29 hull=0.00 ["fallen"]
+  11.18 PICTURE fall_04  wall 47 s
+  11.18 FALL 04 he (315,6,380) flags ["fallen"] lights []
+  11.18 EVENT bell_rung barnaby (316,6,380)
+  11.18 HE RINGS at (316,6,380), in cloud false
+  11.50 STATE flying pos=(300,19,421) v=34.1 hull=100.00 flags=[] | barnaby (323,2,376) v=31 hull=0.00 ["fallen"]
+  11.55 PICTURE fall_05  wall 50 s
+  11.55 FALL 05 he (324,2,375) flags ["fallen"] lights ["age 0.4 off him 0.8, off where struck 7.3 deg"]
+  11.83 EVENT cloud_entered barnaby
+  11.92 PICTURE fall_06  wall 53 s
+  11.92 FALL 06 he (334,-3,373) flags ["cloud", "fallen"] lights ["age 0.7 off him 14.1, off where struck 0.5 deg"]
+  12.00 STATE flying pos=(307,17,406) v=32.9 hull=100.00 flags=[] | barnaby (337,-4,372) v=33 hull=0.00 ["cloud", "fallen"]
+  12.10 AIR (gone)
+  12.28 PICTURE fall_07  wall 56 s
+  12.28 FALL 07 he (345,-8,373) flags ["cloud", "fallen"] lights ["age 1.1 off him 29.4, off where struck 0.7 deg"]
+  12.40 AIR barnaby: The view's better from first place!
+  12.50 STATE flying pos=(319,16,394) v=33.2 hull=100.00 flags=[] | barnaby (351,-11,374) v=34 hull=0.00 ["cloud", "fallen"]
+  12.65 PICTURE fall_08  wall 58 s
+  12.65 FALL 08 he (356,-14,376) flags ["cloud", "fallen"] lights ["age 1.5 off him 54.8, off where struck 0.6 deg"]
+  13.00 STATE flying pos=(331,14,383) v=33.2 hull=100.00 flags=[] | barnaby (366,-19,381) v=36 hull=0.00 ["cloud", "fallen"]
+  13.02 PICTURE fall_09  wall 61 s
+  13.02 FALL 09 he (366,-19,382) flags ["cloud", "fallen"] lights ["age 1.8 off him 88.2, off where struck 0.3 deg"]
+  13.38 PICTURE fall_10  wall 64 s
+  13.38 FALL 10 he (375,-25,390) flags ["cloud", "fallen"] lights ["age 2.2 off him 106.7, off where struck 0.5 deg"]
+  13.50 STATE flying pos=(347,12,379) v=32.3 hull=100.00 flags=[] | barnaby (377,-26,393) v=37 hull=0.00 ["cloud", "fallen"]
+  13.75 PICTURE fall_11  wall 67 s
+  13.75 FALL 11 he (381,-30,400) flags ["cloud", "fallen"] lights []
+  14.00 STATE flying pos=(361,11,384) v=30.7 hull=100.00 flags=[] | barnaby (385,-34,408) v=38 hull=0.00 ["cloud", "fallen"]
+  14.12 PICTURE fall_12  wall 70 s
+  14.12 FALL 12 he (386,-36,412) flags ["cloud", "fallen"] lights []
+  14.48 PICTURE fall_13  wall 73 s
+  14.48 FALL 13 he (388,-42,425) flags ["cloud", "fallen"] lights []
+  14.50 STATE flying pos=(371,15,394) v=28.6 hull=100.00 flags=[] | barnaby (388,-43,426) v=40 hull=0.00 ["cloud", "fallen"]
+  14.75 TEXT- Bring Barnaby down
+  14.85 PICTURE fall_14  wall 75 s
+  14.85 FALL 14 he (387,-49,438) flags ["cloud", "fallen"] lights []
+  15.00 STATE flying pos=(378,17,406) v=27.0 hull=100.00 flags=[] | barnaby (385,-51,444) v=41 hull=0.00 ["cloud", "fallen"]
+  15.18 EVENT bell_rung barnaby (383,-55,451)
+  15.18 HE RINGS at (383,-55,451), in cloud true
+  15.22 PICTURE fall_15  wall 78 s
+  15.22 FALL 15 he (383,-55,451) flags ["cloud", "fallen"] lights ["age 0.0 off him 1.5, off where struck 1.4 deg"]
+  15.50 STATE flying pos=(379,14,419) v=27.3 hull=100.00 flags=[] | barnaby (378,-60,461) v=42 hull=0.00 ["cloud", "fallen"]
+  15.57 RESULT phase flying
+  15.80 AIR (gone)
+  16.00 STATE flying pos=(379,10,432) v=28.2 hull=100.00 flags=[] | barnaby (378,-60,461) v=42 hull=0.00 ["cloud", "fallen"]
+  16.10 AIR barnaby: This is me choosing to land.
+  16.50 STATE flying pos=(379,13,445) v=26.4 hull=100.00 flags=[] | barnaby (378,-60,461) v=42 hull=0.00 ["cloud", "fallen"]
+  17.00 STATE flying pos=(379,18,457) v=24.9 hull=100.00 flags=[] | barnaby (378,-60,461) v=42 hull=0.00 ["cloud", "fallen"]
+  17.08 PICTURE after  wall 82 s
+  17.08 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0,
+				"flight": "the_letter",
+				"seconds": 144.0
+			},
+			{
+				"falls": 0,
+				"flight": "pascos_stairs",
+				"seconds": 101.0
+			}
+		],
+		"the_letter_first_down": "barnaby"
+	},
+	"flights": {
+		"pascos_stairs": {
+			"best_seconds": 100.6,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 143.55,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+  17.08 END errors=0

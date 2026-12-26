@@ -1,0 +1,41 @@
+   0.02 LOADING COVER gone, wall 0.9 s
+   0.02 BUILD kite-50b6855b6995 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@22>
+   0.05 TEXT+ Practise flying   <@Button@23>
+   0.05 TEXT+ Choose a flight   <@Button@24>
+   0.05 TEXT+ Settings   <@Button@25>
+   0.05 TEXT+ Leave the game   <@Button@26>
+   0.05 TEXT+ Choose   <@Label@28>
+   0.05 TEXT+ Your saved progress is from a newer version of the game. It was not changed.   <@Label@32>
+   0.62 PICTURE title  wall 1 s
+   0.62 problem 'newer', won flights ["the_letter"]
+   0.72 EVENT phase_changed title harbour
+   0.75 TEXT+ Harbour   <@Control@91>
+   0.75 TEXT+ Next   <@Label@93>
+   0.75 TEXT+ Pasco's Stairs   <@Control@94>
+   0.75 TEXT+ Carry the honey boxes up to the top hives.   <@Label@95>
+   0.75 TEXT+ The lane book   <@Button@98>
+   0.75 TEXT+ Title screen   <@Button@102>
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   0.75 TEXT- Your saved progress is from a newer version of the game. It was not changed.
+   1.77 PICTURE then  wall 2 s
+   1.77 phase harbour
+   1.77 SAVE FILE {
+	"flags": {
+		"the_letter_first_down": "player"
+	},
+	"flights": {
+		"pascos_stairs": {
+			"best_seconds": 98.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 92.1166666666667,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 99
+}
+   1.77 END errors=0

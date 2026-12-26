@@ -1,0 +1,9 @@
+{
+  "rule": "Clear Godot's .godot/exported folder before every automatic export",
+  "when": "Building a Godot project from the command line while other people are still adding files",
+  "what_happened": "On 2026-12-25 kite.tscn was exported while kite_look.gd was not written yet. After the script arrived, two more runs of test.mjs core still failed with 'Nonexistent function show_flight in base Node3D', and the export itself reported no error. After the fix 17 of 17 checks passed.",
+  "why": "Probably Godot keeps the converted scene until the scene file itself changes, and does not notice that a file it needs has appeared. Deleting the folder cured it; the engine's code was not read.",
+  "fix": "tools/lib.mjs deletes .godot/exported in its copy of the project before each export. It costs almost no time.",
+  "detect": "Export a scene with a missing script, add the script, export again and call one of its functions.",
+  "evidence": ["kitewake/tools/lib.mjs", "kitewake/flight/kite.gd"]
+}
