@@ -63,14 +63,16 @@ NAME=D['name'];OBJ=D['objects'];FACE=HERE+'/%s_face_%s.png'%(NAME,os.environ.get
 def far(pose):
     """distant version: every part welded to a coarse copy, 1,500 triangles in all"""
     for name,obj,target in(('far_pilot','pilot',1000),('far_head','head',500)):
-        src=bpy.data.objects[obj]
+        src=bpy.data.objects['w_'+obj]
         if obj=='head': keep=('skull','cap','band');
         me=src.data.copy();o=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(o);o.location=src.location
         n=sum(len(p.vertices)-2 for p in me.polygons);m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,target/n);m.use_collapse_triangulate=True
-        dg=bpy.context.evaluated_depsgraph_get();o.data=bpy.data.meshes.new_from_object(o.evaluated_get(dg),depsgraph=dg);o.modifiers.clear()
+        dg=bpy.context.evaluated_depsgraph_get();o.data=bpy.data.meshes.new_from_object(o.evaluated_get(dg),depsgraph=dg);o.modifiers.clear();bpy.data.objects.remove(src)
 def pilot():
     reset();mt=material('paint');mf=material('face',FACE);hip=point(J['Hips'],'Hips','hang')
     def rel(v): return v-hip
+    if '--far' in sys.argv:      # the copies the far version is made from
+        near=D['parts'];D['parts']=D['whole'];make('w_pilot',by('pilot'),[mt],hip,'hang');make('w_head',by('head'),[mt,mf],point(J['Head'],'Head','hang'),'hang');D['parts']=near
     make('pilot',by('pilot'),[mt],hip,'hang');make('head',by('head'),[mt,mf],point(J['Head'],'Head','hang'),'hang')
     for s,n in(('Left','grip_l'),('Right','grip_r')):
         e=bpy.data.objects.new(n,None);bpy.context.scene.collection.objects.link(e);e.empty_display_size=.05

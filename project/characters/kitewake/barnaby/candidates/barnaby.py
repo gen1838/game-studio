@@ -190,7 +190,17 @@ def head():
     import bhead as BH
     BH.add(part,S.HEAD)
 def build():
-    S.parts.clear();legs();boots();belt();underwear();vest();medals();arms();hands();neck();watch();chain();head();S.parts[:]=[p for p in S.parts if not p.get('drop')];return S.parts
+    S.parts.clear();legs();boots();belt();underwear();vest();medals();arms();hands();neck();watch();chain();head();S.parts[:]=[p for p in S.parts if not p.get('drop')]
+    if not THIN: return S.parts
+    import thin,pickle,os;thin.gone.clear()      # 30,000 triangles: what is saved lies under the clothes and the hair, see thin.py
+    U=pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(thin.__file__)),'unseen.pkl'),'rb'))
+    nth={}
+    for i,p in enumerate(S.parts):
+        n=p['name'];k=(n,nth.get(n,0));nth[n]=k[1]+1;u=U.get(k)
+        if u is None: continue
+        hair=n in('lock','mass','burn');S.parts[i],g=(thin.thin if n=='skull' else thin.thinbody)(p,u,max(0,HAIRCUT-thin.gone.get('hair',0)) if hair else 2000);n='hair' if hair else n;thin.gone[n]=thin.gone.get(n,0)+g
+    return S.parts
+THIN=True;HAIRCUT=480
 def faces():
     import bface
     bface.main()
@@ -215,7 +225,10 @@ def hang():
         limb(D,A,root,s+'UpperLeg',s+'LowerLeg',s+'Foot',(x*(.155+.02*(x>0)),h[1]+(.735 if x<0 else .705),h[2]+(.022 if x<0 else .070)),(x*.22,-.1,-1));A[s+'Foot']=A[s+'LowerLeg']@rx(40);A[s+'Toes']=A[s+'Foot']@rx(6)
     return D,A,root
 def parts():
-    P=build();o=dict(name='barnaby',parts=[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface','posed')} for p in P],J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in(('stand',stand),('hang',hang),('lost',lost))},objects=['pilot','head'],face=HERE+'/barnaby_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
+    # the version for far away is made from the figure as it was accepted, before the two last touches near by, so that it stays the same
+    global THIN
+    import bhead
+    pick=lambda P:[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface','posed')} for p in P];THIN=bhead.EASE=False;whole=pick(build());THIN=bhead.EASE=True;P=build();o=dict(name='barnaby',whole=whole,parts=pick(P),J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in(('stand',stand),('hang',hang),('lost',lost))},objects=['pilot','head'],face=HERE+'/barnaby_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
 def look():
     import toon as T
     from PIL import Image

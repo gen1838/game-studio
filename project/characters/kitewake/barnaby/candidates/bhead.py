@@ -34,7 +34,7 @@ def traced(q,test,T=.0065,free=.55,off=0.,edge=None):
         up=nrm(-B.VIEW*.75+n*.6*np.sqrt(f));P=P-B.VIEW*(q['lift']*1e-3+off);O.append(P-s*up*bow_(d,.012,1.)[:,None]*t if s<0 else P-up*bow_(d,.012,1.)[:,None]*t+B.VIEW*np.minimum(d*1.2,.008)[:,None])
     # the underside stays behind the upper side everywhere, seen from the drawing
     pa,pb=q['a']['p'],q['b']['p'];D2=((pb[:,None]-pa[None])**2).sum(2);da=O[0]@B.VIEW;near=np.where(D2<2.6**2,da[None],-9.).max(1);near=np.maximum(near,da[D2.argmin(1)]);inn=q['b']['d']>0;db=O[1]@B.VIEW;O[1]=O[1]+B.VIEW*np.where(inn,np.maximum(near+.0035-db,0),0)[:,None]
-    a,b=q['a'],q['b'];V,F,m=weld((O[0],a['f'],a['p'],a['d']),(O[1],b['f'],b['p'],b['d']));base=RIB[q['tone']]
+    a,b=q['a'],q['b'];V,F,m=weld((O[0],a['f'],a['p'],a['d']),(O[1],b['f'],b['p'],b['d']));traced.m=m;base=RIB[q['tone']]
     C=[base if k<0 else (RIB[q['paint'][k]]) for k in a['k']]+[BACK]*(len(F)-m)
     if q['tone']!='dark' and test is B.inhair:      # the edge that lies on the head is hair like the rest; only what stands off is dark underneath
         ce=np.array([V[list(map(int,f))].mean(0) for f in F[m:]]);C[m:]=[base if i else '#c08541' for i in B.inhair(ce,.007)]
@@ -120,7 +120,10 @@ def hair():
     o={q['name']:q for q in pickle.load(open(B.HERE+'/bhair.pkl','rb'))};L=[];put=lambda n,V,F,C:L.append(dict(name=n,V=V,F=turnout(V,F),C=C,NV=softn(V)))
     put('mass',*body());hs=B.inhair;face=lambda P,grow=0.:B.inhead(P,grow+.0025);both=lambda P,grow=0.:B.inhair(P,grow)|B.inhead(P,grow+.012)
     M=lambda t:(t[0]*[-1,1,1],t[1],t[2])
-    for n in 'S3 S2 S1 A1 A2 B2 D C E F G H I'.split(): put('lock',*traced(o[n],hs))
+    ends=[]
+    for n in 'S3 S2 S1 A1 A2 B2 D C E F G H I'.split():
+        put('lock',*traced(o[n],hs))
+        if n in 'FGHI': ends.append(len(L)-1);L[-1]['front']=traced.m
     b=traced(o['K'],face,T=.0075,free=0.,off=-.004);put('burn',*b);put('burn',*M(b))
     for n in 'GHI': put('lock',*M(traced(o[n],hs,off=-.003)))
     v,f,c=traced(o['J'],hs);put('lock',v,f,c);L[-1]['drawn']=True;put('lock',*M((v,f,c)));L[-1]['drawn']=True
@@ -140,7 +143,10 @@ def hair():
             o_=len(GV);m=len(a);sh=(g-v)[((v[:,None]-((a+b)/2)[None])**2).sum(2).argmin(0)];GV+=[*(a+sh+nn*.0004),*(b+sh+nn*.0004)]
             for i in range(m-1): f=(o_+i,o_+i+1,o_+m+i+1,o_+m+i);g=np.cross(GV[f[1]]-GV[f[0]],GV[f[2]]-GV[f[0]]);GF.append(f if g@nn[i]>0 else f[::-1])
     GV=np.array(GV);L.append(dict(name='glint',V=GV,F=GF,C=[LIGHT]*len(GF),NV=softn(GV)))
-    L.append(lines(front));return L
+    L.append(lines(front))
+    if EASE:
+        for i in ends: L[i]=slope(L[i])
+    return L
 BACKS=[]
 def _b(p,w,**k): BACKS.append((p,w,k))
 # nape: dark ends under everything
@@ -168,6 +174,15 @@ def head(): return [skull(),*ears(),*hair()]
 
 # inner radius of the collar, by degrees from the back, less 5 mm
 TUCK=([7,22,37,52,67,82,97,112],[.071,.071,.075,.084,.090,.097,.102,.108])
+def slope(p):
+    """above his left ear, seen from behind: the four drawn locks that end there were 7 to 15 mm thick, and the look drew broken ink round that wall. Their unseen undersides move up close behind
+    the drawn side, so that the ends are thin tips, in the colour of the hair. They move only along the line of sight of the approved drawing, so nothing changes in that view"""
+    V=p['V'].copy();back=range(p['front'],len(p['F']));top={v for f in p['F'][:p['front']] for v in f};low={v for i in back for v in p['F'][i]};inn=np.array(sorted(low-top));e=np.array(sorted(low&top));tp=np.array(sorted(top));D=np.linalg.norm(V[inn][:,None]-V[e][None],axis=2);b=V[e][D.argmin(1)]
+    k=(np.degrees(np.arctan2(b[:,0],-(b[:,1]-B.CY)))>SLOPE[0])&(b[:,2]>.105);X=np.stack([V@B.ROWU,V@B.ROWV],1)/B.s_;z=V@B.VIEW
+    for i in inn[k]:
+        q=np.linalg.norm(X[tp]-X[i],axis=1);n=q<max(.006,q.min()+.001);V[i]-=B.VIEW*np.clip(z[i]-z[tp][n].max()-SLOPE[1],0,SLOPE[2])
+    zone=set(inn[k]);q=dict(p);q['V']=V;q['NV']=softn(V);q['C']=[HAIR if i>=p['front'] and any(v in zone for v in f) else c for i,(f,c) in enumerate(zip(p['F'],p['C']))];return q
+SLOPE=(104,.0012,.016);EASE=True
 def add(part,HEAD):
     for p in head():
         n=len(p['V']);V=p['V']
