@@ -334,6 +334,7 @@ func deck(l: float, w: float) -> void:
 		var z := (i + 0.5) * l / n - l * 0.5
 		var pale := i < 3 or i >= n - 3
 		box(at(Vector3(r.randf_range(-0.12, 0.12), -0.5, z)), Vector3(w, 0.5, l / n - 0.12), LIME if pale else vary(WOODL, 0.12))
+	box(at(Vector3(0.0, -0.56, 0.0)), Vector3(w - 0.4, 0.42, l - 0.4), WOODL.darkened(0.22)) # joists: without them cloud shines through every gap, and from afar the deck flickers
 	box(at(Vector3(0.0, -0.46, 0.0)), Vector3(0.7, 0.5, l * 0.72), LIME)
 	for q: float in [-1.0, 1.0]:
 		beam(Vector3(q * w * 0.5, -0.3, -l * 0.5), Vector3(q * w * 0.5, -0.3, l * 0.5), 0.7, LIME)

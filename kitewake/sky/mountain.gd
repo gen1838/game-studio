@@ -11,6 +11,7 @@ var lee: Array = []
 var shoulder := 80.0
 var gap := Vector2(24.0, 12.0)
 var top := Vector2(123.0, 0.35)
+var rubble := 2.5 ## metres that fallen blocks lie back from the edge of the ledge that carries them
 var gullies: Array = []
 ## Rock parts of the lee side: [from, to, for each terrace the metres it lies higher or lower, or null where it is missing].
 var sectors: Array = []
@@ -29,6 +30,7 @@ func _init(d: Dictionary) -> void:
 	shoulder = d["shoulder"]
 	gap = RockShape.v2(d["gap"])
 	top = RockShape.v2(d["top"])
+	rubble = d.get("rubble", rubble)
 	gullies = d.get("gullies", [])
 	sectors = d.get("sectors", [])
 	faces = d.get("faces", [])
@@ -155,6 +157,7 @@ func _stack(hill: RockShape.Prim, levels: PackedFloat32Array, l: float, y: float
 		k -= 1
 	var angle := q.angle()
 	var d := 1e9
+	var ledge := 1e9 # how far the floor below reaches
 	for i: int in [k - 1, k]:
 		if i < 0:
 			continue
@@ -164,6 +167,9 @@ func _stack(hill: RockShape.Prim, levels: PackedFloat32Array, l: float, y: float
 			r -= w * maxf(lerpf(gap.x, gap.y, clampf((high - shoulder) / 40.0, 0.0, 1.0)) - back(angle, high), 0.0)
 		if w > 0.0 and i == k: # blocks that fell from the cliff lie at its foot
 			var foot := levels[k - 1] if k > 0 else 0.0
-			r += w * maxf(10.0 - (y - foot), 0.0) * 1.2 * smoothstep(-0.05, 0.3, RockShape.n1.get_noise_2d(q.x * 1.4, q.y * 1.4))
+			var fallen := w * maxf(10.0 - (y - foot), 0.0) * 1.2 * smoothstep(-0.05, 0.3, RockShape.n1.get_noise_2d(q.x * 1.4, q.y * 1.4))
+			r += minf(fallen, maxf(ledge - rubble - r, 0.0))
+		if i < k:
+			ledge = r
 		d = minf(d, maxf((l - r - (x if i == k else 0.0)) * 0.85, y - high))
 	return d

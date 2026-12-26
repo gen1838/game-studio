@@ -8,9 +8,9 @@ const MAP := "res://flights/map.json"
 const STYLE := "res://sky/islands/%s.json"
 const BAKED := "res://sky/baked/%s.res"
 ## Count up when the code of this file, RockShape, RockMesher or SkyKit changes what an island looks like.
-const VERSION := 16
+const VERSION := 22
 ## With more triangles than this, an island's plants are a mesh of their own, which ends sooner: two draws more.
-const HEAVY := 50_000
+const HEAVY := 35_000
 ## Count up when RockShape, SkyMountain or RockMesher changes: only then is unchanged rock shaped again.
 const ROCK_VERSION := 3
 ## Height of a step in metres.
@@ -139,7 +139,7 @@ func _place_things() -> void:
 	var plants := SkyKit.Bag.new()
 	for called: String in out.pieces:
 		if SkyPieces.grown(called):
-			_grow(called, out.pieces[called], plants)
+			_grow(called, out.pieces[called], plants if called in ["heather", "bush", "tree"] else _kit.s) # a deck and the pale rim are seen from as far as the island
 		out.measures[called] = SkyPieces.measure(called)
 	out.plants = null
 	if plants.v.size() / 3 > HEAVY:
@@ -484,8 +484,8 @@ func _rows(p: Dictionary) -> void:
 
 
 ## Whether all four corners of a house have ground: nobody builds over the edge of a terrace.
-func _stands(at: Vector3, yaw: float, deep := 0.8) -> bool:
-	var x := _kit.at(at, yaw)
+func _stands(at: Vector3, yaw: float, deep := 0.8, size := 1.0) -> bool:
+	var x := _kit.at(at, yaw, size)
 	for corner: Vector3 in [Vector3(3.4, 0.0, 3.4), Vector3(-3.4, 0.0, 3.4), Vector3(3.4, 0.0, -2.6), Vector3(-3.4, 0.0, -2.6)]:
 		var on := x * corner
 		if rock.ground(on.x, on.z, at.y + 3.0) < at.y - deep:
@@ -498,7 +498,7 @@ func _scatter(p: Dictionary) -> void:
 	var left := 0
 	var tries := 0
 	var last := Vector3.ZERO
-	for i in int(p["count"]) * (60 if p.has("group") else 14):
+	for i in int(p["count"]) * (200 if p["what"] == "house" else 60 if p.has("group") else 14):
 		if made >= p["count"]:
 			break
 		var x := _kit.r.randf_range(p["x"][0], p["x"][1])
@@ -518,7 +518,10 @@ func _scatter(p: Dictionary) -> void:
 		var slope := absf(rock.ground(x + 1.5, z, y + 4.0) - y) + absf(rock.ground(x, z + 1.5, y + 4.0) - y)
 		if slope > p.get("slope", 2.0):
 			continue
-		_thing(p["what"], at, p.get("yaw", _kit.r.randf_range(-0.4, 0.4) if p["what"] == "house" else _kit.r.randf() * TAU), p)
+		var yaw: float = p.get("yaw", _kit.r.randf_range(-0.4, 0.4) if p["what"] == "house" else _kit.r.randf() * TAU)
+		if p["what"] == "house" and not _stands(at, yaw, p.get("deep", 0.8), 1.2): # a house may be a little larger and stand a little askew
+			continue
+		_thing(p["what"], at, yaw, p)
 		made += 1
 		tries = 0
 		last = at

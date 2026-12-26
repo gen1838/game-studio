@@ -34,7 +34,7 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **You see:** hives beside heather, flags pointing out over the deck, a dead hoist, a patched copper wheel with one round, hive-blue plate (n).
 - **Why the hill looks as it does (p):**
   - Ledges and undercuts: hard beds stand out, soft ones are worn back.
-  - Large blocks: the rock breaks along its joints; what fell lies below as rubble.
+  - Large blocks: the rock breaks along its joints; what fell lies below as rubble, only where a ledge is wide enough to hold it.
   - Bare crest and shoulder, inland: there the wind takes all soil. The beds dip towards the harbour.
   - Terraces, harbour side: cut level because flat ground is scarce, held by dry-stone walls only where something stands.
   - Broad terrace at 60 m: a soft bed was thick here, so it holds the most level ground.

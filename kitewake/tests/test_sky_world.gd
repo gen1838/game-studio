@@ -262,6 +262,29 @@ func test_decks_have_a_free_way_in_and_out(t: Check) -> void:
 		Game.to_harbour()
 
 
+## On 25 December 2026 the decks' boards ended at 900 m together with the plants, and only their struts were left.
+func test_decks_are_seen_as_far_as_their_island(t: Check) -> void:
+	var seen := 0
+	var wanted := 0
+	var on_map: Dictionary = IslandMaker.read(IslandMaker.MAP)["islands"]
+	for id: String in on_map:
+		wanted += on_map[id].get("decks", {}).size()
+		var made := load(IslandMaker.file(id, on_map[id])) as BakedIsland
+		if made.things == null:
+			continue
+		var points: PackedVector3Array = made.things.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for solid: Array in made.solids:
+			if solid.size() > 2:
+				seen += 1
+				var back := (solid[0] as Transform3D).affine_inverse()
+				var room := AABB(-(solid[1] as Vector3) * 0.5, solid[1]).grow(0.4)
+				var within := 0
+				for point in points:
+					within += int(room.has_point(back * point))
+				t.ok(within > 1000, "%s: %d corners of boards stand in the mesh that is seen from afar" % [id, within])
+	t.ok(seen == wanted and seen > 0, "%d decks of the map's %d" % [seen, wanted])
+
+
 ## Steam means that somebody is home. It must never be taken for lift.
 func test_steam_and_wheels_tell_the_truth(t: Check) -> void:
 	var flights := _flights()
