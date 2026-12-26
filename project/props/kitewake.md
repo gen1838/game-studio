@@ -2,7 +2,7 @@
 
 By `props`, 2026-12-26. Models: `kitewake/props/`.
 
-## Built since the copper wheel
+## Built
 
 | Object | Size, m (w x h x d) | Triangles | Moves |
 |---|---|---|---|
@@ -20,14 +20,15 @@ By `props`, 2026-12-26. Models: `kitewake/props/`.
 | Its vegetables; dry stalks; cloth | | 2,114; 364; 1,136 | Cloth |
 | Great bell; hammer with boiler | 5.4 x 5.8; 5.3 x 3.2 | 1,830; 4,132 | Hammer, rod, 2 wheels, runner |
 | Ladle's yard; ingots and scrap; three rows | 13.5 x 2.4 x 11.7 | 2,150; 1,948; 550–1,098 | None |
-| Mind the Goat's yard; bridge; three rows | 3.9 x 3.9 x 5.7 | 10,006; 1,772; 764–2,018 | None |
+| Mind the Goat's yard; three rows | 3.9 x 3.9 x 5.7 | 10,006; 764–2,018 | None |
+| Goats, 3 poses | back 1.05 high | 522 | None |
 | Halfloaf's yard; crane; three rows | 8.8 x 2.2 x 8.1; 3.8 x 4.2 x 2.6 | 10,356; 4,682; 578–2,644 | None |
 | Long Breath's yard; sledge; three rows | 8.9 x 1.4 x 7.9; 1.9 x 0.8 x 0.9 | 7,944; 768; 1,032–2,648 | None |
 | Prize pumpkin | 1 x 0.8 | 140 | None |
 | Bell tower's things | 14.9 x 1.5 x 7.3 | 2,654 | None |
 | Crate with shoes; white goose's crate | 1.3, cloth 3.4 wide | 1,812; 1,900 | Cloth; goose, 3 poses |
 
-Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/ladle-yard.png), [Goat](kitewake/goat-yard.png), [Halfloaf](kitewake/halfloaf-things.png), [Long Breath](kitewake/longbreath-things.png), [crates](kitewake/crates.png).
+Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/ladle-yard.png), [Goat](kitewake/goat-yard.png), [Halfloaf](kitewake/halfloaf-things.png), [Long Breath](kitewake/longbreath-things.png), [goats](kitewake/goats-near.png).
 
 `kitewake/waiting/` goes in with its `pieces-entries`.
 
@@ -38,7 +39,7 @@ Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/l
 - Goose: `GoosePoses.be(model, &"angry")`.
 - Furnace: `FurnaceGlow.new()` beside `FireLook`.
 
-**Lesson candidate:** Test a load against the finished island, not a flat drawing.
+**Lesson candidate:** Test loads against finished islands, not flat drawings.
 
 ## Falls short
 
