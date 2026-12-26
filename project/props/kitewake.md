@@ -21,7 +21,7 @@ By `props`, 2026-12-26. Models: `kitewake/props/`.
 | Great bell; hammer with boiler | 5.4 x 5.8; 5.3 x 3.2 | 1,830; 4,132 | Hammer, rod, 2 wheels, runner |
 | Ladle's yard; ingots and scrap; three rows | 13.5 x 2.4 x 11.7 | 2,150; 1,948; 550–1,098 | None |
 | Mind the Goat's yard; three rows | 3.9 x 3.9 x 5.7 | 10,006; 764–2,018 | None |
-| Goats, 3 poses | back 1.05 high | 522 | None |
+| Goats, 3 poses | back 1.05 high | 832–874 | None |
 | Halfloaf's yard; crane; three rows | 8.8 x 2.2 x 8.1; 3.8 x 4.2 x 2.6 | 10,356; 4,682; 578–2,644 | None |
 | Long Breath's yard; sledge; three rows | 8.9 x 1.4 x 7.9; 1.9 x 0.8 x 0.9 | 7,944; 768; 1,032–2,648 | None |
 | Prize pumpkin | 1 x 0.8 | 140 | None |
