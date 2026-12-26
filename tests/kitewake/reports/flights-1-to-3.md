@@ -142,3 +142,73 @@ Drawn without a gap from the press on, at 640x360. At 60 pictures a second: the 
 ## NOT_RUN on this commit
 
 The other faults of part 1 (lost player, "Tam won!", houses on Shrug, stalemate of the crude pilots); Gentle, less motion; words after a fall ("Lost in the white"); first seconds at full size beyond 1.4 s of flight 1; sound; the owner's PC.
+
+# Part 3: commit 1f5d0e7, build kite-50b6855b6995, the owner's build
+
+26 December 2026. My own copy of the commit; the build id matches. Evidence in `evidence/own/`. Code was read before some of the play this time, not last: I needed the new lesson's rules to steer.
+Played by a program with real mouse, key and gamepad events on Linux with software drawing. It knows the way and aims better than a beginner. The Windows build, sound and a real graphics card were not tried.
+
+**Should the owner get this build? No, not yet.** Fault 1 is the first thing seen after "Fly". Fault 2 traps a player in flight 1. The rest can wait or be told.
+
+## Faults, worst first
+
+| | Result | Observed | Evidence |
+|---|---|---|---|
+| 1. The loading cover covers nothing | FAIL | Before the first flight after each program start, 32 pictures show bare sky, a speed plate, a thin black line growing, and single parts of the world flashing up: seeds, black shapes, bits of cloud. The line's last picture lies over the game. The cover's size is 0 x 0. Later flights with nothing left to prepare show only a black dash on the menu for one or two pictures. **Cause, proven in a private copy:** in `core/preparing.gd`, `_show_cover` uses `set_anchors_preset`, which keeps the size 0; with `set_anchors_and_offsets_preset` the cover fills the picture. The project says preparing takes up to two seconds on a real card | `45_cover_full/c_05.png`, `c_13.png`, `log.txt`; repaired copy `45_cover_full_one_line_changed/c_05.png` |
+| 2. Flight 1 without the lesson has no end | FAIL | Who ignores the card and flies on to Doorstep lands, and Jory calls "Tam won! I saw it!" Then nothing: after 66 s Tam still stands there, the card still says "Dive for speed". One can take off again, but nothing says that the lesson comes first. On the way there are an arrow back and "Wrong way. Turn round." Seen in 3 of 3 such flights | `43_skips_lesson/landed_66s.png`, `log.txt` |
+| 3. Flight 2: high enough, but the stair does not count | FAIL | Each stair now also asks for 270 degrees of turning in warm air. Nothing on the screen says so. My first two evenings, both, reached the height, flew on to the next rock, never finished the flight, and got "Wrong way. Turn round." and an arrow back. Circling there again counts (`41_flight2_naive_a/log.txt`, 645 to 670 s) | `40_evening_mouse/log.txt` from 209 s, `40_evening_pad/f2_hives.png` |
+| 4. "First one's wide. I'm a gentleman." | FAIL | True for who stays, or slips left, up or down. Who slips **right** and flies on is hit by two bolts (100 to 84). Three of seven evenings that slipped left and then turned after him were hit as well (`40_evening_mouse2`, `40_evening_pad2`, `40_evening_all_keys`) | `44_first_volley_right/log.txt` |
+| 5. Flight 3 with the arrow keys | Not proven | My key pilots did not win in 400, 400 and 300 s (93, 43 and 10 shots, 13, 3 and 0 hits). The best brought him to 33 of 150. Mouse and gamepad win. My key aiming is crude, so this may be mine and not the game's; a person should try it | `40_evening_keys2/log.txt`, `40_evening_all_keys/log.txt`, `46_fight_keys/log.txt` |
+| 6. Largest text in a hard slip | FAIL, small | The two plates cover Tam's feet: 0.4 s in one fight, up to 1.7 s of 510 s in another | `40_evening_all_pad_large/cover_speed_over_tam.png` |
+| 7. When Barnaby falls | FAIL, small | His name and the orange rings stay where he was hit while he falls elsewhere | `40_evening_mouse2/cover_speed_over_rival.png` |
+| 8. Wrong or late lines in flight 1 | FAIL, small | "Now up! Spend all that speed!" comes about when the climb is done. After being put back, "Up was free today! You flew past it!" although I had circled there for a minute | `40_evening_mouse/log.txt`, `42_beginners_late/log.txt` |
+
+## From the title to the end of flight 3
+
+| | Flight 1 with lesson | Flight 2 | Flight 3 |
+|---|---|---|---|
+| Mouse, 1920x1080, one go | PASS, 137 s | PASS, 94 s | PASS, 83 s |
+| Gamepad, 1280x720, largest text and less motion, one go | PASS | PASS | PASS, 281 s |
+| Gamepad, 1920x1080 | PASS | PASS | PASS, 211 s |
+| Mouse, largest text and less motion | PASS | PASS | PASS, 82 s |
+| Arrow keys, one go | PASS | PASS | not won, see fault 5 |
+
+Logs: `40_evening_all_mouse`, `_all_pad_large`, `_pad` with `_pad2`, `_large` with `_large2`, `_all_keys`. No engine error in any log.
+
+## Open points of parts 1 and 2 again
+
+| Point | Result | Observed |
+|---|---|---|
+| Flight 3 too short (44 s) | PASS | The five won evenings took 82 to 281 s. Second half 32.4, 34.7 and 32.2 s with good and bad pilots |
+| Endless fights of crude pilots | open | Mouse and gamepad ended. Arrow keys did not, see fault 5 |
+| Shooting before the first whistle | PASS | Held back: "Whistle first! Wait for Barnaby's." |
+| Lost in flight 1 | PASS | Arrow and words after about 5 s; put back after about 1 minute with "Miles off. Let's start from here." |
+| Holding "up" for ever | PASS | No falls. "High enough. Now dive!", then put back with a word from Barnaby. `42_beginners_up/` |
+| "Tam won!" though Barnaby was first | PASS | He stays landed. `42_beginners_late/`, `42_beginners_rock/` |
+| Cut faces, Barnaby's arm | PASS | Whole. `40_evening_all_mouse/talk3a_00.png` |
+| Largest text cut off | PASS | Read in flight, talk, letter, harbour |
+| Words over Tam at normal size | PASS | 0 s in four evenings, 0.3 s in a fifth; at the largest text see fault 6 |
+| Shoot hint without words | PASS | "Hold to shoot" |
+| Houses on Shrug hang | PASS | All I saw stand on grass. `40_evening_all_mouse/f1_bowl.png`, `21_places/near_shrug_houses.png` |
+| Doorstep's deck from afar | PASS | `40_evening_pad/f1_deck_ahead.png` |
+| Black first picture | PASS | None, drawn without a gap; instead fault 1. `37_first_seconds/` |
+| "Got you. Again?" | PASS | Said after each loss |
+| "Shots" in flight 1 after a bump, Shoot in the pause menu | PASS | Only "Kite 94"; the line and Shoot are not listed |
+| R restarts at once | PASS | Must be held |
+| Tam cut in dives | PASS | 94 to 100% in the picture at 0 to 69 degrees. 45 degrees was not measured. `36_dives/` |
+| Barnaby's line over himself | PASS | 0.1 s at most at full strength |
+| Two losses, then the offer "Gentle" | PASS | Taken, won after 67 s. `11_gentle_yes/` |
+| Pause at whistle, volley, slip, slow flight; five window sizes; damaged and newer save | PASS | `16_pause_in_fight/`, `14_resize/`, `17_saves_*` |
+| "Choose a flight" from the title on plain blue | FAIL, small | Unchanged |
+
+## The changed limit for triangles all round: justified
+
+- **1,300,000 is just above the truth.** I measured 1,224,097 at most (flight 1, Doorstep); 957,593 and 999,641 in flights 2 and 3. That is 6% room.
+- **It now catches heavy things.** Two million extra triangles, seen from 150 m, at six places: five caught. The earlier version caught one.
+- **It missed one:** at Doorstep's washing rock (-160, 150, -330). The check runs all three flights, but I tried the additions in flight 1 only, where that rock does not stand. It is a gap only for things put there in flight 1.
+- **The real pictures** pass 800,000 triangles: at most 761,121. Draws at most 196 of 200, so the next addition to Doorstep's street will probably break that limit.
+- **Raising 150 draws to 200** rests on a measurement on the owner's PC, written in `project/kitewake/architecture.md`. I cannot repeat it here. It says itself that a weaker PC must be measured before the release.
+
+## NOT_RUN
+
+Windows build; the owner's PC, smoothness and how long fault 1 lasts there; sound; honey spilling; the talk of flight 4, which "Fly on" now offers after flight 3; how "less motion" feels to a person (it was on in two evenings, nothing wrong in the pictures); part 1's section "Only a person can judge".

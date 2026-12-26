@@ -117,7 +117,8 @@ func cover() -> bool:
 	_run += 1
 	var run := _run
 	Game.preparing = true
-	_show_cover()
+	# Only the first flight of a program is sure to have something to prepare.
+	_show_cover(_done.is_empty())
 	# One picture to set it out, one to be sure that it is on the screen.
 	for i in 2:
 		await RenderingServer.frame_post_draw
@@ -238,7 +239,8 @@ func _copy(node: GeometryInstance3D) -> GeometryInstance3D:
 	return made
 
 
-func _show_cover() -> void:
+## `with_bar`: false while it is not known yet whether there is anything to prepare.
+func _show_cover(with_bar := true) -> void:
 	if _cover == null:
 		if ResourceLoader.exists(COVER):
 			_cover = (load(COVER) as GDScript).new()
@@ -248,8 +250,16 @@ func _show_cover() -> void:
 			_bar = ColorRect.new()
 			_bar.color = INK
 			_cover.add_child(_bar)
+			# In shares of the cover, so that it stays in place when the window changes.
+			_bar.anchor_top = 0.5
+			_bar.anchor_bottom = 0.5
+			_bar.anchor_left = 0.3
+			_bar.offset_bottom = 6.0
 		add_child(_cover)
-		_cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+		# With the offsets: the anchors alone would keep the size it has now, which is nothing.
+		_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if _bar != null:
+		_bar.visible = with_bar
 	visible = true
 	_show_part(0.0)
 
@@ -258,6 +268,4 @@ func _show_part(part: float) -> void:
 	if _cover.has_method(&"show_part"):
 		_cover.call(&"show_part", part)
 	elif _bar != null:
-		var room := get_viewport().get_visible_rect().size
-		_bar.position = Vector2(room.x * 0.3, room.y * 0.5)
-		_bar.size = Vector2(room.x * 0.4 * maxf(part, 0.02), 6.0)
+		_bar.anchor_right = 0.3 + 0.4 * maxf(part, 0.02)
