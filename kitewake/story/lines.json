@@ -85,6 +85,7 @@
   "a1_f2_hint_2": {"who": "", "text": "Too fast and it runs. Spread your wings to brake.", "where": "hint", "note": "with goal_2"},
   "a1_f2_hint_down": {"who": "", "text": "Nose down a little, and glide home.", "where": "hint", "note": "with goal_2, when the player has the full boxes and has not come lower for 20 s. Again at most every 30 s, gone as soon as he sinks. Never while the honey runs or somebody talks. Never say dive here: too fast and the honey runs"},
   "a2_f6_hint_2": {"who": "", "text": "The sun is low now. Dive to get it behind you.", "where": "hint", "note": "when the sun sinks. The goal stays"},
+  "a2_f8_hint_down": {"who": "", "text": "The next crate is below you. Nose down a little.", "where": "hint", "note": "when the player is at least 25 m above the crates and has not come lower for 15 s. Again at most every 30 s. One crate, not crates: it also shows when only the goose's is left"},
   "a2_f8_hint_2": {"who": "", "text": "Come up slowly from below. Climbing costs speed.", "where": "hint", "note": "when only the goose's crate is left. The goal stays"},
   "a2_f10b_goal": {"who": "", "text": "Take the answers home", "where": "goal", "note": "from the start. 10b is the short round of doors on Doorstep after flight 10"},
   "a2_f10b_hint": {"who": "", "text": "Small decks, in any order. Stand while they read.", "where": "hint", "note": ""},

@@ -3,7 +3,7 @@ extends FlightPiece
 ## {"piece": "hook", "crates": [{"id": "left", "at": [x, y, z], "drift": [x, y, z]}]}. `drift` in m/s. Optional:
 ##   "lost_below": height at which it is lost in the cloud, and the flight goes back to its last checkpoint
 ##   "shy": it jerks away from a kite that comes near faster than so many m/s
-## Close is `later.hook_reach`, slow is `later.hook_speed_max`. The line flies for a moment, so a throw a
+## Close is `carry.hook_reach`, slow is `carry.hook_speed_max`. The line flies for a moment, so a throw a
 ## little early still catches.
 
 ## Seconds in which a thrown line catches.
@@ -13,10 +13,11 @@ const STRAIGHT := 0.45
 ## A throw farther off than this was not meant for a crate, and nobody comments on it.
 const MEANT := 90.0
 ## A shy crate: metres at which it notices the kite, how far and how fast it jumps, seconds until it can again.
+## Short, so that nobody catches it by simply following: it goes on until the kite is slow.
 const SHY_NEAR := 45.0
 const JUMP := 35.0
 const JUMP_SPEED := 40.0
-const JUMP_REST := 4.0
+const JUMP_REST := 1.2
 ## So far from its way it never jumps, or it could be chased into a rock.
 const LEASH := 70.0
 ## Seconds before it is lost in which somebody warns.
@@ -102,7 +103,7 @@ func _try_to_catch() -> bool:
 		return false
 	for crate: Dictionary in step["crates"]:
 		var load: Dictionary = facts.loads[crate["id"]]
-		if not load["hooked"] and load["at"].distance_to(player().position) <= Rules.num("later.hook_reach"):
+		if not load["hooked"] and load["at"].distance_to(player().position) <= Rules.num("carry.hook_reach"):
 			load["hooked"] = true
 			load["sinking"] = false
 			_line_for = 0.0
@@ -120,7 +121,7 @@ func _say_why() -> void:
 
 
 func _is_calm() -> bool:
-	return _speed() <= Rules.num("later.hook_speed_max") and absf(player().model.steer.x) <= STRAIGHT
+	return _speed() <= Rules.num("carry.hook_speed_max") and absf(player().model.steer.x) <= STRAIGHT
 
 
 ## Through the air. Wind and rising air do not count.

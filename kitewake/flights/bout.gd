@@ -27,6 +27,8 @@ var stalled_at := -INF
 var struck: Dictionary[String, int] = {}
 var hulls: Dictionary[String, float] = {}
 var fallen: Array[String] = []
+## Those of them whose last hit was not the player's.
+var by_friend: Array[String] = []
 ## True while the hull loses to a bolt: that is no knock on rock.
 var by_bolt := false
 
@@ -106,8 +108,12 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3) 
 	if kite == player:
 		_hits += 1
 		by_bolt = true
-	elif by == player:
+		return
+	by_friend.erase(str(kite.name))
+	if by == player:
 		struck[str(kite.name)] = struck.get(str(kite.name), 0) + 1
+	else:
+		by_friend.append(str(kite.name))
 
 
 func _on_hull_changed(kite: Node3D, hull_left: float) -> void:
