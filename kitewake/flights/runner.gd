@@ -147,7 +147,8 @@ func _physics_process(delta: float) -> void:
 	_speak()
 	if _hint_at == INF and piece != null and piece.step.has("hint_when") and facts.step not in _hinted and facts.is_true(piece.step["hint_when"]):
 		_hint_at = facts.seconds
-	if facts.seconds >= _hint_at:
+	# "Come up from below" helps nobody who is above.
+	if facts.seconds >= _hint_at and not (_is_above() and _down_told):
 		_hint_at = INF
 		_hinted.append(facts.step)
 		_show_hint(flight["steps"][step])
@@ -446,17 +447,20 @@ func _watch_way(delta: float) -> void:
 
 
 ## A step that leads down, for somebody who does not know how: {"stays_up": {"say": key, "after": 20, "again": 30}}.
+## With "above": only while he is so many metres higher than the goal.
 func _tell_down(delta: float) -> void:
 	if piece == null or not piece.step.has("stays_up"):
 		return
 	var asks: Dictionary = piece.step["stays_up"]
 	var at := facts.player.position.y
+	if asks.has("above") and not _is_above():
+		_up_for = 0.0
 	_highest = maxf(_highest, at)
 	_up_for += delta
 	if at < _highest - 3.0:
 		_highest = at
 		_up_for = 0.0
-		if _down_told:
+		if _down_told and facts.seconds - _down_told_at >= GOAL_SECONDS:
 			_down_told = false
 			Events.goal_changed.emit(piece.step["goal"])
 	elif _up_for >= float(asks["after"]) and facts.seconds - _down_told_at >= float(asks["again"]) \
@@ -464,6 +468,12 @@ func _tell_down(delta: float) -> void:
 		_down_told_at = facts.seconds
 		_down_told = true
 		Events.goal_changed.emit(asks["say"])
+
+
+## Higher above the goal than "stays_up" allows.
+func _is_above() -> bool:
+	var asks: Dictionary = piece.step.get("stays_up", {}) if piece != null else {}
+	return asks.has("above") and facts.player.position.y >= piece.target().y + float(asks["above"])
 
 
 # The first whistle

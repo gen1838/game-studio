@@ -39,11 +39,79 @@ func test_coming_fast_does_not_do_for_the_goose(t: Check) -> void:
 	t.ok(fast[1] > slow[1] + 20.0, "fast hands need 20 s longer: %.0f against %.0f" % [fast[1], slow[1]])
 
 
+## The other answer to the goose: from below, nose up, and the climb takes the speed. Never brakes.
+func test_from_below_with_the_nose_up(t: Check) -> void:
+	for number in 3:
+		var how := await _fly(t, func() -> Catcher: return Below.new(number + 1), 240.0, 1, "goose")
+		_tell("the goose from below %d" % (number + 1), how)
+		t.ok(not how["steps"].is_empty() and how["steps"][0] < 120.0, "caught without the brake")
+
+
+## Holds "up" and turns towards the goal, from the start: nothing may break, and a sign says what to do.
+func test_only_up(t: Check) -> void:
+	var signs: Array = []
+	var on_goal := func(key: String) -> void: signs.append([key, snappedf(Game.seconds(), 0.1)])
+	Events.goal_changed.connect(on_goal)
+	for turning: bool in [true, false]:
+		signs.clear()
+		var how := await _fly(t, func() -> Up: return Up.new(turning), 200.0)
+		_tell("only up, %s" % ("turning to the goal" if turning else "never turning"), how)
+		print("NOTE only up: signs %s, at %s" % [signs, Vector3i(how["facts"].player.position) if is_instance_valid(how["facts"].player) else "?"])
+		t.equal(how["falls"], 0, "no fall")
+		t.ok(how["steps"].size() >= 1, "nobody circles over the letter's deck for good")
+	Events.goal_changed.disconnect(on_goal)
+
+
+## The same among the crates, too high: told where they are, never told to come "from below", and not too often.
+func test_too_high_over_the_crates(t: Check) -> void:
+	for step: String in ["shoes", "goose"]:
+		var signs: Array = []
+		var on_goal := func(key: String) -> void: signs.append([key, snappedf(Game.seconds(), 0.1)])
+		Events.goal_changed.connect(on_goal)
+		var how := await _fly(t, func() -> Up: return Up.new(true), 100.0, 1000, step)
+		Events.goal_changed.disconnect(on_goal)
+		print("NOTE too high in %s: signs %s, steps %s, at %s" % [step, signs, how["steps"], Vector3i(how["facts"].player.position) if is_instance_valid(how["facts"].player) else "?"])
+		var told := signs.filter(func(one: Array) -> bool: return one[0] == "a2_f8_hint_down")
+		t.ok(not told.is_empty() and told[0][1] < 45.0, "told in %s that the crate is below" % step)
+
+
+## Whoever falls gets the step again, with the crates he had, and can still win.
+func test_a_fall_in_every_step(t: Check) -> void:
+	for at: String in ["letter", "shoes", "goose", "home"]:
+		var seen := {"for": 0.0, "fell": false, "back": "", "had": -1, "has": -1}
+		var hooked := func(facts: FlightFacts) -> int:
+			return facts.loads.values().filter(func(load: Dictionary) -> bool: return load["hooked"]).size()
+		var watch := func() -> void:
+			if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null:
+				return
+			var facts: FlightFacts = Game.world.runner.get(&"facts")
+			if facts.step == at and not seen["fell"]:
+				seen["for"] += 1.0 / 60.0
+				if seen["for"] > 5.0:
+					seen["fell"] = true
+					seen["had"] = 0 if at in ["letter", "shoes"] else (2 if at == "goose" else 3)
+					facts.player.position.y = -30.0
+			elif seen["fell"] and seen["back"] == "" and facts.player.position.y > 60.0:
+				seen["back"] = facts.step
+				seen["has"] = hooked.call(facts)
+		var how := await Pilots.fly(t, "unfinished/the_goose", func(_map: LaneMap, _step: int) -> Object: return Catcher.new(1), 500.0, 1000, watch)
+		print("FLOWN The Goose, falling in %s: %.0f s, %s, ended %s, falls %d" % [at, how["seconds"], seen, how["ended"], how["falls"]])
+		t.ok(seen["fell"] and how["falls"] == 1, "falls once in %s" % at)
+		t.equal(seen["back"], at, "begins the step again")
+		t.equal(seen["has"], seen["had"], "with the crates from before it")
+		t.ok(how["ended"], "after a fall in %s the flight can still be won" % at)
+
+
 func test_a_crate_left_alone_is_lost(t: Check) -> void:
 	var how := await _fly(t, func() -> Idler: return Idler.new(), 330.0, 1, "shoes")
 	_tell("circling and watching", how)
 	t.ok("a2_f8_150" in how["spoken"], "somebody warns")
 	t.ok(how["facts"].spilt > 0, "it is lost, and the crates are back")
+
+
+## For the pictures.
+func hands() -> Object:
+	return Catcher.new(1)
 
 
 func _fly(t: Check, pilot: Callable, most: float, stop_at := 1000, from := "") -> Dictionary:
@@ -125,3 +193,53 @@ class Idler:
 
 	func think(kite: Node3D, _delta: float) -> KiteInput:
 		return Steering.ask(kite, Steering.circle(kite, Game.world.runner.get(&"facts").map.place("crate_air"), 40.0))
+
+
+
+## Flies low towards the crate, then holds the nose up from under it.
+class Below:
+	extends Catcher
+
+	func _init(number: int) -> void:
+		super(number, 99.0)
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		var piece: FlightPiece = Game.world.runner.get(&"piece")
+		if facts.step != "goose" or piece == null:
+			return super(kite, delta)
+		var to := piece.target() - kite.position
+		var flat := Vector2(to.x, to.z).length()
+		if flat < 60.0 and to.dot(Steering.heading(kite)) < 0.0:
+			_going_away = 8.0
+		_going_away -= delta
+		# Two hundred metres before it he is 30 m lower, and climbs from there.
+		var climbing := flat < 200.0 and _going_away <= 0.0
+		var wish := Steering.toward(kite, piece.target() - Vector3(0.0, 40.0, 0.0))
+		if _going_away > 0.0:
+			wish = Vector3(0.0, 0.0, 0.0)
+		elif climbing:
+			wish = Vector3(wish.x, clampf(rad_to_deg(atan2(to.y, flat)) + 4.0, 0.0, 40.0), 0.0)
+		var asked := Steering.ask(kite, wish)
+		_wait = maxf(_wait - delta, 0.0)
+		if to.length() < 14.0 + _early and _wait <= 0.0:
+			asked.line = true
+			_wait = 1.2
+		return asked
+
+
+class Up:
+	extends RefCounted
+	var _turning := false
+
+	func _init(turning: bool) -> void:
+		_turning = turning
+
+	func think(kite: Node3D, _delta: float) -> KiteInput:
+		var piece: FlightPiece = Game.world.runner.get(&"piece")
+		var asked := KiteInput.new()
+		if _turning and piece != null:
+			asked = Steering.ask(kite, Steering.toward(kite, piece.target()))
+			asked.spread = false
+		asked.steer = Vector2(asked.steer.x, 1.0).limit_length(1.0)
+		return asked

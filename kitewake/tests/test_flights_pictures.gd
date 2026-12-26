@@ -17,6 +17,7 @@ func test_pictures(t: Check) -> void:
 	var watch := func() -> void:
 		spent[0] += 1.0 / 60.0
 		if moments.is_empty():
+			RenderingServer.render_loop_enabled = false
 			return
 		RenderingServer.render_loop_enabled = spent[0] > moments[0] - WARM
 		if spent[0] >= moments[0]:
@@ -28,7 +29,7 @@ func test_pictures(t: Check) -> void:
 		"nine_to_me":
 			hands = load("res://tests/test_flights_rescue.gd").new().call(&"_hands", 1, false)
 		"the_goose":
-			var goose: GDScript = load("res://tests/flights_goose.gd")
+			var goose: GDScript = load("res://tests/test_flights_goose.gd")
 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
 	await Pilots.fly(t, asked[1], hands, float(moments.back()) + 1.0, 1000, watch)
 	RenderingServer.render_loop_enabled = true
