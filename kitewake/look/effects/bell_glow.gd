@@ -1,6 +1,7 @@
 class_name BellGlow
 extends Node3D
 ## The bell for the eye. The nearer the bell, the tighter the light: 3 degrees across at 20 m, 26 at 400 m.
+## It stays with a kite that can be seen, also while it falls. In cloud a bell tells only where it was struck.
 ## A true bell swells once and fades. A false one drops out twice, which is under three flashes a second.
 
 const SHADER := preload("res://look/effects/bell_glow.gdshader")
@@ -12,7 +13,7 @@ const GREAT_WIDE := 48.0
 ## Metres from the camera at which the light is drawn: inside the cloud that hides the bell, but behind the player.
 const DRAWN_AT := 14.0
 
-## {"at", "age", "false", "shown", "paint"}
+## {"at", "kite": its instance or 0, "age", "false", "shown", "paint"}
 var _ringing: Array[Dictionary] = []
 var _shape: ArrayMesh
 
@@ -28,11 +29,13 @@ func _init() -> void:
 	_light(EffectShapes.paint(SHADER)).hide()
 
 
-func ring(at: Vector3, false_bell: bool = false) -> void:
+## `kite`: whose bell it is. The light of a false bell never goes with anybody.
+func ring(at: Vector3, false_bell: bool = false, kite: Node3D = null) -> void:
 	var paint := EffectShapes.paint(SHADER)
 	paint.render_priority = 20
 	paint.set_shader_parameter(&"strength", 0.0)
-	_ringing.append({"at": at, "age": 0.0, "false": false_bell, "shown": _light(paint), "paint": paint})
+	var whose := kite.get_instance_id() if kite is Kite and not false_bell else 0
+	_ringing.append({"at": at, "kite": whose, "age": 0.0, "false": false_bell, "shown": _light(paint), "paint": paint})
 
 
 func _light(paint: ShaderMaterial) -> MeshInstance3D:
@@ -59,6 +62,14 @@ func clear() -> void:
 	_ringing.clear()
 
 
+## The same rule as the rings in ui/display.gd.
+func _place(bell: Dictionary) -> Vector3:
+	var kite := instance_from_id(bell["kite"]) as Kite if bell["kite"] != 0 else null
+	if kite == null or not kite.is_inside_tree() or kite.is_queued_for_deletion() or "cloud" in kite.flags():
+		return bell["at"]
+	return kite.get_global_transform_interpolated().origin
+
+
 ## `cloud` 0 to 1 at the camera. Outside cloud the light is fainter, because the bell itself can be seen.
 func follow(camera: Vector3, cloud: float, delta: float) -> void:
 	for i in range(_ringing.size() - 1, -1, -1):
@@ -70,7 +81,7 @@ func follow(camera: Vector3, cloud: float, delta: float) -> void:
 			bell["shown"].queue_free()
 			_ringing.remove_at(i)
 			continue
-		var to: Vector3 = bell["at"] - camera
+		var to := _place(bell) - camera
 		var away := maxf(to.length(), 0.1)
 		(bell["shown"] as Node3D).global_position = camera + to / away * minf(away, DRAWN_AT)
 		var strength := smoothstep(0.0, 0.18, age) * smoothstep(LIFE, LIFE * 0.45, age)

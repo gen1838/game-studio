@@ -58,7 +58,7 @@ func _ready() -> void:
 	_hear(events, &"bolt_hit", _on_bolt_hit)
 	_hear(events, &"kite_slipped", func(kite: Node3D, _way: Vector2) -> void: streaks.start(kite))
 	_hear(events, &"bell_rung", _on_bell_rung)
-	_hear(events, &"bell_answered", func(_kite: Node3D, at: Vector3, false_bell: bool) -> void: bells.ring(at, false_bell))
+	_hear(events, &"bell_answered", func(kite: Node3D, at: Vector3, false_bell: bool) -> void: bells.ring(at, false_bell, kite))
 	_hear(events, &"hull_changed", _on_hull_changed)
 	# Each warning has exactly one end, also when he breaks off, falls or is removed. No seconds are counted here.
 	_hear(events, &"attack_warned", func(kite: Node3D, target: Node3D) -> void: _warn(kite, target == _player()))
@@ -177,7 +177,7 @@ func _on_bell_rung(kite: Node3D, at: Vector3) -> void:
 	if look != null and look.has_method(&"ring_bell"):
 		look.call(&"ring_bell")
 	if kite != _player():
-		bells.ring(at)
+		bells.ring(at, false, kite)
 
 
 func _on_hull_changed(kite: Node3D, hull: float) -> void:
