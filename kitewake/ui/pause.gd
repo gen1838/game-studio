@@ -53,10 +53,17 @@ func build() -> void:
 	grid.add_theme_constant_override(&"v_separation", 9)
 	facts.add_child(grid)
 	for action: StringName in [&"steer", &"spread", &"slip", &"fire", &"bell", &"line", &"restart"]:
+		# Nothing that this flight has no use for: the first flights know neither crossbow nor line.
+		if action == &"fire" and not UiDisplay.is_armed() or action == &"line" and not _has_hooks():
+			continue
 		var glyph := UiGlyph.make(action, 32.0)
 		glyph.size_flags_horizontal = SIZE_SHRINK_END
 		grid.add_child(glyph)
-		grid.add_child(label(UiText.of(String(action)), UiLook.SMALL))
+		grid.add_child(label(UiText.of("restart_hold" if action == &"restart" else String(action)), UiLook.SMALL))
+
+
+func _has_hooks() -> bool:
+	return Game.world != null and Game.world.flight.get("steps", []).any(func(step: Dictionary) -> bool: return step.get("piece", "") == "hook")
 
 
 func back() -> void:

@@ -1,42 +1,49 @@
+// Plants, walls, paths, stairs and stand-ins from SkyKit, in the two flat tones that all models have (look/anime.gdshader).
+// Colour: vertex colours as a painter mixes them. Alpha below 0.5 marks glass or flame,
+// 0.75 a plant: as its ink fades with distance (SkyPieces.PLANT_INK), its own colour takes over the ink's darkness.
 shader_type spatial;
-render_mode cull_disabled, specular_disabled, fog_disabled;
+render_mode cull_disabled, ambient_light_disabled, fog_disabled;
 #include "world.gdshaderinc"
+#include "res://look/anime.gdshaderinc"
+#include "res://look/anime_move.gdshaderinc"
+#include "res://look/anime_motion.gdshaderinc"
+
 uniform float glow = 0.0; // how brightly lit windows and lamps shine
-uniform float spin = 0.0; // turns a second round the Z axis, for wheels
-uniform float breath = 0.0; // how much its height swells, in and out in 5 seconds
-uniform float ticks = 0.0; // a clock moves in so many steps a turn
+
+const float INK_ENDS = 65.0; // SkyPieces.PLANT_INK
+const vec3 INKED = vec3(0.70, 0.66, 0.74); // a plant with its ink, against the same without, seen as one patch
+
 varying vec3 wp;
 varying vec3 wn;
-varying vec3 lp;
+varying vec3 gap; // what the lit tone has more than the dark one
+varying vec3 dark;
+varying vec3 given;
+varying float clear;
+
 void vertex() {
-	VERTEX.y *= 1.0 + breath * sin(kw_time * 1.2566);
-	float turn = kw_time * spin; if (ticks > 0.0) turn = floor(turn * ticks) / ticks;
-	turn *= TAU; mat2 around = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn)));
-	VERTEX.xy = around * VERTEX.xy; NORMAL.xy = around * NORMAL.xy;
-	lp = VERTEX;
+	an_move(VERTEX, NORMAL, false);
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
+
 void fragment() {
-	// COLOR.a below 0.5 marks glass or flame, about 0.7 bare copper and brass
-	vec3 n = normalize(wn);
-	float m = kw_tri(lp, n, 0.09);
-	float f = kw_tri(lp * vec3(1.0, 0.35, 1.0), n, 0.5);
-	vec3 col = COLOR.rgb * mix(0.94, 1.05, smoothstep(0.3, 0.7, m)) * mix(0.95, 1.04, f);
-	float lit = step(COLOR.a, 0.5);
-	ALBEDO = col;
-	EMISSION = mix(col * bounce.rgb * mix(0.35, 0.9, clamp(0.5 - n.y * 0.6, 0.0, 1.0)), COLOR.rgb * glow, lit);
-	float metal = step(0.5, COLOR.a) * step(COLOR.a, 0.85);
-	vec3 v = normalize(CAMERA_POSITION_WORLD - wp);
-	vec3 face = dot(n, v) < 0.0 ? -n : n;
-	vec3 back = reflect(-v, face);
-	float sun = max(dot(back, sun_dir), 0.0);
-	EMISSION += metal * (haze_sun.rgb * mix(col, vec3(1.0), 0.35) * (pow(sun, 22.0) * 1.5 + pow(sun, 4.0) * 0.3) + col * haze_col.rgb * smoothstep(-0.2, 0.9, back.y) * 0.3);
+	float lamp = step(COLOR.a, 0.5) * clamp(glow, 0.0, 1.0);
+	float plant = step(0.6, COLOR.a) * step(COLOR.a, 0.9);
+	vec3 own = COLOR.rgb * mix(vec3(1.0), INKED, plant * smoothstep(INK_ENDS * 0.6, INK_ENDS, length(wp - CAMERA_POSITION_WORLD)));
+	vec3 shade = an_shade(own);
+	dark = own * mix(shade * an_day(), vec3(1.0), lamp);
+	gap = own * (1.0 - shade);
+	given = an_screen(dark, AN_WHITE);
+	ALBEDO = vec3(0.0);
+	EMISSION = given;
 	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
 	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
 	KW_LAND(h)
+	clear = (1.0 - lamp) * (1.0 - h.a) * kw_under(wp, normalize(wn).y);
 }
-void light() {
-	float w = smoothstep(-0.05, 0.6, dot(NORMAL, LIGHT));
-	DIFFUSE_LIGHT += w * ATTENUATION * LIGHT_COLOR / PI;
+
+void light() { // see look/anime.gdshader
+	vec3 lit = dark + gap * an_sun(LIGHT_COLOR);
+	SPECULAR_LIGHT += an_square((an_screen(lit, AN_WHITE) - given) * clear) * an_lit(dot(NORMAL, LIGHT), ATTENUATION);
 }

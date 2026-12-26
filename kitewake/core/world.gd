@@ -11,6 +11,11 @@ const EFFECTS := "res://look/effects.tscn"
 const RUNNER := "res://flights/runner.gd"
 const FLIGHT := "res://flights/%s.json"
 
+## Values for `layers` and `cull_mask`: seen only in the mirror, a light stand-in for something heavy, or only in the
+## main picture. The mirror has a budget of its own, see architecture.md.
+const MIRROR_ONLY := 4
+const MAIN_ONLY := 8
+
 ## The contents of flights/<name>.json, or an empty dictionary.
 var flight: Dictionary = {}
 ## Height of the cloud sea's top in metres, from the flight's "sea_level".
@@ -74,6 +79,7 @@ func build(flight_name: String) -> void:
 	camera = Parts.make(CAMERA, "res://core/standin/camera.gd")
 	camera.name = "Camera"
 	camera.process_physics_priority = 100
+	camera.cull_mask &= ~MIRROR_ONLY
 	camera.set(&"target", player)
 	add_child(camera)
 	camera.make_current()
@@ -83,6 +89,21 @@ func build(flight_name: String) -> void:
 		runner = Parts.make(RUNNER, "")
 		runner.process_physics_priority = -50
 		_add_extra(runner, "Runner")
+	_out_of_mirror()
+
+
+## The mirror hangs just behind the player's own kite, whose wing would hide part of what follows.
+func _out_of_mirror() -> void:
+	var look := player.get_node_or_null(^"Look")
+	if look == null:
+		return
+	var leave_out := func(node: Node) -> void:
+		if node is GeometryInstance3D:
+			(node as GeometryInstance3D).layers = MAIN_ONLY
+	for node: Node in look.find_children("*", "GeometryInstance3D", true, false):
+		leave_out.call(node)
+	# What it puts on later, too.
+	look.child_entered_tree.connect(leave_out)
 
 
 ## The only way to put a kite into the air. `pilot` answers `think(kite, delta) -> KiteInput`.

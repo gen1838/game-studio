@@ -17,6 +17,9 @@ var N: PackedVector3Array
 var C: Array = []
 var reach := 1.0
 var sh := 1.0
+var sharp := false
+var at_cell := PackedInt32Array()
+var moved: Array = []
 
 func _block(i: int) -> void:
 	var x0 := (i % bx) * B; var y0 := ((i / bx) % by) * B; var z0 := (i / (bx * by)) * B
@@ -24,11 +27,16 @@ func _block(i: int) -> void:
 	var d: float = f.call(c)
 	if absf(d) > h * B * 1.1 * reach + 3.0:
 		res[i] = d; return
-	var a := PackedFloat32Array(); a.resize(B * B * B); var k := 0
-	for z in B:
-		for y in B:
-			for x in B:
-				a[k] = f.call(lo + Vector3(x0 + x, y0 + y, z0 + z) * h); k += 1
+	var a := PackedFloat32Array(); a.resize(B * B * B)
+	const H := B / 2
+	for part in 8: # the same question once more for each eighth: most of them need no closer look
+		var x1 := (part & 1) * H; var y1 := ((part >> 1) & 1) * H; var z1 := (part >> 2) * H
+		var middle: float = f.call(lo + Vector3(x0 + x1 + H * 0.5, y0 + y1 + H * 0.5, z0 + z1 + H * 0.5) * h)
+		var plain := absf(middle) > h * H * 1.1 * reach + 3.0
+		for z in range(z1, z1 + H):
+			for y in range(y1, y1 + H):
+				for x in range(x1, x1 + H):
+					a[x + B * (y + B * z)] = middle if plain else f.call(lo + Vector3(x0 + x, y0 + y, z0 + z) * h)
 	res[i] = a
 
 func _shade(j: int) -> void:
@@ -40,8 +48,8 @@ func _shade(j: int) -> void:
 		ao += clampf(f.call(p + n * 6.0 * sh) / (6.0 * sh), 0, 1) * 0.35
 		ao += clampf(f.call(p + n * 16.0 * sh) / (16.0 * sh), 0, 1) * 0.35
 		var wear := clampf(1.0 + f.call(p - n * 2.2 * sh) / (2.2 * sh), 0, 1)
-		var t: Vector2 = tint.call(p, n) # x = limewash, y = grass allowed
-		out.append(Color(ao, wear, t.x, t.y))
+		var t: Vector3 = tint.call(p, n) # x = limewash, y = grass allowed, z = light
+		out.append(Color(ao * t.z, wear, t.x, t.y))
 	C[j] = out
 
 func build(fn: Callable, tn: Callable, a: Vector3, b: Vector3, cell: float, r := 1.0, shade := 1.0) -> ArrayMesh:
@@ -94,6 +102,7 @@ func build(fn: Callable, tn: Callable, a: Vector3, b: Vector3, cell: float, r :=
 					if (d3 < 0) != (d7 < 0): p += Vector3(1, 1, d3 / (d3 - d7)); c += 1
 					p /= c
 					var n := Vector3((d1 - d0) + (d3 - d2) + (d5 - d4) + (d7 - d6), (d2 - d0) + (d3 - d1) + (d6 - d4) + (d7 - d5), (d4 - d0) + (d5 - d1) + (d6 - d2) + (d7 - d3)).normalized()
+					if sharp: at_cell.append(o)
 					id[o] = V.size(); V.append(lo + (Vector3(x, y, z) + p) * h); N.append(n)
 	for o: int in id:
 		var s := g[o] < 0
@@ -105,7 +114,14 @@ func build(fn: Callable, tn: Callable, a: Vector3, b: Vector3, cell: float, r :=
 			_q(tri, id[o], id[o - sz], id[o - sx - sz], id[o - sx], s)
 		if (g[o + sz] < 0) != s and id.has(o - sx) and id.has(o - sy) and id.has(o - sx - sy):
 			_q(tri, id[o], id[o - sx], id[o - sx - sy], id[o - sy], s)
+	if sharp: tri = _whole(tri)
 	var parts := ceili(V.size() / 512.0); C.resize(parts)
+	if sharp:
+		moved.resize(parts)
+		WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(_sharpen, parts, 3, true))
+		for j in parts:
+			for i in moved[j][0].size():
+				V[j * 512 + i] = moved[j][0][i]; N[j * 512 + i] = moved[j][1][i]
 	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(_shade, parts, 3, true))
 	var cols := PackedColorArray()
 	for q in C: cols.append_array(q)
@@ -113,6 +129,88 @@ func build(fn: Callable, tn: Callable, a: Vector3, b: Vector3, cell: float, r :=
 	arr[Mesh.ARRAY_VERTEX] = V; arr[Mesh.ARRAY_NORMAL] = N; arr[Mesh.ARRAY_COLOR] = cols; arr[Mesh.ARRAY_INDEX] = tri
 	var mesh := ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	return mesh
+
+## Without crumbs: a piece that hangs in the air beside the island, no bigger than a hut, is left out.
+func _whole(tri: PackedInt32Array) -> PackedInt32Array:
+	var up := PackedInt32Array(range(V.size()))
+	var top := func(i: int) -> int:
+		while up[i] != i:
+			up[i] = up[up[i]]; i = up[i]
+		return i
+	for i in range(0, tri.size(), 3):
+		var a: int = top.call(tri[i])
+		for k in [1, 2]:
+			var b: int = top.call(tri[i + k])
+			if a != b: up[b] = a
+	var many := {}
+	for i in range(0, tri.size(), 3):
+		var a: int = top.call(tri[i]); many[a] = many.get(a, 0) + 1
+	var kept := PackedInt32Array()
+	for i in range(0, tri.size(), 3):
+		if many[top.call(tri[i])] > 1200: kept.append_array([tri[i], tri[i + 1], tri[i + 2]])
+	return kept
+
+## Moves each point to where the faces round it meet, so that edges and corners are cut and not molten.
+func _sharpen(j: int) -> void:
+	var places := PackedVector3Array(); var ways := PackedVector3Array()
+	var e := h * 0.12
+	for i in range(j * 512, mini(V.size(), j * 512 + 512)):
+		var o := at_cell[i]
+		var cell := Vector3i(o % nx, (o / nx) % ny, o / (nx * ny))
+		var from := lo + Vector3(cell) * h
+		var c := V[i]
+		var m := [0.12, 0.0, 0.0, 0.12, 0.0, 0.12]; var b := Vector3.ZERO; var sum := Vector3.ZERO
+		for k in 12:
+			var axis := k / 4
+			var p0 := Vector3i.ZERO; p0[(axis + 1) % 3] = k & 1; p0[(axis + 2) % 3] = (k >> 1) & 1
+			var p1 := p0; p1[axis] = 1
+			var g0 := g[o + p0.x + nx * (p0.y + ny * p0.z)]; var g1 := g[o + p1.x + nx * (p1.y + ny * p1.z)]
+			if (g0 < 0.0) == (g1 < 0.0): continue
+			var at := from + Vector3(p0).lerp(Vector3(p1), g0 / (g0 - g1)) * h
+			var d: float = f.call(at)
+			var n := Vector3(f.call(at + Vector3(e, 0, 0)) - d, f.call(at + Vector3(0, e, 0)) - d, f.call(at + Vector3(0, 0, e)) - d)
+			if n.length() < 0.001 * e: continue
+			n = n.normalized(); sum += n
+			var away := n.dot(at - c)
+			m[0] += n.x * n.x; m[1] += n.x * n.y; m[2] += n.x * n.z; m[3] += n.y * n.y; m[4] += n.y * n.z; m[5] += n.z * n.z
+			b += n * away
+		var to := Basis(Vector3(m[0], m[1], m[2]), Vector3(m[1], m[3], m[4]), Vector3(m[2], m[4], m[5])).inverse() * b
+		places.append((c + to).clamp(from, from + Vector3.ONE * h))
+		ways.append(sum.normalized() if sum.length() > 0.01 else N[i])
+	moved[j] = [places, ways]
+
+## The same rock with at most so many triangles, where flat faces give up theirs first, and hard edges between planes.
+static func lighter(mesh: ArrayMesh, triangles: int, crease := 38.0) -> ArrayMesh:
+	var tool := SurfaceTool.new(); tool.create_from(mesh, 0)
+	var arr := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]; var cols: PackedColorArray = arr[Mesh.ARRAY_COLOR]
+	var tri: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	if tri.size() > triangles * 3: tri = tool.generate_lod(1e6, triangles * 3)
+	var faces := PackedVector3Array(); var round := {}
+	for i in tri.size() / 3:
+		var n := (v[tri[i * 3 + 2]] - v[tri[i * 3]]).cross(v[tri[i * 3 + 1]] - v[tri[i * 3]])
+		faces.append(n)
+		for k in 3:
+			if not round.has(tri[i * 3 + k]): round[tri[i * 3 + k]] = []
+			round[tri[i * 3 + k]].append(i)
+	var made := {}; var pv := PackedVector3Array(); var pn := PackedVector3Array(); var pc := PackedColorArray(); var index := PackedInt32Array()
+	var least := cos(deg_to_rad(crease))
+	for i in faces.size():
+		if faces[i].length_squared() < 1e-10: continue
+		var own := faces[i].normalized()
+		for k in 3:
+			var one := tri[i * 3 + k]; var n := Vector3.ZERO
+			for other: int in round[one]:
+				if faces[other].normalized().dot(own) > least: n += faces[other]
+			n = n.normalized()
+			var name := [one, n.snappedf(0.05)]
+			if not made.has(name):
+				made[name] = pv.size(); pv.append(v[one]); pn.append(n); pc.append(cols[one])
+			index.append(made[name])
+	var out := []; out.resize(Mesh.ARRAY_MAX)
+	out[Mesh.ARRAY_VERTEX] = pv; out[Mesh.ARRAY_NORMAL] = pn; out[Mesh.ARRAY_COLOR] = pc; out[Mesh.ARRAY_INDEX] = index
+	var light := ArrayMesh.new(); light.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	return light
 
 func _q(t: PackedInt32Array, a: int, b: int, c: int, d: int, s: bool) -> void:
 	if s: t.append_array([a, c, b, a, d, c])

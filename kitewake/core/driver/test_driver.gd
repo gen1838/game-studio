@@ -73,8 +73,16 @@ func _ready() -> void:
 			_measure.call_deferred(argument.trim_prefix("--measure="))
 
 
+## Drives and checks begin their flights at once. By its path and not by its name: the tools always take this folder
+## from the working tree, so it has to fit a core/ of an earlier commit too.
+func _no_cover() -> void:
+	if ResourceLoader.exists("res://core/preparing.gd"):
+		load("res://core/preparing.gd").set(&"on", false)
+
+
 func _begin(path: String) -> void:
 	Game.pause_without_focus = false
+	_no_cover()
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Dictionary:
 		push_error("Drive: %s is missing or is not a JSON object" % path)
@@ -276,6 +284,7 @@ func _measure(file: String) -> void:
 
 func _check(part: String) -> void:
 	Game.pause_without_focus = false
+	_no_cover()
 	Game.load_progress("")
 	var runner: Node = load("res://tests/run.gd").new()
 	get_tree().root.add_child(runner)

@@ -47,4 +47,4 @@ A flight switches one on by name. Whoever builds the kite calls `pilot.setup(ent
 
 ## Checks
 
-`node kitewake/tools/test.mjs --own kitewake/pilots --only pilots`. The table of simulated players: `node kitewake/tests/pilots_duels.mjs 8`, add `beginner barnaby` for one player against Barnaby, or `"" waits_above` for flight 3's second turn. The simulated players are guesses: they compare numbers, they do not say whether it is fun.
+`node kitewake/tools/test.mjs --own kitewake/pilots --only pilots`. The table of simulated players: `node kitewake/tests/pilots_duels.mjs 8`, add `beginner barnaby` for one player against Barnaby, or `"" waits_above` for flight 3's second turn. Flights 3 and 6 in the real sky: `test_pilots_real_flights.gd`, only when asked; "finished" there includes new tries after a fall. The simulated players are guesses: they compare numbers, they do not say whether it is fun.

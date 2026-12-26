@@ -31,7 +31,7 @@ func test_table(t: Check) -> void:
 		var how := await Pilots.fly(t, asked[0], Pilots.fighter(asked[1], asked[2] == "climbs", number), 600.0, 1000, trace.look)
 		trace.listen(false)
 		print("TABLE ", JSON.stringify({"who": " ".join(asked.slice(0, 3) + asked.slice(5)), "seed": number, "ended": how["ended"], "seconds": roundf(how["seconds"]),
-				"steps": how["steps"], "falls": how["falls"], "stop": trace.stop, "fell": trace.fell, "second": trace.tell()}))
+				"steps": how["steps"], "falls": how["falls"], "whistle": trace.first_whistle, "openings": trace.openings, "stop": trace.stop, "fell": trace.fell, "second": trace.tell()}))
 
 
 ## Where the time of the second half goes.
@@ -70,15 +70,34 @@ class Trace:
 	var fell: Array = []
 	var _stalled_ago := INF
 	var _hits := 0
+	## Seconds until the first whistle, and each opening after a pass: [how long, how much of it in view].
+	var first_whistle := -1.0
+	var openings: Array = []
+	var _opened := 0.0
+	var _in_view := 0.0
 	var _in_step := 0.0
 	var _step := ""
 
 	func listen(on: bool) -> void:
-		for pair: Array in [[Events.kite_fell, _on_fell], [Events.bolt_hit, _on_hit], [Events.kite_stalled, _on_stalled]]:
+		for pair: Array in [[Events.kite_fell, _on_fell], [Events.bolt_hit, _on_hit], [Events.kite_stalled, _on_stalled], [Events.attack_warned, _on_warned]]:
 			if on:
 				(pair[0] as Signal).connect(pair[1])
 			else:
 				(pair[0] as Signal).disconnect(pair[1])
+
+	func _on_warned(_rival: Node3D, _target: Node3D) -> void:
+		if first_whistle < 0.0:
+			first_whistle = snappedf(Game.seconds(), 0.1)
+
+	func _look_at_opening(facts: FlightFacts) -> void:
+		if facts.is_true({"open": "barnaby"}):
+			_opened += DT
+			var off := rad_to_deg(Steering.heading(facts.player).angle_to(facts.kites["barnaby"].position - facts.player.position))
+			_in_view += DT if off < Rules.num("first_rival.opening_view_angle") else 0.0
+		elif _opened > 0.0:
+			openings.append([snappedf(_opened, 0.1), snappedf(_in_view, 0.1)])
+			_opened = 0.0
+			_in_view = 0.0
 
 	func _on_stalled(kite: Node3D) -> void:
 		if kite == Game.world.player:
@@ -97,6 +116,7 @@ class Trace:
 			stop["useless_hits"] = stop.get("useless_hits", 0) + 1
 
 	func _look_at_stop(facts: FlightFacts) -> void:
+		_look_at_opening(facts)
 		_stalled_ago += DT
 		_in_step = _in_step + DT if facts.step == _step else 0.0
 		_step = facts.step

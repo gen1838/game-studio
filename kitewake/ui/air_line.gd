@@ -9,13 +9,10 @@ const GAP := 0.25
 
 ## Set by ui.gd: answers whether an attack is under way.
 var danger := Callable()
-## True while something more urgent needs the place. The line then waits with its time standing still.
-var held := false
 
 var _waiting: Array[Dictionary] = []
 var _now: Dictionary = {}
 var _until := 0.0
-var _seen := 0.0
 var _faces: UiFaces = null
 
 
@@ -24,10 +21,21 @@ func _ready() -> void:
 	visible = false
 	_faces = UiFaces.new()
 	Events.line_spoken.connect(say)
+	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: _faces.prepare(self, speakers(), _face_size()))
+
+
+## Everybody who may speak in the air in this flight. Tam also speaks when a flight has no line of its own.
+static func speakers() -> Array[String]:
+	var found: Array[String] = ["tam"]
+	for line: Dictionary in Game.world.flight.get("lines", []):
+		var key := str(line.get("say", ""))
+		var who := str(Words.line(key).get("who", "")) if Words.has(key) else ""
+		if not who.is_empty() and who not in found:
+			found.append(who)
+	return found
 
 
 func clear() -> void:
-	_seen = 0.0
 	_until = 0.0
 	_waiting.clear()
 	_now = {}
@@ -62,9 +70,6 @@ static func seconds_for(text: String) -> float:
 
 ## `corner` is its upper left one, `room` the most it may be wide.
 func place(corner: Vector2, room: float) -> void:
-	if held:
-		_until += Game.seconds() - _seen
-	_seen = Game.seconds()
 	if _in_danger():
 		if not _now.is_empty() and _now["must"]:
 			_waiting.push_front(_now)
@@ -75,7 +80,7 @@ func place(corner: Vector2, room: float) -> void:
 		_now = {} if _waiting.is_empty() else _waiting.pop_front()
 		if not _now.is_empty():
 			_until = Game.seconds() + seconds_for(_now["text"])
-	visible = not _now.is_empty() and Game.seconds() <= _until and not held
+	visible = not _now.is_empty() and Game.seconds() <= _until
 	if not visible:
 		return
 	var font := UiLook.font()
@@ -100,7 +105,7 @@ func _face_room() -> float:
 
 
 func _has_face() -> bool:
-	return _faces.picture(_now["who"]) != null
+	return _faces.has_picture(_now["who"])
 
 
 ## Always the same shape, whatever the words need: a short line must not cut the face.

@@ -10,7 +10,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 |---|---|---|---|---|---|---|
 | **2** | Climb with empty boxes | Down with full ones: above 32 m/s the honey runs, and warm air holds you up | Lose height steeply with wings spread, or go the long way? | Carry | Top hives | 1 |
 | **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
-| **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake near the stall, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
+| **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake and lose height, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
 | **10** | Avoid the double flicker | Two choices too far off to tell, but the false bell moves between rings | Go at once, or ring twice and compare? | Ring | Fourth choice | 3 |
 | **11** | Refuse his bell | He falls silent. Ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
 | **12** | Heavy: turn wide | No lamp, no bell. Sunday's cliff echoes your ring | Brake now, or trust one more echo? | Ring, land | School in sight | 2 |

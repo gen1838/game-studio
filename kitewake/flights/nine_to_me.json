@@ -34,8 +34,9 @@
 
   "steps": [
     {"id": "race", "piece": "until", "when": {"kite": "barnaby", "reached": "wide"}, "goal": "a2_f7_goal", "hint": "a2_f7_hint"},
-    {"id": "wide", "piece": "until", "when": {"after": "a2_f7_060", "wait": 2}},
-    {"id": "raider", "piece": "until", "when": [{"kite": "barnaby", "hull_below": 0.75}, {"since": 45}], "music": "",
+    {"id": "wide", "piece": "until", "when": {"after": "a2_f7_060", "wait": 2},
+      "checkpoint": {"position": [380, 262, 190], "yaw": 119, "speed": 34, "kites": {"barnaby": {"position": [430, 256, 218], "yaw": 119, "pitch": 0, "speed": 34}}}},
+    {"id": "raider", "piece": "until", "when": [{"kite": "barnaby", "hull_below": 0.9}, {"since": 45}], "music": "",
       "checkpoint": {"position": [730, 262, 330], "yaw": 140, "speed": 34, "kites": {"barnaby": {"position": [785, 250, 395], "yaw": 150, "pitch": 0, "speed": 34}}}},
     {"id": "sink", "piece": "until", "when": [{"kite": "barnaby", "reached": "white"}, {"since": 20}],
       "others": {

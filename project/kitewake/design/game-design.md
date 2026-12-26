@@ -1,6 +1,6 @@
 # Kitewake: how it plays
 
-By `designer`, revised 2026-12-25. **Decided by the owner:** the full story by 4 January, two more chapters before release (D31), no optional flights. Everything else is **proposed**. Nobody has played it. All numbers and ranges: `kitewake/rules/numbers.json`.
+By `designer`, revised 2026-12-25. **Decided by the owner:** the full story by 4 January, two more chapters before release (D31), no optional flights. All else is **proposed**. Only the owner has played. All numbers and ranges: `kitewake/rules/numbers.json`.
 
 ## 1. The core dynamic
 
@@ -12,13 +12,13 @@ There is no throttle. Diving gives speed; climbing wins the height back.
 - **A flight:** climb where the air rises, choose when to spend, get home.
 - **An evening:** five flights in an hour, one new sort of air or pilot. My guess at why you fly again: you can see what you wasted.
 
-**The main skill is having height when you need it.** A beginner chases the rival everywhere, slow and stalling. An expert climbs while nothing happens, then dives when it counts.
+**The main skill is having height when you need it.** A beginner chases the rival everywhere, always slow. An expert climbs while nothing happens, then dives when it counts.
 
 ## 2. Mechanics
 
 | You | Gamepad | Keyboard, mouse | Costs | Beaten by |
 |---|---|---|---|---|
-| **Steer** | Left stick | Mouse | Hard turns eat speed | Stalling |
+| **Steer** | Left stick | Mouse | Hard turns eat speed | Being slow |
 | **Spread wings:** brake, land | Left trigger | Space | Speed | Being caught slow |
 | **Slip:** jump 20 m any way | A + stick | Shift + WASD | 5 m/s, more upwards; 1.2 s wait | Bad timing |
 | **Shoot** | Right trigger | Left button | Wound shots, 12 at most | A slip |
@@ -27,7 +27,7 @@ There is no throttle. Diving gives speed; climbing wins the height back.
 
 ### Flight
 
-Level speed 34 m/s. Stall below 14, recover at 20. Best turn 80 degrees a second at 30 m/s. Warm air lifts 8 m/s; the sheltered side of an island sinks 6.
+Level speed 34 m/s. **Holding "up" always climbs:** steeply when fast, easing to the best steady climb at 20 m/s. Only a slip when slow stalls you, briefly. Best turn 80 degrees a second at 30 m/s. Warm air lifts 8 m/s; the sheltered side of an island sinks 6.
 
 - **Dive:** 100 m at 45 degrees takes 34 to 52 m/s in 3.2 s.
 - **Turn:** radius 21 m at 30 m/s, 65 m at 52.
@@ -41,7 +41,7 @@ Level speed 34 m/s. Stall below 14, recover at 20. Best turn 80 degrees a second
 4. **His pennant drops** if at most one bolt hit. He is **open**: 2.5 times damage.
 5. **He passes and climbs away. Follow with the speed of your dive.** He stays open 4 s after passing.
 
-If you keep turning towards him, he comes at you head-on. Do not spread your wings after a slip: together they stall you.
+If you keep turning towards him, he comes at you head-on. Do not spread your wings after a slip: you would be an easy target.
 
 **New rule: force.** Damage is multiplied by your speed divided by 34, from 0.7 to 1.5. A fast bolt looks longer and sounds deeper. *Cost:* one line of code.
 
@@ -98,7 +98,7 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 | 23–28 | Doorstep to Long Breath | Searching, leading, the shrinking sky | 35 |
 | **Total** | | | **about 180** |
 
-An average player, estimated: 120 flying, 33 reading, 29 retries. The 13 flights built first give about 1.5 hours.
+The 13 flights built first give about 1.5 hours.
 
 **Other games,** from search summaries only, as I could open no web page: [The Falconeer](https://www.gog.com/en/game/the_falconeer) takes 9.5 hours, and [reviewers](https://www.gamesradar.com/uk/the-falconeer-review/) disliked its repeated missions. Steam refunds games played [under two hours](https://store.steampowered.com/steam_refunds).
 
@@ -114,7 +114,7 @@ An average player, estimated: 120 flying, 33 reading, 29 retries. The 13 flights
 
 | Minute | What happens |
 |---|---|
-| 0–2 | Start in the air. Dive, climb, stall. Round the first pole |
+| 0–2 | Start in the air. Dive, climb, slow down. Round the first pole |
 | 2–4 | The next island is 160 m higher; a perfect climb gains 138 on the way. Drifting seeds show warm air: circle 20 s |
 | 4–6 | Cloud: through it blind, or round? Sinking air, then land on a 60 m deck below 22 m/s |
 | 6–10 | No instructions. We watch what you choose |

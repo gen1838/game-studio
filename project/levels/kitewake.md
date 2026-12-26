@@ -38,9 +38,9 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 27★ | **The Worst Pilot's Pace.** Leading blind | See section 4 | Whole lane; white | Twelve villagers; Maud signs | 8; tests 5, 25 | Lead, ring. L
 28★ | **Spring.** Being led | Fly in Jory's wake | Lane; sun, one island lit | Maud's blank page | 4; a rest | Race. S
 
-**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated pilots who know the way, seconds in the air, no falls: flight 1 clean 92, clumsy 94 to 107, slow 130; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107, without warm air 128. No person has flown them. **Built since, simulated only, seconds.** 3: clumsy whole median 207 to 218, 19 of 20 won, nearly one fall each. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7, unfinished: 163. Total length: `project/kitewake/length.md`.
+**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated seconds in the air, no falls: flight 1: lessons 38 to 65 for late newcomers, then the race, 89 to 119; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107, each step with 270 degrees in warm air. No person has flown them. **Built since, simulated, seconds.** 3, 20 fights each: clumsy 122, beginner 101, all won. **Known miss (FAIL), accepted by the designer for 27 December:** clumsy, never climbs: 17 won (limit 18), median 368 (limit 300). Cause unknown; tested after the 27th. **An opening** (313 measured): at most 4.0 in view, up to 16 from the first open moment; the limit of 4 means in view. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7: 163 to 236. Total length: `project/kitewake/length.md`.
 
-**Closest pair: 7 and 23,** both searching cloud for a bell. In 7 you ring and he answers. In 23 nobody does: silence your bell and stay under 25 m/s, or Jory's glow fades.
+**Closest pair: 7 and 23,** both searching cloud. In 7 he answers your bell. In 23 nobody does: silence it and stay under 25 m/s, or Jory's glow fades.
 
 ## 2. Rhythm
 
@@ -48,13 +48,13 @@ Pressure, 0 to 5:
 
 **1–7:** 1-1-2-3-1-3-3. **8–14:** 1-2-1-4-1-3-4. **15–23:** 2-3-2-4-1-3-2-0-5. **24–28:** 0-2-5-4-0.
 
-Hardest: 11, 14, 18, 23, 26. Flights 22 and 24 are the quiet on either side of Jory's fall. The last duel precedes the crossing, so the game ends on care.
+Hardest: 11, 14, 18, 23, 26. 22 and 24 are the quiet around Jory's fall. The last duel precedes the crossing: the game ends on care.
 
 ## 3. Laying out a region
 
 Three roads, over 1,000 m. **High:** climb 110 m in warm air, then cross; 45 s, and you keep a 100 m dive. **Low:** level, through sinking air; 29 s, and 35 m lost. **Risky:** 700 m through cloud or a crack; 21 s.
 
-**Heights above the first cloud.** Warm air ends at 300; the high road is 230–290. Cloud top is 0, 40, 80, then 120 (from flights 1, 8, 15, 24). The low road runs 30–70 above it. Harbours: 150 or more. **Taken by the cloud:** Halfloaf's docks at 25 (flight 8) and 65 (15), Shrug's bowl (15), Doorstep's lower street and washing rock (24).
+**Heights above the first cloud.** Warm air ends at 300; the high road is 230–290. Cloud top is 0, 40, 80, then 120 (flights 1, 8, 15, 24). The low road runs 30–70 above it. Harbours: 150 or more. **Taken by the cloud:** Halfloaf's docks at 25 (flight 8) and 65 (15), Shrug's bowl (15), Doorstep's lower street and washing rock (24).
 
 - **Warm columns:** 500 m apart; in fights 300, 5 s between edges.
 - **Sinking air:** at most 200 m wide.
@@ -81,7 +81,7 @@ Built: `kitewake/flights/the_letter.json`. Two and a half kilometres.
 3. **Search, 1–2 minutes.** His bell is 350 m off. Ring: he answers after 2 s, then 1, then at once. He bolts once.
 4. **Lead, 1–2 minutes.** His torn wing cannot climb, so go 1,000 m sideways, around two rocks, into sun. Fly level and he drops off in 11 s; weave and he stays.
 
-He rings until found. If you fall, restart at the cloud's edge.
+He rings until found. A fall restarts at the cloud's edge.
 
 ### The Worst Pilot's Pace
 
@@ -102,7 +102,7 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 
 **Nobody dies;** the lost wait and ring. With under eight behind you, the next bell stays silent. Tension: a decision every 20 s, and caring about a lamp.
 
-**Plain-shape test, once "lead" exists:** white fog, boxes, three followers then six, minutes 2–5, the owner and a newcomer. **Good:** they turn back unasked, knowing who is missing. **Dull:** twice they change nothing for 20 s. Shorten it once; still dull, make it a 2-minute scene.
+**Plain-shape test, once "lead" exists:** white fog, boxes, three followers then six, minutes 2–5, the owner and a newcomer. **Good:** they turn back unasked. **Dull:** twice they change nothing for 20 s. Shorten once; still dull: a 2-minute scene.
 
 ## 5. Cuts and contradictions
 
@@ -113,5 +113,4 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 - **Lost in cloud:** only 60 m deep, so anyone climbs out in 21 s. Flight 7 needs a 250 m bank; the last day, white above the warm air.
 - **Duel:** the story's cloud rises mid-flight; the design forbids that. High cloud comes *down*.
 - **Vesna** attacks before long shots are taught. In flight 4 she uses none.
-- **The lane's end** is unnamed. Use Doorstep, Shrug, Sunday, Long Breath.
 - **The story's needs** (its section 9) are accepted: 13, four in the patrol; 14, the one column is the bakery chimney; 21, Maud's scene; 23, Jory never answers; 24, Pasco's door last; 26 and 27, the great bell (`Effects.great_bell` beside `Sound.ring`, so that deaf players see it; the harbour in 21 needs its own Effects node); the choice after 27.

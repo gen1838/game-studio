@@ -23,6 +23,8 @@ func _physics_process(delta: float) -> void:
 		if not _shown.has(id):
 			_shown[id] = _model(id)
 			add_child(_shown[id])
+			# effects draws the line to the nearest of these.
+			_shown[id].add_to_group(&"crates")
 			_shown[id].position = load["at"]
 			_fold(_shown[id], load["hooked"])
 		if load["hooked"]:
@@ -52,6 +54,6 @@ static func _model(id: String) -> Node3D:
 			return model
 	var box := MeshInstance3D.new()
 	var shape := BoxMesh.new()
-	shape.size = Vector3(1.8, 1.8, 1.8)
+	shape.size = Vector3(1.3, 1.3, 1.3)
 	box.mesh = shape
 	return box

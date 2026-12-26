@@ -14,8 +14,8 @@ var action: StringName = &""
 var goal := ""
 
 var _glyph := UiGlyph.new()
-## Where the words begin, and how wide they may be. Several keys in a row stand above the words, because
-## beside them a narrow column of single words would be left.
+## Where the words begin, and how wide they may be. The button stands above the words when
+## beside it only a tall, narrow column would be left.
 var _words_at := Vector2.ZERO
 var _words_wide := 0.0
 var _until := -1.0
@@ -49,6 +49,9 @@ func show_line(text: String, with_action: StringName) -> void:
 		action = StringName(named.get_string(1))
 		words = text.replace(named.get_string(0), "").strip_edges()
 		words = words.left(1).to_upper() + words.substr(1)
+	# A picture of a button alone does not say what it does.
+	if words.is_empty() and not action.is_empty():
+		words = UiText.of("fire_help" if action == &"fire" else String(action))
 	_doing = 0.0
 	_since = Game.seconds()
 	_done = false
@@ -115,7 +118,8 @@ func place(foot: Vector2, room: float, left := false) -> void:
 	var high := UiLook.size(UiLook.BODY)
 	var glyph := _glyph.custom_minimum_size.x + 14.0 if not action.is_empty() else 0.0
 	var one_line := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0
-	var above := glyph > 0.0 and not words.is_empty() and one_line > room - glyph - 36.0 and glyph > (room - 36.0) * 0.3
+	var above := glyph > 0.0 and one_line > room - glyph - 36.0 and (glyph > (room - 36.0) * 0.3
+		or font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, room - glyph - 36.0, high).y > font.get_height(high) * 3.5)
 	if above:
 		glyph = 0.0
 	_words_wide = minf(one_line, room - glyph - 36.0)

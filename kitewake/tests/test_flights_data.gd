@@ -4,7 +4,7 @@ extends RefCounted
 ## node kitewake/tools/test.mjs flights_data
 
 const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes",
-		"start", "air", "places", "race_to", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour"]
+		"start", "air", "places", "race_to", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands"]
 
 
 func test_every_flight(t: Check) -> void:

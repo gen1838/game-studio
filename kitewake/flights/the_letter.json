@@ -6,48 +6,66 @@
   "next": "pascos_stairs",
   "sea_level": 0,
   "time_of_day": 8,
-  "islands": ["sunday", "arch", "shrug", "doorstep", "doorstep_low"],
-  "start": {"position": [0, 280, 2560], "yaw": 0, "pitch": 0, "speed": 34},
+  "islands": ["sun_rock_warm_up", "sunday", "arch", "shrug", "doorstep", "doorstep_low"],
+  "new_islands": {
+    "sun_rock_warm_up": {"centre": [0, 60, 2950], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under warm_up_air. Nothing else stands within 700 m."}
+  },
+  "start": {"position": [0, 170, 3650], "yaw": 0, "pitch": 0, "speed": 34},
 
   "crossbow": false,
 
   "air": [
-    {"id": "sunday_lee", "kind": "sink", "at": [0, 255, 1530], "size": [460, 170, 600], "sink": 8, "shows": "leaves falling behind the dark island",
-      "note": "Who stays high loses height here. Who dives under it, through the arch, keeps the speed. Without it, never diving was the quickest way home."},
+    {"id": "warm_up_air", "kind": "warm", "at": [0, 2950], "radius": 105, "top": 330, "seeds": 600, "shows": "a wide column of golden seeds over a sunny rock, straight ahead",
+      "note": "Where a newcomer learns to rise. Whoever only holds the nose up from the start flies into it at 290 m or so."},
     {"id": "shrug_air", "kind": "warm", "at": [40, 1140], "top": 300, "shows": "many drifting seeds"},
     {"id": "small_cloud", "kind": "cloud", "at": [10, 205, 600], "size": [260, 150, 320], "note": "9 seconds straight through. No rock inside."}
   ],
 
   "race_to": "doorstep.harbour",
   "kites": [
-    {"id": "barnaby", "pilot": "racer", "patience": 40, "start": {"position": [24, 284, 2515], "yaw": 0, "speed": 34},
-      "path": [
-        {"name": "dark_island", "fly": [12, 282, 1880]},
-        {"name": "arch", "fly": [0, 95, 1540], "within": 18},
-        {"name": "bowl", "fly": [40, 215, 1140], "within": 60},
-        {"name": "warm_air", "circle": "shrug_air", "to": 222},
-        {"name": "pass", "fly": [40, 234, 950], "within": 50},
-        {"name": "wide", "fly": [270, 232, 610], "within": 60, "note": "round the cloud, always"},
-        {"name": "deck", "land": "doorstep.harbour", "side": 8}
-      ]}
+    {"id": "barnaby", "pilot": "racer", "patience": 40, "start": {"position": [-32, 176, 3530], "yaw": 0, "speed": 34},
+      "note": "He shows each of the three movements a moment before the player needs it, then waits in the warm air, a little higher.",
+      "path": [{"level": 3.5}, {"dive": 55}, {"circle": "warm_up_air", "with": true}]}
   ],
-
   "steps": [
-    {"id": "dive", "piece": "race", "against": "barnaby", "place": "doorstep.harbour", "within": 1350, "goal": "a1_f1_goal", "hint": "a1_f1_hint", "button": "steer"},
+    {"id": "learn_dive", "piece": "learn", "move": "dive", "place": "warm_up_air", "speed": 44, "drop": 35, "goal": "a1_f1_goal_dive", "high": 360, "too_high": "a1_f1_goal_high", "high_hint": "a1_f1_hint_dive", "hint": "a1_f1_hint_dive"},
+    {"id": "learn_climb", "piece": "learn", "move": "climb", "place": "warm_up_air", "gain": 40, "goal": "a1_f1_goal_climb", "high": 360, "too_high": "a1_f1_goal_high", "high_hint": "a1_f1_hint_dive", "hint": "a1_f1_hint_climb",
+      "others": {"barnaby": {"path": [{"level": 0.5}, {"climb": 55}, {"circle": "warm_up_air", "with": true}]}},
+      "checkpoint": {"position": [0, 100, 3450], "yaw": 0, "speed": 44, "kites": {"barnaby": {"position": [-26, 104, 3350], "yaw": 0, "pitch": 0, "speed": 44}}}},
+    {"id": "learn_seeds", "piece": "learn", "move": "circle", "place": "warm_up_air", "circle": 270, "gain": 50, "goal": "a1_f1_goal_seeds", "hint": "a1_f1_hint_seeds",
+      "others": {"barnaby": {"path": [{"circle": "warm_up_air", "with": true}]}},
+      "checkpoint": {"position": [0, 160, 3280], "yaw": 0, "speed": 34, "kites": {"barnaby": {"position": [-22, 170, 3170], "yaw": 0, "pitch": 0, "speed": 34}}}},
+    {"id": "dive", "piece": "race", "against": "barnaby", "place": "doorstep.harbour", "within": 1350, "goal": "a1_f1_goal", "hint": "a1_f1_hint", "button": "steer",
+      "others": {"barnaby": {"patience": 100, "path": [
+        {"name": "dark_island", "fly": [-75, 180, 2010], "within": 60},
+        {"name": "arch", "fly": [0, 95, 1540], "within": 18, "with_low": 185, "note": "Only if the player goes low too: a race in which nobody sees the other is none."},
+        {"name": "bowl", "fly": [40, 224, 1090], "within": 60},
+        {"name": "warm_air", "circle": "shrug_air", "to": 0, "note": "Leaves at once, unless he is far ahead: then he waits here."},
+        {"name": "pass", "fly": [40, 226, 950], "within": 50},
+        {"name": "wide", "fly": [205, 230, 650], "within": 45, "note": "round the cloud, always"},
+        {"name": "round", "fly": [175, 226, 430], "within": 45, "note": "From \"wide\" straight to the deck he cut the cloud's corner."},
+        {"name": "deck", "land": "doorstep.harbour", "side": 8}
+      ]}},
+      "checkpoint": {"position": [0, 190, 2850], "yaw": 0, "speed": 34, "kites": {"barnaby": {"position": [24, 194, 2805], "yaw": 0, "pitch": 0, "speed": 34}}}},
     {"id": "over", "piece": "race", "against": "barnaby", "place": "doorstep.harbour", "within": 430,
       "checkpoint": {"position": [20, 215, 1420], "yaw": 0, "speed": 34}},
     {"id": "land", "piece": "land", "on": "doorstep.harbour", "goal": "a1_f1_goal_2", "hint": "a1_f1_hint_2", "button": "spread",
       "checkpoint": {"position": [0, 215, 420], "yaw": 0, "speed": 34}}
   ],
+  "failed": [{"when": [{"above": 415, "step": "learn_dive"}, {"above": 415, "step": "learn_climb"}, {"above": 415, "step": "learn_seeds"}], "say": "a1_f1_195"}],
   "linger": 2,
 
   "lines": [
-    {"say": "a1_f1_010", "when": {"at": 3}},
+    {"say": "a1_f1_005", "when": {"step": "learn_dive", "since": 0.5}},
+    {"say": "a1_f1_006", "when": {"after": "a1_f1_005"}},
+    {"say": "a1_f1_060", "when": {"done": "learn_dive"}},
+    {"say": "a1_f1_007", "when": {"after": "a1_f1_060"}},
+    {"say": "a1_f1_008", "when": {"after": "a1_f1_007", "done": "learn_climb"}},
+    {"say": "a1_f1_010", "when": {"after": "a1_f1_008", "done": "learn_seeds"}},
     {"say": "a1_f1_020", "when": {"after": "a1_f1_010"}},
     {"say": "a1_f1_030", "when": {"after": "a1_f1_020"}},
-    {"say": "a1_f1_040", "when": {"at": 12, "step": "dive"}},
+    {"say": "a1_f1_040", "when": {"after": "a1_f1_030", "step": "dive"}},
     {"say": "a1_f1_050", "when": {"after": "a1_f1_040", "step": "dive"}},
-    {"say": "a1_f1_060", "when": {"kite": "barnaby", "reached": "dark_island"}},
     {"say": "a1_f1_070", "when": {"near": "arch_gate", "within": 60}},
     {"say": "a1_f1_080", "when": {"near": "shrug_air", "within": 280}},
     {"say": "a1_f1_090", "when": {"in": "shrug_air"}},
@@ -58,6 +76,7 @@
     {"say": "a1_f1_140", "when": {"step": "land"}},
     {"say": "a1_f1_150", "when": {"near": "doorstep.harbour", "within": 95, "faster": 28}, "repeat": 8},
     {"say": "a1_f1_160", "when": {"missed": 3}, "repeat": 6},
+    {"say": "a1_f1_190", "when": {"step": "land", "astray": 5}, "repeat": 25},
     {"say": "a1_f1_170", "when": {"first_down": "player"}},
     {"say": "a1_f1_180", "when": {"first_down": "barnaby"}},
 
@@ -71,12 +90,14 @@
     {"say": "a1_f1_184", "group": "why",
       "when": {"after": "a1_f1_180", "landed": "player", "bumps": 1}},
     {"say": "a1_f1_185", "group": "why",
-      "when": {"after": "a1_f1_180", "landed": "player", "stalls": 2}},
+      "when": {"after": "a1_f1_180", "landed": "player", "crept": 20}},
     {"say": "a1_f1_186", "group": "why",
       "when": {"after": "a1_f1_180", "landed": "player", "never_in": "shrug_air"}},
     {"say": "a1_f1_187", "group": "why",
       "when": {"after": "a1_f1_180", "landed": "player", "never_in": "small_cloud"}},
     {"say": "a1_f1_188", "group": "why",
+      "when": {"after": "a1_f1_180", "landed": "player", "slower_than": 44}},
+    {"say": "a1_f1_189", "group": "why",
       "when": {"after": "a1_f1_180", "landed": "player"}}
   ]
 }

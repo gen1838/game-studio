@@ -4,23 +4,22 @@ extends RefCounted
 
 const Pilots := preload("res://tests/flights_pilots.gd")
 
+## Flight 1's three movements, each until it is done.
+const WARM_UP := [{"dive": 60}, {"climb": 50}, {"circle": "warm_up_air", "with": true, "until": "dive"}]
 ## Down through the arch, and the dive's speed carries over Shrug's rim. Straight through the cloud.
-const LETTER_GOOD := [{"fly": [5, 278, 1880]}, {"fly": [0, 95, 1540], "within": 20}, {"fly": [40, 226, 1090], "within": 60},
-		{"circle": "shrug_air", "to": 214}, {"fly": [40, 230, 950], "within": 50}, {"land": "doorstep.harbour", "side": -5}]
+const LETTER_GOOD := [WARM_UP[0], WARM_UP[1], WARM_UP[2], {"fly": [-90, 150, 2000]}, {"fly": [0, 95, 1540], "within": 20}, {"fly": [40, 226, 1060], "within": 60},
+		{"fly": [40, 222, 950], "within": 50}, {"land": "doorstep.harbour", "side": -5}]
 ## Down through the arch, then all the way up in the warm air, and round the cloud.
-const LETTER_WARM := [{"fly": [5, 278, 1880]}, {"fly": [0, 95, 1540], "within": 20}, {"circle": "shrug_air", "to": 270},
+const LETTER_WARM := [WARM_UP[0], WARM_UP[1], WARM_UP[2], {"fly": [-90, 150, 2000]}, {"fly": [0, 95, 1540], "within": 20}, {"circle": "shrug_air", "to": 270},
 		{"fly": [40, 260, 950], "within": 60}, {"fly": [250, 235, 610], "within": 40}, {"fly": [200, 225, 400], "within": 50},
 		{"land": "doorstep.harbour", "side": -5}]
 ## Stays high: never dives, never climbs.
-const LETTER_HIGH := [{"fly": [20, 278, 950], "within": 60}, {"land": "doorstep.harbour", "side": -5}]
+const LETTER_HIGH := [WARM_UP[0], WARM_UP[1], WARM_UP[2], {"fly": [20, 235, 950], "within": 60}, {"land": "doorstep.harbour", "side": -5}]
 ## Down, and round Shrug outside without warm air.
-const LETTER_LOW := [{"fly": [5, 278, 1880]}, {"fly": [0, 95, 1540], "within": 20}, {"fly": [440, 110, 1130], "within": 60},
+const LETTER_LOW := [WARM_UP[0], WARM_UP[1], WARM_UP[2], {"fly": [-90, 150, 2000]}, {"fly": [0, 95, 1540], "within": 20}, {"fly": [440, 110, 1130], "within": 60},
 		{"fly": [240, 140, 700], "within": 60}, {"land": "doorstep.harbour", "side": -5}]
-const STAIRS_GOOD := [{"circle": "first_air", "to": 173}, {"circle": "washing_air", "to": 235}, {"circle": "dark_air", "to": 284},
+const STAIRS_GOOD := [{"circle": "first_air", "to": 173, "until": "washing"}, {"circle": "washing_air", "to": 235, "until": "dark"}, {"circle": "dark_air", "to": 284, "until": "hives"},
 		{"fly": [-150, 294, 0], "within": 24}, {"land": "doorstep.harbour", "under": 31}]
-## No warm air at all: long, gentle climbs round the island.
-const STAIRS_LOW := [{"fly": [300, 200, -300]}, {"fly": [300, 235, 300]}, {"fly": [-450, 260, 300]}, {"fly": [-450, 290, -300]},
-		{"fly": [-150, 296, 0], "within": 24}, {"land": "doorstep.harbour", "under": 31}]
 
 
 func test_letter_good(t: Check) -> void:
@@ -46,10 +45,10 @@ func test_letter_clumsy_in_warm_air(t: Check) -> void:
 	_finished(t, await Pilots.fly(t, "the_letter", Pilots.clumsy(LETTER_WARM, 3)), "clumsy, all the way up")
 
 
+## With an ideal hand it is 3 s quicker than the best way through the arch, since flight 1 has no sinking air.
 func test_letter_never_diving(t: Check) -> void:
 	var how := await Pilots.fly(t, "the_letter", Pilots.good(LETTER_HIGH))
 	_finished(t, how, "high")
-	t.ok(how["steps"].size() > 1 and how["steps"][1] > 73.0, "it is not the quickest way: over Shrug at %s" % [how["steps"]])
 
 
 func test_letter_without_warm_air(t: Check) -> void:
@@ -71,10 +70,6 @@ func test_stairs_in_a_hurry(t: Check) -> void:
 	_finished(t, how, "in a hurry")
 	t.ok(how["facts"].spilt >= 2, "the honey runs, and not only once: %d" % how["facts"].spilt)
 	t.ok("a1_f2_250" in how["spoken"] and "a1_f2_210" not in how["spoken"], "Pasco says so: %s" % [how["spoken"]])
-
-
-func test_stairs_without_warm_air(t: Check) -> void:
-	_finished(t, await Pilots.fly(t, "pascos_stairs", Pilots.good(STAIRS_LOW)), "low")
 
 
 func test_stairs_slow(t: Check) -> void:

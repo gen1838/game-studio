@@ -17,7 +17,7 @@ const ALL := {
 	"stick_speed": ["fly", "Stick strength", 1.0, [0.5, 2.0, 0.1], "Higher turns harder for the same push."],
 	"mouse_speed": ["fly", "Mouse strength", 1.0, [0.3, 3.0, 0.1], "Higher needs less room on the desk."],
 	"hold_spread": ["fly", "Spread wings", "hold", [["hold", "Hold"], ["press", "Press once"]], "Press once to open the wings, again to close them."],
-	"vibration": ["fly", "Vibration", 1.0, [0.0, 1.0, 0.25], "In the gamepad: stall, hits and the whistle."],
+	"vibration": ["fly", "Vibration", 1.0, [0.0, 1.0, 0.25], "In the gamepad: hits, the whistle, and flying too slowly."],
 
 	"text_size": ["see", "Text size", 1.0, [[1.0, "Normal"], [1.25, "Large"], [1.5, "Largest"]], "For everything you read."],
 	"mirror": ["see", "Mirror", "picture", [["picture", "Picture"], ["signs", "Signs only"], ["off", "Off"]], "Signs only is lighter for your computer. The red pennant always warns you."],

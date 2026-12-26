@@ -18,6 +18,9 @@ extends RefCounted
 ##   spilling: at least this share of what you carry is spoilt, 0 to 1
 ##   spilt: all of it was, and you were put back, in the last so many seconds
 ##   no_lift: so many seconds of this step without warm air
+##   astray: so many seconds flying away from the goal       moved: was put back for being far from everything, in the last so many
+##   crept: at least so many seconds, outside warm air and lessons, slowly and with the nose up
+##   slower_than: never went faster than so many m/s outside lessons
 ##   since: seconds since the step began     fell: the player falls now, "bolt", "rock" or "cloud_sea"
 ##   cloud: the player is inside cloud, or not
 ## With bells: heard_after, heard_within: an answer has just come, after at least, or at most, so many seconds
@@ -51,11 +54,17 @@ var landed: Array[String] = []
 var overshot := 0
 var missed_at := -INF
 var back_at := -INF
+var moved_at := -INF
+var astray := 0.0
 ## Loads spoilt so far, the last one's moment, and how badly the present one has suffered.
 var spilt := 0
 var spilt_at := -INF
 var spilling := 0.0
 var bumps := 0
+var crept := 0.0
+var fastest := 0.0
+## The step under way only teaches a movement.
+var learning := false
 ## The fight, and seconds since the step began.
 var bout: FlightBout = null
 var bells: FlightBells = null
@@ -112,6 +121,11 @@ func update(delta: float) -> void:
 			time_in[id] = time_in.get(id, 0.0) + delta
 			if air["kind"] == "warm":
 				lifted_at = seconds
+	if not learning:
+		fastest = maxf(fastest, player.get(&"speed"))
+	if not learning and seconds > lifted_at and not "landed" in player.call(&"flags") \
+			and float(player.get(&"speed")) < 22.0 and Steering.heading(player).y > 0.04:
+		crept += delta
 	for id: String in _nearest:
 		_nearest[id] = minf(_nearest[id], _flat(id))
 	for id: String in decks:
@@ -140,10 +154,20 @@ func inside(id: String) -> bool:
 	return _inside.get(id, false)
 
 
+## In warm air, or still over the column that carried him up: its top is no reason to be anywhere else.
+func over_warm_air() -> bool:
+	if lifted_at == seconds:
+		return true
+	for air: Dictionary in map.air():
+		if air["kind"] == "warm" and not air.get("off", false) and time_in.has(air["id"]) and _flat(air["id"]) < LaneMap.warm_radius(air) and player.position.y > float(air["top"]) - LaneMap.FADE:
+			return true
+	return false
+
+
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "time_in": time_in.duplicate()}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate()}
 
 
 func recall(kept: Dictionary) -> void:
@@ -155,7 +179,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -277,6 +301,14 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return loads.values().any(func(load: Dictionary) -> bool: return load["sinking"]) == value
 		"crate_near":
 			return loads.values().any(func(load: Dictionary) -> bool: return not load["hooked"] and load["at"].distance_to(player.position) <= value)
+		"astray":
+			return astray >= value
+		"slower_than":
+			return fastest < value
+		"crept":
+			return crept >= value
+		"moved":
+			return seconds - moved_at <= value
 		"posted":
 			return posted.values().any(func(doors: Array) -> bool: return value in doors)
 		"flinched":

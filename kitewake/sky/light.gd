@@ -231,11 +231,14 @@ func follow(camera: Vector3) -> void:
 func _make_sea() -> void:
 	_sea = MeshInstance3D.new()
 	var around := 200
-	var rings := 160
+	var reaches: Array[float] = [6.0, 9.0, 13.0, 19.0, 28.0] # nobody sees the cloud right below him from nearer than this
+	while reaches.size() < 125:
+		reaches.append(40.0 * pow(1.0485, reaches.size() - 5))
+	var rings := reaches.size()
 	var points := PackedVector3Array()
 	var corners := PackedInt32Array()
 	for j in rings:
-		var radius := 6.0 * pow(1.0485, j)
+		var radius := reaches[j]
 		for i in around:
 			var angle := TAU * (i + (j % 2) * 0.5) / around
 			points.append(Vector3(cos(angle) * radius, 0.0, sin(angle) * radius))

@@ -12,6 +12,7 @@ const float STAR = 0.0;
 const float SCRAP = 1.0;
 const float PUFF = 2.0;
 const float OPEN = 3.0;
+const float GLINT = 4.0;
 
 uniform vec4 pale : source_color = vec4(1.0, 0.985, 0.94, 1.0);
 uniform vec4 ink : source_color = vec4(0.13, 0.11, 0.13, 1.0);
@@ -28,7 +29,7 @@ void vertex() {
 	float far = max(-home.z, 0.05);
 	float metres = far * 2.0 / (1080.0 * abs(PROJECTION_MATRIX[1][1]));
 	// Never so small that only ink is left.
-	float least = mark.x == OPEN ? 62.0 : (mark.x == STAR ? 23.0 : (mark.x == SCRAP ? 6.0 : 5.0));
+	float least = mark.x == OPEN ? 62.0 : (mark.x == STAR ? 23.0 : mark.x == GLINT ? 64.0 : (mark.x == SCRAP ? 6.0 : 5.0));
 	size = max(size, least * metres);
 	if (mark.x == OPEN) {
 		// Near, the strokes would fill the view.
@@ -76,6 +77,13 @@ void fragment() {
 		vec2 room = vec2(0.72 - 0.22 * q.y, 0.52 + torn) - abs(q);
 		inside = min(room.x * max(abs(over), 0.3), room.y) * smoothstep(1.0, 0.75, life) - (1.0 - smoothstep(1.0, 0.75, life)) * 0.4;
 		paint = over > 0.0 ? mark_paint : mark_paint * an_shade(mark_paint);
+	} else if (kind == GLINT) {
+		// Four long points, opening and closing once.
+		float open_ = smoothstep(0.0, 0.25, life) * smoothstep(1.0, 0.45, life);
+		vec2 q = abs(p) / max(open_, 0.05);
+		inside = (0.95 - pow(pow(q.x + 1e-4, 0.55) + pow(q.y + 1e-4, 0.55), 1.818)) * open_ * 0.35;
+		paint = pale.rgb;
+		thin = 1.4;
 	} else if (kind == PUFF) {
 		// Round balls that swell; then the air eats them from above until a thin crescent is left. Never see-through.
 		float swell = 1.0 - pow(1.0 - min(life * 2.2, 1.0), 2.0);

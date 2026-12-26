@@ -35,9 +35,10 @@ func _left() -> String:
 	var shown := display()
 	if not shown.mirror._warnings.is_empty(): found.append("warning")
 	if not shown.mirror.others.is_empty(): found.append("friend's attacker")
+	if not shown.mirror.helpers.is_empty(): found.append("helper")
 	if not shown._open_rivals.is_empty(): found.append("open rival")
 	if not shown._rings.is_empty(): found.append("bell")
-	if shown._stalled: found.append("stall")
+	if shown.air_sign._ease_until > 0.0: found.append("stall")
 	if (ui.get(&"_gentle") as UiGentle)._earned: found.append("loss")
 	return ", ".join(found)
 

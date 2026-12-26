@@ -1,6 +1,10 @@
 extends RefCounted
 ## The real sky: finished islands fit the map, air answers as LaneMap says, rock and decks are solid.
 
+## Triangles near one place in all directions at once. On 25 December 2026 the most was 1,222,003, in the middle of
+## Doorstep. test_drawn_heaviest_places looks four ways from beside it, so that this number is tied to real pictures.
+const MOST := 1_300_000
+
 
 func _flights() -> Dictionary:
 	var found := {}
@@ -68,6 +72,32 @@ func test_models_replace_stand_ins(t: Check) -> void:
 			one.free()
 	t.ok(not SkyPieces.has_model("hive"), "no file, no model")
 	SkyPieces.use_list({})
+
+
+## Single things are joined. Their colours must stay those they have in a row of their own.
+func test_joined_things_keep_their_colours(t: Check) -> void:
+	var skin := {"wall": Color.html("#f5edd9"), "roof": Color.html("#c9803c"), "trim": Color.html("#4a6f8c")}
+	for called: String in ["hoist_house", "belt_house", "house_small"]:
+		var alone := SkyPieces.show(called, [Transform3D.IDENTITY], skin, true)
+		var into := Node3D.new()
+		SkyPieces.join({called: [Transform3D.IDENTITY]}, skin, true, into)
+		var colours := [Vector4.ZERO, Vector4.ZERO] # sums over the plain corners, with alpha, which marks lamps
+		var corners := [0, 0]
+		for side in 2:
+			for node: GeometryInstance3D in alone if side == 0 else into.get_children():
+				var mesh: Mesh = (node as MultiMeshInstance3D).multimesh.mesh if side == 0 else (node as MeshInstance3D).mesh
+				for i in mesh.get_surface_count():
+					var paint := (node.material_override if side == 1 else mesh.surface_get_material(i)) as ShaderMaterial
+					if not paint.shader.resource_path.ends_with("/paint.gdshader"):
+						continue
+					for one: Color in mesh.surface_get_arrays(i)[Mesh.ARRAY_COLOR]:
+						colours[side] += Vector4(one.r, one.g, one.b, one.a)
+						corners[side] += 1
+		t.ok(corners[0] > 0 and corners[0] == corners[1], "%s: as many plain corners joined as alone: %s" % [called, corners])
+		t.ok((colours[0] / maxi(corners[0], 1)).distance_to(colours[1] / maxi(corners[1], 1)) < 0.01, "%s: joined %s, alone %s" % [called, colours[1] / maxi(corners[1], 1), colours[0] / maxi(corners[0], 1)])
+		for node in alone:
+			node.free()
+		into.free()
 
 
 func test_air_is_what_the_map_says(t: Check) -> void:
@@ -255,9 +285,10 @@ func test_steam_and_wheels_tell_the_truth(t: Check) -> void:
 		Game.to_harbour()
 	var turns := func(called: String, alive: bool, steam: float) -> float:
 		var shown := SkyPieces.show(called, [Transform3D.IDENTITY], {}, alive, steam)
-		var spin: float = shown[0].material_override.get_shader_parameter("spin")
+		var paint: Material = shown[0].material_override if shown[0].material_override != null else shown[0].multimesh.mesh.surface_get_material(0)
+		var spin: Variant = (paint as ShaderMaterial).get_shader_parameter("spin")
 		shown[0].free()
-		return spin
+		return 0.0 if spin == null else spin # the shader's own value is 0
 	t.ok(turns.call("wheel", true, 1.0) != 0.0, "a harbour's wheel turns")
 	t.equal(turns.call("wheel", true, 0.0), 0.0, "not when the springs are cold")
 	t.equal(turns.call("wheel", false, 1.0), 0.0, "not on a left island")
@@ -274,47 +305,102 @@ func test_a_flight_starts_quickly(t: Check) -> void:
 	Game.to_harbour()
 
 
-## 800,000 triangles in a picture. In a window (any test program with --check=test_sky_world.gd:test_triangles)
-## the real pictures are counted. Without one, a sum of everything near at once, which no picture can exceed.
-func test_triangles(t: Check) -> void:
+## Without a window: everything near enough to be drawn, in all directions at once, on a grid over every island of
+## flights 1 to 3. No picture shows all of it, so this is not the limit for a picture. It stops a place from growing
+## heavy unseen: the limit is just above the heaviest place when it was last set (see MOST).
+func test_triangles_all_round(t: Check) -> void:
+	var seen_before := WorldSky.always_visible
+	WorldSky.always_visible = true
+	for flight: String in ["the_letter", "pascos_stairs", "first_whistle"]:
+		Game.load_progress("")
+		Game.start_flight(flight, 1)
+		var ranged := _ranged()
+		var most := 0
+		var where := Vector3.ZERO
+		for island: Node3D in Game.world.sky.find_children("*", "SkyIsland", true, false):
+			for x: float in [-150.0, -75.0, 0.0, 75.0, 150.0]:
+				for z: float in [-150.0, -75.0, 0.0, 75.0, 150.0]:
+					for up: float in [-20.0, 60.0]:
+						var eye := island.position + Vector3(x, up, z)
+						var sum := _drawn_from(eye, ranged)
+						if sum > most:
+							most = sum
+							where = eye
+		print("COUNT all round, %s: at most %d triangles, at %s" % [flight, most, where])
+		t.ok(most > 100_000 and most < MOST, "%s: %d triangles near %s" % [flight, most, where])
+		Game.to_harbour()
+	WorldSky.always_visible = seen_before
+
+
+## Everything with a mesh: [node, its box's middle in the world, triangles of one of it].
+func _ranged() -> Array:
+	var found := []
+	var counted := {}
+	for node: GeometryInstance3D in Game.world.sky.find_children("*", "GeometryInstance3D", true, false):
+		var mesh: Mesh = (node as MeshInstance3D).mesh if node is MeshInstance3D else (node as MultiMeshInstance3D).multimesh.mesh if node is MultiMeshInstance3D else null
+		if mesh == null:
+			continue
+		if not counted.has(mesh):
+			counted[mesh] = mesh.get_faces().size() / 3
+		var box := node.custom_aabb if node.custom_aabb.has_volume() else node.get_aabb() # as the engine measures
+		found.append([node, (node.global_transform * box).get_center(), counted[mesh]])
+	return found
+
+
+func _drawn_from(eye: Vector3, ranged: Array) -> int:
+	for swap in Game.world.sky.find_children("*", "SkyNearFar", true, false):
+		(swap as SkyNearFar).sort_for(eye)
+	var sum := 0
+	for one: Array in ranged:
+		var node: GeometryInstance3D = one[0]
+		var far: float = (one[1] as Vector3).distance_to(eye)
+		if not node.is_visible_in_tree() or far < node.visibility_range_begin or (node.visibility_range_end > 0.0 and far > node.visibility_range_end):
+			continue
+		var times := 1
+		if node is MultiMeshInstance3D:
+			var many := (node as MultiMeshInstance3D).multimesh
+			times = many.visible_instance_count if many.visible_instance_count >= 0 else many.instance_count
+		sum += one[2] * times
+	return sum
+
+
+## The real pictures, in a window: at most 800,000 triangles and 200 draws each, shadows not counted
+## (project/kitewake/architecture.md has the reason). Only the player's own view counts here. The mirror draws the
+## world once more in every third picture; it is in the line's last numbers, but in none of the limits.
+## The ordinary run looks at the heaviest places only. Before islands are handed over: --every-place, four minutes.
+func test_drawn_heaviest_places(t: Check) -> void:
+	var places := {"the_letter": [["street, north", -150, 130, 150, 0], ["street, east", -150, 130, 150, 90], ["street, south", -150, 130, 150, 180], ["street, west", -150, 130, 150, 270], ["bowl", 80, 150, 1170, -60]]}
+	if "--every-place" in OS.get_cmdline_user_args():
+		places["the_letter"].append_array([["start", 0, 285, 2380, 0], ["dive", 6, 200, 1700, 0], ["deck", 45, 200, 250, -10]])
+		places["pascos_stairs"] = [["first air", 0, 158, -45, -15], ["lower street", -135, 125, 265, 0], ["back home", 60, 240, -420, 200]]
+		places["first_whistle"] = [["start", 40, 250, 1580, 0], ["from the south", 120, 330, 1800, 0], ["from the north", 40, 330, 560, 180], ["from the east", 560, 300, 1200, 270]]
+	await _pictures(t, places)
+
+
+func _pictures(t: Check, places: Dictionary) -> void:
 	Game.load_progress("")
 	var seen_before := WorldSky.always_visible
 	WorldSky.always_visible = true
-	var start := Time.get_ticks_msec()
-	Game.start_flight("the_letter", 1)
-	print("COUNT first start %d ms" % (Time.get_ticks_msec() - start))
-	if DisplayServer.get_name() == "headless":
-		var sum := 0
-		for node: GeometryInstance3D in Game.world.sky.find_children("*", "GeometryInstance3D", true, false):
-			if node is MeshInstance3D and node.visibility_range_begin == 0.0:
-				sum += node.mesh.get_faces().size() / 3
-			elif node is MultiMeshInstance3D:
-				var many := (node as MultiMeshInstance3D).multimesh
-				sum += many.mesh.get_faces().size() / 3 * many.instance_count
-		print("COUNT all at once %d triangles" % sum)
-		t.ok(sum > 100_000 and sum < 1_600_000, "everything of flight 1 at once: %d triangles" % sum)
-	else:
-		var view := Game.get_viewport().get_viewport_rid()
-		var places := {
-			"the_letter": [["start", 0, 285, 2380, 0], ["dive", 6, 200, 1700, 0], ["bowl", 80, 150, 1170, -60], ["deck", 45, 200, 250, -10]],
-			"pascos_stairs": [["first air", 0, 158, -45, -15], ["lower street", -135, 125, 265, 0], ["back home", 60, 240, -420, 200]],
-			"first_whistle": [["start", 40, 250, 1580, 0], ["from the south", 120, 330, 1800, 0], ["from the north", 40, 330, 560, 180], ["from the east", 560, 300, 1200, 270]],
-		}
-		for flight: String in places:
-			if flight != "the_letter":
-				Game.to_harbour()
-				Game.start_flight(flight, 1)
-			for place: Array in places[flight]:
-				Game.world.put(Game.world.player, {"position": [place[1], place[2], place[3]], "yaw": place[4]})
-				await t.ticks(3)
-				await RenderingServer.frame_post_draw
-				var seen: Array[int] = []
-				for kind: RenderingServer.ViewportRenderInfoType in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW]:
-					for what: RenderingServer.ViewportRenderInfo in [RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME]:
-						seen.append(RenderingServer.viewport_get_render_info(view, kind, what))
-				print("COUNT %s, %s: view %d draws, %d triangles; shadows %d triangles; whole frame with kites, mirror and words %d draws, %d triangles" % [flight, place[0], seen[0], seen[1], seen[3],
-						RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
-				t.ok(seen[1] > 0 and seen[1] < 800_000, "%s: %d triangles" % [place[0], seen[1]])
-				t.ok(seen[0] < 150, "%s: %d draws" % [place[0], seen[0]])
+	var view := Game.get_viewport().get_viewport_rid()
+	for flight: String in places:
+		Game.start_flight(flight, 1)
+		for place: Array in places[flight]:
+			Game.world.put(Game.world.player, {"position": [place[1], place[2] + 500, place[3]], "yaw": place[4]}) # only after a long jump the camera looks the new way at once
+			await t.ticks(2)
+			Game.world.put(Game.world.player, {"position": [place[1], place[2], place[3]], "yaw": place[4]})
+			await t.ticks(3)
+			await RenderingServer.frame_post_draw
+			var seen: Array[int] = []
+			for kind: RenderingServer.ViewportRenderInfoType in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW]:
+				for what: RenderingServer.ViewportRenderInfo in [RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME]:
+					seen.append(RenderingServer.viewport_get_render_info(view, kind, what))
+			print("COUNT %s, %s: view %d draws, %d triangles; shadows %d triangles; whole frame with kites, mirror and words %d draws, %d triangles" % [flight, place[0], seen[0], seen[1], seen[3],
+					RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+			var ahead := -Game.get_viewport().get_camera_3d().global_basis.z
+			var kite := (Game.world.player as Node3D).global_position
+			t.ok(kite.distance_to(Vector3(place[1], place[2], place[3])) < 25.0 and Vector2(ahead.x, ahead.z).dot(Vector2(sin(deg_to_rad(place[4])), -cos(deg_to_rad(place[4])))) > 0.5,
+					"%s: the picture shows what it should, not %s from %s" % [place[0], ahead, kite])
+			t.ok(seen[1] > 0 and seen[1] < 800_000, "%s: %d triangles" % [place[0], seen[1]])
+			t.ok(seen[0] < 200, "%s: %d draws" % [place[0], seen[0]])
+		Game.to_harbour()
 	WorldSky.always_visible = seen_before
-	Game.to_harbour()

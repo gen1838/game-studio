@@ -4,6 +4,9 @@ extends RefCounted
 
 const NEVER := 20.0 * 60.0
 
+## Fighters made in this flight. After a fall the flight's own clock starts at the checkpoint again, so it cannot tell one try from the next.
+static var tries := 0
+
 
 ## Plays a flight. Gives {"ended", "seconds" in the air, "falls", "facts", "spoken" keys, "why"}.
 ## `stop_at`: so many steps are enough. `watch` is called once a tick.
@@ -25,6 +28,7 @@ static func fly(t: Check, flight: String, pilot: Callable, most := 600.0, stop_a
 	Events.gate_passed.connect(on_gate)
 	Events.kite_fell.connect(on_fall)
 	Events.hull_changed.connect(on_hull)
+	tries = 0
 	start(flight)
 	if not from_step.is_empty():
 		Game.world.runner.call(&"skip_to", from_step)
@@ -101,7 +105,9 @@ class ByStep:
 ## Fights a rival as npc's simulated people do: "expert", "beginner" or "clumsy", with their eyes, hands and
 ## mistakes. `climbs`: he seeks warm air whenever the rival gains height or waits.
 static func fighter(who: String, climbs: bool, seed_value: int) -> Callable:
-	return func(map: LaneMap, _step: int) -> Object: return Fighter.new(map, who, climbs, seed_value)
+	return func(map: LaneMap, _step: int) -> Object:
+		tries += 1
+		return Fighter.new(map, who, climbs, seed_value * 1000 + tries)
 
 
 class Fighter:
@@ -120,7 +126,7 @@ class Fighter:
 		# Height is worth something only to somebody who turns it into speed.
 		_person.dives = climbs
 		# Another fight after every fall, but the same ones every time the check runs.
-		_person.chance.seed = hash("person %d %d" % [seed_value, Game.world.runner.get(&"facts").seconds * 10.0])
+		_person.chance.seed = hash("person %d" % seed_value)
 
 	func think(kite: Node3D, delta: float) -> KiteInput:
 		var rival: Rival = null
@@ -242,6 +248,8 @@ class Slow:
 	extends Racer
 	func plan(kite: Node3D, delta: float) -> Vector3:
 		var wish := super(kite, delta)
+		if not Game.world.runner.get(&"lesson").is_empty():
+			return wish
 		wish.y = clampf(wish.y, -12.0, 8.0)
 		if float(kite.get(&"speed")) > 26.0:
 			wish.z = maxf(wish.z, 0.4)

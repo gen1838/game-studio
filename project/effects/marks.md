@@ -1,8 +1,8 @@
 # Marks of a fight: open, hit, fall, bolts, slip, dust
 
-By `effects`, 2026-12-25. Pictures: `marks.png` (open, hits, fall, slip; kites still in the old size), `marks-2.png`: a bolt aimed 4 m beside him hits (rows 1, 2); one 5.3 m beside misses (3); landing in flight 1 (4); slip, his bolt from in front, a hit at 200 m (5); the cloud takes him (6). The red head cut off in row 5 is repaired since, seen on a bench.
+By `effects`, 2026-12-26. Pictures: `marks.png` (open, hits, fall, slip; kites still in the old size), `marks-2.png`: a bolt aimed 4 m beside him hits (rows 1, 2); one 5.3 m beside misses (3); landing in flight 1 (4); slip, his bolt from in front, a hit at 200 m (5); the cloud takes him (6). The red head cut off in row 5 is repaired since.
 
-**Files** in `kitewake/look/effects/`: `marks`, `bolts`, `bolt`, `streaks`, `cloud_top`. Made in code.
+**Files** in `kitewake/look/effects/`: `marks`, `bolts`, `bolt`, `streaks`, `cloud_top`.
 
 Mark | Tells the player
 ---|---
@@ -16,7 +16,7 @@ Balls of dust on both sides | You touched or left a deck
 
 ## Bolts end on the cloth
 
-The rule counts a hit up to 4.5 m beside a rival, more with "Kinder aim". A bolt that will hit bends in its last 0.18 s and is on the wing when the hit is told. The rule does not change. A miss flies straight.
+The rule counts a hit up to 4.5 m beside a rival, more with "Kinder aim". A bolt that will hit bends in its last 0.18 s and is on the wing when the hit is told. A miss flies straight.
 
 ## Timing, seconds
 
@@ -30,17 +30,15 @@ Splash | 9 balls, 1.0 to 1.5, larger and up to 2.5 far away | 4, do not fly
 Dust | 3 times 4 balls, 0.55 to 0.95 | 4 balls that only stay beside you
 Slip | 0.5, gone by 0.85 | same
 
-
-
 ## Checks
 
 Check | Result
 ---|---
-Effects checks of the project | PASS, 4 of 4
-No red pennant or bolt on a friend | PASS; fails with the old file, as it should
+Effects checks of the project | PASS, 7 of 7
+No red pennant or bolt on a friend; no pennant from a rival who aims at a friend | PASS
 Bolts at 120 and 200 m by the real rule, up to 4.3 m beside | PASS, 6 of 6 end on the wing
 The same, 5.3 and 6 m beside | PASS, 4 of 4 miss, not bent
-Fight in flight 3, landing in flight 1 (also less motion), splash, his bolt from in front, marks at 120, 200, 260 m | PASS by eye
+Fight in flight 3 (again on 26 December, with the nearer camera), landing in flight 1 (also less motion), splash, his bolt from in front, marks at 120, 200, 260 m | PASS by eye
 Open strokes on white, blue, dark, on a bench | PASS by eye
 Draws in the lower street, flight 2 | 2 for all marks and bolts
 "Kinder aim"; hits, fall and splash with less motion | NOT_RUN

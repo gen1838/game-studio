@@ -268,7 +268,48 @@ func creeper(p: Vector3, out: Vector3, l: float, k: Color) -> void: # hangs from
 		var t := i / 6.0; pts.append(p + Vector3(0, 2.6 - t * l, 0) - out * 1.2 + out * 1.7 * sin(t * PI) + side * sin(t * 5.0 + p.x) * 0.5 * t); w.append(lerpf(0.75, 0.1, t))
 	strip(pts, w, side, vary(k, 0.15), vary(k.darkened(0.15), 0.1))
 	for i in 3:
-		var o: Vector3 = pts[1 + i]; blob(o + out * 0.3, Vector3(1, 0.7, 1) * lerpf(0.95, 0.5, i / 3.0), vary(k, 0.12), 0.14)
+		for q: float in [-1.0, 1.0]:
+			leaf(pts[1 + i], (side * q + out * 0.7 + Vector3.DOWN * r.randf_range(0.2, 0.8)).normalized() * lerpf(1.5, 0.8, i / 3.0), 0.45, vary(k, 0.12), c)
+
+# A pointed leaf, folded along its middle.
+func leaf(o: Vector3, way: Vector3, wide: float, k: Color, into: Bag = s) -> void:
+	var across := way.cross(Vector3.UP).normalized() * way.length() * wide * 0.5
+	if across.length_squared() < 0.0001: across = Vector3.RIGHT * way.length() * wide * 0.5
+	var mid := o + way * 0.45 + Vector3.UP * way.length() * 0.1; var tip := o + way
+	into.tri(o, mid - across, tip, k); into.tri(o, tip, mid + across, k.darkened(0.12))
+
+# A pointed flower head. Its foot is open, because it stands in the plant.
+func spike(from: Vector3, tip: Vector3, wide: float, k: Color) -> void:
+	var way := (tip - from).normalized()
+	var x := way.cross(Vector3.UP if absf(way.y) < 0.95 else Vector3.RIGHT).normalized() * wide; var y := way.cross(x)
+	for i in 5:
+		var a := TAU * i / 5.0; var b := TAU * (i + 1) / 5.0
+		s.tri(from + x * cos(b) + y * sin(b), from + x * cos(a) + y * sin(a), tip, k)
+
+# Low, lumpy and pointed, so that it stays a plant with ink round it. About 1 m high and 2 m wide.
+func clump(k: Color, tips: Color, spikes: bool) -> void:
+	for one: Array in [[Vector3(0.0, 0.25, 0.0), 0.72], [Vector3(0.62, 0.12, 0.3), 0.5], [Vector3(-0.45, 0.14, 0.55), 0.46], [Vector3(-0.2, 0.12, -0.62), 0.44]]:
+		var o: Vector3 = one[0]; var q: float = one[1]
+		ball(o, Vector3(q, q * 0.75, q), k, 6, 0.12)
+		var n := 5 if spikes else 6
+		for i in n:
+			var a := TAU * (i + r.randf_range(-0.25, 0.25)) / n; var up := r.randf_range(0.35, 1.1)
+			var way := Vector3(cos(a) * cos(up), sin(up), sin(a) * cos(up)); var from := o + way * Vector3(q, q * 0.75, q) * 0.8
+			if spikes: spike(from, from + (way + Vector3.UP * 0.7).normalized() * q * r.randf_range(0.6, 0.9), q * 0.3, vary(tips, 0.06))
+			else: leaf(from, (way + Vector3.UP * 0.25).normalized() * q * r.randf_range(0.9, 1.2), 0.75, vary(tips, 0.08))
+
+# 1 m high, its crown pushed over by the wind. Scale it.
+func crooked_tree(k: Color) -> void:
+	var lean := WIND.normalized() * 0.2
+	rod(Vector3(0, -0.15, 0), Vector3(0, 0.34, 0) + lean * 0.25, 0.05, 0.036, WOOD, 6)
+	rod(Vector3(0, 0.34, 0) + lean * 0.25, Vector3(0, 0.7, 0) + lean, 0.036, 0.015, WOOD, 5)
+	for i in 6:
+		var t := i / 5.0; var o := Vector3(0, 0.5 + 0.36 * t, 0) + lean * (0.3 + 1.5 * r.randf() * (1.0 - t * 0.6)) + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * 0.17 * (1.1 - t)
+		var z := Vector3(0.24, 0.15, 0.22) * lerpf(1.1, 0.72, t); var kk := vary(k, 0.06)
+		ball(o, z, kk, 7, 0.1)
+		for j in 9:
+			var a := TAU * (j + r.randf_range(-0.3, 0.3)) / 9.0; var up := r.randf_range(-0.5, 0.9)
+			var way := Vector3(cos(a) * cos(up), sin(up), sin(a) * cos(up)); leaf(o + way * z * 0.85, (way + lean).normalized() * 0.1, 0.6, vary(kk.lightened(0.06), 0.06))
 
 func person(p: Vector3, yaw: float, coat: Color, wave := false) -> void:
 	var x := at(p, yaw)
@@ -296,15 +337,6 @@ func deck(l: float, w: float) -> void:
 	box(at(Vector3(0.0, -0.46, 0.0)), Vector3(0.7, 0.5, l * 0.72), LIME)
 	for q: float in [-1.0, 1.0]:
 		beam(Vector3(q * w * 0.5, -0.3, -l * 0.5), Vector3(q * w * 0.5, -0.3, l * 0.5), 0.7, LIME)
-	for i in 7:
-		var z := l * (-0.45 + i * 0.15)
-		beam(Vector3(w * 0.46, -0.7, z), Vector3(-w * 0.5 - 7.0, -19.0, z * 0.8), 0.75, WOOD)
-		beam(Vector3(0.0, -0.7, z), Vector3(-w * 0.5 - 6.0, -11.0, z * 0.85), 0.6, WOOD)
-		beam(Vector3(-w * 0.5 - 8.0, -0.9, z), Vector3(w * 0.5, -0.9, z), 0.5, WOOD)
-	for z: float in [-l * 0.5, -l * 0.17, l * 0.17, l * 0.5]:
-		var p := Vector3(-w * 0.5 - 0.3, 0.0, z)
-		beam(p, p + Vector3(0, 2.6, 0), 0.22, WOOD)
-		lamp(at(p + Vector3(0, 3.1, 0)), 0.62)
 	for i in 5: # a gangway to the land
 		box(at(Vector3(-w * 0.5 - 1.6 - i * 2.8, -0.55 - i * 0.12, 4.0)), Vector3(2.6, 0.4, 7.0), vary(WOODL, 0.12))
 

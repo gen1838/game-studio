@@ -26,11 +26,15 @@ var save_problem := ""
 ## Set by the ui: true while a menu is open that lies deeper than the pause screen. The pause action then
 ## belongs to the ui, as "one level back", and does not resume the game.
 var menu_deep := false
+## True while a flight that has begun waits behind a cover until all it can show has been drawn once
+## (core/preparing.gd). The phase is already `flying`, the clock stands still. Written by core only.
+var preparing := false
 ## Off in tests, where the window never has the focus.
 var pause_without_focus := true
 ## "kite-..." in a build, "source" when run from the editor.
 var build_id := "source"
 
+var _preparing := Preparing.new()
 var _save := SaveFile.new(SAVE_FILE)
 var _player_fell := false
 var _down_ticks := 0
@@ -40,6 +44,7 @@ var _was_deep := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_physics_priority = -100
+	add_child(_preparing)
 	var build: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://core/build.json")) if FileAccess.file_exists("res://core/build.json") else null
 	if build is Dictionary:
 		build_id = build["id"]
@@ -62,6 +67,13 @@ func random(stream: String) -> RandomNumberGenerator:
 	return generator
 
 
+## For the ui: as start_flight, but with the cover on the screen while the world is built. Without a window the
+## flight begins at once.
+func open_flight(flight_name: String, with_seed: int = 1) -> void:
+	if not preparing and await _preparing.cover():
+		start_flight(flight_name, with_seed)
+
+
 func start_flight(flight_name: String, with_seed: int = 1) -> void:
 	flight = flight_name
 	seed_value = with_seed
@@ -71,6 +83,7 @@ func start_flight(flight_name: String, with_seed: int = 1) -> void:
 	world.build(flight_name)
 	_enter(FLYING)
 	Events.flight_started.emit(flight, seed_value)
+	_preparing.begin(world)
 
 
 ## The same flight from its start, with the same seed.
@@ -89,11 +102,13 @@ func finish_flight(won: bool) -> void:
 
 
 func to_harbour() -> void:
+	_preparing.stop()
 	world.clear()
 	_enter(HARBOUR)
 
 
 func to_title() -> void:
+	_preparing.stop()
 	world.clear()
 	_enter(TITLE)
 
@@ -147,6 +162,8 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if preparing:
+		return
 	if phase == FLYING or phase == DOWN:
 		tick += 1
 	if phase == FLYING and _player_fell:
@@ -161,8 +178,6 @@ func _physics_process(_delta: float) -> void:
 		# The ui may have closed that menu between the press and this tick, so the last tick counts too.
 		elif not menu_deep and not _was_deep:
 			resume()
-	elif Input.is_action_just_pressed(&"restart") and (phase == FLYING or phase == DOWN):
-		restart()
 	_was_deep = menu_deep
 
 
@@ -176,5 +191,5 @@ func _enter(next: StringName) -> void:
 		return
 	var before := phase
 	phase = next
-	get_tree().paused = next == PAUSED
+	get_tree().paused = next == PAUSED or preparing
 	Events.phase_changed.emit(before, next)

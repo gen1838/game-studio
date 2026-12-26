@@ -21,6 +21,8 @@ const STAY := 1.0
 var bells: Array[Dictionary] = []
 ## Attackers whose whistle is meant for a friend, with the words for their mark: "Chasing Jory".
 var others: Dictionary[Node3D, String] = {}
+## Friends who aim at somebody for the player, with their words: "Vesna is helping". No danger, so no pennant.
+var helpers: Dictionary[Node3D, String] = {}
 
 ## Where its parts were drawn last, in its own space: "mirror", "warning", "name 1" and so on. The display
 ## keeps everything else off them.
@@ -44,7 +46,6 @@ func _ready() -> void:
 	_view.size = Vector2i(200, 200)
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_view.positional_shadow_atlas_size = 0
-	_view.msaa_3d = Viewport.MSAA_DISABLED
 	_view.mesh_lod_threshold = 6.0
 	_view.gui_disable_input = true
 	add_child(_view)
@@ -58,6 +59,10 @@ func _ready() -> void:
 	add_child(_slip)
 	Events.attack_warned.connect(_warn)
 	Events.attack_ended.connect(_forget)
+	# Whoever has fallen is in no danger any more, and hears what is said about it.
+	Events.kite_fell.connect(func(kite: Node3D, _reason: String) -> void:
+		if Game.world != null and kite == Game.world.player:
+			_warnings.clear())
 	Events.attack_dodged.connect(func(kite: Node3D, _by: Node3D) -> void:
 		if Game.world != null and kite == Game.world.player:
 			_dodges += 1)
@@ -79,6 +84,7 @@ static func when_gone(kite: Node3D, forget: Callable) -> void:
 func _forget(kite: Node3D) -> void:
 	_warnings.erase(kite)
 	others.erase(kite)
+	helpers.erase(kite)
 
 
 ## Shows until attack_ended, which comes exactly once for each attack, or until the attacker is gone: a
@@ -87,7 +93,14 @@ func _warn(kite: Node3D, target: Node3D) -> void:
 	if Game.world == null or kite == Game.world.player or not is_here(kite) or not is_here(target):
 		return
 	when_gone(kite, _forget)
-	if target == Game.world.player:
+	if kite.has_method(&"is_friend") and kite.call(&"is_friend"):
+		if target != Game.world.player and Options.on("sound_signs"):
+			var who := _faces.who_flies(kite)
+			var words := UiText.of("helping") % (UiText.of("a_friend") if who.is_empty() else _faces.name_of(who))
+			helpers[kite] = words.left(1).to_upper() + words.substr(1)
+	elif target == Game.world.player:
+		if target.get(&"fallen") == true or Game.phase == Game.DOWN:
+			return
 		_warnings[kite] = true
 	elif Options.on("sound_signs"):
 		var whom := _faces.who_flies(target)
@@ -97,6 +110,7 @@ func _warn(kite: Node3D, target: Node3D) -> void:
 func clear() -> void:
 	_warnings.clear()
 	others.clear()
+	helpers.clear()
 	bells.clear()
 	_stays_until = -1.0
 
@@ -106,10 +120,10 @@ func in_danger() -> bool:
 	return not _warnings.is_empty()
 
 
-## True while the glass itself shows. A bell or a friend's attacker behind you brings it out even when the
+## True while the glass itself shows. A bell, a friend's attacker or a helper behind you brings it out even when the
 ## setting is off: they have no other place.
 func is_out() -> bool:
-	return not bells.is_empty() or others.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
+	return not bells.is_empty() or others.keys().any(_is_behind) or helpers.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
 
 
 func _is_somebody_behind() -> bool:
@@ -139,6 +153,10 @@ func _process(_delta: float) -> void:
 		_camera.look_at_from_position(pose.origin + back * 2.5 + Vector3.UP * 1.2, pose.origin + back * 20.0 + Vector3.UP * 1.2)
 		_frame += 1
 		if _frame % EVERY == 0 and Game.phase == Game.FLYING or _frame < EVERY:
+			# As smooth as the main picture, whatever its quality, so that nothing must be compiled a second time.
+			var smooth := get_tree().root.msaa_3d
+			if _view.msaa_3d != smooth:
+				_view.msaa_3d = smooth
 			_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_slip.visible = in_danger() and _teaches()
 	queue_redraw()
@@ -208,8 +226,10 @@ func _draw_signs(middle: Vector2, radius: float) -> void:
 			for part: float in [0.55, 1.0]:
 				draw_arc(middle + at, wide * part, 0.0, TAU, 24, UiLook.INK, 5.0, true)
 				draw_arc(middle + at, wide * part, 0.0, TAU, 24, UiLook.METAL.lightened(0.25), 2.5, true)
-	for kite: Node3D in Game.world.kites():
-		if kite == Game.world.player:
+	# Who attacks is drawn last, over everybody else.
+	var kites := Game.world.kites().filter(func(kite: Node3D) -> bool: return not _warnings.has(kite))
+	for kite: Node3D in kites + _warnings.keys():
+		if not is_here(kite) or kite == Game.world.player:
 			continue
 		var at: Variant = _in_glass(eye, kite.get_global_transform_interpolated().origin, radius)
 		if not at is Vector2:
@@ -219,6 +239,11 @@ func _draw_signs(middle: Vector2, radius: float) -> void:
 			UiLook.pennant(self, spot + Vector2(0, 5), 20.0, 30.0)
 		if others.has(kite) and _is_behind(kite):
 			tags.append(_name_beside(others[kite], tags))
+		if helpers.has(kite):
+			UiLook.badge(self, spot + Vector2(0, 19), 10.0)
+			# An attack on you is the only message while it lasts.
+			if _is_behind(kite) and not in_danger():
+				tags.append(_name_beside(helpers[kite], tags))
 		UiLook.piece(self, PackedVector2Array([spot + Vector2(-11, 0), spot + Vector2(0, -7), spot + Vector2(11, 0), spot + Vector2(0, 4)]), UiLook.PLATE, 2.5)
 
 

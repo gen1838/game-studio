@@ -6,7 +6,7 @@ extends Node3D
 
 const SHADER := preload("res://look/effects/marks.gdshader")
 const MOST := 160
-enum { STAR, SCRAP, PUFF, OPEN }
+enum { STAR, SCRAP, PUFF, OPEN, GLINT }
 
 const STAR_PAINT := Color("ffd976")
 const CLOTH: Array[Color] = [Color("f2e0bd"), Color("c26640")]
@@ -130,6 +130,21 @@ func _puff_under(at: Transform3D, speed: Vector3, strength: float) -> void:
 		# It rolls along with him and is left behind only slowly, or it would lie under the camera at once.
 		puff.speed = flat * 0.9 if _calm else flat * 0.85 + out * lerpf(2.5, 6.0, strength) + Vector3.UP * 0.6
 		puff.drag = 1.7
+
+
+## A short puff of steam from a pipe or a chimney, `strength` 0..1. White and soon gone; it never climbs like seeds.
+func steam(at: Vector3, strength: float) -> void:
+	for i in 2 if _calm else 5:
+		var aside := Vector3(_chance.randf_range(-0.5, 0.5), 0.0, _chance.randf_range(-0.5, 0.5)) * strength
+		var puff := _add(PUFF, at + aside + Vector3.UP * _chance.randf_range(0.0, 0.8) * strength, _chance.randf_range(0.6, 1.2) + 0.4 * strength, _chance.randf_range(0.35, 0.85) * lerpf(0.8, 1.7, strength), CLOUD)
+		puff.speed = Vector3(1.2, 0.0, 0.4) if _calm else Vector3(_chance.randf_range(-0.6, 2.6), lerpf(2.0, 5.5, strength) * _chance.randf_range(0.6, 1.3), _chance.randf_range(-0.8, 1.2))
+		puff.drag = 2.0
+
+
+## Light flashes once in a mirror at `at`. White and cold, and never red: it is a habit of hers, not an attack.
+func glint(at: Vector3, carried: Vector3) -> void:
+	var star := _add(GLINT, at, 0.7, 1.6, Color.WHITE)
+	star.speed = carried
 
 
 ## Something drops into the cloud sea: a crown of cloud that opens outward. Far off it is larger and slower, because

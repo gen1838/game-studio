@@ -8,6 +8,19 @@ const GOAL_SECONDS := 6.5
 ## Metres from every named place at which the player is lost, and seconds until he is brought back.
 const LOST := 1600.0
 const LOST_SECONDS := 10.0
+## Going astray: the goal so many degrees off the nose for so many seconds, and no warm air. Then `way` says
+## where it is, until the nose is back within the smaller angle.
+const ASTRAY := 75.0
+const ASTRAY_BACK := 55.0
+const ASTRAY_SECONDS := 4.0
+const LEARNT := 1.2
+## Said in every flight, behind its own lines, so that nobody is alone out there.
+const COMMON := [
+	{"say": "any_moved_1", "when": {"moved": 3.0}, "repeat": 10},
+	{"say": "any_astray_1", "group": "astray", "when": {"astray": 5.0, "unsaid": "a1_f1_190"}},
+	{"say": "any_astray_2", "when": {"astray": 5.0, "after": "any_astray_1", "wait": 25}, "repeat": 40},
+	{"say": "any_lost_1", "group": "joke", "when": {"astray": 20.0, "after": "any_astray_1"}},
+]
 
 ## What the last checkpoint remembers. Static, because a fall builds the world and this node anew.
 static var _kept: Dictionary = {}
@@ -17,6 +30,12 @@ var facts: FlightFacts = null
 var piece: FlightPiece = null
 ## Number of the step under way. As many as there are steps: all done.
 var step := -1
+## Where the goal is, in the world, while the player goes astray. INF otherwise. The display points at it.
+var way := Vector3.INF
+
+## The movement being learnt, for the display: {"move", "goal", "hint", "share" 0 to 1, "gained" metres}.
+## Empty when nothing is. Done, it stands at 1 for LEARNT seconds.
+var lesson := {}
 
 var _world: World = null
 var _lines: Array = []
@@ -37,6 +56,15 @@ var _resume: Dictionary = {}
 var _began := false
 ## Seconds in the air since the flight began, falls and what was flown twice included. Pauses are not.
 var _spent := 0.0
+## "crossbow": "whistle" in the flight's file: nobody shoots before the first whistle.
+var _waits_for_whistle := false
+var _told_at := -INF
+## "stays_up" of a step: the height he must come down from, seconds since he last did, and when the sign came.
+var _highest := -INF
+var _up_for := 0.0
+var _down_told_at := -INF
+var _down_told := false
+var _learnt := 0.0
 
 
 func _ready() -> void:
@@ -56,7 +84,7 @@ func _ready() -> void:
 		loads.facts = facts
 		_world.add_child.call_deferred(loads)
 		tree_exiting.connect(loads.queue_free)
-	_lines = flight.get("lines", [])
+	_lines = flight.get("lines", []) + COMMON.filter(func(line: Dictionary) -> bool: return Words.has(line["say"]))
 	for line: Dictionary in _lines:
 		_musts.append(_must(line))
 	# A fall leaves a checkpoint for the very next start of the same flight, and only for that one.
@@ -66,6 +94,10 @@ func _ready() -> void:
 		_resume.erase("fell_at")
 		_spent = _resume.get("spent", 0.0)
 	_kept = {}
+	if str(flight.get("crossbow", "")) == "whistle":
+		_waits_for_whistle = not _resume.get("whistled", false)
+		flight["crossbow"] = not _waits_for_whistle
+	Events.attack_warned.connect(_on_warned)
 	_bring_kites("")
 	Events.landed.connect(_on_landed)
 	Events.kite_stalled.connect(func(kite: Node3D) -> void: facts.stalls += int(kite == facts.player))
@@ -83,8 +115,17 @@ func _physics_process(delta: float) -> void:
 	facts.update(delta)
 	_watch_race()
 	_tell_sun()
-	if piece != null:
+	_watch_way(delta)
+	_tell_of_whistle()
+	_tell_down(delta)
+	if _learnt > 0.0:
+		_learnt -= delta
+		if _learnt <= 0.0:
+			_step_done()
+	elif piece != null:
 		match piece.tick(delta):
+			FlightPiece.DONE when not lesson.is_empty():
+				_learnt = LEARNT
 			FlightPiece.DONE:
 				_step_done()
 			FlightPiece.FAILED:
@@ -93,12 +134,16 @@ func _physics_process(delta: float) -> void:
 				facts.back_at = -INF
 				facts.spilt = spilt
 				facts.spilt_at = facts.seconds
+	_show_lesson()
 	for failed: Dictionary in flight.get("failed", []):
 		if facts.is_true(failed["when"]):
 			if failed.get("then", "checkpoint") == "end":
 				Game.finish_flight(false)
 				return
 			back_to_checkpoint()
+			if failed.has("say") and Words.has(failed["say"]):
+				_voice_free = 0.0
+				_say(failed["say"], failed)
 	_speak()
 	if _hint_at == INF and piece != null and piece.step.has("hint_when") and facts.step not in _hinted and facts.is_true(piece.step["hint_when"]):
 		_hint_at = facts.seconds
@@ -124,6 +169,12 @@ func skip_to(id: String) -> void:
 			break
 		if one["id"] not in facts.done:
 			facts.done.append(one["id"])
+	# What belongs to steps before the last one has been said, and what follows from it.
+	for line: Dictionary in _lines:
+		var when: Dictionary = line["when"] if line["when"] is Dictionary else {}
+		var old: Array = facts.done.slice(0, -1)
+		if line.has("say") and (when.get("done", "") in old or when.get("step", "") in facts.done or facts.said.has(when.get("after", ""))) and not when.has("landed"):
+			facts.said[line["say"]] = 0.0
 	_began = true
 	_turn_air()
 	_take(facts.done.size())
@@ -182,6 +233,13 @@ func _begin() -> void:
 func _take(number: int) -> void:
 	step = number
 	_hint_at = INF
+	_learnt = 0.0
+	_highest = -INF
+	_up_for = 0.0
+	_down_told_at = -INF
+	_down_told = false
+	lesson = {}
+	facts.learning = false
 	facts.in_step = 0.0
 	facts.bout.in_step = 0
 	piece = null
@@ -198,11 +256,14 @@ func _take(number: int) -> void:
 	if now.has("rings"):
 		facts.bells.ring_alone(now["rings"])
 	piece = FlightPiece.make(now, facts)
+	facts.learning = now["piece"] == "learn"
+	if facts.learning:
+		lesson = {"move": now["move"], "goal": now["goal"], "hint": now["hint"], "share": 0.0}
 	if now.has("checkpoint") or step == 0:
 		_keep(now.get("checkpoint", flight.get("start", {})))
 	if now.has("goal"):
 		Events.goal_changed.emit(now["goal"])
-	if now.has("hint") and not now.has("hint_when"):
+	if now.has("hint") and not now.has("hint_when") and lesson.is_empty():
 		_hint_at = facts.seconds + (GOAL_SECONDS if now.has("goal") else 0.0)
 
 
@@ -222,6 +283,23 @@ func _play_music(piece_name: String) -> void:
 ## words and leaves both until the player has done it.
 func _show_hint(now: Dictionary) -> void:
 	Events.goal_changed.emit("[%s] %s" % [now["button"], Words.text(now["hint"])] if now.has("button") else str(now["hint"]))
+
+
+func _show_lesson() -> void:
+	if lesson.is_empty():
+		return
+	var own := piece.step
+	lesson["share"] = piece.get(&"share")
+	# Well before "failed" puts back whoever only climbs, the sign says what to do about it.
+	var high: String = own.get("too_high", "")
+	var too_high := Words.has(high) and facts.height(facts.player) > float(own["high"])
+	lesson["goal"] = high if too_high else str(own["goal"])
+	lesson["hint"] = own["high_hint"] if too_high else own["hint"]
+	lesson["move"] = "dive" if too_high else own["move"]
+	if lesson["move"] == "climb":
+		lesson["gained"] = piece.get(&"gained")
+	else:
+		lesson.erase("gained")
 
 
 func _step_done() -> void:
@@ -282,6 +360,7 @@ func _keep(place: Dictionary) -> void:
 		}
 		_kept["kites"][id].merge(place.get("kites", {}).get(id, {}), true)
 	_kept["fought"] = facts.bout.over > 0
+	_kept["whistled"] = not _waits_for_whistle
 
 
 ## Nobody says a thing twice because the player fell. What he had no time to read is said again.
@@ -291,6 +370,21 @@ func _keep_said() -> void:
 		if facts.said[key] <= facts.seconds and not before["said"].has(key):
 			before["said"][key] = before["seconds"]
 	_kept["fought"] = _kept["fought"] or facts.bout.over > 0
+	_keep_landed()
+
+
+## Who has landed has landed: a race is not flown again because the player was put back.
+func _keep_landed() -> void:
+	for id: String in facts.landed:
+		if id == FlightFacts.PLAYER or id in _kept["facts"]["landed"] or not facts.is_here(id):
+			continue
+		_kept["facts"]["landed"].append(id)
+		var kite: Node3D = facts.kites[id]
+		var ahead := Steering.heading(kite)
+		# He touches down once more, a little behind, and rolls out to where he stands.
+		var at := kite.position - Vector3(ahead.x, 0.0, ahead.z).normalized() * 16.0 + Vector3.UP * 0.5
+		_kept["kites"][id].merge({"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(ahead.x, -ahead.z)), "pitch": -3.0, "speed": 17.0,
+				"index": (facts.pilots[id].get(&"path") as Array).size() if facts.pilots[id].get(&"path") is Array else null}, true)
 
 
 func _restore(kept: Dictionary) -> void:
@@ -337,6 +431,55 @@ func _keep_near(delta: float) -> void:
 	_lost += delta
 	if _lost > LOST_SECONDS:
 		back_to_checkpoint()
+		facts.moved_at = facts.seconds
+
+
+func _watch_way(delta: float) -> void:
+	var astray := false
+	if piece != null and piece.leads() and not "landed" in facts.player.call(&"flags") and facts.seconds - facts.lifted_at > 2.0 and not facts.over_warm_air():
+		var to := piece.target() - facts.player.position
+		var ahead := Steering.heading(facts.player)
+		var off := absf(rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z))))
+		astray = off > (ASTRAY if facts.astray == 0.0 else ASTRAY_BACK)
+	facts.astray = facts.astray + delta if astray else 0.0
+	way = piece.target() if facts.astray >= ASTRAY_SECONDS else Vector3.INF
+
+
+## A step that leads down, for somebody who does not know how: {"stays_up": {"say": key, "after": 20, "again": 30}}.
+func _tell_down(delta: float) -> void:
+	if piece == null or not piece.step.has("stays_up"):
+		return
+	var asks: Dictionary = piece.step["stays_up"]
+	var at := facts.player.position.y
+	_highest = maxf(_highest, at)
+	_up_for += delta
+	if at < _highest - 3.0:
+		_highest = at
+		_up_for = 0.0
+		if _down_told:
+			_down_told = false
+			Events.goal_changed.emit(piece.step["goal"])
+	elif _up_for >= float(asks["after"]) and facts.seconds - _down_told_at >= float(asks["again"]) \
+			and facts.seconds >= _voice_free and facts.spilling <= 0.0 and Words.has(asks["say"]):
+		_down_told_at = facts.seconds
+		_down_told = true
+		Events.goal_changed.emit(asks["say"])
+
+
+# The first whistle
+
+func _on_warned(_rival: Node3D, target: Node3D) -> void:
+	if not _waits_for_whistle or not is_inside_tree() or target != facts.player:
+		return
+	_waits_for_whistle = false
+	flight["crossbow"] = true
+	_kept["whistled"] = true
+
+
+func _tell_of_whistle() -> void:
+	if _waits_for_whistle and Input.is_action_just_pressed(&"fire") and facts.seconds - _told_at > 5.0 and Words.has("a1_f3_hint_wait"):
+		_told_at = facts.seconds
+		Events.goal_changed.emit("a1_f3_hint_wait")
 
 
 var _island_list: Array[Dictionary] = []

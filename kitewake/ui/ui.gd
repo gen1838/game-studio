@@ -194,7 +194,7 @@ func _open_flights() -> void:
 
 ## A question left open, the talk before the flight, then the flight.
 func _fly(flight: Dictionary) -> void:
-	var start := func() -> void: Game.start_flight(flight["name"])
+	var start := func() -> void: Game.open_flight(flight["name"])
 	var talk := UiFlights.talk(flight, false)
 	var question := UiFlights.open_question(flight)
 	if Game.phase == Game.TITLE and not (talk.is_empty() and question.is_empty()):
@@ -251,7 +251,7 @@ func _do(what: StringName) -> void:
 			else:
 				_go(Game.to_harbour)
 		&"practice":
-			Game.start_flight(UiFlights.PRACTICE)
+			Game.open_flight(UiFlights.PRACTICE)
 		&"flights":
 			_open_flights()
 		&"settings":

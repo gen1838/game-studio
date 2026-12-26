@@ -32,6 +32,18 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Danger:** the crest is windiest. Cloud takes the lower street in 24.
 - **Built with** its own stone and lime, straw from Halfloaf (p), short beams.
 - **You see:** hives beside heather, flags pointing out over the deck, a dead hoist, a patched copper wheel with one round, hive-blue plate (n).
+- **Why the hill looks as it does (p):**
+  - Ledges and undercuts: hard beds stand out, soft ones are worn back.
+  - Large blocks: the rock breaks along its joints; what fell lies below as rubble.
+  - Bare crest and shoulder, inland: there the wind takes all soil. The beds dip towards the harbour.
+  - Terraces, harbour side: cut level because flat ground is scarce, held by dry-stone walls only where something stands.
+  - Broad terrace at 60 m: a soft bed was thick here, so it holds the most level ground.
+  - Naked face in front: hard rock that nobody could cut. It parts the terraces, so their heights differ.
+  - Stairs in the rock: each flight was cut from its terrace up to the next, and paths join them past the doors.
+  - Gullies: rain runs there; one fills the cistern.
+  - Cleft behind the harbour: the spring. Its lime whitens the rock, its water darkens it.
+  - Quarry, inland: flat cut faces, because the houses' stone came from there.
+  - Hanging blocks and roots below the rim: soft beds fell out first; heather reaches through.
 
 ### Shrug: clay, tiles, pumpkins
 
@@ -73,6 +85,7 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Danger:** low docks drown first, in 8 and 15.
 - **Built with** its own crust, Shrug's tiles, everybody's timber.
 - **You see:** old cloud lines on the quays, steam at every crane, a bare gold field.
+- **Bell tower, empty from flight 16, with bell and hammer from 21:** x 1070, z 2530, door to +Z, hammer's ledge to +X, the bell comes in from -Z (agreed with levels, not flown yet). There because the ground is level, the harbour sees it, and the way in from the north is free. Nothing is built between it and x 1098: kites line up there.
 
 ### Long Breath: timber, the high lamp
 
@@ -83,7 +96,7 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Harbour here because** the foot is the only flat place.
 - **Danger:** gales, cold, a crowded winter.
 - **Built with** ready column blocks, and wood: the one place with enough.
-- **You see:** wet streaks below the pines, roofs without snow, stumps beside saplings.
+- **You see:** wet streaks below the pines, roofs without snow except on the open shed, which nothing warms, stumps beside saplings.
 
 ### Mind the Goat: wool, cheese
 

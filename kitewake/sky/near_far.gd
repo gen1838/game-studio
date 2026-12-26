@@ -11,6 +11,8 @@ const STEP := 6.0
 var parts: Array[Array] = []
 var places: Array[Transform3D] = []
 var tones: PackedColorArray = []
+## Up to here a thing shows its near model and its ink.
+var until := FAR
 var _eye := Vector3.INF
 var _near: PackedInt32Array = []
 var _sorted := false
@@ -20,14 +22,19 @@ func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
-	var eye := (get_parent() as Node3D).global_transform.affine_inverse() * camera.global_position
+	sort_for(camera.global_position)
+
+
+## Shows what someone at this place in the world sees.
+func sort_for(at: Vector3) -> void:
+	var eye := (get_parent() as Node3D).global_transform.affine_inverse() * at
 	if _sorted and eye.distance_to(_eye) < STEP:
 		return
 	_eye = eye
 	var near: PackedInt32Array = []
 	var far: PackedInt32Array = []
 	for i in places.size():
-		if places[i].origin.distance_to(eye) < FAR:
+		if places[i].origin.distance_to(eye) < until:
 			near.append(i)
 		else:
 			far.append(i)

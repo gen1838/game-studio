@@ -239,6 +239,15 @@ static func pennant(on: CanvasItem, top: Vector2, wide: float, tall: float, fill
 	stitches(on, top + Vector2(-half * 0.7, tall * 0.16), top + Vector2(half * 0.7, tall * 0.16), PLATE, maxf(1.5, wide * 0.06), wide * 0.14, wide * 0.1)
 
 
+## A friend who aims for you: a round, calm disc with a tick, as unlike the pointed red pennant as can be.
+static func badge(on: CanvasItem, middle: Vector2, radius: float) -> void:
+	var line := maxf(2.0, radius * 0.18)
+	var disc := ring(middle, Vector2(radius, radius), 28)
+	halo(on, disc, line)
+	piece(on, disc, CALM, line)
+	on.draw_polyline(PackedVector2Array([middle + Vector2(-0.48, 0.02) * radius, middle + Vector2(-0.12, 0.4) * radius, middle + Vector2(0.5, -0.36) * radius]), LIGHT, maxf(2.0, radius * 0.26), true)
+
+
 ## A few words on a small plate, for marks in the sky. `at` is the middle of its upper edge, or its left end.
 ## It stays inside `room` and beside everything in `taken`. Returns where it is.
 static func name_tag(on: CanvasItem, words: String, at: Vector2, room: Rect2, taken: Array[Rect2], left := false) -> Rect2:

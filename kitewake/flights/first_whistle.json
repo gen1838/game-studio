@@ -8,6 +8,7 @@
   "sea_level": 0,
   "time_of_day": 10,
   "islands": ["shrug", "arch", "sunday", "doorstep", "doorstep_low", "sun_rock_north", "sun_rock_east", "sun_rock_west", "sun_rock_north_west", "sun_rock_south"],
+  "crossbow": "whistle",
   "start": {"position": [40, 250, 1580], "yaw": 0, "pitch": 0, "speed": 34},
 
   "air": [
@@ -50,14 +51,21 @@
     {"say": "a1_f3_220", "when": {"fell": "bolt"}, "repeat": 1},
     {"say": "a1_f3_230", "when": [{"step": "high", "kite": "barnaby", "higher": 60, "quiet": true}, {"step": "high", "since": 12, "quiet": true}]},
     {"say": "a1_f3_240", "when": {"after": "a1_f3_230", "step": "high"}},
-    {"say": "a1_f3_250", "when": {"step": "high", "after": "a1_f3_240", "unsaid": "a1_f3_260", "no_lift": 10, "kite": "barnaby", "higher": 40, "quiet": true}},
+    {"say": "a1_f3_250", "when": {"step": "high", "after": "a1_f3_240", "unsaid": "a1_f3_255", "no_lift": 10, "kite": "barnaby", "higher": 40, "quiet": true}},
     {"say": "a1_f3_270", "when": {"step": "high", "after": "a1_f3_250", "unsaid": "a1_f3_260", "wait": 15, "no_lift": 25, "kite": "barnaby", "higher": 40, "quiet": true}},
+    {"say": "a1_f3_255", "when": [
+      {"step": "high", "in": "bowl_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "east_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "west_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_west_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "south_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true}]},
     {"say": "a1_f3_260", "when": [
-      {"step": "high", "in": "bowl_air", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
-      {"step": "high", "in": "north_air", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
-      {"step": "high", "in": "east_air", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
-      {"step": "high", "in": "west_air", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
-      {"step": "high", "in": "north_west_air", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
-      {"step": "high", "in": "south_air", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true}]}
+      {"step": "high", "in": "bowl_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "east_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "west_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_west_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "south_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true}]}
   ]
 }

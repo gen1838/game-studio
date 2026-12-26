@@ -22,7 +22,8 @@ func test_the_raider(t: Check) -> void:
 		if is_instance_valid(raider) and raider.get(&"pilot") is Rival and str(raider.get(&"pilot").state) != seen["last"]:
 			seen["last"] = str(raider.get(&"pilot").state)
 			seen["states"].append("%.0f %s %.0f m, he %s" % [Game.seconds(), seen["last"], raider.position.distance_to(there.position), Vector3i(there.position)])
-	var how := await Pilots.fly(t, "nine_to_me", Pilots.good(BESIDE), 200.0, 4, watch)
+	var rough := OS.get_environment("KITEWAKE_LONG") == "rough"
+	var how := await Pilots.fly(t, "nine_to_me", _hands(1, true) if rough else Pilots.good(BESIDE), 200.0, 4, watch)
 	Events.attack_warned.disconnect(on_warned)
 	Events.bolt_hit.disconnect(on_hit)
 	var facts: FlightFacts = how["facts"]
@@ -46,6 +47,46 @@ func test_the_rescue(t: Check) -> void:
 		t.ok(how["ended"], "both come home, but stopped in step \"%s\"" % facts.step)
 		for key: String in ["a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]:
 			t.ok(key in how["spoken"], "%s is said" % key)
+
+
+## One fall in the middle of every step: each time the flight goes on from its checkpoint and can still be won.
+func test_a_fall_in_every_step(t: Check) -> void:
+	var all := ["race", "wide", "raider", "sink", "call", "search", "lead"]
+	for at: String in all if OS.has_environment("KITEWAKE_LONG") else ["wide", "lead"]:
+		var seen := {"fell": false, "back": "", "seconds": 0.0}
+		var watch := func() -> void:
+			var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
+			if facts == null or Game.phase != Game.FLYING:
+				return
+			if not seen["fell"] and facts.step == at and facts.in_step > 1.5:
+				seen["fell"] = true
+				(Game.world.player as Kite).lose_hull(1000.0, "rock")
+			elif seen["fell"] and seen["back"].is_empty() and not (Game.world.player as Kite).fallen:
+				seen["back"] = facts.step
+		var how := await Pilots.fly(t, "nine_to_me", _hands(3, false), 600.0, 1000, watch)
+		print("FLOWN Nine to Me, falling in %s: %.0f s, back in %s, ended %s, falls %d, steps at %s" % [at, how["seconds"], seen["back"], how["ended"], how["falls"],
+				how["steps"].map(func(second: float) -> float: return roundf(second))])
+		t.ok(seen["fell"], "%s lasts long enough to fall in it" % at)
+		t.ok(how["ended"], "after a fall in %s the flight can still be won" % at)
+
+
+## Whole flights by late, rough hands, which do fall. For the report, and nobody may be stuck.
+func test_rough_hands(t: Check) -> void:
+	for number in 6 if OS.has_environment("KITEWAKE_LONG") else 1:
+		var how := await Pilots.fly(t, "nine_to_me", _hands(number + 1, true), 900.0)
+		var facts: FlightFacts = how["facts"]
+		print("FLOWN Nine to Me, rough hands %d: %.2f s, ended %s, falls %d, knocks %d, stalls %d, steps at %s, where %s" % [number + 1, how["seconds"], how["ended"], how["falls"],
+				facts.bumps, facts.stalls, how["steps"].map(func(second: float) -> float: return roundf(second)), how["where"]])
+		t.ok(how["ended"], "rough hands %d come home, but stopped in \"%s\"" % [number + 1, facts.step])
+
+
+func _hands(number: int, rough: bool) -> Callable:
+	var ways := {"race": BESIDE, "wide": BESIDE.slice(1), "raider": BESIDE.slice(2), "sink": BESIDE.slice(3)}
+	var steady := Pilots.by_step(ways, func(_map: LaneMap, _step: int) -> Object: return Rescuer.new(number))
+	if not rough:
+		return steady
+	# Another try after every fall, but the same ones every time the check runs.
+	return func(map: LaneMap, step: int) -> Object: return Rough.new(steady.call(map, step), hash("rough %d %d" % [number, Game.world.runner.get(&"facts").falls]))
 
 
 ## Leading him out straight and fast, without a look back, does not count.
@@ -124,3 +165,35 @@ func test_everybody_finds_him(t: Check) -> void:
 		await t.ticks(5) # The last flight's Effects still listen until they are freed, see effects.gd
 	print("FLOWN Nine to Me, search alone: %s" % [took])
 	t.ok(took.max() < 90.0, "found within 90 s, every time")
+
+
+## Somebody else's flying, a third of a second late, wrong by up to a third, and now and then frozen.
+class Rough:
+	extends RefCounted
+	const LATE := 18
+	var _inner: Object
+	var _chance := RandomNumberGenerator.new()
+	var _seen: Array[KiteInput] = []
+	var _now := KiteInput.new()
+	var _tick := 0
+	var _frozen := 0
+
+	func _init(inner: Object, seed_value: int) -> void:
+		_inner = inner
+		_chance.seed = seed_value
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		_seen.append(_inner.call(&"think", kite, delta))
+		_tick += 1
+		_frozen = maxi(_frozen - 1, 0)
+		var late: KiteInput = _seen.pop_front() if _seen.size() > LATE else KiteInput.new()
+		var asked := KiteInput.new()
+		if _tick % 15 == 0 and _frozen == 0:
+			_now = late
+			_now.steer = _now.steer * 0.7 * _chance.randf_range(0.65, 1.35) + Vector2(_chance.randf_range(-0.12, 0.12), _chance.randf_range(-0.3, 0.3))
+			if _chance.randf() < 0.02:
+				_frozen = 60
+		asked.steer = _now.steer.limit_length(1.0)
+		asked.spread = _now.spread
+		asked.bell = late.bell
+		return asked

@@ -14,6 +14,9 @@ var scraps := marks
 var streaks := StreaksLook.new()
 var speed_lines := SpeedLines.new()
 var bells := BellGlow.new()
+## The line that can be thrown next, and those that hold a crate.
+var line := LineLook.new()
+var _full: Array[LineLook] = []
 var cloud_light := CloudLight.new()
 var seeds := SeedsLook.round_view()
 var leaves := LeavesLook.round_view()
@@ -26,6 +29,13 @@ var _hull: Dictionary = {}
 static func great_bell(place: Vector3) -> void:
 	if is_instance_valid(_it):
 		_it.cloud_light.ring(place)
+		_it.bells.toll(place)
+
+
+## A puff of steam at `place`, `strength` 0..1. Does nothing outside a flight.
+static func steam_puff(place: Vector3, strength := 1.0) -> void:
+	if is_instance_valid(_it):
+		_it.marks.steam(place, strength)
 
 
 func _enter_tree() -> void:
@@ -39,7 +49,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves]:
+	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line]:
 		add_child(part)
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
@@ -51,13 +61,15 @@ func _ready() -> void:
 	_hear(events, &"bell_answered", func(_kite: Node3D, at: Vector3, false_bell: bool) -> void: bells.ring(at, false_bell))
 	_hear(events, &"hull_changed", _on_hull_changed)
 	# Each warning has exactly one end, also when he breaks off, falls or is removed. No seconds are counted here.
-	_hear(events, &"attack_warned", func(kite: Node3D, _target: Node3D) -> void: _warn(kite, true))
+	_hear(events, &"attack_warned", func(kite: Node3D, target: Node3D) -> void: _warn(kite, target == _player()))
 	_hear(events, &"attack_ended", func(kite: Node3D) -> void: _warn(kite, false))
 	_hear(events, &"kite_opened", func(kite: Node3D, _most: float) -> void: marks.open(kite))
 	_hear(events, &"kite_closed", func(kite: Node3D) -> void: marks.close(kite))
 	_hear(events, &"kite_fell", func(kite: Node3D, _reason: String) -> void: marks.fall(kite, _sea(), _cloth(kite)))
 	_hear(events, &"landed", func(kite: Node3D, speed: float) -> void: marks.dust(kite, clampf(inverse_lerp(6.0, 24.0, speed), 0.0, 1.0)))
 	_hear(events, &"took_off", func(kite: Node3D) -> void: marks.dust(kite, 0.25))
+	_hear(events, &"line_thrown", func(kite: Node3D) -> void: _free_line().throw(kite))
+	_hear(events, &"line_caught", func(kite: Node3D, _what: String) -> void: _free_line().caught(kite))
 	_hear(events, &"kite_removed", _on_kite_removed)
 	_hear(events, &"flight_started", func(_flight: String, _seed: int) -> void: clear())
 	# The settings can only change while the game is not flying.
@@ -83,6 +95,9 @@ func _read_settings() -> void:
 	LeavesLook.be_calm(calm)
 	speed_lines.be_calm(calm)
 	marks.be_calm(calm)
+	line.be_calm(calm)
+	for held in _full:
+		held.be_calm(calm)
 
 
 func clear() -> void:
@@ -90,6 +105,10 @@ func clear() -> void:
 	marks.clear()
 	streaks.clear()
 	bells.clear()
+	line.clear()
+	for held in _full:
+		held.queue_free()
+	_full.clear()
 	cloud_light.clear()
 	_hull.clear()
 
@@ -106,6 +125,9 @@ func _process(delta: float) -> void:
 	seeds.follow(maxf(air.lift - 0.5, 0.0), delta)
 	leaves.follow(maxf(-air.lift - 0.5, 0.0), delta)
 	_shine(delta)
+	line.follow(delta)
+	for held in _full:
+		held.follow(delta)
 	var player := _player()
 	speed_lines.follow(at, player.get(&"velocity") if player != null else Vector3.ZERO, delta)
 
@@ -165,7 +187,8 @@ func _on_hull_changed(kite: Node3D, hull: float) -> void:
 		look.call(&"set_hurt", 1.0 - hull / float(_hull[kite]))
 
 
-## Red means danger to you. A friend never carries it, neither as a pennant nor on his bolts.
+## Red means danger to you. A friend never carries it. A rival raises the pennant only when he attacks you; his bolts
+## are always red, because you must keep away from them whoever they are meant for.
 func _friend(kite: Node3D) -> bool:
 	return is_instance_valid(kite) and kite.has_method(&"is_friend") and kite.call(&"is_friend")
 
@@ -175,6 +198,15 @@ func _warn(kite: Node3D, up: bool) -> void:
 	var look := _look(kite)
 	if look != null and look.has_method(&"set_pennant"):
 		look.call(&"set_pennant", up)
+
+
+func _free_line() -> LineLook:
+	if line.holds():
+		_full.append(line)
+		line = LineLook.new()
+		line.be_calm(Options.on("reduce_motion"))
+		add_child(line)
+	return line
 
 
 func _on_kite_removed(kite: Node3D) -> void:
@@ -187,6 +219,21 @@ var _lamps: Dictionary = {}
 var _lamp_sample := LampLook.new()
 
 
+## Where a mirror hangs on a kite, until Vesna's model has one of its own.
+const MIRROR := Vector3(0.8, -0.35, 0.1)
+
+
+## Only who is on the side the mirror faces can see its light.
+func _on_mirror(kite: Node3D) -> void:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera == null or not is_instance_valid(kite) or not kite.is_inside_tree():
+		return
+	var at := kite.global_transform * MIRROR
+	var patrol := kite.get(&"pilot") as Patrol
+	if patrol != null and (camera.global_position - at).dot(patrol.lamp_way) > 0.0:
+		marks.glint(at, kite.get(&"velocity"))
+
+
 func _shine(delta: float) -> void:
 	var world := _world()
 	var kites: Array = world.call(&"kites") if world != null else []
@@ -196,7 +243,12 @@ func _shine(delta: float) -> void:
 			_lamps.erase(kite)
 	for kite: Node3D in kites:
 		var patrol := kite.get(&"pilot") as Patrol
-		if patrol == null or not patrol.lamp:
+		if patrol == null:
+			continue
+		if not patrol.lamp:
+			var told := _on_mirror.bind(kite)
+			if not patrol.mirror_glints.is_connected(told):
+				patrol.mirror_glints.connect(told)
 			continue
 		if not _lamps.has(kite):
 			_lamps[kite] = LampLook.new()

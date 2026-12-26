@@ -1,6 +1,6 @@
 extends SceneTree
 ## Makes sky/baked/: node kitewake/sky/make/bake.mjs starts it in a copy of the project.
-## Every island of flights/map.json whose place, size or style has changed, the same islands in another state
+## Every island of flights/map.json, and of a flight's own "new_islands", whose place, size or style has changed, the same islands in another state
 ## where a flight's "changes" ask for one, and four cloud shapes.
 ## Arguments after "--": out=<folder>, only=<name>,<name> to force some, all to force every one.
 
@@ -15,6 +15,9 @@ func _init() -> void:
 			only = argument.trim_prefix("only=").split(",")
 		all = all or argument == "all"
 	var islands: Dictionary = IslandMaker.read(IslandMaker.MAP).get("islands", {})
+	for file: String in DirAccess.get_files_at("res://flights"): # islands that one flight brings along
+		if file.ends_with(".json") and file != "map.json":
+			islands.merge(IslandMaker.read("res://flights/" + file).get("new_islands", {}))
 	var wanted := [] # [name, place], one for each file
 	for id: String in islands:
 		wanted.append([id, islands[id]])
@@ -39,7 +42,7 @@ func _init() -> void:
 		if not only.is_empty() and id not in only:
 			continue
 		var start := Time.get_ticks_msec()
-		var made := IslandMaker.new().make(id, place)
+		var made := IslandMaker.new().make(id, place, false, before)
 		var saved := ResourceSaver.save(made, out.path_join(path.get_file()), ResourceSaver.FLAG_COMPRESS)
 		var built := 0
 		for called: String in made.pieces:

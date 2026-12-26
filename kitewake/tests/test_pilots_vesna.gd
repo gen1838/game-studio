@@ -24,25 +24,52 @@ func test_her_numbers(t: Check) -> void:
 	t.ok(not vesna.introduces_himself, "her first volley is meant")
 
 
-## Flight 4: she guards the kilns, and every simulated player who slips can win.
+## Flight 4, KITEWAKE_DUELS fights for each line. After her first attack the flight takes her habit away, and she
+## follows you: "fights". The two "guards" lines keep the habit for
+## the whole fight, which the flight does not: there somebody who flies straight away never meets her again. His
+## line has no limit, it only shows that.
 func test_flight_4(t: Check) -> void:
-	for who: String in ["clumsy", "beginner", "expert"]:
-		var won := 0
-		var times: Array[float] = []
-		var trouble: Array[String] = []
-		for i in 6:
-			var pilot := Vesna.new()
-			pilot.setup({"habit": "guards", "place": [40, 230, -200]})
-			var duel := Duel.new(who, Duel.CLIMB, true, i + 1, pilot)
-			duel.fight()
-			won += int(duel.won())
-			times.append(duel.time)
-			trouble.append_array(duel.trouble)
-			duel.done()
-		times.sort()
-		print("VESNA %s climbs and slips: %d of 6 won, times %s" % [who, won, times.map(func(x: float) -> int: return roundi(x))])
-		t.ok(won >= (3 if who == "clumsy" else 6), "%s wins %d of 6" % [who, won])
-		t.equal(trouble, [] as Array[String], "no bolt out of turn")
+	var fights := maxi(int(OS.get_environment("KITEWAKE_DUELS")), 6)
+	for case: String in ["fights", "guards, he comes back", "guards, he flies straight on"]:
+		for who: String in ["clumsy", "beginner", "expert"]:
+			var won := 0
+			var times: Array[int] = []
+			var losses: Array[String] = []
+			var trouble: Array[String] = []
+			for i in fights:
+				var pilot := Vesna.new()
+				pilot.setup({} if case == "fights" else {"habit": "guards", "place": [40, 230, -200]})
+				var duel := Duel.new(who, Duel.CLIMB, true, i + 1, pilot)
+				if case == "guards, he comes back":
+					var person := Returns.new()
+					for field: String in ["skill", "plan", "slips", "dives", "chance", "rival"]:
+						person.set(field, duel.person.get(field))
+					duel.person = person
+					duel.you.pilot = person
+				duel.fight()
+				won += int(duel.won())
+				times.append(roundi(duel.time))
+				if not duel.won():
+					losses.append("%s after %d s and %d attacks" % ["shot down" if duel.you.hull <= 0.0 else "time up", roundi(duel.time), duel.attacks.size()])
+				trouble.append_array(duel.trouble)
+				duel.done()
+			times.sort()
+			print("VESNA 4, %s, %s: %d of %d won, median %d s, longest %d s, lost %s" % [case, who, won, fights, times[fights / 2], times[-1], losses])
+			if case != "guards, he flies straight on":
+				t.ok(won >= fights * (0.5 if who == "clumsy" else 1.0), "%s, %s wins %d of %d" % [case, who, won, fights])
+			t.equal(trouble, [] as Array[String], "no bolt out of turn")
+
+
+## Comes back when she has gone home. The usual simulated player flies straight on for ever, which nobody does who has
+## laps to fly round her kilns.
+class Returns:
+	extends Duel.Person
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var asked := super(kite, delta)
+		if rival.state == Rival.WAIT and kite.position.distance_to(rival.place) > 150.0:
+			return Steering.ask(kite, Steering.toward(kite, rival.place))
+		return asked
 
 
 ## A friend: the player's bolts pass her, she fights the others and never him. The same kite as an enemy later.

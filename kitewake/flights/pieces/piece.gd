@@ -12,6 +12,7 @@ const ALL := {
 	"goto": {"script": "res://flights/pieces/goto.gd", "needs": ["place"]},
 	"round": {"script": "res://flights/pieces/round.gd", "needs": ["place"]},
 	"race": {"script": "res://flights/pieces/race.gd", "needs": ["against", "place"]},
+	"learn": {"script": "res://flights/pieces/learn.gd", "needs": ["move", "place", "goal", "hint"]},
 	"climb": {"script": "res://flights/pieces/climb.gd", "needs": ["to"]},
 	"land": {"script": "res://flights/pieces/land.gd", "needs": ["on"]},
 	"carry": {"script": "res://flights/pieces/carry.gd", "needs": ["place"]},
@@ -54,6 +55,15 @@ func tick(_delta: float) -> StringName:
 ## Where the player should be heading, for scripted pilots and whoever wants to show it.
 func target() -> Vector3:
 	return facts.map.place(step["place"])
+
+
+## Whether flying away from `target` means that the player has lost his way.
+## Other pieces lead only with "leads": metres from the place inside which nothing points any more, and only
+## until somebody attacks.
+func leads() -> bool:
+	if step.has("leads"):
+		return facts.bout.in_step == 0 and away() > float(step["leads"])
+	return step["piece"] in ["goto", "round", "race", "climb", "land", "carry", "post", "hook", "learn"] and (step["piece"] != "climb" or step.has("place"))
 
 
 func player() -> Node3D:

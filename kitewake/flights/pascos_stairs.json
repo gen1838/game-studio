@@ -17,14 +17,14 @@
   ],
 
   "steps": [
-    {"id": "first", "piece": "climb", "to": 172, "place": "first_air", "goal": "a1_f2_goal", "hint": "a1_f2_hint"},
-    {"id": "washing", "piece": "climb", "to": 234, "place": "washing_air",
+    {"id": "first", "piece": "climb", "to": 172, "place": "first_air", "circle": 270, "goal": "a1_f2_goal", "hint": "a1_f2_hint"},
+    {"id": "washing", "piece": "climb", "to": 234, "place": "washing_air", "circle": 270,
       "checkpoint": {"position": [0, 176, -270], "yaw": -69, "speed": 34}},
-    {"id": "dark", "piece": "climb", "to": 283, "place": "dark_air",
+    {"id": "dark", "piece": "climb", "to": 283, "place": "dark_air", "circle": 270,
       "checkpoint": {"position": [-230, 236, -290], "yaw": -138, "speed": 34}},
     {"id": "hives", "piece": "goto", "place": "top_hives", "within": 28,
       "checkpoint": {"position": [-380, 284, -60], "yaw": 105, "speed": 34}},
-    {"id": "down", "piece": "carry", "what": "full honey boxes", "place": "doorstep.harbour", "within": 170, "spoils": {"faster": 32, "patience": 6},
+    {"id": "down", "piece": "carry", "what": "full honey boxes", "place": "doorstep.harbour", "within": 170, "spoils": {"faster": 32, "patience": 6}, "stays_up": {"say": "a1_f2_hint_down", "after": 20, "again": 30},
       "goal": "a1_f2_goal_2", "hint": "a1_f2_hint_2", "button": "spread",
       "checkpoint": {"position": [-140, 296, 60], "yaw": 150, "speed": 26}},
     {"id": "home", "piece": "land", "on": "doorstep.harbour", "goal": "a1_f1_goal_2"}

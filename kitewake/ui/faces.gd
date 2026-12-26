@@ -2,7 +2,7 @@ class_name UiFaces
 extends RefCounted
 ## Portraits, names and box colours of the people, from faces/faces.json and story/names.json.
 ## People with a small part are in neither: they have a name and no portrait, and nothing may leave a hole
-## where a portrait would be. Ask `picture(who) != null` before making room for one.
+## where a portrait would be. Ask `has_picture(who)` before making room for one.
 
 const FILE := "res://faces/faces.json"
 ## The part of a portrait that holds the head, for small pictures, as shares of its width and height.
@@ -55,6 +55,11 @@ func who_flies(kite: Node3D) -> String:
 	return ""
 
 
+## Whether he has a portrait, without loading it.
+func has_picture(who: String) -> bool:
+	return has(who) and ResourceLoader.exists("res://faces/%s" % _people[who]["plain"])
+
+
 func colour_of(who: String) -> Color:
 	return Color(str(_people[who]["box"])) if has(who) else UiLook.PLATE
 
@@ -73,31 +78,63 @@ func shown(who: String) -> float:
 
 
 func draw_head(on: CanvasItem, who: String, frame: Rect2) -> void:
+	# Made before the flight, so the large picture is not loaded for it again.
+	var made: Texture2D = _heads.get(_key(who, _real(on, frame.size)))
+	if made != null:
+		on.draw_texture_rect(made, frame, false)
+		return
 	var drawn := picture(who)
 	if drawn == null:
 		return
-	var at: Array = _people[who].get("head", HEADS.get(who, HEAD))
-	var full := drawn.get_size()
-	var head := Rect2(at[0] * full.x, at[1] * full.y, at[2] * full.x, at[3] * full.y)
-	var part := head
-	var shape := frame.size.x / frame.size.y
-	if shape < 1.0:
-		part.size.x = head.size.y * shape
-		part.position.x += (head.size.x - part.size.x) * 0.5
-	else:
-		part.size.y = head.size.x / shape
-	var real := (frame.size * on.get_viewport().get_screen_transform().get_scale().x).round()
-	var small := _head(who, drawn, part, Vector2i(real))
+	var part := _head_part(who, drawn, frame.size)
+	var small := _head(who, drawn, part, _real(on, frame.size))
 	if small != null:
 		on.draw_texture_rect(small, frame, false)
 	else:
 		on.draw_texture_rect_region(drawn, frame, part)
 
 
+## Loads portraits and makes their heads at this size, before the flight: in flight it would stop the picture.
+## The large pictures are not kept for it; a flight needs the heads alone.
+func prepare(on: CanvasItem, whom: Array, frame: Vector2) -> void:
+	for who: String in whom:
+		if not has(who) or _heads.has(_key(who, _real(on, frame))):
+			continue
+		var before := _pictures.duplicate()
+		var drawn := picture(who)
+		if drawn != null:
+			_head(who, drawn, _head_part(who, drawn, frame), _real(on, frame))
+		_pictures = before
+
+
+static func _key(who: String, real: Vector2i) -> String:
+	return "%s %s" % [who, real]
+
+
+## A size in real pixels.
+func _real(on: CanvasItem, wanted: Vector2) -> Vector2i:
+	return Vector2i((wanted * on.get_viewport().get_screen_transform().get_scale().x).round())
+
+
+## The part of the portrait that fills a frame of this shape.
+func _head_part(who: String, drawn: Texture2D, frame: Vector2) -> Rect2:
+	var at: Array = _people[who].get("head", HEADS.get(who, HEAD))
+	var full := drawn.get_size()
+	var head := Rect2(at[0] * full.x, at[1] * full.y, at[2] * full.x, at[3] * full.y)
+	var part := head
+	var shape := frame.x / frame.y
+	if shape < 1.0:
+		part.size.x = head.size.y * shape
+		part.position.x += (head.size.x - part.size.x) * 0.5
+	else:
+		part.size.y = head.size.x / shape
+	return part
+
+
 ## A head made small once and well, on its box colour. Drawn small from the large picture, its fine lines
 ## would break up.
 func _head(who: String, drawn: Texture2D, part: Rect2, real: Vector2i) -> Texture2D:
-	var key := "%s %s" % [who, real]
+	var key := _key(who, real)
 	if not _heads.has(key):
 		var whole := drawn.get_image()
 		if whole == null or whole.is_empty() or real.x < 1 or real.y < 1:

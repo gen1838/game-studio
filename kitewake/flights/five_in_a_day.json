@@ -40,7 +40,7 @@
     {"id": "lap3", "piece": "goto", "place": "jory", "within": 60},
     {"id": "out4", "piece": "goto", "place": "kilns", "within": 50, "time_of_day": 18, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
     {"id": "lap4", "piece": "goto", "place": "jory", "within": 60},
-    {"id": "out5", "piece": "until", "when": {"attacks": 1}, "place": "kilns", "time_of_day": 19, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
+    {"id": "out5", "piece": "until", "when": {"attacks": 1}, "place": "kilns", "leads": 220, "time_of_day": 19, "checkpoint": {"position": [0, 190, -80], "yaw": 180, "speed": 34}},
     {"id": "vesna", "piece": "fight", "against": "vesna", "habit": "", "goal": "a1_f4_goal_2",
       "checkpoint": {"position": [40, 240, 740], "yaw": 180, "speed": 34, "kites": {"vesna": {"position": [40, 270, 1010], "yaw": 90, "pitch": 0, "speed": 34}}}},
     {"id": "lap5", "piece": "goto", "place": "jory", "within": 90, "goal": "a1_f4_goal"}

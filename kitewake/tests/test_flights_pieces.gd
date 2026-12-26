@@ -144,8 +144,8 @@ func test_checkpoints(t: Check) -> void:
 	await t.ticks(5)
 	var runner: Node = Game.world.runner
 	Game.world.player.set(&"pilot", Pilots.Idle.new())
-	Game.world.put(Game.world.player, {"position": [60, 175, -230]})
-	await t.ticks(2)
+	runner.call(&"skip_to", "washing")
+	await t.ticks(5)
 	t.equal(runner.get(&"step"), 1, "one step on")
 	var spoken := runner.get(&"facts").said.size() as int
 	t.ok(spoken > 0, "something was said")

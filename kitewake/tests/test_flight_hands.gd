@@ -238,7 +238,13 @@ func test_no_press_is_lost(t: Check) -> void:
 		_send(&"restart", 1.0)
 		_send(&"restart", 0.0)
 		await _frames(t, rate)
-		t.equal(told["start"], 1, how + ": a short restart is one restart")
+		t.equal(told["start"], 0, how + ": a short tap in flight does nothing")
+		_send(&"restart", 1.0)
+		await t.ticks(ceili(UiDisplay.HOLD_AGAIN * 2.0 * rate) + 2)
+		t.equal(told["start"], 1, how + ": held long enough it is one restart, also if it is held on")
+		_send(&"restart", 0.0)
+		await _frames(t, rate)
+		t.equal(told["start"], 1, how + ": and letting go is none")
 		for link: Array in links:
 			link[0].disconnect(link[1])
 		if rate == 5:
@@ -330,7 +336,7 @@ func test_real_mouse_and_gamepad_steer(t: Check) -> void:
 	t.near(kite.model.steer.x, 0.0, 0.02, "stick let go flies straight")
 
 
-func test_restart_is_at_once_and_clean(t: Check) -> void:
+func test_restart_is_clean(t: Check) -> void:
 	Game.start_flight("first_flight", 1)
 	var kite: Kite = Game.world.player
 	Game.world.put(kite, {"position": [40, 500, 40], "yaw": 130, "pitch": -30.0, "speed": 50.0})
@@ -338,10 +344,10 @@ func test_restart_is_at_once_and_clean(t: Check) -> void:
 	kite.lose_hull(60.0, "test")
 	await t.ticks(20)
 	_send_now(&"restart", 1.0)
-	await t.ticks(3)
+	await t.ticks(ceili(UiDisplay.HOLD_AGAIN * Engine.physics_ticks_per_second) + 3)
 	_send_now(&"restart", 0.0)
 	var fresh: Kite = Game.world.player
-	t.ok(fresh != kite and fresh.hull == Rules.num("player_kite.hull"), "a new kite 3 ticks after the button")
+	t.ok(fresh != kite and fresh.hull == Rules.num("player_kite.hull"), "a new kite once the button has been held")
 	await t.ticks(60)
 	t.near(fresh.model.yaw, 0.0, 0.001, "nothing of the old steering is left")
 	t.near(fresh.position.y, Game.world.sea_level + Rules.num("sky.start_height"), 0.1, "flying level from the start")
