@@ -191,10 +191,11 @@ function build(plan) {
   const hook = [-0.5, sail(0.5, 0.35)[1] - 0.29, 0.35], bell = part('bell', hook);
   const turned = (p, at, shape, color, n = 10) => { const rings = shape.map(([h, r]) => row(n, (t) => add(at, [Math.cos(t * 2 * Math.PI) * r, h, -Math.sin(t * 2 * Math.PI) * r]))); quads(p, rings, color); };
   bar(bell, [add(hook, [0, 0.28, 0]), hook], 0.009, d.rope, 4);
+  const BELL = 0.72; // as large as drawn
   // Crown, waist and a wide lip in a darker brass, dark inside, with a clapper that shows below.
-  turned(bell, hook, [[0.015, 0], [0.005, 0.03], [-0.018, 0.058], [-0.06, 0.068], [-0.12, 0.077], [-0.127, 0.079], [-0.165, 0.105], [-0.178, 0.105], [-0.17, 0.085], [-0.1, 0]],
+  turned(bell, hook, [[0.015, 0], [0.005, 0.03], [-0.018, 0.058], [-0.06, 0.068], [-0.12, 0.077], [-0.127, 0.079], [-0.165, 0.105], [-0.178, 0.105], [-0.17, 0.085], [-0.1, 0]].map(([h, r]) => [h * BELL, r * BELL]),
     [d.brass, d.brass, d.brass, d.brass, d.brass, d.lip, d.lip, d.lip, d.lip, d.lip], 12);
-  bar(bell, [add(hook, [0, -0.12, 0]), add(hook, [0, -0.18, 0]), add(hook, [0, -0.215, 0])], (t) => [0.008, 0.03, 0.02][Math.round(t * 2)], d.lip, 6);
+  bar(bell, [-0.12, -0.18, -0.215].map((h) => add(hook, [0, h * BELL, 0])), (t) => [0.008, 0.03, 0.02][Math.round(t * 2)], d.lip, 6);
   const bow = part('crossbow'), at = (x, yy, zz) => [x + d.bar.bow, y + 0.075 + yy, z + zz];
   // The stock, and a butt that drops behind the bar like a rifle's. It lies beside her head, not in front of it.
   bar(bow, [at(0, 0, -0.56), at(0, 0, -0.3), at(0, 0, 0.0), at(0, -0.045, 0.1), at(0, -0.09, 0.2)], (t) => [0.028, 0.034, 0.036, 0.034, 0.05][Math.round(t * 4)], d.stock, 6, still);

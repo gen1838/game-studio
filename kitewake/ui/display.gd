@@ -16,8 +16,8 @@ const INSET := 46.0
 const TOP := 12.0
 ## Words stay this far from the line through the middle of the screen.
 const MIDDLE := 180.0
-## The card of the warm-up a little farther, because in a circle a wing tip hangs down beside it.
-const STEP_FROM := 212.0
+## The card of the warm-up a little farther, because in a circle, and with open wings, a wing tip hangs down beside it.
+const STEP_FROM := 224.0
 ## The goal is narrower than speech, because the wing tip comes near it, and more so on a less wide screen.
 const GOAL_LEAST := 300.0
 const GOAL_MOST := 370.0
@@ -515,12 +515,15 @@ static func kite_size() -> float:
 
 
 ## The player's own kite on the screen, as a few boxes: the wings in pieces, so that a banked wing leaves room
-## beside it, and Tam from the bar to her feet.
+## beside it, and Tam from the bar to her feet, as wide as her arms and her open legs.
 func _own_kite(camera: Camera3D, kite: Node3D) -> Array[Rect2]:
 	var pose := kite.get_global_transform_interpolated()
 	var found: Array[Rect2] = []
 	var wing := kite_size()
-	var pieces: Array[Array] = [[Vector3(0, 1.5 * wing, 0), Vector3(0, -1.2, 1.2)]]
+	# With open wings her legs hang lower.
+	var model: Variant = kite.get(&"model")
+	var hang: float = 0.58 * model.spread if model is FlightModel else 0.0
+	var pieces: Array[Array] = [[Vector3(-0.5, 1.5 * wing, 0), Vector3(0.5, -0.65 - hang, 1.6)]]
 	for side: float in [-1.0, 1.0]:
 		for i: int in 4:
 			pieces.append([Vector3(side * 0.9 * i, 1.5, 0) * wing, Vector3(side * 0.9 * (i + 1), 0.3, 0) * wing])

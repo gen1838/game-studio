@@ -4,11 +4,14 @@
 //   CUSTOM0 kind 0: bone, second bone, share of the second, share of the legs' swing
 //           kind 1: span -1..1, depth 0..1 from front to back, bay, looseness (0 wood, 1 cloth, below 0 a rope)
 //           kind 2: first link, place along the chain, across, up
-//   CUSTOM1 kind 1: the wing's own up direction, depth in metres
+//   CUSTOM1 kind 0: share of the knee's turn, share of the ankle's
+//           kind 1: the wing's own up direction, depth in metres
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable, hint_default_white;
 uniform vec4 bones[12];                 // frame, body, head, bell: 3 rows each
 uniform vec4 chain[48];                 // xyz place, w twist
 uniform vec4 legs = vec4(0.0);          // sideways, down, apart, kick (metres at the feet)
+uniform vec4 joints[2];                 // left and right leg: knee y and z, ankle y and z
+uniform vec4 turns = vec4(0.0);        // left knee, left ankle, right knee, right ankle, radians: standing on a deck
 uniform float half_span = 4.0;
 uniform float size = 1.0;              // KiteMesh.SIZE: metres below were chosen for 1
 uniform vec4 give = vec4(1.0);          // flex, fold, warp, billow
@@ -37,6 +40,12 @@ vec3 bone_turn(int b, vec3 n) {
 	return vec3(dot(bones[b * 3].xyz, n), dot(bones[b * 3 + 1].xyz, n), dot(bones[b * 3 + 2].xyz, n));
 }
 
+void turn_at(inout vec3 at, inout vec3 normal, vec2 joint, float angle) {
+	mat2 r = mat2(vec2(cos(angle), sin(angle)), vec2(-sin(angle), cos(angle)));
+	at.yz = joint + r * (at.yz - joint);
+	normal.yz = r * normal.yz;
+}
+
 // Moves one corner. `normal` is turned with it, or a direction along the surface when `is_line`.
 // Returns what torn() needs: 1 for cloth, and the place on the cloth in metres.
 vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool is_line) {
@@ -47,6 +56,12 @@ vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool i
 		int b = int(own.y + 0.5);
 		float leg = own.w;
 		float side = tie.y;
+		if (top.x > 0.0) {
+			int foot = side < 0.0 ? 0 : 1;
+			vec2 turn = foot == 0 ? turns.xy : turns.zw;
+			turn_at(at, normal, joints[foot].zw, turn.y * top.y);
+			turn_at(at, normal, joints[foot].xy, turn.x * top.x);
+		}
 		at += abs(leg) * abs(leg) * vec3(legs.x + legs.z * side, -legs.y + side * legs.w, 0.0);
 		at = mix(bone_point(a, at), bone_point(b, at), own.z);
 		normal = normalize(mix(bone_turn(a, normal), bone_turn(b, normal), own.z));
@@ -79,7 +94,8 @@ vec3 bend(inout vec3 at, inout vec3 normal, vec2 tie, vec4 own, vec4 top, bool i
 		at.z += give.y * half_span * (air.z * 0.42 * a * a - air.w * 0.07 * a);
 		at.y += give.y * air.z * half_span * 0.05 * a * a;
 		at.x *= 1.0 - give.y * (air.z * 0.17 * a);
-		at.y += size * give.z * (c - 0.35) * (air.y * s * 0.55 - air.w * c * 0.4);
+		// Not in the middle: keel, tail and streamers sit there, each with a depth of its own.
+		at.y += size * give.z * (c - 0.35) * (air.y * s * 0.55 - air.w * c * 0.4) * smoothstep(0.14, 0.4, a);
 	} else {
 		int first = int(own.x + 0.5);
 		float t = max(own.y, 0.0);

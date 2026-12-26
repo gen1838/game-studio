@@ -73,6 +73,9 @@ var _spread := 0.0
 var _last_bank := 0.0
 
 var _bones := PackedVector4Array()
+## Down on a deck, set by show_flight. Whoever lies in flight then stands up.
+var on_deck := false
+var _stands := 0.0
 var _links := PackedVector4Array()
 var _at := PackedVector3Array()
 var _before := PackedVector3Array()
@@ -159,6 +162,7 @@ func _show(from: KiteMesh, begin: float, end: float) -> void:
 		paint.set_shader_parameter(&"grain", _grain_picture())
 		paint.set_shader_parameter(&"half_span", from.half_span)
 		paint.set_shader_parameter(&"size", KiteMesh.SIZE)
+		paint.set_shader_parameter(&"joints", from.joints)
 		shown.set_surface_override_material(i, paint)
 		_paints.append(paint)
 	add_child(shown)
@@ -182,6 +186,7 @@ func _ink(mesh: ArrayMesh, shader: Shader, until: float, from: KiteMesh, begin: 
 	paint.set_shader_parameter(&"grain", _grain_picture())
 	paint.set_shader_parameter(&"half_span", from.half_span)
 	paint.set_shader_parameter(&"size", KiteMesh.SIZE)
+	paint.set_shader_parameter(&"joints", from.joints)
 	var shown := MeshInstance3D.new()
 	shown.mesh = mesh
 	shown.material_override = paint
@@ -221,11 +226,12 @@ func pose(speed: float, bank: float, load: float, stalled: bool, spread: float, 
 	_stall = lerpf(_stall, 1.0 if stalled else slow * 0.35, 1.0 - exp(-delta * (14.0 if stalled else 6.0)))
 	_fold = lerpf(_fold, smoothstep(38.0, 58.0, speed), 1.0 - exp(-delta * 4.0))
 	_spread = lerpf(_spread, spread, 1.0 - exp(-delta * 9.0))
+	_stands = lerpf(_stands, 1.0 if on_deck and kite.lies > 0.0 else 0.0, 1.0 - exp(-delta * 7.0))
 	var turning := clampf(bank / 1.08, -1.0, 1.0)
 	_load.follow(clampf(load, -0.5, 3.0), delta)
 	_bank.follow(turning, delta)
 	_swing.follow(turning, delta)
-	_lean.follow(_fold * 0.3 - _spread * 0.45 - _stall * 0.2, delta)
+	_lean.follow(_fold * 0.3 - _spread * 0.45 * (1.0 - _stands) - _stall * 0.2, delta)
 	if delta > 0.0:
 		_bell.speed -= clampf((bank - _last_bank) / delta, -6.0, 6.0) * delta * 9.0
 	_bell.speed += sin(_clock * 37.0) * _stall * 0.5
@@ -241,10 +247,13 @@ func pose(speed: float, bank: float, load: float, stalled: bool, spread: float, 
 		_pennant_paint.set_shader_parameter(&"raised", _raised)
 		_pennant_paint.set_shader_parameter(&"clock", _clock)
 	var kick := _stall * sin(_clock * 13.0) * 0.28 + 0.05 * sin(_clock * 2.3)
+	# Legs that lie already come down with the body and would only get longer.
+	var drop := 0.2 if kite.lies > 0.0 else 0.45
 	for paint in _paints:
 		paint.set_shader_parameter(&"air", Vector4(_load.value + 0.05 * sin(_clock * 3.1), _bank.value, _fold, _spread))
 		paint.set_shader_parameter(&"state", Vector4(_stall, _ripple_clock, 0.012 + 0.03 * _fold + 0.05 * _hurt, _hurt))
-		paint.set_shader_parameter(&"legs", Vector4((_bank.value - _swing.value) * 0.9 + 0.05 * sin(_clock * 1.7), _spread * 0.45 + _stall * 0.2 - _fold * 0.1, _spread * 0.18 + _stall * 0.22 - _fold * 0.04, kick))
+		paint.set_shader_parameter(&"legs", Vector4((_bank.value - _swing.value) * 0.9 + 0.05 * sin(_clock * 1.7), _spread * drop * (1.0 - _stands) + _stall * 0.2 - _fold * 0.1, (_spread * 0.18 + _stall * 0.22 - _fold * 0.04) * (1.0 - _stands * 0.7), kick * (1.0 - _stands)))
+		paint.set_shader_parameter(&"turns", kite.turns * _stands)
 		paint.set_shader_parameter(&"bones", _bones)
 		paint.set_shader_parameter(&"chain", _links)
 
@@ -260,6 +269,7 @@ func show_flight(model: Object, delta: float) -> void:
 	# The flight model does not lean in a slip, but a jump sideways has to be seen.
 	var slip: Vector2 = model.get(&"slip_asked") if float(model.get(&"slip_left")) > 0.0 else Vector2.ZERO
 	rotation.z = -_roll.follow(slip.x * 0.9, delta)
+	on_deck = landed
 	pose(maxf(speed, 21.0) if landed else speed, bank, 0.1 if stalled else load, stalled, 1.0 if landed else float(model.get(&"spread")), delta)
 
 
@@ -289,15 +299,17 @@ func _near_camera() -> bool:
 
 ## The pilot leans into the turn, lies flat in a dive, sits up to brake, breathes, and looks where the kite goes.
 func _move_pilot() -> void:
-	var body := Basis.from_euler(Vector3(-_lean.value + 0.02 * sin(_clock * 1.9), -_swing.value * 0.22, -_swing.value * 0.16))
-	var shift := Vector3(_swing.value * 0.3, 0.02 * sin(_clock * 1.9) - _spread * 0.1, _spread * 0.12)
+	# On a deck a pilot who lies in flight gets her feet down.
+	var rise := _stands * kite.lies
+	var body := Basis.from_euler(Vector3(rise - _lean.value + 0.02 * sin(_clock * 1.9), -_swing.value * 0.22, -_swing.value * 0.16))
+	var shift := Vector3(_swing.value * 0.3, (0.02 * sin(_clock * 1.9) - _spread * 0.1) * (1.0 - _stands) + _stands * kite.stands, _spread * 0.12 * (1.0 - _stands))
 	var body_bone := Transform3D(body, kite.pilot_at + shift - body * kite.pilot_at)
 	# Every 11 seconds, in calm air, a glance over the shoulder.
 	var glance := 0.0
 	var when := fmod(_clock + 4.0, 11.0)
 	if when < 1.5:
 		glance = sin(when / 1.5 * PI) * (1.0 - absf(_bank.value)) * (1.0 - _stall) * (1.0 - _fold)
-	var look := Basis.from_euler(Vector3(_lean.value * 0.8 + _load.value * 0.05 - 0.05 + 0.02 * sin(_clock * 1.3), -_bank.value * 0.75 + glance * 1.25 + _stall * 0.3 * sin(_clock * 9.0), _swing.value * 0.2))
+	var look := Basis.from_euler(Vector3(-rise + _lean.value * 0.8 + _load.value * 0.05 - 0.05 + 0.02 * sin(_clock * 1.3), -_bank.value * 0.75 + glance * 1.25 + _stall * 0.3 * sin(_clock * 9.0), _swing.value * 0.2))
 	var neck := body_bone * kite.head_at
 	var turned := body * look
 	var head_bone := Transform3D(turned, neck - turned * kite.head_at)

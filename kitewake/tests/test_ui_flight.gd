@@ -312,10 +312,12 @@ class Hold:
 	extends RefCounted
 	var pitch := 0.0
 	var turn := 0.0
+	var spread := 0.0
 
 	func think(kite: Node3D, _delta: float) -> KiteInput:
 		var input := KiteInput.new()
 		input.steer = Vector2(turn, clampf((deg_to_rad(pitch) - kite.global_rotation.x) * 4.0, -1.0, 1.0))
+		input.spread = spread
 		return input
 
 
@@ -330,12 +332,13 @@ func test_words_keep_off_the_kite(check: Check) -> void:
 		for text_size: float in [1.0, 1.5]:
 			Options.put("text_size", text_size)
 			Options.apply(t.tree)
-			for way: Array in [["level", 0, 0], ["climbing", 60, 0], ["left", 0, -1], ["right", 0, 1], ["diving", -45, 0], ["steep", -65, 0]]:
+			for way: Array in [["level", 0, 0], ["climbing", 60, 0], ["left", 0, -1], ["right", 0, 1], ["diving", -45, 0], ["steep", -65, 0], ["open", 0, 0, 1], ["open, diving", -45, 0, 1]]:
 				await fly_high()
 				var me := Game.world.player
 				var hold := Hold.new()
 				hold.pitch = way[1]
 				hold.turn = way[2]
+				hold.spread = 1.0 if way.size() > 3 else 0.0
 				me.set(&"pilot", hold)
 				Game.world.put(me, {"position": [0, 900, 0], "pitch": way[1], "speed": 45})
 				Events.goal_changed.emit("[slip] Red pennant, whistle, then slip aside, and wait for the end.")
@@ -350,7 +353,7 @@ func test_words_keep_off_the_kite(check: Check) -> void:
 				# Wing tips, mast, Tam from hands to feet, and the aim.
 				var points := func() -> Array[Vector3]:
 					var found: Array[Vector3] = [UiDisplay.aim_point(me)]
-					for at: Vector3 in [Vector3(-3.55, 0.4, 0) * wing, Vector3(3.55, 0.4, 0) * wing, Vector3(0, 1.5, 0) * wing, Vector3(0, 0, -1.3) * wing, Vector3(-0.5, -0.6, 0), Vector3(0.5, -0.6, 0), Vector3(0, -1.2, 1.2), Vector3(0, -1.7, 1.2)]:
+					for at: Vector3 in [Vector3(-3.55, 0.4, 0) * wing, Vector3(3.55, 0.4, 0) * wing, Vector3(0, 1.5, 0) * wing, Vector3(0, 0, -1.3) * wing, Vector3(-0.5, -0.6, 0), Vector3(0.5, -0.6, 0), Vector3(0, -0.5, 0.8), Vector3(-0.35, -0.6 - 0.58 * hold.spread, 1.55), Vector3(0.35, -0.6 - 0.58 * hold.spread, 1.55)]:
 						found.append(me.global_transform * at)
 					return found
 				for part: String in ["lesson", "talk"]:
@@ -386,12 +389,13 @@ func test_the_word_over_an_open_rival(check: Check) -> void:
 		for text_size: float in [1.0, 1.5]:
 			Options.put("text_size", text_size)
 			Options.apply(t.tree)
-			for way: Array in [["level", 0, 0], ["climbing", 60, 0], ["left", 0, -1], ["right", 0, 1], ["diving", -45, 0]]:
+			for way: Array in [["level", 0, 0], ["climbing", 60, 0], ["left", 0, -1], ["right", 0, 1], ["diving", -45, 0], ["open", 0, 0, 1], ["open, diving", -45, 0, 1]]:
 				await fly_high()
 				var me := Game.world.player
 				var hold := Hold.new()
 				hold.pitch = way[1]
 				hold.turn = way[2]
+				hold.spread = 1.0 if way.size() > 3 else 0.0
 				me.set(&"pilot", hold)
 				Game.world.put(me, {"position": [0, 900, 0], "pitch": way[1], "speed": 45})
 				var rival := Game.world.add_kite(&"rival", null, {})
@@ -412,7 +416,7 @@ func test_the_word_over_an_open_rival(check: Check) -> void:
 					var own: Array[Vector2] = [camera.unproject_position(UiDisplay.aim_point(me))]
 					for i: int in 9:
 						own.append(camera.unproject_position(pose * (Vector3(lerpf(-3.55, 3.55, i / 8.0), 0.4, 0) * wing)))
-					for body: Vector3 in [Vector3(0, 1.5, 0) * wing, Vector3(0, 0, 0), Vector3(0, -0.6, 0), Vector3(0, -1.2, 1.2)]:
+					for body: Vector3 in [Vector3(0, 1.5, 0) * wing, Vector3(0, 0, 0), Vector3(-0.5, -0.6, 0), Vector3(0.5, -0.6, 0), Vector3(0, -0.5, 0.8), Vector3(-0.35, -0.6 - 0.58 * hold.spread, 1.55), Vector3(0.35, -0.6 - 0.58 * hold.spread, 1.55)]:
 						own.append(camera.unproject_position(pose * body))
 					await t.tree.process_frame
 					var word := Rect2()

@@ -8,6 +8,11 @@ enum Bone { FRAME, BODY, HEAD, BELL }
 ## Size of every kite against its file; people keep their own. 1.0 is the old size, with Tam's wings 6.8 m wide.
 const SIZE := 2.0 / 3.0
 const MAX_LINKS := 47
+## Legs of pilots who lie in flight, so that they can stand on a deck. By file, in its own metres: for the leg at -x and
+## the one at +x, as the file is turned in flight, [knee y, knee z, ankle y, ankle z, turn of the knee, of the ankle].
+const LEGS := {"tam_pilot": [[-0.12, -0.35, 0.07, -0.68, 0.77, 0.88], [-0.11, -0.36, 0.02, -0.71, 0.59, 0.89]]}
+## A deck is this far below a kite's middle: RADIUS in flight/kite.gd.
+const DECK := 1.5
 ## Parts that belong to the pilot and not to the kite.
 const PERSON: Array[String] = ["pilot", "head", "scarf"]
 ## Metres from link to link of a scarf, and of a tail, which is narrower and bends more sharply.
@@ -36,12 +41,21 @@ var bell_at := Vector3.ZERO
 var mast_at := Vector3(0, 0.5, 0)
 var tips: Array[Vector3] = []
 var has_head := false
+## How far the pilot's back is from upright, hips to neck, radians. 0 for one who hangs or stands.
+var lies := 0.0
+## How far the body moves up or down until the soles stand on a deck.
+var stands := 0.0
+## For the shader, see kite_bend.gdshaderinc.
+var joints := PackedVector4Array([Vector4.ZERO, Vector4.ZERO])
+var turns := Vector4.ZERO
 ## The pilot's own file has `far_` parts.
 var has_far := false
 ## What is wrong with the file, in words for whoever modelled it.
 var problems: PackedStringArray = []
 
 var _links := 0
+var _legs: Array = []
+var _sole := INF
 var _turn := Transform3D.IDENTITY
 ## Set while a kite's own file is read: brings a pilot in that file, unscaled, to the scaled bar.
 var _aboard: Variant = null
@@ -58,15 +72,16 @@ static func of(path: String, pilot_path := "", far := false) -> KiteMesh:
 	if not _made.has(key):
 		var root := (load(path) as PackedScene).instantiate() as Node3D
 		var pilot: Node3D = (load(pilot_path) as PackedScene).instantiate() if pilot_path != "" else null
-		_made[key] = KiteMesh.new(root, pilot, far)
+		_made[key] = KiteMesh.new(root, pilot, far, pilot_path.get_file().get_basename())
 		root.free()
 		if pilot != null:
 			pilot.free()
 	return _made[key]
 
 
-func _init(root: Node3D, pilot: Node3D = null, far := false) -> void:
+func _init(root: Node3D, pilot: Node3D = null, far := false, pilot_name := "") -> void:
 	_root = root
+	_legs = LEGS.get(pilot_name, [])
 	var parts := _parts_of(root)
 	_turn = Transform3D(Basis.from_scale(Vector3.ONE * SIZE), Vector3.ZERO)
 	_find_places(parts, pilot == null)
@@ -109,8 +124,21 @@ func _seat(pilot: Node3D, groups: Dictionary, far: bool) -> void:
 		elif _is(part, "head"):
 			head_at = _place(part).origin
 			has_head = true
+	var back := head_at - pilot_at
+	lies = atan2(-back.z, back.y) if has_head else 0.0
+	if lies < 0.8:
+		lies = 0.0
+	for i in _legs.size():
+		var leg: Array = _legs[i]
+		var knee := _turn * Vector3(0, leg[0], leg[1])
+		var ankle := _turn * Vector3(0, leg[2], leg[3])
+		joints[i] = Vector4(knee.y, knee.z, ankle.y, ankle.z)
+		turns[i * 2] = leg[4]
+		turns[i * 2 + 1] = leg[5]
 	for part in parts:
 		_add(part, groups, _is(part, "bell"), not far)
+	if _sole < INF:
+		stands = -DECK - _sole
 
 
 ## glTF from Blender faces +Z when it was modelled facing the screen. Kites fly towards -Z,
@@ -333,6 +361,26 @@ func _tie_pilot(points: PackedVector3Array, ties: Dictionary) -> void:
 		ties["own"][i * 4 + 1] = Bone.BODY
 		ties["own"][i * 4 + 2] = share
 		ties["own"][i * 4 + 3] = clampf(behind / reach, 0.0, 1.0)
+		if not _legs.is_empty():
+			_tie_leg(i, p, 0 if side < 0.0 else 1, ties)
+
+
+## Which share of the turns of knee and ankle this corner takes, and how low it gets when they are turned.
+func _tie_leg(i: int, p: Vector3, foot: int, ties: Dictionary) -> void:
+	var knee := Vector2(joints[foot].x, joints[foot].y)
+	var ankle := Vector2(joints[foot].z, joints[foot].w)
+	var at := Vector2(p.y, p.z)
+	var knee_share := smoothstep(-0.07, 0.07, p.z - knee.y)
+	var ankle_share := smoothstep(-0.05, 0.05, (at - ankle).dot((ankle - knee).normalized()))
+	ties["up"][i * 4] = knee_share
+	ties["up"][i * 4 + 1] = ankle_share
+	if knee_share < 1.0:
+		return
+	# Vector2(y, z) turns here just as the shader turns it.
+	at = ankle + (at - ankle).rotated(turns[foot * 2 + 1] * ankle_share)
+	at = knee + (at - knee).rotated(turns[foot * 2])
+	var hips := Vector2(pilot_at.y, pilot_at.z)
+	_sole = minf(_sole, (hips + (at - hips).rotated(lies)).x)
 
 
 ## Finds for every corner where it sits between tip and tip and between front and back edge.
@@ -427,7 +475,7 @@ func _tie_chain(part: MeshInstance3D, points: PackedVector3Array, normals: Packe
 		problems.append("%s: too many scarves and tails, 47 links in all" % part.name)
 		return _tie_bone(Bone.BODY, points, ties)
 	chains.append({"first": _links, "count": count, "at": at, "bone": Bone.BODY if worn else Bone.FRAME, "length": length, "direction": along,
-		"heavy": _note(part, "heavy", 0.03 if worn else 0.35), "wave": _note(part, "wave", 0.24) if worn else _note(part, "wave", 0.14) * SIZE, "aside": _note(part, "aside", 0.4 if worn else 0.0)})
+		"heavy": _note(part, "heavy", -0.3 if worn else 0.35), "wave": _note(part, "wave", 0.24) if worn else _note(part, "wave", 0.14) * SIZE, "aside": _note(part, "aside", 0.75 if worn else 0.0)})
 	var across := Vector3.UP.cross(along)
 	across = across.normalized() if across.length() > 0.05 else Vector3.RIGHT
 	var up := along.cross(across)
