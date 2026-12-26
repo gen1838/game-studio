@@ -25,7 +25,7 @@ def point(q,bone,pose):
     if pose is None: return q
     R,T=D['poses'][pose];return R[bone]@q+T[bone]
 def make(name,parts,mats,origin,pose=None,rigid=None):
-    V=[];F=[];C=[];A=[];S=[];UV=[];M=[];N={};W={};o=0
+    V=[];F=[];C=[];A=[];S=[];UV=[];M=[];N={};W={};o=0;BL=[]
     for p in parts:
         v,nv=(p['V'],p['NV']) if rigid is not None else move(p,pose)
         if rigid is not None: v=rigid(v)
@@ -37,7 +37,10 @@ def make(name,parts,mats,origin,pose=None,rigid=None):
         if nv is not None:
             for i,n in enumerate(nv): N[o+i]=n
         for b,w in p['W'].items(): W.setdefault(b,[]).append((o,w))
-        V.append(v);o+=len(v)
+        q=p.get('B');q=np.zeros_like(v) if q is None else q
+        if pose is not None and rigid is None: q=q@D['poses'][pose][0]['Head'].T      # the blink turns with the head
+        if BV: v=v+q*BV
+        BL.append(q);V.append(v);o+=len(v)
     V=np.concatenate(V)-origin;me=bpy.data.meshes.new(name);me.from_pydata(V.tolist(),[],F);me.validate(clean_customdata=False)
     assert len(me.polygons)==len(F),name
     me.polygons.foreach_set('use_smooth',[True]*len(F));me.polygons.foreach_set('material_index',M if len(mats)>1 else [0]*len(F))
@@ -48,24 +51,28 @@ def make(name,parts,mats,origin,pose=None,rigid=None):
         at=me.attributes.new('sharp_edge','BOOLEAN','EDGE');at.data.foreach_set('value',[tuple(sorted(e.vertices)) in sh for e in me.edges])
     for m in mats: me.materials.append(m)
     ob=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(ob);ob.location=origin
+    BL=np.concatenate(BL)
+    if np.abs(BL).max()>1e-6 and '--still' not in sys.argv:
+        ob.shape_key_add(name='Basis');k=ob.shape_key_add(name='blink');k.data.foreach_set('co',(V+BL).astype('f').ravel());k.value=float(os.environ.get('KEY','0'))
     if N:
         me.update();cn=np.array([l.normal[:] for l in me.corner_normals] if False else [list(c.vector) for c in me.corner_normals])
         for l in me.loops:
             if l.vertex_index in N: cn[l.index]=N[l.vertex_index]
         me.normals_split_custom_set([tuple(x) for x in cn])
     return ob,W
+BV=float(os.environ.get('BLINK','0'))
 def by(o): return [p for p in D['parts'] if p['obj']==o]
 def tris(): return {o.name:sum(len(p.vertices)-2 for p in o.data.polygons) for o in bpy.data.objects if o.type=='MESH'}
 def export(path,**k):
     bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_normals=True,export_texcoords=True,export_materials='EXPORT',export_cameras=False,export_lights=False,**k);print(path,os.path.getsize(path)//1024,'kB',tris(),sum(tris().values()))
-FACE=HERE+'/tam_face_calm.png'
+FACE=HERE+'/tam_face_%s.png'%os.environ.get('LOOK','calm')
 def far(pose):
     """distant version: every part welded to a coarse copy, 1,500 triangles in all"""
     for name,obj,target in(('far_pilot','pilot',930),('far_head','head',470),('far_scarf','scarf',100)):
         src=bpy.data.objects[obj]
         if obj=='head': keep=('skull','cap','band');
         me=src.data.copy();o=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(o);o.location=src.location
-        n=sum(len(p.vertices)-2 for p in me.polygons);m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,target/n);m.use_collapse_triangulate=True
+        o.shape_key_clear() if o.data.shape_keys else None;n=sum(len(p.vertices)-2 for p in me.polygons);m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,target/n);m.use_collapse_triangulate=True
         dg=bpy.context.evaluated_depsgraph_get();o.data=bpy.data.meshes.new_from_object(o.evaluated_get(dg),depsgraph=dg);o.modifiers.clear()
 def pilot():
     reset();mt=material('paint');mf=material('face',FACE);hip=point(J['Hips'],'Hips','hang')
@@ -122,5 +129,6 @@ def still(name,pose,waves):
     for i,V in enumerate(D[waves]):
         k=iter([V]);make('scarf%d'%i,by('scarf'),[mt],np.zeros(3),None,lambda v:V)
     export(OUT+name)
-if '--still' in sys.argv: still('/tam_still.glb','stand','waves');still('/tam_turn.glb','rest','trail')
+if '--look' in sys.argv: still('/e_'+os.environ['NAME']+'.glb','rest','trail')
+elif '--still' in sys.argv: still('/tam_still.glb','stand','waves');still('/tam_turn.glb','rest','trail')
 else: pilot();rigged()

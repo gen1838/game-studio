@@ -84,7 +84,7 @@ def jacket():
     for z,r,k in((1.300,.060,.004),(1.330,.062,.006),(1.362,.066,.004),(1.366,.063,-.002),(1.362,.058,-.004),(1.325,.052,0),(1.298,.050,0)): R.append(ring((0,.008+k,z),X,Y,r,r,r*.98,r*1.02,n,2))
     V,F=loft(R,closed=True)
     V[:,2]-=.020*np.exp(-(V[:,0]/.03)**2)*(V[:,1]<0)
-    part('pilot','collar',V,F,COL['jacketB'],{'UpperChest':.6,'Neck':.4},S=rowedges(3,n))
+    0 and part('pilot','collar',V,F,COL['jacketB'],{'UpperChest':.6,'Neck':.4},S=rowedges(3,n))
 def frames(p,up):
     p=np.asarray(p,float);t=nrm(np.gradient(p,axis=0));u=np.asarray(up,float);u=np.broadcast_to(u,p.shape);u=nrm(u-t*(u*t).sum(1,keepdims=True));return t,u,np.cross(t,u)
 def ribbon(name,p,nn,w,t,col,W=None,obj='pilot',closed=False,prof=None,sharp=True):
@@ -207,23 +207,44 @@ def hands():
 # ---------------------------------------------------------------- scarf, bell, satchel
 def wrap():
     """three loose rolls round the neck: the lowest one hangs in front"""
-    n=16;V,F=loft([ring((0,.006,z),X,Y,r,r,r+f,r,n,2) for z,r,f in((1.300,.080,.0),(1.302,.090,.004),(1.345,.088,.004),(1.375,.080,.002),(1.378,.070,.002))]);part('pilot','wrapin',V,F,COL['scarf'],{'UpperChest':.6,'Neck':.4})   # so that nothing shows between them
-    n=30;m=8
-    for k,(z,rx,rf,rb,hz,th,drop,tilt) in enumerate(((1.384,.080,.086,.074,.025,.019,.013,.10),(1.354,.095,.097,.085,.025,.024,.025,.25),(1.324,.105,.107,.092,.025,.025,.040,.45))):
-        t=np.linspace(0,2*np.pi,n,endpoint=False);R=[]
+    n=16;V,F=loft([ring((0,.006,z),X,Y,r,r,r+f,r,n,2) for z,r,f in((1.300,.080,.0),(1.302,.090,.004),(1.345,.088,.004),(1.375,.080,.002),(1.378,.070,.002))]);V[:,2]-=np.where(V[:,1]<.006,.046*np.clip(-(V[:,1]-.006)/.085,0,1)**1.2,0)*sm((V[:,2]-1.32)/.05);part('pilot','wrapin',V,F,COL['scarf'],{'UpperChest':.6,'Neck':.4})   # so that nothing shows between them
+    # the jacket's standing collar, open in front
+    g=np.linspace(np.radians(30),np.radians(330),19);C=[]
+    for z,r in((1.325,.064),(1.394,.071),(1.394,.066),(1.325,.059)): C.append(np.stack([r*np.sin(g),.008-r*1.0*np.cos(g),z-.024*np.clip(np.cos(g),0,1)],1))
+    V,F=loft(np.stack(C,1));part('pilot','collar',V,F,'#27474a',{'UpperChest':.5,'Neck':.5})
+    n=40;m=14;SH='#bf5c30';fold=lambda a,c,h:np.clip(1-(np.angle(np.exp(1j*(a-c)))/h)**2,0,1)
+    # roll: middle height, half widths side/front/back, half height, thickness, drop in front, lean; its folds: where, how long, height on the roll, slope, width
+    for k,(z,rx,rf,rb,hz,th,drop,tilt,fo) in enumerate(((1.378,.082,.080,.072,.026,.016,.040,.10,((.5,1.2,.1,.35,.5),(2.7,.9,-.3,-.4,.45),(-1.6,.9,.2,.4,.4))),(1.352,.096,.082,.084,.027,.021,.040,.25,((-.55,1.1,.15,-.4,.5),(1.5,1.0,-.1,.45,.45),(3.3,.9,.2,.4,.45))),(1.324,.102,.082,.090,.028,.023,.044,.45,((.25,1.3,.2,.3,.5),(-1.7,1.0,.1,-.4,.45),(2.5,1.0,-.1,-.35,.5))))):
+        t=np.linspace(0,2*np.pi,n,endpoint=False);R=[];WF=[]
         for a in t:
-            s,c=np.sin(a),-np.cos(a);f=np.clip(-c,0,1);o=np.array([s*rx,c*(rf if c<0 else rb),0]);o=o*(1+.030*np.sin(2*a+k*2)+.018*np.sin(5*a+k));cc=np.array([0,.010,z-drop*f**1.5+.012*(1-f)*(k==0)+.006*np.sin(3*a+k*2)])+o;u=nrm(o)
-            q=np.linspace(0,2*np.pi,m,endpoint=False);tw=tilt*f+.25*np.sin(2*a+k);h=hz*(1+.12*np.sin(3*a+1+k));w=th*(1+.10*np.sin(4*a+k*3))
-            x=np.cos(q)*w*(1+.10*np.cos(3*q+2*a));y=np.sin(q)*h;R.append(cc+np.outer(x*np.cos(tw)-y*np.sin(tw)*-1*0+y*np.sin(tw)*.55,u)+np.outer(y*np.cos(tw)-x*np.sin(tw)*.4,Z))
-        V,F=loft(R,closed=True);part('pilot','wrap%d'%k,V,F,COL['scarf'],{'UpperChest':(.45,.65,.8)[k],'Neck':(.55,.35,.2)[k]})
-SCARF0=np.array([-.050,.106,1.335])
-def tail(cuts=48,L=2.6):
-    """dead straight. Gathered where it leaves the wrap; one long soft pleat gives the shade a clean edge"""
-    R=[];g=np.array([(-1,0),(-.6,.5),(0,.5),(.6,.5),(1,0),(.6,-.5),(0,-.5),(-.6,-.5)])
+            s,c=np.sin(a),-np.cos(a);f=np.clip(-c,0,1);o=np.array([s*rx,c*(rf if c<0 else rb),0]);o=o*(1+.030*np.sin(2*a+k*2)+.014*np.sin(5*a+k));cc=np.array([0,.010,z-drop*f**1.9+.004*(1-f)*(k==0)+.006*np.sin(3*a+k*2)])+o;u=nrm(o)
+            # the places round the roll: two of them follow the fold, which opens and closes
+            g=[(fold(a,A,H),q0+sl*np.angle(np.exp(1j*(a-A))),W_) for A,H,q0,sl,W_ in fo];j=int(np.argmax([x[0] for x in g]));w_,q0,W_=g[j];fw=W_*w_**.8;q0=q0*sm(w_*3);WF.append(fw)
+            q=np.concatenate([[q0-fw/2,q0,q0+fw/2],q0+fw/2+(2*np.pi-fw)*np.arange(1,m-2)/(m-2)]);tw=tilt*f+.25*np.sin(2*a+k);h=hz*(1+.10*np.sin(3*a+1+k));w=th*(1+.10*np.sin(4*a+k*3))
+            dent=np.zeros(m);dent[1]=.0085*w_;x=np.cos(q)*w*(1+.06*np.cos(3*q+2*a))-dent;y=np.sin(q)*h;R.append(cc+np.outer(x*np.cos(tw)+y*np.sin(tw)*.55,u)+np.outer(y*np.cos(tw)-x*np.sin(tw)*.4,Z))
+        V,F=loft(R,closed=True);cs=[SH if i%m==0 and WF[i//m]+WF[(i//m+1)%n]>.06 else COL['scarf'] for i in range(len(F))];A=np.ones(len(V))
+        for i in range(n):
+            for j in(0,1,2): A[i*m+j]=0
+        part('pilot','wrap%d'%k,V,F,cs,{'UpperChest':(.45,.65,.8)[k],'Neck':(.55,.35,.2)[k]},A)
+SCARF0=np.array([-.082,.098,1.322])
+def tail(cuts=40,L=1.42):
+    """dead straight along y. Rolled cloth: narrow at the knot, two lengthwise folds that open and close, one full twist, waving edges, a forked end. Its under side is darker"""
+    m=11;N=2*m-2;R=[];SH='#c05c30';UN='#cd6936';S0=np.interp(np.linspace(0,1,cuts+1),[0,.16,.62,1],[0,.12,.44,1]);O=[]
+    for i,s in enumerate(S0):
+        o1=np.clip(1-((s-.10)/.16)**2,0,1)**.6+np.clip(1-((s-.66)/.17)**2,0,1)**.6;o2=np.clip(1-((s-.22)/.13)**2,0,1)**.6+np.clip(1-((s-.86)/.17)**2,0,1)**.6;O.append((o1,o2))
+        f1=-.36+.10*np.sin(s*7);f2=.38+.10*np.sin(s*6+2);w1,w2=.012+.13*o1,.012+.13*o2;a0=np.array([-1,-.80,f1-w1,f1,f1+w1,(f1+f2)/2,f2-w2,f2,f2+w2,.80,1])
+        w=.050+.110*sm(s/.20)+.030*sm((s-.15)/.85);y=s*L+(.105*np.abs(a0)+.02*a0 if i==cuts else .040*np.abs(a0) if i==cuts-1 else 0*a0)
+        h=(.014*(1-sm(s/.4))+.006)*np.cos(a0*np.pi*1.2+.6*np.sin(s*5))+.016*sm(s/.3)*np.sin(s*15+a0*1.2)*np.abs(a0)**1.5;h[3]-=.011*o1;h[7]-=.011*o2
+        tw=2*np.pi*sm((s-.12)/.34)+.30*np.sin(s*12+.4)*sm(s/.12);sq=1-.30*np.exp(-((s-.29)/.10)**2);t=.0050+.004*(1-sm(s/.2));e=t*np.sqrt(np.clip(1-a0**2*.9,0,1));x=a0*w/2*sq
+        q=np.vstack([np.stack([x,h+e],1),np.stack([x,h-e],1)[::-1][1:-1]]);ys=np.concatenate([y,y[::-1][1:-1]]);c,k=np.cos(tw),np.sin(tw);R.append(SCARF0+np.stack([q[:,0]*c-q[:,1]*k,ys,q[:,0]*k+q[:,1]*c],1))
+    V,F=loft(R);C=[COL['scarf']]*len(F)
+    for i,f in enumerate(F):
+        if len(f)==4 and i<cuts*N:
+            r,j=divmod(i,N);C[i]=UN if j>=m-1 else SH if (j==2 and O[r][0]+O[r+1][0]>.2) or (j==6 and O[r][1]+O[r+1][1]>.2) else COL['scarf']
+    A=np.ones(len(V))
     for i in range(cuts+1):
-        s=i/cuts;w=.085+.175*sm(s/.30)+.06*s;y=s*L+(.045*g[:,0] if i==cuts else 0)*np.ones(8);h=(.020*(1-sm(s/.45))+.007)*np.cos(g[:,0]*2.6)
-        R.append(SCARF0+np.stack([g[:,0]*w/2,y,g[:,1]*.015+h-h.mean()],1))
-    V,F=loft(R);part('scarf','scarf',V,F,COL['scarf'],{'UpperChest':1.},S=[(i*8+j,(i+1)*8+j) for i in range(cuts) for j in(0,4)]+rowedges(cuts,8))
+        for j in range(1,m-1): A[i*N+j]=0
+    part('scarf','scarf',V,F,C,{'UpperChest':1.},A,S=[(i*N+j,(i+1)*N+j) for i in range(cuts) for j in(0,m-1)]+rowedges(cuts,N))
 BELL0=np.array([.002,-.152,1.232])
 def bell():
     c=BELL0;r=.024;n=14;R=[ring(c+Z*z,X,Y,w,w,w,w,n,2) for z,w in((-.052,.007),(-.050,.015),(-.040,.0225),(-.0285,.0245),(-.0275,.0268),(-.0225,.0268),(-.0215,.0245),(-.010,.0215),(-.001,.013),(.003,.005),(.012,.0055),(.014,.002))]
@@ -266,7 +287,15 @@ def satchel():
     R=[t+b[::-1] for t,b in zip(top,bot)];V,F=loft(np.array(R));k=2*nu;S=rowedges(len(P)-1,k)+rowedges(0,k)+[(i*k+j,(i+1)*k+j) for i in range(len(P)-1) for j in(0,nu-1)];part('pilot','flap',V,F,lea,W,S=S)
     for u in(-.50,.50):
         p=[pt(*(P[i]+no[i]*.011),w/2*u) for i in(4,5,6,7)];p.append(pt(P[7][0]-.002,P[7][1]-.026,w/2*u));p.append(pt(.505*d+.004,P[7][1]-.060,w/2*u));ribbon('bagstrap',p,[n]*len(p),.026,.009,lea,W);buckle(pt(P[7][0]+.012,P[7][1]-.012,w/2*u),n,up,.036,.034,W)
-    sling(c,n,up,sd,w,h,d)
+    sling(c,n,up,sd,w,h,d);pouch()
+def pouch():
+    """the small bag on her right hip, behind (approved kite picture)"""
+    n=nrm(np.array([-.80,.60,.06]));up=nrm(np.array([0,0,1.])-n*n[2]);sd=nrm(np.cross(up,n));c=np.array([-.132,.106,.892]);W={'Hips':.75,'RightUpperLeg':.25};lea=COL['leather'];m=12;w,h,d=.135,.115,.058
+    R=[ring(c+n*e*d,sd,-up,w/2*k,w/2*k,h/2*k,h/2*k,m,4.5,ph=np.pi/m) for e,k in((-.5,.92),(-.35,1.),(.35,1.),(.5,.90))];V,F=loft(R);part('pilot','pouch',V,F,lea,W,S=rowedges(1,m)+rowedges(2,m))
+    prof=np.array([(-.52,.40),(-.40,.56),(.30,.56),(.56,.42),(.60,.02)])*[d,h];tt=nrm(np.gradient(prof,axis=0));no=np.stack([-tt[:,1],tt[:,0]],1);no=no*np.sign((no*prof).sum(1).mean());R=[]
+    for i in range(len(prof)):
+        a=[c+n*(prof[i]+no[i]*.007)[0]+up*(prof[i]+no[i]*.007)[1]+sd*w*.53*u for u in(-1,0,1)];b=[c+n*prof[i][0]+up*prof[i][1]+sd*w*.53*u for u in(1,0,-1)];R.append(a+b)
+    V,F=loft(np.array(R));part('pilot','pouch',V,F,lea,W,S=rowedges(4,6)+rowedges(0,6))
 def sling(c,n,up,sd,w,h,d):
     """one band: right shoulder, over the chest and the back, down to both ends of the bag"""
     e0=c+up*h*.50-sd*w*.47-n*d*.0;e1=c+up*h*.50+sd*w*.47-n*d*.1;fr=e0 if e0[0]<e1[0] else e1;bk=e1 if fr is e0 else e0
