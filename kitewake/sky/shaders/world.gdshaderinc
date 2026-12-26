@@ -1,4 +1,5 @@
 // Shared by every material: one haze, one light curve, one cloud colour.
+#include "res://look/keep.gdshaderinc"
 global uniform vec3 sun_dir;
 global uniform vec4 haze_col : source_color;
 global uniform vec4 haze_sun : source_color;
@@ -14,7 +15,7 @@ global uniform vec4 bounce : source_color;
 global uniform sampler2D nz : repeat_enable, filter_linear_mipmap_anisotropic;
 global uniform sampler2D bl : repeat_enable, filter_linear_mipmap_anisotropic;
 
-vec4 kw_haze(vec3 wp, vec3 cam) {
+vec4 kw_raw_haze(vec3 wp, vec3 cam) {
 	vec3 d = wp - cam;
 	float L = length(d);
 	vec3 v = d / max(L, 0.001);
@@ -23,17 +24,21 @@ vec4 kw_haze(vec3 wp, vec3 cam) {
 	float s = pow(max(dot(v, sun_dir), 0.0), 5.0);
 	return vec4(mix(haze_col.rgb, haze_sun.rgb, s), min(a, haze_k.w));
 }
+vec4 kw_haze(vec3 wp, vec3 cam) { // ready for the screen
+	vec4 h = kw_raw_haze(wp, cam);
+	return vec4(an_keep(h.rgb), h.a);
+}
 // Haze for land and what stands on it. Inside cloud its colours go as fast as everything else, but it stays a
 // dark shape for longer, so that a pilot sees the rock in time to slip away from it.
 vec4 kw_land(vec3 wp, vec3 cam) {
-	vec4 h = kw_haze(wp, cam);
-	if (shape_k.y <= 0.0) return h;
+	vec4 h = kw_raw_haze(wp, cam);
+	if (shape_k.y <= 0.0) return vec4(an_keep(h.rgb), h.a);
 	float L = max(length(wp - cam) - haze_k.x, 0.0);
 	float gone = min(1.0 - exp(-L * haze_k.y * shape_k.x), haze_k.w);
 	float dark = h.a * shape_k.y;
 	float a = 1.0 - (1.0 - mix(h.a, dark, shape_k.y)) * (1.0 - mix(h.a, gone, shape_k.y));
 	vec3 shape = h.rgb * vec3(0.42, 0.46, 0.55);
-	return vec4(mix(h.rgb, (shape * dark * (1.0 - gone) + h.rgb * gone) / max(a, 0.001), shape_k.y), a);
+	return vec4(an_keep(mix(h.rgb, (shape * dark * (1.0 - gone) + h.rgb * gone) / max(a, 0.001), shape_k.y)), a);
 }
 float kw_tri(vec3 p, vec3 n, float s) {
 	vec3 w = pow(abs(n), vec3(4.0));

@@ -27,10 +27,12 @@ vec3 an_screen(vec3 color, float white) {
 	// Undoes adjustment_saturation 1.05 and adjustment_contrast 1.02 of sky/light.gd.
 	color = mix(vec3((color.r + color.g + color.b) / 3.0), color, 1.0 / 1.05);
 	color = max(mix(vec3(0.5), color, 1.0 / 1.02), vec3(0.0));
-	// The renderer shows nothing above 230 of 255. A brighter colour gets darker as a whole, or skin would turn yellow,
-	// and then a little paler with its hue kept, or skin would look tanned.
-	float over = min(1.0, 0.894 / max(max(color.r, color.g), max(color.b, 0.001)));
-	vec3 light = an_square(mix(vec3(0.894), color * over, 1.0 - min(1.3 * (1.0 - over), 0.15)));
+	// What the renderer can show at most: 230 of 255 with a white of 2.2, 247 with 1.0, the white of the approved
+	// pictures (paper, plaster, sail and skin all end there). A brighter colour gets
+	// darker as a whole, or skin would turn yellow, and then a little paler with its hue kept, or skin would look tanned.
+	float most = white > 1.5 ? 0.894 : 0.955;
+	float over = min(1.0, most / max(max(color.r, color.g), max(color.b, 0.001)));
+	vec3 light = an_square(mix(vec3(most), color * over, 1.0 - min(1.3 * (1.0 - over), 0.15)));
 	// The film curve of the renderer, solved backwards.
 	float top = (white * (0.88 * white + 0.06) + 0.002) / (white * (0.88 * white + 0.6) + 0.06) - 0.01 / 0.3;
 	vec3 t = light * top + 0.01 / 0.3;
@@ -58,7 +60,8 @@ float an_lit(float side, float open) {
 vec3 an_sun(vec3 light_color) {
 	vec3 light = light_color / PI;
 	float bright = max(dot(light, AN_WEIGHT), 0.0001);
-	return pow(bright / 1.145, 0.45) * mix(vec3(1.0), pow(light / bright, vec3(0.45)), 0.3);
+	// In a scene with a stronger sun than sky/light.gd ever has, light colours would burn out.
+	return min(pow(bright / 1.145, 0.45), 1.08) * mix(vec3(1.0), pow(light / bright, vec3(0.45)), 0.3);
 }
 
 // Ink is never pure black: it keeps a little of what it surrounds.

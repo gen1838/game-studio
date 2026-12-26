@@ -1,4 +1,5 @@
 shader_type sky;
+#include "res://look/keep.gdshaderinc"
 // Own values, not the shared ones: Godot 4.8 gives a sky shader zeros for those in its first picture.
 uniform vec3 sun_dir = vec3(0.0, 1.0, 0.0);
 uniform vec4 haze_col : source_color = vec4(1.0);
@@ -27,5 +28,5 @@ void sky() {
 	col = mix(col, mix(cloud_mid.rgb, cloud_low.rgb, texture(nz, u * 0.16 + 0.3).r), lid);
 	col += (1.0 - cover) * haze_sun.rgb * (pow(s, 60.0) * 0.35 + pow(s, 9.0) * 0.18) * disc;
 	col += haze_sun.rgb * smoothstep(0.9992, 0.99955, s) * 3.0 * disc * (1.0 - cover);
-	COLOR = col;
+	COLOR = an_keep(col);
 }

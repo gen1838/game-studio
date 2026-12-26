@@ -126,7 +126,7 @@ func dress() -> void:
 	_look.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	_look.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	_look.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	_look.tonemap_white = 2.2
+	_look.tonemap_white = 1.0 # AN_WHITE in look/anime_move.gdshaderinc: change both together
 	_look.adjustment_enabled = true
 	_look.adjustment_saturation = 1.05
 	_look.adjustment_contrast = 1.02
@@ -206,11 +206,20 @@ func set_inside_cloud(amount: float, sight: float, clear: float, shape_sight := 
 	_dome.set_shader_parameter("streaks", _hour["st"] * (1.0 - amount))
 	_dome.set_shader_parameter("middle", (_hour["mid"] as Color).lerp(haze, amount))
 	_dome.set_shader_parameter("zenith", (_hour["zen"] as Color).lerp(haze.darkened(0.15), amount))
-	_look.fog_light_color = haze
+	_look.fog_light_color = _keep(haze)
 	_look.fog_depth_begin = start
 	_look.fog_depth_end = start + 3.0 / thick
 	_look.fog_depth_curve = 0.6
 	_look.fog_density = lerpf(k[3], 1.0, amount)
+
+
+## an_keep() of look/keep.gdshaderinc, for the engine's own fog.
+static func _keep(color: Color) -> Color:
+	var made := color
+	for i in 3:
+		var c := minf(color[i], 1.0)
+		made[i] = c * (0.84083 + c * (0.32641 + c * (-0.6011 + c * 0.23341)))
+	return made
 
 
 ## "snow", "rain" or "".

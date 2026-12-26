@@ -28,7 +28,7 @@ void fragment() {
 		col = mix(col, cloud_lit.rgb, smoothstep(0.62, 0.95, k));
 		float face = clamp(dot(n, v), 0.0, 1.0);
 		col += haze_sun.rgb * pow(1.0 - face, 2.0) * pow(max(dot(-v, sun_dir), 0.0), 3.0) * 0.5; // glowing edge against the sun
-		ALBEDO = col;
+		ALBEDO = an_keep(col);
 		// Torn, soft outline: no hard ball edges
 		ALPHA = smoothstep(0.04, soft, face + (t - 0.5) * 0.7 + (f - 0.5) * 0.5) * opacity * there;
 		// A heap has no skin: close by it dissolves and the haze takes over, or it would hide the player's kite.

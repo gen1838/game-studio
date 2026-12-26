@@ -39,4 +39,4 @@ void vertex() {
 	p += (d * u.x * sheet.x + side * u.y * sheet.y * w) * z * fade;
 	wp = p; VERTEX = p; tint = mix(col_a.rgb, col_b.rgb, step(0.5, fract(r.x * 7.0)));
 }
-void fragment() { vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD); ALBEDO = mix(tint, h.rgb, h.a); }
+void fragment() { vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD); ALBEDO = mix(an_keep(tint), h.rgb, h.a); }

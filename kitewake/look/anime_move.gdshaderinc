@@ -2,7 +2,7 @@
 // anime.gdshaderinc before it. Movement: anime_motion.gdshaderinc.
 
 // tonemap_white in sky/light.gd.
-const float AN_WHITE = 2.2;
+const float AN_WHITE = 1.0;
 
 // 1 on a clear morning, less at dusk and at night, with a little of the sky's colour.
 vec3 an_day() {

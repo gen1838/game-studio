@@ -149,7 +149,7 @@ void fragment() {
 		// The foot of an island goes soft in the sea of cloud.
 		float big = texture(nz, lp.xz * 0.011).r;
 		float sink = 1.0 - smoothstep(-30.0, 34.0, wp.y - cloud_y + (big - 0.5) * 50.0);
-		vec4 o = vec4(mix(h.rgb, mix(cloud_mid.rgb, h.rgb, h.a), sink), max(h.a, sink));
+		vec4 o = vec4(mix(h.rgb, mix(an_keep(cloud_mid.rgb), h.rgb, h.a), sink), max(h.a, sink));
 		KW_LAND(o)
 		clear = (1.0 - o.a) * kw_under(wp, n.y);
 	}

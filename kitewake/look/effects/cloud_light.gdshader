@@ -30,6 +30,6 @@ void fragment() {
 	// Spreads from the bell to the far side, and goes back to the bell as it fades.
 	float lit = smoothstep(0.0, 1.0, strength * 1.5 - 0.5 * (1.0 - side)) * mix(0.65, 1.0, glow);
 	lit *= mix(smoothstep(0.42, 0.02, v.y), 1.0, cloud);
-	ALBEDO = mix(far_side, near_bell, glow) * lit;
+	ALBEDO = mix(far_side, near_bell, glow) * lit * 0.8; // 0.8: as chosen under tonemap_white 2.2, seen under 1.0
 	ALPHA = 0.45 * lit;
 }

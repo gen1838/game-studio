@@ -23,6 +23,6 @@ void vertex() {
 void fragment() {
 	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
 	float sink = 1.0 - smoothstep(-30.0, 34.0, wp.y - cloud_y);
-	vec3 col = mix(an_screen(an_ink(rock_b.rgb) * an_day(), AN_WHITE), mix(cloud_mid.rgb, h.rgb, h.a), sink);
+	vec3 col = mix(an_screen(an_ink(rock_b.rgb) * an_day(), AN_WHITE), mix(an_keep(cloud_mid.rgb), h.rgb, h.a), sink);
 	ALBEDO = mix(col, h.rgb, h.a);
 }

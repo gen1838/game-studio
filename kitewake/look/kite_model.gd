@@ -207,6 +207,8 @@ func _see_scene() -> void:
 	# 0.193 is the light from all sides on a clear morning, sky/light.gd at 7.5 hours.
 	var around := scene.ambient_light_color.srgb_to_linear() * Color(0.3, 0.6, 0.1)
 	var bright := pow(maxf((around.r + around.g + around.b) * scene.ambient_light_energy, 0.0001) / 0.193, 0.35)
+	if _pennant_paint != null:
+		_pennant_paint.set_shader_parameter(&"white", white)
 	for paint in _paints:
 		paint.set_shader_parameter(&"white", white)
 		paint.set_shader_parameter(&"day", Vector3.ONE * minf(bright, 1.05))

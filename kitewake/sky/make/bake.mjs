@@ -16,7 +16,7 @@ rmSync(join(copy, 'look'), { recursive: true, force: true });
 cpSync(sky, join(copy, 'sky'), { recursive: true, filter: (path) => !/[\\/]make$|sky\.(gd|tscn)$|\.uid$/.test(path) });
 cpSync(join(sky, '..', 'flights'), join(copy, 'flights'), { recursive: true, filter: (path) => !/\.(gd|tscn|uid)$/.test(path) });
 mkdirSync(join(copy, 'look'), { recursive: true }); // the anime look, which pieces.gd names
-for (const file of readdirSync(join(sky, '..', 'look'))) if (/^(anime|ink|land).*\.(gd|gdshader|gdshaderinc)$/.test(file)) cpSync(join(sky, '..', 'look', file), join(copy, 'look', file));
+for (const file of readdirSync(join(sky, '..', 'look'))) if (/^(anime|ink|land|keep).*\.(gd|gdshader|gdshaderinc)$/.test(file)) cpSync(join(sky, '..', 'look', file), join(copy, 'look', file));
 writeFileSync(join(copy, 'look', 'options.gd'), 'class_name Options\nstatic func on(_name: String) -> bool:\n\treturn false\n'); // the player's settings, which the look asks for
 writeFileSync(join(copy, 'project.godot'), 'config_version=5\n[application]\nconfig/name="Kitewake islands"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n');
 const run = (args) => {

@@ -38,7 +38,7 @@ void fragment() {
 		float t = hh * 0.52 + l * 0.6 + (fine - 0.72) * 0.34 * near + wisp * 0.3 - 0.12;
 		vec3 col = mix(cloud_low.rgb, cloud_mid.rgb, smoothstep(0.28, 0.62, t));
 		col = mix(col, cloud_lit.rgb, smoothstep(0.62, 1.08, t));
-		ALBEDO = col;
+		ALBEDO = an_keep(col);
 		ALBEDO = mix(ALBEDO, h.rgb, h.a);
 	}
 }
