@@ -16,6 +16,7 @@ def material(name,img=None):
 def move(p,pose):
     """V and copied normals in a pose"""
     if pose is None: return p['V'],p['NV']
+    if p.get('posed'): return p['posed'][pose],None
     R,T=D['poses'][pose];V=np.zeros_like(p['V']);N=None if p['NV'] is None else np.zeros_like(p['NV'])
     for b,w in p['W'].items():
         V+=w[:,None]*(p['V']@R[b].T+T[b])
@@ -58,7 +59,7 @@ def by(o): return [p for p in D['parts'] if p['obj']==o]
 def tris(): return {o.name:sum(len(p.vertices)-2 for p in o.data.polygons) for o in bpy.data.objects if o.type=='MESH'}
 def export(path,**k):
     bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_normals=True,export_texcoords=True,export_materials='EXPORT',export_cameras=False,export_lights=False,**k);print(path,os.path.getsize(path)//1024,'kB',tris(),sum(tris().values()))
-NAME=D['name'];OBJ=D['objects'];FACE=HERE+'/%s_face_calm.png'%NAME
+NAME=D['name'];OBJ=D['objects'];FACE=HERE+'/%s_face_%s.png'%(NAME,os.environ.get('FACE','calm'))
 def far(pose):
     """distant version: every part welded to a coarse copy, 1,500 triangles in all"""
     for name,obj,target in(('far_pilot','pilot',1000),('far_head','head',500)):

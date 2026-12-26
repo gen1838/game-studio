@@ -15,6 +15,14 @@ Height 1.86 m (accepted by the lead). The chain from the watch to the waistcoat 
 
 ## Waiting for the owner
 
-`candidates/` holds Barnaby with new clothes, not in the game: `barnaby.glb`, `barnaby_pilot.glb` and their scripts. Picture: `clothes-beside-approved.png`. The files above are still the old ones. His face and hair are unchanged; they wait for the owner's yes on Tam.
-`python3 cross.py 9` in that folder checks that no layer of the clothes comes through another one, in the poses and between them. It ends with 1 if one does.
-It still ends with 1 today: in 2 of 36 steps, between two poses, the arm presses about 1 mm through the front edge of an arm hole.
+`candidates/` holds the new Barnaby (new head, face, hair and clothes), not in the game: `barnaby.glb`, `barnaby_pilot.glb` and their scripts. Picture: `barnaby-for-the-owner.png`. The files above are still the old ones. 31,102 triangles near, 1,431 far. `clothes-beside-approved.png` shows an earlier step with the old head.
+
+In `candidates/`, in this order:
+- `python3 bform.py`: head form, only if the form changes. It also draws a check picture that needs a crop of the drawing which is not kept here.
+- Blender's Python with `bmesh.py`: hair from the traced outlines in `btrace.py`.
+- `python3 bface.py`: the two faces, 1024 px, from the pictures in `project/kitewake/new-designs/`.
+- `python3 barnaby.py parts`, then Blender's Python with `build.py out --far`. This step alone is enough if only the clothes change.
+- `python3 cross.py 9`: no layer of the clothes may come through another, in the poses and between them. Passes. It leaves out the hair.
+- `python3 hairclothes.py`: the same for hair against collar, vest and neckerchief, in the three poses and half way between. Passes.
+
+The grips are 0.65 m apart. The watch chain is in.

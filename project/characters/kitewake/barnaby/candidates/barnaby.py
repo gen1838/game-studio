@@ -2,21 +2,20 @@
 python3 barnaby.py faces | parts | look"""
 import os,sys,pickle,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__))
-for up in('../..','..'):
-    if os.path.isdir(os.path.join(HERE,up,'tam')): sys.path.insert(1,os.path.abspath(os.path.join(HERE,up,'tam')));sys.path.insert(1,os.path.abspath(os.path.join(HERE,up)));break
+sys.path.insert(1,os.path.join(HERE,'..','base'));sys.path.insert(1,os.path.join(HERE,'..','..'))
 import shape as S,headshape as H,facepaint as F,crewhair
 from shape import nrm,sm,ring,loft,part,ribbon,rowedges,chainw,X,Y,Z
-C=S.COL;C.update(hair='#dcaa52',skin='#f3b494',jacket='#365943',jacketB='#3b5f49',trouser='#6d5139',leather='#5f4132',belt='#54362a',shirt='#efe2c8',shirtB='#e8dabd',red='#b93a2f',redB='#a5322a',gold='#d0a144',goldB='#a57f3a',blue='#3d5f9c',yellow='#dcb040',white='#f4eedd',sole='#3f342b',brass='#b8914a')
+C=S.COL;C.update(hair='#dcaa52',skin='#ecb08c',jacket='#365943',jacketB='#3b5f49',trouser='#6d5139',leather='#5f4132',belt='#54362a',shirt='#efe2c8',shirtB='#e8dabd',red='#b93a2f',redB='#a5322a',gold='#d0a144',goldB='#a57f3a',blue='#3d5f9c',yellow='#dcb040',white='#f4eedd',sole='#3f342b',brass='#b8914a')
 H.HAIR2='#c58d3a';S.FOLD='#58402d'
 TJ={k:v.copy() for k,v in S.J.items()};TH=S.HEAD.copy()
 # ---------------------------------------------------------------- his joints
-N={'Hips':(0,0,.930),'Spine':(0,.010,1.040),'Chest':(0,.015,1.150),'UpperChest':(0,.012,1.270),'Neck':(0,.014,1.440),'Head':(0,.004,1.474)}
+N={'Hips':(0,0,.930),'Spine':(0,.010,1.040),'Chest':(0,.015,1.150),'UpperChest':(0,.012,1.270),'Neck':(0,.014,1.448),'Head':(0,.004,1.498)}
 for s,x in(('Left',1),('Right',-1)):
     a=np.array([x*.210,.014,1.398]);m=np.array([1,1,1.]);o=lambda n,f:(TJ[s+n]-TJ[s+f]);el=a+o('LowerArm','UpperArm')*1.17;ha=el+o('Hand','LowerArm')*1.15
     N.update({s+'Shoulder':(x*.045,.012,1.440),s+'UpperArm':a,s+'LowerArm':el,s+'Hand':ha});N.update({s+k:ha+o(k,'Hand')*1.24 for k in('Fingers1','Fingers2','Thumb1','Thumb2')})
     N.update({s+'UpperLeg':(x*.125,.002,.870),s+'LowerLeg':(x*.138,-.006,.500),s+'Foot':(x*.150,.014,.121),s+'Toes':(x*.180,-.117,.040)})
 for k in('Satchel','Bell'): S.PAR.pop(k,None);S.J.pop(k,None)
-S.J.update({k:np.array(v,float) for k,v in N.items()});S.HEAD[:]=(0,-.018,1.474);J=S.J
+S.J.update({k:np.array(v,float) for k,v in N.items()});S.HEAD[:]=(0,-.020,1.501);J=S.J
 S.TORSO.update(zs=[1.015,1.130,1.250],soft=[.05,.055,.055])
 import posing as G,clothes as K
 from posing import rx,ry,rz,limb,hand,curl
@@ -50,15 +49,16 @@ top=lambda z:(lambda uv:z-uv[:,1])
 def underwear():
     ring_=np.linspace(0,2*np.pi,28,endpoint=False)
     uv,F=K.grid(np.repeat(ring_[None],7,0),[1.26,1.34,1.41,1.455,1.485,1.503,1.517],True);uv,F=K.cut(uv,F,lambda q:.150-np.abs(T.at(q[:,0],q[:,1])[:,0]));K.shell(T,'chest',uv,F,SKIN[1],SKIN[0],C['skin'])
-    n=40;ring_=np.linspace(0,2*np.pi,n,endpoint=False);uv,F=K.grid(np.repeat(ring_[None],15,0),[.930,.948,.968,.99,1.04,1.10,1.17,1.24,1.30,1.35,1.395,1.43,1.46,1.485,1.505],True)
-    uv,F=K.cut(uv,F,neckline(-.003,[1.30,1.388,1.43,1.46,1.50],[-.08,0,.034,.060,.095]));uv,F=K.cut(uv,F,top(1.500));K.shell(T,'shirt',uv,F,lambda P,q:SHIRT[1]+tuck(P),lambda P,q:SHIRT[0]+tuck(P),C['shirt'])
+    n=40;ring_=np.linspace(0,2*np.pi,n,endpoint=False);uv,F=K.grid(np.repeat(ring_[None],16,0),[.930,.948,.968,.99,1.04,1.10,1.17,1.24,1.30,1.35,1.395,1.43,1.46,1.485,1.505,1.5165],True)
+    uv,F=K.cut(uv,F,neckline(-.003,[1.30,1.388,1.43,1.46,1.50],[-.08,0,.034,.060,.095]));uv,F=K.cut(uv,F,top(1.501));K.shell(T,'shirt',uv,F,lambda P,q:SHIRT[1]+tuck(P),lambda P,q:SHIRT[0]+tuck(P),C['shirt'])
+    p=S.parts[-1];n=len(p['V'])//2;p['C']=[C['trouser'] if p['V'][list(f),2].max()<(.957 if min(f)<n else 1.29) else c for f,c in zip(p['F'],p['C'])]     # below the belt it is inside the trousers: their colour, for the look from behind and below
 def vest():
     zs=np.array([.915,.955,.99,1.02,1.06,1.11,1.16,1.21,1.255,1.30,1.345,1.39,1.425,1.455,1.478,1.49,1.503]);n=46;us=[]
     for z in zs: a,b=float(T.u_of_x(-.030,z)),2*np.pi+float(T.u_of_x(.012,z));t=np.linspace(0,1,n);us.append(a+(b-a)*t)
     uv,F=K.grid(us,zs)
     def vneck(q):     # each front panel is cut on its own, the upper one with the drawn slanting corner
         P=T.at(q[:,0],q[:,1]);z=P[:,2];h=np.interp(z,[1.271,1.305,1.345,1.395,1.438,1.47,1.50],[.001,.030,.058,.082,.099,.109,.114]);L=q[:,0]<np.pi;h=np.where(z<1.271,np.where(L,(z-1.271)*1.75,(z-1.271)*1.2),h);g=np.where(L,P[:,0],-P[:,0])-h;return np.where(P[:,1]<.004,np.where(z<1.24,.05,g),.05)
-    for g in(vneck,lambda q:np.where(np.cos(q[:,0])<.3,1.487,1.496)-q[:,1],hem,hole): uv,F=K.cut(uv,F,g)
+    for g in(vneck,lambda q:1.5015-q[:,1],hem,hole): uv,F=K.cut(uv,F,g)
     lift=lambda P,q:.013*sm((1.03-P[:,2])/.06)+LAP*(q[:,0]<1.)*sm((.036-P[:,0])/.022)
     K.shell(T,'vest',uv,F,lambda P,q:JACK[1]+lift(P,q),lambda P,q:JACK[0]+lift(P,q),C['jacket'],colin=C['jacketB'])
     for q in((391,400),(388,438),(386,475),(385,512)): K.disc(T,'button',PIC(*q),.0095,.011+(.004 if q[1]>500 else 0),.006,C['goldB'],8)
@@ -98,11 +98,11 @@ def arms():
         def cross_(q,r,sh=0.):
             k=sm((q-L1+.035)/.07);p=a+d1*min(q,L1)+d2*max(q-L1,0);d=nrm(d1*(1-k)+d2*k);out=nrm(np.cross(d,Y)*x*-1);out=out if out[2]>0 else -out;fr=np.cross(d,out);fr=fr if fr[1]<0 else -fr;return p+out*sh+np.outer(np.cos(t)*r,out)-np.outer(np.sin(t)*r*.96,fr)
         up=(1+np.cos(t))/2
-        for sc,off,k in((1.10,-.0085,0),(.985,-.0080,0),(.90,.000+.006*up,.04),(.82,.009+.017*up,.22)):
+        for sc,off,k in((1.10,-.0085,0),(.985,-.0080,0),(.88,-.006+.012*up,.04),(.82,.009+.017*up,.22)):
             P,w=edge(sc,off);R.append(P);b_=bone(0);Wt.append({**{m:v*(1-k) for m,v in w.items()},s+'UpperArm':w.get(s+'UpperArm',0)+k*b_[s+'UpperArm']})
-        m0=R[-1];c1=cross_(.125,.100,.006);R.append(m0*.45+c1*.55+np.outer(up,[x*.012,0,.016]));Wt.append((lambda w:{**{m:v*.25 for m,v in w.items()},s+'UpperArm':.75*np.ones(n)})(edge(.84,0)[1]))
-        rows=[(.125,.100),(.165,.097),(.200,.100),(.222,.104),(.236,.099),(.246,.093),(.252,.101),(.275,.105),(.300,.102),(.308,.091),(.303,.074)]
-        for q,r in rows: R.append(cross_(q,r,.006*(q<.2)));Wt.append(bone(q))
+        m0=R[-1];c1=cross_(.125,.093,.010);W4,O4,M4=.45,.008,.4;lo=np.clip(-np.cos(t)*.6-np.sin(t)*.8,0,1);fo=1-(1-W4/.75)*lo;R.append(m0*(1-M4)+c1*M4+np.outer(up,[x*.012,0,.016])+np.outer(lo,[x*O4,0,0]));Wt.append((lambda w,g=.75*fo:{**{m:v*(1-g) for m,v in w.items()},s+'UpperArm':g})(edge(.84,0)[1]))
+        rows=[(.125,.093),(.165,.093),(.200,.098),(.222,.104),(.236,.099),(.246,.093),(.252,.101),(.275,.105),(.300,.102),(.308,.091),(.303,.074)]
+        for q,r in rows: R.append(cross_(q,r,.010*(q<.15)+.006*(.15<q<.19)));Wt.append(bone(q))
         V,F_=loft(np.array(R));names={m for w in Wt for m in w};part('pilot','sleeve'+s,V,F_,C['shirt'],{m:np.concatenate([np.broadcast_to(w.get(m,0.),n) for w in Wt]) for m in names},S=[e for i in(10,13) for e in rowedges(i,n)])
         tube('forearm',[(.299,.058,1),(.3015,.066,1),(.312,.068,1),(.345,.065,1),(.400,.055,1),(.455,.045,1),(.505,.040,.86),(.545,.040,.80)],12,C['skin'])
 def hands():
@@ -135,11 +135,16 @@ def neck():
     zs=T.t[::-1,0]
     def height(x,y):     # where the body surface is under a point
         r=(np.abs(x/T.t[:,1])**T.ex+np.abs((y-T.cy)/np.where(y<T.cy,T.t[:,2],T.t[:,3]))**T.ex);return T.t[np.nonzero(r<=1)[0][-1],0] if (r<=1).any() else T.t[0,0]
-    fold=[(.064,-.119,1.476),(.082,-.098,1.497),(.104,-.057,1.519),(.118,-.012,1.537),(.114,.034,1.552),(.086,.076,1.560),(.046,.101,1.565),(0,.108,1.567)]
-    edge=[(float(T.u_of_x(.150,1.412)),1.412),(.78,1.446),(1.05,1.474),(1.40,1.492),(1.75,1.490),(2.2,1.482),(2.7,1.476),(np.pi,1.474)]
+    # close to the neck, a narrow fall, long points: measured on the drawing (its shoulder corner, crest and point), the back carried on from there
+    fold=[(.064,-.119,1.476),(.082,-.098,1.495),(.102,-.057,1.515),(.110,-.012,1.532),(.105,.034,1.543),(.081,.070,1.550),(.043,.092,1.556),(0,.099,1.559)]
+    edge=[(float(T.u_of_x(.172,1.418)),1.418),(.86,1.468),(1.10,1.492),(1.45,1.498),(1.80,1.498),(2.2,1.496),(2.7,1.494),(np.pi,1.493)]
+    q_=np.array([[*f,*e] for f,e in zip(fold,edge)]);k_=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(q_[:,:3],axis=0),axis=1))]);w_=q_.copy();w_[2:-1]=.25*q_[1:-2]+.5*q_[2:-1]+.25*q_[3:];m_=np.gradient(w_,k_,axis=0);m_[-1,1:]*=[0,0,0,1,0][:5] if 0 else 1;t_=np.r_[k_[:2],np.linspace(k_[1],k_[-1],11)[1:]];o_=[]
+    for t in t_:
+        i=min(max(np.searchsorted(k_,t)-1,0),len(k_)-2);h_=k_[i+1]-k_[i];v=(t-k_[i])/h_;o_.append((2*v**3-3*v*v+1)*w_[i]+(v**3-2*v*v+v)*h_*m_[i]+(3*v*v-2*v**3)*w_[i+1]+(v**3-v*v)*h_*m_[i+1])
+    fold=[tuple(q[:3]) for q in o_];edge=[(q[3],q[4]) for q in o_];fold[-1]=(0.,*fold[-1][1:]);edge[-1]=(np.pi,edge[-1][1])
     st=[(f,e,1) for f,e in zip(fold,edge)]+[(f,e,-1) for f,e in zip(fold[-2::-1],edge[-2::-1])];lo,hi=.0145,.0185;R=[]
     for (x,y,z),(u,ze),sg in st:
-        lo=float(np.interp(u,[.70,1.5],[.0150,.0100]));hi=lo+.004
+        lo=float(np.interp(u,[.70,.95,1.5],[.0185,.0165,.0100]));hi=lo+.004
         f=np.array([x*sg,y,z]);e0,e1=T.on(u*sg,ze,lo),T.on(u*sg,ze,hi);r=nrm(np.array([f[0],f[1]-.004,0]));b=np.array([f[0],f[1],0])-r*.002;b[2]=z-.006 if z<1.50 else min(height(b[0],b[1])+.011,z-.006);q=(f+e1)/2+r*.004+Z*.008;mz=(z+ze)/2;q=T.on(float(T.u_of_x((x+T.at(u,ze)[0])/2,mz))*sg,mz,.026) if z<1.50 else q;q=q if height(q[0],q[1])<q[2]-.010 else np.append(q[:2],height(q[0],q[1])+.017);qi=q-r*.003-Z*.003
         R.append([b,f-r*.002,f+r*.002+Z*.002,q,e1,e0,qi,f+r*.0015-Z*.004,b+r*.004])
     R=np.array(R);V,F_=loft(R);k=R.shape[1];m=len(R);w=weight(np.concatenate([T.at(u*sg,np.full(k,ze)) for _,(u,ze),sg in st]));nk=np.tile([.6,.6,.6,.3,0,0,.3,.6,.6],m)*np.repeat([sm((f[2]-1.455)/.055) for f,_,_ in st],k);nk=np.maximum(nk,w['Neck']);w={a:v*(1-nk)/np.maximum(1-w['Neck'],1e-9) for a,v in w.items() if a!='Neck'};w['Neck']=nk
@@ -160,72 +165,35 @@ def watch():
     ribbon('chain',[c,c+dn*.036],[out]*2,.005,.005,C['goldB'],lambda V:{s+'Hand':np.ones(len(V))});flat('watch',e,.033,.012,C['goldB'],14,out,W);flat('dial',e+out*.012,.026,.003,C['white'],12,out,W)
     u=nrm(np.cross(out,dn))
     for a,L in((.5,.019),(-1.9,.013)): q=e+out*.0155;ribbon('hands',[q,q+(-dn*np.cos(a)+u*np.sin(a))*L],[out]*2,.0035,.0015,'#3b2c24',lambda V:{s+'Hand':np.ones(len(V))})
+LINKS=26
+def chainline(a,b,L):
+    """hangs from a to b, L long"""
+    d=np.linalg.norm(b-a);sag=np.sqrt(max(L*L-d*d,1e-6)*3/8*1.05);t=np.linspace(0,1,LINKS)[:,None];return a+(b-a)*t-Z*sag*4*t*(1-t)
+def chaintube(c):
+    R=[];t=nrm(np.gradient(c,axis=0))
+    for i in range(LINKS):
+        s_=nrm(np.cross(t[i],[.3,1,.2]));n=np.cross(s_,t[i]);r=(.0052,.0032)[i%2];s_,n=(s_,n) if i%4<2 else (n,s_);R.append(np.stack([c[i]+s_*r,c[i]+n*r*.8,c[i]-s_*r,c[i]-n*r*.8]))
+    R=np.array(R);V,F_=loft(R);return V,F_
+def chain():
+    """from the bottom of the watch to the blue rosette. It hangs by its weight: every pose has its own line (p['posed']); on the bones it is the standing one"""
+    w=next(p for p in S.parts if p['name']=='watch');r=next(p for p in S.parts if p['name']=='rosette');q=PIC(323,349);end=T.on(q[0],q[1],.0185)[None];we=T.weight(T.at(q[0],q[1])[None]);posed={}
+    for n,f in(('stand',stand),('hang',hang),('lost',lost),('rest',None)):
+        Rb,Tb=G.bones(f() if f else ({},{},np.zeros(3)));mv=lambda V,W:sum(np.asarray(k)[:,None]*(V@Rb[b].T+Tb[b]) for b,k in W.items());v=mv(w['V'],w['W']);b=mv(end,we)[0];c=v.mean(0);low=v[np.argmin(v[:,2])];a=np.array([c[0],c[1],low[2]+.003]);d=np.linalg.norm(b-a);posed[n]=chaintube(chainline(a,b,max(.285,d*1.06)))
+    V,F_=posed['stand'];k=sm(np.repeat(np.linspace(0,1,LINKS),4));H_='RightHand';W={H_:1-k};
+    for b,x in we.items(): W[b]=W.get(b,0)+k*x[0]
+    Rb,Tb=G.bones(stand());B0=np.zeros_like(V)
+    for i in range(len(V)): M=sum(W[b][i]*Rb[b] for b in W);t=sum(W[b][i]*Tb[b] for b in W);B0[i]=np.linalg.solve(M,V[i]-t)
+    p=part('pilot','watchchain',B0,F_,[C['goldB'] if (i//4)%2 else C['gold'] for i in range(len(F_))],W,A=np.zeros(len(V)));p['posed']={n:v for n,(v,_) in posed.items()}
 # ---------------------------------------------------------------- head
-KX,KY,KZ=1.24,1.17,1.17
-def blade(name,p,n,w,t=.45,col=None,k=6,A=0):
-    p=np.asarray(p,float);n=np.asarray(n,float);tn=nrm(np.gradient(p,axis=0));n=nrm(n-tn*(n*tn).sum(1,keepdims=True));sd=np.cross(tn,n);an=np.linspace(0,2*np.pi,k,endpoint=False)+np.pi/2;V,F_=loft([p[i]+np.outer(np.cos(an),sd[i])*w[i]/2+np.outer(np.sin(an),n[i])*w[i]*t/2 for i in range(len(p))]);part('head',name,V+S.HEAD,F_,col or C['hair'],H.HW,A=np.full(len(V),float(A)))
 def head():
-    n0=len(S.parts);old=H.jaw;H.jaw=lambda x:np.interp(np.abs(x),[0,.022,.038,.052,.066],[0,.002,.011,.026,.046]);H.face();H.jaw=old
-    for p in S.parts[n0:]:
-        v=(p['V']-S.HEAD);b=v[:,2]<-.012;wide=1+.20*np.exp(-((v[:,2]-.044)/.048)**2)*(v[:,2]>-.012);q=v*[KX,KY,KZ];q[:,0]*=wide
-        nk=sm((-.002-v[:,2])/.03);r=np.maximum(np.hypot(q[:,0],q[:,1]-.004),1e-6);q[:,0]*=1+nk*.36;q[:,1]=.004+(q[:,1]-.004)*(1+nk*.36)
-        g=lambda cx,cz,sx,sz:np.exp(-((q[:,0]-cx)/sx)**2-((q[:,2]-cz)/sz)**2)*(q[:,1]<-.05)
-        if p['name']=='ear': sg=np.sign(q[:,0].mean());m=q.mean(0);q=m+(q-m)*1.28+[sg*.009,.004,0]
-        q[:,1]-=.013*g(0,.090,.021,.017)+.007*g(0,.120,.011,.024)+.004*g(0,.018,.03,.016);p['V']=q+S.HEAD
-    sk=S.parts[n0];z=sk['V'][:,2];n=sm((1.485-z)/.06);n=np.where(sk['V'][:,1]<-.088,0,n);c=.4*sm((1.455-z)/.05);sk['W']={'Head':1-n,'Neck':n*(1-c),'UpperChest':n*c}
-    h=crewhair.Hair(sk['V']-S.HEAD,sk['F'],[(0,46),(18,46),(34,50),(48,57),(60,70),(70,84),(82,84),(98,88),(116,112),(135,128),(180,134)],.016,top=.012,back=.010,dark=H.HAIR2,light='#e8bd64');h.scalp();L=h.lock
-    # the back and the crown: broad locks like roof tiles, falling back and down, the ends a little loose
-    for ph,n,ln,w,li in((112,6,30,.052,.020),(90,7,36,.060,.024),(66,7,40,.066,.024),(42,6,44,.072,.020),(18,5,46,.074,.018)):
-        for i in range(n): t=180+(i-(n-1)/2)*(182 if ph>40 else 200)/n;x=np.sign(t-180) if abs(t-180)>1 else 0;L([(t,ph-8),(t+5*x,ph+ln*.45),(t-8*x+5*(-1)**i,ph+ln)],w,.010,li,curl=.016*(-1)**i)
-    # sides: from the temple back over the ear, ends standing off
-    for x in(-1,1): L([(x*58,58),(x*78,62),(x*98,70),(x*116,86)],.048,.009,.032,curl=-x*.018);L([(x*48,50),(x*72,50),(x*96,56),(x*114,72)],.054,.010,.036,curl=-x*.016);L([(x*62,66),(x*76,70),(x*92,76)],.030,.006,.016);L([(x*96,42),(x*110,56),(x*120,78)],.052,.009,.032,curl=x*.016);L([(x*126,82),(x*126,102),(x*120,122)],.044,.009,.024,curl=-x*.014)
-    # the top: from the forehead up and over to his left; low at the root, the ends loose and pointed
-    L([(-44,50),(-64,44),(-88,48),(-104,64)],.054,.010,.036,curl=-.018);L([(-36,46),(-56,33),(-92,32),(-114,46)],.060,.013,.040,curl=.018);L([(-28,44),(-42,24),(-110,18),(-140,36)],.062,.017,.036,curl=-.016)
-    L([(-18,43),(-20,23),(-60,5),(160,20)],.062,.021,.038,curl=.018);L([(-8,42),(-2,25),(40,10),(120,28)],.062,.024,.042,curl=-.018);L([(2,42),(10,27),(50,20),(100,38)],.060,.024,.042,curl=.018);L([(12,43),(24,31),(60,29),(94,50)],.058,.021,.042,curl=-.014);L([(23,44),(38,36),(68,39),(94,60)],.054,.016,.038,curl=.018);L([(33,48),(50,44),(74,51),(96,68)],.048,.011,.034,curl=-.014)
-    # loose ends on the outline, as drawn
-    for P,w,l,c in(([(-60,26),(-50,14),(-20,4)],.042,.066,-.030),([(-24,24),(0,10),(80,8)],.044,.072,.030),([(20,26),(50,18),(84,24)],.042,.066,-.026),([(150,10),(70,20),(84,40)],.040,.058,.024),([(-66,40),(-84,44),(-96,56)],.042,.060,.024),([(-60,54),(-82,62),(-94,76)],.038,.050,.020),([(72,42),(88,52),(98,68)],.042,.058,-.022),([(-130,24),(-112,34),(-100,46)],.040,.054,-.022)): L(P,w,.020,l,curl=c,full=.3)
-    # strands on the forehead
-    L([(6,30),(-2,44),(-15,57),(-31,67)],.034,.016,.012,curl=.012,k=10);L([(4,32),(10,47),(19,59),(17,70)],.027,.013,.016,curl=-.006,k=9);L([(-16,34),(-28,48),(-46,60)],.028,.012,.016,curl=-.010,k=8);L([(20,38),(31,49),(44,57)],.024,.010,.014,curl=.008,k=7)
-    # sideburns: on the skin, from the temple in front of the ear down the jaw, narrowing to a point on the cheek
-    for x in(-1,1): L([(x*65,68),(x*67,90),(x*62,112),(x*44,127)],.060,.010,.005,on='skin',root=.5,full=.5,tip=.12);L([(x*75,80),(x*75,104),(x*68,126)],.036,.010,.016,on='skin',k=7);L([(x*69,92),(x*66,112),(x*54,129)],.040,.011,.014,on='skin',k=7)
-    tufts(h)
-def tufts(h):
-    for x in(-1,1):
-        for P,w,li,c in(([(66,98),(74,112),(84,120)],.030,.020,.010),([(63,108),(69,122),(78,131)],.030,.022,.010),([(56,114),(59,128),(66,140)],.028,.020,.010),([(46,118),(46,130),(50,140)],.024,.012,.008),([(70,86),(78,98),(87,104)],.022,.012,.006)): h.lock([(x*a,b) for a,b in P],w,.010,li,curl=x*c,on='skin',k=6,root=.8,full=.3)
+    """measured and traced from the approved drawings: bform.py (form), bface.py (pictures), btrace.py + bmesh.py + bhead.py (hair)"""
+    import bhead as BH
+    BH.add(part,S.HEAD)
 def build():
-    S.parts.clear();legs();boots();belt();underwear();vest();medals();arms();hands();neck();watch();head();S.parts[:]=[p for p in S.parts if not p.get('drop')];return S.parts
-# ---------------------------------------------------------------- face pictures: measures in his own millimetres
+    S.parts.clear();legs();boots();belt();underwear();vest();medals();arms();hands();neck();watch();chain();head();S.parts[:]=[p for p in S.parts if not p.get('drop')];return S.parts
 def faces():
-    from PIL import Image,ImageDraw,ImageFilter
-    P0=F.P;F.P=lambda p:P0(np.asarray(p,float)/[KX,1.25]);F.SK=tuple(int(C['skin'][i:i+2],16) for i in(1,3,5));P,st,sp=F.P,F.stroke,F.spline;INK,LINE=F.INK,(168,84,60);NN=F.N
-    def eye(im,s,cx,cz,op,iris):
-        m=lambda p:[(cx+s*x,cz+z*op) for x,z in p];u=sp(m([(-20,-3),(-13,8),(0,13.5),(12,11),(21,1)]));lo=sp(m([(21,1),(14,-8),(0,-11.5),(-12,-9.5),(-20,-3)]));k=Image.new('L',im.size,0);ImageDraw.Draw(k).polygon(P(np.vstack([u,lo])),fill=255);e=Image.new('RGB',im.size,(252,250,246));d=ImageDraw.Draw(e);d.polygon(P(np.vstack([u,(u-[0,3.4])[::-1]])),fill=(224,212,210))
-        el=lambda rx,rz,ox=0,oz=0:P([(cx+s*-1+ox+rx*np.cos(t),cz+.5+oz+rz*np.sin(t)) for t in np.linspace(0,6.283,60)]);r=iris
-        d.polygon(el(r,r*1.15),fill=(38,82,52));d.polygon(el(r*.84,r*.98),fill=(84,150,92));d.polygon(el(r*.46,r*.55),fill=(20,34,26));d.polygon(el(r*.28,r*.30,-r*.35,r*.45),fill=(255,255,255));im.paste(e,mask=k);d=ImageDraw.Draw(im)
-        st(d,m([(-21,-4),(-13,8.4),(0,14),(12,11.5),(22.5,.5)]),[1.,2.6,3.2,3.6,2.2],INK);st(d,m([(20,-1),(13,-8.6),(0,-12),(-9,-11)]),[1.4,1.6,1.4,.4],INK);st(d,m([(-13,15),(0,20),(14,16)]),[.4,1.3,.4],LINE)
-    for kind in('calm','lost'):
-        im=Image.new('RGB',(NN,NN),F.SK);b=Image.new('L',(NN,NN),0);d=ImageDraw.Draw(b);d.polygon(P(sp([(-76,118),(-40,124),(0,116),(40,124),(76,118),(62,88),(20,92),(0,96),(-20,92),(-62,88),(-76,118)])),fill=150 if kind=='calm' else 60);im.paste((232,122,98),mask=b.filter(ImageFilter.GaussianBlur(F.px(6))));d=ImageDraw.Draw(im)
-        for s in(-1,1):
-            for i in range(6): x=34+i*6.2;st(d,[(s*x,101),(s*(x+4),110)],[.4,1.1],(208,98,76))
-        rng=np.random.default_rng(4)
-        for i in range(70):
-            x,z=rng.uniform(-56,56),rng.uniform(8,36);z+=max(0,abs(x)-26)*.55;st(d,[(x,z),(x+rng.uniform(-1,1),z-3.4)],[.9,.5],(214,146,104))
-        # nose
-        d.polygon(P(sp([(-3,132),(-9,108),(-15,96),(-6,90),(-7,102),(-3,132)])),fill=(222,146,118));st(d,[(-6,134),(-11,112),(-17,100),(-14,92),(-6,90)],[.5,1.5,2.,1.9,1.],LINE);st(d,[(5,89.5),(13,91.5),(15.5,98)],[1.7,1.5,.5],LINE)
-        for s in(-1,1): eye(im,s,s*44,147,1. if kind=='calm' else 1.22,8.2 if kind=='calm' else 6.0)
-        d=ImageDraw.Draw(im);h=0 if kind=='calm' else 6
-        for s in(-1,1):   # worried: high in the middle
-            q=[(s*13,191+h),(s*27,187+h),(s*47,174+h*.6),(s*71,156+h*.3)];st(d,q,[7,13.,11.5,3.5],(138,82,34));st(d,q,[4.6,10.4,9.,1.6],(206,146,58));st(d,[(s*6,188+h),(s*8,177+h),(s*7,170+h)],[.4,1.6,.5],LINE);st(d,[(s*8,203+h),(s*18,206+h),(s*28,203+h)],[.4,1.3,.4],LINE)
-        for x,z in((60,196),(76,137)): q=sp([(x,z+9),(x+4,z),(x,z-5),(x-4,z),(x,z+9)]);d.polygon(P(q),fill=(238,240,240));st(d,[(x,z+9),(x+4,z),(x,z-5),(x-4,z),(x,z+9)],[.6,1.2,1.3,1.2,.6],(120,110,112))
-        if kind=='calm':
-            g_=lambda q:[(x*1.13,66+(z-66)*1.18) for x,z in q];sp0=sp;st0=st;sp=lambda q:sp0(g_(q));st=lambda d,q,*k:st0(d,g_(q),*k)
-            up=sp([(-41,71),(-24,67),(0,66),(24,70),(42,79)]);lo=sp([(42,79),(36,60),(18,49),(-6,46.5),(-28,53),(-41,71)]);d.polygon(P(np.vstack([up,lo])),fill=(255,253,247));st(d,[(-36,60.5),(-16,57),(8,57.5),(38,67)],[.5,1.1,1.1,.5],(190,176,170))
-            for a,z in((-16,8),(0,8),(16,8)): st(d,[(a,57+8+a*.06),(a,57-6+a*.06)],[.6,.6],(214,204,198))
-            st(d,[(-44,74),(-39,70),(-24,67),(0,66),(24,70),(41,78),(45,83)],[1,2.2,2.,2.,2.,2.2,1],INK);st(d,[(42,79),(36,60),(18,49),(-6,46.5),(-28,53),(-41,71)],[1.8,2.1,2.1,2.1,2.1,1.6],INK);st(d,[(-52,84),(-54,70),(-47,60)],[.4,1.3,.4],LINE);st(d,[(53,92),(56,78),(50,66)],[.4,1.3,.4],LINE)
-            sp,st=sp0,st0
-        else:
-            q=np.vstack([sp([(-22,62),(-10,72),(0,74),(10,72),(22,62)]),sp([(22,62),(16,46),(0,43),(-16,46),(-22,62)])]);d.polygon(P(q),fill=(112,38,36));d.polygon(P(sp([(-16,67),(0,72),(16,67),(10,63),(-10,63),(-16,67)])),fill=(255,253,247));st(d,[(-23,61),(-10,72),(0,74),(10,72),(23,61)],[1.4,2.2,2,2.2,1.4],INK);st(d,[(22,62),(16,46),(0,43),(-16,46),(-22,62)],[1.4,2,1.7,2,1.4],INK)
-        st(d,[(-10,30),(0,28.5),(10,30)],[.4,1.5,.4],LINE);im.resize((1536,1536),Image.LANCZOS).save(f'{HERE}/face-{kind}-big.png');im.resize((512,512),Image.LANCZOS).save(f'{HERE}/barnaby_face_{kind}.png')
+    import bface
+    bface.main()
 # ---------------------------------------------------------------- poses
 def feet(D,A,root,l,r):
     A['LeftFoot']=rz(16);A['RightFoot']=rz(-26);A['LeftToes']=A['LeftFoot'];A['RightToes']=A['RightFoot'];limb(D,A,root,'RightUpperLeg','RightLowerLeg','RightFoot',r,(-.3,-1,0));limb(D,A,root,'LeftUpperLeg','LeftLowerLeg','LeftFoot',l,(.3,-1,0))
@@ -237,10 +205,17 @@ def lost():
     """terrified: hands at his neckerchief, head drawn in"""
     D={'Hips':rx(5),'Spine':rx(6),'Chest':rx(6),'UpperChest':rx(3),'Neck':rx(-4),'Head':rx(-10)@rz(-5),'LeftShoulder':ry(-12)@rz(6),'RightShoulder':ry(12)@rz(-6)};A={};root=np.array([0,.045,-.040]);feet(D,A,root,(.150,-.070,.121),(-.165,.080,.121))
     limb(D,A,root,'RightUpperArm','RightLowerArm','RightHand',(-.110,-.345,1.230),(-1,.1,-.9));limb(D,A,root,'LeftUpperArm','LeftLowerArm','LeftHand',(.110,-.350,1.200),(1,.1,-.9));hand(A,'Right',(.45,.10,.9),(.45,1,0));hand(A,'Left',(-.45,.10,.9),(-.45,1,0));curl(D,'Right',50,62,20,20);curl(D,'Left',50,62,20,20);return D,A,root
+GRIP,DROP=.325,(.345,-.105)     # half the distance between the hands; his shoulders: behind the wrists, above them
 def hang():
-    g=G.hang();return g
+    """lies almost level under the kite as Tam does: arms forward to the bar, head up, legs behind"""
+    D={'Hips':rx(80),'Spine':rx(-6),'Chest':rx(-8),'UpperChest':rx(-7),'Neck':rx(-20),'Head':rx(-24),'LeftShoulder':rz(6)@ry(-6),'RightShoulder':rz(-6)@ry(6)};A={};root=np.zeros(3)
+    R,Tr=G.fk(D,A,root);h=R['Hips']@J['Hips']+Tr['Hips']
+    for s,x in(('Left',1),('Right',-1)):
+        sh=R[s+'UpperArm']@J[s+'UpperArm']+Tr[s+'UpperArm'];limb(D,A,root,s+'UpperArm',s+'LowerArm',s+'Hand',(x*(GRIP+.006),sh[1]-DROP[0],sh[2]+DROP[1]),(x*1.,.25,-.55));hand(A,s,(x*-.05,-1,.10),(0,-.10,-1));curl(D,s,72,78,30,30)
+        limb(D,A,root,s+'UpperLeg',s+'LowerLeg',s+'Foot',(x*(.155+.02*(x>0)),h[1]+(.735 if x<0 else .705),h[2]+(.022 if x<0 else .070)),(x*.22,-.1,-1));A[s+'Foot']=A[s+'LowerLeg']@rx(40);A[s+'Toes']=A[s+'Foot']@rx(6)
+    return D,A,root
 def parts():
-    P=build();o=dict(name='barnaby',parts=[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface')} for p in P],J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in(('stand',stand),('hang',hang),('lost',lost))},objects=['pilot','head'],face=HERE+'/barnaby_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
+    P=build();o=dict(name='barnaby',parts=[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface','posed')} for p in P],J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in(('stand',stand),('hang',hang),('lost',lost))},objects=['pilot','head'],face=HERE+'/barnaby_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
 def look():
     import toon as T
     from PIL import Image
@@ -251,7 +226,7 @@ def look():
     for p in P:
         d=[(f[i],f[(i+1)%len(f)]) for f in p['F'] for i in range(len(f))];s=set(d);bad=[k for k in d if (k[1],k[0]) not in s]
         if bad: print('open',p['name'],len(bad))
-    f=Image.open(HERE+'/face-calm-big.png');o=Image.new('RGB',(2300,1000));x=0
+    f=Image.open(HERE+'/barnaby_face_calm.png');o=Image.new('RGB',(2300,1000));x=0
     for pose,az in((stand,0),(stand,38),(stand,180),(hang,150)):
         R,Tr=G.bones(pose());M=T.merge(G.moved(P,R,Tr));m=M['V'].mean(0)*[1,1,0]+[0,0,.95 if pose is stand else 1.0];o.paste(T.view(M,az,3,m,2.0,575,1000,face=f),(x,0));x+=575
     o.save(HERE+'/_look.png')

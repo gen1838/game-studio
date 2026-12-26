@@ -2,9 +2,7 @@
 python3 barnaby.py faces | parts | look"""
 import os,sys,pickle,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__))
-for q in('tam','tam-game'):
-    if os.path.isdir(os.path.join(HERE,'..',q)): sys.path.insert(1,os.path.abspath(os.path.join(HERE,'..',q)));break
-sys.path.insert(1,os.path.join(HERE,'..'))
+sys.path.insert(1,os.path.join(HERE,'base'));sys.path.insert(1,os.path.join(HERE,'..'))
 import shape as S,headshape as H,facepaint as F,crewhair
 from shape import nrm,sm,ring,loft,part,ribbon,rowedges,chainw,X,Y,Z
 C=S.COL;C.update(hair='#dcaa52',skin='#f3b494',jacket='#365943',jacketB='#3b5f49',trouser='#6d5139',leather='#5f4132',belt='#54362a',shirt='#efe2c8',shirtB='#e8dabd',red='#b93a2f',redB='#a5322a',gold='#d0a144',goldB='#a57f3a',blue='#3d5f9c',yellow='#dcb040',white='#f4eedd',sole='#3f342b',brass='#b8914a')

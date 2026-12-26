@@ -64,7 +64,9 @@ def tell(v):
     return '%d mm wide'%(1000*np.linalg.norm(v.max(0)-v.min(0)))
 if __name__=='__main__':
     poses={n:G.bones(f()) for n,f in(('stand',B.stand),('hang',B.hang),('lost',B.lost))};poses['rest']=G.bones(({},{},np.zeros(3)))
-    P=B.build();L=layers(P);names=list(L);path=[('rest','stand'),('stand','hang'),('hang','lost'),('lost','stand')];found={};hidden=[0];touch=[0]
+    P=[p for p in B.build() if p['name'] not in('lock','burn','mass','lines','glint','ear')];L=layers(P);names=list(L);path=[('rest','stand'),('stand','hang'),('hang','lost'),('lost','stand')];found={};hidden=[0];touch=[0]
+    import os
+    if os.environ.get('PART'): path=[('hang','lost'),('lost','stand')] if os.environ['PART']=='arms' else [('rest','stand'),('stand','hang'),('hang','lost')];names=[n for n in names if n in('skin','shirt','collar','vest','sleeve','neckerchief','neckerchief ends')]
     for a,b in path:
         for t in np.linspace(0,1,STEPS):
             R,Tr=between(poses[a],poses[b],t);Q=G.moved(P,R,Tr);M=layers(Q);here=[]
