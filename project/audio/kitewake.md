@@ -12,7 +12,7 @@ Puffs 0:00, valve 0:01, gears 0:05, then Doorstep 0:12, Shrug 0:17, Sunday 0:24,
 
 ## The list: 119 files, 19 MB
 
-- **Air:** three winds, thinner when slow; light flutter from 26 m/s down, clear below 18; warm air rises, sinking air falls; rivals passing, harbour. **Unheard:** `kitewake-climb.mp3`.
+- **Air:** three winds, thinner when slow; light flutter from 26 m/s down, clear below 18; warm air rises, sinking air falls; rivals passing, harbour. Heard and accepted by the owner (D43): `kitewake-climb.mp3`.
 - **Kites:** whistle; a friend's "got him", two short falling notes (Vesna, 16); crossbow, winding clicks that rise as it fills, passing bolts, hits, tear, slip, stall, landing, line, falls.
 - **Bells:** eight pilots, each with its own note *and* rhythm; seven harbours; six theme bells; the great bell; the false one, which goes flat.
 - **People:** eight personal sounds; text tick; tin horn.
