@@ -45,6 +45,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_physics_priority = -100
 	add_child(_preparing)
+	var ahead := Ahead.new()
+	ahead.name = "Ahead"
+	add_child(ahead)
 	var build: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://core/build.json")) if FileAccess.file_exists("res://core/build.json") else null
 	if build is Dictionary:
 		build_id = build["id"]

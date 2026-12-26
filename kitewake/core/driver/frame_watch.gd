@@ -70,10 +70,11 @@ func run(file: String, t: Check) -> void:
 		_way = load("res://core/preparing.gd").get(&"drawing") if ResourceLoader.exists("res://core/preparing.gd") else ""
 		_drawing = Time.get_ticks_usec())
 	RenderingServer.frame_post_draw.connect(func() -> void: _drawn = Time.get_ticks_usec())
-	for i in 30:
-		await get_tree().process_frame
+	var title := await _title()
 	var summary := PackedStringArray(["%s, %s, %s, window %s, V-Sync %s" % [Game.build_id, RenderingServer.get_video_adapter_name(), OS.get_name(), DisplayServer.window_get_size(),
 		"off" if DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED else "ON, could not be turned off"]])
+	if not title.is_empty():
+		summary.append(title)
 	_from = asked.get("from", 0.0)
 	if asked.get("bare", false) and ResourceLoader.exists("res://core/preparing.gd"):
 		load("res://core/preparing.gd").set(&"on", false)
@@ -102,6 +103,25 @@ func run(file: String, t: Check) -> void:
 	note.close()
 	for line: String in summary:
 		print("MEASURE %s" % line)
+
+
+## Waits at the title until core/ahead.gd has read everything. Nobody may see that in the title's picture.
+func _title() -> String:
+	for i in 30:
+		await get_tree().process_frame
+	var ahead := Game.get_node_or_null(^"Ahead")
+	if ahead == null:
+		return ""
+	var begun := Time.get_ticks_usec()
+	var longest := 0.0
+	var pictures := 0
+	while not ahead.call(&"is_done") and Time.get_ticks_usec() - begun < 60000000:
+		var before := Time.get_ticks_usec()
+		await get_tree().process_frame
+		longest = maxf(longest, (Time.get_ticks_usec() - before) / 1000.0)
+		pictures += 1
+	return "title: reading ahead took %.1f s in %d pictures, the longest %.0f ms\n  %s: no picture at the title over %.0f ms" % [
+		(Time.get_ticks_usec() - begun) / 1000000.0, pictures, longest, "FAILED" if longest > STOP else "passed", STOP]
 
 
 ## Those scripted players of the levels' checks who finish these flights.
