@@ -212,6 +212,28 @@ static func lighter(mesh: ArrayMesh, triangles: int, crease := 38.0) -> ArrayMes
 	var light := ArrayMesh.new(); light.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	return light
 
+## Nothing takes root on a wall: takes the grass off every face steeper than `lies` and higher than `tall` metres. Lower
+## ones keep the blades that hang over a ledge's edge.
+static func bare_walls(mesh: ArrayMesh, tall: float, lies := 0.72) -> ArrayMesh:
+	var arr := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]; var ways: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var cols: PackedColorArray = arr[Mesh.ARRAY_COLOR]; var tri: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var twin := {}
+	for i in range(0, tri.size(), 3):
+		var a := v[tri[i]]; var b := v[tri[i + 1]]; var c := v[tri[i + 2]]
+		var high := maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
+		if (c - a).cross(b - a).normalized().y > lies or high < tall: continue
+		for k in 3:
+			var one := tri[i + k]
+			if not twin.has(one):
+				twin[one] = v.size(); v.append(v[one]); ways.append(ways[one])
+				cols.append(Color(cols[one].r, cols[one].g, cols[one].b, minf(cols[one].a, 0.12)))
+			tri[i + k] = twin[one]
+	var out := []; out.resize(Mesh.ARRAY_MAX)
+	out[Mesh.ARRAY_VERTEX] = v; out[Mesh.ARRAY_NORMAL] = ways; out[Mesh.ARRAY_COLOR] = cols; out[Mesh.ARRAY_INDEX] = tri
+	var made := ArrayMesh.new(); made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	return made
+
 func _q(t: PackedInt32Array, a: int, b: int, c: int, d: int, s: bool) -> void:
 	if s: t.append_array([a, c, b, a, d, c])
 	else: t.append_array([a, b, c, a, c, d])

@@ -1,19 +1,24 @@
 {
   "makes": "Bells, boilers and pipes. The harbour and the foundry lie in the middle of a ring of hills; the handle leads away from Doorstep",
   "seed": 61,
-  "cell": 4.4,
-  "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#ebebe0", "roof": "#9c5a36", "trim": "#4d7565"},
+  "cell": 2.6, "triangles": [118000, 22000],
+  "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#aa9f91", "roof": "#eca182", "trim": "#4d7565"},
   "band": 0.03,
-  "hill": {"pow": 0.86, "wobble": 0.08, "wild": 0.6, "wild_side": 1.4, "levels": [0, 26, 54, 84, 112], "soft": 9},
+  "hill": {"pow": 0.86, "wobble": 0.08, "wild": 0.42, "blocks": [0.03, 1.5, 2.2, 0.9], "wild_side": 1.4, "levels": [0, 26, 54, 84, 112], "soft": 5},
   "hills": {"12": {"levels": [0, 34], "pow": 1.0, "soft": 3}, "13": {"levels": [0, 30], "pow": 1.0, "soft": 3}, "14": {"levels": [0, 28], "pow": 1.0, "soft": 3}},
-  "root": {"rough": 7, "bed": 14, "pow": 0.55},
+  "shelf": {"blocks": [0.03, 1.0, 1.2, 0.5]},
+  "root": {"rough": 0, "pow": 0.55, "drift": [18, -8], "blocks": [0.03, 2.8, 3.2, 1.1]},
+  "streaks": [[-90, 84, -148, 56, 2.4], [94, 84, -133, 56, 2.0], [164, 54, 14, 44, 2.2], [-140, 84, 58, 56, 2.0], [66, 54, 148, 44, 2.0]],
+  "damp": 44,
   "bounds": [[120, -60, 130], [404, 196, 424]],
   "extra": [
     {"kind": "chain", "points": [[172, -8, 182], [232, 18, 246], [292, 62, 308], [338, 116, 356], [362, 158, 382], [356, 178, 376], [340, 172, 358]], "radii": [38, 24, 18, 14, 11, 9, 6], "rough": 3, "bed": 12, "soft": 14}
   ],
   "limewash": [[-7, -1, 0.95, 0.75]],
   "bells": {"harbour": {"at": [20, -17], "high": 14}},
+  "houses": {"house_small": ["ladle_low", "ladle_shop"], "house_tall": ["ladle_tall"]},
   "machines": [
+    {"type": "main_house", "what": "ladle_house", "at": [-37, 1], "yaw": 1.2, "earth": ["#8d8172", 8.5, 9.5, 0.4, 5.5]},
     {"type": "one", "what": "furnace", "at": [36, -56], "yaw": 2.3}
   ],
   "props": [

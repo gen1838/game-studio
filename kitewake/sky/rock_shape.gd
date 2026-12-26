@@ -55,6 +55,7 @@ class Prim:
 					var m := smoothstep(0.05, 0.25, RockShape.n1.get_noise_2d(u.x * 80.0 + 200.0, u.y * 80.0 + p.y * 0.8) + wild * (0.5 - 0.75 * maxf(u.dot(Vector2(cos(wa), sin(wa))), 0.0)))
 					R = lerpf(step_r(p.y) * (1.0 + wob * 0.45 * w), sm + 1.5, m)
 				if p.y < 0.0: return maxf((l - r) * 0.8, -p.y - 2.0)
+				if not blocks.is_empty(): return RockShape.smax((l - R - _stone(p0, l - R, 1.0)) * 0.8, p.y - h + 2.0, 0.6)
 				return RockShape.smax((l - R) * 0.8, p.y - h + 2.0, 4.0)
 			"shelf":
 				var q := Vector2(p.x / st.x, p.z / st.y); var l := q.length(); var u := q / maxf(l, 0.01)
@@ -90,7 +91,7 @@ var prims: Array[Prim] = []
 var lime: Array = []
 var grass_above := -3.0
 var grass_bare := 0.0
-var spots: Array = [] # [x, y, z, radius, "bare" or "lime" or "wet"], or [x, top, z, length, "streak", half width]
+var spots: Array = [] # [x, y, z, radius, "bare" or "lime" or "wet"]
 ## Up to this height the side away from the sun stays dark with damp.
 var damp := 0.0
 func _init(d: Dictionary) -> void:
@@ -119,9 +120,13 @@ func sdf(p: Vector3) -> float:
 			"cut": d = smax(d, -e, q.k)
 			"keep": d = smax(d, e, q.k)
 	return d
+## Plain stone stands between damp and limewash, so that white fades into plain stone and never through damp. What is
+## below PLAIN look/land.gdshader paints as damp, and white begins at 0.35.
+const PLAIN := 0.18
+const DAMP := 0.0
 ## Limewash, grass allowed, and how much light the stone gives back.
 func tint(p: Vector3, n: Vector3) -> Vector3:
-	var l := 0.0
+	var l := PLAIN
 	for b in lime: # [bottom, top, strength, steepest up-facing allowed]
 		l = maxf(l, smoothstep(b[0] - 2.5, b[0], p.y) * smoothstep(b[1] + 0.8, b[1], p.y) * b[2] * smoothstep(b[3] + 0.12, b[3], n.y))
 	var grass := 1.0 if p.y > grass_above else 0.12
@@ -131,20 +136,32 @@ func tint(p: Vector3, n: Vector3) -> Vector3:
 			var from := Vector2(p.x, p.z) - q.axis(p.y - q.at.y)
 			if (q.cliffs.windy(from.angle()) > 0.5 and n.y < 0.95) or q.cliffs.bare(from.angle()) > 0.3: grass = 0.12
 	for one: Array in spots:
-		if one[4] != "streak" and p.distance_to(v3(one)) < one[3]:
+		if p.distance_to(v3(one)) < one[3]:
 			match one[4]:
 				"bare": grass = 0.12
 				"lime": l = 1.0; grass = 0.12
-				"wet": light = 0.45; grass = 0.12
-		if one[4] == "streak" and p.y < one[1] and p.y > one[1] - one[3] and absf(n.y) < 0.8: # water that ran down from here
-			var off := v2([p.x - one[0], p.z - one[2]])
-			var round_ := Vector2(one[0] + 15.0, one[2]).normalized() # along the wall
-			var fall: float = (one[1] - p.y) / one[3]
-			if off.length() < 16.0 and absf(off.dot(round_.orthogonal()) + n2.get_noise_2d(p.y * 3.0, one[0]) * 1.6) < lerpf(one[5], 0.5, fall):
-				light = 0.4; grass = 0.12
-	if damp > 0.0 and n.z < -0.35 and absf(n.y) < 0.7 and p.y < damp + n1.get_noise_2d(p.x * 1.5, p.z * 1.5) * 24.0: # no sun ever dries it
-		light = minf(light, 0.62)
+				"wet": l = DAMP; light = 0.45; grass = 0.12
+	if damp > 0.0 and absf(n.y) < 0.8 and n.z < 0.25 and _shaded(p) and l <= PLAIN:
+		l = DAMP
 	return Vector3(l, grass, light)
+## The side of a hill, or of the whole island below its rim, that no sun ever dries. The damp climbs as high as `damp`
+## in the middle of that side and sinks towards its ends, with an uneven edge.
+func _shaded(p: Vector3) -> bool:
+	var on := Vector2(p.x, p.z)
+	var way := on
+	if p.y > 0.5:
+		var least := 1e9
+		for q in prims:
+			if q.kind == "hill":
+				var from := on - q.axis(p.y - q.at.y)
+				if from.length() - q.smooth_r(p.y - q.at.y) < least:
+					least = from.length() - q.smooth_r(p.y - q.at.y)
+					way = from if least < 25.0 else on
+	var north := -way.normalized().y
+	if north < 0.15:
+		return false
+	var uneven := n1.get_noise_2d(p.x * 2.5, p.z * 2.5) * 16.0
+	return p.y < damp * smoothstep(0.1, 0.75, north) + uneven and p.y > -34.0 * smoothstep(0.1, 0.75, north) + uneven
 func ground(x: float, z: float, y: float) -> float:
 	for i in 500:
 		if sdf(Vector3(x, y, z)) < 0.05: return y
