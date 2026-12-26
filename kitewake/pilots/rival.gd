@@ -121,6 +121,9 @@ var _rested_at := 0.0
 var _volley_over_at := -INF
 var _bolts := 0
 var _wide := false
+## The side of you on which the wide volley passes: 1 his right, -1 his left.
+var _wide_side := 1.0
+var _wide_aim := Vector3.ZERO
 var _judged := false
 var _clean := false
 ## A slip is needed for a clean dodge, a miss alone is not enough.
@@ -663,7 +666,7 @@ func _flying_away() -> float:
 
 func _warn() -> Vector3:
 	var wish := _lead()
-	if not aim_fixed:
+	if _wide or not aim_fixed:
 		aim = wish
 	if _time - _warned_at >= warning_seconds():
 		_go(VOLLEY, "the warning is over")
@@ -671,11 +674,17 @@ func _warn() -> Vector3:
 	return wish
 
 
+func _bolt_due() -> bool:
+	return state == VOLLEY and _time - _warned_at >= warning_seconds() + _bolts * number(&"volley_gap")
+
+
 func _volley(delta: float) -> Vector3:
 	var wish := _lead()
-	if not aim_fixed:
+	if _wide:
+		aim = wish
+	elif not aim_fixed:
 		aim = _turned(aim, wish, deg_to_rad(number(&"aim_follow")) * delta)
-	if _time - _warned_at >= warning_seconds() + _bolts * number(&"volley_gap"):
+	if _bolt_due():
 		_fire = true
 		_bolts += 1
 		if _bolts >= int(number(&"volley_size")):
@@ -750,6 +759,9 @@ func open_seconds() -> float:
 
 func _raise_pennant(from_the_front: bool) -> void:
 	head_on = from_the_front
+	# Where the bolts cross your way in front of you, so that you see them.
+	_wide_side = -1.0 if _flat(_to).cross(Vector3.UP).dot(_your_nose) < 0.0 else 1.0
+	_wide_aim = Vector3.ZERO
 	aim = _lead()
 	aim_fixed = false
 	hits = 0
@@ -975,10 +987,80 @@ func _on_bell_rung(kite: Node3D, at: Vector3) -> void:
 # Steering
 
 func _lead() -> Vector3:
-	var meet := _you + _your_velocity * _distance / Rules.num("player_arms.bolt_speed")
-	if _wide:
-		meet += _flat(_to).cross(Vector3.UP) * number(&"wide_by")
-	return (meet - _at).normalized()
+	if _wide and state in [WARN, VOLLEY]:
+		# For each bolt anew. Between them only his nose follows it.
+		if state == WARN and _tick % 6 == 0 or _bolt_due() or _wide_aim == Vector3.ZERO:
+			_wide_aim = _wide_of_you()
+		return _wide_aim
+	return (_you + _your_velocity * _distance / Rules.num("player_arms.bolt_speed") - _at).normalized()
+
+
+## "First one's wide" is a promise: just beyond the place that you could reach at most, whatever you do from now
+## on. While you can still slip that is more than a slip away. After your slip it is close beside you.
+func _wide_of_you() -> Vector3:
+	var straight := _you + _your_velocity * _distance / Rules.num("player_arms.bolt_speed") - _at
+	var ways: Array[float] = [_wide_way(1.0), _wide_way(-1.0)]
+	var ahead := Vector3.FORWARD.signed_angle_to(_flat(straight), Vector3.UP)
+	var off: Array[float] = [absf(angle_difference(ahead, ways[0])), absf(angle_difference(ahead, ways[1]))]
+	# On the side where they come nearest, but not to and fro.
+	var now := 0 if _wide_side > 0.0 else 1
+	if off[1 - now] < off[now] - deg_to_rad(number(&"wide_other_side")):
+		_wide_side = -_wide_side
+		now = 1 - now
+	return _pitched(Vector3.FORWARD.rotated(Vector3.UP, ways[now]), rad_to_deg(asin(straight.normalized().y)))
+
+
+## The compass direction of a bolt that passes you on this side even if you throw yourself at it: 1 his right.
+## You turn that way level, or nearer to him, or diving: he shoots past the furthest of the three.
+func _wide_way(side: float) -> float:
+	var across := _flat(_to).cross(Vector3.UP) * side
+	var middle := Vector3.FORWARD.signed_angle_to(_flat(_to), Vector3.UP)
+	var most := -INF
+	for goal: Vector3 in [across, (across - _flat(_to)).normalized(), _pitched(across, -40.0)]:
+		var to := _you_could_be(goal, across) - _at
+		var far := maxf(Vector2(to.x, to.z).length(), 1.0)
+		var clear := Rules.num("first_rival.hit_radius_on_you") + number(&"wide_spare")
+		most = maxf(most, -side * angle_difference(middle, Vector3.FORWARD.signed_angle_to(_flat(to), Vector3.UP)) + asin(minf(clear / far, 1.0)))
+	return middle - side * most
+
+
+## Where a bolt that leaves now could meet you if you turned to `goal` and slipped `across`.
+func _you_could_be(goal: Vector3, across: Vector3) -> Vector3:
+	const STEP := 1.0 / 20.0
+	var you := _double(target.get(&"model"))
+	var air := Air.sample(_you)
+	var asked := KiteInput.new()
+	var speed := Rules.num("player_arms.bolt_speed")
+	# Another slip counts on top at its full length: pressed at the right moment it costs you no way.
+	var ready := you.slip_wait
+	var sideways := 0.0
+	var there := you.position
+	var seconds := 0.0
+	while seconds * speed < there.distance_to(_at) and seconds < Rules.num("player_arms.bolt_life"):
+		var turn := _flat(you.heading()).signed_angle_to(_flat(goal), Vector3.DOWN)
+		asked.steer = Vector2(clampf(turn * 4.0, -1.0, 1.0), clampf((asin(goal.y) - you.pitch) * 4.0, -1.0, 1.0))
+		you.step(asked, air, STEP)
+		seconds += STEP
+		if seconds > ready:
+			sideways = maxf(sideways, absf(Vector3(cos(you.yaw), 0.0, -sin(you.yaw)).dot(across)))
+		var left := 1.0 - clampf((seconds - ready) / Rules.num("dodge.slip_time"), 0.0, 1.0)
+		there = you.position + across * sideways * Rules.num("dodge.slip_distance") * (1.0 - left * left)
+	return there
+
+
+## Your kite as it is now, to try out what you could do.
+func _double(yours: FlightModel) -> FlightModel:
+	if yours == null:
+		return FlightModel.new(_you, atan2(-_your_nose.x, -_your_nose.z), 0.0, _your_velocity.length())
+	var twin := FlightModel.new(yours.position, yours.yaw, yours.pitch, yours.speed)
+	twin.stalled = yours.stalled
+	twin.steer = yours.steer
+	twin.slip_left = yours.slip_left
+	twin.slip_wait = yours.slip_wait
+	twin.slip_direction = yours.slip_direction
+	twin._slip_way = yours._slip_way
+	twin.daze_left = yours.daze_left
+	return twin
 
 
 ## For whoever aims with `_lead_round`: call it each tick, after `_look`.
