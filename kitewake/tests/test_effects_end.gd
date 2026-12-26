@@ -208,3 +208,74 @@ func test_a_splash_goes_all_round(t: Check) -> void:
 			for mark: MarksLook.Mark in marks._marks:
 				t.ok(mark.speed == Vector3.ZERO and mark.at.y > at.y + 2.0, "it stands, above the cloud")
 	Game.to_harbour()
+
+
+## Whoever rings and then falls takes the light with him. In cloud, and for a false bell, it stays where it was struck.
+func test_the_bell_light_stays_with_a_kite_in_sight(t: Check) -> void:
+	for calm: bool in [false, true]:
+		Game.load_progress("")
+		Options.put("reduce_motion", calm)
+		Game.start_flight("first_flight", 7)
+		var me := Game.world.player
+		me.pilot = Level.new()
+		var other := Game.world.add_kite(&"check_other", Level.new(), {"position": [0, 330, -40]})
+		other.set_physics_process(false)
+		var bells: BellGlow = Game.world.get_node(^"Effects").bells
+		for called: String in ["in sight", "in cloud", "false"]:
+			var words := "%s, %s: " % ["less motion" if calm else "normal", called]
+			bells.clear()
+			var struck := me.global_position + Vector3(-20, 0, -60)
+			_put(other, struck)
+			if called == "false":
+				Events.bell_answered.emit(other, struck, true)
+			else:
+				Events.bell_rung.emit(other, struck)
+			await t.ticks(3)
+			_put(other, struck + Vector3(45, -25, 0))
+			other.set(&"_in_cloud", called == "in cloud")
+			await t.ticks(2)
+			await _as_drawn(t)
+			t.equal(bells._ringing.size(), 1, words + "one light")
+			var now := _beside(bells, other.global_position)
+			var then := _beside(bells, struck)
+			if called == "in sight":
+				t.ok(now < 0.5 and then > 10.0, words + "with him: %.1f degrees from him, %.1f from there" % [now, then])
+			else:
+				t.ok(then < 0.5 and now > 10.0, words + "where it was struck: %.1f degrees from there, %.1f from him" % [then, now])
+		other.set(&"_in_cloud", false)
+		Events.bell_rung.emit(other, other.global_position)
+		await t.ticks(2)
+		Game.world.remove_kite(other)
+		await t.ticks(3)
+		_no_error(t, "he is gone while his bell rings")
+		Game.to_harbour()
+	Game.load_progress("")
+
+
+func _put(kite: Node3D, at: Vector3) -> void:
+	kite.global_position = at
+	kite.reset_physics_interpolation()
+
+
+## What a picture shows stands only after every _process. `process_frame` comes before them: read there, the light
+## is still the one of the picture before, and without a window there may be several ticks between two pictures.
+func _as_drawn(t: Check) -> void:
+	var last := Last.new()
+	last.process_priority = 1000
+	t.tree.root.add_child(last)
+	await last.done
+	last.queue_free()
+
+
+class Last:
+	extends Node
+	signal done
+	func _process(_delta: float) -> void:
+		done.emit()
+
+
+## Degrees between the light and a place, seen from the camera.
+func _beside(bells: BellGlow, place: Vector3) -> float:
+	var camera := bells.get_viewport().get_camera_3d().get_global_transform_interpolated().origin
+	var light: Node3D = bells._ringing[-1]["shown"]
+	return rad_to_deg((light.global_position - camera).angle_to(place - camera))
