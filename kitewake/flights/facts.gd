@@ -31,6 +31,7 @@ extends RefCounted
 ##   attacks: pennants since the step began  attacks_over: attacks ended since the start      quiet: none under way
 ##   dodge: how he met the last one, "clean", "early", "late" or "stayed", for a moment after it
 ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
+##   felled_by_friend: that rival has fallen, and the last hit was not the player's
 ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
@@ -183,7 +184,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -279,6 +280,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return is_here(value) and kites[value].call(&"is_open")
 		"in_front":
 			return is_here(value) and rad_to_deg(Steering.heading(player).angle_to(kites[value].position - player.position)) < 45.0
+		"felled_by_friend":
+			return value in bout.fallen and value in bout.by_friend
 		"fallen":
 			return value in bout.fallen
 		"struck":
