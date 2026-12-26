@@ -99,16 +99,16 @@ def bx_(h,pl,a,b,n0,n1,z0,z1,c): return plate(h,pl,[(a,z0),(b,z0),(b,z1),(a,z1)]
 LEAF='worn:#ffffff'; LCELL=(2.45,2.72,.42,1.2,2.98); ACELL=(.05,3.395,.6,3.75,.97); HCELL=(2.99,2.72,.5,2.0,2.3); ARCH_S=(0.,.54,.90,1.26,1.56,1.91,2.27,2.72,3.07,3.50,3.75) # as in ../harbour-house/worn_picture.py
 def cell(C,u,v): x,y,k,w,h=C; return ((x+min(w-.012,max(.012,u))*k)/4,(y+min(h-.012,max(.012,v))*k)/4)
 def leaf_uv(u,z): return cell(LCELL,u+.02,z-.07)
-def whole_arch(h,c,r,z0):
+def whole_arch(h,c,r,z0,wide=1.,col=None,cell_=None,back=-.32):
     """piers and arch in one piece: the stones and their joints are painted, the outline steps from stone to stone. Two mirrored halves
     that share the crown. z0: height of the springing. The shoulders are a little fuller than a circle, as drawn"""
-    OUT={-1:(.50,.54,.49,.53,.50,.50,.45,.52,.46,.545),1:(.55,.49,.54,.50,.55,.46,.53,.45,.50,.545)}; foot=1.91; FR,BK=.05,-.32; k=(z0+.12)/foot; q=(math.pi/2*r)/(3.75-foot) # painted metres to real ones
+    OUT={-1:(.50,.54,.49,.53,.50,.50,.45,.52,.46,.545),1:(.55,.49,.54,.50,.55,.46,.53,.45,.50,.545)}; foot=1.91; FR,BK=.05,back; k=(z0+.12)/foot; q=(math.pi/2*r)/(3.75-foot) # painted metres to real ones
     P=[]; ids={}; polys=[]; info=[]; b=.045; S=ARCH_S; n=10
     for side in (-1,1):
         out=OUT[side]
         def at(t,w): # t: along the arch from its foot, w: outwards
-            if t<=foot: return (c+side*(r+w),-.12+t*k)
-            a=(t-foot)*q/r; R=r+.045*math.sin(2*a)**2+w; return (c+side*R*math.cos(a),z0+R*math.sin(a))
+            if t<=foot: return (c+side*(r+w*wide),-.12+t*k)
+            w=w*wide; a=(t-foot)*q/r; R=r+.045*math.sin(2*a)**2+w; return (c+side*R*math.cos(a),z0+R*math.sin(a))
         def add(t,w):
             key=(0 if t>3.7499 else side,round(t,4),round(w,4))
             if key not in ids: ids[key]=len(P); P.append(at(t,w)); info.append((t,w))
@@ -120,9 +120,9 @@ def whole_arch(h,c,r,z0):
             polys.append(f if side<0 else f[::-1])
     N=len(P); O,U_,NN=G_; v=[O+U_*x+NN*d+V(0,0,z) for d in (FR,BK) for x,z in P]; e={(a,b_) for f in polys for a,b_ in zip(f,f[1:]+f[:1])}
     f=[list(p) for p in polys]+[[x+N for x in p[::-1]] for p in polys]+[[b_,a,a+N,b_+N] for a,b_ in sorted(e) if (b_,a) not in e]
-    o=nm(h.solid(v,f,ARCHC),'arch stone'); h._volume(o); inner=[w<.01 for t,w in info]*2; o['ink']=[1.]*len(v)
+    o=nm(h.solid(v,f,col or ARCHC),'arch stone'); h._volume(o); inner=[w<.01 for t,w in info]*2; o['ink']=[1.]*len(v)
     def uv(p,fn):
-        t,w=info[int(((o['v']-p)**2).sum(1).argmin())%N]; return cell(ACELL,t,.37+w if abs(fn@NN)>.7 else .37-(FR+p[1]) if w<.01 else .37+w-.03)
+        t,w=info[int(((o['v']-p)**2).sum(1).argmin())%N]; return (cell_ or (lambda u,v:cell(ACELL,u,v)))(t,.37+w if abs(fn@NN)>.7 else .37-(FR+p[1]) if w<.01 else .37+w-.03)
     o['field']=uv; return o
 def house():
     h=Stone(12); roof(h); cuts=[]

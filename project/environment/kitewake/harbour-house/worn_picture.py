@@ -42,7 +42,7 @@ def soft(r,x0,y0,x1,y1,c):
         q=c*r.uniform(.6,1.5); e=c*r.uniform(.6,1.5); m=(cx+sx*e,cy+sy*q)
         for t in np.linspace(0,math.pi/2,5): u=a*math.pi/2+t; P.append((m[0]+e*math.cos(u)+r.normal(0,c*.05),m[1]+q*math.sin(u)+r.normal(0,c*.05)))
     return P
-def arch(im):
+def arch(im,fire=True):
     """half of Ladle's arch, from the foot of the pier to the crown; the other half is its mirror. Upwards in the cell: from the inner end of
     the opening (warm from the fire) to the front edge at .37, then outwards over the front. Near white: the model gives the wall's grey"""
     x0,y0,k,w,h=ARCH; K=4; q=256*K*k; r=np.random.default_rng(15); o=Image.new('RGB',(round(w*q),round(h*q)),(150,143,134)); d=ImageDraw.Draw(o); T=[(244,238,228),(231,226,218),(250,244,232),(224,221,215),(240,231,218),(229,222,211)]
@@ -56,7 +56,7 @@ def arch(im):
                 u,v=r.uniform(a+.06,b-.06),r.uniform(max(0,y0_)+.06,min(h,y1_)-.06); A,B=r.uniform(.03,.09),r.uniform(.02,.06); d.polygon(F([(u+A*math.cos(t)*r.uniform(.6,1.2),v+B*math.sin(t)*r.uniform(.6,1.2)) for t in np.linspace(0,2*math.pi,10)[:-1]]),fill=tuple(int(u) for u in np.clip(c*f+r.choice([9,-12,-20]),0,255)))
         if i in (2,6): x=a+.4*(b-a); d.line(F([(x,.95),(x+.03,.84),(x+.01,.78),(x+.05,.68)]),fill=(120,112,104),width=int(q*.010)) # a crack
     a=np.asarray(o).astype(float); y=(a.shape[0]-1-np.arange(a.shape[0]))/q; x=np.arange(a.shape[1])/q
-    for reach,m in ((.21,.45),(.10,.55)): # firelight in two steps with an uneven edge
+    for reach,m in ((.21,.45),(.10,.55)) if fire else (): # firelight in two steps with an uneven edge
         e=reach*(1+.25*np.sin(x*5+1)+.15*np.sin(x*13)); g=np.clip((e[None]-y[:,None])/.012,0,1)[...,None]*m; a=a*(1-g)+a*np.array((1.06,.74,.50))*g
     o=Image.fromarray(np.uint8(np.clip(a,0,255))).resize((round(w*256*k),round(h*256*k)),Image.LANCZOS); im.paste(o,(round(x0*256),1024-round(y0*256)-o.height))
 def hearth(im):
