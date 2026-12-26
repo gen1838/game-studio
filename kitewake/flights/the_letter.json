@@ -59,8 +59,8 @@
   "lines": [
     {"say": "a1_f1_005", "when": {"step": "learn_dive", "since": 0.5}},
     {"say": "a1_f1_006", "when": {"after": "a1_f1_005", "step": "learn_dive"}},
-    {"say": "a1_f1_060", "when": {"done": "learn_dive", "step": "learn_climb"}},
-    {"say": "a1_f1_007", "when": {"after": "a1_f1_060", "step": "learn_climb"}},
+    {"say": "a1_f1_007", "when": {"step": "learn_climb"}},
+    {"say": "a1_f1_060", "when": {"after": "a1_f1_007", "step": "learn_climb"}},
     {"say": "a1_f1_008", "when": {"step": "learn_seeds"}},
     {"say": "a1_f1_010", "when": {"step": "dive"}},
     {"say": "a1_f1_020", "when": {"after": "a1_f1_010"}},

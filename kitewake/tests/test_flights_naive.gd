@@ -3,6 +3,7 @@ extends RefCounted
 ## something that it does not say.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
+const Steps := preload("res://tests/test_flights_first_steps.gd")
 const Play := preload("res://tests/test_flights_play.gd")
 ## No warm-up: over Shrug, and onto the deck.
 const STRAIGHT_HOME := [{"fly": [20, 235, 950], "within": 60}, {"land": "doorstep.harbour", "side": -5}]
@@ -121,3 +122,30 @@ class UpStairs:
 		var ahead := Steering.heading(kite)
 		var to := at - kite.position
 		return hold(kite, Vector2(clampf(Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z)) / 0.5, -1.0, 1.0), 1.0), delta)
+
+
+## The advice must come while it can still be followed: "Now up!" within 1.5 s of the sign, and well before the climb is
+## done. Late newcomers with mouse, keys and stick, and good hands, in the whole lesson.
+func test_flight_1_up_is_said_at_once(t: Check) -> void:
+	for who: String in ["mouse", "keys", "stick", "good"]:
+		var at := {}
+		var on_line := func(_who: String, key: String) -> void:
+			# A line may wait until the one before has been read: this is when it shows.
+			var runner: Node = Game.world.runner
+			at[key] = runner.get(&"_voice_free") - runner.call(&"reading_seconds", Words.text(key))
+		var watch := func() -> void:
+			var facts: FlightFacts = Game.world.runner.get(&"facts")
+			if not at.has(facts.step):
+				at[facts.step] = facts.seconds
+		Events.line_spoken.connect(on_line)
+		var hands := Pilots.good(Play.LETTER_GOOD) if who == "good" else func(_map: LaneMap, _step: int) -> Object: return Steps.Late.new(StringName(who), 1)
+		await Pilots.fly(t, "the_letter", hands, 90.0, 3, watch)
+		Events.line_spoken.disconnect(on_line)
+		var from: float = at.get("learn_climb", INF)
+		var done: float = at.get("learn_seeds", INF)
+		print("NOTE \"Now up!\", %s: %.1f s after the sign, %.1f s before the climb is done; dive done at %.1f s; %s" % [who, at.get("a1_f1_007", INF) - from, done - at.get("a1_f1_007", INF), from, at])
+		t.ok(at.get("a1_f1_007", INF) - from <= 1.5, "%s: Barnaby says it at once" % who)
+		t.ok(done - at.get("a1_f1_007", INF) >= 2.0, "%s: and there is time to do it" % who)
+		t.ok(at.has("a1_f1_008") and (at.has("a1_f1_060") or who == "good"), "%s: the other two are said as well" % who)
+		print("NOTE \"Up for free!\", %s: %.2f s after the climb is done" % [who, at.get("a1_f1_008", INF) - done])
+		t.ok(at.get("a1_f1_008", INF) - done <= 1.0, "%s: and the seeds are called at once" % who)
