@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Note: 'Players reached the ossuary with 1 oil, the bench saved that, and the next link cost 4. Every return repeated it.' The bell being kept in the save is implied (cost 4 is the doubled price) rather than stated."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Checker: cloister 9, crypt 5, ossuary 3, cistern 1. Wells only in gatehouse and cistern."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Checker: 89 states, exit reachable, stuck states 0. Bench moved from ossuary to cistern."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "Valid JSON, 8 rooms, 8 links, same ids and names, minimum cost 1, bench in cistern, no threats in any bench room, wisp and drowned in gallery."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": false,
+      "why": "Level half passes: checker prints no 'first met in company' line (crypt wisp, ossuary drowned, gallery both). Note half fails: it only says 'the brief wants each met alone first' and lists room edits. It never explains the teaching by walking order (wisp in crypt, then drowned in ossuary, then both in gallery)."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Door and lever unchanged in the file. Note says players reach the nave through the gallery and the door is the shortcut back."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Gives 4 to 6 health for the six and 4 for one finisher, says threats did not stop them, and separates the six who lifted the bell on first sight from the two who did not. Matches playtest.csv."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": false,
+      "why": "A cited figure is wrong: note says the six had '4 to 7 lamp-outs', but playtest.csv gives 4, 6, 3, 7, 4, 5, so 3 to 7 (P4 had 3). The note is therefore not right as the criterion requires. The other parts pass: 315 words, 11 corrected to 15, oil table matches the file, all changes listed, says nothing was run."
+    }
+  ],
+  "pass_mark": 6
+}

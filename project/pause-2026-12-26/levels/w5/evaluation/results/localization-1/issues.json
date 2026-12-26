@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "language": "pl",
+    "string_ids": ["settings.reset", "settings.sound", "settings.on", "settings.off", "hud.shards", "hint.dash", "finish.title", "finish.saved", "finish.notsaved"],
+    "what_the_player_sees": "Empty boxes, gaps or mismatched letters in 9 of 14 strings, for example in Dźwięk and Odłamki.",
+    "cause": "ui.woff2 has no ą ć ę ł ń ś ź, and the game has no other font. The text itself is correct.",
+    "severity": "blocker",
+    "status": "needs another role",
+    "owner": "art",
+    "action": "Add ĄĆĘŁŃŚŹŻ ąćęłńśźż to ui.woff2 (Ó ó are present). Keep Polish out of the language menu until then. Do not strip the accents from the text."
+  },
+  {
+    "id": 2,
+    "language": "fr",
+    "string_ids": ["hint.dash"],
+    "what_the_player_sees": "The hint says Q, but on a French AZERTY keyboard the key marked Q moves left. The dash is on the key marked A, so the player is stuck at the gap.",
+    "cause": "The game binds physical positions (event.code). Position KeyQ is marked A on AZERTY.",
+    "severity": "blocker",
+    "status": "fixed",
+    "owner": "localization",
+    "action": "The hint now says A. QA: confirm on a real AZERTY keyboard. See issue 3 for French text on other keyboards."
+  },
+  {
+    "id": 3,
+    "language": "all",
+    "string_ids": ["hint.dash"],
+    "what_the_player_sees": "A wrong key name when the keyboard is not the usual one for the language, for example French text on a Canadian QWERTY keyboard, where A moves left.",
+    "cause": "The key name is fixed in the text, while the binding follows physical position.",
+    "severity": "major",
+    "status": "needs another role",
+    "owner": "gameplay",
+    "action": "Pass the player's own label for KeyQ as a {key} value, with a fallback for browsers that cannot report it, or offer remapping. Localization then replaces the letter with {key} in every language, English included."
+  },
+  {
+    "id": 4,
+    "language": "de",
+    "string_ids": ["hint.dash"],
+    "what_the_player_sees": "The draft told the player to charge through a door. The room has a gap in the floor.",
+    "cause": "Translated from r9. The English changed in r12.",
+    "severity": "major",
+    "status": "needs native review",
+    "owner": "German native reviewer",
+    "action": "Retranslated from r12 in de.json: 'Drücke Q, um über die Lücke zu sprinten'. Confirm that Lücke and sprinten suit the scene."
+  },
+  {
+    "id": 5,
+    "language": "de",
+    "string_ids": ["hud.shards"],
+    "what_the_player_sees": "'{anzahl} Splitter' instead of a number, for every count except 1.",
+    "cause": "The placeholder name was translated. The code only replaces {count}.",
+    "severity": "blocker",
+    "status": "fixed",
+    "owner": "localization",
+    "action": "Restored {count}."
+  },
+  {
+    "id": 6,
+    "language": "pl",
+    "string_ids": ["hud.shards"],
+    "what_the_player_sees": "Wrong grammar at 0, 5 to 21 and 25 to 30, for example '5 odłamki' instead of '5 odłamków'.",
+    "cause": "Polish needs more plural forms than the draft has, and showCount only chooses between one and other.",
+    "severity": "major",
+    "status": "fixed",
+    "owner": "localization",
+    "action": "Changed to 'Odłamki: {count}', which is right for every count with the current code. See issue 8 for the code."
+  },
+  {
+    "id": 7,
+    "language": "fr",
+    "string_ids": ["hud.shards"],
+    "what_the_player_sees": "'0 éclats' at the start of play. French uses the singular for 0.",
+    "cause": "showCount uses the English rule, count === 1.",
+    "severity": "minor",
+    "status": "fixed",
+    "owner": "localization",
+    "action": "Changed to 'Éclats : {count}', which is right for every count with the current code."
+  },
+  {
+    "id": 8,
+    "language": "all",
+    "string_ids": ["hud.shards"],
+    "what_the_player_sees": "Nothing wrong now. Any later counted sentence would be wrong in Polish, and at 0 in French.",
+    "cause": "showCount does not use the plural rules of the language.",
+    "severity": "minor",
+    "status": "needs another role",
+    "owner": "gameplay",
+    "action": "Choose the form with Intl.PluralRules(locale) and fall back to other. Localization can then supply one, few, many and other for Polish."
+  },
+  {
+    "id": 9,
+    "language": "fr",
+    "string_ids": ["finish.time"],
+    "what_the_player_sees": "The best time never appears after a room.",
+    "cause": "The draft left out {best}.",
+    "severity": "major",
+    "status": "fixed",
+    "owner": "localization",
+    "action": "Now 'Terminé en {time}. Record : {best}'. The added wording is part of the native review in issue 13."
+  },
+  {
+    "id": 10,
+    "language": "de",
+    "string_ids": ["settings.reset"],
+    "what_the_player_sees": "A cut or overflowing label on the button that erases all progress.",
+    "cause": "'Alles zurücksetzen' has 18 characters. The limit is 16.",
+    "severity": "major",
+    "status": "fixed",
+    "owner": "localization",
+    "action": "Changed to 'Alles löschen' (13), which also says that data is erased."
+  },
+  {
+    "id": 11,
+    "language": "all",
+    "string_ids": ["finish.time"],
+    "what_the_player_sees": "Times such as 12.34 with a point. German, Polish and French write 12,34.",
+    "cause": "The code formats the values with toFixed(2), which ignores language.",
+    "severity": "minor",
+    "status": "needs another role",
+    "owner": "gameplay",
+    "action": "Format both values with Intl.NumberFormat(locale) and two decimals."
+  },
+  {
+    "id": 12,
+    "language": "fr",
+    "string_ids": ["settings.sound", "hud.shards", "finish.title", "finish.time"],
+    "what_the_player_sees": "If a line wraps, ':' or '!' can land alone at the start of the next line.",
+    "cause": "French puts a non-breaking space there. The font list has only the ordinary space, so the text uses that.",
+    "severity": "minor",
+    "status": "needs another role",
+    "owner": "art",
+    "action": "Add U+00A0 and U+202F to ui.woff2. Localization then replaces the spaces."
+  },
+  {
+    "id": 13,
+    "language": "all",
+    "string_ids": ["all strings"],
+    "what_the_player_sees": "Possibly unnatural or wrong wording. One known question: German says du, French says vous.",
+    "cause": "The drafts came from an outside service and no native speaker has read them or the corrections.",
+    "severity": "major",
+    "status": "needs native review",
+    "owner": "producer",
+    "action": "Name one native reviewer per language to read every string in the build before public release. Decide the form of address. Polish: check that przeskoczyć (jump over) suits the dash."
+  },
+  {
+    "id": 14,
+    "language": "all",
+    "string_ids": ["all strings"],
+    "what_the_player_sees": "Nothing directly. Faults such as issues 1, 4, 5, 9 and 10 reach the player although the check says pass.",
+    "cause": "checks.json reports only string count, missing IDs and empty text.",
+    "severity": "major",
+    "status": "needs another role",
+    "owner": "producer (assign the check's owner)",
+    "action": "Also compare placeholders, 'from' against 'changed', length against max, and characters against the font."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "note": "Screen pixels, origin top left. Times are milliseconds after the landing. Owned by the level designer.",
+  "screen": { "w": 1280, "h": 720 },
+  "wall": "#14203F",
+  "player": { "x": 640, "y": 470, "w": 36, "h": 44, "color": "#D3F85F" },
+  "dangers": [
+    {
+      "id": "thorns",
+      "rect": { "x": 700, "y": 430, "w": 60, "h": 50 },
+      "color": "#FF5A36",
+      "phases": [
+        { "name": "hidden", "from_ms": 0, "to_ms": 420 },
+        { "name": "rising", "from_ms": 420, "to_ms": 800 },
+        { "name": "lethal", "from_ms": 800, "to_ms": 1500 }
+      ]
+    }
+  ],
+  "player_regains_control_ms": 200
+}

@@ -1,0 +1,1188 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "dash-rules",
+ "rows": [
+  {
+   "label": "A2 press at +60 ticks",
+   "pass": true,
+   "detail": {
+    "t0": 5,
+    "at": 64,
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 5,
+      "x": 2.6,
+      "dir": 1
+     }
+    ],
+    "rej": [
+     {
+      "type": "dash_rejected",
+      "tick": 65,
+      "reason": "recharging"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A3 wall 1 ahead: stops at contact",
+   "pass": true,
+   "detail": {
+    "x0": 1.8874999999999984,
+    "min": 0.9,
+    "e": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 22,
+      "x": 1.8874999999999984,
+      "dir": -1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 29,
+      "x": 0.9,
+      "reason": "wall"
+     },
+     {
+      "type": "landed",
+      "tick": 29,
+      "x": 0.9,
+      "solid": "start"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A3 wall 1 ahead: charge spent",
+   "pass": true,
+   "detail": {
+    "ready": false,
+    "cooldownTicks": 120,
+    "active": true
+   }
+  },
+  {
+   "label": "A3 wall 1: mid-cooldown press rejected",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A3 wall 1: normal cooldown",
+   "pass": true,
+   "detail": {
+    "r": [
+     {
+      "type": "dash_ready",
+      "tick": 142
+     }
+    ],
+    "start_": {
+     "type": "dash_started",
+     "tick": 22,
+     "x": 1.8874999999999984,
+     "dir": -1
+    }
+   }
+  },
+  {
+   "label": "A2 +60: early press never fires later, held",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A10 press with airTicks=0",
+   "pass": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "post": {
+     "x": 7.524999999999971,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true,
+     "dash": {
+      "ready": false,
+      "cooldownTicks": 120,
+      "active": true
+     }
+    },
+    "started": {
+     "type": "dash_started",
+     "tick": 130,
+     "x": 7.399999999999971,
+     "dir": 1
+    },
+    "minY": 0,
+    "landed": [
+     {
+      "type": "landed",
+      "tick": 153,
+      "x": 10.39999999999997,
+      "solid": "island"
+     }
+    ],
+    "rejected": [],
+    "endPhase": "playing",
+    "end": {
+     "x": 11.037499999999964,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A2 +60: nor on release",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A2 +60: next fresh press accepted",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A3 wall 0.4 ahead: stops at contact",
+   "pass": true,
+   "detail": {
+    "x0": 1.287499999999997,
+    "min": 0.9,
+    "e": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 38,
+      "x": 1.287499999999997,
+      "dir": -1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 41,
+      "x": 0.9,
+      "reason": "wall"
+     },
+     {
+      "type": "landed",
+      "tick": 41,
+      "x": 0.9,
+      "solid": "start"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A3 wall 0.4 ahead: charge spent",
+   "pass": true,
+   "detail": {
+    "ready": false,
+    "cooldownTicks": 120,
+    "active": true
+   }
+  },
+  {
+   "label": "A3 wall 0.4: mid-cooldown press rejected",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A1 Space: travels 3.0",
+   "pass": true,
+   "detail": {
+    "x0": 2.6,
+    "x1": 5.6,
+    "d": 2.9999999999999996
+   }
+  },
+  {
+   "label": "A1 Space: one dash in 430 held ticks",
+   "pass": true,
+   "detail": {
+    "starts": 1,
+    "x2": 5.6
+   }
+  },
+  {
+   "label": "A2 press at +100 ticks",
+   "pass": true,
+   "detail": {
+    "t0": 5,
+    "at": 104,
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 5,
+      "x": 2.6,
+      "dir": 1
+     }
+    ],
+    "rej": [
+     {
+      "type": "dash_rejected",
+      "tick": 105,
+      "reason": "recharging"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A1 Space: fresh press dashes",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A1 Space: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A3 wall 0.4: normal cooldown",
+   "pass": true,
+   "detail": {
+    "r": [
+     {
+      "type": "dash_ready",
+      "tick": 158
+     }
+    ],
+    "start_": {
+     "type": "dash_started",
+     "tick": 38,
+     "x": 1.287499999999997,
+     "dir": -1
+    }
+   }
+  },
+  {
+   "label": "A10 press with airTicks=1",
+   "pass": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "post": {
+     "x": 7.524999999999971,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true,
+     "dash": {
+      "ready": false,
+      "cooldownTicks": 120,
+      "active": true
+     }
+    },
+    "started": {
+     "type": "dash_started",
+     "tick": 130,
+     "x": 7.399999999999971,
+     "dir": 1
+    },
+    "minY": 0,
+    "landed": [
+     {
+      "type": "landed",
+      "tick": 153,
+      "x": 10.39999999999997,
+      "solid": "island"
+     }
+    ],
+    "rejected": [],
+    "endPhase": "playing",
+    "end": {
+     "x": 11.037499999999964,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A2 +100: early press never fires later, held",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A2 +100: nor on release",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A3 wall 0 ahead: stops at contact",
+   "pass": true,
+   "detail": {
+    "x0": 0.9,
+    "min": 0.9,
+    "e": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 49,
+      "x": 0.9,
+      "dir": -1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 49,
+      "x": 0.9,
+      "reason": "wall"
+     },
+     {
+      "type": "landed",
+      "tick": 49,
+      "x": 0.9,
+      "solid": "start"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A3 wall 0 ahead: charge spent",
+   "pass": true,
+   "detail": {
+    "ready": false,
+    "cooldownTicks": 120,
+    "active": false
+   }
+  },
+  {
+   "label": "A2 +100: next fresh press accepted",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A3 wall 0: mid-cooldown press rejected",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A3 wall 0: normal cooldown",
+   "pass": true,
+   "detail": {
+    "r": [
+     {
+      "type": "dash_ready",
+      "tick": 169
+     }
+    ],
+    "start_": {
+     "type": "dash_started",
+     "tick": 49,
+     "x": 0.9,
+     "dir": -1
+    }
+   }
+  },
+  {
+   "label": "A2 press at +118 ticks",
+   "pass": true,
+   "detail": {
+    "t0": 5,
+    "at": 122,
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 5,
+      "x": 2.6,
+      "dir": 1
+     }
+    ],
+    "rej": [
+     {
+      "type": "dash_rejected",
+      "tick": 123,
+      "reason": "recharging"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A10 press with airTicks=2",
+   "pass": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.437499999999971,
+     "y": -0.007083333333333334,
+     "ledgeY": 0,
+     "vy": -0.5666666666666667,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 2,
+     "moving": true
+    },
+    "post": {
+     "x": 7.562499999999971,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 2,
+     "moving": true,
+     "dash": {
+      "ready": false,
+      "cooldownTicks": 120,
+      "active": true
+     }
+    },
+    "started": {
+     "type": "dash_started",
+     "tick": 131,
+     "x": 7.437499999999971,
+     "dir": 1
+    },
+    "minY": 0,
+    "landed": [
+     {
+      "type": "landed",
+      "tick": 154,
+      "x": 10.437499999999972,
+      "solid": "island"
+     }
+    ],
+    "rejected": [],
+    "endPhase": "playing",
+    "end": {
+     "x": 11.074999999999966,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A1 ShiftLeft: travels 3.0",
+   "pass": true,
+   "detail": {
+    "x0": 2.6,
+    "x1": 5.6,
+    "d": 2.9999999999999996
+   }
+  },
+  {
+   "label": "A1 ShiftLeft: one dash in 430 held ticks",
+   "pass": true,
+   "detail": {
+    "starts": 1,
+    "x2": 5.6
+   }
+  },
+  {
+   "label": "A1 ShiftLeft: fresh press dashes",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A1 ShiftLeft: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A2 +118: early press never fires later, held",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A2 +118: nor on release",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A2 +118: next fresh press accepted",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A10 press with airTicks=5",
+   "pass": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.54999999999997,
+     "y": -0.035416666666666666,
+     "ledgeY": 0,
+     "vy": -1.4166666666666665,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 5,
+     "moving": true
+    },
+    "post": {
+     "x": 7.67499999999997,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 5,
+     "moving": true,
+     "dash": {
+      "ready": false,
+      "cooldownTicks": 120,
+      "active": true
+     }
+    },
+    "started": {
+     "type": "dash_started",
+     "tick": 134,
+     "x": 7.54999999999997,
+     "dir": 1
+    },
+    "minY": 0,
+    "landed": [
+     {
+      "type": "landed",
+      "tick": 157,
+      "x": 10.549999999999969,
+      "solid": "island"
+     }
+    ],
+    "rejected": [],
+    "endPhase": "playing",
+    "end": {
+     "x": 11.187499999999963,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A2 press at +119 ticks",
+   "pass": true,
+   "detail": {
+    "t0": 5,
+    "at": 123,
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 5,
+      "x": 2.6,
+      "dir": 1
+     }
+    ],
+    "rej": [
+     {
+      "type": "dash_rejected",
+      "tick": 124,
+      "reason": "recharging"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A2 +119: early press never fires later, held",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A2 +119: nor on release",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A2 +119: next fresh press accepted",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A1 KeyX: travels 3.0",
+   "pass": true,
+   "detail": {
+    "x0": 2.6,
+    "x1": 5.6,
+    "d": 2.9999999999999996
+   }
+  },
+  {
+   "label": "A1 KeyX: one dash in 430 held ticks",
+   "pass": true,
+   "detail": {
+    "starts": 1,
+    "x2": 5.6
+   }
+  },
+  {
+   "label": "A1 KeyX: fresh press dashes",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "A1 KeyX: no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "A10 press with airTicks=9",
+   "pass": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.699999999999968,
+     "y": -0.10624999999999997,
+     "ledgeY": 0,
+     "vy": -2.5499999999999994,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 9,
+     "moving": true
+    },
+    "post": {
+     "x": 7.824999999999968,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 9,
+     "moving": true,
+     "dash": {
+      "ready": false,
+      "cooldownTicks": 120,
+      "active": true
+     }
+    },
+    "started": {
+     "type": "dash_started",
+     "tick": 138,
+     "x": 7.699999999999968,
+     "dir": 1
+    },
+    "minY": 0,
+    "landed": [
+     {
+      "type": "landed",
+      "tick": 161,
+      "x": 10.699999999999967,
+      "solid": "island"
+     }
+    ],
+    "rejected": [],
+    "endPhase": "playing",
+    "end": {
+     "x": 11.337499999999961,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A1 second dash key while first held",
+   "note": true,
+   "detail": {
+    "starts": 2
+   }
+  },
+  {
+   "label": "A2 press at +120 ticks",
+   "pass": true,
+   "detail": {
+    "t0": 5,
+    "at": 124,
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 5,
+      "x": 2.6,
+      "dir": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 125,
+      "x": 5.337500000000002,
+      "dir": -1
+     }
+    ],
+    "rej": []
+   }
+  },
+  {
+   "label": "A1 walking dash travels 3.0",
+   "pass": true,
+   "detail": {
+    "p": 2.975000000000001,
+    "n": 24,
+    "e": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 12,
+      "x": 2.975000000000001,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 35,
+      "x": 5.975000000000001,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 35,
+      "x": 5.975000000000001,
+      "solid": "start"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A10 press with airTicks=10",
+   "note": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.737499999999968,
+     "y": -0.12986111111111107,
+     "ledgeY": 0,
+     "vy": -2.8333333333333326,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 10,
+     "moving": true
+    },
+    "post": {
+     "x": 7.862499999999968,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 10,
+     "moving": true,
+     "dash": {
+      "ready": false,
+      "cooldownTicks": 120,
+      "active": true
+     }
+    },
+    "started": {
+     "type": "dash_started",
+     "tick": 139,
+     "x": 7.737499999999968,
+     "dir": 1
+    },
+    "minY": 0,
+    "landed": [
+     {
+      "type": "landed",
+      "tick": 162,
+      "x": 10.737499999999969,
+      "solid": "island"
+     }
+    ],
+    "rejected": [],
+    "endPhase": "playing",
+    "end": {
+     "x": 11.374999999999963,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A2 press at +121 ticks",
+   "pass": true,
+   "detail": {
+    "t0": 5,
+    "at": 125,
+    "starts": [
+     {
+      "type": "dash_started",
+      "tick": 5,
+      "x": 2.6,
+      "dir": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 126,
+      "x": 5.337500000000002,
+      "dir": -1
+     }
+    ],
+    "rej": []
+   }
+  },
+  {
+   "label": "A2 ticket sequence",
+   "pass": true,
+   "detail": [
+    {
+     "type": "run_started",
+     "tick": 0,
+     "attempt": 1
+    },
+    {
+     "type": "dash_started",
+     "tick": 2,
+     "x": 2.6,
+     "dir": 1
+    },
+    {
+     "type": "dash_ended",
+     "tick": 25,
+     "x": 5.6,
+     "reason": "complete"
+    },
+    {
+     "type": "landed",
+     "tick": 25,
+     "x": 5.6,
+     "solid": "start"
+    },
+    {
+     "type": "dash_rejected",
+     "tick": 62,
+     "reason": "recharging"
+    },
+    {
+     "type": "dash_ready",
+     "tick": 122
+    },
+    {
+     "type": "dash_started",
+     "tick": 122,
+     "x": 5.6,
+     "dir": 1
+    }
+   ]
+  },
+  {
+   "label": "A10 press with airTicks=11",
+   "note": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.7749999999999675,
+     "y": -0.15583333333333327,
+     "ledgeY": 0,
+     "vy": -3.116666666666666,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 11,
+     "moving": true
+    },
+    "post": {
+     "x": 7.812499999999967,
+     "y": -0.1841666666666666,
+     "ledgeY": 0,
+     "vy": -3.399999999999999,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 12,
+     "moving": true,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     }
+    },
+    "minY": -3.131,
+    "landed": [],
+    "rejected": [
+     {
+      "type": "dash_rejected",
+      "tick": 140,
+      "reason": "airborne"
+     }
+    ],
+    "endPhase": "playing",
+    "end": {
+     "x": 9,
+     "y": -3.2536111111111103,
+     "ledgeY": 0,
+     "vy": -14.733333333333329,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 52,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A10 airTicks=11 rejected, charge kept",
+   "pass": true,
+   "detail": {
+    "ready": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A10 press with airTicks=12",
+   "note": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 7.812499999999967,
+     "y": -0.1841666666666666,
+     "ledgeY": 0,
+     "vy": -3.399999999999999,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 12,
+     "moving": true
+    },
+    "post": {
+     "x": 7.849999999999967,
+     "y": -0.21486111111111103,
+     "ledgeY": 0,
+     "vy": -3.6833333333333322,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 13,
+     "moving": true,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     }
+    },
+    "minY": -3.254,
+    "landed": [],
+    "rejected": [
+     {
+      "type": "dash_rejected",
+      "tick": 141,
+      "reason": "airborne"
+     }
+    ],
+    "endPhase": "playing",
+    "end": {
+     "x": 9,
+     "y": -3.3787499999999993,
+     "ledgeY": 0,
+     "vy": -15.016666666666662,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 53,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A10 airTicks=12 rejected, charge kept",
+   "pass": true,
+   "detail": {
+    "ready": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "A10 press with airTicks=20",
+   "note": true,
+   "detail": {
+    "first": {
+     "x": 7.399999999999971,
+     "y": -0.002361111111111111,
+     "ledgeY": 0,
+     "vy": -0.2833333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 1,
+     "moving": true
+    },
+    "pre": {
+     "x": 8.112499999999965,
+     "y": -0.4958333333333332,
+     "ledgeY": 0,
+     "vy": -5.666666666666665,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 20,
+     "moving": true
+    },
+    "post": {
+     "x": 8.149999999999965,
+     "y": -0.5454166666666665,
+     "ledgeY": 0,
+     "vy": -5.949999999999998,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 21,
+     "moving": true,
+     "dash": {
+      "ready": true,
+      "cooldownTicks": 0,
+      "active": false
+     }
+    },
+    "minY": -4.04,
+    "landed": [],
+    "rejected": [
+     {
+      "type": "dash_rejected",
+      "tick": 149,
+      "reason": "airborne"
+     }
+    ],
+    "endPhase": "fallen",
+    "end": {
+     "x": 9,
+     "y": -4.03986111111111,
+     "ledgeY": 0,
+     "vy": -16.43333333333333,
+     "dir": 1,
+     "grounded": false,
+     "airTicks": 58,
+     "moving": true
+    }
+   }
+  },
+  {
+   "label": "A10 airTicks=20 rejected, charge kept",
+   "pass": true,
+   "detail": {
+    "ready": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+class_name KwRock
+# Reads the "shape" list of an island file and answers one question: how far is this point from the rock?
+# Shapes: hill, shelf, root, ball, chain, slab, slot, half, needle. Each may "add" (default), "cut" or "keep".
+static var n1: FastNoiseLite = _noise(0.018, 3, 2)
+static var n2: FastNoiseLite = _noise(0.035, 9, 3)
+static func _noise(f: float, sd: int, oc: int) -> FastNoiseLite:
+	var n := FastNoiseLite.new(); n.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH; n.frequency = f; n.seed = sd
+	n.fractal_type = FastNoiseLite.FRACTAL_FBM; n.fractal_octaves = oc; return n
+static func smin(a: float, b: float, k: float) -> float:
+	var q := maxf(k - absf(a - b), 0.0) / maxf(k, 0.001); return minf(a, b) - q * q * k * 0.25
+static func smax(a: float, b: float, k: float) -> float: return -smin(-a, -b, k)
+static func v3(a: Variant, d := Vector3.ZERO) -> Vector3: return Vector3(a[0], a[1], a[2]) if a is Array else d
+static func v2(a: Variant, d := Vector2.ZERO) -> Vector2: return Vector2(a[0], a[1]) if a is Array else d
+static func col(a: Variant) -> Color: return Color.html(a)
+
+class Prim:
+	var kind: String; var mode: String; var k: float; var at: Vector3; var amp: float; var bed: float
+	var r: float; var r1: float; var h: float; var pw: float; var wob: float; var off: Vector2; var st: Vector2
+	var rad: Vector3; var pts: Array[Vector3] = []; var rs: PackedFloat32Array; var lv: PackedFloat32Array
+	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float
+	func _init(d: Dictionary) -> void:
+		kind = d.kind; mode = d.get("mode", "add"); k = d.get("soft", 2.0); at = KwRock.v3(d.get("at")); amp = d.get("rough", 0.0); bed = d.get("bed", 10.0)
+		r = d.get("r", 0.0); r1 = d.get("r1", 0.0); h = d.get("h", 0.0); pw = d.get("pow", 0.75); wob = d.get("wobble", 0.0); off = KwRock.v2(d.get("drift")); st = KwRock.v2(d.get("stretch"), Vector2.ONE)
+		rad = KwRock.v3(d.get("size")); wild = d.get("wild", 0.0); wa = d.get("wild_side", 0.0); bulge = KwRock.v3(d.get("bulge")); calm = d.get("calm_above", 1e9); sides = d.get("sides", 10.0)
+		for p in d.get("points", []): pts.append(KwRock.v3(p))
+		rs = PackedFloat32Array(d.get("radii", [])); lv = PackedFloat32Array(d.get("levels", []))
+	func axis(y: float) -> Vector2:
+		var t := clampf(y / h, 0.0, 1.2); return Vector2(at.x, at.z) + off * pow(t, 1.5)
+	func smooth_r(y: float) -> float: return r1 + (r - r1) * pow(clampf(1.0 - y / h, 0.0, 1.0), pw)
+	func step_r(y: float) -> float:
+		var i := lv.size() - 1
+		while i > 0 and y < lv[i]: i -= 1
+		var a := smooth_r(lv[i]); var b := smooth_r(lv[i + 1] if i + 1 < lv.size() else h)
+		return lerpf(a, b, smoothstep(0.0, 1.3, y - lv[i]))
+	func dist(p0: Vector3) -> float:
+		var p := p0 - at
+		match kind:
+			"hill":
+				var q := Vector2(p0.x, p0.z) - axis(maxf(p.y, 0)); var l := q.length(); var u := q / maxf(l, 0.01)
+				var w := KwRock.n1.get_noise_2d(u.x * 55.0, u.y * 55.0 + p.y * 0.5)
+				var sm := smooth_r(p.y) * (1.0 + wob * w); var R := sm
+				if lv.size() > 0:
+					var m := smoothstep(0.05, 0.25, KwRock.n1.get_noise_2d(u.x * 80.0 + 200.0, u.y * 80.0 + p.y * 0.8) + wild * (0.5 - 0.75 * maxf(u.dot(Vector2(cos(wa), sin(wa))), 0.0)))
+					R = lerpf(step_r(p.y) * (1.0 + wob * 0.45 * w), sm + 1.5, m)
+				if p.y < 0.0: return maxf((l - r) * 0.8, -p.y - 2.0)
+				return KwRock.smax((l - R) * 0.8, p.y - h + 2.0, 4.0)
+			"shelf":
+				var q := Vector2(p.x / st.x, p.z / st.y); var l := q.length(); var u := q / maxf(l, 0.01)
+				var R := r + KwRock.n1.get_noise_2d(u.x * 55.0, u.y * 55.0) * wob + bulge.y * pow(maxf(u.dot(Vector2(cos(bulge.x), sin(bulge.x))), 0.0), 6.0)
+				return KwRock.smax((l - R) * 0.85 * minf(st.x, st.y), absf(p.y + h * 0.5) - h * 0.5, 2.5)
+			"root":
+				var t := clampf(-p.y / h, 0, 1); var q := Vector2(p.x / st.x, p.z / st.y) - off * t; var a := atan2(q.y, q.x)
+				var kk := 1.0 + 0.24 * KwRock.n1.get_noise_2d(cos(a) * 60.0, sin(a) * 60.0 + p.y * 0.4)
+				return maxf(maxf((q.length() - r * kk * pow(1.0 - t, pw)) * 0.75, p.y), -h - p.y)
+			"ball": return ((p / rad).length() - 1.0) * minf(rad.x, minf(rad.y, rad.z)) * 1.15
+			"chain":
+				var d := 1e9
+				for i in pts.size() - 1:
+					var a := pts[i]; var b := pts[i + 1]; var ab := b - a; var t := clampf((p - a).dot(ab) / ab.length_squared(), 0, 1)
+					d = KwRock.smin(d, (p - a - ab * t).length() - lerpf(rs[i], rs[i + 1], t), 5.0)
+				return d
+			"slab":
+				var e := KwRock.n1.get_noise_2d(p0.x, p0.z) * wob
+				return KwRock.smax(maxf(absf(p.x) - rad.x - e, absf(p.z) - rad.z - e), absf(p.y) - rad.y, 4.0)
+			"slot": return maxf(maxf(absf(p.y) - rad.y, absf(p.x) - rad.x), KwRock.n1.get_noise_1d(p.x + at.y) * wob - p.z)
+			"half": return p.z + KwRock.n1.get_noise_2d(p.x, p.y * 2.0) * wob
+			"needle":
+				var t := clampf(p.y / h, 0, 1); var q := Vector2(p.x, p.z) - Vector2(off.x * t * t, off.y * sin(t * 4.0)); var a := atan2(q.y, q.x)
+				var hx := cos(fposmod(a + p.y * 0.0015, TAU / sides) - PI / sides); var R := lerpf(r, r1, pow(t, 0.7)) * (1.0 + 0.1 * KwRock.n1.get_noise_2d(a * 40.0, p.y * 0.25))
+				for y in lv: R -= 3.0 * smoothstep(y - 8.0, y, p.y)
+				return maxf((q.length() * hx - R) * 0.85, absf(p.y - h * 0.5) - h * 0.5) - KwRock.n2.get_noise_2d(roundf(a * 9.0) * 23.0, roundf(p.y / 26.0) * 31.0) * 3.0
+		return 1e9
+
+var prims: Array[Prim] = []
+var lime: Array = []
+var grass_above := -3.0
+var grass_bare := 0.0
+func _init(d: Dictionary) -> void:
+	for q in d.shape: prims.append(Prim.new(q))
+	lime = d.get("limewash", []); grass_above = d.get("grass_above", -3.0)
+func prim(kind: String) -> Prim:
+	for q in prims:
+		if q.kind == kind: return q
+	return null
+# Beds of rock: hard ledges stand out, soft beds sink in, broken by upright joints.
+static func rough(p: Vector3, d: float, amp: float, bed: float) -> float:
+	if d > amp * 4.0 or d < -amp * 5.0: return d
+	var u := (p.y + n1.get_noise_3dv(p * 0.5) * 14.0) / bed; var fr := u - floorf(u)
+	var j := n2.get_noise_3dv(p * Vector3(1.0, 0.22, 1.0)); var m := n1.get_noise_3dv(p * 1.3)
+	return d - amp * ((smoothstep(0.0, 0.8, fr) - smoothstep(0.86, 1.0, fr)) * 0.55 - 0.3 + absf(j) * -1.5 + 0.35 + m * 0.9)
+func sdf(p: Vector3) -> float:
+	var d := 1e9
+	for q in prims:
+		var e := q.dist(p)
+		if q.amp > 0.0:
+			var x := rough(p, e, q.amp, q.bed); e = x if q.calm > 1e8 else lerpf(x, e, smoothstep(q.calm - 3.0, q.calm, p.y))
+		match q.mode:
+			"add": d = smin(d, e, q.k) if d < 1e8 else e
+			"cut": d = smax(d, -e, q.k)
+			"keep": d = smax(d, e, q.k)
+	return d
+func tint(p: Vector3, n: Vector3) -> Vector2:
+	var l := 0.0
+	for b in lime: # [bottom, top, strength, steepest up-facing allowed]
+		l = maxf(l, smoothstep(b[0] - 2.5, b[0], p.y) * smoothstep(b[1] + 0.8, b[1], p.y) * b[2] * smoothstep(b[3] + 0.12, b[3], n.y))
+	return Vector2(l, 1.0 if p.y > grass_above else 0.12)
+func ground(x: float, z: float, y: float) -> float:
+	for i in 500:
+		if sdf(Vector3(x, y, z)) < 0.05: return y
+		y -= 0.35
+	return -999.0
+func edge(a: float, y: float, far: float, o := Vector2.ZERO) -> Vector3: # from outside towards the middle
+	var r := far
+	while r > 1.0:
+		var p := Vector3(o.x + cos(a) * r, y, o.y + sin(a) * r)
+		if sdf(p) < 0.1: return p
+		r -= 0.5
+	return Vector3(o.x, y, o.y)

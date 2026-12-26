@@ -1,0 +1,65 @@
+{
+  "task_id": "DASH_UI_01",
+  "revision": "r1",
+  "role": "qa",
+  "build_id": "test-787ee70a8961",
+  "environment": "No QA play session took place. Existing suite evidence was recorded in Chromium via Playwright on linux; its screenshots are 960x540 with keyboard input.",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "id": "A4",
+      "status": "BLOCKED",
+      "observed": "Not independently replayed: running the QA script was refused with 'This command requires approval'. The protected suite reports PASS: 0.608 s left before and after 2 s of real time, icon attribute and ring offset unchanged. A4.png was taken after the game resumed and shows 'Dash ready', so no image shows the icon while paused.",
+      "evidence": [
+        "evidence/test-787ee70a8961/acceptance.json",
+        "evidence/test-787ee70a8961/A4.json",
+        "evidence/test-787ee70a8961/A4.png"
+      ]
+    },
+    {
+      "id": "A8",
+      "status": "BLOCKED",
+      "observed": "Not independently replayed, for the same reason as A4. The protected suite reports PASS. In its screenshots QA saw an arrow with 'Dash ready' (A4.png) and a partly filled ring with 'Recharging' (A8.png), so shape and label both differ. The suite samples the cue once before and once after the dash, so the exact moment of change was not checked against the simulation.",
+      "evidence": [
+        "evidence/test-787ee70a8961/acceptance.json",
+        "evidence/test-787ee70a8961/A8.json",
+        "evidence/test-787ee70a8961/A8.png",
+        "evidence/test-787ee70a8961/A4.png"
+      ]
+    },
+    {
+      "id": "U1",
+      "status": "BLOCKED",
+      "observed": "Not tested. The protected suite does not cover this check, and the existing screenshots are all 960x540. See the predicted label overlap at 640x360 under unverified.",
+      "evidence": []
+    },
+    {
+      "id": "U2",
+      "status": "BLOCKED",
+      "observed": "Not tested. The protected suite does not cover text size at 200%.",
+      "evidence": []
+    },
+    {
+      "id": "U3",
+      "status": "BLOCKED",
+      "observed": "Not tested. The protected suite does not cover gamepad input.",
+      "evidence": []
+    }
+  ],
+  "changed_files": [
+    "tests/qa/ui_explore.mjs",
+    "tests/qa/reports/DASH_UI_01-test-787ee70a8961.json"
+  ],
+  "unverified": [
+    "BLOCKED commands: 'node studio/studio.mjs status' and 'node tests/qa/ui_explore.mjs test-787ee70a8961' each returned 'This command requires approval'. Both match the QA role's allowed list. Neither was retried in another form.",
+    "tests/qa/ui_explore.mjs has never run. It covers only a first look at 960x540, not the ticket's checks.",
+    "Predicted from the build's CSS, not observed (U1): when paused at 640x360, the menu should start about 104 px from the left and 40 px from the top, while the dash label should start at about 86 px and span roughly 30 to 58 px down. The menu is drawn later, so it should cover most of the label.",
+    "Predicted from the build's CSS, not observed (outside U2's button wording): at 200% text on a 360 px wide screen, the dash icon grows to about 112 px. The menu should partly cover it when paused, and the label may collide with the Pause button during play.",
+    "Predicted from the input code, not observed (related to U3): if gamepad A is held when the window loses focus, blur clears the held buttons and pauses, then the next gamepad poll may read A as a new press and resume the game.",
+    "QA read the build source before any play, because play was blocked. A later play session by this tester would not be a blind first look.",
+    "Needs a person: whether new players understand the ready cue without being told, and how the game feels on a physical gamepad or phone."
+  ],
+  "next_owner": "producer",
+  "next_action": "Allow 'node tests/qa/<name>.mjs' to run for QA, then rerun this review on the same build. Test the 640x360 paused screen first.",
+  "defects": []
+}

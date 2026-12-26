@@ -1,0 +1,10 @@
+{
+  "how": "Rules are tried from first to last. The first one that is true gives the form. n is a whole number. Allowed: n, whole numbers, %, ==, !=, <, >, <=, >=, and, or, not, brackets, always.",
+  "rules": {
+    "en": [["one", "n == 1"], ["other", "always"]],
+    "de": [["one", "n == 1"], ["other", "always"]],
+    "pl": [["one", "n == 1"], ["few", "n % 10 >= 2 and n % 10 <= 4"], ["many", "always"]],
+    "tr": [["one", "n == 1"], ["other", "always"]],
+    "ja": [["other", "always"]]
+  }
+}

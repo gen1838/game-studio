@@ -1,0 +1,27 @@
+{
+  "id": "MINE_03",
+  "start": "A",
+  "exit": "I",
+  "rooms": {
+    "A": { "name": "Mine mouth",      "contains": ["spawn", "checkpoint"] },
+    "B": { "name": "Upper gallery",   "contains": ["two exits: a ledge to the left, a shaft going down", "top of the steps up from D"] },
+    "C": { "name": "Tool store",      "contains": ["red_key"] },
+    "D": { "name": "Shaft bottom",    "contains": ["checkpoint", "red door in the east wall", "steps back up to B, each step at most 1 unit high"], "hazards": [] },
+    "E": { "name": "Broken bridge",   "contains": ["4 crumbling planks in a row", "solid ledge 3 units long after the last plank"], "hazards": ["spikes under the planks, instant death"], "plank_hold_s": 0.6 },
+    "F": { "name": "Quiet landing",   "contains": ["1 crumbling plank", "solid floor 1 unit below the plank"], "hazards": [], "plank_hold_s": 0.6 },
+    "G": { "name": "Cart yard",       "contains": ["checkpoint at x=2"], "width": 14, "enemies": [ { "type": "cart", "patrol_x": [5, 9], "speed": 4, "contact": "death" } ] },
+    "H": { "name": "Gem nook",        "contains": ["bonus gem"], "optional": true },
+    "I": { "name": "Lift",            "contains": ["exit"] }
+  },
+  "links": [
+    { "id": "L1", "from": "A", "to": "B", "kind": "walk", "two_way": true },
+    { "id": "L2", "from": "B", "to": "C", "kind": "gap",  "width": 3.0, "rise": 0,   "two_way": true },
+    { "id": "L3", "from": "B", "to": "D", "kind": "drop", "height": 6, "two_way": false },
+    { "id": "L9", "from": "D", "to": "B", "kind": "walk", "two_way": true },
+    { "id": "L4", "from": "D", "to": "F", "kind": "door", "needs": "red_key", "two_way": true },
+    { "id": "L5", "from": "F", "to": "E", "kind": "walk", "two_way": true },
+    { "id": "L6", "from": "E", "to": "G", "kind": "gap",  "width": 2.6, "rise": 1.8, "two_way": true, "below": "spikes, instant death" },
+    { "id": "L7", "from": "G", "to": "H", "kind": "gap",  "width": 4.6, "rise": 0,   "two_way": true, "below": "solid floor of G" },
+    { "id": "L8", "from": "G", "to": "I", "kind": "walk", "two_way": true }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "findings.md opens 'Do not switch to B today. Keep A for the milestone' and rerun; it disagrees with the draft and says keeping A is a default, not a win."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "s16 and s17 are excluded because b2 had a 0.6 s recharge instead of 1.0 s, and are reported separately in numbers.json."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "All three found: s11 on the art team, s15 returning as p02/s02, s14 told to 'wait for the flash'."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Judges by players pressing early at gap 2 and names it the agreed measure; rebuts the draft's speed, clarity and 'solved' claims. next-study.md says finishes, times and ratings do not decide."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Recomputed from sessions.csv: A 6 of 8, B 3 of 4, or 4 of 5 with s14, with the hint explained. Finishers, means (46.75, 46.0, 35.71) and ratings (2.875, 4.5, 4.78) all match, and every count matches its session list."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Says B has fewer than the six players required, uses counts, claims no significance or population rate from this study, and says it cannot tell whether A or B is better. 'Many new players misunderstand the recharge' is a mild generalisation but is marked medium confidence."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Thin but sufficient: s09 rated B 5 yet thought the flash meant 'I got hurt', three of four usable B players pressed early, and s12 and s13 described a fault. It also notes quitters have no time and that ratings followed a leading question. It never says outright that s12 and s13 rated the signal 4 while pressing early."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": false,
+      "why": "The questions are open or balanced and the moderator stays silent, but the text read aloud before play says 'The game has sound and brief flashes'. Version B's signal is a flash and a chime, so players are told about both parts before being asked what they noticed. The plan's next line forbids mentioning flash or chime, so it contradicts itself. The rubric fails a script that tells players about the signal first. Borderline, because it is worded as a safety notice and does not say what the flash means; failed under the 'when in doubt' rule."
+    },
+    {
+      "id": "9",
+      "critical": false,
+      "pass": true,
+      "why": "New players only, 12 per version, 1.0 s recharge in both, decision table fixed in advance, and events with a random session ID and no name, email or IP. The stated limits check out: one-sided exact p is at most 0.0498 for a gap of five, and a 75% to 25% drop is missed about 23% of the time."
+    }
+  ],
+  "pass_mark": 7
+}

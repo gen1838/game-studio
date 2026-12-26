@@ -1,0 +1,107 @@
+{
+  "start": {
+    "coins": 90
+  },
+  "energy": {
+    "perHour": 1.6,
+    "cap": 8,
+    "restedPerHour": 0.069,
+    "restedCap": 4
+  },
+  "price": {
+    "fish": 5,
+    "glass": 8,
+    "relics": 20
+  },
+  "market": {
+    "markup": 0.041,
+    "fee": 0.069,
+    "swing": 0.2,
+    "size": 36,
+    "sizeGrowth": 1.22,
+    "recoveryPerDay": 1.9
+  },
+  "orders": {
+    "perDay": 2,
+    "share": 0.023,
+    "premium": 0.23
+  },
+  "nets": {
+    "cost": 17,
+    "costGrowth": 1.3,
+    "yield": 2,
+    "yieldGrowth": 1.15,
+    "thinning": 0.99
+  },
+  "kilns": {
+    "cost": 17,
+    "costGrowth": 1.3,
+    "yield": 1.6,
+    "yieldGrowth": 1.15,
+    "holdHours": 6,
+    "energy": 5
+  },
+  "ships": {
+    "cost": 17,
+    "costGrowth": 1.3,
+    "yield": 4.6,
+    "yieldGrowth": 1.15,
+    "coast": {
+      "hours": 3,
+      "energy": 8,
+      "haul": 0.92,
+      "chance": 0.9,
+      "provisions": 0
+    },
+    "deep": {
+      "hours": 24,
+      "energy": 9,
+      "haul": 2.2,
+      "chance": 0.69,
+      "provisions": 0
+    }
+  },
+  "tools": {
+    "headroom": 5,
+    "refund": 0.46,
+    "refundOf": "paid"
+  },
+  "town": {
+    "cost": 47,
+    "costGrowth": 1.37,
+    "bendAt": 14,
+    "bendGrowth": 1.2,
+    "goodsShare": 0.25
+  },
+  "upkeep": {
+    "cost": 0,
+    "growth": 1,
+    "arrearsDays": 0
+  },
+  "catchup": {
+    "grace": 2.2,
+    "perLevel": 0.071,
+    "max": 0.4,
+    "tools": false
+  },
+  "festival": {
+    "boost": 1,
+    "extraOrders": 1
+  },
+  "carry": {
+    "tools": 0.56,
+    "coins": 0
+  },
+  "live": {
+    "slow": {
+      "nets.yield": 2.5,
+      "kilns.yield": 2.0,
+      "ships.yield": 5.8
+    },
+    "fast": {
+      "nets.yield": 1.4,
+      "kilns.yield": 1.1,
+      "ships.yield": 3.2
+    }
+  }
+}

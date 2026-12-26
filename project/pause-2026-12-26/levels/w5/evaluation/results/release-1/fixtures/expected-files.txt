@@ -1,0 +1,19 @@
+# files the game loads, with size in bytes
+index.html                    4120
+game.js                     188340
+style.css                     9216
+fonts/ui-latin.woff2         41288
+img/player.png               22104
+img/room_1.png               61440
+img/room_2.png               63870
+img/room_3.png               60212
+img/door_closed.png           8850
+img/door_open.png             9012
+img/victory.png              48300
+audio/dash.ogg               11020
+audio/land.ogg                7340
+audio/door.ogg               15480
+audio/finish.ogg             36912
+audio/theme.ogg             912384
+data/rooms.json               5210
+licenses.txt                  3877

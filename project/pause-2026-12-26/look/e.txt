@@ -1,0 +1,62 @@
+built 8207 ms
+ERROR: Condition "!global_shader_uniforms.variables.has(p_name)" is true.
+   at: global_shader_parameter_set (drivers/gles3/storage/material_storage.cpp:1949)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://sky/light.gd:88)
+       [1] _ready_globals (res://sky/light.gd:94)
+       [2] dress (res://sky/light.gd:135)
+       [3] _ready (res://look/probe/views.gd:6)
+ERROR: Condition "!global_shader_uniforms.variables.has(p_name)" is true.
+   at: global_shader_parameter_set (drivers/gles3/storage/material_storage.cpp:1949)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://sky/light.gd:88)
+       [1] _ready_globals (res://sky/light.gd:95)
+       [2] dress (res://sky/light.gd:135)
+       [3] _ready (res://look/probe/views.gd:6)
+WARNING: Shader uses global parameter 'kite_2', but it was removed at some point. Material will not display correctly.
+     at: update_uniform_buffer (drivers/gles3/storage/material_storage.cpp:736)
+     GDScript backtrace (most recent call first):
+         [0] _read_model (res://sky/pieces.gd:599)
+         [1] _model (res://sky/pieces.gd:534)
+         [2] join_far (res://sky/pieces.gd:195)
+         [3] _show (res://sky/island.gd:108)
+         [4] make (res://sky/island.gd:35)
+         [5] _ready (res://look/probe/views.gd:13)
+WARNING: Shader uses global parameter 'kite_stands', but it was removed at some point. Material will not display correctly.
+     at: update_uniform_buffer (drivers/gles3/storage/material_storage.cpp:736)
+     GDScript backtrace (most recent call first):
+         [0] _read_model (res://sky/pieces.gd:599)
+         [1] _model (res://sky/pieces.gd:534)
+         [2] join_far (res://sky/pieces.gd:195)
+         [3] _show (res://sky/island.gd:108)
+         [4] make (res://sky/island.gd:35)
+         [5] _ready (res://look/probe/views.gd:13)
+WARNING: Shader uses global parameter 'kite_2', but it was removed at some point. Material will not display correctly.
+     at: update_uniform_buffer (drivers/gles3/storage/material_storage.cpp:736)
+     GDScript backtrace (most recent call first):
+         [0] _read_model (res://sky/pieces.gd:599)
+         [1] _model (res://sky/pieces.gd:534)
+         [2] join_far (res://sky/pieces.gd:195)
+         [3] _show (res://sky/island.gd:108)
+         [4] make (res://sky/island.gd:35)
+         [5] _ready (res://look/probe/views.gd:13)
+WARNING: Shader uses global parameter 'kite_stands', but it was removed at some point. Material will not display correctly.
+     at: update_uniform_buffer (drivers/gles3/storage/material_storage.cpp:736)
+     GDScript backtrace (most recent call first):
+         [0] _read_model (res://sky/pieces.gd:599)
+         [1] _model (res://sky/pieces.gd:534)
+         [2] join_far (res://sky/pieces.gd:195)
+         [3] _show (res://sky/island.gd:108)
+         [4] make (res://sky/island.gd:35)
+         [5] _ready (res://look/probe/views.gd:13)
+WARNING: Shader uses global parameter 'kite_2', but it was removed at some point. Material will not display correctly.
+     at: update_uniform_buffer (drivers/gles3/storage/material_storage.cpp:736)
+     GDScript backtrace (most recent call first):
+         [0] _read_model (res://sky/pieces.gd:599)
+         [1] _model (res://sky/pieces.gd:534)
+         [2] join_far (res://sky/pieces.gd:195)
+         [3] _show (res://sky/island.gd:108)
+         [4] make (res://sky/island.gd:35)
+         [5] _ready (res://look/probe/views.gd:13)
+WARNING: Shader uses global parameter 'kite_stands', but it was removed at some point. Material will not display correctly.
+exit 0 errors 3 73.568 s

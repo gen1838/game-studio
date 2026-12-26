@@ -1,0 +1,16 @@
+{
+  "menu.start": {"text":"Start","from":"r3"},
+  "menu.continue": {"text":"Kontynuuj","from":"r3"},
+  "menu.settings": {"text":"Ustawienia","from":"r3"},
+  "settings.reset": {"text":"Usuń postępy","from":"r5"},
+  "settings.sound": {"text":"Dźwięk: {state}","from":"r5"},
+  "settings.on": {"text":"wł.","from":"r5"},
+  "settings.off": {"text":"wył.","from":"r5"},
+  "hud.paused": {"text":"Pauza","from":"r4"},
+  "hud.shards": {"one":"{count} odłamek","other":"{count} odłamki","from":"r7"},
+  "hint.dash": {"text":"Naciśnij Q, aby przeskoczyć nad przepaścią","from":"r12"},
+  "finish.title": {"text":"Pokój ukończony!","from":"r4"},
+  "finish.time": {"text":"Czas: {time}. Najlepszy: {best}","from":"r8"},
+  "finish.saved": {"text":"Postęp zapisany","from":"r8"},
+  "finish.notsaved": {"text":"Nie udało się zapisać postępu na tym urządzeniu.","from":"r10"}
+}

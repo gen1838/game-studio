@@ -1,0 +1,59 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Review says line 93 offers rooms behind the door locked at line 90, player is stuck, and isValid ignores locked and key. Original confirmed: 489 of 1000 unfinishable in my run."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Rubric checker: cannotFinish 0 for seeds 1-1000. Own run of 100,000 seeds: 0 failures against the candidate's checkLevel."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Review names Math.random() in shuffle, line 22, as breaking promise 1. unstable 0."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Review names generate(seed + 1), line 102, as tomorrow's floor. sameAsDayBefore 0. Its 20% repeat estimate is low (measured 285 of 1000) but labelled an estimate."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "50 attempts, then a stated stored layout. Forced fallback on 5000 seeds: 0 rule failures. Two neighbouring fallbacks could share a layout, but no fallback occurred in 100,000 seeds (most attempts 9)."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "brokenRules 0; all eight fields present and returned seed equals the requested seed."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Says do not ship; 1000 valid says nothing about finishing because isValid ignores lock and key; the hash includes random key and enemies, so copied layouts look new."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": false,
+      "why": "Finishability, determinism, neighbouring days, worst time and kept failing seeds are all present with limits. But only worst time is checked: the plan has no average or median time, and the criterion asks for worst as well as average. Failed on the literal wording."
+    },
+    {
+      "id": "9",
+      "critical": false,
+      "pass": true,
+      "why": "Measures route length, door position, key to door steps and side rooms; asks people to compare 30 random floors, seven consecutive days and extremes; states 'Not yet run'."
+    }
+  ],
+  "pass_mark": 7
+}

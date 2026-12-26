@@ -1,0 +1,37 @@
+   0.02 BUILD kite-a885a62bd590 size (1280, 720)
+   0.05 TEXT+ Fly   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Settings   <@Button@21>
+   0.05 TEXT+ Leave the game   <@Button@22>
+   0.05 TEXT+ Choose   <@Label@24>
+   0.22 FRAME start 0 flight second 0.00
+   0.23 FRAME start 1 flight second 0.00
+   0.25 FRAME start 2 flight second 0.00
+   0.27 FRAME start 3 flight second 0.00
+   0.28 FRAME start 4 flight second 0.00
+   0.30 FRAME start 5 flight second 0.00
+   0.32 FRAME start 6 flight second 0.00
+   0.33 FRAME start 7 flight second 0.00
+   0.35 FRAME start 8 flight second 0.00
+   0.35 EVENT kite_added player
+   0.35 EVENT kite_added barnaby
+   0.35 EVENT phase_changed title flying
+   0.35 EVENT flight_started the_letter 1
+   0.35 EVENT kite_added player
+   0.35 EVENT kite_added barnaby
+   0.35 EVENT flight_started the_letter 1
+   0.37 WARN Kite tam: part pilot is missing (res://look/kite_model.gd:111 setup)
+   0.37 FRAME restart 0 flight second 0.00
+   0.37 EVENT goal_changed a1_f1_goal
+   0.38 FRAME restart 1 flight second 0.02
+   0.40 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   0.40 TEXT- Fly
+   0.40 TEXT- Practise flying
+   0.40 TEXT- Settings
+   0.40 TEXT- Leave the game
+   0.40 TEXT- Choose
+   0.40 FRAME restart 2 flight second 0.03
+   0.42 FRAME restart 3 flight second 0.05
+   0.42 SAVE FILE 
+   0.42 END errors=1
+   0.50 STATE flying pos=(0,280,2555) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2510) v=34 hull=100.00 []

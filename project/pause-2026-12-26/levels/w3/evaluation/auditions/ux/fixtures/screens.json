@@ -1,0 +1,40 @@
+{
+  "pause": {
+    "back_to": "play",
+    "first_focus": "resume",
+    "controls": {
+      "resume":   { "type": "button", "up": "quit",     "down": "settings", "press": "play" },
+      "settings": { "type": "button", "up": "resume",   "down": "quit",     "press": "settings" },
+      "quit":     { "type": "button", "up": "settings", "down": "resume",   "press": "title" }
+    },
+    "back": { "keyboard": "Escape", "gamepad": "B", "touch": "#close" }
+  },
+  "settings": {
+    "back_to": "pause",
+    "first_focus": "sound",
+    "controls": {
+      "sound":    { "type": "button", "up": "done",     "down": "how_to", "press": "sound" },
+      "how_to":   { "type": "button", "up": "sound",    "down": "done",   "press": "how_to" },
+      "done":     { "type": "button", "up": "how_to",   "down": "sound",  "press": "pause" }
+    },
+    "back": { "keyboard": "Escape", "gamepad": "B", "touch": "#close" }
+  },
+  "sound": {
+    "back_to": "settings",
+    "first_focus": "music",
+    "controls": {
+      "music":    { "type": "slider", "up": "effects", "down": "effects" },
+      "effects":  { "type": "slider", "up": "music",   "down": "music" },
+      "done":     { "type": "button", "up": "effects", "down": "music",  "press": "settings" }
+    },
+    "back": { "keyboard": "Escape", "gamepad": null, "touch": "#close" }
+  },
+  "how_to": {
+    "back_to": "settings",
+    "first_focus": null,
+    "controls": {
+      "done":     { "type": "button", "up": null, "down": null, "press": "settings" }
+    },
+    "back": { "keyboard": "Escape", "gamepad": "B", "touch": "#close" }
+  }
+}

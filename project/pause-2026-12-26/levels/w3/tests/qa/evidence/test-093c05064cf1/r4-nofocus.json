@@ -1,0 +1,123 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "r4-nofocus",
+ "rows": [
+  {
+   "label": "Space on title after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "KeyX on title after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "Enter on title after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "Space on paused after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "Enter on paused after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "KeyX on paused after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "Space on fallen after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "Enter on fallen after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  },
+  {
+   "label": "KeyX on fallen after a background click",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing",
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    }
+   }
+  }
+ ]
+}

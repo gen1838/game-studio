@@ -1,0 +1,301 @@
+{
+ "parts": [
+  {
+   "id": "wing1",
+   "name": "Patched wing",
+   "slot": "wing",
+   "rank": 1,
+   "price": 100,
+   "craft": 0,
+   "area": 16,
+   "span": 9
+  },
+  {
+   "id": "frame1",
+   "name": "Pine frame",
+   "slot": "frame",
+   "rank": 1,
+   "price": 100,
+   "craft": 0,
+   "hull": 90,
+   "hold": 55
+  },
+  {
+   "id": "rudder1",
+   "name": "Plank rudder",
+   "slot": "rudder",
+   "rank": 1,
+   "price": 100,
+   "craft": 0,
+   "grip": 2.5,
+   "steady": 2.5
+  },
+  {
+   "id": "arms1",
+   "name": "Light bow",
+   "slot": "arms",
+   "rank": 1,
+   "price": 100,
+   "craft": 0,
+   "fire": 3,
+   "line": 4
+  },
+  {
+   "id": "wing2",
+   "name": "Linen wing",
+   "slot": "wing",
+   "rank": 2,
+   "price": 200,
+   "craft": 2,
+   "area": 18,
+   "span": 10
+  },
+  {
+   "id": "frame2",
+   "name": "Ash frame",
+   "slot": "frame",
+   "rank": 2,
+   "price": 200,
+   "craft": 2,
+   "hull": 120,
+   "hold": 80
+  },
+  {
+   "id": "rudder2",
+   "name": "Trimmed rudder",
+   "slot": "rudder",
+   "rank": 2,
+   "price": 200,
+   "craft": 2,
+   "grip": 4,
+   "steady": 4
+  },
+  {
+   "id": "arms2",
+   "name": "Bolt rack",
+   "slot": "arms",
+   "rank": 2,
+   "price": 200,
+   "craft": 2,
+   "fire": 5,
+   "line": 6
+  },
+  {
+   "id": "wing3",
+   "name": "Waxed wing",
+   "slot": "wing",
+   "rank": 3,
+   "price": 400,
+   "craft": 4,
+   "area": 20,
+   "span": 11
+  },
+  {
+   "id": "frame3",
+   "name": "Spruce frame",
+   "slot": "frame",
+   "rank": 3,
+   "price": 400,
+   "craft": 4,
+   "hull": 150,
+   "hold": 105
+  },
+  {
+   "id": "rudder3",
+   "name": "Hinged rudder",
+   "slot": "rudder",
+   "rank": 3,
+   "price": 400,
+   "craft": 4,
+   "grip": 5.5,
+   "steady": 5.5
+  },
+  {
+   "id": "arms3",
+   "name": "Spring bow",
+   "slot": "arms",
+   "rank": 3,
+   "price": 400,
+   "craft": 4,
+   "fire": 7,
+   "line": 8
+  },
+  {
+   "id": "wing4",
+   "name": "Silk wing",
+   "slot": "wing",
+   "rank": 4,
+   "price": 800,
+   "craft": 6,
+   "area": 22,
+   "span": 12
+  },
+  {
+   "id": "frame4",
+   "name": "Cedar frame",
+   "slot": "frame",
+   "rank": 4,
+   "price": 800,
+   "craft": 6,
+   "hull": 180,
+   "hold": 130
+  },
+  {
+   "id": "rudder4",
+   "name": "Balanced rudder",
+   "slot": "rudder",
+   "rank": 4,
+   "price": 800,
+   "craft": 6,
+   "grip": 7,
+   "steady": 7
+  },
+  {
+   "id": "arms4",
+   "name": "Twin bow",
+   "slot": "arms",
+   "rank": 4,
+   "price": 800,
+   "craft": 6,
+   "fire": 9,
+   "line": 10
+  },
+  {
+   "id": "wing5",
+   "name": "Storm-silk wing",
+   "slot": "wing",
+   "rank": 5,
+   "price": 1600,
+   "craft": 8,
+   "area": 24,
+   "span": 13
+  },
+  {
+   "id": "frame5",
+   "name": "Ironwood frame",
+   "slot": "frame",
+   "rank": 5,
+   "price": 1600,
+   "craft": 8,
+   "hull": 210,
+   "hold": 155
+  },
+  {
+   "id": "rudder5",
+   "name": "Master rudder",
+   "slot": "rudder",
+   "rank": 5,
+   "price": 1600,
+   "craft": 8,
+   "grip": 8.5,
+   "steady": 8.5
+  },
+  {
+   "id": "arms5",
+   "name": "Great bow",
+   "slot": "arms",
+   "rank": 5,
+   "price": 1600,
+   "craft": 8,
+   "fire": 11,
+   "line": 12
+  }
+ ],
+ "start": {
+  "wing": "wing1",
+  "frame": "frame1",
+  "rudder": "rudder1",
+  "arms": "arms1",
+  "money": 50
+ },
+ "pay": {
+  "haul": {
+   "base": 20,
+   "km": 5,
+   "climb": 3,
+   "load": 3,
+   "storm": 2,
+   "danger": 2
+  },
+  "post": {
+   "base": 20,
+   "km": 8,
+   "climb": 3,
+   "load": 0,
+   "storm": 2,
+   "danger": 2
+  },
+  "peak": {
+   "base": 20,
+   "km": 3,
+   "climb": 8,
+   "load": 0,
+   "storm": 2,
+   "danger": 0
+  },
+  "hunt": {
+   "base": 20,
+   "km": 3,
+   "climb": 3,
+   "load": 0,
+   "storm": 2,
+   "danger": 8
+  },
+  "salvage": {
+   "base": 20,
+   "km": 3,
+   "climb": 5,
+   "load": 5,
+   "storm": 2,
+   "danger": 0
+  }
+ },
+ "levelPay": [
+  1,
+  2,
+  4,
+  8,
+  16
+ ],
+ "licences": [
+  {
+   "price": 300,
+   "flights": 5
+  },
+  {
+   "price": 600,
+   "flights": 5
+  },
+  {
+   "price": 1200,
+   "flights": 5
+  },
+  {
+   "price": 2400,
+   "flights": 5
+  },
+  {
+   "price": 4800,
+   "flights": 5
+  }
+ ],
+ "board": {
+  "offers": 4,
+  "weights": {
+   "haul": 1,
+   "post": 1,
+   "peak": 1,
+   "hunt": 1,
+   "salvage": 1
+  }
+ },
+ "rules": {
+  "repairShare": 0.1,
+  "repairBase": 10,
+  "wreckShare": 0.25,
+  "failPay": 0,
+  "glut": 0.1,
+  "recover": 0.25,
+  "fade": 0
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "note": "The Polish group mark is a non-breaking space. Groups of three digits, from 1,000 up. At most two decimals, none for whole numbers.",
+  "formats": {
+    "en": {"group": ",", "decimal": "."},
+    "de": {"group": ".", "decimal": ","},
+    "pl": {"group": " ", "decimal": ","},
+    "tr": {"group": ".", "decimal": ","},
+    "ja": {"group": ",", "decimal": "."}
+  }
+}

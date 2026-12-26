@@ -1,0 +1,71 @@
+{
+  "order": 3,
+  "title": "First Whistle",
+  "about": "Fight {barnaby} for the lane book.",
+  "story": "a1_f3",
+  "next": "five_in_a_day",
+  "harbour": "shrug",
+  "sea_level": 0,
+  "time_of_day": 10,
+  "islands": ["shrug", "arch", "sunday", "doorstep", "doorstep_low", "sun_rock_north", "sun_rock_east", "sun_rock_west", "sun_rock_north_west", "sun_rock_south"],
+  "crossbow": "whistle",
+  "start": {"position": [40, 250, 1580], "yaw": 0, "pitch": 0, "speed": 34},
+
+  "air": [
+    {"id": "bowl_air", "kind": "warm", "at": [40, 1140], "radius": 80, "lift": 8, "top": 400, "seeds": 299, "shows": "many seeds out of Shrug's bowl",
+      "note": "Straight ahead of the second half's checkpoint, and 135 m higher. 300 seeds or more would put a cloud over it, where nobody sees the other. All six rise to 400, under the ceiling of 450."},
+    {"id": "north_air", "kind": "warm", "at": [40, 800], "top": 400, "seeds": 240},
+    {"id": "east_air", "kind": "warm", "at": [360, 1240], "top": 400, "seeds": 240},
+    {"id": "west_air", "kind": "warm", "at": [-280, 1240], "top": 400, "seeds": 240},
+    {"id": "north_west_air", "kind": "warm", "at": [-280, 760], "top": 400, "seeds": 240},
+    {"id": "south_air", "kind": "warm", "at": [120, 1600], "top": 400, "seeds": 240}
+  ],
+
+  "kites": [
+    {"id": "barnaby", "pilot": "rival", "habit_at": 0.5, "start": {"position": [75, 285, 1490], "yaw": 0, "speed": 34},
+      "note": "Flight 3 has the plain first rival under his name. Out of the sun he comes in flight 6."}
+  ],
+
+  "steps": [
+    {"id": "first", "piece": "fight", "against": "barnaby", "until": 0.5, "goal": "a1_f3_goal",
+      "hint": "a1_f3_hint", "button": "slip", "hint_when": {"after": "a1_f3_110"}},
+    {"id": "high", "piece": "fight", "against": "barnaby", "goal": "a1_f3_goal_2",
+      "hint": "a1_f3_hint_2", "hint_when": {"attacks": 3, "quiet": true},
+      "checkpoint": {"position": [40, 235, 1290], "yaw": 0, "speed": 34, "kites": {"barnaby": {"position": [110, 300, 1420], "yaw": 0, "pitch": 0, "speed": 34}}}}
+  ],
+  "linger": 3,
+
+  "lines": [
+    {"say": "a1_f3_100", "when": {"at": 1.5}},
+    {"say": "a1_f3_110", "when": {"attacks_over": 1}},
+    {"say": "a1_f3_120", "when": {"after": "a1_f3_110", "step": "first", "quiet": true}},
+    {"say": "a1_f3_130", "when": {"dodge": "clean"}, "repeat": 25},
+    {"say": "a1_f3_140", "when": {"open": "barnaby", "in_front": "barnaby"}, "button": "fire"},
+    {"say": "a1_f3_150", "when": [{"dodge": "stayed", "after": "a1_f3_120"}, {"dodge": "stayed", "step": "high"}], "repeat": 15, "most": 2},
+    {"say": "a1_f3_160", "when": [{"dodge": "early", "after": "a1_f3_120"}, {"dodge": "early", "step": "high"}], "repeat": 15, "most": 2},
+    {"say": "a1_f3_170", "when": [{"dodge": "late", "after": "a1_f3_120"}, {"dodge": "late", "step": "high"}], "repeat": 15, "most": 2},
+    {"say": "a1_f3_180", "when": {"kite": "barnaby", "struck": 1}},
+    {"say": "a1_f3_190", "when": {"kite": "barnaby", "struck": 4, "after": "a1_f3_180"}},
+    {"say": "a1_f3_200", "when": {"step": "high"}},
+    {"say": "a1_f3_210", "when": {"fallen": "barnaby"}},
+    {"say": "a1_f3_220", "when": {"fell": "bolt"}, "repeat": 1},
+    {"say": "a1_f3_230", "when": [{"step": "high", "kite": "barnaby", "higher": 60, "quiet": true}, {"step": "high", "since": 12, "quiet": true}]},
+    {"say": "a1_f3_240", "when": {"after": "a1_f3_230", "step": "high"}},
+    {"say": "a1_f3_250", "when": {"step": "high", "after": "a1_f3_240", "unsaid": "a1_f3_255", "no_lift": 10, "kite": "barnaby", "higher": 40, "quiet": true}},
+    {"say": "a1_f3_270", "when": {"step": "high", "after": "a1_f3_250", "unsaid": "a1_f3_260", "wait": 15, "no_lift": 25, "kite": "barnaby", "higher": 40, "quiet": true}},
+    {"say": "a1_f3_255", "when": [
+      {"step": "high", "in": "bowl_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "east_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "west_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_west_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "south_air", "unsaid": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true}]},
+    {"say": "a1_f3_260", "when": [
+      {"step": "high", "in": "bowl_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "east_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "west_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "north_west_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true},
+      {"step": "high", "in": "south_air", "after": "a1_f3_250", "kite": "barnaby", "higher": 30, "not_higher": 65, "quiet": true}]}
+  ]
+}

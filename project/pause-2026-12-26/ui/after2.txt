@@ -1,0 +1,6 @@
+kite-baab5916d372, the working tree, ready after 30.5 s
+FAIL test_ui_flight.gd:test_the_mirror_is_light
+     the sky puts the mirror's land there: wanted 4, found <null>
+slowest: test_ui_flight.gd:test_the_steady_climb_is_no_fault 20.7 s, test_flight_wake.gd:test_following_makes_you_quicker 6.0 s, test_ui_flight.gd:test_nothing_covers_anything 5.8 s, test_ui_gentle.gd:test_offer_after_two_losses 5.2 s, test_ui_menus.gd:test_title_and_pause_by_pad 4.3 s
+1 FAILED, 76 passed in 101 s
+done

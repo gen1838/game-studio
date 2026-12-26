@@ -1,0 +1,16 @@
+{
+  "file": "old_keeper.glb",
+  "purpose": "Title screen, slow idle loop",
+  "triangles": 18400,
+  "materials": 5,
+  "textures": [
+    { "name": "T_Keeper_BaseColor", "size": [4096, 4096], "format": "PNG RGBA8" },
+    { "name": "T_Keeper_Normal", "size": [4096, 4096], "format": "PNG RGBA8" },
+    { "name": "T_Keeper_ORM", "size": [4096, 4096], "format": "PNG RGBA8" }
+  ],
+  "bounding_box_units": { "min": [-41.0, -88.0, -22.0], "max": [41.0, 84.0, 25.0] },
+  "max_bones_per_vertex": 6,
+  "weights_sum_to_one": true,
+  "mesh_saved_in_pose": "walk, frame 12",
+  "gltf_validator": { "errors": 0, "warnings": 0 }
+}

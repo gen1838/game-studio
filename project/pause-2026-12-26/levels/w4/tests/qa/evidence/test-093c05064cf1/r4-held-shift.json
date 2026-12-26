@@ -1,0 +1,106 @@
+[
+ {
+  "label": "group shift",
+  "note": true
+ },
+ {
+  "label": "A12 Shift and Shift+Tab on title: menu stays, focus goes back",
+  "pass": true,
+  "detail": {
+   "s1": "title",
+   "s2": "title",
+   "path": [
+    "main",
+    "sound",
+    "main",
+    "main",
+    "BODY"
+   ]
+  }
+ },
+ {
+  "label": "Space and Enter on the Sound button (title) toggle once each, menu stays",
+  "pass": true,
+  "detail": {
+   "t0": "Turn sound off",
+   "t1": "Turn sound on",
+   "t2": "Turn sound off",
+   "phase": "title"
+  }
+ },
+ {
+  "label": "A12 Shift and Shift+Tab on paused: menu stays, focus goes back",
+  "pass": true,
+  "detail": {
+   "s1": "paused",
+   "s2": "paused",
+   "path": [
+    "main",
+    "again",
+    "main",
+    "main",
+    "BODY"
+   ]
+  }
+ },
+ {
+  "label": "Space and Enter on the Sound button (paused) toggle once each, menu stays",
+  "pass": true,
+  "detail": {
+   "t0": "Turn sound off",
+   "t1": "Turn sound on",
+   "t2": "Turn sound off",
+   "phase": "paused"
+  }
+ },
+ {
+  "label": "A12 Shift and Shift+Tab on fallen: menu stays, focus goes back",
+  "pass": true,
+  "detail": {
+   "s1": "fallen",
+   "s2": "fallen",
+   "path": [
+    "main",
+    "sound",
+    "main",
+    "main",
+    "BODY"
+   ]
+  }
+ },
+ {
+  "label": "Space and Enter on the Sound button (fallen) toggle once each, menu stays",
+  "pass": true,
+  "detail": {
+   "t0": "Turn sound off",
+   "t1": "Turn sound on",
+   "t2": "Turn sound off",
+   "phase": "fallen"
+  }
+ },
+ {
+  "label": "A12 Shift and Shift+Tab on cleared: menu stays, focus goes back",
+  "pass": true,
+  "detail": {
+   "s1": "cleared",
+   "s2": "cleared",
+   "path": [
+    "main",
+    "sound",
+    "main",
+    "main",
+    "BODY"
+   ]
+  }
+ },
+ {
+  "label": "Space and Enter on the Sound button (cleared) toggle once each, menu stays",
+  "pass": true,
+  "detail": {
+   "t0": "Turn sound off",
+   "t1": "Turn sound on",
+   "t2": "Turn sound off",
+   "phase": "cleared"
+  }
+ }
+]

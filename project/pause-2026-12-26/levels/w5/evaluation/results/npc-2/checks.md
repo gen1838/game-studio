@@ -1,0 +1,14 @@
+# Checks for the first build
+
+All eight are NOT RUN. Use the full museum with the new `tuning.json`. Log each guard's action, suspicion meter, position and path requests in every frame. Start each run with the meter at 0. One failed run fails the check.
+
+| # | Setup | Measure | Pass limit |
+|---|---|---|---|
+| 1. Spotted from afar | Player stands still, more than 4 m from every guard and in full view. 20 runs each: G8 alone in the Clock Hall; G4 and G9 in the Rotunda; G2, G3 and G7 in the East Gallery. | Time from first in view to the first chase. Time from the first guard's chase to the last guard's. | First chase after 1.2 to 2.0 s. Everyone in the room chasing within 0.25 s of the first. |
+| 2. Spotted up close | Same rooms and runs, with the player within 4 m of every guard. | Time from first in view to the first chase. | At least 0.8 s. |
+| 3. Noise | Each guard except G1, 10 runs per distance along the walking route: 3 m, 13.5 m and 14.5 m. Put the 13.5 m noise more than 10 m from the guard's exhibit. For G5, include a route through the Map Room–Archive door. Player out of sight. | Action changes before the look ends. Length of the look. Time from the end of the look to walking back. | 3 m and 13.5 m: guard reaches the noise, 0 changes of action before the look ends, look lasts 2.0 to 2.1 s, walking back within 0.25 s. 14.5 m: no reaction. |
+| 4. Chase comes first | G8, 20 runs. Show the player while G8 walks to a noise (10 runs) and while G8 walks back (10 runs). | Time from meter at 1.0 to chase. | 0.25 s or less. |
+| 5. Alarm | Take an exhibit, 10 runs with G4 in the West Gallery and 10 with G4 in the Rotunda. G5 in the Archive; the rest in their patrol rooms. | Time until each guard moves. Any stop on the way. Where each guard ends up. | Every guard not already at their final spot moves within 0.25 s and never stops for more than 0.25 s on the way. G1, G2, G3, G7 and G9 end in the Lobby; G6 and G8 at the Loading Dock; G5 at the closest reachable spot to an exit. G4 ends in the Lobby from the Rotunda, or at the closest reachable spot from the West Gallery. |
+| 6. Cost | Slowest phone, nine guards. 20 alarms, half of them during an East Gallery chase with a live noise. Record from 1 s before each alarm to 5 s after. | Cost of all guards in the worst single frame. Path requests per frame. | Worst frame 2.0 ms or less. Never more than 2 requests in a frame. |
+| 7. Desk guard | G1 at the desk, no alarm. 10 noises between 3 and 13.5 m away, then the player in full view for 10 s. Then set off the alarm. | Distance G1 walks before the alarm. | 0 m. **Expected to fail until the code has a "stay at post" switch.** |
+| 8. Two-room patrols | 10 minutes with no noise, player or alarm. Watch G4, G5, G6 and G9. | Visits to each room on the guard's patrol list. | Each guard enters both their rooms at least twice. This limit is my proposal; the brief sets none. |

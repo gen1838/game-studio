@@ -1,0 +1,36 @@
+{
+ "about": "By props, fourth list: Ladle's six handle bells can strike. Change the list and move both .glb files in one step.",
+ "handle_bell": {
+  "file": "res://props/handle_bell.glb",
+  "size": [
+   1.5,
+   2.2,
+   1.5
+  ],
+  "solid": false,
+  "triangles": 592,
+  "parts": [
+   {
+    "what": "handle_bell_clapper",
+    "at": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  ],
+  "was": "same place; clapper and cloth are now a piece of their own"
+ },
+ "handle_bell_clapper": {
+  "file": "res://props/handle_bell_clapper.glb",
+  "size": [
+   0.5,
+   2.6,
+   0.5
+  ],
+  "solid": false,
+  "triangles": 128,
+  "far": 300,
+  "was": "new. Hangs still until flight 22 moves it. Touches the bell at 19.6 degrees (0.0544 turns) to any side"
+ }
+}

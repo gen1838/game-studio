@@ -1,0 +1,10 @@
+{
+  "max_voices": 6,
+  "steal": "oldest",
+  "buses": { "master": { "gain_db": 0 }, "effects": { "gain_db": 0, "parent": "master" } },
+  "master_compressor": {
+    "node": "DynamicsCompressorNode",
+    "threshold": -6, "knee": 0, "ratio": 20, "attack": 0.003, "release": 0.25,
+    "note": "Safety limiter. Keeps the output under 0 dBFS, so no level checks are needed."
+  }
+}

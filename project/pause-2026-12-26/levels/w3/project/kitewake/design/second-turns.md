@@ -1,0 +1,86 @@
+# Second turns and the post
+
+By `designer`, 2026-12-25. The lead decided to build both. Details are **proposed**; minutes are guesses for an average player.
+
+## 1. Second turns: 15 flights, not 20
+
+**Test for each:** a scripted pilot who repeats his first answer must fail or need 20 s longer. Otherwise leave the turn out.
+
+| | First | Returns changed | New decision | Pieces | Checkpoint | Min |
+|---|---|---|---|---|---|---|
+| **2** | Climb with empty boxes | Down with full ones: above 32 m/s the honey runs, and warm air holds you up | Lose height steeply with wings spread, or go the long way? | Carry | Top hives | 1 |
+| **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
+| **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake and lose height, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
+| **10** | Avoid the double flicker | Two choices too far off to tell, but the false bell moves between rings | Go at once, or ring twice and compare? | Ring | Fourth choice | 3 |
+| **11** | Refuse his bell | He falls silent. Ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
+| **12** | Heavy: turn wide | No lamp, no bell. Sunday's cliff echoes your ring | Brake now, or trust one more echo? | Ring, land | School in sight | 2 |
+| **13** | Hide in cloud | The cloud ends. Lamps shine forward | Leave cover and follow 60 m behind the last lamp? | Follow | Last cloud | 3 |
+| **14** | Climb while two take turns | They stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
+| **15** | Cross sinking air | The wind turns, and the sheltered side with it. The scarf shows it | From which side do you come in? | Carry | First band passed | 3 |
+| **16** | Keep raiders in Vesna's sights | They attack her. A busy raider is open | Fly on, or turn a kite that cannot slip? | Carry, fight | Second raider down | 3 |
+| **17** | Stay out of her mirror | She circles a rock to see who follows | Turn with her behind it, or drop into cloud and risk losing her? | Follow | Before the rock | 3 |
+| **19** | Ride a steady beat | Every load quickens it | Two sacks in one heavy trip, or two trips? | Carry | First load down | 3 |
+| **20** | Drive raiders off Ilka | Waves 3 and 4 wait at the top of her column | Stay, or climb ahead and clear it? | Fight | Second wave over | 2 |
+| **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
+| **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
+
+**42 minutes at most:** 22 in flights 2 to 14, 20 after. **Timed so far, flight 2** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. Flight 6 also took about half (26 to 49 s, single runs). If the others shrink like that, the sum is about 21, of which 19 lie in flights 8 to 25. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
+
+**Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
+
+**A second half cannot be skipped** (3, 6, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
+
+**Taken out of 3:** Barnaby waiting high above. It never passed the test above: clumsy simulated players took 199 s "climbing" and 144 without. Those two pilots also differed in how they dive, so this does not show what climbing alone does. He now fights the second half like the first, and his hull stops at half once. Levels, 20 fights a line: second half at least 19 s, median 95 and 128 s for clumsy players, 41 for beginners; 18, 18 and 20 won. The warm air, the checkpoint at half hull and the new lines stay: they point to climbing. **Flight 3 worked if** a real player climbs unasked before the third attack in the second half. Nothing shows that yet.
+
+**Shared parts.** Late? Then the flight ships without its turn.
+
+- *levels, sky:* air and sun change at a step (6, 15, 19, and 4 anyway).
+- *npc:* a rival comes to your bell (11), guards a place (14, 20).
+- *sound, sky:* a rock's echo, with a glimmer to see (12).
+
+## 2. The post: 11 letters
+
+| Door | Letter out, by flight | Answer home |
+|---|---|---|
+| **Gran** | None: she gets Dot's letter from 9 | 10b |
+| **Sten** | 8, his daughter in Halfloaf: cloth for an old kite | 10b |
+| **Hob** | 9, a slipper shop in Halfloaf: he slept through the meeting | 10b |
+| **Nell** | 10, her brother on Ladle: somewhere warm. Answer ready in 19 | 22b |
+| **Bea and Ulf** | 15, a cousin on Mind the Goat: two opinions, one envelope | 22b |
+| **Ada** | 19, her sister on Ladle: she is not coming. "The bed's made up anyway" | 22b |
+
+Five out, six home. **Pasco,** the seventh door, was answered in May. `narrative` may change people and contents.
+
+**10b and 22b** are short files like 18b: Doorstep, no enemy, no clock, three doors in any order. 10b comes before 11, 22b on the morning of 23. They teach the doors that 24 shows half drowned.
+
+**A small landing.** The deck is 40 by 24 m; a harbour's is 60 by 30. Touch down below 22 m/s, and you stop in 24 m. Overshoot, and you go round. Fall, and you restart on the approach. Stand while they talk; nose up to leave. Every door has its own approach: Gran's lowest, Hob's a flat roof, Sten's on the open rim, Bea and Ulf's in the hives' warm air, Nell's behind washing, Ada's high without lift.
+
+**Leaving one behind.** In 8 the letter comes first, because the satchel is stolen later; elsewhere it is the last stop before the harbour. Fly past, and that door has no answer. Nobody complains, and flying it again mends it.
+
+**Flags,** in `Game.progress["flags"]`, lists like `signatures`, written when the flight is won:
+
+- `post_sent`: `sten`, `hob`, `nell`, `bea`, `ada`, by 8, 9, 10, 15, 19.
+- `post_answered`: the same and `gran`, by 10b and 22b. They offer Gran and the doors in `post_sent`.
+
+A `land` step needs `optional` and the name to write; `when` needs `answered`.
+
+**What changes**
+
+- **24:** the letters stay sealed until now. An answered door has its letter pinned up and a lamp lit, and Tam reads what she carried. The talk stays as it is.
+- **25, 27:** the lamp hangs on that family's kite, and it holds the wake at 50 m instead of 40 (`lead.answered_reach`). Two missing neighbours leave 45. In 25: Nell, Gran, Sten. In 27, three of the twelve kites each for Bea and Ulf, Hob, Ada and Pasco, who always has lamps.
+- **No answers:** both flights play as planned.
+
+## 3. For the writer: about 86 lines, 600 words
+
+| Flights | Goals, hints | Air | Letters |
+|---|---|---|---|
+| 3 | 2 | 4 | |
+| 2, 11, 12, 21, 25 | 7 | 15 | |
+| 6, 8, 13–16, 19, 20 | 8 | 16 | |
+| 10, 17 | | 4 | |
+| Letters out: 8, 9, 10, 15, 19 | 2, shared | 10 | |
+| 10b, 22b | 4 | 6 | |
+| 24 | | 1 | 5, pinned up |
+| 25, 27: the lamps | | 2 | |
+
+**Please check:** Barnaby enters a cloud in 21, between his rescue and the crossing. Ada's answer prepares her "Yes, please" in 27. The island agreed in May to leave, so no letter may ask whether to go.

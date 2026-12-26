@@ -1,0 +1,23 @@
+{
+  "note": "What the levels and the animations already use. They are finished. Metres and degrees.",
+  "oda": { "height": 1.58, "shoulder_width": 0.40 },
+  "pushing": {
+    "animation": "oda_push_loop",
+    "she_lifts_the_cart_by_degrees": 4,
+    "it_turns_about": "the axle, handle end up, so that the legs come off the ground",
+    "hands_above_ground": 0.74,
+    "hands_apart": 0.50,
+    "free_for_her_legs_in_front_of_her_hands": 0.45
+  },
+  "rolling": { "one_turn_of_the_wheels_moves_the_cart": 2.07 },
+  "gates_on_her_route": [
+    { "id": "home_yard", "clear_width": 1.10, "clear_height": 2.10 },
+    { "id": "salt_store", "clear_width": 0.95, "clear_height": 2.00 },
+    { "id": "sea_wall", "clear_width": 0.84, "clear_height": 1.90 },
+    { "id": "ferry_ramp", "clear_width": 1.30, "clear_height": null }
+  ],
+  "gate_spare_each_side": 0.03,
+  "salt_box": { "width": 0.28, "height": 0.28, "length": 0.42, "carried": 4, "layers": 1 },
+  "drop_board": { "opens_by_degrees": 180, "ground_clearance_when_open": 0.10 },
+  "sides_at_least_high": 0.15
+}

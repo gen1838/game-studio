@@ -1,0 +1,37 @@
+{
+  "score": 28.5,
+  "max": 50,
+  "half": "measured",
+  "parts": [
+    {
+      "name": "Works for everyone, on every screen",
+      "points": 8.6,
+      "max": 10,
+      "why": "selection survives, keyboard: 41% harvest, and the button has done its job: covered or off screen; ship, and the order is gone: covered or off screen; text size changes: covered or off screen; open and go back: | selection survives, pad: 41% harvest, and the button has done its job: covered or off screen; ship, and the order is gone: covered or off screen; text size changes: covered or off screen; open and go back: | selected control is on screen and uncovered, 360x640: 0% 9 of 46 stops | selected control is on screen and uncovered, 640x360: 0% 8 of 45 stops | turning the phone keeps selection and alarm in view: 0% | 360x640 text 2 long: 56% overlap 0.00, size 0.48 overlap: Cøřåłųngërnůřśëřýųngërv,Gřøwíńgųngërv present 1.00"
+    },
+    {
+      "name": "Presses per job over a whole shift",
+      "points": 2.9,
+      "max": 16,
+      "why": "phone sideways, long text: 0% 2.3 presses a job over 19 jobs, 0 failed, 0 flooded. assign:yara:k6 2, power-down:k4 3, power-down:k8 4, power-up:k7 2, ship:m1 3, assign:una:k3 2, repair:k3 1, harvest:k2 1, seal:k5 2, undo 3, assign:xander:rest 4, power-down:k6  | phone upright: 8% 2.1 presses a job over 19 jobs, 0 failed, 0 flooded. power-down:k1 2, power-up:k5 4, assign:una:k6 1, repair:k6 1, assign:zeb:k7 2, harvest:k2 2, ship:m1 3, seal:k7 2, power-down:k4 2, undo 3, assign:viggo:rest 4, power-down:k5 3, assign:una: | pad with large, long text: 26% 3.4 presses a job over 19 jobs, 0 failed, 0 flooded. assign:yara:k6 6, power-down:k8 2, power-down:k4 4, power-up:k7 6, assign:una:k3 2, repair:k3 1, ship:m1 2, harvest:k2 2, seal:k5 9, assign:una:k7 2, repair:k7 1, undo 2, assig | pad on a television: 38% 3.2 presses a job over 19 jobs, 0 failed, 0 flooded. power-down:k1 3, power-up:k5 11, assign:una:k6 2, repair:k6 1, power-down:k4 2, assign:zeb:k7 6, harvest:k2 3, assign:una:k8 2, repair:k8 1, ship:m1 3, seal:k7 4, undo 2, assign:vigg"
+    },
+    {
+      "name": "A very busy shift",
+      "points": 9.2,
+      "max": 12,
+      "why": "alarms ended with time to spare, keyboard, long text: 62% 7 of 7 saved, 61% of the time left on average. power-down:k4 5, repair:k8 3, assign:wren:k3 6, repair:k3 1, assign:yara:k6 2, repair:k6 1, harvest:k2 2, power-up:k5 7, assign:yara:k5 3, assign:wren:k7 2 | alarms ended with time to spare, pad, television: 62% 7 of 7 saved, 61% of the time left on average. power-down:k4 5, repair:k8 3, assign:wren:k3 6, repair:k3 1, assign:yara:k6 2, repair:k6 1, harvest:k2 2, power-up:k5 7, assign:yara:k5 3, assign:wren:k7 2, re | alarms ended with time to spare, phone: 85% 7 of 7 saved, 79% of the time left on average. power-down:k4 1, repair:k8 1, assign:wren:k3 2, repair:k3 1, assign:yara:k6 1, repair:k6 1, harvest:k2 1, power-up:k5 2, ship:m1 2, assign:una:k2 3, power-up:k7 2, assig | plans finished as well, keyboard, long text: 88% after 69 seconds | plans finished as well, pad, television: 88% after 69 seconds"
+    },
+    {
+      "name": "From alarm to right action",
+      "points": 4.9,
+      "max": 8,
+      "why": "two at once, phone, large text: 0% 10 presses, ideal 2. power-down:k8 3, repair:k1 7 | while changing power far away, phone, large text: 0% 6 presses, ideal 2. assign:yara:k3 5, repair:k3 1 | while choosing who goes elsewhere, phone, large text: 0% 5 presses, ideal 2. assign:yara:k7 4, repair:k7 1 | while looking at the orders, phone, large text: 0% 4 presses, ideal 1. power-down:k6 4 | while looking at the orders, keyboard, long text: 64% 3 presses, ideal 2. power-down:k6 3 | while looking at the orders, pad: 64% 3 presses, ideal 2. power-down:k6 3"
+    },
+    {
+      "name": "Recovery from a slip",
+      "points": 2.9,
+      "max": 4,
+      "why": "sealed the wrong bay, phone sideways: 0% 3 presses | took back two steps, phone sideways: 17% 4 presses | sent the wrong person, noticed after an alarm, phone sideways: 75% 3 presses | sent the wrong person, noticed after an alarm, pad, long text: 83% 5 presses"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "harbour_evening",
+  "guests": 12,
+  "seats": 5,
+  "minutes": 11,
+  "opening_tea": ["black", "mint", "ginger"],
+  "patience_seconds": 45,
+  "close_when": "all_guests_gone"
+}

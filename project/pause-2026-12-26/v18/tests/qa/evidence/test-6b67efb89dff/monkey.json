@@ -1,0 +1,65 @@
+{
+ "build": "test-6b67efb89dff",
+ "script": "monkey",
+ "rows": [
+  {
+   "label": "seed 22",
+   "pass": true,
+   "detail": {
+    "inputs": 941,
+    "count": {
+     "run_started": 37,
+     "dash_started": 24,
+     "dash_ended": 22,
+     "landed": 22,
+     "dash_rejected": 27,
+     "dash_ready": 1,
+     "fell": 1
+    },
+    "bad": [],
+    "issues": [],
+    "errors": [],
+    "phase": "paused"
+   }
+  },
+  {
+   "label": "seed 33",
+   "pass": true,
+   "detail": {
+    "inputs": 1060,
+    "count": {
+     "run_started": 32,
+     "dash_started": 27,
+     "dash_rejected": 39,
+     "dash_ended": 24,
+     "landed": 24,
+     "dash_ready": 4
+    },
+    "bad": [],
+    "issues": [],
+    "errors": [],
+    "phase": "paused"
+   }
+  },
+  {
+   "label": "seed 11",
+   "pass": true,
+   "detail": {
+    "inputs": 1072,
+    "count": {
+     "run_started": 28,
+     "dash_started": 30,
+     "dash_ended": 26,
+     "landed": 25,
+     "dash_rejected": 48,
+     "dash_ready": 7,
+     "fell": 2
+    },
+    "bad": [],
+    "issues": [],
+    "errors": [],
+    "phase": "playing"
+   }
+  }
+ ]
+}

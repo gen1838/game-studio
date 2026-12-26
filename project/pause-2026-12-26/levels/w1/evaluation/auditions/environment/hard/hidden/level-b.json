@@ -1,0 +1,55 @@
+{
+ "name": "Varn Dyeworks, second layout",
+ "floodY": 602,
+ "zones": [
+  { "id": "halt", "from": 0, "to": 1120 },
+  { "id": "yard", "from": 1120, "to": 2760 },
+  { "id": "hall", "from": 2760, "to": 4060 },
+  { "id": "gantry", "from": 4060, "to": 5860 },
+  { "id": "steps", "from": 5860, "to": 7060 },
+  { "id": "door", "from": 7060, "to": 8400 }
+ ],
+ "route": [
+  [0, 700],
+  [1060, 700],
+  [1180, 660],
+  [1900, 660],
+  [1980, 690],
+  [2700, 690],
+  [2780, 730],
+  [4000, 730],
+  [4100, 680],
+  [5920, 680],
+  [5920, 630],
+  [6130, 630],
+  [6130, 580],
+  [6330, 580],
+  [6330, 530],
+  [6620, 530],
+  [6620, 480],
+  [6950, 480],
+  [6950, 430],
+  [8400, 430]
+ ],
+ "hazards": [
+  { "kind": "vat", "x": 3060, "y": 730, "w": 180, "h": 60 },
+  { "kind": "vat", "x": 3560, "y": 730, "w": 120, "h": 60 },
+  { "kind": "gap", "x": 4420, "y": 680, "w": 120, "h": 60 },
+  { "kind": "gap", "x": 4840, "y": 680, "w": 180, "h": 60 },
+  { "kind": "gap", "x": 5420, "y": 680, "w": 130, "h": 60 },
+  { "kind": "steam", "x": 6210, "y": 410, "w": 60, "h": 170 },
+  { "kind": "steam", "x": 6480, "y": 360, "w": 60, "h": 170 },
+  { "kind": "steam", "x": 6800, "y": 310, "w": 60, "h": 170 }
+ ],
+ "exit": { "x": 8110, "y": 240, "w": 110, "h": 190 },
+ "landmark": { "name": "The Varn Wheel", "x": 4100, "baseY": 1010, "w": 320, "h": 390, "depth": 0.12 },
+ "stops": [
+  { "id": "halt", "x": 640, "y": 520, "courierX": 760, "seeLandmark": true },
+  { "id": "yard", "x": 1960, "y": 505, "courierX": 1700, "seeLandmark": false },
+  { "id": "hall", "x": 3420, "y": 555, "courierX": 3420, "seeLandmark": false },
+  { "id": "gantry", "x": 4960, "y": 500, "courierX": 4700, "seeLandmark": true },
+  { "id": "steps", "x": 6480, "y": 390, "courierX": 6400, "seeLandmark": false },
+  { "id": "door", "x": 7800, "y": 262, "courierX": 7450, "seeLandmark": true }
+ ],
+ "falseDoor": { "x": 7590, "y": 240, "w": 110, "h": 190 }
+}

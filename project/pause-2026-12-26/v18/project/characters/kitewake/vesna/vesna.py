@@ -1,0 +1,313 @@
+"""Vesna, after project/kitewake/new-designs/vesna-gemini.png (clothes, stance) and vesna-caught-gemini.jpg (brooch, wings, sharp details).
+Uses Tam's helpers (../tam) with her own measures, taken from the drawing: 1 pixel of the calm picture = 1.70 mm.
+python3 vesna.py parts | look"""
+import os,sys,pickle,numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(1,os.path.join(HERE,'base'))
+import shape as S
+from shape import nrm,sm,ring,loft,part,ribbon,rowedges,X,Y,Z
+C=S.COL;C.update(skin='#dba87c',coat='#365a60',coatB='#2f4f55',lining='#2a474d',gold='#cfae6f',goldL='#dcc084',goldB='#a98a52',trouser='#31323e',fold='#24242e',boot='#382d2a',bootB='#302624',sole='#241c1a',glove='#f0eff0',gloveB='#d9d7dc',pot='#bb3a30',potB='#a93229',potD='#7d2722',knob='#3d3532',white='#e3dfe2',ink='#1d2a2e')
+I=np.interp
+TJ={k:v.copy() for k,v in S.J.items()}
+N={'Hips':(0,0,.935),'Spine':(0,.008,1.045),'Chest':(0,.012,1.150),'UpperChest':(0,.012,1.255),'Neck':(0,.012,1.385),'Head':(0,.006,1.452)}
+for s,x in(('Left',1),('Right',-1)):
+    a=np.array([x*.150,.012,1.346]);o=lambda n,f:(TJ[s+n]-TJ[s+f]);el=a+o('LowerArm','UpperArm')*1.20;ha=el+o('Hand','LowerArm')*1.10
+    N.update({s+'Shoulder':(x*.035,.012,1.375),s+'UpperArm':a,s+'LowerArm':el,s+'Hand':ha});N.update({s+k:ha+o(k,'Hand')*1.10 for k in('Fingers1','Fingers2','Thumb1','Thumb2')})
+    N.update({s+'UpperLeg':(x*.086,.002,.880),s+'LowerLeg':(x*.094,-.006,.495),s+'Foot':(x*.104,.014,.110),s+'Toes':(x*.128,-.104,.036)})
+for k in('Satchel','Bell'): S.PAR.pop(k,None);S.J.pop(k,None)
+S.J.update({k:np.array(v,float) for k,v in N.items()});J=S.J;S.HEAD[:]=(0,.003,1.447);HEAD=S.HEAD
+S.TORSO.update(zs=[1.000,1.105,1.210],soft=[.05,.05,.05])
+import posing as G,clothes as K
+from posing import rx,ry,rz,limb,hand,curl
+def grab(fn,*a):
+    """runs one of Tam's part makers with his joints and hands back the new parts"""
+    n=len(S.parts);keep={k:v.copy() for k,v in J.items()}
+    for k in J: J[k][:]=TJ[k]
+    fn(*a)
+    for k in J: J[k][:]=keep[k]
+    return S.parts[n:]
+# ---------------------------------------------------------------- the coat: one surface from the collar to the hem
+#      z   half width, front, back. Outline read off the drawing
+BODY=[(.374,.268,.165,.245),(.480,.248,.159,.226),(.640,.220,.150,.199),(.800,.189,.137,.169),(.920,.164,.124,.144),(.990,.150,.114,.126),(1.050,.132,.101,.106),(1.108,.121,.098,.092),(1.165,.126,.111,.094),(1.232,.143,.127,.102),(1.300,.157,.117,.107),(1.345,.164,.095,.101),(1.374,.151,.0715,.091),(1.394,.120,.0605,.081),(1.408,.088,.0545,.073),(1.418,.057,.0500,.060)]
+NK=lambda z:.5*sm((z-1.385)/.05)
+def weight(P):
+    """the one rule by which every layer of the coat follows the bones"""
+    x,z=np.abs(P[:,0]),P[:,2];W=S.torsow(P);sh=.45*sm((x-.07)/.09)*sm((z-1.23)/.12);W={k:v*(1-sh) for k,v in W.items()};W['LeftShoulder']=sh*(P[:,0]>0);W['RightShoulder']=sh*(P[:,0]<0);n=NK(z)*(1-sm((x-.09)/.05));W={k:v*(1-n) for k,v in W.items()};W['Neck']=n;return W
+T=K.Torso(BODY,.004,weight);MPP=.0017;YAW=23.
+class Draw(K.Drawing):
+    """her weight rests on one leg: the middle of the body wanders to the left of the drawing below the chest"""
+    def __call__(s,x,y,off=0.): s.mid=float(I(y,[290,430,560,900],[440,423,423,440]));return super().__call__(x,y,off)
+PIC=Draw(T,440,249.2,1.447,MPP,YAW)
+OUT=.003;IN=-.0015;OPEN=1.050;SLIT=.80
+EDGE=lambda z:I(z,[.374,.95,1.050,1.139,1.24,1.345],[.176,.088,.080,.081,.099,.104])     # x of the gold edge: skirt and bib in one line, as drawn
+def coat():
+    n=44;zs=[.374,.42,.49,.57,.65,.73,.80,.87,.94,1.0,OPEN,1.085,1.12,1.16,1.20,1.24,1.28,1.32,1.35,1.374,1.39,1.402,1.411,1.4175];t=np.linspace(0,2*np.pi,n,endpoint=False)
+    uv,F=K.grid(np.repeat(t[None],len(zs),0),zs,True)
+    def front(q): P=T.at(q[:,0],q[:,1]);return np.where(P[:,1]<.004,np.maximum(np.abs(P[:,0])-EDGE(q[:,1]),q[:,1]-OPEN+1e-9),.05)
+    # the slit behind: below its top the middle column is there twice, and the two halves part a little
+    h=n//2;top_=zs.index(SLIT);uv=list(map(list,uv));dup={}
+    for i in range(top_):
+        d=.030*(SLIT-zs[i])/(SLIT-.374);dup[i*n+h]=len(uv);uv.append([np.pi+d,zs[i]]);uv[i*n+h]=[np.pi-d,zs[i]]
+    F=[[dup.get(v,v) if (f[0]%n)==h else v for v in f] for f in F]
+    uv,F=K.cut(np.array(uv),F,front);uv,F=K.cut(uv,F,lambda q:I(np.abs((q[:,0]+np.pi)%(2*np.pi)-np.pi),[.13,.30],[1.3785,1.45])-q[:,1])
+    K.shell(T,'coat',uv,F,OUT,IN,C['coat'],colin=C['lining'])
+def usharp(x,z): return float(T.u_of_x(x,z))
+def trims():
+    w=.0098;zs=[.375,.50,.65,.80,.95,OPEN,1.095,1.139,1.19,1.24,1.27,1.295,1.315,1.332,1.345]
+    for s in(1,-1):
+        L=[(usharp(s*EDGE(z),z),z) for z in zs];R=[(usharp(s*(EDGE(z)-(w if z>OPEN else -w)*0+w*(1 if z<=OPEN else 1)),z),z) for z in zs]
+        L[-1]=(L[-1][0],1.3505);R[-1]=(usharp(s*(EDGE(1.345)+w),1.345),1.353)
+        K.plate(T,'trim',L if s>0 else R,R if s>0 else L,OUT,.0022,[C['gold']])
+        # from the corner up to the point under the collar
+        a=[(EDGE(1.345)+w-.0005,1.3485),(.078,1.3565),(.050,1.3645),(.024,1.372),(0,1.3785)];f=lambda d:[(usharp(s*x,z+d),z+d) for x,z in a];U,D_=f(.0045),f(-.0050);K.plate(T,'trim',U if s>0 else D_,D_ if s>0 else U,OUT+.0002,.0022,[C['gold']])
+    # lower edge of the closed front (behind the pot in the drawing)
+    x=np.linspace(-.080,.080,7);K.plate(T,'trim',[(usharp(a,OPEN+.0005),OPEN+.0005) for a in x],[(usharp(a,OPEN+.010),OPEN+.010) for a in x],OUT+.0001,.0021,[C['gold']])
+def button(c,r,T_=None,obj='pilot'):
+    K.disc(T_ or T,'button',c,r,OUT,.0085*r/.0095,C['goldL'],12,rows=((0,1.),(.40,.97),(.80,.70),(1.,.30)),obj=obj)['S'].clear()
+def front():
+    for y,xl,xr in((319.5,377,462),(364.5,365,444.5),(411,368,437.5),(456,372,435.5)):
+        for x,d in((xl,1),(xr,-1)):
+            c=PIC(x,y);z=c[1];q=float(T.at(*c)[0]);q=(abs(q)+abs(float(T.at(*PIC(xl if d<0 else xr,y))[0])))/2*(-d);c=np.array([usharp(q,z),z]);button(c,.0092)
+            a,b=q+d*.0085,q+d*.0205;K.plate(T,'hole',[(usharp(a,z+.0011),z+.0011),(usharp(b,z+.0008),z+.0008)][::1],[(usharp(a,z-.0011),z-.0011),(usharp(b,z-.0008),z-.0008)],OUT,.0008,[C['ink']])['A'][:]=0
+def earclip(P):
+    P=np.asarray(P,float);n=len(P);A=0.5*np.sum(P[:,0]*np.roll(P[:,1],-1)-P[:,1]*np.roll(P[:,0],-1));ix=list(range(n)) if A>0 else list(range(n))[::-1];F=[];cr=lambda a,b,c:(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    while len(ix)>3:
+        best=None
+        for k in range(len(ix)):
+            i,j,l=ix[k-1],ix[k],ix[(k+1)%len(ix)];a,b,c=P[i],P[j],P[l];q=cr(a,b,c)
+            if q<=1e-12: continue
+            R=[P[m] for m in ix if m not in(i,j,l)]
+            if any(cr(a,b,p)>=0 and cr(b,c,p)>=0 and cr(c,a,p)>=0 for p in R): continue
+            e=[np.hypot(*(b-a)),np.hypot(*(c-b)),np.hypot(*(a-c))];g=q/max(e)**2
+            if best is None or g>best[0]: best=(g,k,(i,j,l))
+        if best is None: k=1;best=(0,k,(ix[0],ix[1],ix[2]))
+        F.append(best[2]);ix.pop(best[1])
+    return F+[tuple(ix)]
+def badge(T_,name,uz,off,h,col,W=None):
+    """a flat traced shape standing on the body; uz: its corners as (u,z)"""
+    uz=np.asarray(uz,float);n=len(uz);P=T_.at(uz[:,0],uz[:,1]);Nn=T_.normal(uz[:,0],uz[:,1]);c=uz.mean(0);F=earclip(np.stack([uz[:,0]*.1,uz[:,1]],1));V=np.concatenate([P+Nn*(off+h),P+Nn*off]);G_=[tuple(f) for f in F]
+    a=np.sum((uz[:,0])*np.roll(uz[:,1],-1)-uz[:,1]*np.roll(uz[:,0],-1));o=range(n) if a>0 else range(n)[::-1];o=list(o);sd=[(o[i-1]+n,o[i]+n,o[i],o[i-1]) for i in range(n)];w=T_.weight(T_.at(c[0],c[1])[None]);F2=G_+[tuple(i+n for i in f[::-1]) for f in G_]+sd
+    return part('pilot',name,V,F2,[col]*len(F2),{k:np.full(2*n,v[0]) for k,v in w.items()},S=[(o[i-1],o[i]) for i in range(n)])
+EMB=pickle.load(open(HERE+'/emblems.pkl','rb'))
+def brooch(): badge(T,'goat',PIC.many(EMB['goat']),OUT+.0018,.0035,C['goldL'])
+# ---------------------------------------------------------------- standing collar
+NECK=[(1.340,.073,.0760,.077),(1.375,.0635,.0730,.070),(1.400,.0575,.0660,.064),(1.430,.0550,.0600,.060),(1.475,.0545,.0575,.059)]
+def nweight(P):
+    z=P[:,2];n=I(z,[1.37,1.43],[.5,.92]);w=weight(np.stack([P[:,0],P[:,1],np.minimum(z,1.40)],1));w={k:v*(1-n)/np.maximum(1-w['Neck'],1e-9) for k,v in w.items() if k!='Neck'};w['Neck']=n;return w
+NT=K.Torso(NECK,.010,nweight,ex=2.1);NPIC=K.Drawing(NT,440,249.2,1.447,MPP,YAW)
+TOPC=lambda u:I(np.abs(u),[.2,.9,1.6,2.4,3.15],[1.4235,1.4365,1.4500,1.4570,1.4590])     # upper edge
+GAP=lambda z:I(z,[1.36,1.378,1.400,1.4235,1.47],[.0005,.0010,.0085,.0150,.020])            # half the opening in front
+def collar():
+    def rows(gap,top,zb,m=25,k=5):
+        us=[];q=np.linspace(0,1,k)
+        for f in q:
+            r=[]
+            for i in range(m):
+                t=i/(m-1);u0=0.;r.append(t)
+            us.append(r)
+        uv=np.zeros((k*m,2))
+        for j,f in enumerate(q):
+            for i in range(m):
+                t=i/(m-1);u=.25+(2*np.pi-.5)*t;ua=u if u<np.pi else u-2*np.pi;z=zb+(top(ua)-zb)*f;g=gap(z);ue=float(NT.u_of_x(g,z));a=ue+(2*np.pi-2*ue)*t;ua=a if a<np.pi else a-2*np.pi;uv[j*m+i]=(a,zb+(top(ua)-zb)*f)
+        F=[[j*m+i,j*m+i+1,(j+1)*m+i+1,(j+1)*m+i] for j in range(k-1) for i in range(m-1)];return uv,F
+    uv,F=rows(GAP,TOPC,1.352);K.shell(NT,'collar',uv,F,.0045,.0005,C['coat'],colin=C['lining'])
+    uv,F=rows(lambda z:GAP(z)*.45,lambda u:TOPC(u)+I(abs(u),[0,.5,1.5],[-.0045,.0008,.0012]),1.352,21,4);K.shell(NT,'inner',uv,F,-.0010,-.0040,C['white'])
+    # gold edge: up the opening and round the top
+    for s in(1,-1):
+        zs=[1.3745,1.386,1.400,1.413,1.4235];L=[(float(NT.u_of_x(GAP(z)-.0002,z))*s,z) for z in zs];R=[(float(NT.u_of_x(GAP(z)+.0078,z))*s,z+(.0002 if z<1.42 else .0018)) for z in zs]
+        K.plate(NT,'trim',L if s>0 else R,R if s>0 else L,.0045,.0020,[C['gold']])
+    a=np.concatenate([np.linspace(.27,3.0,12),[np.pi]]);a=np.concatenate([a,2*np.pi-a[-2::-1]]);g=lambda d:[(u,TOPC(u if u<np.pi else u-2*np.pi)+d) for u in a];K.plate(NT,'trim',g(.0012),g(-.0068),.0046,.0020,[C['gold']])
+    w=NPIC.many(EMB['wingL']);c=w.mean(0);w=c+(w-c)*[.86,.88]+[.10,-.001];badge(NT,'wing',w,.0062,.0028,C['goldL']);badge(NT,'wing',w*[-1,1],.0062,.0028,C['goldL'])
+def neck():
+    t=np.linspace(0,2*np.pi,20,endpoint=False);R=[ring((0,.010,z),X,Y,w,w,f,b,20,2) for z,w,f,b in((1.36,.050,.047,.052),(1.40,.046,.044,.050),(1.425,.0405,.039,.045),(1.445,.0370,.035,.041))];V,F=loft(R);k=sm((V[:,2]-1.36)/.05);part('pilot','neck',V,F,C['skin'],{'UpperChest':.5*(1-k),'Neck':.5+.5*k})
+def straps():
+    """shoulder straps along the ridge, gold on both long edges and round the outer end, a button near the collar"""
+    zz=np.array([1.4085,1.4025,1.396,1.390,1.384,1.3775,1.3705]);hw=np.array([.0165,.0185,.0200,.0210,.0218,.0220,.0215])
+    def at(z,y):
+        f,b=I(z,T.t[:,0],T.t[:,2]),I(z,T.t[:,0],T.t[:,3]);r=(T.cy-y)/(f if y<T.cy else b);return np.arccos(np.clip(np.sign(r)*abs(r)**(T.ex/2),-1,1))
+    for s in(1,-1):
+        A=[(at(z,-.004-h)*s,z) for z,h in zip(zz,hw)];B=[(at(z,-.004+h)*s,z) for z,h in zip(zz,hw)]
+        K.plate(T,'strap',A if s>0 else B,B if s>0 else A,OUT,.0030,[C['gold'],C['coat'],C['coat'],C['gold']],ws=(1,3.2,3.2,1));button(np.array([at(1.3975,-.004)*s,1.3975]),.0100);S.parts[-1]['V']+=T.normal(at(1.3975,-.004)*s,1.3975)*.003
+def pockets():
+    for s in(1,-1):
+        L=[(478,538),(495,543),(512,551)];R=[(480,556),(498,567),(519,579)];l,r=PIC.many(L),PIC.many(R);l,r=l*[s,1],r*[s,1];K.plate(T,'flap',l if s<0 else r,r if s<0 else l,OUT,.0030,[C['coat'],C['coat']])
+# ---------------------------------------------------------------- arms
+def arm(s):
+    a,b,c=J[s+'UpperArm'],J[s+'LowerArm'],J[s+'Hand'];return a,b,c,np.linalg.norm(b-a),np.linalg.norm(c-b),nrm(b-a),nrm(c-b)
+def frame_at(s,q):
+    x=1 if s=='Left' else -1;a,b,c,L1,L2,d1,d2=arm(s);k=sm((q-L1+.04)/.08);p=a+d1*min(q,L1)+d2*max(q-L1,0);d=nrm(d1*(1-k)+d2*k);out=nrm(np.cross(d,Y)*x*-1);out=out if out[2]>0 else -out;fr=np.cross(d,out);fr=fr if fr[1]<0 else -fr;return p,d,out,fr
+HOLE=(.008,.060,1.292,.076)     # arm hole: middle y, half depth, middle z, half height
+def arms():
+    n=18;t=np.arange(n)*2*np.pi/n
+    for s,x in(('Left',1),('Right',-1)):
+        a,b,c,L1,L2,d1,d2=arm(s);E=L1+L2
+        def tube(name,rows,col,sharp=(),cap=(1,1)):
+            R=[]
+            for q,r,k in rows: p,d,o,f=frame_at(s,q);R.append(p+np.outer(np.cos(t)*r*k,o)+np.outer(np.sin(t)*r,f))
+            V,F=loft(np.array(R),cap=cap);return part('pilot',name+s,V,F,col,{s+'LowerArm':1.},S=[e for i in sharp for e in rowedges(i,n)])
+        # the sleeve is sewn into the arm hole of the coat: its first rings move with the coat, from there on it follows the arm
+        up=(1+np.cos(t))/2
+        def edge(sc,off):
+            y=HOLE[0]-HOLE[1]*sc*np.sin(t);z=HOLE[2]+HOLE[3]*sc*np.cos(t);f=I(z,T.t[:,0],T.t[:,2]);q=I(z,T.t[:,0],T.t[:,3]);r=(T.cy-y)/np.where(y<T.cy,f,q);u=x*np.arccos(np.clip(np.sign(r)*np.abs(r)**(T.ex/2),-1,1));return T.on(u,z,np.broadcast_to(off,n)),weight(T.at(u,z)),T.normal(u,z)
+        def bone(q): k=sm((q-L1+.055)/.11);return {s+'UpperArm':np.full(n,1-k),s+'LowerArm':np.full(n,k)}
+        def cross_(q,r,k=1.): p,d,o,f=frame_at(s,q);return p+np.outer(np.cos(t)*r*k,o)+np.outer(np.sin(t)*r,f)
+        def mix(w,g): return {**{m:v*(1-g) for m,v in w.items()},s+'UpperArm':w.get(s+'UpperArm',0)+g*np.ones(n)}
+        R=[];Wt=[]
+        for sc,off,k in((1.06,-.0050,0),(.985,-.0010,0),(.93,.0035+.0065*up,.08),(.87,.0070+.0140*up,.28)): P,w,_=edge(sc,off);R.append(P);Wt.append(mix(w,k))
+        c1=cross_(.078,.0525);R.append(R[-1]*.5+c1*.5+np.outer(up,[x*.006,0,.006]));Wt.append(mix(edge(.87,0)[1],.62))
+        for q,rr,k in [(.080,.0520,1),(.115,.0505,1),(.165,.0480,1),(.205,.0470,1),(.235,.0485,1),(.258,.0470,1),(L1,.0500,1),(.305,.0480,1),(.330,.0490,1),(.375,.0470,1),(.420,.0450,1),(E-.092,.0440,1)]:
+            p=frame_at(s,q)[0];g=.0065*np.exp(-((q-L1)/.045)**2);R.append(p+(cross_(q,rr,k)-p)*(1+g/.05*np.sin(2*t+q*95))[:,None]);Wt.append(mix(bone(q),0) if q>.1 else bone(q))
+        V,F=loft(np.array(R));names={m for w in Wt for m in w};part('pilot','sleeve'+s,V,F,C['coat'],{m:np.concatenate([np.broadcast_to(w.get(m,0.),n) for w in Wt]) for m in names})
+        P,w,nn=edge(1.0,.0032);ribbon('seam',P,nn,.0022,.0009,C['ink'],lambda V:{m:np.repeat(v,4) for m,v in w.items()},closed=True)['A'][:]=0
+        tube('cuff',[(E-.105,.0405,1),(E-.104,.0465,1),(E-.060,.0475,1),(E-.0150,.0490,1),(E-.0148,.0435,1),(E-.050,.0400,1)],C['coat'],sharp=(1,3,4))
+        W=lambda V:{s+'LowerArm':np.ones(len(V))}
+        p,d,o,f=frame_at(s,E-.100);r=.0474;q=p+np.outer(np.cos(t)*r,o)+np.outer(np.sin(t)*r,f);ribbon('cuffband',q,q-p,.0085,.0022,C['gold'],W,closed=True)
+        for q_ in(-.044,.0) : pass
+        for ang,al in((-62,E-.036),(-62,E-.068)):
+            p,d,o,f=frame_at(s,al);g=np.radians(ang);nn=nrm(-o*np.cos(g)*1.+f*np.sin(-g)*0+f*np.sin(np.radians(62)));m=p+nn*.0470;u=nrm(np.cross(nn,d));R=[ring(m+nn*h,u,d,r_,r_,r_,r_,10,2) for h,r_ in((-.004,.0062),(.0030,.0064),(.0055,.0042))];V,F=loft(R);part('pilot','cuffbutton',V,F,C['gold'],W(V),S=rowedges(1,10))
+        # the glove's own puffed cuff
+        tube('glovecuff',[(E-.045,.0260,1),(E-.030,.0325,1),(E-.018,.0350,.95),(E-.006,.0345,.93),(E+.0,.0305,.90),(E+.006,.0340,.86),(E+.018,.0320,.80),(E+.026,.0270,.72)],C['glove'])
+def hands():
+    for p in grab(S.hands):
+        s='Left' if any(k.startswith('Left') for k in p['W']) else 'Right';p['V']=J[s+'Hand']+(p['V']-TJ[s+'Hand'])*1.10;p['C']=[C['glove']]*len(p['F'])
+# ---------------------------------------------------------------- legs
+def legs():
+    n=18;rows=[(1.090,-.050,.108,.078,.072),(1.030,-.050,.118,.084,.084),(.965,-.050,.131,.090,.103),(.905,-.040,.142,.092,.111),(.862,-.018,.147,.091,.108),(.832,.005,.147,.088,.101),(.78,.013,.146,.083,.092),(.70,.024,.146,.076,.082),(.62,.031,.147,.069,.073),(.560,.035,.1485,.064,.067),(.520,.036,.1505,.063,.063),(.492,.038,.1500,.061,.062),(.468,.036,.1515,.0615,.064),(.446,.041,.1480,.058,.061),(.424,.046,.142,.053,.056),(.400,.050,.138,.048,.050)]
+    for s,x in(('Left',1),('Right',-1)):
+        R=[]
+        for i,(z,a,b,f,bk) in enumerate(rows): h=(b-a)/2;R.append(ring((x*(a+b)/2,.002,z),X,Y,h,h,f,bk,n,2.5 if z>.84 else 2.15))
+        V,F=loft(R);z=V[:,2];k=sm((.495+.05-z)/.10);h=sm((z-.79)/.10);cl=[C['trouser']]*len(F)
+        def crease(pts,w):
+            P=[];Q=[]
+            for a_,z_ in pts:
+                q=[I(z_,[u[0] for u in rows][::-1],[u[k_] for u in rows][::-1]) for k_ in(1,2,3,4)];c=np.array([x*(q[0]+q[1])/2,.002,z_]);hh=(q[1]-q[0])/2;a_=np.radians(a_)*x;e=2/(2.5 if z_>.84 else 2.15);v=np.array([np.sign(np.sin(a_))*abs(np.sin(a_))**e*hh,-np.sign(np.cos(a_))*abs(np.cos(a_))**e*(q[2] if np.cos(a_)>0 else q[3]),0]);P.append(c+v);Q.append(v/[hh*hh,q[2]**2,1])
+            P,Q=np.array(P),nrm(Q);z0=P[:,2];kk=sm((.495+.05-z0)/.10);h_=sm((z0-.79)/.10);W_={'Hips':np.repeat(h_,4),s+'UpperLeg':np.repeat((1-h_)*(1-kk),4),s+'LowerLeg':np.repeat((1-h_)*kk,4)};ribbon('crease',P+Q*.0006,Q,w,.0009,'#17171f',lambda V:W_)['A'][:]=0
+        TP=np.array([.0004,.0024,.0024,.0004])
+        for pts in(([(62,.852),(38,.838),(12,.824),(-18,.812)],[(58,.815),(32,.806),(4,.800),(-24,.798)],[(48,.76),(46,.66),(44,.57),(46,.47)]) if x<0 else ([(-30,.806),(-4,.814),(22,.826),(46,.842)],[(-30,.785),(-6,.778),(16,.766),(34,.752)])): crease(pts,TP)
+        crease([(-46,.474),(-18,.462),(12,.458),(42,.466)],TP)
+        part('pilot','leg'+s,V,F,cl,{'Hips':h,s+'UpperLeg':(1-h)*(1-k),s+'LowerLeg':(1-h)*k})
+def fly():
+    def y(x,z): a,b,f=(I(z,[.862,.905,.965,1.03],q) for q in([-.018,-.040,-.050,-.050],[.147,.142,.131,.118],[.091,.092,.090,.084]));h=(b-a)/2;return .002-f*(1-min(abs((x-(a+b)/2)/h),1)**2.5)**.4
+    for pts in([(-.016,1.03),(-.016,.98),(-.016,.930),(-.010,.912),(.001,.900)],[(.001,1.03),(.001,.96),(.001,.900),(.002,.872)]):
+        P=np.array([[x,y(abs(x),z)-.0004,z] for x,z in pts]);ribbon('fly',P,[(0,-1,0)]*len(P),.0022,.0008,'#17171f',{'Hips':1.})['A'][:]=0
+def boots():
+    n=18
+    for s,x in(('Left',1),('Right',-1)):
+        a=J[s+'Foot'];fd=nrm(np.array([x*.20,-1,0]));sd=np.array([-fd[1],fd[0],0]);kn=J[s+'LowerLeg']
+        #  forward, height, tilt, half width, front, back
+        q=[(0,.418,0,.0500,.0530,.0560),(0,.431,0,.0535,.0570,.0600),(0,.4312,0,.0580,.0615,.0640),(0,.390,0,.0590,.0620,.0665),(0,.330,0,.0565,.0580,.0655),(0,.265,0,.0505,.0515,.0580),(0,.205,0,.0435,.0450,.0490),(0,.172,3,.0405,.0425,.0445),(.001,.158,4,.0425,.0455,.0470),(.002,.140,8,.0405,.0450,.0455),(.006,.118,20,.0415,.0480,.0500),(.018,.094,42,.0405,.0490,.0880),(.046,.070,66,.0410,.0415,.0700),(.080,.054,78,.0430,.0350,.0430),(.114,.044,84,.0435,.0280,.0330),(.144,.037,88,.0400,.0220,.0270),(.168,.032,92,.0310,.0160,.0210),(.183,.0285,95,.0150,.0085,.0150)]
+        R=[]
+        for f,h,t,w,fr,bk in q:
+            t=np.radians(t);d=fd*np.cos(t)+Z*np.sin(t);k=np.clip((h-.110)/(.495-.110),0,1);f=f*.91;c=np.array([a[0]+(kn[0]-a[0])*k,a[1]+(kn[1]-a[1])*k,0])+fd*f+Z*h;R.append(ring(c,sd,-d,w,w,fr,bk,n,2.2))
+        R=np.array(R);R[...,2]=np.maximum(R[...,2],.0125);V,F=loft(R);g=(V-np.array([a[0],a[1],0]))@fd;k=sm((.140-V[:,2]+.02)/.05)*sm((g+.2)/.1);toe=sm((g-.100)/.05)*(V[:,2]<.12);W={s+'LowerLeg':1-k,s+'Foot':k*(1-toe),s+'Toes':k*toe};part('pilot','boot'+s,V,F,C['boot'],W,S=rowedges(1,n)+rowedges(2,n));BV=V;BT=np.array([(q_[0],q_[i],q_[i+1]) for q_ in F for i in range(1,len(q_)-1)])
+        O=np.array([a[0],a[1],0]);n2=22;t=np.linspace(0,2*np.pi,n2,endpoint=False);out=[]
+        for u in t: c,sn=-np.cos(u),np.sin(u);ex=np.interp(c,[-.2,.3],[.82,1.]);L=.119 if c>0 else .108;w=.0385+.0065*np.clip(c,0,1)-.0105*np.exp(-((c+.15)/.3)**2);out.append(O+fd*(.058+L*np.sign(c)*abs(c)**ex)+sd*(w*np.sign(sn)*abs(sn)**ex))
+        out=np.array(out);g=(out-O)@fd;heel=sm((.022-g)/.010);hc=sm((.030-g)/.060)[:,None];lo=out+Z*(.015*(1-heel)*sm((.075-g)/.05))[:,None]*1.;V,F=loft([lo,out+Z*(.0115+.022*hc),out-(out-out.mean(0))*.06+Z*(.0145+.026*hc)]);g=(V-O)@fd;toe=sm((g-.100)/.05);part('pilot','sole'+s,V,F,C['sole'],{s+'Foot':1-toe,s+'Toes':toe},S=rowedges(0,n2)+rowedges(1,n2))
+        def ray(o,d):
+            """the outermost place where the ray leaves the boot, and the way outwards there"""
+            A,B_,C_=BV[BT[:,0]],BV[BT[:,1]],BV[BT[:,2]];e1,e2=B_-A,C_-A;h=np.cross(d,e2);q_=(e1*h).sum(1);q_=np.where(np.abs(q_)<1e-14,1e-14,q_);w_=o-A;u=(w_*h).sum(1)/q_;g_=np.cross(w_,e1);v=(g_@d)/q_;k_=(e2*g_).sum(1)/q_;ok=(u>=-1e-6)&(v>=-1e-6)&(u+v<=1+1e-6)&(k_>0);j=np.where(ok,k_,-1).argmax();m_=nrm(np.cross(e1[j],e2[j]));return o+d*k_[j],m_*np.sign(m_@d)
+        def light(pts,w,col='#6d5b4f',foot=False,lift=.0009):
+            """a light or a dark fold as the drawing has it. On the leg: degrees from the front towards the outside, height; on the foot: forward, to the outside"""
+            L=[]
+            for p_,q_ in pts:
+                if foot: L.append(ray(np.array([a[0],a[1],.030])+fd*p_+sd*x*q_,Z))
+                else: k_=np.clip((q_-.110)/.385,0,1);L.append(ray(np.array([a[0]+(kn[0]-a[0])*k_,a[1]+(kn[1]-a[1])*k_,q_]),fd*np.cos(np.radians(p_))+sd*x*np.sin(np.radians(p_))))
+            P=np.array([l[0]+l[1]*lift for l in L]);N_=np.array([l[1] for l in L]);t_=nrm(np.gradient(P,axis=0));e_=np.cross(N_,t_);w=np.array(w)[:,None]/2;n_=len(P);V=np.vstack([P+e_*w,P-e_*w]);F=[(i,n_+i,n_+i+1,i+1) for i in range(n_-1)];kk=sm((.140-V[:,2]+.02)/.05);part('pilot','shine',V,F,col,{s+'LowerLeg':1-kk,s+'Foot':kk},A=np.zeros(len(V)),NV=np.vstack([N_,N_]))
+        g0=-14 if x<0 else -2
+        light([(g0,.402),(g0,.372),(g0+1,.335),(g0+2,.295),(g0+3,.255)],[.004,.0085,.0095,.007,.001]);light([(g0+4,.225),(g0-9,.206),(g0+6,.192),(g0-8,.174),(g0+2,.160)],[.001,.0045,.005,.0045,.001]);light([(g0+30,.200),(g0+14,.182),(g0+26,.166)],[.001,.003,.001],'#2a201d')
+        light([(.106,-.026),(.122,-.024),(.137,-.017),(.147,-.005)],[.001,.008,.0085,.001],foot=True);light([(.092,-.030),(.100,-.010),(.099,.012),(.090,.030)],[.001,.0026,.0026,.001],'#2a201d',foot=True)
+        # strap over the instep, buckle outside
+        m=16;c=O+fd*.010+Z*.108;T_=np.radians(24);d=fd*np.cos(T_)+Z*np.sin(T_);p=np.array([ray(c,nrm(q_-c))[0]+nrm(q_-c)*.0006 for q_ in ring(c,sd,-d,.04,.04,.05,.05,m,2.)]);ribbon('bootstrap',p,p-c,.017,.0030,C['bootB'],{s+'Foot':1.},closed=True);o=sd*x;i=(p@o).argmax();S.buckle(p[i]+o*.0035,o,Z,.020,.025,{s+'Foot':1.},col='goldB',t=.005)
+        # small pull strap with buckle at the top, inside
+        o=-sd*x;c=np.array([kn[0]+(a[0]-kn[0])*.2,kn[1]+(a[1]-kn[1])*.2,0]);ribbon('pull',[c+o*(r_)+Z*z for z,r_ in((.424,.0585),(.395,.0592),(.366,.0580))],[o]*3,.014,.0035,C['bootB'],{s+'LowerLeg':1.});S.buckle(c+o*.0625+Z*.413,o,Z,.014,.012,{s+'LowerLeg':1.},col='goldB',t=.003)
+# ---------------------------------------------------------------- soup pot
+POT=np.array([-.012,-.262,.970])     # middle of its bottom when she stands
+HL=(np.array([.158,.050,.040]),np.array([-.158,.050,.040]))     # her wrists, from there
+def pot():
+    """made where she holds it, then hung on her left hand"""
+    n=28;n0=len(S.parts);O=POT;W={'LeftHand':1.};up=lambda pr:loft([ring(O+Z*z,X,Y,r,r,r,r,n,2) for r,z in pr])
+    V,F=up([(.074,-.004),(.092,0),(.1005,.014),(.1025,.045),(.1035,.112)]);part('pot','potbody',V,F,C['pot'],W)
+    V,F=up([(.1035,.1085),(.1105,.110),(.1125,.116),(.1105,.122),(.1040,.1245),(.0960,.1290),(.0700,.1390),(.0400,.1460),(.0140,.1490)]);part('pot','lid',V,F,C['pot'],W,S=rowedges(4,n))
+    V,F=up([(.0700,.1375),(.0715,.1405),(.0690,.1405),(.0680,.1385)]);part('pot','lidline',V,F[:-2]+F[-2:],C['potB'],W,A=np.zeros(len(V)))
+    V,F=loft([ring(O+Z*z,X,Y,r,r,r,r,14,2) for r,z in((.011,.147),(.010,.158),(.0215,.166),(.0225,.171),(.0190,.176),(.0100,.1775))]);part('pot','knob',V,F,C['knob'],W)
+    e=np.array([np.cos(np.radians(HA)),np.sin(np.radians(HA)),0]);g=np.array([-e[1],e[0],0])
+    for x in(1,-1):
+        a=np.linspace(-1,1,9)*np.pi/2;c=O+Z*.098+e*x*.096;P=[c+e*x*(.036*np.cos(u)**.7 if np.cos(u)>1e-6 else 0)+g*.040*np.sin(u) for u in a];R=[]
+        for i,p in enumerate(P): q=nrm(P[min(i+1,8)]-P[max(i-1,0)]);v=np.cross(q,Z);R.append(ring(p,v,Z,.0082,.0082,.0068,.0068,8,2))
+        V,F=loft(R);part('pot','handle',V,F,C['pot'],W)
+    # the light on the enamel, as drawn: a tall one on the side of the lamp
+    for a0,w,col in((-38,8,'#d9705f'),(-22,2.0,'#d05a4b')):
+        R=[]
+        for r,z in((.1036,.022),(.1040,.070),(.1043,.102)): R.append([O+Z*z+np.array([np.sin(b),-np.cos(b),0])*rr for b,rr in((np.radians(a0-w),r),(np.radians(a0+w),r),(np.radians(a0+w),r-.003),(np.radians(a0-w),r-.003))])
+        V,F=loft(R);part('pot','shine',V,F,col,W,A=np.zeros(len(V)))
+    Rb,Tb=G.bones(stand())
+    for p in S.parts[n0:]: p['V']=(p['V']-Tb['LeftHand'])@Rb['LeftHand']
+HA=14.     # how far the handles are turned
+def head():
+    import vhead as VH
+    SK=VH.SKIN
+    for p in VH.head():
+        V=p['V']+HEAD;n=len(V);W={'Head':1.}
+        if p['name']=='skull': z=V[:,2];k=sm((np.where(V[:,1]>0,1.475,1.452)-z)/.05);k=np.where((V[:,1]<-.055)&(z>1.440),0,k);c=sm((1.405-z)/.04);W={'Head':1-k,'Neck':k*(1-.5*c),'UpperChest':k*.5*c}
+        q=part('head',p['name'],V,p['F'],p['C'],W,A=p.get('A',np.zeros(n)) if p['name']!='ear' else np.zeros(n),NV=p.get('NV'),UV=p.get('UV'),S=p.get('S'))
+        if p.get('nface'): q['nface']=p['nface']
+def build():
+    S.parts.clear();legs();fly();boots();coat();trims();front();brooch();neck();collar();straps();pockets();arms();hands();pot();head();return S.parts
+# ---------------------------------------------------------------- poses
+def feet(D,A,root,l,r,tl=8,tr=-52,kl=.7,kr=.6):
+    A['LeftFoot']=rz(tl);A['RightFoot']=rz(tr);A['LeftToes']=A['LeftFoot'];A['RightToes']=A['RightFoot'];limb(D,A,root,'RightUpperLeg','RightLowerLeg','RightFoot',r,(kr,-1,0));limb(D,A,root,'LeftUpperLeg','LeftLowerLeg','LeftFoot',l,(kl,-1,0))
+def hold(D,A,root,at):
+    """both hands round the lower half of the pot"""
+    for s,x,h in(('Left',1,HL[0]),('Right',-1,HL[1])):
+        limb(D,A,root,s+'UpperArm',s+'LowerArm',s+'Hand',at+h,(x*.42,.75,-.70));hand(A,s,(x*-.42,-.82,-.34),(x*-.80,.30,.42));curl(D,s,26,34,-6,12)
+def asdrawn():
+    """the turn of the head that shows it from the drawing's side just as the drawing does"""
+    import vform as F
+    c=np.radians(YAW);cam=np.stack([[np.cos(c),np.sin(c),0],[-np.sin(c),np.cos(c),0],[0,0,1.]]);own=np.stack([F.ROWU/F.s_,F.VIEW,-F.ROWV/F.s_]);U,_,Vt=np.linalg.svd(cam.T@own);return U@Vt
+def stand():
+    """as drawn: weight on her right leg, the pot held in front of her"""
+    D={'Hips':ry(-1.5),'Spine':ry(2.2)@rx(-1),'Chest':ry(1.6)@rx(-2),'UpperChest':ry(.4)@rx(1),'Neck':rx(3),'Head':rx(-1)};A={'Head':asdrawn()};root=np.array([-.018,0,-.006]);feet(D,A,root,(.184,-.050,.110),(-.092,.055,.110));hold(D,A,root,POT);return D,A,root
+def caught():
+    """found out: shoulders up, the pot drawn close, the head turned a little away"""
+    D={'Hips':rx(1),'Spine':rx(2),'Chest':rx(3),'UpperChest':rx(2),'Neck':rx(1)@rz(-4),'Head':rx(2)@rz(-6)@ry(-3),'LeftShoulder':ry(-9),'RightShoulder':ry(9)};A={};root=np.array([-.010,.012,-.008]);feet(D,A,root,(.110,-.045,.110),(-.110,.040,.110),6,-24,.15,-.15);hold(D,A,root,POT+[.018,.022,.030]);return D,A,root
+GRIP,DROP=.325,(.300,-.110)
+def hang():
+    """lies almost level under the kite as Tam does: arms forward to the bar, head up, legs behind"""
+    D={'Hips':rx(80),'Spine':rx(-6),'Chest':rx(-8),'UpperChest':rx(-7),'Neck':rx(-20),'Head':rx(-24),'LeftShoulder':rz(6)@ry(-8),'RightShoulder':rz(-6)@ry(8)};A={};root=np.zeros(3);R,Tr=G.fk(D,A,root);h=R['Hips']@J['Hips']+Tr['Hips'];dn=R['Hips']@np.array([0,0,-1.]);fw=R['Hips']@np.array([0,-1.,0])
+    for s,x in(('Left',1),('Right',-1)):
+        sh=R[s+'UpperArm']@J[s+'UpperArm']+Tr[s+'UpperArm'];limb(D,A,root,s+'UpperArm',s+'LowerArm',s+'Hand',(x*(GRIP+.005),sh[1]-DROP[0],sh[2]+DROP[1]),(x*1.,.25,-.55));hand(A,s,(x*-.05,-1,.10),(0,-.10,-1));curl(D,s,72,78,30,30)
+        limb(D,A,root,s+'UpperLeg',s+'LowerLeg',s+'Foot',tuple(np.array([x*(.105+.015*(x>0)),*(h+dn*(.818 if x<0 else .814)-fw*(.012 if x<0 else -.004))[1:]])),(x*.15,-.1,-1));A[s+'Foot']=A[s+'LowerLeg']@rx(40);A[s+'Toes']=A[s+'Foot']@rx(6)
+    return D,A,root
+POSES=dict(stand=stand,hang=hang,caught=caught)
+def close():
+    import toon as TN
+    from PIL import Image
+    P=build();R,Tr=G.bones(stand());M=TN.merge(G.moved(P,R,Tr));f=Image.open(HERE+'/vesna_face_calm.png');o=Image.new('RGB',(2400,1600));k=0
+    for c,sp,az,el in(((0,0,1.36),.42,23,2),((0,0,1.36),.42,-50,15),((0,0,1.36),.42,150,15),((-.01,-.22,1.0),.44,23,2),((-.01,-.22,1.0),.44,-30,30),((0,0,.12),.42,60,10)): o.paste(TN.view(M,az,el,np.array(c),sp,800,800,face=f,line=3),(800*(k%3),800*(k//3)));k+=1
+    o.save(HERE+'/_close.png')
+def parts():
+    P=build();o=dict(name='vesna',parts=[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface','posed')} for p in P],J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in POSES.items()},objects=['pilot','head','pot'],face=HERE+'/vesna_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
+def look(only=None):
+    import toon as TN
+    from PIL import Image
+    from collections import Counter
+    P=build();c=Counter()
+    for p in P: c[p['name'].replace('Left','').replace('Right','')]+=TN.tris([p])
+    print('tris',TN.tris([p for p in P if p['obj']!='pot']),'pot',TN.tris([p for p in P if p['obj']=='pot']),c.most_common())
+    for p in P:
+        d=[(f[i],f[(i+1)%len(f)]) for f in p['F'] for i in range(len(f))];s=set(d);bad=[k for k in d if (k[1],k[0]) not in s]
+        if (bad and p['name'] not in('lines','glint')) or not np.isfinite(p['V']).all(): print('open',p['name'],len(bad))
+    f=Image.open(HERE+'/vesna_face_calm.png');d=Image.open('/home/user/game-studio/project/kitewake/new-designs/vesna-gemini.png').convert('RGB')
+    R,Tr=G.bones(stand());M=TN.merge(G.moved(P,R,Tr));k=1152*MPP
+    if only!='poses':
+        # the drawing's own view: same size, same middle
+        m=np.array([0,0,1.30]);y0=576+int(round((1.30-(1.447-(576-249.2)*MPP))/MPP));im=TN.view(M,YAW,0,m,2304*MPP,864,2304,face=f,persp=5.).crop((0,576+0+(576-y0)*-1-0,864,0)) if 0 else TN.view(M,YAW,0,m,2304*MPP,864,2304,face=f,persp=8.);yc=249.2+(1.447-1.30)/MPP;im=im.crop((0,int(1152-yc),864,int(1152-yc)+1152));m=np.array([0,0,.89]);o=Image.new('RGB',(864,1152),(227,227,227));o.paste(im,(8,0));q=Image.new('RGB',(864*3,1152));q.paste(d,(0,0));q.paste(o,(864,0));q.paste(Image.blend(d,o,.5),(1728,0));q.save(HERE+'/_draw.png')
+        ov=Image.new('RGB',(2400,1200));
+        for i,az in enumerate((0,90,180,-90)): ov.paste(TN.view(M,az,3,m,k,600,1200,face=f),(600*i,0))
+        ov.save(HERE+'/_turn.png')
+    if only!='draw':
+        o=Image.new('RGB',(2400,1500))
+        for i,(ps,az,el) in enumerate(((caught,23,3),(caught,-60,8),(caught,150,8),(stand,-35,35),(hang,20,5),(hang,-20,40),(hang,90,5),(hang,180,30))):
+            R,Tr=G.bones(ps());Q=[p for p in G.moved(P,R,Tr) if not(ps is hang and p['obj']=='pot')];c=np.mean([p['V'].mean(0) for p in Q if p['name'] in('coat',)],0);o.paste(TN.view(TN.merge(Q),az,el,c+[0,0,.12 if ps is not hang else 0],1.5 if ps is hang else 1.8,600,750,face=f),(600*(i%4),750*(i//4)))
+        o.save(HERE+'/_poses.png')
+if __name__=='__main__': {'parts':parts,'look':look,'draw':lambda:look('draw'),'poses':lambda:look('poses'),'close':close}[sys.argv[1]]()

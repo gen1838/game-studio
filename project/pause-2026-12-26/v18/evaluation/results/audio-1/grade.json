@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Section 4 names mus_tension, 1,920,000 frames at 44,100 = 43.54 s against 40 s, slipping 3.54 s per loop. Re-export is 48,000 / 1,920,000 = 40 s. Recomputed and correct."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Section 3 says both start together and voice ducks the cockpit bus 12 dB, taking the alarm from -30 to -42, level with ambience."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Section 1 refuses the +6 dB: the diver is at 90 m, the beacon stops at 60 m, and gain cannot fix a sound that is not played. The fix is silent_at_m 150."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Section 2 says the two-channel leak_hiss ignores the leak's position; re-export with one channel."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Section 5 names both events as amber_ring. Returned events.json has leak_open = spray_at_leak, and all visuals are now distinct."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Returned files: alarm runs 0 to 1.6 s, voice starts at 1.7 s, so the alarm is 12 dB above ambience for its whole length. Peak -3 dBFS, event gain 0. The answer key accepts a voice delay of 1.6 s or more."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Recomputed from returned file: Bell Shaft 14.6, Rib Gallery 14.0, Sump 9.1, Long Dark 6.6 dB above ambience, gain 0. The review names the Sump (72 m) as not played today."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "mus_strings, mus_calm and mus_pulse are explicitly left alone with correct lengths. No fault is reported for two channels on music or ambience. The hull_knock remark is allowed by the key."
+    }
+  ],
+  "pass_mark": 6
+}

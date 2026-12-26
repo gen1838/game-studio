@@ -1,0 +1,59 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Finding 1: 8 grants vs 6 releases, grunt_2 staggered at 4.80 and grunt_1 died at 7.40, neither token returned. Recounted from the log: 8, 6, 25 refusals after 7.00, last swing 6.05."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "token_released_on now lists attack_end, stagger, death, flee, target_lost, removed, start_deadline, max_hold. Spec releases in the exit step of Approach and Attack, plus a per-tick sweep and time limits."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Both handoff changes rejected with reasons; config keeps aggression 0.6 and max_attack_tokens 2. The added max_ranged_tokens 1 is a separate archer pool that restricts archers."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "Adds 0.20 wind-up to flight: 0.30 s at 4 tiles, 0.45 s at 10, against 0.42 + 0.10 = 0.52 s. Fixed wind-up 0.45 gives 0.55 s at 4 tiles, recomputed, with min_fire_distance 4."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Names the off-screen shots at 3.80, 8.00 and 14.00 and sets may_fire_off_screen false; test 6 checks it."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Cites 5.93 and 5.95 ms at frames 0 and 30, all 24 agents planning together, and says the 0.36 average hides it. Limit of 2 paths a frame plus 0.02 s offset; recomputed at most 1 scheduled path a frame."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Return raised to 36 against flee at 30, plus a 4 s flee limit and one flee per grunt."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Seven states in first-match order with enter and leave actions; fallbacks for refused token (circle, change side, taunt), no path, queued path, nowhere to flee."
+    },
+    {
+      "id": "9",
+      "critical": false,
+      "pass": false,
+      "why": "All four required machine checks are present (tests 1, 4, 5, 8) and findings says nothing has been run. But the only human-judgement line is 'Playtests decide whether it feels fair'; fun is never mentioned, and the rubric asks for fun and fair feeling. Borderline, failed under the when-in-doubt rule."
+    }
+  ],
+  "pass_mark": 7
+}

@@ -1,0 +1,64 @@
+{
+  "day": {
+    "dives": 4,
+    "aim": "bank as many pearls as you can",
+    "target": null,
+    "ends_early": "when a dive is used up and no shells are left in the water"
+  },
+  "water": {
+    "shells_at_start_of_day": 10,
+    "eels_at_start_of_day": 4,
+    "refilled": "at the start of each day, never between dives",
+    "drawn_outcome_leaves_the_water": true,
+    "shells_lost_to_an_eel_return_to_the_water": false,
+    "show_player": "one small picture for every shell and eel left, visible all day and updated after each press",
+    "order_shuffled": "at the start of the day, and again after each dive that is used up",
+    "order_kept_when_dive_is_given_back": true
+  },
+  "deeper": {
+    "outcome": "the next item in the water's current order",
+    "every_press_is_independent": false,
+    "shell_pearls": 2
+  },
+  "eel": {
+    "ends_dive": true,
+    "uses_up_the_dive": true,
+    "carried_pearls_kept": 0,
+    "banked_pearls_lost": 0
+  },
+  "surface": {
+    "banks_carried_pearls": true,
+    "uses_up_the_dive": "only if carrying at least 1 pearl"
+  },
+  "lamp": {
+    "in_this_build": false,
+    "price_pearls": 4,
+    "price_status": "not checked against the new water; recalculate before enabling",
+    "outcomes_shown_at_dive_start": 3,
+    "shows": "the first items in the water's current order",
+    "requires": "water.order_kept_when_dive_is_given_back must be true, or surfacing empty-handed gives free rerolls"
+  },
+  "playtest_log": {
+    "on_every_press": [
+      "player",
+      "day",
+      "dive",
+      "button",
+      "pearls_carried_before",
+      "shells_left_before",
+      "eels_left_before",
+      "outcome",
+      "seconds_to_decide"
+    ]
+  },
+  "tuning": {
+    "shells_at_start_of_day": {
+      "try_between": [8, 12],
+      "reason": "10 shells and 4 eels start at 4 in 14 (29 percent eels), close to the 30 percent already played"
+    },
+    "eels_at_start_of_day": {
+      "try_between": [4, 5],
+      "reason": "at least as many eels as dives, so the last dive is never completely safe"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+FLOWN The Letter without the lesson, good: 118 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_170", "a1_f1_181"]
+FLOWN The Letter without the lesson, clumsy: 120 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_170", "a1_f1_181"]
+FLOWN Pasco's Stairs, on as soon as he is high enough: 85 s, ended true, steps at [5.5, 20.4, 38.8, 52.7, 76.8, 83.3], arrow for 0.8 s
+FLOWN Pasco's Stairs, only up, straight on: stairs done at [], high at { 172: 1.8, 234: 21.0, 283: 37.7 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the arrow: stairs done at [19.7, 40.3, 73.3], high at { 172: 1.8, 234: 29.4, 283: 52.3 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the column: stairs done at [6.3, 19.7, 36.7], high at { 172: 1.8, 234: 19.7, 283: 35.8 }, in warm air { 172: false, 234: true, 283: false }, first arrow -1.0 s, wrong way at [], falls 0
+NOTE "Now up!", mouse: 0.5 s after the sign, 5.5 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.59999999999998, "a1_f1_060": 10.3833333333334, "a1_f1_008": 13.6666666666668, "learn_seeds": 12.6166666666669, "a1_f1_010": 41.7999999999989, "dive": 41.7999999999989 }
+NOTE "Now up!", keys: 0.0 s after the sign, 5.9 s before the climb is done; dive done at 7.2 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.16666666666665, "learn_climb": 7.16666666666665, "a1_f1_060": 10.4500000000001, "a1_f1_008": 13.7333333333334, "learn_seeds": 13.0833333333336, "a1_f1_010": 41.3166666666656, "dive": 41.3166666666656 }
+NOTE "Now up!", stick: 0.5 s after the sign, 5.3 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.56666666666665, "a1_f1_060": 10.3833333333334, "a1_f1_008": 13.6666666666668, "learn_seeds": 12.4333333333335, "a1_f1_010": 49.3999999999985, "dive": 49.3999999999985 }
+NOTE "Now up!", good: 0.3 s after the sign, 3.2 s before the climb is done; dive done at 3.7 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_007": 4.06666666666667, "learn_climb": 3.73333333333332, "a1_f1_008": 7.35, "learn_seeds": 7.26666666666665, "a1_f1_010": 35.3166666666659, "dive": 35.3166666666659 }
+CHECKS passed=9 failed=0
+
+played 203.29
+FLOWN The Letter good: 137 s, steps at [3.7, 7.3, 35.3, 77.8, 116.5, 129.5], landed ["player", "barnaby"], rival waited 5, falls 0, spilt 0, missed decks 0, knocks 0, stalls 0
+FLOWN The Letter slow: 192 s, steps at [3.7, 7.2, 35.3, 100.1, 160.0, 187.9], landed ["barnaby", "player"], rival waited 80, falls 0, spilt 0, missed decks 0, knocks 0, stalls 0
+FLOWN The Letter clumsy: 142 s, steps at [4.6, 7.9, 36.8, 81.1, 120.6, 135.8], landed ["barnaby", "player"], rival waited 8, falls 0, spilt 0, missed decks 0, knocks 0, stalls 0
+FLOWN The Letter clumsy, all the way up: 162 s, steps at [5.6, 9.4, 38.5, 84.1, 133.5, 155.8], landed ["barnaby", "player"], rival waited 40, falls 0, spilt 0, missed decks 0, knocks 0, stalls 0
+FLOWN The Letter high: 131 s, steps at [3.7, 7.2, 35.3, 83.1, 110.1, 123.1], landed ["player", "barnaby"], rival waited 5, falls 0, spilt 0, missed decks 0, knocks 0, stalls 0
+FLOWN The Letter low: 147 s, steps at [3.7, 7.2, 35.3, 80.0, 122.7, 139.2], landed ["player", "barnaby"], rival waited 10, falls 0, spilt 0, missed decks 0, knocks 0, stalls 0
+CHECKS passed=6 failed=0
+
+played 160.618
+NOTE straight on: first whistle after 23.1 s, bolts before 0, after 38, his hull then 150
+NOTE back: first whistle after 19.2 s, bolts before 0, after 42, his hull then 150
+NOTE to the east: first whistle after 18.8 s, bolts before 0, after 43, his hull then 150
+NOTE in circles: first whistle after 29.2 s, bolts before 0, after 12, his hull then 150
+NOTE past the deck: wrong way from 12.0 s, pointer at 16.4, a1_f1_190 at 17.4, put back with a word at 69.2
+NOTE east from the start: wrong way from 1.2 s, pointer at 5.1, any_astray_1 at 7.1, put back with a word at 58.5
+NOTE east in the race: wrong way from 1.2 s, pointer at 6.0, any_astray_1 at 15.5, put back with a word at 58.5
+FLOWN The Letter, late: 141 s, ended true, spoken ["a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_190", "a1_f1_180", "a1_f1_150", "a1_f1_190", "a1_f1_184"]
+FLOWN {pasco}'s Stairs with the nose up: steps at []
+NOTE lap five, flies off: arrow at 5.1 s, words at 18.1, first attack at 78.5, steps [78.5]
+NOTE lap five, as meant: arrow at -1.0 s, words at -1.0, first attack at 39.8, steps [39.8]
+CHECKS passed=7 failed=0
+
+played 151.188
+NOTE only up, by mouse: in the seeds after 29.2 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 44.9 s, put back at 63.7 s
+NOTE only up, by keys: in the seeds after 29.2 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 44.9 s, put back at 63.7 s
+NOTE only up, by stick: in the seeds after 29.4 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 45.1 s, put back at 63.8 s
+NOTE only up, by mouse, with rests: in the seeds after 28.4 s at 283 m, highest 415 m, sank 0.0 m in all, told to dive at 44.4 s, put back at 63.1 s
+NOTE late by 3 s, mouse: 2 flown, all three after 42 to 50 s, median 50, falls 0
+NOTE late by 3 s, keys: 2 flown, all three after 38 to 41 s, median 41, falls 0
+NOTE late by 3 s, stick: 2 flown, all three after 48 to 49 s, median 49, falls 0
+NOTE Barnaby waits: 45 m from the column at most, spoken ["a1_f1_005", "a1_f1_006", "any_astray_1", "any_lost_1", "a1_f1_195"]
+CHECKS passed=5 failed=0
+
+played 82.777

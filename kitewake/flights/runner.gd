@@ -86,7 +86,10 @@ func _ready() -> void:
 	facts.player = _world.player
 	facts.bout = FlightBout.new(_world.player)
 	facts.bells = FlightBells.new(flight.get("bells", []), _world, _world.player)
-	if flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] == "hook"):
+	if flight.has("load"):
+		facts.loads[flight["load"]["id"]] = {"at": facts.player.position, "hooked": true, "sinking": false,
+				"hang": LaneMap.point(flight["load"].get("hang", [2.2, -1.1, -0.6])), "scale": float(flight["load"].get("scale", 1.0))}
+	if flight.has("load") or flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] == "hook"):
 		var loads := FlightLoads.new()
 		loads.facts = facts
 		_world.add_child.call_deferred(loads)
@@ -155,7 +158,8 @@ func _physics_process(delta: float) -> void:
 	_speak()
 	if _hint_at == INF and piece != null and piece.step.has("hint_when") and facts.step not in _hinted and facts.is_true(piece.step["hint_when"]):
 		_hint_at = facts.seconds
-	if facts.seconds >= _hint_at:
+	# "Come up from below" helps nobody who is above.
+	if facts.seconds >= _hint_at and not (_is_above() and _down_told):
 		_hint_at = INF
 		_hinted.append(facts.step)
 		_show_hint(flight["steps"][step])
@@ -365,7 +369,7 @@ func _keep(place: Dictionary) -> void:
 		_kept["kites"][id] = {
 			"position": [kite.position.x, kite.position.y, kite.position.z],
 			"yaw": rad_to_deg(atan2(ahead.x, -ahead.z)), "pitch": rad_to_deg(asin(ahead.y)), "speed": kite.get(&"speed"),
-			"index": facts.pilots[id].get(&"index"), "hull": facts.bout.hull(id),
+			"index": facts.pilots[id].get(&"index"), "hull": _hull_of(id),
 		}
 		_kept["kites"][id].merge(place.get("kites", {}).get(id, {}), true)
 	_kept["fought"] = facts.bout.over > 0
@@ -397,6 +401,12 @@ func _keep_landed() -> void:
 				"index": (facts.pilots[id].get(&"path") as Array).size() if facts.pilots[id].get(&"path") is Array else null}, true)
 
 
+## He sets his own hull only in his first tick, so somebody who has just come has none yet.
+func _hull_of(id: String) -> float:
+	var own: Variant = facts.pilots[id].get(&"start_hull")
+	return float(own) if own != null and not facts.bout.hulls.has(id) and id not in facts.bout.fallen else facts.bout.hull(id)
+
+
 func _restore(kept: Dictionary) -> void:
 	facts.recall(kept["facts"])
 	facts.back_at = facts.seconds
@@ -419,8 +429,13 @@ func _restore(kept: Dictionary) -> void:
 		_world.put(facts.kites[id], kept["kites"][id])
 		if kept["kites"][id]["index"] != null:
 			facts.pilots[id].set(&"index", kept["kites"][id]["index"])
+		# Put back without a fall, the bout still knows what happened since.
+		facts.bout.hulls.erase(id)
+		if kept["kites"][id]["hull"] > 0.0:
+			facts.bout.fallen.erase(id)
 		if &"start_hull" in facts.pilots[id]:
 			facts.pilots[id].set(&"start_hull", kept["kites"][id]["hull"])
+			facts.bout.hulls[id] = kept["kites"][id]["hull"]
 			# He shows how it goes only once.
 			if kept["fought"]:
 				facts.pilots[id].set(&"introduces_himself", false)
@@ -477,17 +492,20 @@ func _show_crown() -> void:
 
 
 ## A step that leads down, for somebody who does not know how: {"stays_up": {"say": key, "after": 20, "again": 30}}.
+## With "above": only while he is so many metres higher than the goal.
 func _tell_down(delta: float) -> void:
 	if piece == null or not piece.step.has("stays_up"):
 		return
 	var asks: Dictionary = piece.step["stays_up"]
 	var at := facts.player.position.y
+	if asks.has("above") and not _is_above():
+		_up_for = 0.0
 	_highest = maxf(_highest, at)
 	_up_for += delta
 	if at < _highest - 3.0:
 		_highest = at
 		_up_for = 0.0
-		if _down_told:
+		if _down_told and facts.seconds - _down_told_at >= GOAL_SECONDS:
 			_down_told = false
 			Events.goal_changed.emit(piece.step["goal"])
 	elif _up_for >= float(asks["after"]) and facts.seconds - _down_told_at >= float(asks["again"]) \
@@ -495,6 +513,12 @@ func _tell_down(delta: float) -> void:
 		_down_told_at = facts.seconds
 		_down_told = true
 		Events.goal_changed.emit(asks["say"])
+
+
+## Higher above the goal than "stays_up" allows.
+func _is_above() -> bool:
+	var asks: Dictionary = piece.step.get("stays_up", {}) if piece != null else {}
+	return asks.has("above") and facts.player.position.y >= piece.target().y + float(asks["above"])
 
 
 # The first whistle

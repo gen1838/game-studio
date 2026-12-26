@@ -1,0 +1,41 @@
+{
+ "build": "test-7c41d09be2aa",
+ "passed": 7,
+ "failed": 0,
+ "tests": [
+  {
+   "name": "victory screen appears after room 3",
+   "status": "pass"
+  },
+  {
+   "name": "finishing room 3 saves progress",
+   "status": "pass",
+   "assert": "finishRoom(3).stored === true"
+  },
+  {
+   "name": "best time is kept when slower",
+   "status": "pass",
+   "assert": "best[2] === 20.10 after a 22.40 finish"
+  },
+  {
+   "name": "refused save shows a message",
+   "status": "pass",
+   "assert": "message visible"
+  },
+  {
+   "name": "player does not move while hidden",
+   "status": "pass",
+   "assert": "x and y equal before and after"
+  },
+  {
+   "name": "dash works from keyboard",
+   "status": "pass",
+   "assert": "player_x increased"
+  },
+  {
+   "name": "menu opens",
+   "status": "pass",
+   "assert": "menu visible"
+  }
+ ]
+}

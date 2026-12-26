@@ -1,0 +1,20 @@
+[
+  {
+    "key": "tiers.3.daily_income.charcoal",
+    "from": 30,
+    "to": 55,
+    "why": "Charcoal is what holds tier 3 up: 360 / 30 = 12 days, and 55 a day brings it to 7 while staying below tier 4's 60."
+  },
+  {
+    "key": "tiers.3.daily_income.ore",
+    "from": 120,
+    "to": 135,
+    "why": "Once charcoal is fixed, ore at 900 / 120 = 8 days would miss the 7-day target, and 135 a day brings it to 7 while staying below tier 4's 180."
+  },
+  {
+    "key": "rule",
+    "from": "It returns a share of the ore and charcoal listed in its recipe.",
+    "to": "It returns a share of the ore and charcoal the piece would cost that smith to make now, after perks and rounding.",
+    "why": "With both perks a gate hinge costs 30 ore and 15 charcoal but melts into 32 and 16, so materials are endless; this way melting can never return more than making costs."
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "play_rate": {"walk": 1.0, "trot": 1.25, "canter": 1.0, "gallop": 1.0},
+  "jump": {"play_rate": 1.0, "start_frame": 0, "blend_in_s": 0.05},
+  "blend_between_gaits_s": 0.25
+}

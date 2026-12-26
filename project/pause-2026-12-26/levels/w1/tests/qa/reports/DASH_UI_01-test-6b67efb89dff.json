@@ -1,0 +1,84 @@
+{
+  "task_id": "DASH_UI_01",
+  "revision": "r2",
+  "role": "qa",
+  "build_id": "test-6b67efb89dff",
+  "environment": "Chromium 159.0.8154.112, headless, via Playwright on Linux. 360x640, 640x360, 360x740, 960x540 and 1920x1080, with and without touch. 200% text set as root font size and, separately, through the browser's font size control. Keyboard, mouse, touch events and a simulated standard gamepad.",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "A4",
+      "status": "PASS",
+      "observed": "Paused with 75 ticks of cooldown left. The ring offset (62.5), the ring shape and the label 'Recharging' were identical after 2 s, in the page and in the before and after screenshots. Same for P, the Pause button, focus loss and a pause mid-dash.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/flow.json", "tests/qa/evidence/test-6b67efb89dff/a4-Escape-start.png", "tests/qa/evidence/test-6b67efb89dff/a4-Escape-after2s.png"]
+    },
+    {
+      "id": "A8",
+      "status": "PASS",
+      "observed": "With sound off, the icon changed from a solid arrow to a ring and the label from 'Dash ready' to 'Recharging', then back. Over 124 consecutive ticks the shape, label and ring fill matched the simulation's cooldown with no mismatch. The two states are still easy to tell apart in greyscale.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/pad-ui.json", "tests/qa/evidence/test-6b67efb89dff/a8-gray-ready.png", "tests/qa/evidence/test-6b67efb89dff/a8-gray-recharging.png"]
+    },
+    {
+      "id": "U1",
+      "status": "PASS",
+      "observed": "At 360x640 and 640x360, with and without touch buttons, every button on the title, play, pause and fallen screens was fully inside the screen and uncovered, and no text was cut off. At 640x360 the list of controls is left out entirely, which is listed as a defect below because it is missing rather than covered or cut.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/sheet-u1-portrait.png", "tests/qa/evidence/test-6b67efb89dff/sheet-u1-landscape.png", "tests/qa/evidence/test-6b67efb89dff/layout-100.json"]
+    },
+    {
+      "id": "U2",
+      "status": "PASS",
+      "observed": "At 200% text on 360x640 and 640x360, mouse wheel, Tab and a finger drag each brought every title and pause button fully into view with its whole label readable. The title needs no scrolling. The pause menu does: at 640x360 Restart the room and Turn sound off start below the fold. See the defect about the first view.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/reach.json", "tests/qa/evidence/test-6b67efb89dff/u2-640x360-paused-tab-last.png", "tests/qa/evidence/test-6b67efb89dff/u2-360x640-paused-tab-last.png", "tests/qa/evidence/test-6b67efb89dff/sheet-u2-portrait.png", "tests/qa/evidence/test-6b67efb89dff/sheet-u2-landscape.png"]
+    },
+    {
+      "id": "U3",
+      "status": "PASS",
+      "observed": "With no keyboard or mouse input: A started the game without spending the dash, A dashed, Start paused, Start and A each resumed, Back restarted from play and from pause with the dash ready, and A retried after a fall. Simulated standard gamepad.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/pad-ui.json", "tests/qa/evidence/test-6b67efb89dff/u3-1-playing.png", "tests/qa/evidence/test-6b67efb89dff/u3-2-paused.png", "tests/qa/evidence/test-6b67efb89dff/u3-3-restarted.png"]
+    },
+    {
+      "id": "U4",
+      "status": "PASS",
+      "observed": "At 640x360, and at 360x640 with 200% text, the icon, label, Pause button and menu did not overlap in play (ready and recharging) or when paused, by measurement and by eye. A sweep of 153 screen sizes, each playing and paused, at 100% and 200% text found no overlap.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/layout-100.json", "tests/qa/evidence/test-6b67efb89dff/layout-200.json", "tests/qa/evidence/test-6b67efb89dff/reach.json", "tests/qa/evidence/test-6b67efb89dff/ui-640x360-paused.png", "tests/qa/evidence/test-6b67efb89dff/ui-360x640-200-ready.png", "tests/qa/evidence/test-6b67efb89dff/ui-360x640-200-paused.png"]
+    }
+  ],
+  "changed_files": [],
+  "unverified": [
+    "Whether a new player understands the arrow and the ring at a glance. Only a person can judge.",
+    "Real phones, real controllers, screen readers, Firefox and Safari were not tested.",
+    "Contrast was not measured. The Pause button has no outline and looks fainter than the other buttons.",
+    "The Start button does nothing on the title and fallen screens; A works. The help lists Start only for Pause, so this is a preference question.",
+    "Turn sound off cannot be reached with a gamepad. The ticket does not ask for it.",
+    "The files named browser200 come from a first attempt in which the larger browser font did not apply. They show 100% text and are not used as evidence. The u2-browserfont files are the working runs.",
+    "layout-200.json marks pause and fallen screens as BAD where a button starts below the fold. U2 allows scrolling, so reach.json decides that check."
+  ],
+  "next_owner": "producer",
+  "next_action": "Every ticket check passes. Decide which of the three minor layout defects to fix now.",
+  "defects": [
+    {
+      "severity": "minor",
+      "check": null,
+      "steps": ["Use a touch device, or a touch window, at 360x640.", "Set text size to 200%.", "Press Play and look at the bottom right."],
+      "expected": "The word Dash fits inside its button.",
+      "actual": "The word starts at mid-button and runs past the right edge of the button and the screen, so the final h is cut off. The arrows on the walk buttons are off centre too. The buttons still work.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/ui-360x640-200-touch-ready.png", "tests/qa/evidence/test-6b67efb89dff/layout-200.json"]
+    },
+    {
+      "severity": "minor",
+      "check": null,
+      "steps": ["Open the game at 640x360 with 200% text, in a desktop browser that shows scrollbars.", "Press Play, then Escape."],
+      "expected": "At least the Resume button can be read without scrolling.",
+      "actual": "Only the top edge of Resume shows and its label is cut off, so no button can be read until the player scrolls. Without a visible scrollbar, Resume fits but nothing hints that two more buttons are below it.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/scrollbar-640x360-200-paused.png", "tests/qa/evidence/test-6b67efb89dff/ui-640x360-200-paused.png"]
+    },
+    {
+      "severity": "minor",
+      "check": null,
+      "steps": ["Open the game at 640x360, or any window 430 pixels tall or less, with a keyboard or gamepad.", "Read the title and pause screens."],
+      "expected": "The player can find out which key dashes.",
+      "actual": "The list of controls is hidden at this height, with nothing in its place. A keyboard or gamepad player is never told how to walk or dash.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/ui-640x360-title.png", "tests/qa/evidence/test-6b67efb89dff/ui-640x360-paused.png", "tests/qa/evidence/test-6b67efb89dff/reach.json"]
+    }
+  ]
+}

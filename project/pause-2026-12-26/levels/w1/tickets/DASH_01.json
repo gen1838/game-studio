@@ -1,0 +1,113 @@
+{
+  "task_id": "DASH_01",
+  "revision": "r4",
+  "goal": "Cross a gap with one dash and learn when the next dash is ready.",
+  "owner": "gameplay",
+  "reviewer": "qa",
+  "dependencies": [
+    "DASH_RULES",
+    "DASH_EVENTS"
+  ],
+  "edit_scope": [
+    "game/src/player/",
+    "game/src/world/",
+    "game/src/shell/",
+    "tests/developer/"
+  ],
+  "locked_scope": [
+    "tests/acceptance/",
+    "release/",
+    "game/rules/"
+  ],
+  "target": "Browser build with keyboard and gamepad",
+  "budget": {
+    "minutes": 60,
+    "repair_rounds": 2
+  },
+  "rules": {
+    "range_world_units": 3.0,
+    "cooldown_simulation_seconds": 1.0,
+    "hold_repeats": false,
+    "pause_freezes_timer": true,
+    "restart_ready": true,
+    "gap_width_world_units": 2.4,
+    "dash_duration_simulation_seconds": 0.2,
+    "gravity_during_dash": false,
+    "ledge_grace_ticks": 10
+  },
+  "acceptance": [
+    {
+      "id": "A1",
+      "given": "Ready, unobstructed path",
+      "when": "Press once and hold",
+      "then": "Travel 3.0 units within 0.05 tolerance on level ground, trigger exactly one dash, and require a fresh press."
+    },
+    {
+      "id": "A2",
+      "given": "Dash starts at simulation time zero",
+      "when": "Press again at 0.5 seconds, release, then press at 1.0 second",
+      "then": "Reject the early input without queuing it. Accept the next press on the first simulation tick at or after 1.0 second."
+    },
+    {
+      "id": "A3",
+      "given": "Solid wall 1 unit ahead",
+      "when": "Dash toward it",
+      "then": "Stop at contact without crossing. Consume the dash and apply the normal cooldown."
+    },
+    {
+      "id": "A4",
+      "given": "Pause after 0.4 seconds of cooldown",
+      "when": "Wait 2 seconds in real time, then resume",
+      "then": "About 0.6 simulation seconds remain within one tick of tolerance. No movement or cooldown progresses while paused."
+    },
+    {
+      "id": "A5",
+      "given": "Restart during cooldown",
+      "when": "A fresh run begins",
+      "then": "Ready immediately. No stale movement, pending input, duplicate signal or timer."
+    },
+    {
+      "id": "A6",
+      "given": "A fresh run, ordinary controls only",
+      "when": "Dash across both 2.4 unit gaps",
+      "then": "Land on the island, then the goal platform, and reach the door."
+    },
+    {
+      "id": "A7",
+      "given": "A fresh run",
+      "when": "Walk off the first ledge without dashing, then press dash once",
+      "then": "The room shows a failure message. One press returns to the start with the dash ready and unspent."
+    },
+    {
+      "id": "A9",
+      "given": "A finished room",
+      "when": "Close the game and open it again",
+      "then": "The best time is still there. An older save loads. An unreadable save is copied aside."
+    },
+    {
+      "id": "A10",
+      "given": "The player has just walked off the first ledge",
+      "when": "Press dash 1, 5 and 10 ticks after leaving it",
+      "then": "The dash starts from ledge height, crosses the gap and lands on the island. At 11 ticks the press is rejected and the charge is kept."
+    },
+    {
+      "id": "A11",
+      "given": "A gamepad button held down during play",
+      "when": "The window loses focus",
+      "then": "The game pauses and stays paused until a button is released and pressed again."
+    },
+    {
+      "id": "A12",
+      "given": "Space or Enter is still held from play when a menu opens",
+      "when": "The key repeats and is then released. Separately, Shift and Tab move the focus",
+      "then": "The menu stays open until a fresh press. Shift never activates a menu button."
+    }
+  ],
+  "required_evidence": [
+    "revision and build ID",
+    "input trace",
+    "event and position log",
+    "gameplay clip",
+    "independent verdict per check"
+  ]
+}

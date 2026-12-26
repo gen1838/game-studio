@@ -1,0 +1,32 @@
+{
+  "parts": [
+    { "id": "wing1", "slot": "wing", "rank": 1, "price": 100, "craft": 0, "area": 16, "span": 10 },
+    { "id": "wing2", "slot": "wing", "rank": 2, "price": 100, "craft": 1, "area": 17, "span": 10.5 },
+    { "id": "wing3", "slot": "wing", "rank": 3, "price": 100, "craft": 2, "area": 18, "span": 11 },
+    { "id": "wing4", "slot": "wing", "rank": 4, "price": 100, "craft": 3, "area": 19, "span": 11.5 },
+    { "id": "frame1", "slot": "frame", "rank": 1, "price": 100, "craft": 0, "hull": 100, "hold": 60 },
+    { "id": "frame2", "slot": "frame", "rank": 2, "price": 100, "craft": 1, "hull": 110, "hold": 65 },
+    { "id": "frame3", "slot": "frame", "rank": 3, "price": 100, "craft": 2, "hull": 120, "hold": 70 },
+    { "id": "frame4", "slot": "frame", "rank": 4, "price": 100, "craft": 3, "hull": 130, "hold": 75 },
+    { "id": "rudder1", "slot": "rudder", "rank": 1, "price": 100, "craft": 0, "grip": 4, "steady": 4 },
+    { "id": "rudder2", "slot": "rudder", "rank": 2, "price": 100, "craft": 1, "grip": 5, "steady": 5 },
+    { "id": "rudder3", "slot": "rudder", "rank": 3, "price": 100, "craft": 2, "grip": 6, "steady": 6 },
+    { "id": "rudder4", "slot": "rudder", "rank": 4, "price": 100, "craft": 3, "grip": 7, "steady": 7 },
+    { "id": "arms1", "slot": "arms", "rank": 1, "price": 100, "craft": 0, "fire": 4, "line": 4 },
+    { "id": "arms2", "slot": "arms", "rank": 2, "price": 100, "craft": 1, "fire": 5, "line": 5 },
+    { "id": "arms3", "slot": "arms", "rank": 3, "price": 100, "craft": 2, "fire": 6, "line": 6 },
+    { "id": "arms4", "slot": "arms", "rank": 4, "price": 100, "craft": 3, "fire": 7, "line": 7 }
+  ],
+  "start": { "wing": "wing1", "frame": "frame1", "rudder": "rudder1", "arms": "arms1", "money": 100 },
+  "pay": {
+    "haul": { "base": 50, "km": 0, "climb": 0, "load": 0, "storm": 0, "danger": 0 },
+    "post": { "base": 50, "km": 0, "climb": 0, "load": 0, "storm": 0, "danger": 0 },
+    "peak": { "base": 50, "km": 0, "climb": 0, "load": 0, "storm": 0, "danger": 0 },
+    "hunt": { "base": 50, "km": 0, "climb": 0, "load": 0, "storm": 0, "danger": 0 },
+    "salvage": { "base": 50, "km": 0, "climb": 0, "load": 0, "storm": 0, "danger": 0 }
+  },
+  "levelPay": [1,1,1,1,1],
+  "licences": [{ "price": 100, "flights": 1 }, { "price": 100, "flights": 1 }, { "price": 100, "flights": 1 }, { "price": 100, "flights": 1 }, { "price": 100, "flights": 1 }],
+  "board": { "offers": 4, "weights": { "haul": 1, "post": 1, "peak": 1, "hunt": 1, "salvage": 1 } },
+  "rules": { "repairShare": 0.1, "repairBase": 10, "wreckShare": 0.1, "failPay": 0, "glut": 0, "recover": 0, "fade": 0 }
+}

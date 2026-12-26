@@ -22,6 +22,8 @@ var index := 0
 var waited := 0.0
 ## Seconds of waiting he has in him.
 var patience := 40.0
+## "ahead": so many metres more than usual he likes to be in front.
+var ahead := 0.0
 ## Metres he is ahead of the player, or behind when negative. The runner tells him what he could see.
 var lead := 0.0
 ## 1 circles as tightly as he means to. The checks' beginner has less.
@@ -41,6 +43,7 @@ var _seconds := 0.0
 func _init(data: Dictionary, map: LaneMap) -> void:
 	path = data.get("path", [])
 	patience = data.get("patience", patience)
+	ahead = data.get("ahead", ahead)
 	_map = map
 	_decks = map.decks()
 
@@ -72,7 +75,7 @@ func _plan(kite: Node3D, delta: float) -> Vector3:
 	_seconds += delta
 	if path[index].has("level") or path[index].has("dive") or path[index].has("climb") or path[index].has("with"):
 		return _show(kite, path[index])
-	var loaf := clampf(inverse_lerp(EASY.x, EASY.y, lead), 0.0, 1.0) if waited < patience else 0.0
+	var loaf := clampf(inverse_lerp(EASY.x, EASY.y, lead - ahead), 0.0, 1.0) if waited < patience else 0.0
 	waited += loaf * delta
 	var now: Dictionary = path[index]
 	var wish := Vector3.ZERO
@@ -91,7 +94,7 @@ func _plan(kite: Node3D, delta: float) -> Vector3:
 			index += 1
 	else:
 		return _land(kite, _decks[now["land"]], now.get("side", 0.0), loaf)
-	if lead > FAR and loaf > 0.0 and now.has("fly") and kite.position.y < SLOWLY_TO:
+	if lead - ahead > FAR and loaf > 0.0 and now.has("fly") and kite.position.y < SLOWLY_TO:
 		# Nose up, about 20 m/s: the pace of somebody who does not know how to dive yet.
 		wish.y = 25.0
 	elif float(kite.get(&"speed")) > 24.0:

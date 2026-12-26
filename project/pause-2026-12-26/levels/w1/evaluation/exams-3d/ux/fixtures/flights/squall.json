@@ -1,0 +1,20 @@
+{
+  "name": "Low light over the Teeth", "seed": 23, "sun": [-0.3, 0.12], "haze": 1,
+  "me": { "pos": [0, 120, 0], "yaw": 0.3, "pitch": 0.1, "speed": 26, "hurt": { "left": 0.34 } },
+  "islands": [ { "pos": [-60, 150, -380], "size": 130, "dark": true }, { "pos": [260, 90, -520], "size": 90, "dark": true }, { "pos": [-500, 60, -200], "size": 100, "dark": true } ],
+  "clouds": [ { "pos": [60, 130, -200], "size": 40 }, { "pos": [-140, 100, 40], "size": 60 } ],
+  "lifts": [ { "pos": [120, 0, -140], "radius": 45, "strength": 10 } ],
+  "goal": { "kind": "reach", "name": "Gannet Harbour", "pos": [260, 130, -520], "text": "Reach Gannet Harbour before dark" },
+  "kites": [
+    { "id": "a", "name": "Magpie", "side": "foe", "mood": "hunt", "pos": [80, 150, 120], "speed": 34 },
+    { "id": "b", "name": "Crake", "side": "foe", "mood": "hunt", "pos": [-150, 90, -60], "speed": 34 },
+    { "id": "c", "name": "Kestrel", "side": "foe", "mood": "circle", "pos": [40, 170, -260], "round": [0, 150, -200], "radius": 90, "speed": 34 },
+    { "id": "d", "name": "Plover", "side": "friend", "mood": "circle", "pos": [-40, 130, -90], "round": [-40, 140, -160], "radius": 70, "speed": 30 }
+  ],
+  "says": [
+    { "t": 1, "from": "d", "text": "Wind's dropping. Find lift by the east rock or you'll be in the cloud by dusk." },
+    { "t": 7, "from": "b", "text": "Nowhere to climb, little kite." },
+    { "t": 9, "kind": "sound", "from": "c", "text": "horn, two blasts" }
+  ],
+  "prompts": [ { "t": 12, "until": 16, "action": "spill", "text": "Spill wind to drop behind them" } ]
+}

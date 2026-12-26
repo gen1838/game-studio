@@ -1,0 +1,105 @@
+{
+  "about": "Numbers for feel that rules/numbers.json does not hold yet, by gameplay, 2026-12-25. Same shape, so the designer can move any of them there: an entry with the same group and key in numbers.json wins. All proposed; nobody has flown with them.",
+  "handling": {
+    "steer_weight": { "value": 0.11, "unit": "s", "try": [0.06, 0.2], "reason": "How long the wings take to follow the stick. The only smoothing between hand and turn. Lower is sharper, higher is heavier" },
+    "pitch_limit": { "value": 70, "unit": "degrees up or down", "try": [55, 80], "reason": "No loops, so up is always up. A full dive still falls at 0.94 of its speed" },
+    "pitch_limit_soft": { "value": 12, "unit": "degrees before the limit", "try": [5, 20], "reason": "The nose slows down before the limit instead of hitting a wall" },
+    "bank_limit": { "value": 62, "unit": "degrees at full turn", "try": [45, 75], "reason": "Shows how hard you turn. Turning and bank are one value, so the picture never lies" },
+    "climb_soft": { "value": 8, "unit": "degrees before flight.steepest_nose", "try": [4, 15], "reason": "The nose slows down before the line instead of hitting a wall" },
+    "float_speed": { "value": 16, "unit": "m/s", "try": [15, 18], "reason": "Spread wings brake fully down to landing speed, then ever less, and stop braking here. Otherwise full spread takes 22 to 14 m/s and stalls in 0.8 s, and nobody can land" },
+    "landing_sink_max": { "value": 12, "unit": "m/s downwards", "try": [8, 16], "reason": "Falling faster than this onto a deck is a bounce" },
+    "deck_reach": { "value": 15, "unit": "m ahead", "try": [8, 25], "reason": "At landing speed: from here the air lifts a kite over the edge of a deck that it would hit up to land.forgive_height too low. Simulated keyboard beginners lost a quarter of their hull there" },
+    "deck_lift": { "value": 14, "unit": "m/s upwards, at most", "try": [8, 20], "reason": "Enough for 2 m in the last 5 m, against the sinking air of a lee" },
+    "deck_settle": { "value": 3, "unit": "m/s downwards", "try": [0, 5], "reason": "Floating within land.forgive_height above a deck: down in under a second" },
+    "launch_speed": { "value": 27, "unit": "m/s", "try": [24, 34], "reason": "Nose up on a deck lets the wind catch you" },
+    "launch_pitch": { "value": 10, "unit": "degrees", "try": [5, 20], "reason": "Clears the end of the deck" },
+    "slip_up_price": { "value": 1, "unit": "times the speed that the gained height is worth", "try": [1, 1.5], "reason": "Agreed with the designer: never below 1, or height is free. A slip costs dodge.slip_cost, or this if it is more. Straight up: 34 to 27.6 m/s, 52 to 47, stall below 24. Without it, slipping up again and again climbed 6.7 m/s for ever, more than twice the best honest climb" }
+  },
+  "fall": {
+    "nose": { "value": 25, "unit": "degrees below level", "try": [15, 40], "reason": "A torn kite sinks. The same angle as the rivals'" },
+    "turn": { "value": 0.5, "unit": "share of the stick", "try": [0.3, 0.8], "reason": "In slow circles, so it stays in the picture" }
+  },
+  "line": {
+    "wait": { "value": 1, "unit": "s between two throws", "try": [0.6, 2], "reason": "At 25 m/s the reach of 8 m is passed in 0.6 s: one throw for each pass, but a miss is soon tried again" }
+  },
+  "help": {
+    "aim_radius": { "value": 9, "unit": "m", "try": [7, 12], "reason": "Setting \"Kinder aim\", agreed with the designer: the player's near misses hit within this, not within player_arms.hit_radius_on_rival. Rivals and raiders only, never a friend" }
+  },
+  "wake": {
+    "from_flight": { "value": 7, "unit": "flight number", "try": [7, 7], "reason": "later.wake_*: \"from flight 7\". A flight's file may say \"wake\": true or false instead" },
+    "height": { "value": 6, "unit": "m above or below the leader's path", "try": [4, 10], "reason": "The way through must be easy to meet. Lower, and nobody finds it" },
+    "start": { "value": 4, "unit": "m behind the leader", "try": [2, 8], "reason": "Two kites side by side must not lift each other for ever" },
+    "soft": { "value": 2, "unit": "m outside every edge until the lift is gone", "try": [1, 4], "reason": "Leaving it is felt and not a step. Inside the edges the lift is whole, so 45 m still holds with a reach of 50" },
+    "path_seconds": { "value": 12, "unit": "s", "try": [8, 15], "reason": "Twelve followers 15 m apart are 180 m: 7 s at 26 m/s" }
+  },
+  "rock": {
+    "hull_head_on": { "value": 25, "unit": "hull", "try": [15, 40], "reason": "Four head-on hits end the first kite" },
+    "hull_graze": { "value": 6, "unit": "hull", "try": [0, 12], "reason": "A scrape is a warning" },
+    "speed_lost": { "value": 0.5, "unit": "share of speed, head-on", "try": [0.3, 0.7], "reason": "A quarter of this for a scrape" },
+    "leave_speed": { "value": 22, "unit": "m/s, at least", "try": [20, 26], "reason": "Above stall recovery, so a bounce never ends in a stall against the wall" },
+    "push": { "value": 14, "unit": "m/s away from the rock, fading", "try": [8, 20], "reason": "Clears the wall even if the stick still points at it" },
+    "push_time": { "value": 0.25, "unit": "s to fade", "try": [0.15, 0.4], "reason": "As above" },
+    "daze": { "value": 0.35, "unit": "s of weak steering", "try": [0, 0.6], "reason": "Stops an instant second hit" },
+    "hull_wait": { "value": 0.6, "unit": "s before rock costs hull again", "try": [0.3, 1], "reason": "One mistake, one price" }
+  },
+  "pilot": {
+    "dead_zone": { "value": 0.12, "unit": "share of stick travel", "try": [0.06, 0.2], "reason": "Worn sticks rest up to about 0.1 off centre" },
+    "outer_zone": { "value": 0.95, "unit": "share of stick travel", "try": [0.9, 1], "reason": "Many sticks never reach 1" },
+    "curve": { "value": 0.5, "unit": "0 straight, 1 cubic", "try": [0.2, 0.8], "reason": "Half stick asks for about 0.3: fine aim near the middle, all of the turn at the edge" },
+    "notch": { "value": 0.14, "unit": "share of the stronger direction", "try": [0, 0.25], "reason": "A long turn does not also climb because the thumb is 8 degrees off" },
+    "level_strength": { "value": 0.32, "unit": "most stick the kite uses to level itself", "try": [0, 0.6], "reason": "Stick released in a 45 degree dive: nearly level after about 3 s. 0 switches it off" },
+    "level_angle": { "value": 20, "unit": "degrees from level for that strength", "try": [10, 40], "reason": "Closer to level it eases off" },
+    "key_ramp": { "value": 0.22, "unit": "s to full stick", "try": [0.1, 0.4], "reason": "A key is all or nothing; this makes a tap a small turn" },
+    "key_first": { "value": 0.5, "unit": "share of the stick, up and down", "try": [0.3, 1], "reason": "Reached in key_ramp" },
+    "key_ramp_nose": { "value": 0.5, "unit": "s from there to full stick", "try": [0.2, 0.8], "reason": "Only for a key held down" },
+    "key_slow_up": { "value": 0.5, "unit": "share of the stick at landing speed and below", "try": [0.3, 1], "reason": "At 19 m/s a full stick lifts the nose 50 degrees a second and the stall is 5 m/s away. All of the stick again from 30 m/s. Down is never held back" },
+    "key_glide": { "value": 8, "unit": "degrees below level", "try": [0, 12], "reason": "Arrow keys only: wings open and no key held, the kite settles into a landing glide of about 18 m/s" },
+    "mouse_lean": { "value": 260, "unit": "counts to a full turn", "try": [150, 450], "reason": "Under 1 cm of desk with an 800 dpi mouse" },
+    "mouse_nose": { "value": 0.13, "unit": "degrees of nose per count", "try": [0.07, 0.25], "reason": "Level to a 45 degree dive in 350 counts" },
+    "mouse_lead": { "value": 30, "unit": "degrees the wanted nose may run ahead", "try": [15, 45], "reason": "The mouse cannot wind up a turn that the kite must then pay back" },
+    "mouse_over": { "value": 2, "unit": "degrees the wanted nose may stand above the steepest one", "try": [0, 5], "reason": "Hand and kite agree: 20 counts down are felt at once" },
+    "mouse_gain": { "value": 18, "unit": "degrees of nose error for full stick", "try": [10, 30], "reason": "Lower is snappier and swings past" },
+    "mouse_centre": { "value": 0.16, "unit": "lean, of 1", "try": [0, 0.3], "reason": "A smaller lean than this straightens by itself once the mouse rests" },
+    "mouse_rest": { "value": 0.15, "unit": "s without movement", "try": [0.05, 0.4], "reason": "As above" },
+    "mouse_level": { "value": 4, "unit": "degrees from level", "try": [0, 8], "reason": "A wanted nose this close to level becomes level once the mouse rests" },
+    "slip_aim_time": { "value": 0.12, "unit": "s", "try": [0, 0.2], "reason": "Slip pressed just before the stick moves still counts" }
+  },
+  "spring": {
+    "wind_from": { "value": 20, "unit": "m/s", "try": [15, 25], "reason": "The design's formula (player_arms.winding) as three numbers: (speed - 20) / 14, from 0 to 3" },
+    "wind_per_shot": { "value": 14, "unit": "m/s above that for one shot a second", "try": [10, 20], "reason": "As above" },
+    "wind_most": { "value": 3, "unit": "shots/s", "try": [2, 4], "reason": "As above" }
+  },
+  "camera": {
+    "distance_slow": { "value": 6.3, "unit": "m at stall speed", "try": [4.7, 8], "reason": "Kite about a quarter of the picture wide" },
+    "distance_fast": { "value": 8.7, "unit": "m at 55 m/s", "try": [6.7, 12], "reason": "Falls back a little with speed" },
+    "height": { "value": 1.7, "unit": "m above the kite", "try": [1, 2.7], "reason": "Sky ahead stays free of the kite" },
+    "fov_slow": { "value": 58, "unit": "degrees, top to bottom", "try": [50, 65], "reason": "A calm picture when slow" },
+    "fov_fast": { "value": 68, "unit": "degrees, top to bottom", "try": [60, 80], "reason": "Ten degrees more at 55 m/s" },
+    "speed_time": { "value": 0.5, "unit": "s", "try": [0.2, 1], "reason": "How fast distance and view follow speed" },
+    "turn_time": { "value": 0.16, "unit": "s", "try": [0.08, 0.35], "reason": "How far the view trails the nose" },
+    "look_ahead": { "value": 0.32, "unit": "s of turning", "try": [0.1, 0.6], "reason": "Beats the trailing, so you see into the turn: about 13 degrees in the hardest one" },
+    "pitch_share": { "value": 0.65, "unit": "share of the kite's own pitch", "try": [0.4, 0.9], "reason": "The horizon stays in the picture down to a 45 degree dive" },
+    "dive_rise": { "value": 5, "unit": "m more in a dive at most, square to the view", "try": [3, 6], "reason": "Tam hangs below the sail and hid the place she dives at. The feet at the lower edge stop it earlier" },
+    "dive_back": { "value": 0.3, "unit": "share of the distance more in a dive", "try": [0, 0.35], "reason": "Room for Tam whole below the place she dives at" },
+    "feet_down": { "value": 0.6, "unit": "m from the kite's middle down to Tam's feet", "try": [0.4, 1.7], "reason": "As drawn: 0.46 for her boots lying almost level, and room for her swing" },
+    "feet_open": { "value": 0.55, "unit": "m lower in a dive with open wings", "try": [0, 0.7], "reason": "Her legs hang down then, see legs in look/kite_model.gd" },
+    "feet_back": { "value": 1.6, "unit": "m from the kite's middle back to Tam's feet", "try": [1, 2], "reason": "As above" },
+    "dive_rise_full": { "value": 25, "unit": "degrees down for all of it", "try": [15, 35], "reason": "As above" },
+    "low_most": { "value": 0.93, "unit": "share of the way from the middle of the picture to its lower edge", "try": [0.85, 0.97], "reason": "Tam's feet stay so far inside the picture. Scarf and tails may cross the edge" },
+    "steep_from": { "value": 38, "unit": "degrees down", "try": [25, 45], "reason": "From here the view takes more of the dive. The horizon stays in the picture down to 45 degrees" },
+    "steep_share": { "value": 0.85, "unit": "share of the kite's pitch in the steepest dive", "try": [0.7, 1], "reason": "As above" },
+    "roll_share": { "value": 0.16, "unit": "share of bank", "try": [0, 0.35], "reason": "10 degrees at most: a hint of leaning, up stays up" },
+    "slip_time": { "value": 0.14, "unit": "s", "try": [0, 0.3], "reason": "The view follows a sideways jump late, so the jump can be seen" },
+    "slip_most": { "value": 2.7, "unit": "m sideways, a third of it up or down", "try": [1.4, 4], "reason": "A fifth of the jump shows on screen, the rest is the world moving" },
+    "rock_radius": { "value": 0.6, "unit": "m kept free round the camera", "try": [0.4, 1], "reason": "Wider than the near edge of the picture" },
+    "rock_return": { "value": 0.6, "unit": "s to move out again", "try": [0.3, 1.5], "reason": "In at once, out slowly" }
+  },
+  "camera_wide": {
+    "distance_slow": { "value": 9.5, "unit": "m at stall speed", "try": [7, 12], "reason": "This group: the kite of old size, 6.8 m wide. Goes when the owner has played and chosen" },
+    "distance_fast": { "value": 13, "unit": "m at 55 m/s", "try": [10, 18], "reason": "As above" },
+    "height": { "value": 2.6, "unit": "m above the kite", "try": [1.5, 4], "reason": "As above" },
+    "dive_rise": { "value": 6, "unit": "m more in a dive at most", "try": [3, 7], "reason": "As above" },
+    "slip_most": { "value": 4, "unit": "m sideways, a third of it up or down", "try": [2, 6], "reason": "As above" },
+    "rock_radius": { "value": 0.9, "unit": "m kept free round the camera", "try": [0.5, 1.5], "reason": "As above" }
+  }
+}

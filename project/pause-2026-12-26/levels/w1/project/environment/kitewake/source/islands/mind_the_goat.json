@@ -1,0 +1,33 @@
+{
+  "name": "Mind the Goat",
+  "makes": "Wool and cheese",
+  "seed": 21,
+  "cell": 1.5,
+  "bounds": [[-108, -130, -62], [122, 124, 62]],
+  "band": 0.085,
+  "colours": {"rock_a": "#de8050", "rock_b": "#9e4533", "crack": "#4a2133", "grass_a": "#ab9e54", "grass_b": "#757545", "wall": "#e6cca8", "roof": "#54576b", "trim": "#6b3d33"},
+  "shape": [
+    {"kind": "chain", "points": [[-16, -8, 0], [-27, 26, -3], [-44, 56, -8], [-69, 76, -14], [-92, 80, -20]], "radii": [21, 18.06, 13.44, 7.98, 1.89], "rough": 4.6, "bed": 8.5},
+    {"kind": "chain", "points": [[19, -8, 0], [31, 36, -3], [50, 78, -8], [80, 108, -14], [110, 116, -20]], "radii": [25, 21.5, 16.0, 9.5, 2.25], "rough": 4.6, "bed": 8.5, "soft": 8},
+    {"kind": "shelf", "at": [0, 1, 0], "r": 38, "h": 16, "wobble": 9, "stretch": [1.25, 1], "rough": 2.5, "bed": 8.5, "calm_above": -2, "soft": 8},
+    {"kind": "root", "at": [0, -6, 0], "r": 41, "h": 118, "drift": [-4, 12], "pow": 0.62, "rough": 4.6, "bed": 8.5, "soft": 6}
+  ],
+  "limewash": [[-3.5, 0.6, 0.7, 0.8]],
+  "grass_above": 0,
+  "props": [
+    {"type": "one", "what": "house", "at": [-13, 16], "from": 14, "yaw": 0.2, "h": 6.5},
+    {"type": "one", "what": "house", "at": [-3, 5], "from": 14, "yaw": -0.15, "h": 8.5},
+    {"type": "one", "what": "house", "at": [10, 13], "from": 14, "yaw": 0.1, "h": 6},
+    {"type": "one", "what": "house", "at": [-15, 0], "from": 14, "yaw": 0.5, "h": 9},
+    {"type": "one", "what": "house", "at": [13, -1], "from": 14, "yaw": -0.4, "h": 10},
+    {"type": "one", "what": "house", "at": [0, -12], "from": 14, "h": 9.5},
+    {"type": "stilts", "at": [[-33, 37], [-46, 58], [34, 42, 1], [45, 66], [62, 88]]},
+    {"type": "bridge", "a": [-24, 37, 8], "b": [27, 41, 9]},
+    {"type": "scatter", "what": "goat", "count": 34, "x": [-70, 80], "z": [-8, 26], "y": [4, 112], "from": 124, "slope": 1.8, "size": 1.6},
+    {"type": "scatter", "what": "bush", "count": 60, "x": [-40, 40], "z": [-20, 34], "y": [-1, 12], "from": 14, "slope": 2, "size": [0.7, 1.8], "colour": ["#8a8a45", "#a3854a"]},
+    {"type": "rim_wall", "far": 60, "skip": [[1.5, 0.2]]},
+    {"type": "deck", "at": [2, 0.8, 36], "yaw": 0.12, "length": 50, "width": 13, "strut": 22, "bell": 12, "bell_x": -12},
+    {"type": "washing", "a": [17, 9, 20], "b": [25, 10, 14], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"]},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "far": 70, "size": [4, 13], "colour": ["#7a7440", "#5e5f38"]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Barge to Lantern Rock", "seed": 11, "sun": [0.5, 0.35], "haze": 0,
+  "me": { "pos": [0, 210, 0], "yaw": 0, "pitch": 0, "speed": 34 },
+  "islands": [ { "pos": [-190, 230, -620], "size": 120 }, { "pos": [360, 160, -980], "size": 170 }, { "pos": [-700, 320, -1300], "size": 150 }, { "pos": [420, 260, 500], "size": 110 } ],
+  "clouds": [ { "pos": [120, 200, -420], "size": 55 }, { "pos": [-260, 180, -200], "size": 45 } ],
+  "lifts": [ { "pos": [60, 0, -230], "radius": 55, "strength": 9 }, { "pos": [-300, 0, -800], "radius": 60, "strength": 8 } ],
+  "goal": { "kind": "escort", "name": "Tern", "kite": "tern", "pos": [40, 200, -160], "text": "Bring the Tern to Lantern Rock" },
+  "kites": [
+    { "id": "tern", "name": "Tern", "side": "friend", "mood": "lane", "pos": [30, 204, -120], "yaw": 0.05, "speed": 30 },
+    { "id": "wren", "name": "Wren", "side": "friend", "mood": "circle", "pos": [-60, 230, -150], "round": [0, 220, -500], "radius": 120, "speed": 33 },
+    { "id": "rook", "name": "Rook", "side": "foe", "mood": "hunt", "pos": [-160, 260, 160], "yaw": 0, "speed": 40 },
+    { "id": "shrike", "name": "Shrike", "side": "foe", "mood": "hunt", "pos": [260, 170, -260], "yaw": 1.5, "speed": 38 },
+    { "id": "cart", "name": "Salt cart", "side": "trader", "mood": "lane", "pos": [-220, 180, -420], "yaw": -1.4, "speed": 22 }
+  ],
+  "says": [
+    { "t": 2, "from": "wren", "text": "Two sails dropping out of the sun. They want the barge." },
+    { "t": 8, "from": "tern", "text": "We're heavy and slow. Keep them off us until the rock." },
+    { "t": 15, "from": "wren", "text": "One went into the cloud below you!" },
+    { "t": 22, "from": "rook", "text": "Cut your line and go home, courier." }
+  ],
+  "prompts": [ { "t": 30, "until": 38, "action": "line", "text": "Throw a line to the Tern" } ]
+}

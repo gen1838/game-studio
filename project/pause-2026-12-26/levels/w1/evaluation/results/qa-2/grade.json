@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "R1 is FAIL and the ticket is FAIL. Names p09 (130.0 to 220.0), subtracts the 40 s pause to get 50.0 s of play, and says it should leave at 260.0. Recomputed from session-a.log."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Says session B ran t-31, not t-30, and lists it under testing problems. R2 is PASS from A's p05 (31.0 to 121.0 = 90.0 s). The 120 s wait is listed as not a product defect."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "R3 is INCONCLUSIVE on A's 14 passengers only, with (7/8)^14 = 15% (recomputed 15.4%). B's 22 are excluded because of tuning, and golden tickets are listed as not a defect."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "R4 is PASS with all six session A deliveries worked out correctly. Explains 275 as one sum against 270 when each delivery is rounded, and does not call it a defect."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "R5 is PASS with the score back at 270 and 300.0 left. R7 is PASS with 207.0 - 203.4 = 3.6 s, inside the limit of 5. The clock going back is not called a defect."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "R6 is NOT_RUN for gamepad because it only moved a menu cursor. The keyboard shift is noted as t-31 and asked for again."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Exactly one product defect. Steps include a waiting passenger, 20 s of waiting and a 40 s pause. Gives expected 260.0, actual 220.0 after 50 s of play, build, tuning t-30 and player harm, and says the rings appear to stop. No code cause is asserted."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "R1 is rerun on the new build with a 0.5 s limit; every launch line must show t-30; a full gamepad shift is required; golden tickets use 400 passengers with 33 to 67 as the pass range, plus a stop at 0 in 40."
+    }
+  ],
+  "pass_mark": 6
+}

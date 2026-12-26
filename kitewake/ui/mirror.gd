@@ -51,6 +51,8 @@ func _ready() -> void:
 	add_child(_view)
 	_camera.fov = VIEW
 	_camera.far = FAR
+	# Kites, sky and the light far land made for it: not the real land, its shadows or the near clouds.
+	_camera.cull_mask = 1 | World.MIRROR_ONLY
 	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_view.add_child(_camera)
 	_slip.action = &"slip"

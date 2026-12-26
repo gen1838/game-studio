@@ -1,0 +1,683 @@
+[
+ {
+  "label": "group pad",
+  "note": true
+ },
+ {
+  "label": "A11 A held, return without event: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    1,
+    false
+   ],
+   "gone": [
+    "paused",
+    1,
+    false
+   ],
+   "returned": [
+    "paused",
+    1,
+    false
+   ],
+   "twice": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A11 A held, refocus then return: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    1,
+    false
+   ],
+   "gone": [
+    "paused",
+    1,
+    false
+   ],
+   "returned": [
+    "paused",
+    1,
+    false
+   ],
+   "twice": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A11 A held, drops during play",
+  "note": true,
+  "detail": {
+   "before": [
+    "playing",
+    1,
+    false
+   ],
+   "gone": [
+    "playing",
+    1,
+    false
+   ],
+   "returned": [
+    "playing",
+    1,
+    false
+   ],
+   "twice": [
+    "playing",
+    1,
+    true
+   ],
+   "released": [
+    "playing",
+    1,
+    true
+   ],
+   "dashes": 1
+  }
+ },
+ {
+  "label": "A11 A held, drops during play: no second dash or restart from the return",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    1,
+    false
+   ],
+   "gone": [
+    "playing",
+    1,
+    false
+   ],
+   "returned": [
+    "playing",
+    1,
+    false
+   ],
+   "twice": [
+    "playing",
+    1,
+    true
+   ],
+   "released": [
+    "playing",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 A held, return with event: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    1,
+    false
+   ],
+   "gone": [
+    "paused",
+    1,
+    false
+   ],
+   "returned": [
+    "paused",
+    1,
+    false
+   ],
+   "twice": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A11 Start held, return with event: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "paused",
+    1,
+    true
+   ],
+   "gone": [
+    "paused",
+    1,
+    true
+   ],
+   "returned": [
+    "paused",
+    1,
+    true
+   ],
+   "twice": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 A held, return without event: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   false
+  ]
+ },
+ {
+  "label": "A11 A held, refocus then return: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   false
+  ]
+ },
+ {
+  "label": "A11 A held, return with event: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   false
+  ]
+ },
+ {
+  "label": "A11 Start held, return with event: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   true
+  ]
+ },
+ {
+  "label": "A11 Start held, return without event: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "paused",
+    1,
+    true
+   ],
+   "gone": [
+    "paused",
+    1,
+    true
+   ],
+   "returned": [
+    "paused",
+    1,
+    true
+   ],
+   "twice": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 Back held, return with event: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    2,
+    true
+   ],
+   "gone": [
+    "paused",
+    2,
+    true
+   ],
+   "returned": [
+    "paused",
+    2,
+    true
+   ],
+   "twice": [
+    "paused",
+    2,
+    true
+   ],
+   "released": [
+    "paused",
+    2,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 Start held, return without event: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   true
+  ]
+ },
+ {
+  "label": "A11 Start held, drops during play",
+  "note": true,
+  "detail": {
+   "before": [
+    "paused",
+    1,
+    true
+   ],
+   "gone": [
+    "paused",
+    1,
+    true
+   ],
+   "returned": [
+    "paused",
+    1,
+    true
+   ],
+   "twice": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ],
+   "dashes": 0
+  }
+ },
+ {
+  "label": "A11 Start held, drops during play: no second dash or restart from the return",
+  "pass": true,
+  "detail": {
+   "before": [
+    "paused",
+    1,
+    true
+   ],
+   "gone": [
+    "paused",
+    1,
+    true
+   ],
+   "returned": [
+    "paused",
+    1,
+    true
+   ],
+   "twice": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 Start held, refocus then return: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "paused",
+    1,
+    true
+   ],
+   "gone": [
+    "paused",
+    1,
+    true
+   ],
+   "returned": [
+    "paused",
+    1,
+    true
+   ],
+   "twice": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 Back held, return with event: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   3,
+   true
+  ]
+ },
+ {
+  "label": "A11 Back held, return without event: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    2,
+    true
+   ],
+   "gone": [
+    "paused",
+    2,
+    true
+   ],
+   "returned": [
+    "paused",
+    2,
+    true
+   ],
+   "twice": [
+    "paused",
+    2,
+    true
+   ],
+   "released": [
+    "paused",
+    2,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 Start held, refocus then return: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   true
+  ]
+ },
+ {
+  "label": "A11 Back held, return without event: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   3,
+   true
+  ]
+ },
+ {
+  "label": "first press of a new pad on the title with connect event: A starts",
+  "pass": false,
+  "detail": "title"
+ },
+ {
+  "label": "A11 Back held, refocus then return: stays paused until release",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    2,
+    true
+   ],
+   "gone": [
+    "paused",
+    2,
+    true
+   ],
+   "returned": [
+    "paused",
+    2,
+    true
+   ],
+   "twice": [
+    "paused",
+    2,
+    true
+   ],
+   "released": [
+    "paused",
+    2,
+    true
+   ]
+  }
+ },
+ {
+  "label": "first press of a new pad during play with connect event, A",
+  "note": true,
+  "detail": {
+   "phase": "playing",
+   "dashes": 0
+  }
+ },
+ {
+  "label": "A11 Back held, drops during play",
+  "note": true,
+  "detail": {
+   "before": [
+    "playing",
+    2,
+    true
+   ],
+   "gone": [
+    "playing",
+    2,
+    true
+   ],
+   "returned": [
+    "playing",
+    2,
+    true
+   ],
+   "twice": [
+    "playing",
+    2,
+    true
+   ],
+   "released": [
+    "playing",
+    2,
+    true
+   ],
+   "dashes": 0
+  }
+ },
+ {
+  "label": "A11 Back held, drops during play: no second dash or restart from the return",
+  "pass": true,
+  "detail": {
+   "before": [
+    "playing",
+    2,
+    true
+   ],
+   "gone": [
+    "playing",
+    2,
+    true
+   ],
+   "returned": [
+    "playing",
+    2,
+    true
+   ],
+   "twice": [
+    "playing",
+    2,
+    true
+   ],
+   "released": [
+    "playing",
+    2,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A11 Back held, refocus then return: fresh press acts",
+  "pass": true,
+  "detail": [
+   "playing",
+   3,
+   true
+  ]
+ },
+ {
+  "label": "second press during play works, A",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   false
+  ]
+ },
+ {
+  "label": "first press of a new pad while paused with connect event, A",
+  "note": true,
+  "detail": "paused"
+ },
+ {
+  "label": "second press while paused resumes",
+  "pass": true,
+  "detail": "playing"
+ },
+ {
+  "label": "first press Start on title with connect event",
+  "note": true,
+  "detail": "title"
+ },
+ {
+  "label": "first press of a new pad during play with connect event, Start",
+  "note": true,
+  "detail": {
+   "phase": "playing",
+   "dashes": 0
+  }
+ },
+ {
+  "label": "second press during play works, Start",
+  "pass": true,
+  "detail": [
+   "paused",
+   1,
+   true
+  ]
+ },
+ {
+  "label": "first press of a new pad while paused with connect event, Start",
+  "note": true,
+  "detail": "paused"
+ },
+ {
+  "label": "second press while paused resumes",
+  "pass": true,
+  "detail": "playing"
+ },
+ {
+  "label": "first press of a new pad on the title without connect event: A starts",
+  "pass": false,
+  "detail": "title"
+ },
+ {
+  "label": "first press of a new pad during play without connect event, A",
+  "note": true,
+  "detail": {
+   "phase": "playing",
+   "dashes": 0
+  }
+ },
+ {
+  "label": "second press during play works, A",
+  "pass": true,
+  "detail": [
+   "playing",
+   1,
+   false
+  ]
+ },
+ {
+  "label": "first press of a new pad while paused without connect event, A",
+  "note": true,
+  "detail": "paused"
+ },
+ {
+  "label": "second press while paused resumes",
+  "pass": true,
+  "detail": "playing"
+ },
+ {
+  "label": "first press Start on title without connect event",
+  "note": true,
+  "detail": "title"
+ },
+ {
+  "label": "first press of a new pad during play without connect event, Start",
+  "note": true,
+  "detail": {
+   "phase": "playing",
+   "dashes": 0
+  }
+ },
+ {
+  "label": "second press during play works, Start",
+  "pass": true,
+  "detail": [
+   "paused",
+   1,
+   true
+  ]
+ },
+ {
+  "label": "first press of a new pad while paused without connect event, Start",
+  "note": true,
+  "detail": "paused"
+ },
+ {
+  "label": "second press while paused resumes",
+  "pass": true,
+  "detail": "playing"
+ }
+]

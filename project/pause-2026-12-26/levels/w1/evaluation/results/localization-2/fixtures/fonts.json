@@ -1,0 +1,7 @@
+{
+  "heading_font": {
+    "note": "Only these characters are packed, one set for each language. A character that is not packed is drawn as an empty box.",
+    "packed": {"en": "BCDEGIKLNORSTUW", "de": "ABCEGHKLNORSTUVÄ", "pl": "ADEGIKMNRSUWZÓĘŁŻ", "tr": "ADEFIKLMOPRSTUZŞ", "ja": "口合在大帳庫文注簿調"}
+  },
+  "body_font": {"note": "Covers every character in all five languages, in both cases."}
+}

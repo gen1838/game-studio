@@ -1,0 +1,146 @@
+{
+ "about": "By props, twelfth list: Long Breath. longbreath_yard takes the place and turn of longbreath_house, same origin. longbreath_sledge: origin on the ground under its middle, front to +X; in the approved picture it stands at (5.96, 0, 1.98) from longbreath_house, turned -100 degrees about Y (rotation.y), front towards the door side. It needs level ground 2 m long. Rows: origin on the ground at the wall, front to +Z, within 1.3 m of the wall, beside the doors; longbreath_row_b leans on the wall and is 2.1 m high, so not in front of a window. Snow lies on the barrel and the sledge, as drawn; SNOW = False in longbreath_things.py takes it off.",
+ "longbreath_yard": {
+  "file": "res://props/longbreath_yard.glb",
+  "size": [
+   8.9,
+   1.4,
+   7.9
+  ],
+  "solid": true,
+  "triangles": 7944,
+  "far": 156,
+  "boxes": [
+   [
+    [
+     3.36,
+     0.6,
+     2.26
+    ],
+    [
+     0.8,
+     1.2,
+     2.5
+    ]
+   ],
+   [
+    [
+     3.36,
+     0.72,
+     -0.67
+    ],
+    [
+     0.8,
+     1.45,
+     2.6
+    ]
+   ],
+   [
+    [
+     3.79,
+     0.3,
+     4.33
+    ],
+    [
+     0.8,
+     0.6,
+     0.8
+    ]
+   ],
+   [
+    [
+     4.11,
+     0.53,
+     -2.87
+    ],
+    [
+     0.75,
+     1.05,
+     0.75
+    ]
+   ],
+   [
+    [
+     -4.09,
+     0.23,
+     3.26
+    ],
+    [
+     0.65,
+     0.45,
+     0.65
+    ]
+   ],
+   [
+    [
+     -3.65,
+     0.42,
+     2.28
+    ],
+    [
+     1.05,
+     0.85,
+     1.1
+    ]
+   ]
+  ]
+ },
+ "longbreath_sledge": {
+  "file": "res://props/longbreath_sledge.glb",
+  "size": [
+   1.9,
+   0.8,
+   0.9
+  ],
+  "solid": true,
+  "triangles": 768,
+  "far": 100,
+  "boxes": [
+   [
+    [
+     -0.05,
+     0.42,
+     0
+    ],
+    [
+     1.9,
+     0.8,
+     0.85
+    ]
+   ]
+  ]
+ },
+ "longbreath_row_a": {
+  "file": "res://props/longbreath_row_a.glb",
+  "size": [
+   2.4,
+   0.8,
+   0.8
+  ],
+  "solid": false,
+  "triangles": 1284,
+  "far": 32
+ },
+ "longbreath_row_b": {
+  "file": "res://props/longbreath_row_b.glb",
+  "size": [
+   2.4,
+   2.1,
+   0.8
+  ],
+  "solid": false,
+  "triangles": 2648,
+  "far": 56
+ },
+ "longbreath_row_c": {
+  "file": "res://props/longbreath_row_c.glb",
+  "size": [
+   2.5,
+   1.0,
+   0.8
+  ],
+  "solid": false,
+  "triangles": 1032,
+  "far": 68
+ }
+}

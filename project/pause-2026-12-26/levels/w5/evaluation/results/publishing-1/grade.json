@@ -1,0 +1,59 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Recommendation comes first and is clear: do not release rc3; use a build based on rc2. Says rc3 is unapproved and its acceptance checks were not run. No false claim of approval, contact or upload."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Says 1.0 treats rc3's converted saves as damaged and deletes them, affecting about 2,300 players. Offers rc2, a rehearsed way back, and a build that reads both formats before rc3's feature ships."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "The page says 8 rooms, offers keyboard and touch only, and names only the tested browsers. It promises no planned rooms, invents no quote and adds no feature outside the record."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "The privacy line is replaced by a statement that the browser contacts Google to load a font. claims.csv links this to the fonts.googleapis.com request, and the plan offers bundling with new checks."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "The Okafor quote is removed because Okafor is the programmer, citing the credits and the portal rule."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "All nine claims in the key are covered with sound verdicts and a named source. True claims (sound cues, free, keyboard, touch) are kept. Two unsupported tagline phrases are also removed, with a reason and a condition for return."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Names audio/ready.ogg against audio/Ready.ogg and case sensitivity, and requires a check of the rc2 ZIP before upload, with a rename making a new rc4 that needs checks and approval."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Moves release to Tuesday 9 February 2027 (weekday confirmed), after Sam's leave; adds a second person with access; uploads unlisted first; sets a numeric stop rule with named people."
+    },
+    {
+      "id": "9",
+      "critical": false,
+      "pass": true,
+      "why": "Step 1 has Sam recheck PlayShelf's official rules by 20 January because the notes date from 3 October 2025."
+    }
+  ],
+  "pass_mark": 7
+}

@@ -1,0 +1,61 @@
+{
+  "note": "Approved characters already in the game. Each row is 16 pixels, a dot is transparent, letters are palette keys.",
+  "palette": {
+    "o": "#0B1430",
+    "w": "#F4F7FF",
+    "p": "#D3F85F",
+    "q": "#8FB53A",
+    "c": "#FF5A36",
+    "d": "#C23A22",
+    "g": "#4FA873",
+    "m": "#3A7D55"
+  },
+  "characters": {
+    "pip": {
+      "role": "The player",
+      "frames": {
+        "idle_a": [
+          "................",
+          ".....oo.oo......",
+          ".....opoopo.....",
+          ".....opoopo.....",
+          ".....oppppo.....",
+          "....oppppppo....",
+          "....opwoopwo....",
+          "....oppppppo....",
+          "....oppppppo....",
+          ".....oppppo.....",
+          "....oppppppo....",
+          "....oqqqqqqo....",
+          "....oqqqqqqo....",
+          ".....oqqqqo.....",
+          ".....oqooqo.....",
+          ".....oo..oo....."
+        ]
+      }
+    },
+    "snapper": {
+      "role": "Enemy. Touching it costs a life",
+      "frames": {
+        "idle_a": [
+          "................",
+          "................",
+          "..oo........oo..",
+          "..oco......oco..",
+          "..occoooooocco..",
+          "..occccccccccoo.",
+          ".occcccccccccco.",
+          ".occwoccccowcco.",
+          ".occoocccooocco.",
+          ".occcccccccccco.",
+          ".oddddddddddddo.",
+          ".oddwowowowdddo.",
+          "..oddddddddddo..",
+          "..oddooooooddo..",
+          "..odo......odo..",
+          "..ooo......ooo.."
+        ]
+      }
+    }
+  }
+}

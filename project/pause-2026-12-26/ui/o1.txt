@@ -1,0 +1,14 @@
+kite-a23def8dc950, the working tree, ready after 31.6 s
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+PICTURE first_flight, 3: 0.0% black
+PICTURE the_letter, 1: 0.0% black
+PICTURE the_letter, 2: 0.0% black
+PICTURE the_letter, 3: 0.0% black
+PICTURE the_letter again, 1: 0.0% black
+PICTURE the_letter again, 2: 0.0% black
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+slowest: test_core_cover.gd:test_drawn_cover_fills_the_window 39.9 s, test_core_pictures.gd:test_drawn_first_pictures 36.8 s, test_core_preparing.gd:test_drawn_preparing 34.4 s, test_core_preparing.gd:test_no_new_way_of_drawing_in_flight 33.2 s, test_core_ahead.gd:test_drawn_ahead_waits_in_flight 20.3 s
+all 105 passed in 207 s
+done

@@ -1,0 +1,6 @@
+kite-3dfff73dc8be, the last commit with your flights, tests, ready after 0.6 s
+FAIL test_flights_faults.gd:test_nobody_is_left_alone
+     east in the race: somebody says so within 12 s
+slowest: test_flights_race.gd:test_only_up 83.2 s, test_flights_race.gd:test_slow_newcomers 59.2 s, test_flights_race.gd:test_good_players 49.1 s, test_flights_race.gd:test_good_players_who_stay_high 46.0 s, test_flights_rescue.gd:test_the_rescue 29.2 s
+1 FAILED, 68 passed in 410 s
+06:04:47

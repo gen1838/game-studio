@@ -1,0 +1,101 @@
+{
+ "exam": "economy",
+ "hash": "566397fdd590a1e2",
+ "verdict": "no difference shown",
+ "average": {
+  "notes": 71.8,
+  "plain": 74.7
+ },
+ "attempts": [
+  {
+   "id": "f0fc97",
+   "side": "plain",
+   "total": 78.1,
+   "parts": {
+    "A whole game": 11.3,
+    "Always something next": 14,
+    "A board worth reading": 19.1,
+    "No single plan": 13.1,
+    "The right kite for the air": 12.6,
+    "Hard knocks": 8.1
+   },
+   "thousand_tokens": 233,
+   "seconds": 2689
+  },
+  {
+   "id": "9fc7ad",
+   "side": "plain",
+   "total": 74.9,
+   "parts": {
+    "A whole game": 11.4,
+    "Always something next": 12.7,
+    "A board worth reading": 18.5,
+    "No single plan": 12.5,
+    "The right kite for the air": 11.8,
+    "Hard knocks": 8.1
+   },
+   "thousand_tokens": 223,
+   "seconds": 2911
+  },
+  {
+   "id": "d8794f",
+   "side": "notes",
+   "total": 72.8,
+   "parts": {
+    "A whole game": 10.8,
+    "Always something next": 12.3,
+    "A board worth reading": 18.4,
+    "No single plan": 12.3,
+    "The right kite for the air": 11.5,
+    "Hard knocks": 7.5
+   },
+   "thousand_tokens": 240,
+   "seconds": 2108
+  },
+  {
+   "id": "5a099c",
+   "side": "notes",
+   "total": 72.7,
+   "parts": {
+    "A whole game": 10.6,
+    "Always something next": 13,
+    "A board worth reading": 19,
+    "No single plan": 11.2,
+    "The right kite for the air": 11.3,
+    "Hard knocks": 7.6
+   },
+   "thousand_tokens": 175,
+   "seconds": 2077
+  },
+  {
+   "id": "362334",
+   "side": "plain",
+   "total": 71.2,
+   "parts": {
+    "A whole game": 9.6,
+    "Always something next": 13.2,
+    "A board worth reading": 18.3,
+    "No single plan": 10.4,
+    "The right kite for the air": 12.2,
+    "Hard knocks": 7.5
+   },
+   "thousand_tokens": 171,
+   "seconds": 2291
+  },
+  {
+   "id": "74aa6c",
+   "side": "notes",
+   "total": 69.8,
+   "parts": {
+    "A whole game": 10.2,
+    "Always something next": 12.9,
+    "A board worth reading": 16.8,
+    "No single plan": 11.3,
+    "The right kite for the air": 10.7,
+    "Hard knocks": 7.9
+   },
+   "thousand_tokens": 180,
+   "seconds": 2290
+  }
+ ]
+}

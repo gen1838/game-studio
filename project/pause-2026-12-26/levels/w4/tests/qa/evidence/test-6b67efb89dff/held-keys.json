@@ -1,0 +1,126 @@
+{
+ "build": "test-6b67efb89dff",
+ "script": "held-keys",
+ "rows": [
+  {
+   "label": "Space held through the fall without repeat: failure screen stays until a fresh press",
+   "pass": true,
+   "detail": {
+    "whileHeld": [
+     "fallen",
+     1
+    ],
+    "afterRelease": [
+     "fallen",
+     1
+    ],
+    "events": [
+     "run_started@0",
+     "dash_rejected@153",
+     "fell@195"
+    ]
+   }
+  },
+  {
+   "label": "KeyX held through the fall with auto-repeat: failure screen stays until a fresh press",
+   "pass": true,
+   "detail": {
+    "whileHeld": [
+     "fallen",
+     1
+    ],
+    "afterRelease": [
+     "fallen",
+     1
+    ],
+    "events": [
+     "run_started@0",
+     "dash_rejected@155",
+     "fell@197"
+    ]
+   }
+  },
+  {
+   "label": "Space held through the fall with auto-repeat: failure screen stays until a fresh press",
+   "pass": false,
+   "detail": {
+    "whileHeld": [
+     "fallen",
+     1
+    ],
+    "afterRelease": [
+     "playing",
+     2
+    ],
+    "events": [
+     "run_started@0",
+     "dash_rejected@153",
+     "fell@195",
+     "run_started@0"
+    ]
+   }
+  },
+  {
+   "label": "Enter held through the fall with auto-repeat: failure screen stays until a fresh press",
+   "pass": false,
+   "detail": {
+    "whileHeld": [
+     "playing",
+     2
+    ],
+    "afterRelease": [
+     "playing",
+     2
+    ],
+    "events": [
+     "run_started@0",
+     "fell@195",
+     "run_started@0"
+    ]
+   }
+  },
+  {
+   "label": "KeyX held, then Escape: stays paused through hold and release",
+   "pass": true,
+   "detail": {
+    "whileHeld": "paused",
+    "afterRelease": "paused",
+    "dashes": 1
+   }
+  },
+  {
+   "label": "Space held, then blur: stays paused through hold and release",
+   "pass": false,
+   "detail": {
+    "whileHeld": "paused",
+    "afterRelease": "playing",
+    "dashes": 1
+   }
+  },
+  {
+   "label": "Space held, then Escape: stays paused through hold and release",
+   "pass": false,
+   "detail": {
+    "whileHeld": "paused",
+    "afterRelease": "playing",
+    "dashes": 1
+   }
+  },
+  {
+   "label": "Space held through the door: result screen stays",
+   "pass": false,
+   "detail": {
+    "whileHeld": "cleared",
+    "afterRelease": "playing"
+   }
+  },
+  {
+   "label": "KeyX held through the door: result screen stays",
+   "pass": true,
+   "detail": {
+    "whileHeld": "cleared",
+    "afterRelease": "cleared"
+   }
+  }
+ ]
+}

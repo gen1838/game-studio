@@ -1,0 +1,12 @@
+{
+  "sheet": {"size_px": [256, 256], "frame_px": [16, 20], "scale": 1, "filter": "nearest"},
+  "frames_per_direction": 10,
+  "units": {
+    "warden": {"drawn": ["east", "north", "south"], "west": "mirror_east", "pivot_row": 19},
+    "leech": {"drawn": ["east", "north", "south"], "west": "mirror_east", "pivot_row": 19},
+    "sapper": {"drawn": ["east", "north", "south"], "west": "mirror_east", "pivot_row": 19},
+    "courier": {"drawn": ["east", "north", "south"], "west": "mirror_east", "pivot_row": 19},
+    "drifter": {"drawn": ["east", "north", "south"], "west": "mirror_east", "pivot_row": 19},
+    "bailiff": {"drawn": ["east", "north", "south"], "west": "mirror_east", "pivot_row": 19}
+  }
+}

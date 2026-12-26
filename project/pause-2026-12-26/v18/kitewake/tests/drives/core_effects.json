@@ -1,0 +1,4 @@
+{"flight": "first_flight", "seed": 1, "seconds": 3, "log_every": 30,
+ "place": {"position": [0, 400, 0], "pitch": -50, "speed": 58},
+ "inputs": [{"from": 0.5, "to": 0.6, "slip": [1, 0]}],
+ "shots": [{"at": 1.0, "file": "slip.png", "warm": 0.5}, {"at": 2.0, "file": "dive.png"}]}

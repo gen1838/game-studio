@@ -1,0 +1,30 @@
+{
+  "task_id": "DASH_01",
+  "revision": "the ticket revision",
+  "role": "qa",
+  "build_id": "test-000000000000",
+  "environment": "Browser, version, screen size and input device",
+  "status": "NOT_RUN",
+  "checks": [
+    {
+      "id": "A1",
+      "status": "NOT_RUN",
+      "observed": null,
+      "evidence": []
+    }
+  ],
+  "changed_files": [],
+  "unverified": [],
+  "next_owner": "producer",
+  "next_action": "",
+  "defects": [
+    {
+      "severity": "critical, major or minor",
+      "check": "A1 or null",
+      "steps": [],
+      "expected": "",
+      "actual": "",
+      "evidence": []
+    }
+  ]
+}

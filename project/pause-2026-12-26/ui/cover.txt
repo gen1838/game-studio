@@ -1,0 +1,26 @@
+ERROR: Texture with GL ID of 57: leaked 349524 bytes.
+ERROR: Texture with GL ID of 58: leaked 349524 bytes.
+ERROR: Texture with GL ID of 66: leaked 349524 bytes.
+ERROR: Texture with GL ID of 67: leaked 349524 bytes.
+SNAP cover_title
+SNAP cover_list_title
+SEE pascos_stairs picture 1 after 574 ms
+SEE pascos_stairs world built after 1923 ms
+SEE pascos_stairs picture 2 after 1926 ms
+SEE pascos_stairs: 2 pictures, 1926 ms, not drawn before: 37
+SEE first_whistle picture 1 after 499 ms
+SEE first_whistle world built after 3130 ms
+SEE first_whistle picture 2 after 3139 ms
+SEE first_whistle: 2 pictures, 3139 ms, not drawn before: 37
+SEE the_letter picture 1 after 510 ms
+SEE the_letter world built after 1692 ms
+SEE the_letter picture 2 after 1702 ms
+SEE the_letter: 2 pictures, 1702 ms, not drawn before: 37
+SNAP card_half
+SNAP card_large
+SNAP card_still
+SNAP card_practice
+SNAP plate_slip
+SNAP ring_falls
+SEE slip shot true
+kite-66ec1c7015f4 0 114.06

@@ -1,0 +1,170 @@
+{
+ "about": "By props, eighth list, new on 26 December: the great bell and steam hammer for Halfloaf's bell tower, after the approved drawing halfloaf-bell-tower.jpeg. From flight 21 on. The tower stands at x 1070, z 2530, agreed by environment and levels. All places are measured from the tower's origin (ground under the bell), front with the door to +Z, hammer's ledge to +X, rail's end to -Z. The tower itself is halfloaf_belltower from the house builder. Flight 21: great_bell alone hangs from its origin, 5.8 m high, 5.4 m wide. It is hung on the runner at the rail's end, [0, 12.4, -8], and both roll in together to [0, 12.4, 0]. Movement: GreatHammer.places(seconds) in props/great_hammer.gd gives every moving piece; the blow falls at GreatHammer.BLOW_AT: in that frame Sound.ring('bell_great', place), Effects.great_bell(middle of the bell in the world: [0, 9.1, 0] from the tower's origin) and Effects.steam_puff(chimney in the world: [8.68, 8.03, -0.12] from the tower's origin, 1.0). Once while the hammer is drawn back: Effects.steam_puff(chimney, 0.3). See project/effects/great-bell.md. The bell hardly moves. No clapper and no rope, on purpose: people ring, machines hammer.",
+ "great_bell_engine": {
+  "file": "res://props/great_bell_engine.glb",
+  "size": [
+   5.3,
+   3.2,
+   2.5
+  ],
+  "solid": true,
+  "triangles": 2712,
+  "boxes": [
+   [
+    [
+     5.2,
+     5.5,
+     0
+    ],
+    [
+     0.6,
+     1.4,
+     1.4
+    ]
+   ],
+   [
+    [
+     6.4,
+     5.7,
+     1.1
+    ],
+    [
+     1.8,
+     1.8,
+     0.7
+    ]
+   ],
+   [
+    [
+     8.65,
+     6,
+     -0.12
+    ],
+    [
+     3,
+     2.4,
+     1.9
+    ]
+   ]
+  ],
+  "vents": [
+   [
+    8.68,
+    8.03,
+    -0.12,
+    0.23,
+    "pipe"
+   ]
+  ],
+  "parts": [
+   {
+    "what": "great_bell_runner",
+    "at": [
+     0,
+     12.4,
+     0
+    ]
+   },
+   {
+    "what": "great_bell",
+    "at": [
+     0,
+     12.4,
+     0
+    ]
+   },
+   {
+    "what": "great_hammer",
+    "at": [
+     5.1,
+     5.85,
+     0
+    ]
+   },
+   {
+    "what": "great_hammer_rod",
+    "at": [
+     6.097,
+     5.899,
+     0
+    ]
+   },
+   {
+    "what": "great_hammer_wheel",
+    "at": [
+     6.4,
+     5.78,
+     1.1
+    ]
+   },
+   {
+    "what": "great_hammer_pinion",
+    "at": [
+     7.446,
+     5.78,
+     1.1
+    ]
+   }
+  ]
+ },
+ "great_bell": {
+  "file": "res://props/great_bell.glb",
+  "size": [
+   5.4,
+   5.8,
+   5.4
+  ],
+  "solid": false,
+  "triangles": 1830
+ },
+ "great_bell_runner": {
+  "file": "res://props/great_bell_runner.glb",
+  "size": [
+   1.2,
+   1.2,
+   1.2
+  ],
+  "solid": false,
+  "triangles": 248
+ },
+ "great_hammer": {
+  "file": "res://props/great_hammer.glb",
+  "size": [
+   3.6,
+   2.3,
+   0.9
+  ],
+  "solid": false,
+  "triangles": 224
+ },
+ "great_hammer_rod": {
+  "file": "res://props/great_hammer_rod.glb",
+  "size": [
+   0.2,
+   1.4,
+   0.5
+  ],
+  "solid": false,
+  "triangles": 80
+ },
+ "great_hammer_wheel": {
+  "file": "res://props/great_hammer_wheel.glb",
+  "size": [
+   1.6,
+   1.6,
+   0.4
+  ],
+  "solid": false,
+  "triangles": 676
+ },
+ "great_hammer_pinion": {
+  "file": "res://props/great_hammer_pinion.glb",
+  "size": [
+   0.6,
+   0.6,
+   0.3
+  ],
+  "solid": false,
+  "triangles": 192
+ }
+}

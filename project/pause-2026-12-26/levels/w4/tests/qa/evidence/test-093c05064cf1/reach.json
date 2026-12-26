@@ -1,0 +1,403 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "reach",
+ "rows": [
+  {
+   "label": "360x640 browser font size 32: computed",
+   "note": true,
+   "detail": {
+    "root": "32px",
+    "btn": "34px"
+   }
+  },
+  {
+   "label": "360x640 browser font size really applied",
+   "pass": true,
+   "detail": "32px"
+  },
+  {
+   "label": "360x640@200% title: wheel brings every button fully into view",
+   "pass": true,
+   "detail": {
+    "wheelSteps": {
+     "main": 1,
+     "sound": 1
+    }
+   }
+  },
+  {
+   "label": "360x640@200% title: Tab reaches every button, scrolled into view",
+   "pass": true,
+   "detail": [
+    [
+     "main",
+     true
+    ],
+    [
+     "sound",
+     true
+    ]
+   ]
+  },
+  {
+   "label": "360x640@200% paused: wheel brings every button fully into view",
+   "pass": true,
+   "detail": {
+    "wheelSteps": {
+     "main": 1,
+     "again": 1,
+     "sound": 1
+    }
+   }
+  },
+  {
+   "label": "360x640@200% paused: Tab reaches every button, scrolled into view",
+   "pass": true,
+   "detail": [
+    [
+     "main",
+     true
+    ],
+    [
+     "again",
+     true
+    ],
+    [
+     "sound",
+     true
+    ]
+   ]
+  },
+  {
+   "label": "360x640@200% title: finger drag brings every button into view",
+   "pass": true,
+   "detail": {
+    "drags": {
+     "main": 0,
+     "sound": 0
+    }
+   }
+  },
+  {
+   "label": "360x640@200% paused: finger drag brings every button into view",
+   "pass": true,
+   "detail": {
+    "drags": {
+     "main": 0,
+     "again": 0,
+     "sound": 1
+    }
+   }
+  },
+  {
+   "label": "menu keys",
+   "note": true,
+   "detail": {
+    "title: Shift+Tab": {
+     "phase": "title",
+     "attempt": [
+      0,
+      0
+     ],
+     "sound": "Turn sound off",
+     "focus": "main",
+     "dashes": 0
+    },
+    "title: Space on sound": {
+     "phase": "title",
+     "attempt": [
+      0,
+      0
+     ],
+     "sound": "Turn sound on",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "title: Enter on sound": {
+     "phase": "title",
+     "attempt": [
+      0,
+      0
+     ],
+     "sound": "Turn sound on",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "title: KeyX on sound": {
+     "phase": "playing",
+     "attempt": [
+      0,
+      1
+     ],
+     "sound": "Turn sound off",
+     "focus": "BODY",
+     "dashes": 0
+    },
+    "title: Tab": {
+     "phase": "title",
+     "attempt": [
+      0,
+      0
+     ],
+     "sound": "Turn sound off",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "paused: Shift+Tab": {
+     "phase": "paused",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound off",
+     "focus": "main",
+     "dashes": 0
+    },
+    "paused: Space on sound": {
+     "phase": "paused",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound on",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "paused: Enter on sound": {
+     "phase": "paused",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound on",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "paused: KeyX on sound": {
+     "phase": "playing",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound off",
+     "focus": "BODY",
+     "dashes": 0
+    },
+    "paused: Space on again": {
+     "phase": "playing",
+     "attempt": [
+      1,
+      2
+     ],
+     "sound": "Turn sound off",
+     "focus": "BODY",
+     "dashes": 0
+    },
+    "paused: Tab": {
+     "phase": "paused",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound off",
+     "focus": "again",
+     "dashes": 0
+    },
+    "fallen: Shift+Tab": {
+     "phase": "fallen",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound off",
+     "focus": "main",
+     "dashes": 0
+    },
+    "fallen: Space on sound": {
+     "phase": "fallen",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound on",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "fallen: Enter on sound": {
+     "phase": "fallen",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound on",
+     "focus": "sound",
+     "dashes": 0
+    },
+    "fallen: KeyX on sound": {
+     "phase": "playing",
+     "attempt": [
+      1,
+      2
+     ],
+     "sound": "Turn sound off",
+     "focus": "BODY",
+     "dashes": 0
+    },
+    "fallen: Tab": {
+     "phase": "fallen",
+     "attempt": [
+      1,
+      1
+     ],
+     "sound": "Turn sound off",
+     "focus": "sound",
+     "dashes": 0
+    }
+   }
+  },
+  {
+   "label": "Space after a mouse Pause and key resume: dashes, does not pause",
+   "pass": true,
+   "detail": {
+    "focus": "BODY",
+    "phase": "playing"
+   }
+  },
+  {
+   "label": "640x360 browser font size 32: computed",
+   "note": true,
+   "detail": {
+    "root": "32px",
+    "btn": "34px"
+   }
+  },
+  {
+   "label": "640x360 browser font size really applied",
+   "pass": true,
+   "detail": "32px"
+  },
+  {
+   "label": "resize mid-dash: dash unchanged, lands on island",
+   "pass": true,
+   "detail": [
+    {
+     "type": "run_started",
+     "tick": 0,
+     "attempt": 1
+    },
+    {
+     "type": "dash_started",
+     "tick": 110,
+     "x": 6.42499999999998,
+     "dir": 1
+    },
+    {
+     "type": "dash_ended",
+     "tick": 133,
+     "x": 9.42499999999998,
+     "reason": "complete"
+    },
+    {
+     "type": "landed",
+     "tick": 133,
+     "x": 9.42499999999998,
+     "solid": "island"
+    }
+   ]
+  },
+  {
+   "label": "640x360@200% title: wheel brings every button fully into view",
+   "pass": true,
+   "detail": {
+    "wheelSteps": {
+     "main": 1,
+     "sound": 1
+    }
+   }
+  },
+  {
+   "label": "640x360@200% title: Tab reaches every button, scrolled into view",
+   "pass": true,
+   "detail": [
+    [
+     "main",
+     true
+    ],
+    [
+     "sound",
+     true
+    ]
+   ]
+  },
+  {
+   "label": "640x360@200% paused: wheel brings every button fully into view",
+   "pass": true,
+   "detail": {
+    "wheelSteps": {
+     "main": 1,
+     "again": 1,
+     "sound": 3
+    }
+   }
+  },
+  {
+   "label": "640x360@200% paused: Tab reaches every button, scrolled into view",
+   "pass": true,
+   "detail": [
+    [
+     "main",
+     true
+    ],
+    [
+     "again",
+     true
+    ],
+    [
+     "sound",
+     true
+    ]
+   ]
+  },
+  {
+   "label": "size sweep 100%: no overlaps in 306 layouts",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "sizes with no controls list at 100%",
+   "note": true,
+   "detail": 68
+  },
+  {
+   "label": "size sweep 200%: no overlaps in 306 layouts",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "sizes with no controls list at 200%",
+   "note": true,
+   "detail": 68
+  },
+  {
+   "label": "640x360@200% title: finger drag brings every button into view",
+   "pass": true,
+   "detail": {
+    "drags": {
+     "main": 0,
+     "sound": 0
+    }
+   }
+  },
+  {
+   "label": "640x360@200% paused: finger drag brings every button into view",
+   "pass": true,
+   "detail": {
+    "drags": {
+     "main": 0,
+     "again": 0,
+     "sound": 1
+    }
+   }
+  }
+ ]
+}

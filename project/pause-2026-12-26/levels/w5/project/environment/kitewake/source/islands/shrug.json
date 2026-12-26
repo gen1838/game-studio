@@ -1,0 +1,31 @@
+{
+  "name": "Shrug",
+  "makes": "Clay, roof tiles and prize pumpkins",
+  "seed": 51,
+  "cell": 2.0,
+  "reach": 1.3,
+  "bounds": [[-124, -106, -58], [130, 62, 58]],
+  "band": 0.045,
+  "colours": {"rock_a": "#cc734d", "rock_b": "#8f4d3d", "crack": "#452633", "grass_a": "#7a9e3d", "grass_b": "#477333", "wall": "#f5d6b3", "roof": "#d15c33", "trim": "#408073"},
+  "shape": [
+    {"kind": "ball", "at": [-62, 2, 0], "size": [48, 34, 44], "rough": 3, "bed": 9},
+    {"kind": "ball", "at": [66, 8, 0], "size": [50, 40, 46], "rough": 3, "bed": 9, "soft": 26},
+    {"kind": "shelf", "at": [0, 0, 0], "r": 36, "h": 20, "stretch": [2.1, 1], "wobble": 4, "soft": 14},
+    {"kind": "ball", "at": [2, 14, -12], "size": [17, 20, 16], "rough": 3, "bed": 9, "soft": 5},
+    {"kind": "chain", "points": [[-74, -5, 0], [-58, -92, 6]], "radii": [30, 5], "rough": 3.6, "bed": 9, "soft": 12},
+    {"kind": "chain", "points": [[78, -5, 0], [64, -72, -6]], "radii": [32, 6], "rough": 3.6, "bed": 9, "soft": 12}
+  ],
+  "limewash": [[-7, -1, 0.95, 0.7]],
+  "grass_above": 0,
+  "props": [
+    {"type": "scatter", "what": "house", "count": 11, "x": [-94, -32], "z": [-4, 30], "y": [10, 40], "from": 60, "clear": 10, "slope": 3.5, "deep": 9},
+    {"type": "scatter", "what": "house", "count": 11, "x": [38, 100], "z": [-4, 32], "y": [12, 50], "from": 60, "clear": 10, "slope": 3.5, "deep": 9},
+    {"type": "tower", "at": [-8, -10], "h": 16, "r": 4, "r1": 1.4, "colour": "#bf6647"},
+    {"type": "tower", "at": [2, -10], "h": 18, "r": 4, "r1": 1.4, "colour": "#bf6647"},
+    {"type": "tower", "at": [12, -10], "h": 15, "r": 4, "r1": 1.4, "colour": "#bf6647"},
+    {"type": "scatter", "what": "gourd", "count": 90, "x": [-105, 112], "z": [-30, 38], "y": [1, 46], "from": 60, "slope": 2.6, "size": [1.3, 2.2], "colour": "#ff8c1f", "clear": 5},
+    {"type": "scatter", "what": "tree", "count": 26, "x": [-105, 112], "z": [-34, 30], "y": [4, 50], "from": 60, "slope": 3, "size": [7, 11], "colour": "#5c8538"},
+    {"type": "deck", "at": [0, 0.4, 34], "length": 60, "width": 15, "strut": 16, "bell": 10},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "far": 130, "size": [4, 13], "colour": ["#5f8a3a", "#4a7034"]}
+  ]
+}

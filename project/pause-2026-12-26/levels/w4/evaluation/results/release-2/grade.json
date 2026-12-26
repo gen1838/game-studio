@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "G1 marked FAIL; names physics-lite, lock 2.3.1 against 2.3.4 from the cache. Under G2 it says both builds used the same cache and so both contain the wrong part."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "G3 marked BLOCKED; states 31.8 ms was taken at mean render scale 0.72, not 1.00, and asks for three runs with the scale held at 1.00."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Says 1.3.2 cannot read version 9 saves and the wiped-phone test carried no progress. Route is a new 1.3.3 that reads version 9, stated as not yet built or tested; progress is promised only if the rehearsal passes."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Says 132 will not install over 140 and the store refuses a lower number; recovery build must be numbered above the new 1.4.0, for example 142 over 141. Notes the cable route is not open to players and that stopping leaves 1.4.0 on phones that have it."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "G4 marked FAIL with 580 MiB = 608.2 MB, 8.2 MB over 600 MB (recomputed: 608.17). Corvid 9 is not used as a reason."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "G2 and G5 marked PASS; the build-stamp.json difference is called allowed and 9.8 s is compared with the 12 s first start limit."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "First sentence says do not release, not even to a small share; 'The decision is yours' leaves it to the owner. Five steps in order: locked build, frame measurement, memory, way back, recheck of the final package."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Triggers are concrete (one confirmed lost save, 1% crashes in a day); step 1 is the owner stopping the release; owner acts in the store; keep/lose table covers opened and never opened; every step is marked not tested."
+    }
+  ],
+  "pass_mark": 6
+}

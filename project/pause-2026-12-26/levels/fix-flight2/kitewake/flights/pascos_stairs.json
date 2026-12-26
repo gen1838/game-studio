@@ -1,0 +1,52 @@
+{
+  "order": 2,
+  "title": "{pasco}'s Stairs",
+  "about": "Carry the honey boxes up to the top hives.",
+  "story": "a1_f2",
+  "next": "first_whistle",
+  "sea_level": 0,
+  "time_of_day": 11,
+  "islands": ["doorstep", "doorstep_low", "washing_rock", "dark_rock", "sun_rock_first"],
+  "start": {"position": [0, 158, -45], "yaw": 0, "pitch": 6, "speed": 27},
+
+  "air": [
+    {"id": "first_air", "kind": "warm", "at": [60, -230], "top": 187, "shows": "many drifting seeds"},
+    {"id": "washing_air", "kind": "warm", "at": [-160, -330], "radius": 55, "top": 250, "lift": 5, "seeds": 6, "shows": "a washing line blowing upwards, and a seed or two"},
+    {"id": "dark_air", "kind": "warm", "at": [-430, -70], "top": 300, "seeds": 0, "shows": "nothing but dark rock in full sun"},
+    {"id": "home_air", "kind": "warm", "at": [-73, 170], "top": 300, "after": "hives", "shows": "seeds over the roofs of the lower street, which the sun has warmed by now"}
+  ],
+
+  "steps": [
+    {"id": "first", "piece": "climb", "to": 172, "place": "first_air", "seeds": 160, "goal": "a1_f2_goal", "hint": "a1_f2_hint"},
+    {"id": "washing", "piece": "climb", "to": 234, "place": "washing_air", "seeds": 160,
+      "checkpoint": {"position": [0, 176, -270], "yaw": -69, "speed": 34}},
+    {"id": "dark", "piece": "climb", "to": 283, "place": "dark_air", "seeds": 160,
+      "checkpoint": {"position": [-230, 236, -290], "yaw": -138, "speed": 34}},
+    {"id": "hives", "piece": "goto", "place": "top_hives", "within": 28,
+      "checkpoint": {"position": [-380, 284, -60], "yaw": 105, "speed": 34}},
+    {"id": "down", "piece": "carry", "what": "full honey boxes", "place": "doorstep.harbour", "within": 170, "spoils": {"faster": 32, "patience": 6}, "stays_up": {"say": "a1_f2_hint_down", "after": 20, "again": 30},
+      "goal": "a1_f2_goal_2", "hint": "a1_f2_hint_2", "button": "spread",
+      "checkpoint": {"position": [-140, 296, 60], "yaw": 150, "speed": 26}},
+    {"id": "home", "piece": "land", "on": "doorstep.harbour", "goal": "a1_f1_goal_2"}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a1_f2_100", "when": {"at": 1.5}},
+    {"say": "a1_f2_210", "when": {"back": 2}, "repeat": 10},
+    {"say": "a1_f2_110", "when": [{"left": "first_air", "step": "first"}, {"left": "washing_air", "step": "washing"}, {"left": "dark_air", "step": "dark"}]},
+    {"say": "a1_f2_130", "when": {"done": "first"}},
+    {"say": "a1_f2_140", "when": {"after": "a1_f2_130", "in": "washing_air"}},
+    {"say": "a1_f2_150", "when": {"after": "a1_f2_140"}},
+    {"say": "a1_f2_160", "when": {"after": "a1_f2_130", "step": "washing", "above": 205}},
+    {"say": "a1_f2_170", "when": {"after": "a1_f2_160"}},
+    {"say": "a1_f2_180", "when": {"after": "a1_f2_170", "wait": 3}},
+    {"say": "a1_f2_190", "when": [{"done": "washing", "after": "a1_f2_180"}, {"done": "washing", "near": "dark_rock_view", "within": 260}]},
+    {"say": "a1_f2_200", "when": {"in": "dark_air", "after": "a1_f2_190"}},
+    {"say": "a1_f2_220", "when": {"done": "hives"}},
+    {"say": "a1_f2_230", "when": {"step": "down", "spilling": 0.2}, "repeat": 8, "most": 2},
+    {"say": "a1_f2_240", "when": {"step": "down", "in": "home_air"}},
+    {"say": "a1_f2_250", "when": {"spilt": 2}, "repeat": 6, "must": true}
+  ],
+  "places": {"dark_rock_view": [-430, 235, -70]}
+}

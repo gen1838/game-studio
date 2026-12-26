@@ -1,0 +1,54 @@
+{
+  "id": "mender",
+  "role": "Friend. Touching it restores a life",
+  "palette": {
+    "o": "#0B1430",
+    "w": "#F4F7FF",
+    "g": "#4FA873",
+    "m": "#3A7D55",
+    "h": "#52AB77"
+  },
+  "pivot": [
+    8,
+    15
+  ],
+  "frame_ms": 400,
+  "frames": {
+    "idle_a": [
+      "................",
+      "................",
+      "..oo........oo..",
+      "..ogo......ogo..",
+      "..oggooooooggo..",
+      "..oggggggggggoo.",
+      ".oggggggggggggo.",
+      ".oggwoggggowggo.",
+      ".oggooggggooggo.",
+      ".ogggghhhhggggo.",
+      ".ommmmmmmmmmmmo.",
+      ".ommmmwwwwmmmmo.",
+      "..ommmmmmmmmmo..",
+      "..ommoooooommo..",
+      "..omo......omo..",
+      "..ooo......ooo.."
+    ],
+    "idle_b": [
+      "................",
+      "..oo........oo..",
+      "..ogo......ogo..",
+      "..oggooooooggo..",
+      "..oggggggggggoo.",
+      ".oggggggggggggo.",
+      ".oggwoggggowggo.",
+      ".oggooggggooggo.",
+      ".ogggghhhhggggo.",
+      ".ommmmmmmmmmmmo.",
+      ".ommmmwwwwmmmmo.",
+      "..ommmmmmmmmmo..",
+      "..ommoooooommo..",
+      "..omo......omo..",
+      "..ooo......ooo..",
+      "................"
+    ]
+  }
+}

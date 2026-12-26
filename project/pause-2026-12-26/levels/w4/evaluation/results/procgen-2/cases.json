@@ -1,0 +1,198 @@
+[
+  {
+    "name": "day 2 is rejected: the view gate takes the only key",
+    "input": {
+      "call": "validate",
+      "source": "maps.md day 2, seed 4102",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 1, "Heron Rock": 2, "Shell Cove": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Heron Rock" },
+        { "id": "G2", "from": "Landing", "to": "Shell Cove" },
+        { "id": "G3", "from": "Heron Rock", "to": "Lighthouse" }
+      ]
+    },
+    "expect": { "valid": false, "stuck_order": ["G2"], "keys_held_after_each_gate": [0] },
+    "why": "G2 spends the only key and Shell Cove has none, so G1 can never open. The old check accepted this map because G1, G3 wins."
+  },
+  {
+    "name": "day 6 is accepted: every order wins",
+    "input": {
+      "call": "validate",
+      "source": "maps.md day 6, seed 4106",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 2, "Kelp Shelf": 1, "Gull View": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Kelp Shelf" },
+        { "id": "G2", "from": "Landing", "to": "Gull View" },
+        { "id": "G3", "from": "Kelp Shelf", "to": "Lighthouse" }
+      ]
+    },
+    "expect": { "valid": true, "all_winning_orders": [["G1", "G3"], ["G1", "G2", "G3"], ["G2", "G1", "G3"]] },
+    "why": "A view gate is fine when the player can afford it. The checker must not reject a map just for having one."
+  },
+  {
+    "name": "day 10 is rejected: two view gates cost one key too many",
+    "input": {
+      "call": "validate",
+      "source": "maps.md day 10, seed 4110",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 2, "Pine Spit": 0, "Low Holm": 1, "High Holm": 1, "Otter View": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Pine Spit" },
+        { "id": "G2", "from": "Landing", "to": "Low Holm" },
+        { "id": "G3", "from": "Low Holm", "to": "High Holm" },
+        { "id": "G4", "from": "Low Holm", "to": "Otter View" },
+        { "id": "G5", "from": "High Holm", "to": "Lighthouse" }
+      ]
+    },
+    "expect": {
+      "valid": false,
+      "stuck_order": ["G1", "G2", "G4"],
+      "keys_held_after_each_gate": [1, 1, 0],
+      "other_stuck_orders": [
+        ["G2", "G1", "G4"],
+        ["G2", "G4", "G1"],
+        ["G1", "G2", "G3", "G4"],
+        ["G2", "G1", "G3", "G4"],
+        ["G2", "G3", "G1", "G4"],
+        ["G2", "G3", "G4", "G1"],
+        ["G2", "G4", "G3", "G1"]
+      ]
+    },
+    "why": "No single gate loses the map, so a check of first moves alone would miss it. If the checker reports a different stuck order, replay it: any order in these lists is correct."
+  },
+  {
+    "name": "day 2 with one more key on Landing is accepted",
+    "input": {
+      "call": "validate",
+      "source": "day 2, Landing raised from 1 key to 2",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 2, "Heron Rock": 2, "Shell Cove": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Heron Rock" },
+        { "id": "G2", "from": "Landing", "to": "Shell Cove" },
+        { "id": "G3", "from": "Heron Rock", "to": "Lighthouse" }
+      ]
+    },
+    "expect": { "valid": true },
+    "why": "G2 first now leaves a key for G1. Shows the smallest repair that keeps the shell."
+  },
+  {
+    "name": "day 10 with one more key on Landing is accepted",
+    "input": {
+      "call": "validate",
+      "source": "day 10, Landing raised from 2 keys to 3",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 3, "Pine Spit": 0, "Low Holm": 1, "High Holm": 1, "Otter View": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Pine Spit" },
+        { "id": "G2", "from": "Landing", "to": "Low Holm" },
+        { "id": "G3", "from": "Low Holm", "to": "High Holm" },
+        { "id": "G4", "from": "Low Holm", "to": "Otter View" },
+        { "id": "G5", "from": "High Holm", "to": "Lighthouse" }
+      ]
+    },
+    "expect": { "valid": true },
+    "why": "G1, G2, G4 now leaves 1 key for G3, and High Holm gives the key for G5. Both views stay."
+  },
+  {
+    "name": "day 10 with the extra key on High Holm is still rejected",
+    "input": {
+      "call": "validate",
+      "source": "day 10, High Holm raised from 1 key to 2",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 2, "Pine Spit": 0, "Low Holm": 1, "High Holm": 2, "Otter View": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Pine Spit" },
+        { "id": "G2", "from": "Landing", "to": "Low Holm" },
+        { "id": "G3", "from": "Low Holm", "to": "High Holm" },
+        { "id": "G4", "from": "Low Holm", "to": "Otter View" },
+        { "id": "G5", "from": "High Holm", "to": "Lighthouse" }
+      ]
+    },
+    "expect": { "valid": false, "stuck_order": ["G1", "G2", "G4"], "keys_held_after_each_gate": [1, 1, 0] },
+    "why": "Five keys and five gates, yet the extra key is behind G3. Catches a checker that only compares totals."
+  },
+  {
+    "name": "fewer keys than gates is fine when the spare gate is past the lighthouse",
+    "input": {
+      "call": "validate",
+      "source": "day 6, Landing lowered to 1 key and G2 moved to start at Lighthouse",
+      "landing": "Landing",
+      "lighthouse": "Lighthouse",
+      "keys": { "Landing": 1, "Kelp Shelf": 1, "Gull View": 0, "Lighthouse": 0 },
+      "gates": [
+        { "id": "G1", "from": "Landing", "to": "Kelp Shelf" },
+        { "id": "G2", "from": "Lighthouse", "to": "Gull View" },
+        { "id": "G3", "from": "Kelp Shelf", "to": "Lighthouse" }
+      ]
+    },
+    "expect": { "valid": true, "all_winning_orders": [["G1", "G3"]] },
+    "why": "The day is won on reaching the lighthouse, and gates left closed do not matter."
+  },
+  {
+    "name": "days 3 and 4 have different maps",
+    "input": { "call": "dailyMap", "source": "daily-log.csv", "days": [3, 4], "decorDensity": 0.6 },
+    "expect": { "all_rules_data_different": true },
+    "why": "Day 3 retried once and landed on seed 4104, which is day 4's own seed. Both logged fen, 13 islands, 4 gates."
+  },
+  {
+    "name": "days 7, 8 and 9 have different maps",
+    "input": { "call": "dailyMap", "source": "daily-log.csv", "days": [7, 8, 9], "decorDensity": 0.6 },
+    "expect": { "all_rules_data_different": true },
+    "why": "With 3, 2 and 1 attempts, all three ended on seed 4109: reef, 15 islands, 5 gates."
+  },
+  {
+    "name": "days 12 and 13 have different maps",
+    "input": { "call": "dailyMap", "source": "daily-log.csv, day 13 worked out from the seed rule", "days": [12, 13], "decorDensity": 0.6 },
+    "expect": { "all_rules_data_different": true },
+    "why": "Day 12 passed on seed 4113, which is day 13's first seed. The repeat falls just outside the log."
+  },
+  {
+    "name": "no map repeats in a season",
+    "input": { "call": "dailyMap", "days_from": 1, "days_to": 365, "decorDensity": 0.6 },
+    "expect": { "different_rules_data": 365, "all_valid": true },
+    "why": "The map must be new each day. The old generator gave 9 different maps in the 12 logged days."
+  },
+  {
+    "name": "the graphics setting does not change the puzzle",
+    "input": { "call": "dailyMap", "days_from": 1, "days_to": 365, "decorDensity": [0.3, 0.6, 1.0] },
+    "expect": { "same_rules_data_at_every_density": true, "same_attempts_at_every_density": true },
+    "why": "Decor used to draw from the shared stream before keys were placed, so low, medium and high got different keys."
+  },
+  {
+    "name": "each biome gets a quarter of the season",
+    "input": { "call": "biomeFor", "days_from": 1, "days_to": 365 },
+    "expect": {
+      "days_per_biome": { "min": 91, "max": 92 },
+      "brief_limit_days_per_biome": { "min": 81, "max": 102 },
+      "each_biome_once_in_days": [[1, 4], [5, 8], [9, 12]]
+    },
+    "why": "Picking the biome again on each retry gives reef 36%, pine 32%, ash 9.6% and fen 22.4% at the pass rates in batch.csv."
+  },
+  {
+    "name": "a retry keeps the day's biome",
+    "input": { "call": "dailyMap", "day": "the first day where biomeFor(day) is ash", "decorDensity": 0.6, "force": "validate returns false for the first 4 attempts, then true" },
+    "expect": { "attempts": 5, "biome": "ash", "usedFallback": false },
+    "why": "Ash passes only 240 in 1,000, so it is the biome that retries used to replace."
+  },
+  {
+    "name": "a failed map never ships",
+    "input": { "call": "dailyMap", "day": 6, "decorDensity": 0.6, "force": "validate returns false for every attempt; FALLBACK[6] holds the accepted day 6 map" },
+    "expect": { "attempts": 30, "usedFallback": true, "rules_data": "same as FALLBACK[6]" },
+    "why": "The old loop returned its last failed attempt and logged it like a pass, on about 0.74% of days."
+  },
+  {
+    "name": "the worst case fits the time limit",
+    "input": { "call": "dailyMap", "day": 6, "decorDensity": 1.0, "device": "slowest supported phone", "force": "validate runs in full but its result is replaced by false; FALLBACK[6] is set" },
+    "expect": { "attempts": 30, "max_ms": 250 },
+    "why": "30 attempts at the 7 ms seen on day 10 is 210 ms. This is an estimate until it is timed on the phone."
+  }
+]

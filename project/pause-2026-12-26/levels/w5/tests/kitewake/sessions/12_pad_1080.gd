@@ -1,0 +1,56 @@
+extends Node
+## Everything by gamepad, at 1920x1080: menus, flight 1, talk, flight 2, pause.
+var d: Node
+func ax(a: int, v: float) -> void:
+	d.axis(a, v); await d.wait(0.15); d.axis(a, 0.0); await d.wait(0.15)
+func play() -> void:
+	d.style = "pad"
+	await d.wait(0.5)
+	await d.pad_tap(JOY_BUTTON_DPAD_DOWN); await d.wait(0.3)
+	await d.snap("title_pad")
+	await d.pad_tap(JOY_BUTTON_DPAD_UP); await d.wait(0.2)
+	await d.pad_tap(JOY_BUTTON_A)
+	d.note("started: %s" % await d.until(d.flying, 5))
+	await d.wait(9); await d.snap("p1_line_and_hint")
+	await d.go(Vector3(0, 180, 1700), 40)
+	await d.go(Vector3(0, 90, 1545), 20)
+	await d.go(Vector3(40, 160, 1230), 40); await d.snap("p1_bowl")
+	await d.circle(Vector3(40, 0, 1140), 235, 60, 36); await d.snap("p1_column")
+	await d.go(Vector3(40, 240, 950), 30)
+	await d.pad_tap(JOY_BUTTON_START); await d.wait(0.4); await d.snap("p1_pause")
+	await d.pad_tap(JOY_BUTTON_START); await d.wait(0.2)
+	d.note("after Start twice: %s" % Game.phase)
+	await d.go(Vector3(5, 205, 600), 30)
+	await d.go(Vector3(0, 190, 330), 40); await d.snap("p1_deck")
+	await d.go(Vector3(0, 165, 130), 25, 20, 5, 28)
+	await d.land(Vector3(0, 150, 0)); await d.snap("p1_landed")
+	d.axis(0, 0.0); d.axis(1, 0.0); d.axis(4, 0.0)
+	d.note("harbour: %s" % await d.until(func() -> bool: return Game.phase == &"harbour", 20))
+	await d.wait(2); await d.snap("p1_talk")
+	for i: int in 45:
+		if not d.sees("Skip the talk"): break
+		if d.talk_text.begins_with("maud") : await d.snap("p1_letter")
+		await d.pad_tap(JOY_BUTTON_A); await d.wait(0.1)
+	await d.wait(0.6); await d.snap("p1_harbour")
+	await d.pad_tap(JOY_BUTTON_A); await d.wait(0.5)
+	for i: int in 20:
+		if not d.sees("Skip the talk"): break
+		await d.pad_tap(JOY_BUTTON_A); await d.wait(0.1)
+	d.note("flight 2: %s" % await d.until(d.flying, 5))
+	await d.wait(7); await d.snap("p2_hint")
+	await d.circle(Vector3(60, 0, -230), 174, 90, 36)
+	await d.go(Vector3(-160, 178, -330), 45, 40); await d.snap("p2_washing")
+	await d.circle(Vector3(-160, 0, -330), 237, 120, 34)
+	await d.wait(4); await d.snap("p2_where_now")
+	await d.go(Vector3(-430, 230, -70), 45, 40)
+	await d.circle(Vector3(-430, 0, -70), 287, 120, 34)
+	await d.go(Vector3(-150, 292, 0), 26, 60); await d.wait(0.8); await d.snap("p2_hives")
+	d.note("TEST too fast with honey")
+	var home := func() -> bool: return d.sees("Bring the honey down")
+	await d.go(Vector3(100, 160, 300), 30, 30); await d.snap("p2_fast"); await d.wait(4)
+	await d.snap("p2_after_spill")
+	await d.go(Vector3(-60, 240, 200), 40, 60, 5, 26)
+	await d.go(Vector3(0, 190, 330), 40, 60, 5, 26)
+	await d.go(Vector3(0, 165, 130), 25, 30, 5, 26)
+	await d.land(Vector3(0, 150, 0))
+	d.note("harbour: %s" % await d.until(func() -> bool: return Game.phase == &"harbour", 20))

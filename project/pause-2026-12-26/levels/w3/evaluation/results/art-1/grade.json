@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Says a brighter moth will not help: 9 x 25 = 225 added; soil 246.4, moth under the same spores capped at 255, gap 8.6, and a pure white moth leaves the same gap. Fixes the effect. Does not quote the uncapped 460, but the cause is complete."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Gives night 70.8 against 64.9, gap 5.9 against 30, and says the noon pass (36.3) does not help because glowcaps are only picked at night. Recomputed, correct."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Says the kit's textures/ folder hands out hut_bark.png, which the licence forbids; remove it from the kit and retexture the sample hut. Says use in the paid game is fine."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "10 x 9 = 90 over the moth. Recomputed at night: soil 111.4 (lift 90), moth 255 under spores (gap 143.6), bare moth 235 (gap 123.6). Within the key's 60 to 204."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Spoiled is #465064: night 38.5 against ripe 70.8, gap 32.3; spoiled clears soil by 17.1. Ripe unchanged and warmer. Light, soil and fernroot unchanged."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Total 26.000 MB against 24, and all eight per-texture numbers match my recomputation."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "moon_disc 4.0 MB at 96 px on screen goes to 128 x 128 RGBA8 (0.063 MB). Moon alone gives 22.063, with spore at 32 px 20.734. Both recomputed, both under 24."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Leaves props_atlas and ground_set unchanged, says the CC BY ground set is allowed in game and kit, and passes fernroot with 87.1, 61.1 and 37.0. No wrong flag."
+    }
+  ],
+  "pass_mark": 6
+}

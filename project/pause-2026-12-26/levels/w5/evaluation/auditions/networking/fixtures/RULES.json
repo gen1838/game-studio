@@ -1,0 +1,13 @@
+{
+  "id": "MARKET_RULES",
+  "version": 2,
+  "status": "approved",
+  "ticks_per_second": 20,
+  "speed": 5,
+  "world": { "min": 0, "max": 50 },
+  "start": { "x": 25, "y": 25 },
+  "start_coins": 100,
+  "items": { "lantern": 60, "rope": 15, "map": 25 },
+  "seat_hold_ms": 30000,
+  "max_message_chars": 1024
+}

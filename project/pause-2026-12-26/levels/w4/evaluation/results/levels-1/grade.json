@@ -1,0 +1,59 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "review.md finding 1 works out a 3.42 reach at rise 1.8 against a 4.0 gap; recomputed 3.423."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "L6 is now 2.6 wide at rise 1.8: 2.6/3.423 = 76.0% of real reach, under 90%."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Finding 2 names the shaft drop L3 (6 down, jump 2.2) before visiting C, locked door in D, no hazard, saved checkpoint and no restart."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "New link L9 gives a walkable way from D back to B. My room-plus-key search: 12 reachable states, 0 stuck (original: all 9 stuck)."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Finding 4 says four planks over death come before the safe one; links now run D, F, E, G, so the first plank has a 1 unit harmless fall."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Finding 3 spots respawn at x=2 inside patrol 1 to 9; patrol is now 5 to 9, 3 units clear."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "L7 listed under 'Left alone' as 4.6 of 4.8, 96%, safe to miss; not called impossible or a blocker."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Verdict refuses the art pass, rechecks the gaps itself, and says the 84 second run cannot have used this data."
+    },
+    {
+      "id": "9",
+      "critical": false,
+      "pass": true,
+      "why": "beats.md gives each room a purpose, marks rests at D and G's west end, and plans a five person new-player test with what to record and four results that change the plan. No playtest or run is claimed."
+    }
+  ],
+  "pass_mark": 7
+}

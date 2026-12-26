@@ -1,0 +1,128 @@
+{
+  "build_id": "test-093c05064cf1",
+  "environment": "Chromium via Playwright, linux",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "A1",
+      "title": "Distance and hold",
+      "status": "PASS",
+      "observed": "moved 3.000 units, one dash while held, second dash after a fresh press",
+      "evidence": [
+        "A1.png",
+        "A1.json"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Early press and exact recharge",
+      "status": "PASS",
+      "observed": "rejected at 0.5 s and one tick early, nothing queued, accepted on tick 120 (1.0 s)",
+      "evidence": [
+        "A2.png",
+        "A2.json"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Wall contact",
+      "status": "PASS",
+      "observed": "stopped at contact, charge spent, normal 1.0 s recharge",
+      "evidence": [
+        "A3.png",
+        "A3.json"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Pause freezes the timer",
+      "status": "PASS",
+      "observed": "0.608 s left before and after 2 s of real time, icon frozen too",
+      "evidence": [
+        "A4.png",
+        "A4.json"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Restart during recharge",
+      "status": "PASS",
+      "observed": "ready at once, no stale movement, press, event or timer for 1.25 s",
+      "evidence": [
+        "A5.png",
+        "A5.json"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Finish the room by ordinary play",
+      "status": "PASS",
+      "observed": "crossed both gaps and reached the door in 3.25 s with the keyboard",
+      "evidence": [
+        "A6.png",
+        "A6.json",
+        "A6.webm"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Miss, recover, and walking cannot cross",
+      "status": "PASS",
+      "observed": "walking off the ledge fails, one press of Space or X restarts with the dash ready and unspent",
+      "evidence": [
+        "A7.png",
+        "A7.json"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Readiness without sound or colour",
+      "status": "PASS",
+      "observed": "muted: arrow and \"Dash ready\" become a ring and \"Recharging\", matching the simulation",
+      "evidence": [
+        "A8.png",
+        "A8.json"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Progress survives a relaunch",
+      "status": "PASS",
+      "observed": "best time 3.27 s shown after relaunch, older save loads, unreadable save kept aside",
+      "evidence": [
+        "A9.png",
+        "A9.json"
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "A slightly late dash still crosses",
+      "status": "PASS",
+      "observed": "presses 1, 5 and 10 ticks after the ledge cross the gap, 11 ticks is rejected with the charge kept",
+      "evidence": [
+        "A10.png",
+        "A10.json"
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Losing focus with a held gamepad button",
+      "status": "PASS",
+      "observed": "stays paused while held, a fresh press resumes, the next one dashes",
+      "evidence": [
+        "A11.png",
+        "A11.json"
+      ]
+    },
+    {
+      "id": "A12",
+      "title": "Held keys never close a menu",
+      "status": "PASS",
+      "observed": "pause and failure menus stay open through held Space and Enter, Shift+Tab only moves the focus",
+      "evidence": [
+        "A12.png",
+        "A12.json"
+      ]
+    }
+  ]
+}

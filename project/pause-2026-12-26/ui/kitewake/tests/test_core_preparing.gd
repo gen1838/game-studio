@@ -1,0 +1,58 @@
+extends RefCounted
+## Nothing may be drawn in flight in a way that was not drawn before it (core/preparing.gd): the graphics driver
+## would compile it then, and the flight would stop for up to two seconds.
+
+const Pilots := preload("res://tests/flights_pilots.gd")
+const Play := preload("res://tests/test_flights_play.gd")
+
+
+## Looks at the ways themselves and measures no time, so it needs no graphics card.
+func test_no_new_way_of_drawing_in_flight(t: Check) -> void:
+	WorldSky.always_visible = true
+	var hands: Dictionary[String, Callable] = {
+		"the_letter": Pilots.good(Play.LETTER_WARM),
+		"pascos_stairs": Pilots.good(Play.STAIRS_GOOD),
+		"first_whistle": Pilots.fighter("beginner", true, 1),
+	}
+	for flight in hands:
+		var known: Dictionary[String, bool] = {}
+		var late: Dictionary[String, String] = {}
+		var state := {"tick": 0}
+		await Pilots.fly(t, flight, hands[flight], 240.0, 1000, func() -> void:
+			state["tick"] += 1
+			if state["tick"] % 30 != 1 or Game.world.sky == null:
+				return
+			for node: GeometryInstance3D in Game.world.find_children("*", "GeometryInstance3D", true, false):
+				for way in Preparing.ways(node):
+					if state["tick"] == 1:
+						known[way] = true
+					elif not known.has(way) and not late.has(way):
+						late[way] = "%s after %.0f s" % [Game.world.get_path_to(node), state["tick"] / 60.0])
+		t.ok(known.size() > 5, "%s: only %d ways were found at its start" % [flight, known.size()])
+		for way in late:
+			t.ok(false, "%s: \"%s\" is first there in flight: %s" % [flight, way, late[way]])
+	WorldSky.always_visible = false
+
+
+## The clock stands still behind the cover, all that was held back is shown again, and nothing is left behind.
+func test_drawn_preparing(t: Check) -> void:
+	Preparing.on = true
+	Game.start_flight("first_flight", 1)
+	t.ok(Game.preparing and t.tree.paused, "the first flight of a program is prepared")
+	var first := Preparing.missing(Game.world).size()
+	var nodes := Game.world.find_children("*", "", true, false).size()
+	t.ok(first > 3, "only %d things to prepare" % first)
+	var pictures := 0
+	while Game.preparing and pictures < 200:
+		await RenderingServer.frame_post_draw
+		pictures += 1
+		t.equal(Game.tick, 0, "the clock while preparing") if Game.preparing else null
+	t.ok(not Game.preparing and not t.tree.paused, "it ends by itself")
+	t.equal(Preparing.missing(Game.world).size(), 0, "what is still to prepare")
+	t.equal(Game.world.find_children("*", "", true, false).size(), nodes, "nodes in the world afterwards")
+	await t.ticks(5)
+	t.ok(Game.tick > 0, "the flight goes on")
+	Game.restart()
+	t.ok(not Game.preparing, "a restart has nothing to prepare")
+	Game.to_harbour()
+	Preparing.on = false

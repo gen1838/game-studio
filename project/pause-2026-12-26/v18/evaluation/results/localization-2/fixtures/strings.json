@@ -1,0 +1,100 @@
+{
+  "heading.brew": {
+    "en": "Brewing",
+    "de": "Brauen",
+    "pl": "Warzenie",
+    "tr": "Pişirme",
+    "ja": "調合"
+  },
+  "heading.orders": {
+    "en": "Orders",
+    "de": "Bestellungen",
+    "pl": "Zamówienia",
+    "tr": "Siparişler",
+    "ja": "注文"
+  },
+  "heading.bulk": {
+    "en": "Bulk order",
+    "de": "Großbestellung",
+    "pl": "Duże zamówienie",
+    "tr": "Toplu sipariş",
+    "ja": "大口注文"
+  },
+  "heading.stock": {
+    "en": "Stock",
+    "de": "Vorräte",
+    "pl": "Składniki",
+    "tr": "Malzemeler",
+    "ja": "在庫"
+  },
+  "heading.ledger": {
+    "en": "Ledger",
+    "de": "Kassenbuch",
+    "pl": "Księga",
+    "tr": "Kasa defteri",
+    "ja": "帳簿"
+  },
+  "brew.add": {
+    "en": "Add {item}",
+    "de": "{item} hinzufügen",
+    "pl": "Dodaj {item}",
+    "tr": "{item} ekle",
+    "ja": "{item}を加える"
+  },
+  "order.line": {
+    "en": "{item}: {count}",
+    "de": "{item}: {count}",
+    "pl": "{item}: {count}",
+    "tr": "{item}: {count}",
+    "ja": "{item}: {count}"
+  },
+  "order.sent": {
+    "en": "Delivered {count} × {item} to {shop}",
+    "de": "{count} × {item} an {shop} geliefert",
+    "pl": "Dostarczono {count} × {item} do: {shop}",
+    "tr": "{shop} için {count} × {item} teslim edildi",
+    "ja": "{shop}に{item}を{count}個届けました"
+  },
+  "item.mint": {
+    "en": "Mint",
+    "de": "Minze",
+    "pl": "Mięta",
+    "tr": "Nane",
+    "ja": "ミント"
+  },
+  "item.sage": {
+    "en": "Sage",
+    "de": "Salbei",
+    "pl": "Szałwia",
+    "tr": "Adaçayı",
+    "ja": "セージ"
+  },
+  "item.nettle": {
+    "en": "Nettle",
+    "de": "Brennnessel",
+    "pl": "Pokrzywa",
+    "tr": "Isırgan",
+    "ja": "イラクサ"
+  },
+  "item.chamomile": {
+    "en": "Chamomile",
+    "de": "Kamille",
+    "pl": "Rumianek",
+    "tr": "Papatya",
+    "ja": "カモミール"
+  },
+  "bottles": {
+    "en": {"one": "{count} bottle", "other": "{count} bottles"},
+    "de": {"one": "{count} Flasche", "other": "{count} Flaschen"},
+    "pl": {"one": "{count} butelka", "few": "{count} butelki", "many": "{count} butelek"},
+    "tr": {"one": "{count} şişe", "other": "{count} şişe"},
+    "ja": {"other": "{count}本"}
+  },
+  "days_left": {
+    "en": {"one": "{count} day left", "other": "{count} days left"},
+    "de": {"one": "Noch {count} Tag", "other": "Noch {count} Tage"},
+    "pl": {"one": "Został {count} dzień", "few": "Zostały {count} dni", "many": "Zostało {count} dni"},
+    "tr": {"one": "{count} gün kaldı", "other": "{count} gün kaldı"},
+    "ja": {"other": "残り{count}日"}
+  }
+}

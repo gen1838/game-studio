@@ -1,0 +1,116 @@
+   0.02 BUILD kite-a885a62bd590 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Choose a flight   <@Button@21>
+   0.05 TEXT+ Settings   <@Button@22>
+   0.05 TEXT+ Leave the game   <@Button@23>
+   0.05 TEXT+ Choose   <@Label@25>
+   0.75 TEXT+ Help   <@Button@87>
+   0.75 TEXT+ Flying   <@Button@88>
+   0.75 TEXT+ Seeing   <@Button@89>
+   0.75 TEXT+ Hearing   <@Button@90>
+   0.75 TEXT+ Picture   <@Button@91>
+   0.75 TEXT+ Buttons   <@Button@92>
+   0.75 TEXT+ Back   <@Label@107>
+   0.75 TEXT+ Change   <@Label@104>
+   0.75 TEXT- Fly on
+   0.75 TEXT- Practise flying
+   0.75 TEXT- Choose a flight
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   1.50 TEXT+ Longer to dodge, half the damage and kinder aim, all at once. Off brings back what you had.   <@Label@102>
+   1.88 PICTURE set_help  wall 2 s
+   1.95 TEXT- Longer to dodge, half the damage and kinder aim, all at once. Off brings back what you had.
+   2.10 TEXT+ On: pull back for nose up, as in an aeroplane.   <@Label@102>
+   2.48 PICTURE set_flying  wall 3 s
+   2.55 TEXT- On: pull back for nose up, as in an aeroplane.
+   2.70 TEXT+ For everything you read.   <@Label@102>
+   3.08 PICTURE set_seeing  wall 3 s
+   3.15 TEXT- For everything you read.
+   3.68 PICTURE set_hearing  wall 4 s
+   4.28 PICTURE set_picture  wall 4 s
+   4.35 TEXT+ Keyboard and mouse   <@Label@135>
+   4.35 TEXT+ As it was   <@Button@166>
+   4.50 TEXT+ Choose it, then press the new button. A button already in use changes places.   <@Label@102>
+   4.88 PICTURE set_buttons  wall 4 s
+   4.95 TEXT- Keyboard and mouse
+   4.95 TEXT- As it was
+   4.95 TEXT- Choose it, then press the new button. A button already in use changes places.
+   5.10 TEXT+ For everything you read.   <@Label@102>
+   5.40 TEXT- For everything you read.
+   5.72 EVENT game_saved 
+   5.75 TEXT+ Fly on   <@Button@19>
+   5.75 TEXT+ Practise flying   <@Button@20>
+   5.75 TEXT+ Choose a flight   <@Button@21>
+   5.75 TEXT+ Leave the game   <@Button@23>
+   5.75 TEXT+ Choose   <@Label@25>
+   5.75 TEXT- Help
+   5.75 TEXT- Flying
+   5.75 TEXT- Seeing
+   5.75 TEXT- Hearing
+   5.75 TEXT- Picture
+   5.75 TEXT- Buttons
+   5.75 TEXT- Back
+   5.75 TEXT- Change
+   6.43 reduce motion true
+   6.45 PICTURE large_title  wall 5 s
+   6.60 TEXT+ Help   <@Button@179>
+   6.60 TEXT+ Flying   <@Button@180>
+   6.60 TEXT+ Seeing   <@Button@181>
+   6.60 TEXT+ Hearing   <@Button@182>
+   6.60 TEXT+ Picture   <@Button@183>
+   6.60 TEXT+ Buttons   <@Button@184>
+   6.60 TEXT+ Back   <@Label@199>
+   6.60 TEXT+ Change   <@Label@196>
+   6.60 TEXT- Fly on
+   6.60 TEXT- Practise flying
+   6.60 TEXT- Choose a flight
+   6.60 TEXT- Leave the game
+   6.60 TEXT- Choose
+   7.18 NOT FOUND TO CLICK: Fly on
+  10.20 PICTURE large_talk  wall 5 s
+  10.20 NOT FOUND TO CLICK: Skip the talk
+  18.22 PICTURE large_line  wall 6 s
+  78.63 PICTURE large_whistle  wall 9 s
+  86.65 PICTURE large_hint  wall 9 s
+  86.67 EVENT game_saved 
+  86.70 TEXT+ Fly on   <@Button@19>
+  86.70 TEXT+ Practise flying   <@Button@20>
+  86.70 TEXT+ Choose a flight   <@Button@21>
+  86.70 TEXT+ Leave the game   <@Button@23>
+  86.70 TEXT+ Choose   <@Label@25>
+  86.70 TEXT- Help
+  86.70 TEXT- Flying
+  86.70 TEXT- Seeing
+  86.70 TEXT- Hearing
+  86.70 TEXT- Picture
+  86.70 TEXT- Buttons
+  86.70 TEXT- Back
+  86.70 TEXT- Change
+  87.20 PICTURE large_pause  wall 9 s
+  87.20 NOT FOUND TO CLICK: Stop and go to the harbour
+  87.72 PICTURE large_harbour  wall 10 s
+  87.72 NOT FOUND TO CLICK: The lane book
+  88.23 PICTURE large_book  wall 10 s
+  88.23 SAVE FILE {
+	"flags": {
+		"the_letter_first_down": "player"
+	},
+	"flights": {
+		"pascos_stairs": {
+			"best_seconds": 98.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 92.1166666666667,
+			"won": true
+		}
+	},
+	"settings": {
+		"mirror": "signs",
+		"reduce_motion": true,
+		"text_size": 1.5
+	},
+	"version": 1
+}
+  88.23 END errors=0

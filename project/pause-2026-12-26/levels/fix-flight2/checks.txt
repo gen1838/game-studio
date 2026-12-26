@@ -1,0 +1,6 @@
+kite-f3a5804cf2a7, the last commit with your flights, tests, ready after 0.9 s
+FAIL test_flights_pieces.gd:test_climb
+     high enough, with or without warm air: wanted done, found 
+slowest: test_flights_race.gd:test_only_up 89.3 s, test_flights_race.gd:test_slow_newcomers 70.9 s, test_flights_race.gd:test_good_players 62.6 s, test_flights_first_steps.gd:test_only_holding_up 54.0 s, test_flights_race.gd:test_good_players_who_stay_high 50.2 s
+1 FAILED, 70 passed in 541 s
+06:33:06

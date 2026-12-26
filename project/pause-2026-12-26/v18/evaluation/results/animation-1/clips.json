@@ -1,0 +1,48 @@
+{
+  "format": {
+    "frames": "Pose length in frames of the clip's own fps. ms: pose length in milliseconds. Use one or the other.",
+    "at_frame": "Marker position, counted from 0 in the clip's own fps. at_ms: the same in milliseconds.",
+    "blend_in_ms": "Cross-fade from the previous clip. During it the old pose is still the stronger one until half way.",
+    "order": "front paints over the actor. behind paints under it."
+  },
+  "hero_swing": {
+    "fps": 24,
+    "blend_in_ms": 0,
+    "poses": [
+      { "pose": "coil", "ms": 200, "note": "Body twists back, lantern behind the head. Shown at once on the press" },
+      { "pose": "contact", "ms": 100, "note": "Arm fully extended, lantern at the target. Held for the whole hit window" },
+      { "pose": "follow_through", "ms": 150, "note": "Lantern swings past, body stretched forward" },
+      { "pose": "settle", "ms": 100, "note": "Returns to idle. Must be finished when control returns at 550 ms" },
+      { "pose": "ready", "ms": 150, "note": "Holds the last drawing of settle. No new art. A cancel cuts it short" }
+    ],
+    "markers": [
+      { "name": "trail_on", "at_ms": 200 },
+      { "name": "trail_off", "at_ms": 300 }
+    ],
+    "effects": [
+      { "id": "light_trail", "between": ["trail_on", "trail_off"], "outer_radius_units": 1.8, "order": "front" }
+    ]
+  },
+  "boar_charge": {
+    "fps": 24,
+    "blend_in_ms": 0,
+    "poses": [
+      { "pose": "head_down_paw", "ms": 400, "note": "The tell. Head drops, one hoof scrapes" },
+      { "pose": "gallop_loop", "ms": 500 },
+      { "pose": "skid", "ms": 600 }
+    ],
+    "markers": [],
+    "effects": [
+      { "id": "dust_cloud", "start_ms": 0, "end_ms": 160, "alpha": 0.95, "covers": "ground at the scraping hoof only", "order": "behind" }
+    ]
+  },
+  "hero_walk": {
+    "fps": 24,
+    "loop": true,
+    "ground_covered_per_loop_units": 1.5,
+    "poses": [ { "pose": "walk_cycle", "frames": 12 } ],
+    "playback_rate": 1.5,
+    "markers": [ { "name": "footstep_left", "at_frame": 0 }, { "name": "footstep_right", "at_frame": 6 } ],
+    "effects": []
+  }
+}

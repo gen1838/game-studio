@@ -1,0 +1,12 @@
+{
+  "screen": [1920, 1080],
+  "camera_travel_px": 6400,
+  "layers_back_to_front": [
+    {"id": "sky", "factor": 0, "image_width_px": 1920, "repeats": false, "value": 0.8},
+    {"id": "far_hills", "factor": 0.1, "image_width_px": 2560, "repeats": false, "value": 0.7},
+    {"id": "islands", "factor": 0.25, "image_width_px": 3600, "repeats": false, "value": 0.58},
+    {"id": "near_shore", "factor": 0.5, "image_width_px": 4096, "repeats": false, "value": 0.44},
+    {"id": "play", "factor": 1.0, "contains": ["ferry", "ice floes"], "ferry_y_px": [700, 900], "ice_floes_y_px": [800, 900]},
+    {"id": "fore_rocks", "factor": 1.3, "image_width_px": 2400, "repeats": true, "value": 0.15, "opaque_y_px": [770, 1080], "gaps": "none"}
+  ]
+}

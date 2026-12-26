@@ -1,0 +1,48 @@
+{
+  "level": { "name": "the-drowned-square", "width": 3840, "view_height": 540 },
+  "collision": [
+    { "id": "street_west", "x": 0, "y": 460, "w": 1440, "h": 80, "type": "solid" },
+    { "id": "street_east", "x": 1680, "y": 460, "w": 2160, "h": 80, "type": "solid" },
+    { "id": "thorns", "x": 2304, "y": 424, "w": 96, "h": 36, "type": "hurts" },
+    { "id": "lamp_door", "x": 3696, "y": 316, "w": 96, "h": 144, "type": "goal" }
+  ],
+  "layers": [
+    { "id": "sky", "order": 1, "factor": 0.05, "image_width": 1440, "covers_y": [0, 540], "colours": ["#c3d3cc", "#e2dfc6"], "asset": "sky_wash" },
+    { "id": "hills", "order": 2, "factor": 0.15, "image_width": 1600, "covers_y": [90, 540], "colours": ["#8fa79a"], "asset": "hill_mist" },
+    { "id": "town", "order": 3, "factor": 0.35, "image_width": 2200, "covers_y": [120, 540], "colours": ["#55694f", "#5d7356"], "asset": "town_row" },
+    { "id": "near_trees", "order": 4, "factor": 0.25, "image_width": 2600, "covers_y": [390, 540], "colours": ["#4d6149"], "asset": "tree_line" },
+    { "id": "play", "order": 5, "factor": 1.0, "image_width": 3840, "covers_y": [460, 540], "colours": ["#2e3b2c"], "asset": "street_kit" },
+    { "id": "hanging_vines", "order": 6, "factor": 1.2, "image_width": 4500, "covers_y": [0, 70], "colours": ["#1f2a1e"], "asset": "vines" }
+  ],
+  "kit": [
+    { "id": "wall_plain", "footprint": [96, 144], "pivot": "bottom-left" },
+    { "id": "wall_window", "footprint": [96, 144], "pivot": "bottom-left" },
+    { "id": "arch", "footprint": [136, 192], "pivot": "bottom-left" },
+    { "id": "wall_corner", "footprint": [48, 144], "pivot": "bottom-left" }
+  ],
+  "chapel_front": [
+    { "piece": "wall_corner", "x": 672, "y": 460 },
+    { "piece": "wall_plain", "x": 720, "y": 460 },
+    { "piece": "wall_window", "x": 816, "y": 460 },
+    { "piece": "arch", "x": 912, "y": 460 },
+    { "piece": "wall_window", "x": 1056, "y": 460 },
+    { "piece": "wall_corner", "x": 1152, "y": 460 }
+  ],
+  "elements": [
+    { "id": "house_west", "x": 144, "y": 268, "w": 288, "h": 192, "fill": "#6f8066", "edge": null, "note": "stone house, silt stain from the street up to y 350, door hanging open" },
+    { "id": "chapel_stain", "x": 672, "y": 296, "w": 528, "h": 164, "fill": "#66765d", "edge": null, "note": "silt stain on the chapel front, from the street up to y 296" },
+    { "id": "market_board", "x": 1248, "y": 364, "w": 72, "h": 96, "fill": "#6b5a45", "edge": null, "note": "notice board with a white paper poster for the spring market, clean and flat, print still sharp" },
+    { "id": "broken_balcony", "x": 1488, "y": 436, "w": 144, "h": 16, "fill": "#2e3b2c", "edge": "#d3dc86", "note": "fallen balcony wedged between the two streets, scenery" },
+    { "id": "thorns", "x": 2304, "y": 424, "w": 96, "h": 36, "fill": "#a83a45", "edge": null, "note": "red thorn bush, hurts the player" },
+    { "id": "house_east", "x": 2784, "y": 268, "w": 336, "h": 192, "fill": "#6f8066", "edge": null, "note": "stone house, silt stain from the street up to y 350, boat rope still tied to the window bar" },
+    { "id": "lamp_door", "x": 3696, "y": 316, "w": 96, "h": 144, "fill": "#ffd27a", "edge": "#fff2cf", "note": "goal, lamp lit when the player arrives" }
+  ],
+  "assets": [
+    { "id": "sky_wash", "source": "drawn in code by the studio", "permission": "studio work" },
+    { "id": "hill_mist", "source": "image search result, painter not named", "permission": "to be confirmed" },
+    { "id": "town_row", "source": "drawn in code by the studio", "permission": "studio work" },
+    { "id": "tree_line", "source": "drawn in code by the studio", "permission": "studio work" },
+    { "id": "street_kit", "source": "drawn in code by the studio", "permission": "studio work" },
+    { "id": "vines", "source": "drawn in code by the studio", "permission": "studio work" }
+  ]
+}

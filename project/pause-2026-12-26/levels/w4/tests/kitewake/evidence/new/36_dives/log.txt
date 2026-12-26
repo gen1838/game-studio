@@ -1,0 +1,274 @@
+   0.02 BUILD kite-98614effccd8 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Choose a flight   <@Button@21>
+   0.05 TEXT+ Settings   <@Button@22>
+   0.05 TEXT+ Leave the game   <@Button@23>
+   0.05 TEXT+ Choose   <@Label@25>
+   0.75 TEXT+ The Letter  (flown)   <@Button@90>
+   0.75 TEXT+ Pasco's Stairs  (flown)   <@Button@91>
+   0.75 TEXT+ First Whistle  (flown)   <@Button@92>
+   0.75 TEXT+ Five in a Day     <@Button@93>
+   0.75 TEXT+ Back   <@Button@94>
+   0.75 TEXT- Fly on
+   0.75 TEXT- Practise flying
+   0.75 TEXT- Settings
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   1.38 EVENT kite_added player
+   1.38 EVENT kite_added barnaby
+   1.38 EVENT phase_changed title flying
+   1.38 EVENT flight_started the_letter 1
+   1.38 EVENT goal_changed a1_f1_goal
+   1.40 WARN Kite tam: part pilot is missing (res://look/kite_model.gd:111 setup)
+   1.40 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   1.45 TEXT- Choose a flight
+   1.45 TEXT- The Letter  (flown)
+   1.45 TEXT- Pasco's Stairs  (flown)
+   1.45 TEXT- First Whistle  (flown)
+   1.45 TEXT- Five in a Day  
+   1.45 TEXT- Back
+   1.48 EVENT kite_added player
+   1.48 EVENT kite_added barnaby
+   1.48 EVENT flight_started the_letter 1
+   1.50 TEXT- Race Barnaby to Doorstep
+   1.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+   1.50 EVENT goal_changed a1_f1_goal
+   1.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   2.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+   2.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+   3.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+   3.50 STATE flying pos=(0,280,2492) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+   3.77 DIVE 0 after 0.7 s: real pitch 0, speed 34, height 280, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 365.0) of (1280.0, 720.0)
+   4.00 STATE flying pos=(0,280,2475) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+   4.43 DIVE 0 after 1.3 s: real pitch 0, speed 34, height 280, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 365.0) of (1280.0, 720.0)
+   4.50 STATE flying pos=(0,280,2458) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+   4.50 EVENT line_spoken barnaby a1_f1_010
+   4.60 AIR barnaby: First to Doorstep wins!
+   4.63 PICTURE dive0_1  wall 16 s
+   5.00 STATE flying pos=(0,280,2441) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2396) v=34 hull=100.00 []
+   5.12 DIVE 0 after 2.0 s: real pitch 0, speed 34, height 280, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 365.0) of (1280.0, 720.0)
+   5.50 STATE flying pos=(0,280,2424) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2379) v=34 hull=100.00 []
+   5.78 DIVE 0 after 2.6 s: real pitch 0, speed 34, height 280, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 365.0) of (1280.0, 720.0)
+   6.00 STATE flying pos=(0,280,2407) v=34.0 hull=100.00 flags=[] | barnaby (21,284,2362) v=34 hull=100.00 []
+   6.15 PICTURE dive0_2  wall 22 s
+   6.47 DIVE 0 after 3.3 s: real pitch 0, speed 34, height 280, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 365.0) of (1280.0, 720.0)
+   6.50 STATE flying pos=(0,280,2390) v=34.0 hull=100.00 flags=[] | barnaby (21,283,2345) v=34 hull=100.00 []
+   7.00 STATE flying pos=(0,280,2373) v=34.0 hull=100.00 flags=[] | barnaby (21,283,2328) v=34 hull=100.00 []
+   7.13 DIVE 0 after 4.0 s: real pitch 0, speed 34, height 280, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 365.0) of (1280.0, 720.0)
+   7.20 AIR (gone)
+   7.40 EVENT line_spoken tam a1_f1_020
+   7.48 EVENT kite_added player
+   7.48 EVENT kite_added barnaby
+   7.48 EVENT flight_started the_letter 1
+   7.50 TEXT- Race Barnaby to Doorstep
+   7.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+   7.50 EVENT goal_changed a1_f1_goal
+   7.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   8.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+   8.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+   9.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+   9.50 STATE flying pos=(0,279,2492) v=34.1 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+   9.77 DIVE -10 after 0.7 s: real pitch -10, speed 35, height 278, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 418.0) of (1280.0, 720.0)
+  10.00 STATE flying pos=(0,276,2475) v=34.9 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+  10.43 DIVE -10 after 1.3 s: real pitch -10, speed 36, height 274, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 408.0) of (1280.0, 720.0)
+  10.50 STATE flying pos=(0,273,2458) v=35.7 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+  10.50 EVENT line_spoken barnaby a1_f1_010
+  10.60 AIR barnaby: First to Doorstep wins!
+  10.63 PICTURE dive10_1  wall 27 s
+  11.00 STATE flying pos=(0,270,2440) v=36.4 hull=100.00 flags=[] | barnaby (22,284,2396) v=34 hull=100.00 []
+  11.12 DIVE -10 after 2.0 s: real pitch -10, speed 37, height 269, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 408.0) of (1280.0, 720.0)
+  11.50 STATE flying pos=(0,267,2422) v=37.1 hull=100.00 flags=[] | barnaby (22,284,2379) v=34 hull=100.00 []
+  11.78 DIVE -10 after 2.6 s: real pitch -10, speed 37, height 265, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 407.0) of (1280.0, 720.0)
+  12.00 STATE flying pos=(0,264,2403) v=37.7 hull=100.00 flags=[] | barnaby (21,284,2362) v=34 hull=100.00 []
+  12.15 PICTURE dive10_2  wall 32 s
+  12.47 DIVE -10 after 3.3 s: real pitch -10, speed 38, height 261, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 406.0) of (1280.0, 720.0)
+  12.50 STATE flying pos=(0,260,2385) v=38.3 hull=100.00 flags=[] | barnaby (21,283,2345) v=34 hull=100.00 []
+  13.00 STATE flying pos=(0,257,2366) v=38.8 hull=100.00 flags=[] | barnaby (21,283,2328) v=34 hull=100.00 []
+  13.13 DIVE -10 after 4.0 s: real pitch -10, speed 39, height 256, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 407.0) of (1280.0, 720.0)
+  13.20 AIR (gone)
+  13.40 EVENT line_spoken tam a1_f1_020
+  13.48 EVENT kite_added player
+  13.48 EVENT kite_added barnaby
+  13.48 EVENT flight_started the_letter 1
+  13.50 TEXT- Race Barnaby to Doorstep
+  13.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+  13.50 EVENT goal_changed a1_f1_goal
+  13.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+  14.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+  14.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+  15.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+  15.50 STATE flying pos=(0,279,2492) v=33.9 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+  15.77 DIVE -20 after 0.7 s: real pitch -20, speed 35, height 276, Tam 65% inside, wing 0% inside, spot 300 m ahead at (640.0, 476.0) of (1280.0, 720.0)
+  16.00 STATE flying pos=(0,273,2476) v=35.4 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+  16.43 DIVE -20 after 1.3 s: real pitch -20, speed 37, height 267, Tam 62% inside, wing 0% inside, spot 300 m ahead at (640.0, 451.0) of (1280.0, 720.0)
+  16.50 STATE flying pos=(0,267,2459) v=37.0 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+  16.50 EVENT line_spoken barnaby a1_f1_010
+  16.60 AIR barnaby: First to Doorstep wins!
+  16.63 PICTURE dive20_1  wall 38 s
+  17.00 STATE flying pos=(0,260,2441) v=38.4 hull=100.00 flags=[] | barnaby (22,284,2396) v=34 hull=100.00 []
+  17.12 DIVE -20 after 2.0 s: real pitch -20, speed 39, height 259, Tam 64% inside, wing 0% inside, spot 300 m ahead at (640.0, 450.0) of (1280.0, 720.0)
+  17.50 STATE flying pos=(0,253,2423) v=39.7 hull=100.00 flags=[] | barnaby (22,284,2379) v=34 hull=100.00 []
+  17.78 DIVE -20 after 2.6 s: real pitch -20, speed 40, height 250, Tam 65% inside, wing 0% inside, spot 300 m ahead at (640.0, 449.0) of (1280.0, 720.0)
+  18.00 STATE flying pos=(0,246,2404) v=41.0 hull=100.00 flags=[] | barnaby (21,284,2362) v=34 hull=100.00 []
+  18.15 PICTURE dive20_2  wall 43 s
+  18.47 DIVE -20 after 3.3 s: real pitch -20, speed 42, height 240, Tam 66% inside, wing 0% inside, spot 300 m ahead at (640.0, 449.0) of (1280.0, 720.0)
+  18.50 STATE flying pos=(0,239,2384) v=42.1 hull=100.00 flags=[] | barnaby (21,283,2345) v=34 hull=100.00 []
+  19.00 STATE flying pos=(0,232,2364) v=43.2 hull=100.00 flags=[] | barnaby (21,283,2328) v=34 hull=100.00 []
+  19.13 DIVE -20 after 4.0 s: real pitch -20, speed 43, height 230, Tam 67% inside, wing 0% inside, spot 300 m ahead at (640.0, 448.0) of (1280.0, 720.0)
+  19.20 AIR (gone)
+  19.40 EVENT line_spoken tam a1_f1_020
+  19.48 EVENT kite_added player
+  19.48 EVENT kite_added barnaby
+  19.48 EVENT flight_started the_letter 1
+  19.50 TEXT- Race Barnaby to Doorstep
+  19.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+  19.50 EVENT goal_changed a1_f1_goal
+  19.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+  20.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+  20.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+  21.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+  21.50 STATE flying pos=(0,278,2492) v=33.7 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+  21.77 DIVE -30 after 0.7 s: real pitch -29, speed 34, height 275, Tam 62% inside, wing 0% inside, spot 300 m ahead at (640.0, 532.0) of (1280.0, 720.0)
+  22.00 STATE flying pos=(0,270,2477) v=35.5 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+  22.43 DIVE -30 after 1.3 s: real pitch -30, speed 38, height 262, Tam 69% inside, wing 44% inside, spot 300 m ahead at (640.0, 492.0) of (1280.0, 720.0)
+  22.50 STATE flying pos=(0,261,2461) v=37.8 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+  22.50 EVENT line_spoken barnaby a1_f1_010
+  22.60 AIR barnaby: First to Doorstep wins!
+  22.63 PICTURE dive30_1  wall 50 s
+  23.00 STATE flying pos=(0,251,2444) v=39.9 hull=100.00 flags=[] | barnaby (22,284,2396) v=34 hull=100.00 []
+  23.12 DIVE -30 after 2.0 s: real pitch -30, speed 40, height 249, Tam 71% inside, wing 0% inside, spot 300 m ahead at (640.0, 489.0) of (1280.0, 720.0)
+  23.50 STATE flying pos=(0,241,2427) v=41.9 hull=100.00 flags=[] | barnaby (22,284,2379) v=34 hull=100.00 []
+  23.78 DIVE -30 after 2.6 s: real pitch -30, speed 43, height 235, Tam 73% inside, wing 0% inside, spot 300 m ahead at (640.0, 488.0) of (1280.0, 720.0)
+  24.00 STATE flying pos=(0,231,2408) v=43.7 hull=100.00 flags=[] | barnaby (21,284,2362) v=34 hull=100.00 []
+  24.15 PICTURE dive30_2  wall 57 s
+  24.47 DIVE -30 after 3.3 s: real pitch -30, speed 45, height 220, Tam 74% inside, wing 0% inside, spot 300 m ahead at (640.0, 487.0) of (1280.0, 720.0)
+  24.50 STATE flying pos=(0,219,2389) v=45.4 hull=100.00 flags=[] | barnaby (21,283,2345) v=34 hull=100.00 []
+  25.00 STATE flying pos=(0,208,2369) v=46.9 hull=100.00 flags=[] | barnaby (21,283,2328) v=34 hull=100.00 []
+  25.13 DIVE -30 after 4.0 s: real pitch -30, speed 47, height 205, Tam 76% inside, wing 0% inside, spot 300 m ahead at (640.0, 485.0) of (1280.0, 720.0)
+  25.20 AIR (gone)
+  25.40 EVENT line_spoken tam a1_f1_020
+  25.48 EVENT kite_added player
+  25.48 EVENT kite_added barnaby
+  25.48 EVENT flight_started the_letter 1
+  25.50 TEXT- Race Barnaby to Doorstep
+  25.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+  25.50 EVENT goal_changed a1_f1_goal
+  25.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+  26.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+  26.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+  27.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+  27.50 STATE flying pos=(0,278,2492) v=33.7 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+  27.77 DIVE -45 after 0.7 s: real pitch -36, speed 34, height 274, Tam 65% inside, wing 0% inside, spot 300 m ahead at (640.0, 594.0) of (1280.0, 720.0)
+  28.00 STATE flying pos=(0,269,2478) v=35.2 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+  28.43 DIVE -45 after 1.3 s: real pitch -45, speed 38, height 257, Tam 82% inside, wing 0% inside, spot 300 m ahead at (640.0, 540.0) of (1280.0, 720.0)
+  28.50 STATE flying pos=(0,256,2465) v=38.5 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+  28.50 EVENT line_spoken barnaby a1_f1_010
+  28.60 AIR barnaby: First to Doorstep wins!
+  28.63 PICTURE dive45_1  wall 67 s
+  29.00 STATE flying pos=(0,241,2451) v=41.6 hull=100.00 flags=[] | barnaby (22,284,2396) v=34 hull=100.00 []
+  29.12 DIVE -45 after 2.0 s: real pitch -45, speed 42, height 238, Tam 85% inside, wing 16% inside, spot 300 m ahead at (640.0, 527.0) of (1280.0, 720.0)
+  29.50 STATE flying pos=(0,226,2436) v=44.4 hull=100.00 flags=[] | barnaby (22,284,2379) v=33 hull=100.00 []
+  29.78 DIVE -45 after 2.6 s: real pitch -45, speed 46, height 217, Tam 87% inside, wing 0% inside, spot 300 m ahead at (640.0, 524.0) of (1280.0, 720.0)
+  30.00 STATE flying pos=(0,210,2420) v=47.0 hull=100.00 flags=[] | barnaby (21,284,2363) v=33 hull=100.00 []
+  30.15 PICTURE dive45_2  wall 78 s
+  30.47 DIVE -45 after 3.3 s: real pitch -45, speed 49, height 194, Tam 90% inside, wing 0% inside, spot 300 m ahead at (640.0, 522.0) of (1280.0, 720.0)
+  30.50 STATE flying pos=(0,193,2403) v=49.3 hull=100.00 flags=[] | barnaby (21,283,2346) v=33 hull=100.00 []
+  31.00 STATE flying pos=(0,175,2385) v=51.5 hull=100.00 flags=[] | barnaby (21,283,2330) v=33 hull=100.00 []
+  31.13 DIVE -45 after 4.0 s: real pitch -45, speed 52, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 520.0) of (1280.0, 720.0)
+  31.20 AIR (gone)
+  31.40 EVENT line_spoken tam a1_f1_020
+  31.48 EVENT kite_added player
+  31.48 EVENT kite_added barnaby
+  31.48 EVENT flight_started the_letter 1
+  31.50 TEXT- Race Barnaby to Doorstep
+  31.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+  31.50 EVENT goal_changed a1_f1_goal
+  31.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+  32.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+  32.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+  33.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+  33.50 STATE flying pos=(0,278,2492) v=33.7 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+  33.77 DIVE -60 after 0.7 s: real pitch -37, speed 34, height 274, Tam 65% inside, wing 0% inside, spot 300 m ahead at (640.0, 604.0) of (1280.0, 720.0)
+  34.00 STATE flying pos=(0,268,2479) v=34.7 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+  34.43 DIVE -60 after 1.3 s: real pitch -60, speed 38, height 255, Tam 96% inside, wing 0% inside, spot 300 m ahead at (640.0, 552.0) of (1280.0, 720.0)
+  34.50 STATE flying pos=(0,253,2469) v=38.5 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+  34.50 EVENT line_spoken barnaby a1_f1_010
+  34.60 AIR barnaby: First to Doorstep wins!
+  34.63 PICTURE dive60_1  wall 84 s
+  35.00 STATE flying pos=(0,235,2459) v=42.3 hull=100.00 flags=[] | barnaby (22,284,2396) v=33 hull=100.00 []
+  35.12 DIVE -60 after 2.0 s: real pitch -60, speed 43, height 231, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 510.0) of (1280.0, 720.0)
+  35.50 STATE flying pos=(0,216,2448) v=45.8 hull=100.00 flags=[] | barnaby (22,284,2380) v=33 hull=100.00 []
+  35.78 DIVE -60 after 2.6 s: real pitch -60, speed 48, height 205, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 506.0) of (1280.0, 720.0)
+  36.00 STATE flying pos=(0,196,2436) v=49.0 hull=100.00 flags=[] | barnaby (21,284,2363) v=32 hull=100.00 []
+  36.15 PICTURE dive60_2  wall 89 s
+  36.47 DIVE -60 after 3.3 s: real pitch -60, speed 52, height 175, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 503.0) of (1280.0, 720.0)
+  36.50 STATE flying pos=(0,174,2424) v=52.0 hull=100.00 flags=[] | barnaby (21,283,2347) v=31 hull=100.00 []
+  37.00 STATE flying pos=(0,151,2410) v=54.6 hull=100.00 flags=[] | barnaby (21,283,2332) v=31 hull=100.00 []
+  37.13 DIVE -60 after 4.0 s: real pitch -60, speed 55, height 144, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 501.0) of (1280.0, 720.0)
+  37.20 AIR (gone)
+  37.40 EVENT line_spoken tam a1_f1_020
+  37.48 EVENT kite_added player
+  37.48 EVENT kite_added barnaby
+  37.48 EVENT flight_started the_letter 1
+  37.50 TEXT- Race Barnaby to Doorstep
+  37.50 STATE flying pos=(0,280,2560) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2515) v=34 hull=100.00 []
+  37.50 EVENT goal_changed a1_f1_goal
+  37.55 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+  38.00 STATE flying pos=(0,280,2543) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2498) v=34 hull=100.00 []
+  38.50 STATE flying pos=(0,280,2526) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2481) v=34 hull=100.00 []
+  39.00 STATE flying pos=(0,280,2509) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2464) v=34 hull=100.00 []
+  39.50 STATE flying pos=(0,278,2492) v=33.7 hull=100.00 flags=[] | barnaby (23,284,2447) v=34 hull=100.00 []
+  39.77 DIVE -80 after 0.7 s: real pitch -37, speed 34, height 274, Tam 65% inside, wing 0% inside, spot 300 m ahead at (640.0, 604.0) of (1280.0, 720.0)
+  40.00 STATE flying pos=(0,268,2479) v=34.6 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+  40.43 DIVE -80 after 1.3 s: real pitch -66, speed 38, height 254, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 559.0) of (1280.0, 720.0)
+  40.50 STATE flying pos=(0,252,2471) v=38.3 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+  40.50 EVENT line_spoken barnaby a1_f1_010
+  40.60 AIR barnaby: First to Doorstep wins!
+  40.63 PICTURE dive80_1  wall 95 s
+  41.00 STATE flying pos=(0,234,2463) v=42.4 hull=100.00 flags=[] | barnaby (22,284,2396) v=33 hull=100.00 []
+  41.12 DIVE -80 after 2.0 s: real pitch -68, speed 43, height 229, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 509.0) of (1280.0, 720.0)
+  41.50 STATE flying pos=(0,213,2455) v=46.2 hull=100.00 flags=[] | barnaby (22,284,2380) v=33 hull=100.00 []
+  41.78 DIVE -80 after 2.6 s: real pitch -68, speed 48, height 201, Tam 100% inside, wing 5% inside, spot 300 m ahead at (640.0, 503.0) of (1280.0, 720.0)
+  42.00 STATE flying pos=(0,191,2446) v=49.7 hull=100.00 flags=[] | barnaby (21,284,2364) v=32 hull=100.00 []
+  42.15 PICTURE dive80_2  wall 100 s
+  42.47 DIVE -80 after 3.3 s: real pitch -69, speed 53, height 168, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 499.0) of (1280.0, 720.0)
+  42.50 STATE flying pos=(0,167,2436) v=52.8 hull=100.00 flags=[] | barnaby (21,283,2348) v=31 hull=100.00 []
+  43.00 STATE flying pos=(0,141,2427) v=55.7 hull=100.00 flags=[] | barnaby (21,283,2333) v=29 hull=100.00 []
+  43.13 DIVE -80 after 4.0 s: real pitch -69, speed 56, height 134, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 497.0) of (1280.0, 720.0)
+  43.20 AIR (gone)
+  43.40 EVENT line_spoken tam a1_f1_020
+  43.47 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0,
+				"flight": "first_whistle",
+				"seconds": 114.0
+			}
+		],
+		"the_letter_first_down": "player"
+	},
+	"flights": {
+		"first_whistle": {
+			"best_seconds": 114.266666666667,
+			"won": true
+		},
+		"pascos_stairs": {
+			"best_seconds": 98.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 92.1166666666667,
+			"won": true
+		}
+	},
+	"settings": {
+		"text_size": 1.5
+	},
+	"version": 1
+}
+  43.47 END errors=1
+  43.50 AIR tam: What does the winner get?
+  43.50 STATE flying pos=(0,115,2416) v=58.3 hull=100.00 flags=[] | barnaby (20,283,2319) v=28 hull=100.00 []
+  43.55 TEXT- Race Barnaby to Doorstep

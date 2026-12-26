@@ -1,0 +1,14 @@
+{
+ "about": "By props, thirteenth list: Shrug's prize pumpkin, 1 m wide at size 1. Origin on the ground under its middle; it reaches 5 cm (at size 1) into the ground. Any turn about Y. Agreed with environment: most 1.6 to 2.6, about ten near 4, drawn as one group with near, far and ink. `solid` is environment's choice.",
+ "shrug_pumpkin": {
+  "file": "res://props/shrug_pumpkin.glb",
+  "size": [
+   1.0,
+   0.8,
+   1.0
+  ],
+  "solid": false,
+  "triangles": 140,
+  "far": 36
+ }
+}

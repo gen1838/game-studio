@@ -1,0 +1,13 @@
+{
+  "flight": "first_flight",
+  "seed": 1,
+  "seconds": 4,
+  "log_every": 6,
+  "place": { "position": [0, 200, 0], "yaw": 0, "pitch": 0, "speed": 34 },
+  "inputs": [
+    { "from": 1.0, "to": 1.6, "steer": [0, -1] },
+    { "from": 1.8, "to": 2.4, "steer": [0.6, 0] },
+    { "from": 3.0, "to": 3.1, "action": "bell" }
+  ],
+  "shots": [{ "at": 1.0 }, { "at": 3.0 }]
+}

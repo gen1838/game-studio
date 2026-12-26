@@ -1,0 +1,5 @@
+[
+  { "name": "Brute", "enemies": 1, "behaviour": "Walks up to the player and fights from 1 unit away." },
+  { "name": "Archers", "enemies": 2, "behaviour": "Step in and shoot from 3 units away. They stand close together." },
+  { "name": "Crawlers", "enemies": 3, "behaviour": "Rush in a group and bite from 1 unit away." }
+]

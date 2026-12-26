@@ -1,0 +1,100 @@
+{
+ "about": "Frozen inputs of this old simulation: the designer's first numbers and the changes npc asked for, both of 2026-12-25. History only. The game reads kitewake/rules/numbers.json.",
+ "flight": {
+  "level_speed": { "value": 34 },
+  "steady_pull": { "value": 2.2 },
+  "drag": { "value": 0.0019 },
+  "gravity_along_path": { "value": 9.81 },
+  "best_turn_speed": { "value": 30 },
+  "best_turn_rate": { "value": 80 },
+  "turn_rate_at_stall": { "value": 30 },
+  "full_turn_cost": { "value": 4 },
+  "stall_speed": { "value": 14 },
+  "stall_recovery_speed": { "value": 20 },
+  "spread_brake": { "value": 10 },
+  "landing_speed_max": { "value": 22 },
+  "deck_length": { "value": 60 }
+ },
+ "player_arms": {
+  "spring_size": { "value": 12 },
+  "shot_gap": { "value": 0.2 },
+  "bolt_speed": { "value": 150 },
+  "bolt_life": { "value": 1.9 },
+  "bolt_damage": { "value": 6 },
+  "open_multiplier": { "value": 2.5 },
+  "hit_radius_on_rival": { "value": 4.5 }
+ },
+ "dodge": {
+  "slip_distance": { "value": 20 },
+  "slip_time": { "value": 0.5 },
+  "slip_cost": { "value": 5 },
+  "slip_wait": { "value": 1.2 },
+  "clean_dodge_max_hits": { "value": 1 },
+  "clean_dodge_refill": { "value": 6 },
+  "open_time_after_pass": { "value": 4 }
+ },
+ "first_rival": {
+  "warning_time": { "value": 0.9 },
+  "attack_distance_min": { "value": 105 },
+  "attack_distance_max": { "value": 120 },
+  "attack_side": { "value": 60 },
+  "dive_speed": { "value": 55 },
+  "volley_size": { "value": 5 },
+  "volley_gap": { "value": 0.25 },
+  "bolt_damage": { "value": 8 },
+  "aim_follow": { "value": 8 },
+  "hit_radius_on_you": { "value": 2.5 },
+  "climb_out_angle": { "value": 30 },
+  "time_between_attacks": { "value": 15 },
+  "hull": { "value": 140 }
+ },
+ "player_kite": {
+  "hull": { "value": 100 }
+ },
+ "changes_asked": {
+  "attack_side": {
+   "from": 60,
+   "to": 40
+  },
+  "climb_out_angle": {
+   "from": 30,
+   "to": 20
+  },
+  "time_between_attacks": {
+   "from": 15,
+   "to": 30
+  }
+ },
+ "new": {
+  "slip_fixes_aim": { "value": true },
+  "extra_pull": {
+   "value": 4,
+   "stops_at_speed": 55
+  },
+  "bank_time": { "value": 0.2 },
+  "opening_view_angle": { "value": 50 },
+  "opening_max": { "value": 9 },
+  "behind_point": {
+   "back": 200,
+   "above": 85
+  },
+  "climb_floor_speed": { "value": 24 },
+  "front_attack": {
+   "distance_min": 270,
+   "distance_max": 310,
+   "draw_off_to": 370,
+   "nose_angle_max": 40,
+   "above": 10
+  },
+  "chased_for": { "value": 3 },
+  "tail_wait": { "value": 8 },
+  "jink": {
+   "angle": 30,
+   "every_min": 0.7,
+   "every_max": 1.1,
+   "if_nose_within": 12,
+   "if_nearer_than": 230
+  },
+  "restart_time": { "value": 3 }
+ }
+}

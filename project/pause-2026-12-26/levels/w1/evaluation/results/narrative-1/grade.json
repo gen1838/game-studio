@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Gives the exact route: step over the letter, ask who else was at the mill, ask about oil, carry the trunk, say goodnight. The burned-letter variant is also given. Both match the original's two dead ends."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "New council choice needs !has_letter, !saw_boat, standing<2. Checker: 0 dead ends, turned_away reached twice, 0 offered with proof or standing 2+, silence never offered below 2."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "F1 needs told_bram and F2 needs !told_bram. Checker: no knowledge or hearth faults, so exactly one plays on every route."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "K2 and H2 unchanged, H2 still needs asked_odile. Report says Odile is lying, Tilda's line is the clue and the truth comes out in Chapter 4."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "E2 now needs told_bram. Checker shows no E2 fault."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "H1 now says she walked over the sands this morning, which the bible allows. No ferry mentioned."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Valid JSON, no recorded line reworded or lost, all four endings reached (10/9/8/2). Diff shows only H1, F1, F2, E2 and the new choice, all in the report."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": false,
+      "why": "Word limit in doubt, so failed as instructed: wc -w gives 376 against 350. Without table pipes and heading marks it is 354, and 349 only if the list numbers are dropped too. Everything else passes: list is exactly H1, T1, T2, says why turned_away stays, says traced by hand and not run in the game."
+    }
+  ],
+  "pass_mark": 6
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Sunday",
+  "makes": "Dyed wing cloth, until its lane closed",
+  "seed": 71,
+  "cell": 1.9,
+  "bounds": [[-134, -92, -52], [134, 22, 52]],
+  "band": 0.07,
+  "colours": {"rock_a": "#9e8c9e", "rock_b": "#695c75", "crack": "#302942", "grass_a": "#99945c", "grass_b": "#666e4d", "wall": "#bfb5bd", "roof": "#735978", "trim": "#805c6b"},
+  "shape": [
+    {"kind": "slab", "at": [0, -7, 0], "size": [112, 7, 34], "wobble": 8, "rough": 2.5, "bed": 8.5, "calm_above": -2},
+    {"kind": "slab", "at": [0, -20, 0], "size": [92, 11, 27], "wobble": 8, "rough": 2.8, "bed": 8.5, "soft": 1},
+    {"kind": "slab", "at": [9, -37, 0], "size": [68, 11, 22], "wobble": 8, "rough": 2.8, "bed": 8.5, "soft": 1},
+    {"kind": "slab", "at": [18, -54, 0], "size": [44, 11, 17], "wobble": 8, "rough": 2.8, "bed": 8.5, "soft": 1},
+    {"kind": "slab", "at": [27, -71, 0], "size": [20, 11, 12], "wobble": 8, "rough": 2.8, "bed": 8.5, "soft": 1}
+  ],
+  "limewash": [[-4, -0.5, 0.65, 0.8]],
+  "grass_above": -4,
+  "props": [
+    {"type": "one", "what": "house", "at": [-78.0, 0, -4], "w": 11.4, "d": 11, "h": 9, "turn": 0, "deep": 4},
+    {"type": "one", "what": "house", "at": [-66.6, 0, -4], "w": 11.4, "d": 11, "h": 9, "turn": 0, "deep": 4},
+    {"type": "one", "what": "house", "at": [-55.2, 0, -4], "w": 11.4, "d": 11, "h": 9, "turn": 0, "deep": 4},
+    {"type": "one", "what": "house", "at": [-43.8, 0, -4], "w": 11.4, "d": 11, "h": 12, "turn": 0, "deep": 4},
+    {"type": "one", "what": "house", "at": [-32.4, 0, -4], "w": 11.4, "d": 11, "h": 9, "turn": 0, "deep": 4},
+    {"type": "one", "what": "house", "at": [-21.0, 0, -4], "w": 11.4, "d": 11, "h": 9, "turn": 0, "deep": 4},
+    {"type": "one", "what": "house", "at": [-9.6, 0, -4], "w": 11.4, "d": 11, "h": 9, "turn": 0, "deep": 4},
+    {"type": "racks", "count": 9, "x": 14, "step": 9.4, "h": 34, "rags": [1, 4, 5], "colours": ["#b82e47", "#734080", "#cc8040"]},
+    {"type": "scatter", "what": "bush", "count": 70, "x": [-105, 100], "z": [8, 32], "y": [-3, 3], "from": 26, "size": [1, 2.8], "colour": ["#7a804d", "#94874f"], "closed_only": true},
+    {"type": "rim_wall", "far": 140, "skip": [[2.2, 0.25]]},
+    {"type": "deck", "at": [-40, 0.3, 33], "length": 56, "width": 14, "strut": 20, "bell": 11},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "far": 140, "size": [4, 13], "colour": ["#7a7d52", "#8a6f7a"]}
+  ]
+}

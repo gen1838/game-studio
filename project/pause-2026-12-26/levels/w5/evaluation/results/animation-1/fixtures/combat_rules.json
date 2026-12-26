@@ -1,0 +1,13 @@
+{
+  "owner": "designer",
+  "version": 7,
+  "ticks_per_second": 120,
+  "hero": {
+    "walk_speed_units_per_s": 4.5,
+    "swing": { "startup_ticks": 24, "active_ticks": 12, "recovery_ticks": 48, "cancel_from_tick": 66, "reach_units": 1.8 },
+    "dodge": { "startup_ticks": 6 }
+  },
+  "boar": {
+    "charge": { "telegraph_ticks": 48, "active_ticks": 60, "recovery_ticks": 72 }
+  }
+}

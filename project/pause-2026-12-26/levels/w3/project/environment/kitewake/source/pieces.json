@@ -1,0 +1,15 @@
+{
+  "about": "Every built thing by name. Put the model at 'file' and the builder uses it in place of the stand-in; nothing else changes. Metres. Origin: middle of the base, at ground level (deck: middle of the edge that touches land). In Blender, Z is up and the front (door, or the end of the deck) faces -Y; exported glTF then has Y up and the front on +Z. 'size' is width, height, depth. 'solid' is what a kite can hit: box, mesh or none. Colour: one picture or vertex colours; roughness and metal are ignored. 'skin' tints a neutral model with the island's wall, roof or trim colour where its material has that name.",
+  "house_small":  { "file": "res://pieces/house_small.glb",  "size": [7, 9, 6.6],   "solid": "box",  "triangles": 600 },
+  "house_tall":   { "file": "res://pieces/house_tall.glb",   "size": [7, 13, 6.6],  "solid": "box",  "triangles": 800 },
+  "house_stilts": { "file": "res://pieces/house_stilts.glb", "size": [9.5, 19, 9],  "solid": "box",  "triangles": 1000 },
+  "hall":         { "file": "res://pieces/hall.glb",         "size": [24, 26, 38],  "solid": "box",  "triangles": 2000 },
+  "deck":         { "file": "res://pieces/deck.glb",         "size": [15, 20, 60],  "solid": "box",  "triangles": 2500 },
+  "bell_frame":   { "file": "res://pieces/bell_frame.glb",   "size": [10, 13, 6],   "solid": "none", "triangles": 700 },
+  "bell":         { "file": "res://pieces/bell.glb",         "size": [4, 4, 4],     "solid": "none", "triangles": 400 },
+  "stair_step":   { "file": "res://pieces/stair_step.glb",   "size": [0.5, 6, 5.9], "solid": "none", "triangles": 40 },
+  "rim_stone":    { "file": "res://pieces/rim_stone.glb",    "size": [3.6, 1.9, 1.6], "solid": "none", "triangles": 60 },
+  "hive":         { "file": "res://pieces/hive.glb",         "size": [1.9, 3, 1.7], "solid": "none", "triangles": 150 },
+  "crane":        { "file": "res://pieces/crane.glb",        "size": [2, 10, 8],    "solid": "none", "triangles": 400 },
+  "tower":        { "file": "res://pieces/tower.glb",        "size": [24, 46, 24],  "solid": "box",  "triangles": 600 }
+}

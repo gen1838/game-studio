@@ -1,0 +1,13 @@
+{
+  "about": "What every island is when its own file, <name>.json in this folder, does not say otherwise. Place, size, hills, rocks and decks come from flights/map.json. How to write one: sky/README.md.",
+  "colours": {"rock_a": "#b89c7e", "rock_b": "#7c6862", "crack": "#3d334a", "grass_a": "#7f9148", "grass_b": "#4f6e3f", "wall": "#f5edd9", "roof": "#c9803c", "trim": "#4a6f8c"},
+  "dark": {"rock_a": "#5d5a70", "rock_b": "#3f3c52", "crack": "#1f1c2e", "grass_a": "#6d7a55", "grass_b": "#46583f", "wall": "#cfc6c9", "roof": "#6a5a70", "trim": "#80606b"},
+  "band": 0.05,
+  "seed": 7,
+  "limewash": [[-4.0, -0.6, 1.0, 0.8]],
+  "grass_above": -4,
+  "props": [
+    {"type": "rim"},
+    {"type": "hanging", "count": 14, "y": [-14, -5], "size": [3, 9], "colour": ["#5d7d3f", "#4a6b3a"]}
+  ]
+}

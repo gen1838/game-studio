@@ -1,0 +1,104 @@
+{
+  "task_id": "DASH_01",
+  "revision": "r4",
+  "role": "qa",
+  "build_id": "test-093c05064cf1",
+  "environment": "Chromium 159.0.8154.112, headless, via Playwright on Linux. 960x540 unless stated. Real browser key events, with auto-repeat where a key is held; simulated standard gamepad; browser touch events. Fresh profile each run.",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "A1",
+      "status": "PASS",
+      "observed": "One press of Space, Shift or X moved the creature from x 2.6 to 5.6, 3.000 units. Holding with auto-repeat for 430 ticks gave one dash; releasing and pressing again gave a second. Earlier QA script, rerun on this build.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/dash-rules.json", "tests/qa/evidence/test-093c05064cf1/play-3-dash.png"]
+    },
+    {
+      "id": "A2",
+      "status": "PASS",
+      "observed": "Ticket sequence: dash on tick 2, press at +60 ticks rejected as recharging, press at +120 accepted on tick 122. Presses at +60, +100, +118 and +119 were rejected and never fired later. Presses at +120 and +121 were accepted on that tick. Earlier QA script, rerun on this build.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/dash-rules.json"]
+    },
+    {
+      "id": "A3",
+      "status": "PASS",
+      "observed": "Dashed from 0.99 units off the left wall. Stopped at x 0.900, which is contact, and never went past it. Charge spent, a press at mid-cooldown rejected, ready 120 ticks after the dash began. Same from 0.39 units and when already touching. Earlier QA script, rerun on this build.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/dash-rules.json"]
+    },
+    {
+      "id": "A4",
+      "status": "PASS",
+      "observed": "Paused with Escape, P, the Pause button and focus loss, with 66, 61, 25 and 71 ticks left, then waited 2 s with a walk key held. Tick, position and cooldown did not change. Ready came exactly 120 simulation ticks after the dash began each time. A pause in mid-dash also froze and the dash still finished 3.000 units long. These pauses landed 49 to 95 ticks into the cooldown, not exactly 48; the protected suite covers the exact 0.4 s case with 0.608 s left before and after.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/flow.json", "tests/qa/evidence/test-093c05064cf1/a4-blur-start.png", "tests/qa/evidence/test-093c05064cf1/a4-blur-after2s.png", "evidence/test-093c05064cf1/A4.json"]
+    },
+    {
+      "id": "A5",
+      "status": "PASS",
+      "observed": "Restarted with R mid-cooldown, with R mid-dash with keys held, and with Restart the room. Each new run was ready on its first reading, with no dash, ready or fall event for 1.6 s, and a new press dashed. After 25 rapid dash-and-restart pairs there was one run_started per attempt and the clock still ran at about 119 ticks a second.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/flow.json"]
+    },
+    {
+      "id": "A6",
+      "status": "PASS",
+      "observed": "Finished on attempt 1 with arrows and Space, D and X, gamepad stick, gamepad d-pad, and touch. Every run landed on the island, then the goal, then cleared, in 3.18 to 3.26 s. The place() helper was not used. Input trace, position log and clip are saved.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/DASH_01-input-trace.json", "tests/qa/evidence/test-093c05064cf1/a6-clip.webm", "tests/qa/evidence/test-093c05064cf1/a6-keyboard-cleared.png", "tests/qa/evidence/test-093c05064cf1/clears.json", "tests/qa/evidence/test-093c05064cf1/touch.json"]
+    },
+    {
+      "id": "A7",
+      "status": "PASS",
+      "observed": "Walking off the first ledge showed 'You fell. Back to the start, and try again.' One press of Space, X, Enter or R, or a click on Try again, began attempt 2 at the start with the dash ready and unspent. Shift, which is also a dash key, no longer restarts; that is what A12 asks for.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/flow.json", "tests/qa/evidence/test-093c05064cf1/a7-fallen.png", "tests/qa/evidence/test-093c05064cf1/a7-restarted.png"]
+    },
+    {
+      "id": "A9",
+      "status": "PASS",
+      "observed": "With an on-disk profile and the browser fully closed between steps, the title showed the best time of 3.20 s after relaunch, and a slower 4.10 s run did not replace it. Number-only saves of 2.5 and 9 loaded. Broken text, an empty string and wrong-typed fields were each copied to one-dash-save-unreadable, and the game stayed playable. Earlier QA script, rerun on this build.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/save.json", "tests/qa/evidence/test-093c05064cf1/a9-relaunch-title.png"]
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "observed": "Presses read 1, 2, 5, 9 and 10 ticks after walking off put the creature back at y 0, kept it there and landed it on the island (x 10.40 to 10.74). At 11, 12 and 20 ticks the press was rejected as airborne with the dash still ready.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/dash-rules.json"]
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "observed": "With A, B, Y, Back, Start, d-pad right or the stick held, focus loss left the game paused through 0.7 s of regained focus and through the release. A fresh A or Start resumed. The earlier defect is repaired: with A, Start or Back held, the controller dropped out and came back twice, with and without connect events and with focus regained first, and the game stayed paused on the same attempt until release and a new press. A held button returning during play caused no extra dash or restart. Start pauses the game itself, so its runs began from a pause. Focus loss was simulated with browser events.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/flow.json", "tests/qa/evidence/test-093c05064cf1/r4-held-pad.json", "tests/qa/evidence/test-093c05064cf1/a11-paused-held.png", "tests/qa/evidence/test-093c05064cf1/pad-ui.json"]
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "observed": "Space, Enter and X were each held with auto-repeat into a pause, a focus loss, a fall and the door, for about 0.7 s, then released. The menu stayed open on the same attempt every time, and one fresh press then left it without spending the dash. Same when paused by a mouse click, when a held key made no more repeats, and when focus was moved to Restart the room before release. Holding either Shift did nothing on the title, pause, failure and result screens, and Shift+Tab moved focus back to the main button.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/r4-held-keys.json", "tests/qa/evidence/test-093c05064cf1/r4-held-shift.json", "tests/qa/evidence/test-093c05064cf1/r4-extra.json", "tests/qa/evidence/test-093c05064cf1/r4-Space-fall-held.png", "tests/qa/evidence/test-093c05064cf1/r4-shift-tab-paused.png"]
+    }
+  ],
+  "changed_files": [],
+  "unverified": [
+    "Whether the dash feels good and the timing is clear. Only a person can judge.",
+    "Real controllers, real keyboards, real phones, real window switching, Firefox and Safari were not tested.",
+    "A key released while another window has focus, so the page never sees the release, was not proven. r4-extra.json tries it, but the page may still have seen the release.",
+    "Audio cues were not listened to.",
+    "Full or blocked browser storage was not tested.",
+    "Mashing dash while falling can still dismiss the failure message almost at once and spend the new dash on the next tap. It follows the written rules; a person should decide whether it feels right.",
+    "clears.json contains one failed touch run, caused by the test script lifting both fingers at once. touch.json holds the corrected runs, which pass.",
+    "flow.json marks one row BAD: Shift not restarting after a fall. That script predates A12, which requires exactly this.",
+    "r4-held-pad.json marks two rows BAD as 'first press of a new pad'. In that script the page had already seen the pad, so they show the reconnect defect below. r4-newpad.json tests a pad the page has never seen: its first press works on the title, in play, when paused and after a fall."
+  ],
+  "next_owner": "producer",
+  "next_action": "Every ticket check passes and the three defects from the last build are repaired. Decide whether the minor reconnect defect needs a ticket.",
+  "defects": [
+    {
+      "severity": "minor",
+      "check": null,
+      "steps": [
+        "Use a gamepad the page has already seen, with no button held.",
+        "Let it disconnect, then return with its first button press.",
+        "Watch what that press does on the title, in play, when paused or after a fall."
+      ],
+      "expected": "The press works, since no button was held when the controller dropped out.",
+      "actual": "The first press is ignored; the second works. In play this can lose one dash or pause press. It affects only a returning controller, not a new one. Simulated controller; on real hardware it matters only if the browser first shows the returning pad when a button is pressed.",
+      "evidence": ["tests/qa/evidence/test-093c05064cf1/r4-newpad.json"]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "about": "Kitewake, prototype step 2: the first rival as a state list. By npc, 2026-12-25. Everything is proposed; no person has played it. 'simulated' false means the state was never run.",
+  "source": "Every value named in numbers_json comes from project/kitewake/design/numbers.json. Read it there, do not copy it. Only 'changes_asked' and 'new' hold values that file does not have yet.",
+  "units": "metres, seconds, m/s, degrees. Run at a fixed 60 steps a second and count steps, never drawn frames. Use one seeded random generator per fight.",
+  "numbers_json": ["first_rival.warning_time", "first_rival.attack_distance_min", "first_rival.attack_distance_max", "first_rival.dive_speed", "first_rival.volley_size", "first_rival.volley_gap", "first_rival.bolt_damage", "first_rival.aim_follow", "first_rival.hit_radius_on_you", "first_rival.hull", "dodge.clean_dodge_max_hits", "dodge.clean_dodge_refill", "dodge.open_time_after_pass", "player_arms.open_multiplier", "flight.*"],
+  "changes_asked": {
+    "attack_side": { "from": 60, "to": 40, "why": "From 45 to 60 degrees off the tail a player who flies straight on is hit by about 1 bolt of 5, so doing nothing opened him" },
+    "climb_out_angle": { "from": 30, "to": 20, "why": "Comfort, not needed for dodging to pay. With the designer's numbers 90 to 97 percent of simulated players who slipped stalled while chasing the opening; with all changes 0 to 29" },
+    "time_between_attacks": { "from": 15, "to": 30, "why": "Measured: he cannot pass, turn and get behind again in 15 s" }
+  },
+  "new": {
+    "slip_fixes_aim": { "value": true, "why": "A slip begun after the pennant fixes his aim where it points until the volley ends. Without it a slip 0.3 to 0.6 s after the pennant failed half the time or more: quick players were punished" },
+    "extra_pull": { "value": 4, "unit": "m/s2 on top of steady_pull", "in_states": ["gain", "get_behind", "dive", "front"], "stops_at_speed": 55, "why": "A deliberate cheat about position, never about hits. With the player's own air he made no attack in 3 minutes" },
+    "bank_time": { "value": 0.2, "unit": "s for turning to build up, player and rival", "why": "Guess. numbers.json has no such number and dodging pays less if it grows" },
+    "opening_view_angle": { "value": 50, "unit": "degrees from the player's nose", "why": "The opening clock runs only while the player can see him" },
+    "opening_max": { "value": 9, "unit": "s after passing, seen or not" },
+    "behind_point": { "back": 200, "above": 85, "unit": "m from the player, on the tail side" },
+    "climb_floor_speed": { "value": 24, "unit": "m/s: below this he levels out, so he never stalls by himself" },
+    "front_attack": { "distance_min": 270, "distance_max": 310, "draw_off_to": 370, "nose_angle_max": 40, "above": 10, "why": "Answer to a player who keeps turning at him. From nearer, the opening earned a beginner no more and an expert a third less" },
+    "chased_for": { "value": 3, "unit": "s with the player's nose side towards him before he gives up the tail" },
+    "tail_wait": { "value": 8, "unit": "s after the last opening before a front attack is allowed" },
+    "jink": { "angle": 30, "every_min": 0.7, "every_max": 1.1, "if_nose_within": 12, "if_nearer_than": 230, "why": "He weaves only when aimed at, and never while open: straight flight means shoot now" },
+    "restart_time": { "value": 3, "unit": "s, from numbers.json sky.restart_time" }
+  },
+  "always": [
+    "Only warn, volley and pass may lead to a hit. Bolts leave only in volley.",
+    "No warn unless the player can see or hear it: pennant in the mirror or on screen, and the whistle.",
+    "Pennant up exactly from the start of warn until the volley is judged. Pennant hanging and cloth fluttering exactly while open is true.",
+    "He leaves an attack through 'leave' or 'fall' only. Every way out clears open, frozen_aim and the bolt count.",
+    "Log each change of state with time, reason, distance, angle off the tail, speed and height difference."
+  ],
+  "start": { "state": "fly_by", "place": "40 m to one side, 80 m above, 120 m ahead", "speed": 34 },
+  "states": [
+    { "name": "fly_by", "simulated": false, "does": "Crosses in front, higher, for 15 s. Then one warn and volley aimed 15 m wide on purpose", "exits": [{ "when": "the wide volley has ended", "to": "gain" }] },
+    { "name": "gain", "simulated": true, "does": "Climbs away at 20 degrees; level below climb_floor_speed. Jinks if aimed at", "exits": [{ "when": "85 m above the player, or after 4 s", "to": "get_behind" }] },
+    { "name": "get_behind", "simulated": true, "does": "Flies to behind_point. Climbs at most 20 degrees. Turns of over 80 degrees are flown level. Jinks if aimed at", "exits": [
+      { "when": "10 s since the last warn, 120 to 330 m away, within attack_side of the tail", "to": "dive" },
+      { "when": "tail_wait over and more than 90 degrees off the tail for chased_for (time counts down again when he is not)", "to": "front" }] },
+    { "name": "dive", "simulated": true, "does": "Steers at the place where the player will be when a bolt arrives. Reaches about 55 m/s", "exits": [
+      { "when": "105 to 120 m away, within attack_side, nose within 12 degrees of the aim, 8 m/s faster than the player", "to": "warn" },
+      { "when": "nearer than 105 m; or outside attack_side and nearer than 200 m; or after 15 s", "to": "gain" }] },
+    { "name": "front", "simulated": true, "does": "Flies off to draw_off_to, level with the player, jinking if aimed at. Then turns and comes straight at the player", "exits": [
+      { "when": "coming in, 270 to 310 m away, player's nose within nose_angle_max, his nose within 12 degrees of the aim", "to": "warn", "set": "front_attack = true" },
+      { "when": "nearer than 270 m without a warn and within 70 degrees of the tail", "to": "get_behind" },
+      { "when": "nearer than 270 m without a warn otherwise", "to": "front", "set": "draw off again" }] },
+    { "name": "warn", "simulated": true, "does": "Red pennant up, whistle. Aims exactly at the lead point. If the player slips: frozen_aim = true", "exits": [{ "when": "warning_time has passed", "to": "volley" }] },
+    { "name": "volley", "simulated": true, "does": "volley_size bolts, one each volley_gap. Aim turns at most aim_follow, or not at all if frozen_aim", "exits": [{ "when": "last bolt has left", "to": "pass" }] },
+    { "name": "pass", "simulated": true, "does": "From behind: flies past, 14 m above. From in front: holds his course, 8 degrees up. Judge the volley 0.05 s after the last bolt if frozen_aim, else 0.8 s after. At most clean_dodge_max_hits hits: open = true, player gains clean_dodge_refill shots. A later second hit takes open away", "exits": [{ "when": "he is ahead of the player and the volley is judged (front attack: he is behind the player), or after 7 s", "to": "leave" }] },
+    { "name": "leave", "simulated": true, "does": "From behind: climbs away at climb_out_angle, straight, no extra_pull; level below 20 m/s. From in front and open: wings spread, slows to 26 m/s, level", "exits": [{ "when": "seen by the player for open_time_after_pass, or opening_max", "to": "gain", "set": "open = false" }] },
+    { "name": "stalled", "simulated": false, "does": "Falls like the player's kite. open = true until he recovers", "exits": [{ "when": "20 m/s", "to": "gain" }] },
+    { "name": "lost_you", "simulated": false, "does": "Player in cloud for 1.5 s: circles above the last place he saw, pennant down", "exits": [{ "when": "player out of cloud and within 400 m", "to": "gain" }] },
+    { "name": "avoid", "simulated": false, "does": "Rock within 2 s of flight, or below 30 m above the cloud sea: turns to the clear side and climbs. Never during warn or volley: do not start a warn if the next 3 s of path meet rock", "exits": [{ "when": "clear for 1 s", "to": "gain" }] },
+    { "name": "fall", "simulated": false, "does": "Hull at 0: cloth folds, he sinks and rings his bell. Bolts already flying vanish", "exits": [{ "when": "restart_time", "to": "fly_by" }] }
+  ],
+  "settings": {
+    "how": "The player chooses, and may change it at any time. The warning is never shorter than standard and hits are never decided by dice.",
+    "gentle": { "warning_time": 1.3, "bolt_damage": 5, "open_time_after_pass": 6, "opening_max": 11, "aim_help": "a shot fired within 5 degrees of the right aim at an open rival flies true" },
+    "standard": "the numbers above, aim_help none",
+    "keen": { "volley_size": 6, "volley_gap": 0.2, "open_time_after_pass": 3 }
+  },
+  "player_falls": "He stops at once, lowers the pennant and circles. The fight restarts within restart_time",
+  "tests_for_the_programmer": [
+    "1,000 seeded fights: no bolt leaves outside volley, no hit sooner than 1.5 s after a pennant (simulation: 1.67), no two warns within 10 s",
+    "Straight and level player, no answer: at least 4 of 5 bolts hit",
+    "Slip 0.3 to 1.6 s after the pennant: at most 1 hit in 95 of 100 attacks",
+    "Longest time without a warn: under 60 s (simulation: 55) against a player who flies straight, and against one who always turns at him",
+    "Same seed and same input give the same fight"
+  ]
+}

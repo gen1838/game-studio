@@ -1,0 +1,25 @@
+{
+  "shared": {
+    "aggression": 0.6,
+    "max_attack_tokens": 2,
+    "token_request_interval_s": 0.5,
+    "token_released_on": ["attack_end"],
+    "repath_interval_s": 0.5,
+    "repath_offset_s": 0,
+    "path_requests_per_frame_limit": null
+  },
+  "grunt": {
+    "hp": 100,
+    "move_speed": 3.5,
+    "attack": { "windup_s": 0.55, "active_s": 0.15, "recovery_s": 0.60, "range": 1.2, "cue": "club raised, red flash, grunt sound" },
+    "flee_below_hp": 30,
+    "return_at_hp": 30,
+    "regen_hp_per_s": 2
+  },
+  "archer": {
+    "hp": 60,
+    "move_speed": 3.0,
+    "keep_distance": [4, 10],
+    "attack": { "windup_s": 0.20, "arrow_speed_tiles_per_s": 40, "recovery_s": 1.40, "cue": "bow glints", "needs_token": false, "may_fire_off_screen": true }
+  }
+}

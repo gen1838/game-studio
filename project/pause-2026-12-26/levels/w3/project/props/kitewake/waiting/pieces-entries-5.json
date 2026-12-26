@@ -1,0 +1,53 @@
+{
+ "about": "By props, fifth list: Shrug. Rows: a, b, c, d in turn, so that no two neighbours are alike; origin at the wall, on the ground, thing looks to +Z.",
+ "shrug_yard": {
+  "file": "res://props/shrug_yard.glb",
+  "solid": false,
+  "triangles": 10338,
+  "size": [
+   11.28,
+   2.88,
+   11.01
+  ]
+ },
+ "shrug_row_a": {
+  "file": "res://props/shrug_row_a.glb",
+  "solid": false,
+  "triangles": 1944,
+  "size": [
+   2.15,
+   2.34,
+   0.63
+  ]
+ },
+ "shrug_row_b": {
+  "file": "res://props/shrug_row_b.glb",
+  "solid": false,
+  "triangles": 1066,
+  "size": [
+   2.52,
+   1.24,
+   1.14
+  ]
+ },
+ "shrug_row_c": {
+  "file": "res://props/shrug_row_c.glb",
+  "solid": false,
+  "triangles": 1952,
+  "size": [
+   2.39,
+   2.15,
+   0.89
+  ]
+ },
+ "shrug_row_d": {
+  "file": "res://props/shrug_row_d.glb",
+  "solid": false,
+  "triangles": 878,
+  "size": [
+   2.58,
+   1.89,
+   1.43
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "menu.start": {"text":"Start","from":"r3"},
+  "menu.continue": {"text":"Weiterspielen","from":"r3"},
+  "menu.settings": {"text":"Einstellungen","from":"r3"},
+  "settings.reset": {"text":"Alles zurücksetzen","from":"r5"},
+  "settings.sound": {"text":"Ton: {state}","from":"r5"},
+  "settings.on": {"text":"an","from":"r5"},
+  "settings.off": {"text":"aus","from":"r5"},
+  "hud.paused": {"text":"Pause","from":"r4"},
+  "hud.shards": {"one":"{count} Splitter","other":"{anzahl} Splitter","from":"r7"},
+  "hint.dash": {"text":"Drücke Q, um durch die Tür zu stürmen","from":"r9"},
+  "finish.title": {"text":"Raum geschafft!","from":"r4"},
+  "finish.time": {"text":"Geschafft in {time}. Bestzeit: {best}","from":"r8"},
+  "finish.saved": {"text":"Fortschritt gespeichert","from":"r8"},
+  "finish.notsaved": {"text":"Dein Fortschritt konnte auf diesem Gerät nicht gespeichert werden.","from":"r10"}
+}

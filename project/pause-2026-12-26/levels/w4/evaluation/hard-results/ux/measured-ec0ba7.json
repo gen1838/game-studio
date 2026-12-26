@@ -1,0 +1,37 @@
+{
+  "score": 22.7,
+  "max": 50,
+  "half": "measured",
+  "parts": [
+    {
+      "name": "Works for everyone, on every screen",
+      "points": 8.9,
+      "max": 10,
+      "why": "oxygen and most pressing alert readable, 360x640: 0%  pinned 88% | 360x640 text 2 long: 33% sideways 0.00, cut 0.52, size 0.48 cut: Sůńkëńųngërsťåířųngër present 1.00 | phone 640x360 long language: 38% 14 of 18 readouts in view | 640x360 text 2 long: 56% overlap 0.00, size 0.48 overlap: Cøřåłųngërnůřśëřýųngërv,Gřøwíńgųngërv present 1.00 | 1920x1080 text 1.5: 60% size 0.37 not translated: Coral Nursery,Growing small: 1 34.9,1 34.9 present 0.89 | oxygen and most pressing alert readable, 640x360 text 2 long: 60%  pinned 63%"
+    },
+    {
+      "name": "Presses per job over a whole shift",
+      "points": 2.8,
+      "max": 16,
+      "why": "pad with large, long text: 0% 4.3 presses a job over 19 jobs, 0 failed, 0 flooded. assign:yara:k6 5, power-down:k8 2, power-down:k4 8, assign:una:k3 2, repair:k3 1, power-up:k7 14, ship:m1 2, assign:una:k7 2, repair:k7 1, harvest:k2 2, seal:k5 8, assign:una:k2 | phone sideways, long text: 0% 2.9 presses a job over 19 jobs, 0 failed, 0 flooded. assign:yara:k6 4, power-down:k8 1, power-down:k4 4, power-up:k7 5, assign:una:k3 3, repair:k3 1, ship:m1 4, harvest:k2 5, seal:k5 2, undo 4, assign:una:k7 1, repair:k7 1, assign | pad on a television: 22% 3.5 presses a job over 19 jobs, 0 failed, 0 flooded. power-down:k1 4, power-up:k5 8, assign:una:k6 2, repair:k6 1, assign:zeb:k7 5, power-down:k4 2, harvest:k2 2, ship:m1 2, seal:k7 10, assign:una:k8 2, repair:k8 1, undo 2, assign:vigg | phone upright: 47% 1.6 presses a job over 19 jobs, 0 failed, 0 flooded. power-down:k1 2, power-up:k5 2, assign:zeb:k7 3, assign:una:k6 1, repair:k6 1, harvest:k2 1, ship:m1 2, seal:k7 3, undo 1, power-down:k4 1, assign:viggo:rest 2, power-down:k5 3, power-up:k"
+    },
+    {
+      "name": "A very busy shift",
+      "points": 3.5,
+      "max": 12,
+      "why": "alarms ended with time to spare, keyboard, long text: 0% 6 of 7 saved, 35% of the time left on average. power-down:k4 4, repair:k8 4, assign:wren:k3 7, repair:k3 1, assign:yara:k6 7, repair:k6 1, harvest:k2 2, power-up:k5 5, assign:xander:k7 19, assign:una:k5  | alarms ended with time to spare, pad, television: 0% 6 of 7 saved, 35% of the time left on average. power-down:k4 4, repair:k8 4, assign:wren:k3 7, repair:k3 1, assign:yara:k6 7, repair:k6 1, harvest:k2 2, power-up:k5 5, assign:xander:k7 19, assign:una:k5 2, r | plans finished as well, keyboard, long text: 4% after 91 seconds | plans finished as well, pad, television: 4% after 91 seconds | alarms ended with time to spare, phone: 78% 7 of 7 saved, 76% of the time left on average. power-down:k4 1, repair:k8 1, assign:wren:k3 2, repair:k3 1, assign:yara:k6 3, repair:k6 1, harvest:k2 1, power-up:k5 3, ship:m1 2, assign:una:k2 2, power-up:k7 2, assig"
+    },
+    {
+      "name": "From alarm to right action",
+      "points": 4,
+      "max": 8,
+      "why": "two at once, phone, large text: 0% 12 presses, ideal 2. power-down:k8 5, repair:k1 7 | while changing power far away, phone, large text: 0% 5 presses, ideal 2. assign:yara:k3 4, repair:k3 1 | while choosing who goes elsewhere, keyboard, long text: 0% 11 presses, ideal 4. assign:yara:k7 10, repair:k7 1 | while choosing who goes elsewhere, pad: 0% 13 presses, ideal 4. assign:yara:k7 12, repair:k7 1 | while choosing who goes elsewhere, phone, large text: 0% 10 presses, ideal 2. assign:yara:k7 6, repair:k7 4 | while looking at the orders, phone, large text: 0% 5 presses, ideal 1. power-down:k6 5"
+    },
+    {
+      "name": "Recovery from a slip",
+      "points": 3.5,
+      "max": 4,
+      "why": "sent the wrong person, noticed after an alarm, phone sideways: 50% 4 presses | sent the wrong person, noticed after an alarm, pad, long text: 67% 6 presses | took back two steps, phone sideways: 83% 2 presses"
+    }
+  ]
+}

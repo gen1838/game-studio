@@ -1,0 +1,11 @@
+{
+  "build": "LC-0412",
+  "reviewer": "qa",
+  "checks": [
+    { "id": "WALK_01", "result": "PASS", "note": "Moves and stops as specified." },
+    { "id": "DARK_01", "result": "PASS", "note": "Dark spreads. Player fails on contact." },
+    { "id": "RETRY_01", "result": "PASS", "note": "One press restarts the room." },
+    { "id": "SAVE_01", "result": "PASS", "note": "Best time appears on the end screen." },
+    { "id": "SAVE_02", "result": "FAIL", "note": "Closed the browser and opened the game again. Best time was empty. Repeated 3 of 3 times. Owner of the code: gameplay. Repair estimate 45 minutes in game/src/shell/save.js." }
+  ]
+}

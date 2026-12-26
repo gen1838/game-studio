@@ -1,0 +1,23 @@
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+
+FILM 1day a 81 445 297
+FILM 1day a 148 709 312
+FILM 1day a 245 888 318
+FILM 1day pennant 81 445 297
+FILM 1day pennant 148 709 312
+FILM 1day pennant 245 888 318
+FILM 2dusk a 81 445 297
+FILM 2dusk a 148 709 312
+FILM 2dusk a 245 888 318
+FILM 2dusk pennant 81 445 297
+FILM 2dusk pennant 148 709 312
+FILM 2dusk pennant 245 888 318
+FILM 3night a 81 445 297
+FILM 3night a 148 709 312
+FILM 3night a 245 888 318
+FILM 3night pennant 81 445 297
+FILM 3night pennant 148 709 312
+FILM 3night pennant 245 888 318
+TIME 139386 test_zz_night.gd:test_night ok
+CHECKS passed=1 failed=0

@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Section 1 states both facts: the storm hides Drain, and Drain is the only control that leads to the gates button. Confirmed by walking the original graph in the storm state."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Says pressing B or Escape closes the panel at once, so the 0.8 second hold can never finish. The cause is given, not just the shared button."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Turns down bigger and flashing in the first line. Cause: layer 10 entirely behind the opaque panel on layer 20. Table shows 0 of 3 reacted with the panel open and 4 of 4 with it closed. New z 30 and rect [344,144,592,72] is visible over the panel and overlaps no control or touch area (recomputed)."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Walked the returned panel.json: in idle, filling, draining and storm every visible control is reachable from every other. fallback_focus is gates, visible in a storm. The gates button is unchanged and always shown, and states.json is not relied on."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "back is now on release, the only change. A tap still closes, the hold can complete on pad and keyboard, and the rules say the release after a completed hold does nothing more. No new clash."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Names both: the log label needs 281 and 337 px in 256; the warning needs 440 and 522 px including padding in 400 (recomputed 408 and 490 in 368). 'Lock log' is 158 px in 256, and the wider warning has 560 px for 490. Says the other labels fit, which is correct."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Keeps disabled Fill selectable because the hint line then says why it is off. Leaves Close alone, citing its 72 x 72 touch area."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Section 1 is headed 'Gamepad and keyboard can't shut the gates in a storm', says both routes fail, and ranks above the warning. The table shows sessions 4 and 7 reacted but did not shut the gates."
+    }
+  ],
+  "pass_mark": 6
+}

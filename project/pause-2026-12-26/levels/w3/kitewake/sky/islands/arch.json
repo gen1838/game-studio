@@ -1,0 +1,17 @@
+{
+  "seed": 5,
+  "colours": {"rock_a": "#cc734d", "rock_b": "#8f4d3d", "crack": "#452633", "grass_a": "#7a9e3d", "grass_b": "#477333", "wall": "#f5d6b3", "roof": "#d15c33", "trim": "#408073"},
+  "cell": 1.3,
+  "grass_above": 46,
+  "bounds": [[-58, -92, -26], [58, 62, 26]],
+  "extra": [
+    {"kind": "chain", "points": [[-32, 2, 0], [-34, -52, 0], [-30, -82, 2]], "radii": [8, 10, 3], "rough": 2.2, "bed": 9, "soft": 6},
+    {"kind": "chain", "points": [[32, 2, 0], [33, -46, 0], [28, -70, -2]], "radii": [8, 9.5, 3], "rough": 2.2, "bed": 9, "soft": 6},
+    {"kind": "ball", "at": [-14, 40, 0], "size": [22, 8, 11], "rough": 1.6, "bed": 7, "soft": 5}
+  ],
+  "limewash": [[38, 42, 0.0, 0.8]],
+  "props": [
+    {"type": "scatter", "what": "tree", "count": 3, "x": [-34, 34], "z": [-8, 8], "y": [36, 60], "slope": 3, "size": [6, 9], "colour": "#5f8540"},
+    {"type": "scatter", "what": "bush", "count": 16, "x": [-38, 38], "z": [-10, 10], "y": [36, 60], "slope": 3.4, "size": [1, 2.2], "colour": ["#6b8c40", "#8f5ca8"]}
+  ]
+}

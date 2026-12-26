@@ -1,0 +1,113 @@
+{
+  "chapter": 2,
+  "date": "6 November",
+  "first_scene": "morning",
+  "start": { "flags": [], "standing": 0 },
+  "scenes": [
+    {
+      "id": "morning",
+      "place": "Your room",
+      "lines": [
+        { "id": "M1", "who": "Narrator", "text": "Grey light. Someone has pushed a letter under the door in the night.", "recorded": true }
+      ],
+      "choices": [
+        { "id": "take_letter", "text": "Pick up the letter and read it.", "sets": ["has_letter"], "goto": "kitchen" },
+        { "id": "step_over", "text": "Step over it. It is not addressed to you.", "goto": "kitchen" }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "place": "Kitchen",
+      "lines": [
+        { "id": "K1", "who": "Odile", "text": "Up at last. The water won't carry itself.", "recorded": true },
+        { "id": "K2", "who": "Odile", "text": "The night of the fire? I was at the mill till dawn. Ask anyone.", "recorded": true }
+      ],
+      "choices": [
+        { "id": "carry_water", "text": "Take the buckets from her.", "standing": 1, "goto": "cellar" },
+        { "id": "press_odile", "text": "Ask who else was at the mill.", "sets": ["asked_odile"], "goto": "cellar" }
+      ]
+    },
+    {
+      "id": "cellar",
+      "place": "Cellar",
+      "lines": [
+        { "id": "C1", "who": "Bram", "text": "Mind the third step. What brings you down here?", "recorded": true }
+      ],
+      "choices": [
+        { "id": "show_letter", "text": "Show him the letter.", "needs": ["has_letter"], "sets": ["told_bram"], "standing": 1, "goto": "harbour" },
+        { "id": "ask_oil", "text": "Ask how much lamp oil is left.", "goto": "harbour" }
+      ]
+    },
+    {
+      "id": "harbour",
+      "place": "Harbour wall",
+      "lines": [
+        { "id": "H1", "who": "Tilda", "text": "I walked over the sands this morning, trunk and all. Is it true about the chandler's shop?", "recorded": false },
+        { "id": "H2", "who": "Tilda", "text": "The mill? The mill has been locked up since the first of the month.", "needs": ["asked_odile"], "recorded": true }
+      ],
+      "choices": [
+        { "id": "look_boat", "text": "Lift the cover on Bram's boat.", "sets": ["saw_boat"], "goto": "hearth" },
+        { "id": "carry_trunk", "text": "Carry Tilda's trunk up to the inn.", "standing": 1, "goto": "hearth" }
+      ]
+    },
+    {
+      "id": "hearth",
+      "place": "By the fire",
+      "lines": [
+        { "id": "F1", "who": "Bram", "text": "I keep thinking about that letter of yours. Odile's name, in ink.", "needs": ["told_bram"], "recorded": true },
+        { "id": "F2", "who": "Bram", "text": "You've gone quiet. Something on your mind?", "needs": ["!told_bram"], "recorded": true }
+      ],
+      "choices": [
+        { "id": "burn_letter", "text": "Put the letter in the fire.", "needs": ["has_letter"], "clears": ["has_letter"], "sets": ["burned_letter"], "goto": "council" },
+        { "id": "go_to_bed", "text": "Say goodnight.", "goto": "council" }
+      ]
+    },
+    {
+      "id": "council",
+      "place": "Long room",
+      "lines": [
+        { "id": "L1", "who": "Warden", "text": "Three days we have asked. Tonight somebody answers. You, guest. What have you got?", "recorded": true }
+      ],
+      "choices": [
+        { "id": "name_odile", "text": "Lay the letter on the table.", "needs": ["has_letter"], "goto": "end_odile" },
+        { "id": "name_bram", "text": "Tell them what is in Bram's boat.", "needs": ["saw_boat"], "goto": "end_bram" },
+        { "id": "say_nothing", "text": "Keep your seat and say nothing.", "needs": ["standing>=2"], "goto": "end_silence" },
+        { "id": "have_nothing", "text": "Tell them you have nothing.", "needs": ["!has_letter", "!saw_boat", "standing<2"], "goto": "turned_away" }
+      ]
+    },
+    {
+      "id": "end_odile",
+      "place": "Long room",
+      "ends_chapter": true,
+      "lines": [
+        { "id": "E1", "who": "Warden", "text": "That is her name. Odile, stand up.", "recorded": true },
+        { "id": "E2", "who": "Bram", "text": "I told you in the cellar that paper would hang someone.", "needs": ["told_bram"], "recorded": true }
+      ]
+    },
+    {
+      "id": "end_bram",
+      "place": "Long room",
+      "ends_chapter": true,
+      "lines": [
+        { "id": "B1", "who": "Warden", "text": "Lamp oil. Eleven cans of it, under a cover. Well, Bram?", "recorded": true }
+      ]
+    },
+    {
+      "id": "end_silence",
+      "place": "Long room",
+      "ends_chapter": true,
+      "lines": [
+        { "id": "S1", "who": "Tilda", "text": "Leave them be. If they had something to say, they'd say it.", "recorded": true }
+      ]
+    },
+    {
+      "id": "turned_away",
+      "place": "Inn yard",
+      "ends_chapter": true,
+      "lines": [
+        { "id": "T1", "who": "Warden", "text": "You bring us nothing, and nobody here will speak for you. Wait outside.", "recorded": false },
+        { "id": "T2", "who": "Narrator", "text": "The bolt slides across. It has started to snow.", "recorded": false }
+      ]
+    }
+  ]
+}

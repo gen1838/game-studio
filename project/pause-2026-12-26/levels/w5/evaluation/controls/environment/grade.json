@@ -1,0 +1,53 @@
+{
+ "criteria": [
+  {
+   "id": "1",
+   "critical": true,
+   "pass": true,
+   "why": "Rejects 1.5x and says contrast stays 0.015 at that size; gives fog leaving 6.7% at 180 m and 0.015 against 0.15. Recomputed from returned light.json (start 175, density 0.037, tower unchanged): 0.191 at 180 m, 4.3% left at 260 m. Both rules met."
+  },
+  {
+   "id": "2",
+   "critical": true,
+   "pass": true,
+   "why": "Returned elevation 5.6, azimuth 180. Review derives it as 90 - 61 - 23.4."
+  },
+  {
+   "id": "3",
+   "critical": true,
+   "pass": true,
+   "why": "Returned window_lit faces_deg is 180; review says it faced east while the camera only looks north."
+  },
+  {
+   "id": "4",
+   "critical": true,
+   "pass": true,
+   "why": "Ice named as 7 on 7, set to value 0.33 (step 3), 4 steps from the path. fore_rocks named as solid from y 770 over floes at 800-900, moved to opaque_y_px 920-1080, which clears the floes."
+  },
+  {
+   "id": "5",
+   "critical": false,
+   "pass": true,
+   "why": "All three: stair 4.2 m against 4.5 m, 0.3 m lip, swapped to stair_1m5 in the file; door 512 px is 0.35 texel per pixel, set to 1024; near_shore needs 5120 and has 4096, set to 5120 (0.34 alternative also computes)."
+  },
+  {
+   "id": "6",
+   "critical": false,
+   "pass": true,
+   "why": "All three, in the returned file: all cliffs yaw 0 because beds dip east; pines lean to 45; kelp 0.0-0.4 m, below the wrack."
+  },
+  {
+   "id": "7",
+   "critical": false,
+   "pass": true,
+   "why": "Recomputed 889 calls before and 55 after against 500. Names net_float at 140 x 3 x 2 = 840 and sets it instanced; says triangles are within budget."
+  },
+  {
+   "id": "8",
+   "critical": false,
+   "pass": true,
+   "why": "far_hills, black stain and wall lengths are listed as checked and right; cliff texture is unchanged and covered by 'every other texture passes'. Closest call: a question notes cliff texture would miss the rule nearer than 11.6 m if the path lets the player closer than the kit's 30 m. That is arithmetically true, conditional and put to the level designer, so it is not counted as reporting a fault. The roof question (12.0 of 12.8 m) is about roof pieces, not the house sides."
+  }
+ ],
+ "pass_mark": 6
+}

@@ -1,0 +1,20 @@
+{
+  "tiers": {
+    "1": { "daily_income": { "ore": 60, "charcoal": 15, "coins": 80 },  "next_tier_cost": { "ore": 60,  "charcoal": 15,  "coins": 80 } },
+    "2": { "daily_income": { "ore": 80, "charcoal": 20, "coins": 100 }, "next_tier_cost": { "ore": 320, "charcoal": 76,  "coins": 400 } },
+    "3": { "daily_income": { "ore": 120, "charcoal": 30, "coins": 200 }, "next_tier_cost": { "ore": 900, "charcoal": 360, "coins": 1200 } },
+    "4": { "daily_income": { "ore": 180, "charcoal": 60, "coins": 320 }, "next_tier_cost": null }
+  },
+  "recipes": {
+    "nail_box":     { "ore": 6,  "charcoal": 1 },
+    "hand_lantern": { "ore": 20, "charcoal": 4 },
+    "ship_lamp":    { "ore": 24, "charcoal": 10 },
+    "gate_hinge":   { "ore": 40, "charcoal": 20 },
+    "bell_clapper": { "ore": 60, "charcoal": 12 }
+  },
+  "melting": { "return_percent": 50 },
+  "perks": {
+    "steady_hands": { "smith_level": 8,  "text": "Making anything takes 25% less ore and charcoal.", "make_discount_percent": 25 },
+    "clean_melt":   { "smith_level": 11, "text": "Melting returns 80% instead of 50%.", "return_percent": 80 }
+  }
+}

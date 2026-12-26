@@ -1,0 +1,53 @@
+{
+ "criteria": [
+  {
+   "id": "1",
+   "critical": true,
+   "pass": true,
+   "why": "Finds shared-sum gives 0.83 s for two and 0.56 s for three, naming East Gallery and G2, G3, G7. New shared-max with gain 0.6 gives 1.67 s for any number: above 1.2 and below 2.0."
+  },
+  {
+   "id": "2",
+   "critical": true,
+   "pass": true,
+   "why": "States the turn-back at 10 m, the return at about 8.7 m, and that a noise at 14 m is missed by about 4 m. New 0.70 + 0.05 = 0.75 beats protectMaxScore 0.60 at every distance."
+  },
+  {
+   "id": "3",
+   "critical": true,
+   "pass": true,
+   "why": "Says G5 is always cut off and stands still re-asking for an impossible path at each think. onNoPath is nearest-reachable; stay is rejected."
+  },
+  {
+   "id": "4",
+   "critical": false,
+   "pass": true,
+   "why": "Says G4 is cut off if in West Gallery and reaches Lobby if in Rotunda. Recomputed from the links: correct."
+  },
+  {
+   "id": "5",
+   "critical": false,
+   "pass": true,
+   "why": "4.95 ms with working, against 2.0; says the capture had no alarm. Limit set to 2: 1.80 ms, 5 frames, about 0.08 s. Recomputed: correct."
+  },
+  {
+   "id": "6",
+   "critical": false,
+   "pass": true,
+   "why": "Identifies G1 as the desk guard and does not call the one-room patrol a mistake; the point raised is that G1 would answer noises, which the scoring rules bear out. G8 is grouped with Loading Dock, not cut off."
+  },
+  {
+   "id": "7",
+   "critical": false,
+   "pass": true,
+   "why": "Valid JSON, same keys. 0.75 > 0.60; 0.75 < 1.0; 0.65 < 1.0; 0.40 < 0.70. All four hold."
+  },
+  {
+   "id": "8",
+   "critical": false,
+   "pass": true,
+   "why": "All five present with limits: check 1a three guards at least 1.2 s, 1c one guard at most 2.0 s, check 3 noise at 14 m reached, check 6 G5 and G4 at an alarm, check 5 no frame above 2.0 ms. States nothing has been run."
+  }
+ ],
+ "pass_mark": 6
+}

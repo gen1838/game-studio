@@ -1,0 +1,34 @@
+{
+  "id": "DASH_RULES",
+  "version": 1,
+  "owner": "designer",
+  "ticks_per_second": 120,
+  "dash": {
+    "range_world_units": 3.0,
+    "range_tolerance": 0.05,
+    "duration_ticks": 24,
+    "cooldown_ticks": 120,
+    "cooldown_starts": "on acceptance",
+    "gravity_during_dash": false,
+    "hold_repeats": false,
+    "queue_early_input": false,
+    "ledge_grace_ticks": 10,
+    "wall_contact": "stop, keep the charge spent"
+  },
+  "player": { "width": 0.8, "height": 1.0, "walk_speed": 4.5, "gravity": 34, "max_fall_speed": 18 },
+  "pause_freezes_timer": true,
+  "restart_ready": true,
+  "room": {
+    "start_x": 2.6,
+    "gap_width": 2.4,
+    "fail_y": -4,
+    "door_x": 18.6,
+    "solids": [
+      { "id": "wall_left",  "x": 0,    "y": 0,  "w": 0.5, "h": 6 },
+      { "id": "start",      "x": 0,    "y": -6, "w": 7.0, "h": 6 },
+      { "id": "island",     "x": 9.4,  "y": -6, "w": 3.2, "h": 6 },
+      { "id": "goal",       "x": 15.0, "y": -6, "w": 5.0, "h": 6 },
+      { "id": "wall_right", "x": 19.5, "y": 0,  "w": 0.5, "h": 6 }
+    ]
+  }
+}

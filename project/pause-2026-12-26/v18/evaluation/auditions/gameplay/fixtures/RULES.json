@@ -1,0 +1,26 @@
+{
+  "id": "RUN_RULES",
+  "version": 3,
+  "status": "approved",
+  "owner": "designer",
+  "ticks_per_second": 120,
+  "max_frame_ms": 100,
+  "start_x": 1.0,
+  "floor_end_x": 12.0,
+  "run_speed": 4.5,
+  "gravity": 34,
+  "fail_y": -4,
+  "dash": {
+    "range_world_units": 3.0,
+    "duration_ticks": 24,
+    "cooldown_ticks": 120,
+    "cooldown_starts": "on acceptance",
+    "gravity_during_dash": false,
+    "hold_repeats": false,
+    "queue_early_input": false,
+    "ledge_grace_ticks": 10
+  },
+  "pause_freezes_everything": true,
+  "press_during_pause": "ignored",
+  "restart": "dash ready, player at start"
+}

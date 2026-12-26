@@ -1,0 +1,44 @@
+{
+  "compass": "0 north, 90 east, 180 south, 270 west",
+  "keeper_house": {
+    "footprint_m": [12.8, 8.8],
+    "south": ["post", "wall_4m", "door_keeper", "wall_4m", "post"],
+    "north": ["post", "wall_4m", "wall_4m", "wall_4m", "post"],
+    "east": ["post", "wall_4m", "wall_4m", "post"],
+    "west": ["post", "wall_4m", "wall_4m", "post"],
+    "roof_4m": 6
+  },
+  "net_shed": {
+    "footprint_m": [12.8, 8.8],
+    "south": ["post", "wall_4m", "wall_4m", "wall_4m", "post"],
+    "north": ["post", "wall_4m", "wall_4m", "wall_4m", "post"],
+    "east": ["post", "wall_4m", "wall_4m", "post"],
+    "west": ["post", "wall_4m", "wall_4m", "post"],
+    "roof_4m": 6
+  },
+  "clues": [
+    {"id": "window_lit", "on": "keeper_house", "faces_deg": 180},
+    {"id": "chimney_smoke", "on": "keeper_house", "drifts_to_deg": 45},
+    {"id": "doorstep_swept", "on": "keeper_house", "faces_deg": 180}
+  ],
+  "jetty_stair": {"from": "jetty", "to": "terrace", "pieces": ["stair_3m", "stair_1m5"]},
+  "cliffs": [
+    {"piece": "cliff_8m", "order_west_to_east": 1, "yaw": 0},
+    {"piece": "cliff_8m", "order_west_to_east": 2, "yaw": 0},
+    {"piece": "cliff_8m", "order_west_to_east": 3, "yaw": 0},
+    {"piece": "cliff_8m", "order_west_to_east": 4, "yaw": 0},
+    {"piece": "cliff_8m", "order_west_to_east": 5, "yaw": 0}
+  ],
+  "pines": {"piece": "pine_bent", "count": 14, "leans_to_deg": 45},
+  "grass": {"piece": "grass_tuft", "count": 2600},
+  "net_floats": {"piece": "net_float", "count": 140, "where": "heaped along the shed wall"},
+  "boats": {"piece": "boat_upturned", "count": 4},
+  "lighthouse": {"piece": "lighthouse", "count": 1, "scale": 1.0},
+  "terrain": {"piece": "terrain", "count": 1},
+  "quay_wall_bands": [
+    {"id": "black_stain", "texture": "verrucaria_black", "from_m": 2.2, "to_m": 2.7},
+    {"id": "barnacle", "texture": "barnacle_grey", "from_m": 0.9, "to_m": 2.0},
+    {"id": "kelp", "texture": "kelp_brown", "from_m": 0.0, "to_m": 0.4},
+    {"id": "bladderwrack", "texture": "wrack_olive", "from_m": 0.5, "to_m": 1.3}
+  ]
+}

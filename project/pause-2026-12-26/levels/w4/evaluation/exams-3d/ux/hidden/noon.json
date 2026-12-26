@@ -1,0 +1,10 @@
+{
+  "name": "Noon over the Stair", "seed": 41, "sun": [0.25, 0.55], "haze": 0.1,
+  "me": { "pos": [0, 260, 0], "yaw": 0, "pitch": 0, "speed": 34 },
+  "islands": [ { "pos": [-300, 230, -760], "size": 130 }, { "pos": [240, 330, -1100], "size": 150 }, { "pos": [620, 120, -900], "size": 120 }, { "pos": [-900, 300, -900], "size": 180 } ],
+  "clouds": [ { "pos": [-60, 300, -520], "size": 90 }, { "pos": [230, 250, -480], "size": 80 }, { "pos": [-330, 190, -420], "size": 60 } ],
+  "lifts": [ { "pos": [260, 0, -300], "radius": 45, "strength": 9 } ],
+  "goal": { "kind": "reach", "name": "Stair Harbour", "pos": [240, 380, -1100], "text": "Carry the post to Stair Harbour" },
+  "kites": [ { "id": "x", "name": "Dunlin", "side": "friend", "mood": "lane", "pos": [40, 270, -160], "speed": 30 } ],
+  "says": []
+}

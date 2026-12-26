@@ -1,0 +1,32 @@
+{
+  "makes": "Dyed wing cloth, until its lane closed nine years ago",
+  "seed": 31,
+  "state": "closed",
+  "colours": {"rock_a": "#9e8c9e", "rock_b": "#695c75", "crack": "#302942", "grass_a": "#827c62", "grass_b": "#5c5d52", "wall": "#a59ca6", "roof": "#735978", "trim": "#805c6b", "rim": "#d6d2cc"},
+  "band": 0.06,
+  "hill": {"levels": [0, 13, 26, 38], "wild": 0.4, "pow": 1.0},
+  "shelf": null,
+  "root": null,
+  "extra": [
+    {"kind": "slab", "at": [0, -8, 0], "size": [122, 8, 74], "wobble": 9, "rough": 3, "bed": 9, "calm_above": -2},
+    {"kind": "slab", "at": [2, -27, 0], "size": [104, 13, 60], "wobble": 9, "rough": 3.4, "bed": 9, "soft": 1},
+    {"kind": "slab", "at": [10, -52, 0], "size": [78, 13, 46], "wobble": 9, "rough": 3.4, "bed": 9, "soft": 1},
+    {"kind": "slab", "at": [20, -78, 0], "size": [50, 14, 34], "wobble": 9, "rough": 3.4, "bed": 9, "soft": 1},
+    {"kind": "slab", "at": [30, -106, 0], "size": [24, 16, 20], "wobble": 9, "rough": 3.4, "bed": 9, "soft": 1}
+  ],
+  "limewash": [[-5, -0.5, 0.62, 0.8]],
+  "machines": [
+    {"type": "one", "what": "clock", "at": [4, 58], "size": 1.15}
+  ],
+  "props": [
+    {"type": "racks", "count": 9, "x": -114, "z": -20, "step": 10.5, "h": 34, "rags": [1, 4, 5], "colours": ["#b82e47", "#734080", "#cc8040"]},
+    {"type": "scatter", "what": "house", "count": 9, "x": [-110, -14], "z": [34, 58], "y": [-3, 3], "clear": 11, "slope": 1.8, "yaw": 0.0, "crooked": false},
+    {"type": "rows", "what": "house", "levels": [1, 2], "from_angle": 0.2, "to_angle": 2.9, "gap": 11.5, "in": 0.5, "clear": 10, "run": [2, 4], "holes": 3},
+    {"type": "scatter", "what": "house", "count": 6, "x": [92, 114], "z": [-50, 50], "y": [-3, 3], "clear": 13, "slope": 1.8, "yaw": 1.57},
+    {"type": "frame", "at": [-60, 66], "size": 12, "yaw": 0.2},
+    {"type": "scatter", "what": "bush", "count": 150, "x": [-116, 116], "z": [-66, 68], "y": [-3, 46], "slope": 3, "size": [1.2, 3.2], "colour": ["#6c6d50", "#7f7355"], "closed_only": true},
+    {"type": "scatter", "what": "tree", "count": 22, "x": [-116, 116], "z": [-66, 68], "y": [-3, 40], "slope": 3, "size": [6, 10], "colour": ["#7d7a50", "#8a7a52"], "clear": 8},
+    {"type": "rim", "gap": 4.2},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "size": [5, 15], "colour": ["#7a7d52", "#8a6f7a"]}
+  ]
+}

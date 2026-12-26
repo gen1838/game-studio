@@ -1,0 +1,20 @@
+{
+  "day": {
+    "dives": 4,
+    "aim": "bank as many pearls as you can",
+    "target": null
+  },
+  "deeper": {
+    "outcomes_out_of_10": { "shell": 7, "eel": 3 },
+    "every_press_is_independent": true,
+    "shell_pearls": 2
+  },
+  "eel": {
+    "ends_dive": true,
+    "carried_pearls_kept": 0
+  },
+  "surface": {
+    "banks_carried_pearls": true,
+    "uses_up_the_dive": "only if carrying at least 1 pearl"
+  }
+}

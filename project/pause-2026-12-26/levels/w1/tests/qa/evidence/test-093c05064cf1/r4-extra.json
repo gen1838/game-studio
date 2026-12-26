@@ -1,0 +1,98 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "r4-extra",
+ "rows": [
+  {
+   "label": "test-6b67efb89dff: phase after each A press of a newly seen pad on the title",
+   "note": true,
+   "detail": [
+    "playing"
+   ]
+  },
+  {
+   "label": "Space held from play, focus moved to Restart, released: no restart",
+   "pass": true,
+   "detail": [
+    "paused",
+    1
+   ]
+  },
+  {
+   "label": "test-093c05064cf1: phase after each A press of a newly seen pad on the title",
+   "note": true,
+   "detail": [
+    "playing"
+   ]
+  },
+  {
+   "label": "Space released while away (page listener may still see it): on return, first press, second press",
+   "note": true,
+   "detail": [
+    "paused",
+    "playing",
+    null
+   ]
+  },
+  {
+   "label": "Space released while away: a press resumes",
+   "pass": true,
+   "detail": [
+    "paused",
+    "playing",
+    null
+   ]
+  },
+  {
+   "label": "KeyX released while away (page listener may still see it): on return, first press, second press",
+   "note": true,
+   "detail": [
+    "paused",
+    "playing",
+    null
+   ]
+  },
+  {
+   "label": "KeyX released while away: a press resumes",
+   "pass": true,
+   "detail": [
+    "paused",
+    "playing",
+    null
+   ]
+  },
+  {
+   "label": "Enter held from play, focus moved to Restart, released: no restart",
+   "pass": true,
+   "detail": [
+    "paused",
+    1
+   ]
+  },
+  {
+   "label": "Enter released while away (page listener may still see it): on return, first press, second press",
+   "note": true,
+   "detail": [
+    "paused",
+    "playing",
+    null
+   ]
+  },
+  {
+   "label": "Enter released while away: a press resumes",
+   "pass": true,
+   "detail": [
+    "paused",
+    "playing",
+    null
+   ]
+  },
+  {
+   "label": "pad A held into a keyboard pause: stays",
+   "pass": true,
+   "detail": [
+    "paused",
+    "paused"
+   ]
+  }
+ ]
+}

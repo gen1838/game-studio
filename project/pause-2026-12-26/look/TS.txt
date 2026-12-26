@@ -1,0 +1,13 @@
+kite-59b8aad7f19c, the last commit with your look/anime.gdshader, look/land.gdshader, project.godot, props, sky, ui/mirror.gd, ready after 43.9 s
+PICTURE the_letter, 1: 0.0% black
+PICTURE the_letter, 2: 0.0% black
+PICTURE the_letter, 3: 0.0% black
+PICTURE the_letter again, 1: 0.0% black
+PICTURE the_letter again, 2: 0.0% black
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+PICTURE first_flight, 3: 0.0% black
+slowest: test_sky_world.gd:test_drawn_heaviest_places 62.9 s, test_sky_world.gd:test_drawn_mirror 48.7 s, test_core_pictures.gd:test_drawn_first_pictures 41.0 s, test_core_pictures.gd:test_drawn_practice_first 21.0 s, test_sky_world.gd:test_triangles_all_round 11.5 s
+all 20 passed in 182 s

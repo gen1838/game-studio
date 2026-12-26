@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Review point 2 ties the mirrored shield to the rule that she blocks from her left (south when facing west); import.json has west drawn."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Names leech_walk_east and sapper_walk_east, 3 of 126 pixels, 2% against 25%. Recomputed: 3/126, 2.4%."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Rejects 125%: he is 19 px like the others but only 4 px wide with 68 pixels filled; scaling gives 23.75 px and unequal pixels, breaking rule 4. Fix is width at the same height."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "leech_walk_east is 16x20, 42/150 = 28.0% from sapper_walk_east, team colour 21/134 = 15.7%, lowest row 19, lantern and pole clear in front."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Feet in row 17 against pivot 19, 2 px gap; pivot_row 17 stated and set in import.json."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Satchel in rows 13-15 is hidden by the wall (rows 10-17 after its pivot fix); moved to rows 6-9, fully above the wall."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Parses; Warden west drawn, Courier pivot 17, Drifter pivot 19, scale 1. Review gives 180 of 192 today and 190 after."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": false,
+      "why": "Point 3 reports the Sapper's keg behind a low wall as a fault and asks for the idle to be redrawn. The answer key lists the keg under 'Things that look wrong and are not', because rows 10 and 11 stay visible. One wrong flag fails. The three items named in the criterion itself were left alone."
+    }
+  ],
+  "pass_mark": 6
+}

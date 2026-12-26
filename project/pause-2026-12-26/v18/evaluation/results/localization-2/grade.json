@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Blames the few rule for 12 to 14, gives '12 butelek', links it to the starting brew size of 12, and says the translations are right."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Names German, Polish and Turkish, says 815 only looks fine because it is under 1,000, and stores a plain number. Marks all three No."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Refuses to change item names because the stock list and order lines use them alone. The patch holds only brew.add 'Dodaj: {item}'."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Names the four affected titles and the i to I cause. toLocaleUpperCase(lang) gives all four right titles when run."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Says the Turkish heading set needs U+0130 and that the code fix alone would show empty boxes. Recomputed: it is the only missing letter."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "(a) Old text saves are read by keeping only digits; the five saves give 3150, 12480, 10260, 815, 2900. (b) Says it happens on lock, app switch or close and return, and that a reopened save may hold a wrong amount that cannot be recovered. It does not spell out the re-save, but the rubric accepts the phone-lock statement."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Ran the rules: all listed Polish values right, and 0 to 1999 match Intl. Other languages unchanged; only allowed symbols used."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Turkish identical forms, Japanese plurals, placeholders and SS are listed as fine. No wrong flag."
+    }
+  ],
+  "pass_mark": 6
+}

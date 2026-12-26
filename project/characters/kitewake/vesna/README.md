@@ -8,8 +8,8 @@ Waiting for the owner. Not in the game. After `project/kitewake/new-designs/vesn
 
 Where it comes from:
 - Projected from the drawing: the caught face.
-- Traced: calm face, hair line, strands and lights on the drawn side, bun outline, loose strands, earring, goat brooch, collar wings. Coat, boots and pot are measured on the calm picture.
-- Own reading: back of the head and of the bun, back of the coat, the front behind the pot, the hidden parts of the legs, the pose under the kite.
+- Traced: calm face, hair line, strands and lights on the drawn side, bun outline, loose strands, earring, goat brooch, collar wings. The folds and shades on the front of the coat and on both sleeves, and the nose line, are traced too. Coat, hem, boots and pot are measured on the calm picture.
+- Own reading: back of the head and of the bun, back of the coat with its seam and folds, the folds at her right side, the underside of the chin, the front behind the pot, the hidden parts of the legs, the pose under the kite.
 
 Rebuild:
 - `python3 vface.py`: the two faces.
@@ -18,6 +18,8 @@ Rebuild:
 - `python3 cross.py 9`: no layer of the clothes may come through another, in the poses and between them.
 - `python3 hairclothes.py`: the same for the hair against the clothes.
 
-29,132 triangles near with the pot (27,652 without), 1,446 far. Height 1.77 m with the bun. A rebuild gives the same files; in `vesna.glb` two bones with equal hold can swap places at a few corners, which changes nothing.
+29,947 triangles near with the pot (28,467 without), 1,438 far. Height 1.77 m with the bun. A rebuild gives the same files; in `vesna.glb` two bones with equal hold can swap places at a few corners, which changes nothing.
+
+Folds are thin painted sheets cut out of the cloth itself (`paint` in `vesna.py`), so they follow it in every pose. The nose line is a ribbon before the nose, not in the face pictures, so that it stays a line from the side.
 
 The scripts use Tam's part makers, copied into `base/`.

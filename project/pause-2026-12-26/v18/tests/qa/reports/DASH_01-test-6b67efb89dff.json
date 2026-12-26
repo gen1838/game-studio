@@ -1,0 +1,114 @@
+{
+  "task_id": "DASH_01",
+  "revision": "r3",
+  "role": "qa",
+  "build_id": "test-6b67efb89dff",
+  "environment": "Chromium 159.0.8154.112, headless, via Playwright on Linux. 960x540 unless stated. Real browser key events; simulated standard gamepad; browser touch events at 640x360 and 360x640. Fresh profile each run.",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "A1",
+      "status": "PASS",
+      "observed": "From x 2.6 on level ground, one press of Space, Shift or X moved the creature 3.000 units. Holding the key with auto-repeat for 430 ticks gave one dash. Releasing and pressing again gave a second. A dash started while walking also covered 3.000 units.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/dash-rules.json", "tests/qa/evidence/test-6b67efb89dff/play-3-dash.png"]
+    },
+    {
+      "id": "A2",
+      "status": "PASS",
+      "observed": "Ticket sequence: dash on tick 2, press at +60 ticks rejected as recharging, press at +120 accepted on tick 122. Separate runs at +60, +100, +118 and +119 were rejected and never fired later, held or released. Presses at +120 and +121 were accepted on that tick.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/dash-rules.json"]
+    },
+    {
+      "id": "A3",
+      "status": "PASS",
+      "observed": "Walked to about 1 unit (0.99) from the left wall and dashed. Stopped at x 0.900, which is contact for a creature 0.8 wide, and never went past it. Charge spent, a press at mid-cooldown rejected, ready exactly 120 ticks after the dash began. Same result from 0.39 units and when already touching the wall. The only wall reachable by ordinary play on this side was tested; the right wall is behind the door.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/dash-rules.json"]
+    },
+    {
+      "id": "A4",
+      "status": "PASS",
+      "observed": "Paused 44 to 51 ticks into the cooldown (75, 76, 69 and 75 ticks left) with Escape, P, the Pause button and focus loss, then waited 2 s with a walk key held for the wait. Tick, position, cooldown and events did not change. After resuming, ready came exactly 120 simulation ticks after the dash began each time. A pause 6 ticks into a dash also froze, and the dash still finished 3.000 units long.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/flow.json", "tests/qa/evidence/test-6b67efb89dff/a4-Escape-start.png", "tests/qa/evidence/test-6b67efb89dff/a4-Escape-after2s.png"]
+    },
+    {
+      "id": "A5",
+      "status": "PASS",
+      "observed": "Restarted with R mid-cooldown, with R mid-dash with keys held, and with the Restart the room button. Each new run was ready on its first reading, with no dash, ready or fall event for 1.6 s, and a new press dashed. After 25 rapid dash-and-restart pairs the creature stood at the start, ready, with one run_started per attempt and the clock still at about 120 ticks a second.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/flow.json"]
+    },
+    {
+      "id": "A6",
+      "status": "PASS",
+      "observed": "Finished on attempt 1 with arrows and Space, D and X, gamepad stick, gamepad d-pad, and touch. Every run landed on the island, then the goal, then cleared, in 3.16 to 3.24 s for keyboard and gamepad. The place() helper was not used. Input trace, position log and clip are saved.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/DASH_01-input-trace.json", "tests/qa/evidence/test-6b67efb89dff/a6-clip.webm", "tests/qa/evidence/test-6b67efb89dff/a6-keyboard-cleared.png", "tests/qa/evidence/test-6b67efb89dff/clears.json", "tests/qa/evidence/test-6b67efb89dff/touch.json"]
+    },
+    {
+      "id": "A7",
+      "status": "PASS",
+      "observed": "Walking off the first ledge showed 'You fell. Back to the start, and try again.' One tap of Space, Shift or X (also Enter, R or a click on Try again) began attempt 2 at the start with the dash ready and no dash spent. Holding Space through the fall is a separate defect, listed below.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/flow.json", "tests/qa/evidence/test-6b67efb89dff/a7-fallen.png", "tests/qa/evidence/test-6b67efb89dff/a7-restarted.png"]
+    },
+    {
+      "id": "A9",
+      "status": "PASS",
+      "observed": "With an on-disk profile and the browser fully closed between steps, the title showed the best time of 3.22 s after relaunch, and a slower 4.10 s run did not replace it. Older number-only saves of 2.5 and 9 loaded as best times. Broken text, an empty string and wrong-typed fields were each copied to one-dash-save-unreadable, and the game stayed playable and saved a new best.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/save.json", "tests/qa/evidence/test-6b67efb89dff/a9-relaunch-title.png"]
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "observed": "Presses 1, 2, 5, 9 and 10 ticks after walking off started the dash at y 0, stayed at y 0 and landed on the island. At 11, 12 and 20 ticks the press was rejected as airborne with the dash still ready.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/dash-rules.json"]
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "observed": "With A, B, Y, Back, Start, d-pad right or the stick held, a window blur left the game paused, and it stayed paused through 0.7 s of regained focus and through the release. A fresh press of A or Start then resumed. A hidden tab behaved the same with A held. Focus loss was simulated with browser events, not by switching real windows. A controller that drops out while held is a separate defect, listed below.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/flow.json", "tests/qa/evidence/test-6b67efb89dff/a11-paused-held.png", "tests/qa/evidence/test-6b67efb89dff/pad-ui.json"]
+    }
+  ],
+  "changed_files": [],
+  "unverified": [
+    "Whether the dash feels good and the timing is clear. Only a person can judge.",
+    "Mashing dash while falling can dismiss the failure message almost at once and spend the new dash on the next tap. It follows the written rules; a person should decide whether it feels right.",
+    "Real controllers, real phones, real window switching, Firefox and Safari were not tested.",
+    "Audio cues were not listened to.",
+    "Full or blocked browser storage was not tested.",
+    "Touch: walking on with one finger while lifting only the dash finger. The test tool reported both fingers up together.",
+    "clears.json contains one failed touch run. The cause was the test script lifting both fingers at once; touch.json holds the corrected runs, which pass.",
+    "A Space press in the first 12 ms or so after resuming can be ignored. That is under one frame, faster than a person can press, so it is not listed as a defect.",
+    "held-keys.json also shows a resume when Space keeps repeating after a simulated focus loss. A real unfocused window would not get those repeats, so it is not claimed as an A11 failure."
+  ],
+  "next_owner": "producer",
+  "next_action": "Every ticket check passes. Decide whether the held-Space defect should be fixed before this build goes to the owner.",
+  "defects": [
+    {
+      "severity": "major",
+      "check": null,
+      "steps": [
+        "Case 1: start a run, press and hold Space, press Escape while still holding, wait for key repeat, then let go of Space.",
+        "Case 2: hold Space from the second dash until the creature reaches the door, keep holding briefly, then let go.",
+        "Case 3: walk off the first ledge, hold Space while falling, keep holding after 'You fell' appears, then let go."
+      ],
+      "expected": "Pause, result and failure screens stay until a fresh press, as they do when X is held.",
+      "actual": "Letting go of Space activates the focused button. The pause ends, the result screen closes and a new run starts, or the room restarts. Needs keyboard auto-repeat, which real keyboards send. X is not affected. Enter held through a fall restarts even before release.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/held-keys.json", "tests/qa/evidence/test-6b67efb89dff/held-Space-repeat-before-release.png"]
+    },
+    {
+      "severity": "minor",
+      "check": null,
+      "steps": ["Open the title, pause or failure screen.", "Press Tab to move to the second button.", "Press Shift+Tab to go back."],
+      "expected": "Focus moves back one button.",
+      "actual": "Shift is also a dash key, so pressing it starts, resumes or restarts the game at once. Keyboard users cannot move backwards through a menu.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/reach.json", "tests/qa/evidence/test-6b67efb89dff/menu-shift-tab-paused.png"]
+    },
+    {
+      "severity": "minor",
+      "check": null,
+      "steps": ["Play with a gamepad and hold A, Start or Back.", "Lose window focus, so the game pauses.", "Let the controller disconnect and reconnect with the button still held."],
+      "expected": "The game stays paused until the button is released and pressed again.",
+      "actual": "It resumes as soon as the controller returns, or restarts the room if Back was held. Simulated controller; not tried on real hardware.",
+      "evidence": ["tests/qa/evidence/test-6b67efb89dff/pad-ui.json"]
+    }
+  ]
+}

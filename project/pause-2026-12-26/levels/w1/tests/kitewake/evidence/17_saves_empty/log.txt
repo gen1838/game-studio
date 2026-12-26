@@ -1,0 +1,24 @@
+   0.02 BUILD kite-a885a62bd590 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Choose a flight   <@Button@21>
+   0.05 TEXT+ Settings   <@Button@22>
+   0.05 TEXT+ Leave the game   <@Button@23>
+   0.05 TEXT+ Choose   <@Label@25>
+   0.05 TEXT+ Your saved progress was damaged. A copy was kept and an older one is in use.   <@Label@29>
+   0.62 PICTURE title  wall 1 s
+   0.62 problem 'damaged', won flights ["the_letter"]
+   0.72 EVENT phase_changed title harbour
+   0.75 TEXT+ Harbour   <@Control@85>
+   0.75 TEXT+ Next   <@Label@87>
+   0.75 TEXT+ Pasco's Stairs   <@Control@88>
+   0.75 TEXT+ Carry the honey boxes up to the top hives.   <@Label@89>
+   0.75 TEXT+ The lane book   <@Button@92>
+   0.75 TEXT+ Title screen   <@Button@96>
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   0.75 TEXT- Your saved progress was damaged. A copy was kept and an older one is in use.
+   1.77 PICTURE then  wall 2 s
+   1.77 phase harbour
+   1.77 SAVE FILE 
+   1.77 END errors=0

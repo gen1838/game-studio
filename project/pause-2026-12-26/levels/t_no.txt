@@ -1,0 +1,9 @@
+ open beginner 1: 240 s, ended false, steps at [], falls 3 [["bolt", (-1173, 243, 3369), 66.7], ["bolt", (-1115, 239, 3349), 136.2], ["bolt", (-1058, 240, 3638), 194.7]], whistles 31, stopped by rock 4, hidden at most 5 s, her hull 0.94, my hits { "vesna": 1 }, 
+ open beginner 2: 227 s, ended true, steps at [187.7, 223.9], falls 3 [["bolt", (-810, 243, 1978), 56.1], ["bolt", (-415, 242, 3731), 113.9], ["bolt", (-2245, 251, 3115), 213.4]], whistles 34, stopped by rock 3, hidden at most 5 s, her hull 0.00, my hits { "vesna": 2 }, 
+ open beginner 3: 75 s, ended true, steps at [68.5, 68.5], falls 0 [], whistles 8, stopped by rock 1, hidden at most 4 s, her hull 0.00, my hits { "vesna": 10 }, 
+ open beginner 4: 240 s, ended false, steps at [], falls 3 [["bolt", (-1407, 241, 3006), 65.9], ["bolt", (-906, 242, 3725), 142.0], ["bolt", (-20, 237, 2281), 209.6]], whistles 32, stopped by rock 4, hidden at most 5 s, her hull 0.76, my hits { "vesna": 4 }, 
+ rocks beginner 1: 240 s, ended false, steps at [30.8], falls 2 [["bolt", (-2753, 239, 2797), 117.2], ["bolt", (-2128, 236, 3202), 230.3]], whistles 28, stopped by rock 3, hidden at most 9 s, her hull 1.00, my hits {  }, 
+ rocks beginner 2: 217 s, ended true, steps at [30.8, 213.6], falls 1 [["bolt", (-2500, 237, 3336), 94.9]], whistles 23, stopped by rock 3, hidden at most 9 s, her hull 0.00, my hits { "vesna": 13 }, 
+ rocks beginner 3: 240 s, ended false, steps at [30.8], falls 2 [["bolt", (-2452, 244, 3234), 95.0], ["bolt", (-2585, 240, 3168), 200.0]], whistles 26, stopped by rock 3, hidden at most 9 s, her hull 1.00, my hits {  }, 
+ rocks beginner 4: 240 s, ended false, steps at [30.8], falls 2 [["bolt", (-2559, 241, 3720), 129.1], ["bolt", (-2234, 238, 3018), 237.7]], whistles 26, stopped by rock 3, hidden at most 9 s, her hull 0.17, my hits { "vesna": 10 }, 
+DONE

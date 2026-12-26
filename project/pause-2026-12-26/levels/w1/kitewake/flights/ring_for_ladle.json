@@ -1,0 +1,38 @@
+{
+  "order": 5,
+  "title": "Ring for {ladle}",
+  "about": "Find the harbour by ear.",
+  "story": "a2_f5",
+  "next": "out_of_the_sun",
+  "sea_level": 0,
+  "time_of_day": 8.5,
+  "islands": ["ladle", "shrug", "doorstep", "doorstep_low"],
+  "start": {"position": [430, 300, 515], "yaw": 140, "pitch": 0, "speed": 34},
+  "crossbow": false,
+
+  "air": [
+    {"id": "bowl_cloud", "kind": "cloud", "at": [1000, 400, 1200], "size": [900, 600, 900], "hole": {"at": [1000, 160, 1200], "size": [180, 100, 180]},
+      "note": "White from under the harbour to beyond the ceiling: there is no way out upwards, and the bowl's rim lies hidden in it. A small clear room is left over the deck."}
+  ],
+  "bells": [{"id": "ladle", "place": [1020, 163, 1183]}],
+
+  "steps": [
+    {"id": "find", "piece": "ring", "bell": "ladle", "within": 85, "goal": "a2_f5_goal", "hint": "a2_f5_hint"},
+    {"id": "land", "piece": "land", "on": "ladle.harbour"}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f5_100", "when": {"at": 1.5}},
+    {"say": "a2_f5_110", "when": {"cloud": true}, "button": "bell"},
+    {"say": "a2_f5_120", "when": {"heard_after": 1.5}},
+    {"say": "a2_f5_130", "when": {"heard_within": 1, "after": "a2_f5_120"}},
+    {"say": "a2_f5_140", "when": {"rang_early": 1.5}, "repeat": 10, "most": 2},
+    {"say": "a2_f5_150", "when": {"behind": true}},
+    {"say": "a2_f5_160", "when": {"cloud": true, "near": "ladle.harbour", "within": 215, "faster": 36}},
+    {"say": "a2_f5_170", "when": {"cloud": true, "no_ring": 20}, "repeat": 20, "most": 2},
+    {"say": "a2_f5_180", "when": {"cloud": false, "near": "ladle.harbour", "within": 100}},
+    {"say": "a2_f5_190", "when": {"falls": 1, "back": 3}},
+    {"say": "a2_f5_200", "when": {"falls": 2, "back": 3}, "repeat": 15}
+  ]
+}

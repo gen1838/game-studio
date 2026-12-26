@@ -15,7 +15,7 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 5★ | **Ring for Ladle.** Land by ear | Ring, wait, creep closer | Ladle's bowl, full of cloud | Ilka melts a bell | 7; teaches bell | Ring, land. M
 6★ | **Out of the Sun.** He hides in light | Fight for the sunny side | Shrug; low sun | Barnaby duels for his signature | 7; teaches sun | Fight. M
 7★ | **Nine to Me.** Rescue | Find him, lead him out | Cloud bank | Barnaby's fear; he signs | 7; teaches wake | Race, ring, lead. L
-8L | **The Goose.** Catching | Hook drifting crates, slow and straight | Halfloaf; light wind | One crate is furious | 6; teaches line | Carry. M
+8L | **The Goose.** Catching | Hook drifting crates, slow and straight | Halfloaf; light wind | One crate is furious | 2.5 measured; teaches line | Carry. M
 9 | **Stop, Thief.** Chase, no shooting | Weave through washing, hook dropped post | Halfloaf's roofs; clear | Fergus corrects letters | 6; tests line | Race, carry. M
 10L | **Two Bells.** Which one lies? | Four choices; wrong costs time | Reef in cloud | Ilka tests your ear | 5; teaches false bell | Ring. S
 11 | **Wrong Note.** The trap | Refuse the lure, force him out | Cloud banks | Fergus strikes from white | 8; tests 10 | Ring, fight. M
@@ -38,7 +38,7 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 27★ | **The Worst Pilot's Pace.** Leading blind | See section 4 | Whole lane; white | Twelve villagers; Maud signs | 8; tests 5, 25 | Lead, ring. L
 28★ | **Spring.** Being led | Fly in Jory's wake | Lane; sun, one island lit | Maud's blank page | 4; a rest | Race. S
 
-**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated seconds in the air, no falls: flight 1: lessons 38 to 65 for late newcomers, then the race, 89 to 119; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107, each step with 270 degrees in warm air. No person has flown them. **Built since, simulated, seconds.** 3, 20 fights each: clumsy 122, beginner 101, all won. **Known miss (FAIL), accepted by the designer for 27 December:** clumsy, never climbs: 17 won (limit 18), median 368 (limit 300). Cause unknown; tested after the 27th. **An opening** (313 measured): at most 4.0 in view, up to 16 from the first open moment; the limit of 4 means in view. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7: 163 to 236. Total length: `project/kitewake/length.md`.
+**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated seconds in the air, no falls: flight 1: lessons 38 to 65 for late newcomers, then the race, 89 to 119; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107 (measured before a stair was done by height in its warm air, 26 December). **Built since, simulated, seconds.** 3, 20 fights each: clumsy 122, beginner 101, all won. **Known miss (FAIL), accepted by the designer for 27 December:** clumsy, never climbs: 17 won (limit 18), median 368 (limit 300). Cause unknown. **An opening** (313 measured): at most 4.0 in view, up to 16 from the first open moment; the limit of 4 means in view. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7: 163 to 236. 8, not switched on yet: careful 144 to 147; goose alone: slow 10, fast 32. 16, not switched on: 156 to 256, once 387; second turn: flying on 53, striking first 77, only showing them to her: never. Total length: `project/kitewake/length.md`.
 
 **Closest pair: 7 and 23,** both searching cloud. In 7 he answers your bell. In 23 nobody does: silence it and stay under 25 m/s, or Jory's glow fades.
 
@@ -111,6 +111,5 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 - **First prototype:** the design says 120 m up needs warm air. By my sums, a pull-up then a gentle climb gains 137 over 500 m. Use 160.
 - **Fallback:** regions one and four hold 12 flights, not 13; I added 23. Ilka and Jory must replace Fergus's and Vesna's bells.
 - **Lost in cloud:** only 60 m deep, so anyone climbs out in 21 s. Flight 7 needs a 250 m bank; the last day, white above the warm air.
-- **Duel:** the story's cloud rises mid-flight; the design forbids that. High cloud comes *down*.
-- **Vesna** attacks before long shots are taught. In flight 4 she uses none.
+- **Duel:** cloud never rises mid-flight. High cloud comes *down*.
 - **The story's needs** (its section 9) are accepted: 13, four in the patrol; 14, the one column is the bakery chimney; 21, Maud's scene; 23, Jory never answers; 24, Pasco's door last; 26 and 27, the great bell (`Effects.great_bell` beside `Sound.ring`, so that deaf players see it; the harbour in 21 needs its own Effects node); the choice after 27.

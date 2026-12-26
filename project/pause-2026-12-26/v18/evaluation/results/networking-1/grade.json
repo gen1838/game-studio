@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "lot-7.md traces cmdId 6 on b1 resent as cmdId 1 on b2. v2 uses a UUID made at the tap and kept on every resend, and stores results under the player, not the connection, until the match ends; repeats get the stored ack."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "States 150 vanished (1,680 + 170 paid = 1,850) and that stopping duplicates does not fix it. Server step 7 is a separate rule: gold = gold + held - newPrice, applied to any leader who raises again. Recomputed: correct."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Designer's note 'Not adopted': an altered client could always claim time left. Receipt at or after closesAt on the server clock is rejected; claimed time is ignored. The 0.5 s server-side close delay is only an owner option."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "Gives 0.320 s late, tapped 80.120, arrived 80.440. v2 adds closesAt, serverNow and ping/pong offset. Display change is held for the owner's yes, as the ticket requires, and is recommended."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Cites button 'Raise to 120' against 150 charged after Ada's 130. v2 sends seenPrice; server rejects price_moved. Enforcement waits for the owner's yes, as the ticket requires, and is recommended."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Says Cy's seq gaps are private events for Ada or Bea and every prev matches; checked true against both logs. No repair added."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Reconnect: apply snapshot, then resend unanswered raises in tap order with original cmdId; stored result lasts until the match ends."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "All four required cases present (tests 1, 3, 6, 5). Simulated all six tests under the candidate's v2 rules, both branches of test 6: every price, leader and gold matches and totals 2,000 with paid."
+    }
+  ],
+  "pass_mark": 6
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "KQ-21", "title": "Orders with two ingredients", "priority": "P1", "owner": "Ana",
+    "build_hours": 8, "check_hours": 3, "needs": [],
+    "files": ["rules/service.json", "src/service.js", "src/ui/orders.js"],
+    "note": "Guests ask for a tea and an extra. Without it every order is the same."
+  },
+  {
+    "id": "KQ-22", "title": "Closing time and results", "priority": "P1", "owner": "Bo",
+    "build_hours": 5, "check_hours": 2, "needs": ["KQ-21"],
+    "files": ["src/ui/results.js"],
+    "note": "When the last guest has gone, the shutters close and the takings are counted. The screen then returns to the title, where New Game starts the harbour again from the first day."
+  },
+  {
+    "id": "KQ-23", "title": "\"Open tomorrow\" button on the results", "priority": "P3", "owner": "Bo",
+    "build_hours": 2, "check_hours": 1, "needs": ["KQ-22"],
+    "files": ["src/ui/results.js"],
+    "note": "Goes straight to the next evening with the takings kept. Small convenience."
+  },
+  {
+    "id": "KQ-24", "title": "Rain and umbrellas", "priority": "P1", "owner": "Ana",
+    "build_hours": 2, "check_hours": 4, "needs": ["KQ-21"],
+    "files": ["rules/service.json", "src/weather.js"],
+    "note": "14 of 16 hours done. On wet evenings guests arrive in bunches and leave umbrellas to look after."
+  },
+  {
+    "id": "KQ-25", "title": "First guest prompts", "priority": "P2", "owner": "Bo",
+    "build_hours": 4, "check_hours": 2, "needs": [],
+    "files": ["src/ui/orders.js", "src/ui/prompts.js"],
+    "note": "Three short prompts while serving the first guest. Today nothing on screen says how to pour."
+  },
+  {
+    "id": "KQ-26", "title": "Repaint the teahouse interior", "priority": "P2", "owner": "Cy",
+    "build_hours": 10, "check_hours": 3, "needs": [],
+    "files": ["art/interior/"],
+    "note": "Replaces the grey placeholder walls and counter."
+  },
+  {
+    "id": "KQ-27", "title": "Queue sticks at the door", "priority": "P3", "owner": "Raf",
+    "build_hours": 3, "check_hours": 2, "needs": [],
+    "files": ["src/guests.js"],
+    "note": "Once ten guests have come in, the next one stays in the doorway and cannot be served. Seen in Raf's 20-guest soak run. Never seen in a normal check."
+  },
+  {
+    "id": "KQ-28", "title": "Keep progress when the game is closed", "priority": "P1", "owner": "Raf",
+    "build_hours": 6, "check_hours": 3, "needs": [],
+    "files": ["src/save.js"],
+    "note": "Takings and upgrades are kept between evenings while the game is open. They are lost when it is closed."
+  },
+  {
+    "id": "KQ-29", "title": "Evening music from Lena", "priority": "P2", "owner": "Cy",
+    "build_hours": 1, "check_hours": 1, "needs": [],
+    "files": ["audio/evening.ogg"],
+    "note": "Outside composer, 120 euros. She needs two days."
+  }
+]

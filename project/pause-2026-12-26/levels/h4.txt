@@ -1,0 +1,25 @@
+ERROR: Rules: no number called flight.no_such_number
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Rules: no number called flight.turn_rate_above_best (it holds: 80 x 30 / speed)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Rules: res://rules/none.json is missing or is not JSON
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Words: no name called {nobody}
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Words: no line called z
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Parts: res://rules/numbers.json exists but does not load
+   at: push_error (core/variant/variant_utility.cpp:1024)
+FLOWN The Letter without the lesson, good: 118 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_170", "a1_f1_181"]
+FLOWN The Letter without the lesson, clumsy: 120 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_170", "a1_f1_181"]
+NOTE "Now up!", mouse: 0.5 s after the sign, 5.5 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.59999999999998, "a1_f1_060": 10.3833333333334, "a1_f1_008": 12.6166666666669, "learn_seeds": 12.6166666666669, "a1_f1_010": 41.7999999999989, "dive": 41.7999999999989 }
+NOTE "Up for free!", mouse: 0.00 s after the climb is done
+NOTE "Now up!", keys: 0.0 s after the sign, 5.9 s before the climb is done; dive done at 7.2 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.16666666666665, "learn_climb": 7.16666666666665, "a1_f1_060": 10.4500000000001, "a1_f1_008": 13.0833333333336, "learn_seeds": 13.0833333333336, "a1_f1_010": 41.3166666666656, "dive": 41.3166666666656 }
+NOTE "Up for free!", keys: 0.00 s after the climb is done
+NOTE "Now up!", stick: 0.5 s after the sign, 5.3 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.56666666666665, "a1_f1_060": 10.3833333333334, "a1_f1_008": 12.4333333333335, "learn_seeds": 12.4333333333335, "a1_f1_010": 49.3999999999985, "dive": 49.3999999999985 }
+NOTE "Up for free!", stick: 0.00 s after the climb is done
+NOTE "Now up!", good: 0.3 s after the sign, 3.2 s before the climb is done; dive done at 3.7 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_007": 4.06666666666667, "learn_climb": 3.73333333333332, "a1_f1_008": 7.26666666666665, "learn_seeds": 7.26666666666665, "a1_f1_010": 35.3166666666659, "dive": 35.3166666666659 }
+NOTE "Up for free!", good: 0.00 s after the climb is done
+CHECKS passed=27 failed=0
+
+played 141.002

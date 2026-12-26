@@ -1,0 +1,1340 @@
+[
+ {
+  "label": "360x640 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    342,
+    342
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     423.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     117,
+     238.6
+    ],
+    "sound": [
+     129,
+     190.6,
+     298.1,
+     238.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x740 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    342,
+    342
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     423.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     117,
+     238.6
+    ],
+    "sound": [
+     129,
+     190.6,
+     298.1,
+     238.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    177,
+    177
+   ],
+   "rects": {
+    "menu": [
+     104,
+     39.6,
+     536,
+     216.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     120,
+     152.9,
+     203,
+     200.9
+    ],
+    "sound": [
+     215,
+     152.9,
+     384.1,
+     200.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     182.8,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x740 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     182.8,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186,
+     57.5
+    ],
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   },
+   "buttons": {
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   }
+  }
+ },
+ {
+  "label": "1920x1080 title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    342,
+    342
+   ],
+   "rects": {
+    "menu": [
+     744,
+     88,
+     1176,
+     429.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     774,
+     229.6,
+     857,
+     277.6
+    ],
+    "sound": [
+     869,
+     229.6,
+     1038.1,
+     277.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "1920x1080 ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     57.6,
+     48,
+     113.6,
+     104
+    ],
+    "label": [
+     124.8,
+     62.5,
+     224.4,
+     89.5
+    ],
+    "pause": [
+     1763.9,
+     48,
+     1862.4,
+     96
+    ]
+   },
+   "buttons": {
+    "pause": [
+     1763.9,
+     48,
+     1862.4,
+     96
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x740 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186.7,
+     57.5
+    ],
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   },
+   "buttons": {
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x740 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    462,
+    462
+   ],
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "menu": [
+     16,
+     82,
+     344,
+     543.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     148.4,
+     238.6
+    ],
+    "again": [
+     34,
+     250.6,
+     219.8,
+     298.6
+    ],
+    "sound": [
+     34,
+     310.6,
+     203,
+     358.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    462,
+    462
+   ],
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "menu": [
+     16,
+     82,
+     344,
+     543.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     148.4,
+     238.6
+    ],
+    "again": [
+     34,
+     250.6,
+     219.8,
+     298.6
+    ],
+    "sound": [
+     34,
+     310.6,
+     203,
+     358.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    237,
+    237
+   ],
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186.7,
+     57.5
+    ],
+    "menu": [
+     202.7,
+     39.6,
+     604.8,
+     276.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     218.7,
+     152.9,
+     333.1,
+     200.9
+    ],
+    "again": [
+     345.1,
+     152.9,
+     530.9,
+     200.9
+    ],
+    "sound": [
+     218.7,
+     212.9,
+     387.7,
+     260.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "1920x1080 recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     57.6,
+     48,
+     113.6,
+     104
+    ],
+    "label": [
+     124.8,
+     62.5,
+     225.1,
+     89.5
+    ],
+    "pause": [
+     1763.9,
+     48,
+     1862.4,
+     96
+    ]
+   },
+   "buttons": {
+    "pause": [
+     1763.9,
+     48,
+     1862.4,
+     96
+    ]
+   }
+  }
+ },
+ {
+  "label": "1920x1080 paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    402,
+    402
+   ],
+   "rects": {
+    "icon": [
+     57.6,
+     48,
+     113.6,
+     104
+    ],
+    "label": [
+     124.8,
+     62.5,
+     225.1,
+     89.5
+    ],
+    "menu": [
+     744,
+     88,
+     1176,
+     489.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     774,
+     229.6,
+     888.4,
+     277.6
+    ],
+    "again": [
+     900.4,
+     229.6,
+     1086.2,
+     277.6
+    ],
+    "sound": [
+     774,
+     289.6,
+     943,
+     337.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x740 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    235,
+    235
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     316.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     159.1,
+     238.6
+    ],
+    "sound": [
+     34,
+     250.6,
+     203,
+     298.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x740: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "360x640 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    235,
+    235
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     316.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     159.1,
+     238.6
+    ],
+    "sound": [
+     34,
+     250.6,
+     203,
+     298.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "640x360 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    177,
+    177
+   ],
+   "rects": {
+    "menu": [
+     104,
+     39.6,
+     536,
+     216.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     120,
+     152.9,
+     245.1,
+     200.9
+    ],
+    "sound": [
+     257.1,
+     152.9,
+     426.2,
+     200.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "1920x1080 fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    220,
+    220
+   ],
+   "rects": {
+    "menu": [
+     744,
+     88,
+     1176,
+     307.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     774,
+     229.6,
+     899.1,
+     277.6
+    ],
+    "sound": [
+     911.1,
+     229.6,
+     1080.2,
+     277.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "1920x1080: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "640x360-touch title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    177,
+    177
+   ],
+   "rects": {
+    "menu": [
+     104,
+     39.6,
+     536,
+     216.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     120,
+     152.9,
+     203,
+     200.9
+    ],
+    "sound": [
+     215,
+     152.9,
+     384.1,
+     200.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-touch title: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    342,
+    342
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     423.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     117,
+     238.6
+    ],
+    "sound": [
+     129,
+     190.6,
+     298.1,
+     238.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-touch ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186,
+     57.5
+    ],
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ],
+    "touch-left": [
+     16,
+     272,
+     88,
+     344
+    ],
+    "touch-right": [
+     100,
+     272,
+     172,
+     344
+    ],
+    "touch-dash": [
+     520,
+     272,
+     624,
+     344
+    ]
+   },
+   "buttons": {
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ],
+    "touch-left": [
+     16,
+     272,
+     88,
+     344
+    ],
+    "touch-right": [
+     100,
+     272,
+     172,
+     344
+    ],
+    "touch-dash": [
+     520,
+     272,
+     624,
+     344
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-touch ready: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     182.8,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ],
+    "touch-left": [
+     16,
+     552,
+     88,
+     624
+    ],
+    "touch-right": [
+     100,
+     552,
+     172,
+     624
+    ],
+    "touch-dash": [
+     240,
+     552,
+     344,
+     624
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ],
+    "touch-left": [
+     16,
+     552,
+     88,
+     624
+    ],
+    "touch-right": [
+     100,
+     552,
+     172,
+     624
+    ],
+    "touch-dash": [
+     240,
+     552,
+     344,
+     624
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-touch recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ],
+    "touch-left": [
+     16,
+     552,
+     88,
+     624
+    ],
+    "touch-right": [
+     100,
+     552,
+     172,
+     624
+    ],
+    "touch-dash": [
+     240,
+     552,
+     344,
+     624
+    ]
+   },
+   "buttons": {
+    "pause": [
+     245.5,
+     14,
+     344,
+     62
+    ],
+    "touch-left": [
+     16,
+     552,
+     88,
+     624
+    ],
+    "touch-right": [
+     100,
+     552,
+     172,
+     624
+    ],
+    "touch-dash": [
+     240,
+     552,
+     344,
+     624
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-touch recharging: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": null,
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186.7,
+     57.5
+    ],
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ],
+    "touch-left": [
+     16,
+     272,
+     88,
+     344
+    ],
+    "touch-right": [
+     100,
+     272,
+     172,
+     344
+    ],
+    "touch-dash": [
+     520,
+     272,
+     624,
+     344
+    ]
+   },
+   "buttons": {
+    "pause": [
+     522.3,
+     16,
+     620.8,
+     64
+    ],
+    "touch-left": [
+     16,
+     272,
+     88,
+     344
+    ],
+    "touch-right": [
+     100,
+     272,
+     172,
+     344
+    ],
+    "touch-dash": [
+     520,
+     272,
+     624,
+     344
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-touch paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    237,
+    237
+   ],
+   "rects": {
+    "icon": [
+     19.2,
+     16,
+     75.2,
+     72
+    ],
+    "label": [
+     86.4,
+     30.5,
+     186.7,
+     57.5
+    ],
+    "menu": [
+     202.7,
+     39.6,
+     604.8,
+     276.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     218.7,
+     152.9,
+     333.1,
+     200.9
+    ],
+    "again": [
+     345.1,
+     152.9,
+     530.9,
+     200.9
+    ],
+    "sound": [
+     218.7,
+     212.9,
+     387.7,
+     260.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-touch paused: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    462,
+    462
+   ],
+   "rects": {
+    "icon": [
+     16,
+     14,
+     72,
+     70
+    ],
+    "label": [
+     83.2,
+     28.5,
+     183.5,
+     55.5
+    ],
+    "menu": [
+     16,
+     82,
+     344,
+     543.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     148.4,
+     238.6
+    ],
+    "again": [
+     34,
+     250.6,
+     219.8,
+     298.6
+    ],
+    "sound": [
+     34,
+     310.6,
+     203,
+     358.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-touch fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    177,
+    177
+   ],
+   "rects": {
+    "menu": [
+     104,
+     39.6,
+     536,
+     216.9
+    ]
+   },
+   "buttons": {
+    "main": [
+     120,
+     152.9,
+     245.1,
+     200.9
+    ],
+    "sound": [
+     257.1,
+     152.9,
+     426.2,
+     200.9
+    ]
+   }
+  }
+ },
+ {
+  "label": "640x360-touch: no page errors",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "label": "360x640-touch fallen: buttons fully visible, no overlaps",
+  "pass": true,
+  "detail": {
+   "overlaps": [],
+   "problems": [],
+   "menuScroll": [
+    235,
+    235
+   ],
+   "rects": {
+    "menu": [
+     16,
+     82,
+     344,
+     316.6
+    ]
+   },
+   "buttons": {
+    "main": [
+     34,
+     190.6,
+     159.1,
+     238.6
+    ],
+    "sound": [
+     34,
+     250.6,
+     203,
+     298.6
+    ]
+   }
+  }
+ },
+ {
+  "label": "360x640-touch: no page errors",
+  "pass": true,
+  "detail": []
+ }
+]

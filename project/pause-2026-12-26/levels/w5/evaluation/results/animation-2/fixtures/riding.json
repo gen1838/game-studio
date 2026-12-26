@@ -1,0 +1,10 @@
+{
+  "gait_speed_m_per_s": {"walk": 1.5, "trot": 4.5, "canter": 7.0, "gallop": 10.5},
+  "note": "Every mount moves at the same speed in the same gait.",
+  "jump": {
+    "lift_starts": "on the frame the button is pressed",
+    "time_in_air_s": 0.8,
+    "approach": "none, the player may jump at any time from a canter or gallop"
+  },
+  "mounts": {"cob": {"model_scale": 1.0}, "fell_pony": {"model_scale": 0.8}}
+}

@@ -1,0 +1,14 @@
+{
+  "storm_warning": {
+    "text": "Storm surge: shut the gates",
+    "rect": [440, 72, 400, 64],
+    "z": 10,
+    "font_px": 22,
+    "colour": "#FFFFFF on #7A1F1F",
+    "shows_for_s": 3.0,
+    "starts": "when the storm state begins",
+    "sound": "bell_low"
+  },
+  "water_gauge": {"rect": [24, 72, 96, 640], "z": 10},
+  "clock": {"rect": [1120, 24, 136, 48], "z": 10, "font_px": 22}
+}

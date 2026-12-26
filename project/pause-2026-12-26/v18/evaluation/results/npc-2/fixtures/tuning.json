@@ -1,0 +1,23 @@
+{
+  "perception": {
+    "gainPerSecondNear": 1.0,
+    "gainPerSecondFar": 0.6,
+    "nearMetres": 4,
+    "roomMeter": "shared-sum",
+    "chaseAt": 1.0,
+    "decayPerSecond": 0.2
+  },
+  "actions": {
+    "patrolScore": 0.35,
+    "investigateScore": 0.70,
+    "protectMaxScore": 0.90,
+    "protectFullAtMetres": 12,
+    "chaseScore": 1.0,
+    "holdExitScore": 1.0,
+    "currentActionBonus": 0.05
+  },
+  "movement": { "walkMetresPerSecond": 2.4, "runMetresPerSecond": 4.6 },
+  "noise": { "hearMetres": 14, "staysLiveSeconds": 8, "lookSeconds": 2 },
+  "thinking": { "thinksPerSecond": 4, "spreadAcrossFrames": true, "thinkNowOnAlarm": true },
+  "paths": { "maxRequestsPerFrame": 0, "onNoPath": "retry-next-think" }
+}

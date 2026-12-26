@@ -1,0 +1,14 @@
+{
+  "exported_from": "game/data/bosses/quarry_warden.tres",
+  "ticks_per_second": 20,
+  "hammer_slam": {
+    "wind_up_starts_tick": 0,
+    "hurts_from_tick": 18,
+    "hurts_until_tick": 21,
+    "shape": "circle",
+    "radius_m": 3.5,
+    "damage": 40,
+    "knock_back_m": 1.5,
+    "warden_recovers_tick": 58
+  }
+}

@@ -31,10 +31,15 @@ extends RefCounted
 ##   attacks: pennants since the step began  attacks_over: attacks ended since the start      quiet: none under way
 ##   dodge: how he met the last one, "clean", "early", "late" or "stayed", for a moment after it
 ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
+##   felled_by_friend: that rival has fallen, and the last hit was not the player's
 ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
+##   hurt: a bolt hit the player in the last so many seconds
+## With "cover": a rival's name, in the flight's file:
+##   hidden: so many seconds with rock between him and the player
+##   sheltered: a bolt of his flew past while the player was hidden, in the last so many seconds
 ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
 ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
 ##   posted: the letter from that door was delivered
@@ -94,6 +99,11 @@ var player: Node3D = null
 var kites: Dictionary = {}
 var pilots: Dictionary = {}
 
+## Seconds with rock between the player and the kite that the flight calls "cover".
+var hidden := 0.0
+var sheltered_at := -INF
+
+var _dodged_at := -INF
 var _nearest: Dictionary[String, float] = {}
 var _inside: Dictionary[String, bool] = {}
 var _before_deck: Dictionary[String, bool] = {}
@@ -134,6 +144,8 @@ func update(delta: float) -> void:
 		_nearest[id] = minf(_nearest[id], _flat(id))
 	for id: String in decks:
 		_watch_deck(id)
+	if map.flight.has("cover") and bout != null:
+		_watch_cover(map.flight["cover"], delta)
 
 
 func is_true(when: Variant) -> bool:
@@ -183,7 +195,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hurt", "hidden", "sheltered", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -279,6 +291,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return is_here(value) and kites[value].call(&"is_open")
 		"in_front":
 			return is_here(value) and rad_to_deg(Steering.heading(player).angle_to(kites[value].position - player.position)) < 45.0
+		"felled_by_friend":
+			return value in bout.fallen and value in bout.by_friend
 		"fallen":
 			return value in bout.fallen
 		"struck":
@@ -297,6 +311,12 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return is_here(when["kite"]) and kites[when["kite"]].position.y - player.position.y >= value
 		"not_higher":
 			return is_here(when["kite"]) and kites[when["kite"]].position.y - player.position.y <= value
+		"hurt":
+			return bout.hurt_within(value)
+		"hidden":
+			return hidden >= value
+		"sheltered":
+			return seconds - sheltered_at <= value
 		"stalled":
 			return bout.stalled_within(value)
 		"hooked":
@@ -339,6 +359,18 @@ func _reached(kite: String, called: String) -> bool:
 func _flat(id: String) -> float:
 	var at := map.place(id)
 	return Vector2(at.x - player.position.x, at.z - player.position.z).length()
+
+
+func _watch_cover(from: String, delta: float) -> void:
+	var covered := false
+	if is_here(from) and from not in bout.fallen and player.is_inside_tree():
+		var ray := PhysicsRayQueryParameters3D.create(kites[from].position, player.position, 1)
+		covered = not player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+	hidden = hidden + delta if covered else 0.0
+	if bout.dodged_at != _dodged_at:
+		_dodged_at = bout.dodged_at
+		if covered:
+			sheltered_at = seconds
 
 
 ## Counts a landing that was tried and missed: low over the deck's near end, then past its far end.

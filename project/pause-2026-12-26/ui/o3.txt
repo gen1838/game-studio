@@ -1,0 +1,51 @@
+kite-971a4b620855, the working tree, ready after 11.4 s
+FAIL test_core_cover.gd:test_drawn_cover_fills_the_window
+     picture 1: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 1: at (319, 89) of (640, 360) one sees (0.9569, 0.9059, 0.8, 1.0) and not the cover
+     picture 2: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 2: at (319, 89) of (640, 360) one sees (0.9569, 0.9059, 0.8, 1.0) and not the cover
+     picture 3: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 3: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 4: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 4: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 6: place of the cover: wanted [P: (0.0, 0.0), S: (2160.0, 720.0)], found [P: (0.0, 0.0), S: (880.0, 0.0)]
+     picture 6: at (890, 5) of (900, 300) one sees (0.7961, 0.8824, 0.9373, 1.0) and not the cover
+     picture 7: place of the cover: wanted [P: (0.0, 0.0), S: (2160.0, 720.0)], found [P: (0.0, 0.0), S: (880.0, 0.0)]
+     picture 7: at (890, 5) of (900, 300) one sees (0.7961, 0.8824, 0.9373, 1.0) and not the cover
+     picture 8: place of the cover: wanted [P: (0.0, 0.0), S: (2160.0, 720.0)], found [P: (0.0, 0.0), S: (880.0, 0.0)]
+     picture 8: at (890, 5) of (900, 300) one sees (0.7961, 0.8824, 0.9373, 1.0) and not the cover
+     picture 10: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 10: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 11: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 11: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 12: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 12: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 14: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 1280.0)], found [P: (0.0, 0.0), S: (0.0, 560.0)]
+     picture 14: at (4, 9) of (500, 500) one sees (0.8039, 0.8784, 0.9451, 1.0) and not the cover
+     picture 15: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 1280.0)], found [P: (0.0, 0.0), S: (0.0, 560.0)]
+     picture 15: at (4, 9) of (500, 500) one sees (0.8039, 0.8784, 0.9451, 1.0) and not the cover
+     picture 16: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 1280.0)], found [P: (0.0, 0.0), S: (0.0, 560.0)]
+     picture 16: at (4, 9) of (500, 500) one sees (0.8039, 0.8784, 0.9451, 1.0) and not the cover
+     picture 18: place of the cover: wanted [P: (0.0, 0.0), S: (2160.0, 720.0)], found [P: (0.0, 0.0), S: (880.0, 0.0)]
+     picture 18: at (890, 5) of (900, 300) one sees (0.7961, 0.8824, 0.9373, 1.0) and not the cover
+     picture 19: place of the cover: wanted [P: (0.0, 0.0), S: (2160.0, 720.0)], found [P: (0.0, 0.0), S: (880.0, 0.0)]
+     picture 19: at (890, 5) of (900, 300) one sees (0.7961, 0.8824, 0.9373, 1.0) and not the cover
+     picture 20: place of the cover: wanted [P: (0.0, 0.0), S: (2160.0, 720.0)], found [P: (0.0, 0.0), S: (880.0, 0.0)]
+     picture 20: at (890, 5) of (900, 300) one sees (0.7961, 0.8824, 0.9373, 1.0) and not the cover
+     picture 22: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 22: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 23: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 23: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 24: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     picture 24: at (6, 7) of (640, 360) one sees (0.8, 0.8824, 0.9412, 1.0) and not the cover
+     picture 26: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 1280.0)], found [P: (0.0, 0.0), S: (0.0, 560.0)]
+     picture 26: at (4, 9) of (500, 500) one sees (0.8039, 0.8784, 0.9451, 1.0) and not the cover
+     picture 27: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 1280.0)], found [P: (0.0, 0.0), S: (0.0, 560.0)]
+     picture 27: at (4, 9) of (500, 500) one sees (0.8039, 0.8784, 0.9451, 1.0) and not the cover
+     picture 28: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 1280.0)], found [P: (0.0, 0.0), S: (0.0, 560.0)]
+     picture 28: at (4, 9) of (500, 500) one sees (0.8039, 0.8784, 0.9451, 1.0) and not the cover
+     second flight, picture 1: place of the cover: wanted [P: (0.0, 0.0), S: (1280.0, 720.0)], found [P: (0.0, 0.0), S: (0.0, 0.0)]
+     second flight, picture 1: at (63, 323) of (640, 360) one sees (0.1098, 0.1412, 0.2, 1.0) and not the cover
+slowest: test_core_cover.gd:test_drawn_cover_fills_the_window 39.6 s
+1 FAILED, 0 passed in 54 s
+done

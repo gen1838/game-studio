@@ -1,0 +1,168 @@
+{
+  "notes": "Yaw is clockwise from above. At yaw 0, local +x points east.",
+  "pieces": [
+    {
+      "id": "wall_4m",
+      "length_m": 4.0,
+      "triangles": 420,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 2048,
+      "texture_covers_m": 4,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "post",
+      "length_m": 0.4,
+      "triangles": 60,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 1024,
+      "texture_covers_m": 2,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "door_keeper",
+      "length_m": 4.0,
+      "triangles": 1400,
+      "materials": 2,
+      "instanced": false,
+      "casts_shadow": true,
+      "texture_px": 512,
+      "texture_covers_m": 2,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "window_lit",
+      "triangles": 300,
+      "materials": 2,
+      "instanced": false,
+      "casts_shadow": false,
+      "texture_px": 1024,
+      "texture_covers_m": 1,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "roof_4m",
+      "length_m": 4.0,
+      "triangles": 380,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 2048,
+      "texture_covers_m": 4,
+      "nearest_camera_m": 4
+    },
+    {
+      "id": "stair_3m",
+      "rise_m": 3.0,
+      "run_m": 4.0,
+      "triangles": 900,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 1024,
+      "texture_covers_m": 2,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "stair_1m2",
+      "rise_m": 1.2,
+      "run_m": 1.6,
+      "triangles": 420,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 1024,
+      "texture_covers_m": 2,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "stair_1m5",
+      "rise_m": 1.5,
+      "run_m": 2.0,
+      "triangles": 500,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 1024,
+      "texture_covers_m": 2,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "cliff_8m",
+      "length_m": 8.0,
+      "note": "Finished on all four sides. Beds dip 20 degrees toward local +x.",
+      "triangles": 38000,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 2048,
+      "texture_covers_m": 32,
+      "nearest_camera_m": 30
+    },
+    {
+      "id": "pine_bent",
+      "triangles": 5200,
+      "materials": 2,
+      "instanced": true,
+      "casts_shadow": true,
+      "texture_px": 1024,
+      "texture_covers_m": 4,
+      "nearest_camera_m": 8
+    },
+    {
+      "id": "grass_tuft",
+      "triangles": 24,
+      "materials": 1,
+      "instanced": true,
+      "casts_shadow": false,
+      "texture_px": 512,
+      "texture_covers_m": 1,
+      "nearest_camera_m": 3
+    },
+    {
+      "id": "net_float",
+      "triangles": 180,
+      "materials": 3,
+      "instanced": false,
+      "casts_shadow": true,
+      "texture_px": 512,
+      "texture_covers_m": 1,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "boat_upturned",
+      "triangles": 6400,
+      "materials": 2,
+      "instanced": false,
+      "casts_shadow": true,
+      "texture_px": 2048,
+      "texture_covers_m": 4,
+      "nearest_camera_m": 2
+    },
+    {
+      "id": "lighthouse",
+      "value": 0.85,
+      "triangles": 14000,
+      "materials": 3,
+      "instanced": false,
+      "casts_shadow": true,
+      "texture_px": 2048,
+      "texture_covers_m": 16,
+      "nearest_camera_m": 150
+    },
+    {
+      "id": "terrain",
+      "triangles": 90000,
+      "materials": 2,
+      "instanced": false,
+      "casts_shadow": true,
+      "texture_px": 2048,
+      "texture_covers_m": 4,
+      "nearest_camera_m": 2
+    }
+  ]
+}

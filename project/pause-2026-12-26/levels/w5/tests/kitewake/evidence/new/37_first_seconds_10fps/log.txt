@@ -1,0 +1,445 @@
+   0.02 BUILD kite-98614effccd8 size (640, 360)
+   0.05 TEXT+ Fly on   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Choose a flight   <@Button@21>
+   0.05 TEXT+ Settings   <@Button@22>
+   0.05 TEXT+ Leave the game   <@Button@23>
+   0.05 TEXT+ Choose   <@Label@25>
+   0.50 slow true
+   0.75 TEXT+ The Letter  (flown)   <@Button@90>
+   0.75 TEXT+ Pasco's Stairs  (flown)   <@Button@91>
+   0.75 TEXT+ First Whistle  (flown)   <@Button@92>
+   0.75 TEXT+ Five in a Day     <@Button@93>
+   0.75 TEXT+ Back   <@Button@94>
+   0.75 TEXT- Fly on
+   0.75 TEXT- Practise flying
+   0.75 TEXT- Settings
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   1.40 SHOWN Letter 000 flight 0.00 phase title black 0.0% change 0.000
+   1.40 EVENT kite_added player
+   1.40 EVENT kite_added barnaby
+   1.40 EVENT phase_changed title flying
+   1.40 EVENT flight_started the_letter 1
+   1.40 EVENT goal_changed a1_f1_goal
+   1.42 WARN Kite tam: part pilot is missing (res://look/kite_model.gd:111 setup)
+   1.45 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   1.45 TEXT- Choose a flight
+   1.45 TEXT- The Letter  (flown)
+   1.45 TEXT- Pasco's Stairs  (flown)
+   1.45 TEXT- First Whistle  (flown)
+   1.45 TEXT- Five in a Day  
+   1.45 TEXT- Back
+   1.50 STATE flying pos=(0,280,2557) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2512) v=34 hull=100.00 []
+   1.50 SHOWN Letter 001 flight 0.10 phase flying black 7.3% change 0.713
+   1.60 SHOWN Letter 002 flight 0.20 phase flying black 0.0% change 0.363
+   1.70 SHOWN Letter 003 flight 0.30 phase flying black 0.0% change 0.011
+   1.80 SHOWN Letter 004 flight 0.40 phase flying black 0.0% change 0.011
+   1.90 SHOWN Letter 005 flight 0.50 phase flying black 0.0% change 0.011
+   2.00 STATE flying pos=(0,280,2540) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2495) v=34 hull=100.00 []
+   2.00 SHOWN Letter 006 flight 0.60 phase flying black 0.0% change 0.012
+   2.10 SHOWN Letter 007 flight 0.70 phase flying black 0.0% change 0.010
+   2.20 SHOWN Letter 008 flight 0.80 phase flying black 0.0% change 0.010
+   2.30 SHOWN Letter 009 flight 0.90 phase flying black 0.0% change 0.011
+   2.40 SHOWN Letter 010 flight 1.00 phase flying black 0.0% change 0.012
+   2.50 STATE flying pos=(0,280,2523) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2478) v=34 hull=100.00 []
+   2.50 SHOWN Letter 011 flight 1.10 phase flying black 0.0% change 0.012
+   2.60 SHOWN Letter 012 flight 1.20 phase flying black 0.0% change 0.010
+   2.70 SHOWN Letter 013 flight 1.30 phase flying black 0.0% change 0.013
+   2.80 SHOWN Letter 014 flight 1.40 phase flying black 0.0% change 0.013
+   2.90 SHOWN Letter 015 flight 1.50 phase flying black 0.0% change 0.012
+   3.00 STATE flying pos=(0,280,2506) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2461) v=34 hull=100.00 []
+   3.00 SHOWN Letter 016 flight 1.60 phase flying black 0.0% change 0.012
+   3.10 SHOWN Letter 017 flight 1.70 phase flying black 0.0% change 0.012
+   3.20 SHOWN Letter 018 flight 1.80 phase flying black 0.0% change 0.012
+   3.30 SHOWN Letter 019 flight 1.90 phase flying black 0.0% change 0.012
+   3.40 SHOWN Letter 020 flight 2.00 phase flying black 0.0% change 0.013
+   3.50 STATE flying pos=(0,280,2489) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2444) v=34 hull=100.00 []
+   3.50 SHOWN Letter 021 flight 2.10 phase flying black 0.0% change 0.012
+   3.60 SHOWN Letter 022 flight 2.20 phase flying black 0.0% change 0.013
+   3.70 SHOWN Letter 023 flight 2.30 phase flying black 0.0% change 0.013
+   3.80 SHOWN Letter 024 flight 2.40 phase flying black 0.0% change 0.013
+   3.90 SHOWN Letter 025 flight 2.50 phase flying black 0.0% change 0.013
+   4.00 STATE flying pos=(0,280,2472) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2427) v=34 hull=100.00 []
+   4.00 SHOWN Letter 026 flight 2.60 phase flying black 0.0% change 0.015
+   4.10 SHOWN Letter 027 flight 2.70 phase flying black 0.0% change 0.015
+   4.20 SHOWN Letter 028 flight 2.80 phase flying black 0.0% change 0.015
+   4.30 SHOWN Letter 029 flight 2.90 phase flying black 0.0% change 0.014
+   4.40 SHOWN Letter 030 flight 3.00 phase flying black 0.0% change 0.014
+   4.40 EVENT line_spoken barnaby a1_f1_010
+   4.50 STATE flying pos=(0,280,2455) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2409) v=34 hull=100.00 []
+   4.50 SHOWN Letter 031 flight 3.10 phase flying black 0.0% change 0.051
+   4.60 AIR barnaby: First to Doorstep wins!
+   4.60 SHOWN Letter 032 flight 3.20 phase flying black 0.0% change 0.014
+   4.70 SHOWN Letter 033 flight 3.30 phase flying black 0.0% change 0.014
+   4.80 SHOWN Letter 034 flight 3.40 phase flying black 0.0% change 0.017
+   4.90 SHOWN Letter 035 flight 3.50 phase flying black 0.0% change 0.017
+   5.00 STATE flying pos=(0,280,2438) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2392) v=34 hull=100.00 []
+   5.00 SHOWN Letter 036 flight 3.60 phase flying black 0.0% change 0.016
+   5.00 EVENT kite_added player
+   5.00 EVENT kite_added barnaby
+   5.00 EVENT flight_started the_letter 1
+   5.02 EVENT goal_changed a1_f1_goal
+   5.10 AIR (gone)
+   5.10 SHOWN again 000 flight 0.08 phase flying black 0.0% change 0.000
+   5.20 SHOWN again 001 flight 0.18 phase flying black 0.0% change 0.011
+   5.30 SHOWN again 002 flight 0.28 phase flying black 0.0% change 0.011
+   5.40 SHOWN again 003 flight 0.38 phase flying black 0.0% change 0.011
+   5.50 STATE flying pos=(0,280,2544) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2499) v=34 hull=100.00 []
+   5.50 SHOWN again 004 flight 0.48 phase flying black 0.0% change 0.011
+   5.60 SHOWN again 005 flight 0.58 phase flying black 0.0% change 0.011
+   5.70 SHOWN again 006 flight 0.68 phase flying black 0.0% change 0.011
+   5.80 SHOWN again 007 flight 0.78 phase flying black 0.0% change 0.010
+   5.90 SHOWN again 008 flight 0.88 phase flying black 0.0% change 0.011
+   6.00 STATE flying pos=(0,280,2527) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2482) v=34 hull=100.00 []
+   6.00 SHOWN again 009 flight 0.98 phase flying black 0.0% change 0.012
+   6.10 SHOWN again 010 flight 1.08 phase flying black 0.0% change 0.012
+   6.20 SHOWN again 011 flight 1.18 phase flying black 0.0% change 0.011
+   6.30 SHOWN again 012 flight 1.28 phase flying black 0.0% change 0.013
+   6.40 SHOWN again 013 flight 1.38 phase flying black 0.0% change 0.013
+   6.50 STATE flying pos=(0,280,2510) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2465) v=34 hull=100.00 []
+   6.50 SHOWN again 014 flight 1.48 phase flying black 0.0% change 0.013
+   6.60 SHOWN again 015 flight 1.58 phase flying black 0.0% change 0.012
+   6.70 SHOWN again 016 flight 1.68 phase flying black 0.0% change 0.012
+   6.80 SHOWN again 017 flight 1.78 phase flying black 0.0% change 0.012
+   6.90 SHOWN again 018 flight 1.88 phase flying black 0.0% change 0.012
+   7.00 STATE flying pos=(0,280,2493) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2448) v=34 hull=100.00 []
+   7.00 SHOWN again 019 flight 1.98 phase flying black 0.0% change 0.013
+   7.10 SHOWN again 020 flight 2.08 phase flying black 0.0% change 0.012
+   7.20 SHOWN again 021 flight 2.18 phase flying black 0.0% change 0.013
+   7.30 SHOWN again 022 flight 2.28 phase flying black 0.0% change 0.013
+   7.40 SHOWN again 023 flight 2.38 phase flying black 0.0% change 0.013
+   7.50 STATE flying pos=(0,280,2476) v=34.0 hull=100.00 flags=[] | barnaby (23,284,2430) v=34 hull=100.00 []
+   7.50 SHOWN again 024 flight 2.48 phase flying black 0.0% change 0.013
+   7.60 SHOWN again 025 flight 2.58 phase flying black 0.0% change 0.015
+   7.70 SHOWN again 026 flight 2.68 phase flying black 0.0% change 0.016
+   7.80 SHOWN again 027 flight 2.78 phase flying black 0.0% change 0.014
+   7.90 SHOWN again 028 flight 2.88 phase flying black 0.0% change 0.013
+   8.00 STATE flying pos=(0,280,2459) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2413) v=34 hull=100.00 []
+   8.00 SHOWN again 029 flight 2.98 phase flying black 0.0% change 0.014
+   8.02 EVENT line_spoken barnaby a1_f1_010
+   8.10 SHOWN again 030 flight 3.08 phase flying black 0.0% change 0.051
+   8.20 AIR barnaby: First to Doorstep wins!
+   8.20 SHOWN again 031 flight 3.18 phase flying black 0.0% change 0.015
+   8.30 SHOWN again 032 flight 3.28 phase flying black 0.0% change 0.014
+   8.40 SHOWN again 033 flight 3.38 phase flying black 0.0% change 0.015
+   8.50 STATE flying pos=(0,280,2442) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2396) v=34 hull=100.00 []
+   8.50 SHOWN again 034 flight 3.48 phase flying black 0.0% change 0.018
+   8.60 SHOWN again 035 flight 3.58 phase flying black 0.0% change 0.017
+   8.60 EVENT phase_changed flying paused
+   8.65 TEXT+ Paused   <@Control@517>
+   8.65 TEXT+ Fly on   <@Button@519>
+   8.65 TEXT+ Start this flight again   <@Button@520>
+   8.65 TEXT+ Settings   <@Button@521>
+   8.65 TEXT+ Stop and go to the harbour   <@Button@523>
+   8.65 TEXT+ Controls   <@Control@528>
+   8.65 TEXT+ Steer   <@Label@531>
+   8.65 TEXT+ Spread wings   <@Label@533>
+   8.65 TEXT+ Slip aside   <@Label@535>
+   8.65 TEXT+ Shoot   <@Label@537>
+   8.65 TEXT+ Ring the bell   <@Label@539>
+   8.65 TEXT+ Throw the line   <@Label@541>
+   8.65 TEXT+ Start again   <@Label@543>
+   9.00 STATE paused pos=(0,280,2438) v=34.0 hull=100.00 flags=[] | barnaby (22,284,2393) v=34 hull=100.00 []
+   9.30 EVENT phase_changed paused harbour
+   9.35 TEXT+ Harbour   <@Control@547>
+   9.35 TEXT+ Next   <@Label@549>
+   9.35 TEXT+ Five in a Day   <@Control@550>
+   9.35 TEXT+ One gap, five laps, noon to dusk.   <@Label@551>
+   9.35 TEXT+ The lane book   <@Button@554>
+   9.35 TEXT+ Choose a flight   <@Button@555>
+   9.35 TEXT+ Practise flying   <@Button@556>
+   9.35 TEXT+ Title screen   <@Button@558>
+   9.35 TEXT- Race Barnaby to Doorstep
+   9.35 TEXT- Paused
+   9.35 TEXT- Start this flight again
+   9.35 TEXT- Stop and go to the harbour
+   9.35 TEXT- Controls
+   9.35 TEXT- Steer
+   9.35 TEXT- Spread wings
+   9.35 TEXT- Slip aside
+   9.35 TEXT- Shoot
+   9.35 TEXT- Ring the bell
+   9.35 TEXT- Throw the line
+   9.35 TEXT- Start again
+   9.40 AIR (gone)
+   9.80 EVENT phase_changed harbour title
+   9.85 TEXT+ Leave the game   <@Button@567>
+   9.85 TEXT+ Choose   <@Label@569>
+   9.85 TEXT- Harbour
+   9.85 TEXT- Next
+   9.85 TEXT- Five in a Day
+   9.85 TEXT- One gap, five laps, noon to dusk.
+   9.85 TEXT- The lane book
+   9.85 TEXT- Title screen
+  10.45 TEXT+ The Letter  (flown)   <@Button@583>
+  10.45 TEXT+ Pasco's Stairs  (flown)   <@Button@584>
+  10.45 TEXT+ First Whistle  (flown)   <@Button@585>
+  10.45 TEXT+ Five in a Day     <@Button@586>
+  10.45 TEXT+ Back   <@Button@587>
+  10.45 TEXT- Fly on
+  10.45 TEXT- Practise flying
+  10.45 TEXT- Settings
+  10.45 TEXT- Leave the game
+  10.45 TEXT- Choose
+  11.10 EVENT phase_changed title harbour
+  11.15 TEXT+ Skip the talk   <@Button@606>
+  11.15 TEXT+ Next   <@Button@608>
+  11.15 TEXT- Choose a flight
+  11.15 TEXT- The Letter  (flown)
+  11.15 TEXT- Pasco's Stairs  (flown)
+  11.15 TEXT- First Whistle  (flown)
+  11.15 TEXT- Five in a Day  
+  11.20 TALK pasco: The hoist's still cold, love. Before you save us all, would you run these boxes up to the top hives?
+  11.70 SHOWN Pasco 000 flight 3.60 phase harbour black 0.0% change 0.000
+  11.70 EVENT kite_added player
+  11.70 EVENT phase_changed harbour flying
+  11.70 EVENT flight_started pascos_stairs 1
+  11.70 EVENT goal_changed a1_f2_goal
+  11.75 TEXT+ Reach the top hives   <@Control@11>
+  11.75 TEXT- Skip the talk
+  11.75 TEXT- Back
+  11.75 TEXT- Next
+  11.80 SHOWN Pasco 001 flight 0.10 phase flying black 0.0% change 0.548
+  11.90 SHOWN Pasco 002 flight 0.20 phase flying black 0.0% change 0.024
+  12.00 STATE flying pos=(0,159,-53) v=27.0 hull=100.00 flags=[]
+  12.00 SHOWN Pasco 003 flight 0.30 phase flying black 0.0% change 0.026
+  12.10 SHOWN Pasco 004 flight 0.40 phase flying black 0.0% change 0.032
+  12.20 SHOWN Pasco 005 flight 0.50 phase flying black 0.0% change 0.035
+  12.30 SHOWN Pasco 006 flight 0.60 phase flying black 0.0% change 0.035
+  12.40 SHOWN Pasco 007 flight 0.70 phase flying black 0.0% change 0.032
+  12.50 STATE flying pos=(0,160,-67) v=27.1 hull=100.00 flags=[]
+  12.50 SHOWN Pasco 008 flight 0.80 phase flying black 0.0% change 0.033
+  12.60 SHOWN Pasco 009 flight 0.90 phase flying black 0.0% change 0.031
+  12.70 SHOWN Pasco 010 flight 1.00 phase flying black 0.0% change 0.030
+  12.80 SHOWN Pasco 011 flight 1.10 phase flying black 0.0% change 0.029
+  12.90 SHOWN Pasco 012 flight 1.20 phase flying black 0.0% change 0.026
+  13.00 STATE flying pos=(0,160,-80) v=27.3 hull=100.00 flags=[]
+  13.00 SHOWN Pasco 013 flight 1.30 phase flying black 0.0% change 0.028
+  13.10 SHOWN Pasco 014 flight 1.40 phase flying black 0.0% change 0.024
+  13.20 SHOWN Pasco 015 flight 1.50 phase flying black 0.0% change 0.022
+  13.20 EVENT line_spoken pasco a1_f2_100
+  13.30 SHOWN Pasco 016 flight 1.60 phase flying black 0.0% change 0.072
+  13.40 AIR pasco: First one's easy. Look for seeds.
+  13.40 SHOWN Pasco 017 flight 1.70 phase flying black 0.0% change 0.020
+  13.50 STATE flying pos=(0,160,-94) v=27.6 hull=100.00 flags=[]
+  13.50 SHOWN Pasco 018 flight 1.80 phase flying black 0.0% change 0.021
+  13.60 SHOWN Pasco 019 flight 1.90 phase flying black 0.0% change 0.020
+  13.70 SHOWN Pasco 020 flight 2.00 phase flying black 0.0% change 0.022
+  13.80 SHOWN Pasco 021 flight 2.10 phase flying black 0.0% change 0.021
+  13.90 SHOWN Pasco 022 flight 2.20 phase flying black 0.0% change 0.019
+  14.00 STATE flying pos=(0,160,-108) v=27.9 hull=100.00 flags=[]
+  14.00 SHOWN Pasco 023 flight 2.30 phase flying black 0.0% change 0.017
+  14.10 SHOWN Pasco 024 flight 2.40 phase flying black 0.0% change 0.018
+  14.20 SHOWN Pasco 025 flight 2.50 phase flying black 0.0% change 0.018
+  14.30 SHOWN Pasco 026 flight 2.60 phase flying black 0.0% change 0.019
+  14.40 SHOWN Pasco 027 flight 2.70 phase flying black 0.0% change 0.019
+  14.50 STATE flying pos=(0,160,-122) v=28.3 hull=100.00 flags=[]
+  14.50 SHOWN Pasco 028 flight 2.80 phase flying black 0.0% change 0.017
+  14.60 SHOWN Pasco 029 flight 2.90 phase flying black 0.0% change 0.020
+  14.70 SHOWN Pasco 030 flight 3.00 phase flying black 0.0% change 0.018
+  14.80 SHOWN Pasco 031 flight 3.10 phase flying black 0.0% change 0.017
+  14.90 SHOWN Pasco 032 flight 3.20 phase flying black 0.0% change 0.018
+  15.00 STATE flying pos=(0,160,-136) v=28.6 hull=100.00 flags=[]
+  15.00 SHOWN Pasco 033 flight 3.30 phase flying black 0.0% change 0.017
+  15.10 SHOWN Pasco 034 flight 3.40 phase flying black 0.0% change 0.018
+  15.20 SHOWN Pasco 035 flight 3.50 phase flying black 0.0% change 0.018
+  15.30 SHOWN Pasco 036 flight 3.60 phase flying black 0.0% change 0.018
+  15.30 EVENT phase_changed flying paused
+  15.35 TEXT+ Paused   <@Control@831>
+  15.35 TEXT+ Fly on   <@Button@833>
+  15.35 TEXT+ Start this flight again   <@Button@834>
+  15.35 TEXT+ Settings   <@Button@835>
+  15.35 TEXT+ Stop and go to the harbour   <@Button@837>
+  15.35 TEXT+ Controls   <@Control@842>
+  15.35 TEXT+ Steer   <@Label@845>
+  15.35 TEXT+ Spread wings   <@Label@847>
+  15.35 TEXT+ Slip aside   <@Label@849>
+  15.35 TEXT+ Shoot   <@Label@851>
+  15.35 TEXT+ Ring the bell   <@Label@853>
+  15.35 TEXT+ Throw the line   <@Label@855>
+  15.35 TEXT+ Start again   <@Label@857>
+  15.50 STATE paused pos=(0,160,-145) v=28.8 hull=100.00 flags=[]
+  16.00 STATE paused pos=(0,160,-145) v=28.8 hull=100.00 flags=[]
+  16.00 EVENT phase_changed paused harbour
+  16.05 TEXT+ Harbour   <@Control@861>
+  16.05 TEXT+ Next   <@Label@863>
+  16.05 TEXT+ Five in a Day   <@Control@864>
+  16.05 TEXT+ One gap, five laps, noon to dusk.   <@Label@865>
+  16.05 TEXT+ The lane book   <@Button@868>
+  16.05 TEXT+ Choose a flight   <@Button@869>
+  16.05 TEXT+ Practise flying   <@Button@870>
+  16.05 TEXT+ Title screen   <@Button@872>
+  16.05 TEXT- Reach the top hives
+  16.05 TEXT- Paused
+  16.05 TEXT- Start this flight again
+  16.05 TEXT- Stop and go to the harbour
+  16.05 TEXT- Controls
+  16.05 TEXT- Steer
+  16.05 TEXT- Spread wings
+  16.05 TEXT- Slip aside
+  16.05 TEXT- Shoot
+  16.05 TEXT- Ring the bell
+  16.05 TEXT- Throw the line
+  16.05 TEXT- Start again
+  16.10 AIR (gone)
+  16.50 EVENT phase_changed harbour title
+  16.55 TEXT+ Leave the game   <@Button@881>
+  16.55 TEXT+ Choose   <@Label@883>
+  16.55 TEXT- Harbour
+  16.55 TEXT- Next
+  16.55 TEXT- Five in a Day
+  16.55 TEXT- One gap, five laps, noon to dusk.
+  16.55 TEXT- The lane book
+  16.55 TEXT- Title screen
+  17.15 TEXT+ The Letter  (flown)   <@Button@897>
+  17.15 TEXT+ Pasco's Stairs  (flown)   <@Button@898>
+  17.15 TEXT+ First Whistle  (flown)   <@Button@899>
+  17.15 TEXT+ Five in a Day     <@Button@900>
+  17.15 TEXT+ Back   <@Button@901>
+  17.15 TEXT- Fly on
+  17.15 TEXT- Practise flying
+  17.15 TEXT- Settings
+  17.15 TEXT- Leave the game
+  17.15 TEXT- Choose
+  17.80 EVENT phase_changed title harbour
+  17.85 TEXT+ Skip the talk   <@Button@920>
+  17.85 TEXT+ Next   <@Button@922>
+  17.85 TEXT- Choose a flight
+  17.85 TEXT- The Letter  (flown)
+  17.85 TEXT- Pasco's Stairs  (flown)
+  17.85 TEXT- First Whistle  (flown)
+  17.85 TEXT- Five in a Day  
+  17.90 TALK barnaby: Mother says you can have the lane book for two pies. She had to shout it over the wheels.
+  18.40 SHOWN Whistle 000 flight 3.62 phase harbour black 0.0% change 0.000
+  18.40 EVENT kite_added player
+  18.40 EVENT kite_added barnaby
+  18.40 EVENT phase_changed harbour flying
+  18.40 EVENT flight_started first_whistle 1
+  18.40 EVENT goal_changed a1_f3_goal
+  18.40 EVENT hull_changed barnaby 150.00
+  18.45 TEXT+ Beat Barnaby   <@Control@11>
+  18.45 TEXT- Skip the talk
+  18.45 TEXT- Back
+  18.45 TEXT- Next
+  18.50 STATE flying pos=(40,250,1577) v=34.0 hull=100.00 flags=[] | barnaby (75,285,1487) v=34 hull=150.00 []
+  18.50 SHOWN Whistle 001 flight 0.10 phase flying black 0.0% change 0.557
+  18.60 SHOWN Whistle 002 flight 0.20 phase flying black 0.0% change 0.034
+  18.70 SHOWN Whistle 003 flight 0.30 phase flying black 0.0% change 0.035
+  18.80 SHOWN Whistle 004 flight 0.40 phase flying black 0.0% change 0.034
+  18.90 SHOWN Whistle 005 flight 0.50 phase flying black 0.0% change 0.034
+  19.00 STATE flying pos=(40,250,1560) v=34.0 hull=100.00 flags=[] | barnaby (70,284,1470) v=35 hull=150.00 []
+  19.00 SHOWN Whistle 006 flight 0.60 phase flying black 0.0% change 0.034
+  19.10 SHOWN Whistle 007 flight 0.70 phase flying black 0.0% change 0.033
+  19.20 SHOWN Whistle 008 flight 0.80 phase flying black 0.0% change 0.034
+  19.30 SHOWN Whistle 009 flight 0.90 phase flying black 0.0% change 0.035
+  19.40 SHOWN Whistle 010 flight 1.00 phase flying black 0.0% change 0.036
+  19.50 STATE flying pos=(40,250,1543) v=34.0 hull=100.00 flags=[] | barnaby (62,283,1454) v=37 hull=150.00 []
+  19.50 SHOWN Whistle 011 flight 1.10 phase flying black 0.0% change 0.035
+  19.60 SHOWN Whistle 012 flight 1.20 phase flying black 0.0% change 0.036
+  19.70 SHOWN Whistle 013 flight 1.30 phase flying black 0.0% change 0.039
+  19.80 SHOWN Whistle 014 flight 1.40 phase flying black 0.0% change 0.037
+  19.90 SHOWN Whistle 015 flight 1.50 phase flying black 0.0% change 0.036
+  19.90 EVENT line_spoken barnaby a1_f3_100
+  20.00 STATE flying pos=(40,250,1526) v=34.0 hull=100.00 flags=[] | barnaby (56,282,1435) v=39 hull=150.00 []
+  20.00 SHOWN Whistle 016 flight 1.60 phase flying black 0.0% change 0.082
+  20.10 AIR barnaby: First one's wide. I'm a gentleman.
+  20.10 SHOWN Whistle 017 flight 1.70 phase flying black 0.0% change 0.038
+  20.20 SHOWN Whistle 018 flight 1.80 phase flying black 0.0% change 0.038
+  20.30 SHOWN Whistle 019 flight 1.90 phase flying black 0.0% change 0.037
+  20.40 SHOWN Whistle 020 flight 2.00 phase flying black 0.0% change 0.039
+  20.50 STATE flying pos=(40,250,1509) v=34.0 hull=100.00 flags=[] | barnaby (52,282,1416) v=41 hull=150.00 []
+  20.50 SHOWN Whistle 021 flight 2.10 phase flying black 0.0% change 0.039
+  20.60 SHOWN Whistle 022 flight 2.20 phase flying black 0.0% change 0.039
+  20.70 SHOWN Whistle 023 flight 2.30 phase flying black 0.0% change 0.039
+  20.80 SHOWN Whistle 024 flight 2.40 phase flying black 0.0% change 0.040
+  20.90 SHOWN Whistle 025 flight 2.50 phase flying black 0.0% change 0.038
+  21.00 STATE flying pos=(40,250,1492) v=34.0 hull=100.00 flags=[] | barnaby (48,281,1395) v=42 hull=150.00 []
+  21.00 SHOWN Whistle 026 flight 2.60 phase flying black 0.0% change 0.038
+  21.10 SHOWN Whistle 027 flight 2.70 phase flying black 0.0% change 0.037
+  21.20 SHOWN Whistle 028 flight 2.80 phase flying black 0.0% change 0.041
+  21.30 SHOWN Whistle 029 flight 2.90 phase flying black 0.0% change 0.040
+  21.40 SHOWN Whistle 030 flight 3.00 phase flying black 0.0% change 0.042
+  21.50 STATE flying pos=(40,250,1475) v=34.0 hull=100.00 flags=[] | barnaby (45,281,1374) v=44 hull=150.00 []
+  21.50 SHOWN Whistle 031 flight 3.10 phase flying black 0.0% change 0.040
+  21.60 SHOWN Whistle 032 flight 3.20 phase flying black 0.0% change 0.039
+  21.70 SHOWN Whistle 033 flight 3.30 phase flying black 0.0% change 0.041
+  21.80 SHOWN Whistle 034 flight 3.40 phase flying black 0.0% change 0.043
+  21.90 SHOWN Whistle 035 flight 3.50 phase flying black 0.0% change 0.044
+  22.00 STATE flying pos=(40,250,1458) v=34.0 hull=100.00 flags=[] | barnaby (43,280,1352) v=45 hull=150.00 []
+  22.00 SHOWN Whistle 036 flight 3.60 phase flying black 0.0% change 0.042
+  22.00 EVENT phase_changed flying paused
+  22.05 TEXT+ Paused   <@Control@1308>
+  22.05 TEXT+ Fly on   <@Button@1310>
+  22.05 TEXT+ Start this flight again   <@Button@1311>
+  22.05 TEXT+ Settings   <@Button@1312>
+  22.05 TEXT+ Stop and go to the harbour   <@Button@1314>
+  22.05 TEXT+ Controls   <@Control@1319>
+  22.05 TEXT+ Steer   <@Label@1322>
+  22.05 TEXT+ Spread wings   <@Label@1324>
+  22.05 TEXT+ Slip aside   <@Label@1326>
+  22.05 TEXT+ Shoot   <@Label@1328>
+  22.05 TEXT+ Ring the bell   <@Label@1330>
+  22.05 TEXT+ Throw the line   <@Label@1332>
+  22.05 TEXT+ Start again   <@Label@1334>
+  22.50 STATE paused pos=(40,250,1458) v=34.0 hull=100.00 flags=[] | barnaby (43,280,1352) v=45 hull=150.00 []
+  22.70 EVENT phase_changed paused harbour
+  22.75 TEXT+ Harbour   <@Control@1338>
+  22.75 TEXT+ Next   <@Label@1340>
+  22.75 TEXT+ Five in a Day   <@Control@1341>
+  22.75 TEXT+ One gap, five laps, noon to dusk.   <@Label@1342>
+  22.75 TEXT+ The lane book   <@Button@1345>
+  22.75 TEXT+ Choose a flight   <@Button@1346>
+  22.75 TEXT+ Practise flying   <@Button@1347>
+  22.75 TEXT+ Title screen   <@Button@1349>
+  22.75 TEXT- Beat Barnaby
+  22.75 TEXT- Paused
+  22.75 TEXT- Start this flight again
+  22.75 TEXT- Stop and go to the harbour
+  22.75 TEXT- Controls
+  22.75 TEXT- Steer
+  22.75 TEXT- Spread wings
+  22.75 TEXT- Slip aside
+  22.75 TEXT- Shoot
+  22.75 TEXT- Ring the bell
+  22.75 TEXT- Throw the line
+  22.75 TEXT- Start again
+  22.80 AIR (gone)
+  23.20 EVENT phase_changed harbour title
+  23.25 TEXT+ Leave the game   <@Button@1358>
+  23.25 TEXT+ Choose   <@Label@1360>
+  23.25 TEXT- Harbour
+  23.25 TEXT- Next
+  23.25 TEXT- Five in a Day
+  23.25 TEXT- One gap, five laps, noon to dusk.
+  23.25 TEXT- The lane book
+  23.25 TEXT- Title screen
+  23.58 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0,
+				"flight": "first_whistle",
+				"seconds": 62.0
+			}
+		],
+		"the_letter_first_down": "player"
+	},
+	"flights": {
+		"first_whistle": {
+			"best_seconds": 62.2166666666667,
+			"won": true
+		},
+		"pascos_stairs": {
+			"best_seconds": 98.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 92.1166666666667,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+  23.58 END errors=1

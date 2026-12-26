@@ -54,7 +54,7 @@ class Head:
         # under the jaw, neck: rings in the direction of the jaw's points
         e=low[0];d=e[:,:2]-[0,.006];an=np.arctan2(d[:,0],-d[:,1]);an[0]=0;an[nc+len(ph)-1]=np.pi;neck=[]
         for z,r in s.neck: neck.append(np.stack([r*np.sin(an),.006-np.where(np.cos(an)>0,.92,1.05)*r*np.cos(an),np.full(n,z)],1))
-        q=neck[-1].copy();q[:,2]=np.where(np.cos(an)>0,.004+.022*(1-np.cos(an)),.034);neck[-1]=q;in_=e*.55+q*.45;in_[:,2]=np.minimum(e[:,2]+.001,e[:,2]*.6+q[:,2]*.4);R=neck+[in_]+low;s.ntop=len(R)
+        q=neck[-1].copy();q[:,2]=np.where(np.cos(an)>0,.0215+.0135*(1-np.cos(an)),.035);neck[-1]=q;in_=e*.62+q*.38;in_[:,2]=e[:,2]*.62+q[:,2]*.38-np.where(np.cos(an)>0,.0022*np.cos(an),0);R=neck+[in_]+low;s.ntop=len(R)      # the floor of the mouth climbs from the chin to the throat
         for i,z in enumerate(zs):
             k=i-nl;ins=None
             if 2<=k<=6: ys=s.sec(z,xt)-s.feature(xt*W(z),z)*sm((1-xt)/.25);ins=np.where(io,np.maximum(I(X,*s.eye)+(0. if k in(2,6) else -.0010 if k in(3,5) else -.0014)-ys,.0022),0.)

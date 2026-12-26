@@ -212,6 +212,102 @@ static func lighter(mesh: ArrayMesh, triangles: int, crease := 38.0) -> ArrayMes
 	var light := ArrayMesh.new(); light.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	return light
 
+## Nothing takes root on a wall: takes the grass off every face steeper than `lies` and higher than `tall` metres. Lower
+## ones keep the blades that hang over a ledge's edge.
+static func bare_walls(mesh: ArrayMesh, tall: float, lies := 0.72) -> ArrayMesh:
+	var arr := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]; var ways: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var cols: PackedColorArray = arr[Mesh.ARRAY_COLOR]; var tri: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var twin := {}
+	for i in range(0, tri.size(), 3):
+		var a := v[tri[i]]; var b := v[tri[i + 1]]; var c := v[tri[i + 2]]
+		var high := maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
+		if (c - a).cross(b - a).normalized().y > lies or high < tall: continue
+		for k in 3:
+			var one := tri[i + k]
+			if not twin.has(one):
+				twin[one] = v.size(); v.append(v[one]); ways.append(ways[one])
+				cols.append(Color(cols[one].r, cols[one].g, cols[one].b, minf(cols[one].a, 0.12)))
+			tri[i + k] = twin[one]
+	var out := []; out.resize(Mesh.ARRAY_MAX)
+	out[Mesh.ARRAY_VERTEX] = v; out[Mesh.ARRAY_NORMAL] = ways; out[Mesh.ARRAY_COLOR] = cols; out[Mesh.ARRAY_INDEX] = tri
+	var made := ArrayMesh.new(); made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	return made
+
+## Which faces of a rock carry grass above `low`: level ones that hang together over at least `least` square metres, without
+## thin strips and pointed ends, which look like splinters. Returns the faces' numbers, and in `rim` the edges round them.
+static func turf(mesh: ArrayMesh, least: float, low: float, rim: Array[PackedVector3Array], lies := 0.72) -> Dictionary[int, bool]:
+	var arr := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]; var cols: PackedColorArray = arr[Mesh.ARRAY_COLOR]; var tri: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var on: Dictionary[int, bool] = {}; var at_edge := {}
+	for i in tri.size() / 3:
+		var p: Array[Vector3] = [v[tri[i * 3]], v[tri[i * 3 + 1]], v[tri[i * 3 + 2]]]
+		if (p[2] - p[0]).cross(p[1] - p[0]).normalized().y < lies or maxf(p[0].y, maxf(p[1].y, p[2].y)) < low: continue
+		if cols[tri[i * 3]].a + cols[tri[i * 3 + 1]].a + cols[tri[i * 3 + 2]].a < 1.5: continue
+		on[i] = true
+		for k in 3:
+			var name := _edge(p[k], p[(k + 1) % 3])
+			if not at_edge.has(name): at_edge[name] = []
+			at_edge[name].append(i)
+	var beside := func(i: int, k: int) -> int:
+		for other: int in at_edge[_edge(v[tri[i * 3 + k]], v[tri[i * 3 + (k + 1) % 3]])]:
+			if other != i and on.has(other): return other
+		return -1
+	for turn in 4: # pointed ends go first
+		var gone: Array[int] = []
+		for i: int in on:
+			var held := -1; var count := 0
+			for k in 3:
+				if beside.call(i, k) >= 0: held = k; count += 1
+			if count == 0: continue
+			if count == 1:
+				var tip := v[tri[i * 3 + (held + 2) % 3]]
+				if (v[tri[i * 3 + held]] - tip).angle_to(v[tri[i * 3 + (held + 1) % 3]] - tip) < deg_to_rad(62.0): gone.append(i)
+		for i in gone: on.erase(i)
+	var seen := {}
+	for start: int in on.keys():
+		if seen.has(start): continue
+		var patch: Array[int] = [start]; seen[start] = true
+		var area := 0.0; var round := 0.0; var next := 0
+		while next < patch.size():
+			var i := patch[next]; next += 1
+			area += (v[tri[i * 3 + 1]] - v[tri[i * 3]]).cross(v[tri[i * 3 + 2]] - v[tri[i * 3]]).length() * 0.5
+			for k in 3:
+				var other: int = beside.call(i, k)
+				if other < 0: round += v[tri[i * 3 + k]].distance_to(v[tri[i * 3 + (k + 1) % 3]])
+				elif not seen.has(other): seen[other] = true; patch.append(other)
+		if area < least or area < round * 0.5:
+			for i in patch: on.erase(i)
+	for i: int in on:
+		for k in 3:
+			if beside.call(i, k) < 0: rim.append(PackedVector3Array([v[tri[i * 3 + k]], v[tri[i * 3 + (k + 1) % 3]], v[tri[i * 3 + (k + 2) % 3]]]))
+	return on
+
+static func _edge(a: Vector3, b: Vector3) -> String:
+	var one := Vector3i((a * 20.0).round()); var two := Vector3i((b * 20.0).round())
+	return "%s%s" % ([one, two] if one < two else [two, one])
+
+## Takes the grass above `low` off every face that turf() does not name.
+static func only_turf(mesh: ArrayMesh, least: float, low: float) -> ArrayMesh:
+	var none: Array[PackedVector3Array] = []
+	var on := turf(mesh, least, low, none)
+	var arr := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]; var ways: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var cols: PackedColorArray = arr[Mesh.ARRAY_COLOR]; var tri: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var twin := {}
+	for i in tri.size() / 3:
+		if on.has(i) or maxf(v[tri[i * 3]].y, maxf(v[tri[i * 3 + 1]].y, v[tri[i * 3 + 2]].y)) < low: continue
+		for k in 3:
+			var one := tri[i * 3 + k]
+			if not twin.has(one):
+				twin[one] = v.size(); v.append(v[one]); ways.append(ways[one])
+				cols.append(Color(cols[one].r, cols[one].g, cols[one].b, minf(cols[one].a, 0.12)))
+			tri[i * 3 + k] = twin[one]
+	var out := []; out.resize(Mesh.ARRAY_MAX) # not `arr`: what it has besides would no longer fit
+	out[Mesh.ARRAY_VERTEX] = v; out[Mesh.ARRAY_NORMAL] = ways; out[Mesh.ARRAY_COLOR] = cols; out[Mesh.ARRAY_INDEX] = tri
+	var made := ArrayMesh.new(); made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	return made
+
 func _q(t: PackedInt32Array, a: int, b: int, c: int, d: int, s: bool) -> void:
 	if s: t.append_array([a, c, b, a, d, c])
 	else: t.append_array([a, b, c, a, c, d])

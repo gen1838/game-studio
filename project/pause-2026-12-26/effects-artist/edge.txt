@@ -1,0 +1,30 @@
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+
+FILM 1sky behind 81 539 359 open
+FILM 1sky behind 148 640 359 open
+FILM 1sky behind 245 716 360 open
+FILM 1sky side 81 539 359 open
+FILM 1sky side 148 640 359 open
+FILM 1sky side 245 716 360 open
+FILM 2rock behind 81 539 360 rock at 391
+FILM 2rock behind 148 640 359 rock at 382
+FILM 2rock behind 245 716 360 rock at 385
+FILM 2rock side 81 539 360 rock at 391
+FILM 2rock side 148 640 359 rock at 382
+FILM 2rock side 245 716 360 rock at 385
+FILM 3below behind 81 539 360 rock at 296
+FILM 3below behind 148 640 360 rock at 292
+FILM 3below behind 245 716 360 rock at 289
+FILM 3below side 81 539 360 rock at 296
+FILM 3below side 148 640 360 rock at 292
+FILM 3below side 245 716 360 rock at 289
+FILM 4cloud behind 81 539 360 open
+FILM 4cloud behind 148 640 359 open
+FILM 4cloud behind 245 716 359 open
+FILM 4cloud side 81 539 360 open
+FILM 4cloud side 148 640 359 open
+FILM 4cloud side 245 716 359 open
+TIME 657302 test_zz_edge.gd:test_edge ok
+CHECKS passed=1 failed=0
+ALLDONE

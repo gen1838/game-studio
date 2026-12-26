@@ -1,0 +1,8 @@
+{
+  "confirm": {"pad": "A", "keyboard": "Enter", "on": "press", "does": "use the focused control"},
+  "back": {"pad": "B", "keyboard": "Escape", "on": "release", "does": "close the open panel", "context": "lock_panel"},
+  "emergency_shut": {"pad": "B", "keyboard": "Escape", "on": "hold", "hold_s": 0.8, "does": "shut the storm gates", "context": "lock_panel"},
+  "open_panel": {"pad": "Y", "keyboard": "Space", "on": "press", "does": "open the lock panel", "context": "canal"},
+  "focus_move": {"pad": "Left stick, D-pad", "keyboard": "Arrow keys", "on": "press", "does": "move focus", "context": "lock_panel"},
+  "pause": {"pad": "Menu", "keyboard": "P", "on": "press", "does": "pause the game", "context": "any"}
+}

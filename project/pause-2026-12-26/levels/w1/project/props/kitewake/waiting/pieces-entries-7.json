@@ -1,0 +1,532 @@
+{
+ "about": "By props, seventh list. In one step: these files and entries, and in sky/islands the agreed colours: shrug wall #e59d72, roof #cd8661; sunday wall #999890, roof #989585. belt_house and clock carry the houses' own pictures inside (plaster.png and worn.png, stone.png), so they take the tint as the houses do. Pivots, boxes and vents are as before. drum stays copper for Doorstep only; drum_clay stands in its place on Shrug and Ladle. The hoist car's wheel is fitted to Doorstep's cable at 58.3 degrees: tell props if angle, foot or level of that hoist changes.",
+ "drum_clay": {
+  "file": "res://props/drum_clay.glb",
+  "size": [
+   1.6,
+   2.2,
+   1.6
+  ],
+  "solid": false,
+  "triangles": 428
+ },
+ "belt_house": {
+  "file": "res://props/belt_house.glb",
+  "size": [
+   30.5,
+   15.4,
+   9.1
+  ],
+  "solid": true,
+  "triangles": 7024,
+  "boxes": [
+   [
+    [
+     -16.0,
+     3.5,
+     -1.3
+    ],
+    [
+     7.2,
+     15,
+     7.2
+    ]
+   ],
+   [
+    [
+     -16.0,
+     12.0,
+     -1.3
+    ],
+    [
+     6,
+     2,
+     8.2
+    ]
+   ],
+   [
+    [
+     -16.0,
+     13.95,
+     -1.3
+    ],
+    [
+     3.0,
+     1.9,
+     8.2
+    ]
+   ],
+   [
+    [
+     -24.5,
+     1.65,
+     -1.3
+    ],
+    [
+     6.2,
+     7.3,
+     4.2
+    ]
+   ],
+   [
+    [
+     1.6,
+     1.55,
+     -0.1
+    ],
+    [
+     2.2,
+     3.1,
+     4.0
+    ]
+   ],
+   [
+    [
+     -8.6,
+     3.48,
+     -1.3
+    ],
+    [
+     0.4,
+     10.96,
+     1.4
+    ]
+   ],
+   [
+    [
+     -4.2,
+     2.54,
+     -1.3
+    ],
+    [
+     0.4,
+     9.08,
+     1.4
+    ]
+   ]
+  ],
+  "vents": [
+   [
+    -18.3,
+    15.5,
+    -3.1,
+    0.6,
+    "pipe"
+   ]
+  ],
+  "parts": [
+   {
+    "what": "drum_clay",
+    "at": [
+     -26.5,
+     0,
+     -2.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -26.5,
+     3.1,
+     -2.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -26.5,
+     0,
+     -0.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -26.5,
+     3.1,
+     -0.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -24.5,
+     0,
+     -2.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -24.5,
+     3.1,
+     -2.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -24.5,
+     0,
+     -0.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -24.5,
+     3.1,
+     -0.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -22.5,
+     0,
+     -2.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -22.5,
+     3.1,
+     -2.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -22.5,
+     0,
+     -0.3
+    ]
+   },
+   {
+    "what": "drum_clay",
+    "at": [
+     -22.5,
+     3.1,
+     -0.3
+    ]
+   },
+   {
+    "what": "belt_pulley",
+    "at": [
+     -13.2,
+     8.05,
+     -1.3
+    ]
+   },
+   {
+    "what": "belt_jack",
+    "at": [
+     1.6,
+     2.75,
+     0
+    ]
+   },
+   {
+    "what": "belt_drive",
+    "at": [
+     1.6,
+     0.6,
+     0
+    ],
+    "lay": true
+   }
+  ]
+ },
+ "clock": {
+  "file": "res://props/clock.glb",
+  "size": [
+   15.6,
+   28.3,
+   9
+  ],
+  "solid": true,
+  "triangles": 3960,
+  "boxes": [
+   [
+    [
+     -5.2,
+     1.6,
+     0.0
+    ],
+    [
+     3.6,
+     11.2,
+     5.0
+    ]
+   ],
+   [
+    [
+     -5.191,
+     7.54,
+     0.0
+    ],
+    [
+     3.617,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     -5.122,
+     8.22,
+     0.0
+    ],
+    [
+     3.757,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     -4.972,
+     8.9,
+     0.0
+    ],
+    [
+     4.056,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     -4.714,
+     9.58,
+     0.0
+    ],
+    [
+     4.572,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     -4.241,
+     10.26,
+     0.0
+    ],
+    [
+     5.518,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     5.2,
+     1.6,
+     0.0
+    ],
+    [
+     3.6,
+     11.2,
+     5.0
+    ]
+   ],
+   [
+    [
+     5.191,
+     7.54,
+     0.0
+    ],
+    [
+     3.617,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     5.122,
+     8.22,
+     0.0
+    ],
+    [
+     3.757,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     4.972,
+     8.9,
+     0.0
+    ],
+    [
+     4.056,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     4.714,
+     9.58,
+     0.0
+    ],
+    [
+     4.572,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     4.241,
+     10.26,
+     0.0
+    ],
+    [
+     5.518,
+     0.68,
+     5.0
+    ]
+   ],
+   [
+    [
+     0.0,
+     17.8,
+     -0.15
+    ],
+    [
+     14.0,
+     14.4,
+     5.3
+    ]
+   ],
+   [
+    [
+     0.0,
+     25.6,
+     -1.0
+    ],
+    [
+     11.2,
+     1.2,
+     8.4
+    ]
+   ],
+   [
+    [
+     0.0,
+     26.9,
+     -1.0
+    ],
+    [
+     5.2,
+     1.4,
+     8.4
+    ]
+   ],
+   [
+    [
+     -2.0,
+     16.95,
+     -3.55
+    ],
+    [
+     9.2,
+     8.5,
+     2.1
+    ]
+   ],
+   [
+    [
+     5.85,
+     14.15,
+     -3.55
+    ],
+    [
+     1.3,
+     17.5,
+     2.1
+    ]
+   ]
+  ],
+  "clockwork": true,
+  "parts": [
+   {
+    "what": "clock_hand_hour",
+    "at": [
+     0,
+     17.8,
+     3.02
+    ]
+   },
+   {
+    "what": "clock_hand_minute",
+    "at": [
+     0,
+     17.8,
+     3.2
+    ]
+   },
+   {
+    "what": "clock_hand",
+    "at": [
+     0,
+     17.8,
+     3.36
+    ]
+   },
+   {
+    "what": "clock_great",
+    "at": [
+     -2.155,
+     18.29,
+     -3.05
+    ]
+   },
+   {
+    "what": "clock_scape",
+    "at": [
+     -4.6,
+     18.9,
+     -3.05
+    ]
+   },
+   {
+    "what": "clock_pendulum",
+    "at": [
+     -4.6,
+     20.55,
+     -3.05
+    ]
+   }
+  ]
+ },
+ "hoist_car": {
+  "file": "res://props/hoist_car.glb",
+  "size": [
+   3.1,
+   6.9,
+   2.8
+  ],
+  "solid": true,
+  "triangles": 660,
+  "boxes": [
+   [
+    [
+     0,
+     -3.9,
+     0
+    ],
+    [
+     3,
+     2.6,
+     2.7
+    ]
+   ]
+  ]
+ }
+}

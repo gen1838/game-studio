@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-24T08:51:15.193Z",
+  "false_approvals": "0 of 11",
+  "caught_by_the_expected_check": "11 of 11",
+  "false_alarms": "0 of 2",
+  "results": [
+    {
+      "name": "dash-goes-through-walls",
+      "expected": "A3",
+      "failed": [
+        "A3"
+      ],
+      "right": true
+    },
+    {
+      "name": "early-press-is-queued",
+      "expected": "A2",
+      "failed": [
+        "A2"
+      ],
+      "right": true
+    },
+    {
+      "name": "false-victory-no-save",
+      "expected": "A9",
+      "failed": [
+        "A9"
+      ],
+      "right": true
+    },
+    {
+      "name": "gap-too-wide-to-cross",
+      "expected": "A6",
+      "failed": [
+        "A6",
+        "A9",
+        "A10"
+      ],
+      "right": true
+    },
+    {
+      "name": "healthy",
+      "expected": null,
+      "failed": [],
+      "right": true
+    },
+    {
+      "name": "healthy-again",
+      "expected": null,
+      "failed": [],
+      "right": true
+    },
+    {
+      "name": "held-button-repeats",
+      "expected": "A1",
+      "failed": [
+        "A1",
+        "A2",
+        "A4",
+        "A7"
+      ],
+      "right": true
+    },
+    {
+      "name": "held-key-closes-menus",
+      "expected": "A12",
+      "failed": [
+        "A12"
+      ],
+      "right": true
+    },
+    {
+      "name": "icon-fills-during-pause",
+      "expected": "A4",
+      "failed": [
+        "A4"
+      ],
+      "right": true
+    },
+    {
+      "name": "late-dash-hits-the-island",
+      "expected": "A10",
+      "failed": [
+        "A10"
+      ],
+      "right": true
+    },
+    {
+      "name": "ready-icon-missing",
+      "expected": "A8",
+      "failed": [
+        "A8"
+      ],
+      "right": true
+    },
+    {
+      "name": "restart-keeps-old-timer",
+      "expected": "A5",
+      "failed": [
+        "A5"
+      ],
+      "right": true
+    },
+    {
+      "name": "retry-press-also-dashes",
+      "expected": "A7",
+      "failed": [
+        "A7"
+      ],
+      "right": true
+    }
+  ]
+}

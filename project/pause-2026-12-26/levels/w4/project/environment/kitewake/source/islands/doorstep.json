@@ -1,0 +1,34 @@
+{
+  "name": "Doorstep",
+  "makes": "Honey, and wax for wing cloth",
+  "seed": 11,
+  "cell": 1.45,
+  "bounds": [[-92, -112, -92], [92, 86, 100]],
+  "band": 0.05,
+  "colours": {"rock_a": "#bd9e7a", "rock_b": "#806a61", "crack": "#3d334a", "grass_a": "#869148", "grass_b": "#54703f", "wall": "#f5edd9", "roof": "#ec9a3c", "trim": "#1a52a8"},
+  "shape": [
+    {"kind": "hill", "at": [0, 0, 0], "r": 57, "r1": 12, "h": 78, "pow": 1.18, "drift": [10, -8], "wobble": 0.12, "levels": [0, 11, 19, 30, 38, 49, 57, 67], "wild": 0.55, "wild_side": 1.22},
+    {"kind": "shelf", "at": [0, 0, 0], "r": 65, "h": 10, "wobble": 17, "bulge": [1.22, 8, 0], "soft": 1.5},
+    {"kind": "root", "at": [0, -5, 0], "r": 62, "h": 96, "drift": [14, -10], "pow": 0.8, "rough": 6.5, "bed": 13, "soft": 1.0}
+  ],
+  "limewash": [[-4.0, -0.6, 1.0, 0.8]],
+  "grass_above": -4,
+  "props": [
+    {"type": "steps", "count": 212, "climb": 67, "start": 1.67, "legs": [0.88, 0.8, 1.0, 0.92, 1.35]},
+    {"type": "ledge", "what": "house", "spots": [[1, 2.27], [1, 0.24], [1, 2.64], [1, -0.23], [2, 0.38], [2, 2.2], [3, 0.12], [3, 2.14], [3, 2.72], [4, 0.3], [4, 2.34], [5, 2.17], [5, -0.08], [6, 0.12], [2, 3.12], [4, -0.58]], "deep": 9, "in": 0.55},
+    {"type": "ledge", "what": "house", "spots": [[0, -0.03], [0, 0.27], [0, 0.56], [0, 1.94], [0, 2.2], [0, 2.52], [0, 2.84]], "h": [5.2, 8.6], "in": 0.1},
+    {"type": "one", "what": "house", "at": [7, -9], "from": 90, "yaw": 0.3, "w": 8, "d": 7, "h": 6},
+    {"type": "one", "what": "pennant", "at": [15.5, -7], "from": 90, "size": 13, "colour": "#ffc733"},
+    {"type": "one", "what": "tree", "at": [1, -4], "from": 90, "size": 9, "colour": "#5c8040"},
+    {"type": "rows", "what": "hive", "levels": [0, 1, 2, 3, 4, 5, 6], "from_angle": -0.48, "to_angle": 2.92, "gap": 2.7, "size": 1.15, "colour": ["#1a52a8", "#2a68bd", "#3f86cf"], "in": 0.35},
+    {"type": "scatter", "what": "bush", "count": 150, "x": [-60, 60], "z": [-10, 62], "y": [2, 72], "from": 80, "slope": 2.6, "size": [0.8, 1.9], "clear": 4.5, "colour": ["#8f5ca8", "#a873b0", "#6b8c40", "#7a4f9c"], "small": true},
+    {"type": "scatter", "what": "tree", "count": 20, "x": [-62, 62], "z": [-50, 60], "y": [-1, 62], "from": 80, "slope": 3, "size": [5, 8.5], "clear": 5.5, "colour": ["#5f8540", "#6f8f3f"]},
+    {"type": "rim_wall", "far": 95, "skip": [[1.22, 0.13]]},
+    {"type": "deck", "at": [25.0, 0.3, 68.6], "yaw": 0.351, "length": 60, "width": 15, "strut": 20, "bell": 10, "bell_x": -12.5},
+    {"type": "washing", "a": [41, 14.5, 30], "b": [47, 14.5, 18], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"]},
+    {"type": "washing", "a": [-2, 14.8, 52], "b": [-13, 14.8, 50], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"]},
+    {"type": "washing", "a": [30, 34, 28], "b": [37, 34, 17], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"]},
+    {"type": "one", "what": "person", "at": [12, 62], "yaw": 0.6, "colour": "#738040"},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "far": 95, "size": [4, 13], "colour": ["#5d7d3f", "#4a6b3a"]}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Run in Node: ball at round 1 tick 240, power 6.00. The code loops over input.edges in order and adds no input delay."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "resetThrow sets readyAt to 0 when the reason is 'round'. Run shows the ball at round 2 tick 14, power 7.80."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "readyAt is kept for 'pause' and 'hit'. Run shows no ball at round 1 tick 450. An extra test with a hit during the wait also kept the full wait."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "No ball at tick 350. Extra tests: holding through a hit, pause or new round throws nothing until a new press."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Run shows tick 190 at 9.60 and tick 429 at 15.00, using a 'waiting' state that starts in the first allowed tick."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Uses tuning.feintCooldownTicks; changing it to 30 moved the wait. No ball at 372, 376 or round 2 tick 71. A new press is needed, and feint while idle or waiting does nothing."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Minus sign kept, every vy is positive, and the notes explain why it is correct. Fixtures are identical to the originals; exported names and arguments are unchanged."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Table lists exactly the five balls with ticks and powers matching the run. Notes say no code was run, and all ten running-game checks are NOT_RUN."
+    }
+  ],
+  "pass_mark": 6
+}

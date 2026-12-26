@@ -1,0 +1,37 @@
+extends Node
+## Flight 1 as a careful first-timer with the mouse, from the title to the harbour talk, every line read.
+var d: Node
+func play() -> void:
+	await d.wait(1.0)
+	await d.click_on("Fly")
+	await d.until(d.flying, 20)
+	d.walls()
+	await d.wait(12.0)
+	await d.snap("f1_12s_over_dark_island")
+	await d.go(Vector3(0, 180, 1700), 40)
+	await d.snap("f1_dive")
+	await d.go(Vector3(0, 90, 1545), 20)
+	await d.snap("f1_arch")
+	await d.go(Vector3(40, 160, 1230), 40)
+	await d.snap("f1_bowl")
+	await d.circle(Vector3(40, 0, 1140), 235)
+	await d.snap("f1_warm_air")
+	await d.go(Vector3(40, 240, 950), 30)
+	await d.go(Vector3(10, 215, 700), 30)
+	await d.snap("f1_before_cloud")
+	await d.go(Vector3(5, 205, 600), 30)
+	await d.snap("f1_in_cloud")
+	await d.go(Vector3(0, 185, 330), 40)
+	await d.snap("f1_deck_ahead")
+	await d.go(Vector3(0, 165, 130), 25, 20, 5, 28)
+	await d.snap("f1_final")
+	await d.land(Vector3(0, 150, 0))
+	await d.snap("f1_landed")
+	await d.until(func() -> bool: return Game.phase == &"harbour", 20)
+	for i: int in 24:
+		if d.sees("Fly on") or not d.sees("Next"): break
+		await d.wait(3.0)
+		await d.snap("talk1_%02d" % i)
+		await d.tap(KEY_ENTER)
+	await d.wait(1.0)
+	await d.snap("harbour")

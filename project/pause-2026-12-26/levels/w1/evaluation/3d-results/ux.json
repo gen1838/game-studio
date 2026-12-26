@@ -1,0 +1,120 @@
+{
+ "exam": "ux",
+ "hash": "b994e129733138e8",
+ "verdict": "no difference shown",
+ "average": {
+  "notes": 76.5,
+  "plain": 76.9
+ },
+ "recount_average": {
+  "notes": [
+   76.8,
+   76.9
+  ],
+  "plain": 77.9
+ },
+ "attempts": [
+  {
+   "id": "f145b7",
+   "side": "plain",
+   "total": 81.6,
+   "measured_of_60": 52.2,
+   "judges_of_40": [
+    28.6,
+    30.1,
+    29.5
+   ],
+   "recount": [
+    82.8,
+    82.8
+   ],
+   "thousand_tokens": 248,
+   "seconds": 1771
+  },
+  {
+   "id": "06c2fd",
+   "side": "notes",
+   "total": 77.8,
+   "measured_of_60": 48.2,
+   "judges_of_40": [
+    30.3,
+    30.3,
+    28.1
+   ],
+   "recount": [
+    78.4,
+    78.4
+   ],
+   "thousand_tokens": 265,
+   "seconds": 2790
+  },
+  {
+   "id": "eb9ada",
+   "side": "plain",
+   "total": 76.9,
+   "measured_of_60": 46.8,
+   "judges_of_40": [
+    29.8,
+    30.7,
+    29.7
+   ],
+   "recount": [
+    78.2,
+    78.2
+   ],
+   "thousand_tokens": 248,
+   "seconds": 2092
+  },
+  {
+   "id": "ffb303",
+   "side": "notes",
+   "total": 76.3,
+   "measured_of_60": 47.6,
+   "judges_of_40": [
+    28.0,
+    29.7,
+    28.3
+   ],
+   "recount": [
+    76.5,
+    76.5
+   ],
+   "thousand_tokens": 295,
+   "seconds": 2132
+  },
+  {
+   "id": "ed57ea",
+   "side": "notes",
+   "total": 75.4,
+   "measured_of_60": 46.4,
+   "judges_of_40": [
+    28.5,
+    28.1,
+    30.3
+   ],
+   "recount": [
+    75.5,
+    75.8
+   ],
+   "thousand_tokens": 283,
+   "seconds": 2133
+  },
+  {
+   "id": "901cf3",
+   "side": "plain",
+   "total": 72.3,
+   "measured_of_60": 42.8,
+   "judges_of_40": [
+    29.1,
+    29.5,
+    29.9
+   ],
+   "recount": [
+    72.6,
+    72.6
+   ],
+   "thousand_tokens": 236,
+   "seconds": 1995
+  }
+ ]
+}

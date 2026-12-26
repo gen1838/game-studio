@@ -1,0 +1,11 @@
+{
+  "name": "game-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "status": "node studio/studio.mjs status",
+    "test": "node --test tests/developer/*.test.mjs tests/studio/*.test.mjs",
+    "planted": "node evaluation/planted.mjs"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}

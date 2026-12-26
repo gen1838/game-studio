@@ -1,0 +1,21 @@
+{
+  "id": "DASH_EVENTS",
+  "version": 1,
+  "owner": "architect",
+  "note": "The simulation publishes these. Interface, art and audio only read them. No other system keeps its own dash timer.",
+  "events": {
+    "run_started":   ["tick", "attempt"],
+    "dash_started":  ["tick", "x", "dir"],
+    "dash_ended":    ["tick", "x", "reason"],
+    "dash_rejected": ["tick", "reason"],
+    "dash_ready":    ["tick"],
+    "landed":        ["tick", "x", "solid"],
+    "fell":          ["tick", "x"],
+    "cleared":       ["tick", "time"]
+  },
+  "state": {
+    "phase": "title | playing | paused | fallen | cleared",
+    "dash": "{ ready, cooldownTicks, active }",
+    "player": "{ x, y, dir, grounded, moving }"
+  }
+}

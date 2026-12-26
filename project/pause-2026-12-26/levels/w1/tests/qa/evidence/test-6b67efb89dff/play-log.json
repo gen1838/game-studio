@@ -1,0 +1,76 @@
+{
+ "build": "test-6b67efb89dff",
+ "state": {
+  "phase": "cleared",
+  "tick": 404,
+  "attempt": 1,
+  "dash": {
+   "ready": false,
+   "cooldownTicks": 12,
+   "active": false
+  },
+  "player": {
+   "x": 18.312500000000032,
+   "y": 0,
+   "ledgeY": 0,
+   "vy": 0,
+   "dir": 1,
+   "grounded": true,
+   "airTicks": 0,
+   "moving": true
+  }
+ },
+ "events": [
+  {
+   "type": "run_started",
+   "tick": 0,
+   "attempt": 1
+  },
+  {
+   "type": "dash_started",
+   "tick": 114,
+   "x": 6.42499999999998,
+   "dir": 1
+  },
+  {
+   "type": "dash_ended",
+   "tick": 137,
+   "x": 9.42499999999998,
+   "reason": "complete"
+  },
+  {
+   "type": "landed",
+   "tick": 137,
+   "x": 9.42499999999998,
+   "solid": "island"
+  },
+  {
+   "type": "dash_ready",
+   "tick": 234
+  },
+  {
+   "type": "dash_started",
+   "tick": 296,
+   "x": 12.124999999999954,
+   "dir": 1
+  },
+  {
+   "type": "dash_ended",
+   "tick": 319,
+   "x": 15.124999999999954,
+   "reason": "complete"
+  },
+  {
+   "type": "landed",
+   "tick": 319,
+   "x": 15.124999999999954,
+   "solid": "goal"
+  },
+  {
+   "type": "cleared",
+   "tick": 404,
+   "time": 3.3666666666666667
+  }
+ ],
+ "errors": []
+}

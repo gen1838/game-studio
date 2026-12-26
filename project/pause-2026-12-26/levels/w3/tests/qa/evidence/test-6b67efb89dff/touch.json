@@ -1,0 +1,436 @@
+{
+ "build": "test-6b67efb89dff",
+ "script": "touch",
+ "rows": [
+  {
+   "label": "touch cancelled: creature stops",
+   "pass": true,
+   "detail": {
+    "a": 3.6500000000000026,
+    "b": 3.6500000000000026
+   }
+  },
+  {
+   "label": "tap Pause",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "tap Resume, no dash spent",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "hold Dash 1.5 s: one dash",
+   "pass": true,
+   "detail": 1
+  },
+  {
+   "label": "blur while a finger is down: no stuck walking",
+   "pass": true,
+   "detail": {
+    "p": 6.200000000000006,
+    "q": 6.200000000000006
+   }
+  },
+  {
+   "label": "touch clear 640x360",
+   "pass": true,
+   "detail": {
+    "phase": "cleared",
+    "x": 18.312500000000036,
+    "ev": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 118,
+      "x": 6.537499999999979,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 141,
+      "x": 9.53749999999998,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 141,
+      "x": 9.53749999999998,
+      "solid": "island"
+     },
+     {
+      "type": "dash_ready",
+      "tick": 238
+     },
+     {
+      "type": "dash_started",
+      "tick": 282,
+      "x": 12.162499999999955,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 305,
+      "x": 15.162499999999955,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 305,
+      "x": 15.162499999999955,
+      "solid": "goal"
+     },
+     {
+      "type": "cleared",
+      "tick": 389,
+      "time": 3.2416666666666667
+     }
+    ],
+    "touches": [
+     [
+      "pointerdown",
+      "main",
+      2,
+      2.6,
+      0
+     ],
+     [
+      "pointerup",
+      "main",
+      2,
+      2.6,
+      0
+     ],
+     [
+      "pointerdown",
+      "touch-right",
+      3,
+      2.6,
+      12
+     ],
+     [
+      "pointerdown",
+      "touch-dash",
+      4,
+      6.54,
+      117
+     ],
+     [
+      "pointerup",
+      "touch-right",
+      3,
+      10.81,
+      175
+     ],
+     [
+      "pointerup",
+      "touch-dash",
+      4,
+      10.81,
+      175
+     ],
+     [
+      "pointerdown",
+      "touch-right",
+      5,
+      10.81,
+      245
+     ],
+     [
+      "pointerdown",
+      "touch-dash",
+      6,
+      12.16,
+      281
+     ],
+     [
+      "pointerup",
+      "touch-right",
+      5,
+      18.31,
+      389
+     ],
+     [
+      "pointerup",
+      "touch-dash",
+      6,
+      18.31,
+      389
+     ]
+    ],
+    "errors": []
+   }
+  },
+  {
+   "label": "touch clear 360x640",
+   "pass": true,
+   "detail": {
+    "phase": "cleared",
+    "x": 18.312500000000032,
+    "ev": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 121,
+      "x": 6.574999999999979,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 144,
+      "x": 9.574999999999978,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 144,
+      "x": 9.574999999999978,
+      "solid": "island"
+     },
+     {
+      "type": "dash_ready",
+      "tick": 241
+     },
+     {
+      "type": "dash_started",
+      "tick": 284,
+      "x": 12.124999999999954,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 307,
+      "x": 15.124999999999954,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 307,
+      "x": 15.124999999999954,
+      "solid": "goal"
+     },
+     {
+      "type": "cleared",
+      "tick": 392,
+      "time": 3.2666666666666666
+     }
+    ],
+    "touches": [
+     [
+      "pointerdown",
+      "main",
+      2,
+      2.6,
+      0
+     ],
+     [
+      "pointerup",
+      "main",
+      2,
+      2.6,
+      0
+     ],
+     [
+      "pointerdown",
+      "touch-right",
+      3,
+      2.6,
+      14
+     ],
+     [
+      "pointerdown",
+      "touch-dash",
+      4,
+      6.57,
+      120
+     ],
+     [
+      "pointerup",
+      "touch-right",
+      3,
+      10.81,
+      177
+     ],
+     [
+      "pointerup",
+      "touch-dash",
+      4,
+      10.81,
+      177
+     ],
+     [
+      "pointerdown",
+      "touch-right",
+      5,
+      10.81,
+      248
+     ],
+     [
+      "pointerdown",
+      "touch-dash",
+      6,
+      12.12,
+      283
+     ],
+     [
+      "pointerup",
+      "touch-right",
+      5,
+      18.31,
+      392
+     ],
+     [
+      "pointerup",
+      "touch-dash",
+      6,
+      18.31,
+      392
+     ]
+    ],
+    "errors": []
+   }
+  },
+  {
+   "label": "touch clear 360x640@200%",
+   "pass": true,
+   "detail": {
+    "phase": "cleared",
+    "x": 18.312500000000036,
+    "ev": [
+     {
+      "type": "run_started",
+      "tick": 0,
+      "attempt": 1
+     },
+     {
+      "type": "dash_started",
+      "tick": 120,
+      "x": 6.6124999999999785,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 143,
+      "x": 9.61249999999998,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 143,
+      "x": 9.61249999999998,
+      "solid": "island"
+     },
+     {
+      "type": "dash_ready",
+      "tick": 240
+     },
+     {
+      "type": "dash_started",
+      "tick": 284,
+      "x": 12.237499999999955,
+      "dir": 1
+     },
+     {
+      "type": "dash_ended",
+      "tick": 307,
+      "x": 15.237499999999955,
+      "reason": "complete"
+     },
+     {
+      "type": "landed",
+      "tick": 307,
+      "x": 15.237499999999955,
+      "solid": "goal"
+     },
+     {
+      "type": "cleared",
+      "tick": 389,
+      "time": 3.2416666666666667
+     }
+    ],
+    "touches": [
+     [
+      "pointerdown",
+      "main",
+      2,
+      2.6,
+      0
+     ],
+     [
+      "pointerup",
+      "main",
+      2,
+      2.6,
+      0
+     ],
+     [
+      "pointerdown",
+      "touch-right",
+      3,
+      2.6,
+      12
+     ],
+     [
+      "pointerdown",
+      "touch-dash",
+      4,
+      6.61,
+      119
+     ],
+     [
+      "pointerup",
+      "touch-right",
+      3,
+      10.81,
+      175
+     ],
+     [
+      "pointerup",
+      "touch-dash",
+      4,
+      10.81,
+      175
+     ],
+     [
+      "pointerdown",
+      "touch-right",
+      5,
+      10.81,
+      245
+     ],
+     [
+      "pointerdown",
+      "touch-dash",
+      6,
+      12.24,
+      283
+     ],
+     [
+      "pointerup",
+      "touch-right",
+      5,
+      18.31,
+      389
+     ],
+     [
+      "pointerup",
+      "touch-dash",
+      6,
+      18.31,
+      389
+     ]
+    ],
+    "errors": []
+   }
+  }
+ ]
+}

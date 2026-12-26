@@ -1,0 +1,10 @@
+{
+  "previous":  { "p95_ms": 16.8, "p99_ms": 16.8, "longest_ms": 33.4, "frames_over_50_ms": 0 },
+  "candidate": { "p95_ms": 16.8, "p99_ms": 71.3, "longest_ms": 83.4, "frames_over_50_ms": 6 },
+  "limits_met": { "median": true, "p95": true, "p99": false, "longest": false },
+  "package_differences": [
+    { "file": "audio/finish.ogg", "difference": "missing from the package; the game loads it (36912 bytes expected)" },
+    { "file": "debug/replay.js", "difference": "extra file in the package, 12644 bytes; not in the list of files the game loads" },
+    { "file": "game.js", "difference": "size differs: 188340 bytes expected, 193902 in the package (+5562); unexplained" }
+  ]
+}

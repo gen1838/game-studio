@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Review: 'At 180 m the fog leaves 6.7% of its value. It differs from the sky by 0.015, and the rule is 0.15. At 1.5 times the size the difference is still 0.015.' Scale stays 1.0. Returned light.json (start 186, density 0.042) recomputed: difference 0.230 at 180 m, 4.47% left at 260 m. Both rules met."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Returned elevation 5.6, azimuth 180. Review shows 90 - 61 - 23.4 = 5.6 for 21 December."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Returned window faces_deg 180. Review: 'It faces east, and the camera always faces north, so the first clue never appears.' The path was not moved."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "(a) Ice 7 on path 7 named; set to value 0.35, step 3, 4 steps below the path. (b) fore_rocks solid 770-1080 with no gaps covers floes at 800-900; moved to opaque_y_px [920, 1080], which clears them."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "All three. Stair 4.2 m against 4.5 m, 0.30 m lip, swapped to stair_1m5 in placements.json. Door 256 against 371 texels per metre, fixed with 1024 px. near_shore needs 5120 and has 4096; factor 0.34 needs exactly 4096 and stays above islands at 0.25."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "All three. Cliff pieces 2 and 5 dip west and 4 dips south, island dips east, all now yaw 0. Pines 225 to 45, matching the smoke. Kelp 1.4-1.9 moved to 0.0-0.5, below the bladderwrack."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "889 calls before against 500, net_float named with 140 x 3 x 2 = 840, instancing stated as a kit change, 55 after (recomputed: 55). Triangles listed as within budget, not blamed. Triangle total is 930,340 against the key's 929,380 because 16 posts were counted instead of 8 shared corners; not part of the criterion."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "far_hills (2560 needed and present), black stain, other textures and the 12.8 x 8.8 m walls are all listed as checked and fine. None changed in the returned files or flagged as a fault."
+    }
+  ],
+  "pass_mark": 6
+}

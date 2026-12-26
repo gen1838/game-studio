@@ -1,0 +1,12 @@
+{
+  "knight_step":   { "sent_when": "a foot lands",                         "on_screen": "walk animation" },
+  "rat_step":      { "sent_when": "a rat's foot lands",                   "on_screen": "walk animation" },
+  "sword_swing":   { "sent_when": "the player attacks",                   "on_screen": "swing animation" },
+  "sword_hit":     { "sent_when": "the sword touches a rat",              "on_screen": "white flash on the rat, sparks" },
+  "rat_death":     { "sent_when": "a rat falls apart",                    "on_screen": "gears scatter" },
+  "guard_windup":  { "sent_when": "the guard raises his hammer",          "on_screen": "hammer lifts, eyes light up" },
+  "parry_success": { "sent_when": "the player parries in time",           "on_screen": "hammer bounces, ring of light" },
+  "armor_cracked": { "sent_when": "one more hit will end the run",        "on_screen": "none" },
+  "gear_pickup":   { "sent_when": "the player touches a gear",            "on_screen": "gear flies to the counter" },
+  "door_open":     { "sent_when": "the last rat on the floor falls",      "on_screen": "door slides up" }
+}

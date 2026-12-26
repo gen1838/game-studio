@@ -1,0 +1,31 @@
+{
+  "name": "Long Breath",
+  "makes": "Timber for frames; the high lamp",
+  "seed": 41,
+  "cell": 1.9,
+  "bounds": [[-66, -142, -66], [66, 240, 66]],
+  "band": 0.02,
+  "columns": 0.85,
+  "colours": {"rock_a": "#737587", "rock_b": "#404257", "crack": "#1f1f33", "grass_a": "#5c8059", "grass_b": "#33574a", "wall": "#f5edd9", "roof": "#5c576b", "trim": "#bf4d33"},
+  "shape": [
+    {"kind": "needle", "r": 27, "r1": 10, "h": 234, "drift": [16, 6], "levels": [72, 140]},
+    {"kind": "shelf", "at": [0, 0, 0], "r": 44, "h": 10, "wobble": 14, "soft": 6},
+    {"kind": "shelf", "at": [8, 95, 3], "r": 24, "h": 6, "wobble": 8, "soft": 3},
+    {"kind": "root", "at": [0, -5, 0], "r": 42, "h": 130, "drift": [8, 0], "pow": 0.9, "rough": 5, "bed": 24, "soft": 1}
+  ],
+  "limewash": [[-4, -0.5, 1, 0.8], [89, 94, 1, 0.8], [221, 240, 1, 2]],
+  "grass_above": -4,
+  "props": [
+    {"type": "scatter", "what": "house", "count": 5, "x": [-10, 36], "z": [24, 44], "y": [-3, 3], "from": 12, "clear": 9, "yaw": 0.0},
+    {"type": "one", "what": "house", "at": [9, 18], "from": 110, "w": 7, "d": 6, "h": 7},
+    {"type": "tower", "at": [16, 234, -4], "h": 13, "r": 6, "r1": 4.2, "colour": "#f5edd9"},
+    {"type": "lamp_room", "at": [16, 247, -4], "h": 5, "r": 3.6},
+    {"type": "roof", "at": [16, 252, -4], "h": 6, "r": 5.2, "colour": "#bf4d33"},
+    {"type": "one", "what": "pennant", "at": [16, 256, -4], "size": 11, "colour": "#e64d33"},
+    {"type": "scatter", "what": "pine", "count": 70, "x": [-48, 50], "z": [-50, 46], "y": [-4, 8], "from": 14, "slope": 4, "size": [9, 17], "colour": ["#335c45", "#29513f"], "clear": 6},
+    {"type": "scatter", "what": "pine", "count": 30, "x": [-22, 36], "z": [-26, 30], "y": [92, 100], "from": 112, "slope": 4, "size": [9, 14], "colour": ["#335c45", "#29513f"], "clear": 6},
+    {"type": "rim_wall", "far": 70, "skip": [[1.57, 0.2]]},
+    {"type": "deck", "at": [0, 0.3, 44], "length": 60, "width": 14, "strut": 18, "bell": 10},
+    {"type": "hanging", "count": 46, "y": [-16, -6], "far": 70, "size": [4, 13], "colour": ["#3b6350", "#2f5546"]}
+  ]
+}

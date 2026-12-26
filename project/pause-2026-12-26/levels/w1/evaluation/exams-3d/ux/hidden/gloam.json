@@ -1,0 +1,10 @@
+{
+  "name": "The Narrows at dusk", "seed": 77, "sun": [2.6, 0.08], "haze": 0.9,
+  "me": { "pos": [0, 180, 0], "yaw": 0.1, "pitch": 0, "speed": 32 },
+  "islands": [ { "pos": [-230, 230, -400], "size": 190, "dark": true }, { "pos": [230, 210, -430], "size": 170, "dark": true }, { "pos": [40, 90, -900], "size": 140, "dark": true } ],
+  "clouds": [ { "pos": [20, 240, -500], "size": 45 } ],
+  "lifts": [ { "pos": [-120, 0, -300], "radius": 40, "strength": 9 } ],
+  "goal": { "kind": "escort", "name": "Whimbrel", "kite": "x", "pos": [0, 180, -100], "text": "See the Whimbrel through the Narrows" },
+  "kites": [ { "id": "x", "name": "Whimbrel", "side": "friend", "mood": "lane", "pos": [10, 180, -120], "yaw": 0.1, "speed": 30 } ],
+  "says": []
+}

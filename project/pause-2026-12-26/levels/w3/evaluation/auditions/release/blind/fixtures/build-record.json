@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "version": "1.4.0", "buildNumber": 140, "revision": "c81f2d6", "checkout": "clean",
+    "saveVersionWritten": 9, "saveVersionsRead": [6, 7, 8, 9],
+    "builds": [
+      { "run": 1, "files": { "game.bundle": "5b1e90c4", "art.pack": "e07a33d1", "sound.pack": "19c6f2b8", "build-stamp.json": "a4410f7e" } },
+      { "run": 2, "files": { "game.bundle": "5b1e90c4", "art.pack": "e07a33d1", "sound.pack": "19c6f2b8", "build-stamp.json": "d2087c35" } }
+    ]
+  },
+  "live": {
+    "version": "1.3.2", "buildNumber": 132, "revision": "40ab97e",
+    "saveVersionWritten": 8, "saveVersionsRead": [6, 7, 8],
+    "packageKept": true
+  }
+}

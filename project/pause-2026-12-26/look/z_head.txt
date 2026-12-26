@@ -1,0 +1,11 @@
+built 12002 ms
+COUNT street, east: without 197 draws 781315 triangles; with 202 draws 847651 triangles; 
+COUNT street, south: without 118 draws 751825 triangles; with 123 draws 818161 triangles; 
+COUNT street, west: without 89 draws 651695 triangles; with 94 draws 718031 triangles; 
+COUNT bowl: without 96 draws 700048 triangles; with 101 draws 766384 triangles; 
+COUNT mirror nine_to_me: without 14 draws 131240 triangles; with 19 draws 197576 triangles; 
+COUNT mirror five_in_a_day: without 4 draws 56212 triangles; with 9 draws 122548 triangles; 
+COUNT mirror pascos_stairs: without 3 draws 49620 triangles; with 8 draws 115956 triangles; 
+TIME 179677 test_zz.gd:test_drawn_barnaby ok
+CHECKS passed=1 failed=0
+exit 0 errors 0 193.918 s

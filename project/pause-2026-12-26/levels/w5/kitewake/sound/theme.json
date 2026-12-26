@@ -1,0 +1,67 @@
+{
+ "about": "Written by sound/make from notes.py. Do not edit. The six bells of Ilka's mother, in the order that plays the tune.",
+ "bells": [
+  {
+   "order": 1,
+   "note": "F#5",
+   "hz": 739.99,
+   "file": "theme_bell_1.ogg",
+   "starts_at_eighth": 0
+  },
+  {
+   "order": 2,
+   "note": "E5",
+   "hz": 659.26,
+   "file": "theme_bell_2.ogg",
+   "starts_at_eighth": 4
+  },
+  {
+   "order": 3,
+   "note": "A4",
+   "hz": 440.0,
+   "file": "theme_bell_3.ogg",
+   "starts_at_eighth": 6
+  },
+  {
+   "order": 4,
+   "note": "B4",
+   "hz": 493.88,
+   "file": "theme_bell_4.ogg",
+   "starts_at_eighth": 12
+  },
+  {
+   "order": 5,
+   "note": "D5",
+   "hz": 587.33,
+   "file": "theme_bell_5.ogg",
+   "starts_at_eighth": 14
+  },
+  {
+   "order": 6,
+   "note": "A5",
+   "hz": 880.0,
+   "file": "theme_bell_6.ogg",
+   "starts_at_eighth": 18
+  }
+ ],
+ "seconds_for_an_eighth": 0.32,
+ "pilots": {
+  "maud": "A4",
+  "fergus": "B4",
+  "ilka": "D5",
+  "pasco": "E5",
+  "barnaby": "F#5",
+  "tam": "A5",
+  "vesna": "B5",
+  "jory": "D6"
+ },
+ "harbours": {
+  "doorstep": "D4",
+  "shrug": "F#4",
+  "sunday": "B3",
+  "ladle": "E4",
+  "halfloaf": "A3",
+  "long_breath": "A4",
+  "goat_island": "B4"
+ }
+}

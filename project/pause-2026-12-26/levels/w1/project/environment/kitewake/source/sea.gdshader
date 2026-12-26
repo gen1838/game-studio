@@ -1,0 +1,40 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, shadows_disabled;
+#include "kw.gdshaderinc"
+uniform float height = 70.0; // metres from trough to top
+varying vec3 wp;
+float puff(vec2 u) { float d = texture(bl, u).r; return sqrt(max(1.0 - d * d * 1.25, 0.0)); }
+float sea(vec2 p) { // soft heaps of three sizes; big calm troughs between them
+	p += vec2(kw_time * 1.5, 0.0) + (vec2(texture(nz, p * 0.0006).r, texture(nz, p * 0.0006 + 0.5).r) - 0.5) * 60.0;
+	float big = smoothstep(0.36, 0.66, texture(nz, p * 0.00016).r);
+	float h = big * 0.3;
+	h += puff(p * 0.00042) * 0.55 * (0.3 + 0.7 * big);
+	h += puff(p * 0.0011 + 0.3) * 0.34 * (0.35 + 0.65 * big);
+	h += puff(p * 0.0031 + 0.7) * 0.13 * (0.5 + 0.5 * big);
+	return h * height;
+}
+void vertex() {
+	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	w.y += sea(w.xz) - height * 1.15;
+	wp = w;
+	VERTEX = (inverse(MODEL_MATRIX) * vec4(w, 1.0)).xyz;
+}
+void fragment() {
+	float L = length(CAMERA_POSITION_WORLD - wp);
+	float e = clamp(L * 0.006, 2.0, 40.0);
+	float h0 = sea(wp.xz);
+	float hx = sea(wp.xz + vec2(e, 0.0));
+	float hz = sea(wp.xz + vec2(0.0, e));
+	float wisp = texture(nz, wp.xz * 0.0021).r - 0.5 + (texture(nz, wp.xz * 0.0083).r - 0.5) * 0.6;
+	float fine = puff(wp.xz * 0.0085) * 0.6 + puff(wp.xz * 0.021) * 0.4;
+	float near = 1.0 - smoothstep(300.0, 1600.0, L);
+	vec3 n = normalize(vec3(-(hx - h0) / e, 0.7, -(hz - h0) / e));
+	float l = dot(n, normalize(sun_dir * vec3(1.0, 0.6, 1.0))) * 0.5 + 0.5;
+	float hh = smoothstep(0.15, 1.5, h0 / height);
+	float t = hh * 0.52 + l * 0.6 + (fine - 0.72) * 0.34 * near + wisp * 0.3 - 0.12;
+	vec3 col = mix(cloud_low.rgb, cloud_mid.rgb, smoothstep(0.28, 0.62, t));
+	col = mix(col, cloud_lit.rgb, smoothstep(0.62, 1.08, t));
+	ALBEDO = col;
+	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
+	ALBEDO = mix(ALBEDO, h.rgb, h.a);
+}

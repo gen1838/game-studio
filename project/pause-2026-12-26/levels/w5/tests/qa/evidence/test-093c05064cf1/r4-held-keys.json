@@ -1,0 +1,482 @@
+[
+ {
+  "label": "group keys",
+  "note": true
+ },
+ {
+  "label": "A12 Space held into pause: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into pause: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 Space held into blur: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into pause: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into pause: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    false
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into blur: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    false
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into fall: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "fallen",
+    1,
+    true
+   ],
+   "released": [
+    "fallen",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 Space held into fall: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    2,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into door: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "cleared",
+    1,
+    false
+   ],
+   "released": [
+    "cleared",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Space held into door: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Enter held into blur: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 KeyX held into blur: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 KeyX held into pause: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into blur: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 KeyX held into blur: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    false
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 KeyX held into pause: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    false
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Enter held into fall: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "fallen",
+    1,
+    true
+   ],
+   "released": [
+    "fallen",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into fall: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    2,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Enter held into door: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "cleared",
+    1,
+    false
+   ],
+   "released": [
+    "cleared",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into door: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into pauseClick: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into pauseClick: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    true
+   ],
+   "released": [
+    "paused",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 Space held into pauseClick: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    false
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Enter held into pauseClick: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into fall (no repeat after): menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "fallen",
+    1,
+    true
+   ],
+   "released": [
+    "fallen",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 Space held into fall (no repeat after): one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    2,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 KeyX held into fall: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "fallen",
+    1,
+    true
+   ],
+   "released": [
+    "fallen",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 KeyX held into fall: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    2,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 KeyX held into door: menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "cleared",
+    1,
+    false
+   ],
+   "released": [
+    "cleared",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 KeyX held into door: one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    true
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Space held into pause (no repeat after): menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "paused",
+    1,
+    false
+   ],
+   "released": [
+    "paused",
+    1,
+    false
+   ]
+  }
+ },
+ {
+  "label": "A12 Space held into pause (no repeat after): one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    1,
+    false
+   ],
+   "errors": []
+  }
+ },
+ {
+  "label": "A12 Enter held into fall (no repeat after): menu stays while held and after release",
+  "pass": true,
+  "detail": {
+   "held": [
+    "fallen",
+    1,
+    true
+   ],
+   "released": [
+    "fallen",
+    1,
+    true
+   ]
+  }
+ },
+ {
+  "label": "A12 Enter held into fall (no repeat after): one fresh press leaves the menu, dash not spent by it",
+  "pass": true,
+  "detail": {
+   "fresh": [
+    "playing",
+    2,
+    true
+   ],
+   "errors": []
+  }
+ }
+]

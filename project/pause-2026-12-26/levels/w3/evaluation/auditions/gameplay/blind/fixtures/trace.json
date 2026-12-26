@@ -1,0 +1,25 @@
+{
+  "about": "Player 1 only. 'edges' is what input.drain() returns in that tick, in order. Ticks not listed have no edges. aim is 270 degrees (clockwise) throughout.",
+  "steps": [
+    { "round": 1, "tick": 100, "edges": ["down"] },
+    { "round": 1, "tick": 130, "edges": ["up"] },
+    { "round": 1, "tick": 150, "edges": ["down"] },
+    { "round": 1, "tick": 190, "edges": ["up"] },
+    { "round": 1, "tick": 240, "edges": ["down", "up"] },
+    { "round": 1, "tick": 300, "edges": ["down"] },
+    { "round": 1, "tick": 310, "event": "player 1 is hit by a ball at the end of this tick" },
+    { "round": 1, "tick": 350, "edges": ["up"] },
+    { "round": 1, "tick": 360, "edges": ["down"] },
+    { "round": 1, "tick": 372, "edges": ["feint"] },
+    { "round": 1, "tick": 376, "edges": ["up"] },
+    { "round": 1, "tick": 380, "edges": ["down"] },
+    { "round": 1, "tick": 429, "edges": ["up"] },
+    { "round": 1, "tick": 440, "event": "game is paused after this tick for 5 seconds, then resumed" },
+    { "round": 1, "tick": 450, "edges": ["down", "up"] },
+    { "round": 1, "tick": 460, "event": "round ends after this tick, startRound() is called" },
+    { "round": 2, "tick": 5, "edges": ["down"] },
+    { "round": 2, "tick": 14, "edges": ["up"] },
+    { "round": 2, "tick": 60, "edges": ["down"] },
+    { "round": 2, "tick": 71, "edges": ["feint", "up"] }
+  ]
+}

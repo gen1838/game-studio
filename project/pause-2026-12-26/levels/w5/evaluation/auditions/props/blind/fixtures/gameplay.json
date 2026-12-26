@@ -1,0 +1,25 @@
+{
+  "note": "What the code and the animations already use. Metres and degrees, heights above the deck.",
+  "travelling": { "slew": 0, "boom": 0 },
+  "working": { "slew": 90, "boom": "your choice from -5 to -45", "hook_reach_tolerance": 0.05 },
+  "hook": {
+    "highest": "its origin comes up to 0.05 below the tip",
+    "bottom_of_the_hook_must_then_be_at_least": 2.30,
+    "one_turn_of_the_crank_lifts_it": 0.10,
+    "rope": { "thick": 0.014, "runs": "drum, wheel at the tip, hook. One single rope" }
+  },
+  "crew": [
+    { "name": "Bram", "height": 1.86, "shoulder": 1.53 },
+    { "name": "Ines", "height": 1.50, "shoulder": 1.22 }
+  ],
+  "everybody_on_the_wagon_wears_a_cap": 0.05,
+  "headroom_above_the_cap": 0.10,
+  "cranking": {
+    "who": "two people, one at each end. Any of the crew at either end",
+    "hands_never_lower_than": 0.45,
+    "hands_never_higher_than": "the shoulder of whoever cranks",
+    "arm_of_the_crank": "0.25 to 0.40",
+    "room_around_the_middle_of_each_hand": 0.10
+  },
+  "walkway": "the crew walk under the working boom, from 0.9 to 2.3 from the middle of the post"
+}

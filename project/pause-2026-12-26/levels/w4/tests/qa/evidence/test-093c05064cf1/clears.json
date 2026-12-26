@@ -1,0 +1,79 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "clears",
+ "rows": [
+  {
+   "label": "A6 wasd-x: both gaps, door reached",
+   "pass": true,
+   "detail": {
+    "land": [
+     "island",
+     "goal"
+    ],
+    "phase": "cleared",
+    "attempt": 1,
+    "time": 3.183333333333333,
+    "errors": []
+   }
+  },
+  {
+   "label": "A6 pad-stick: both gaps, door reached",
+   "pass": true,
+   "detail": {
+    "land": [
+     "island",
+     "goal"
+    ],
+    "phase": "cleared",
+    "attempt": 1,
+    "time": 3.2333333333333334,
+    "errors": []
+   }
+  },
+  {
+   "label": "A6 keyboard: both gaps, door reached",
+   "pass": true,
+   "detail": {
+    "land": [
+     "island",
+     "goal"
+    ],
+    "phase": "cleared",
+    "attempt": 1,
+    "time": 3.183333333333333,
+    "errors": []
+   }
+  },
+  {
+   "label": "A6 pad-dpad: both gaps, door reached",
+   "pass": true,
+   "detail": {
+    "land": [
+     "island",
+     "goal"
+    ],
+    "phase": "cleared",
+    "attempt": 1,
+    "time": 3.2,
+    "errors": []
+   }
+  },
+  {
+   "label": "A6 touch script",
+   "pass": false,
+   "detail": "TimeoutError: page.waitForFunction: Timeout 8000ms exceeded."
+  },
+  {
+   "label": "A6 touch: both gaps, door reached",
+   "pass": false,
+   "detail": {
+    "land": [
+     "island"
+    ],
+    "phase": "playing",
+    "attempt": 1,
+    "errors": []
+   }
+  }
+ ]
+}

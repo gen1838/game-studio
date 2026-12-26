@@ -1,0 +1,47 @@
+{
+ "score": 69.2,
+ "parts": [
+  {
+   "name": "A close night for every player",
+   "points": 9.9,
+   "max": 28,
+   "why": "night quality, 1 is best: timid first-timer 0.73, brash first-timer 0.77, creeper 0.38, trickster 0.6, late starter, early sprinter 0.53, expert who hands over the pad 0.75, taunting brawler 0.51, careful expert 0.38, speedrunner 0.26; small or one-kind squads 0.49; home 0.98, mean hearts lost 2.3"
+  },
+  {
+   "name": "Fair warning before harm",
+   "points": 7.9,
+   "max": 8,
+   "why": "0.99 of 410 landed blows were fair (unreadable 5); 0.03 of blows arrived together with another"
+  },
+  {
+   "name": "Hunts as a squad and uses the ground",
+   "points": 14,
+   "max": 20,
+   "why": "while two or more hunt: bunched 0.16 of the time, spread 0.53 (1 = opposite sides), crowded 0.01; circling player 0.66; last run home: hunted 0.72, headed off 0.74, struck at 0.42; loitering at the boat early 0.03"
+  },
+  {
+   "name": "A cast the player can learn",
+   "points": 15.6,
+   "max": 18,
+   "why": "wind-ups by the same warden differ by 0.1 ticks from one to the next; sentries wind up 5 ticks longer than hotheads; hotheads strike 1.7 times as often as others; sentries off their ground 0.01 of the time; foxes ahead of a moving player 0.2 against 0.12"
+  },
+  {
+   "name": "Recovers, and is not fooled twice",
+   "points": 5.5,
+   "max": 8,
+   "why": "detour 0.82, shutin 0.64, lane 0.67, lure 0.33, glimpse 0.9, vanish 0.61, pebbles 0.88; stuck 0.044 of walking time"
+  },
+  {
+   "name": "Rhythm, nerve and real danger",
+   "points": 11.3,
+   "max": 13,
+   "why": "longest pressure 23 s, longest quiet 14 s, mood changes 4.7 and about-turns 4.1 per warden-minute, idle in reach 0, shouts 27 per minute; honest blows at a limping player 1 per half minute"
+  },
+  {
+   "name": "CPU cost",
+   "points": 5,
+   "max": 5,
+   "why": "squad work per tick: mean 67, worst ticks 223; load 8447"
+  }
+ ]
+}

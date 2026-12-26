@@ -1,0 +1,13 @@
+{
+  "note": "Movement is locked. Do not change these numbers.",
+  "units": "1 unit = 1 tile",
+  "run_speed": 6.0,
+  "jump_velocity": 11.0,
+  "gravity": 27.5,
+  "derived": { "jump_height": 2.2, "flat_jump_range": 4.8 },
+  "conventions": {
+    "gap": "edge to edge, player treated as a point, full run speed held through the whole jump, no double jump, no dash",
+    "rise": "height of the landing ledge above the take-off ledge in the from -> to direction. Negative means the landing is lower",
+    "climb": "the player cannot climb walls or ladders"
+  }
+}

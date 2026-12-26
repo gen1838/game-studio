@@ -1,0 +1,10 @@
+{
+  "play_rate": {
+    "walk": {"cob": 1.0, "fell_pony": 1.25},
+    "trot": {"cob": 1.25, "fell_pony": 1.5625},
+    "canter": {"cob": 1.0, "fell_pony": 1.25},
+    "gallop": {"cob": 0.875, "fell_pony": 1.09375}
+  },
+  "jump": {"play_rate": 1.0, "start_frame": 9, "blend_in_s": 0.05},
+  "blend_between_gaits_s": 0.25
+}

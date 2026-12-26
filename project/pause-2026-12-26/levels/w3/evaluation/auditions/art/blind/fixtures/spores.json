@@ -1,0 +1,11 @@
+{
+  "id": "harvest_spores",
+  "starts_on": "a ripe glowcap is picked",
+  "blend": "add",
+  "add_per_particle": [25, 25, 25],
+  "particles": 36,
+  "draws": "over crops and moths",
+  "most_overlapping_on_one_pixel": 9,
+  "life_s": 0.9,
+  "particle_size_px": 12
+}

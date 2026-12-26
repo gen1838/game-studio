@@ -1,0 +1,25 @@
+{
+  "name": "Drowned Abbey",
+  "start": "gatehouse",
+  "exit": "tower",
+  "rooms": {
+    "gatehouse": { "well": true,  "bench": false, "threats": [] },
+    "cloister":  { "well": false, "bench": true,  "threats": [] },
+    "cistern":   { "well": true,  "bench": true,  "threats": [] },
+    "crypt":     { "well": false, "bench": false, "threats": ["wisp"], "item": "bell" },
+    "ossuary":   { "well": false, "bench": false, "threats": ["drowned"] },
+    "gallery":   { "well": false, "bench": false, "threats": ["wisp", "drowned"] },
+    "nave":      { "well": false, "bench": true,  "threats": [], "lever": "iron_door" },
+    "tower":     { "well": false, "bench": false, "threats": [] }
+  },
+  "links": [
+    { "id": "arch",      "from": "gatehouse", "to": "cloister", "oil": 3 },
+    { "id": "well_drop", "from": "cloister",  "to": "crypt",    "oil": 4, "one_way": true },
+    { "id": "bone_walk", "from": "crypt",     "to": "ossuary",  "oil": 1 },
+    { "id": "low_steps", "from": "ossuary",   "to": "cistern",  "oil": 1 },
+    { "id": "long_stair","from": "cistern",   "to": "gallery",  "oil": 3 },
+    { "id": "broken_rail","from": "gallery",  "to": "nave",     "oil": 2, "one_way": true },
+    { "id": "iron_door", "from": "cistern",   "to": "nave",     "oil": 1, "needs_lever": "iron_door" },
+    { "id": "bell_stair","from": "nave",      "to": "tower",    "oil": 3, "needs_item": "bell" }
+  ]
+}

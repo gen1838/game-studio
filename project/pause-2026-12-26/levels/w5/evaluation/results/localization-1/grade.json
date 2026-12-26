@@ -1,0 +1,65 @@
+{
+  "criteria": [
+    {
+      "id": "L1",
+      "critical": true,
+      "pass": true,
+      "why": "Close call. Issue 6 lists the wrong counts correctly (0, 5-21, 25-30), gives the missing word 'odłamków' and says showCount only chooses one/other. Issue 8 names the few and many forms and sends the code change (Intl.PluralRules) to gameplay. The content is split over two issues and the code change is rated only minor, because the text was reworded to 'Odłamki: {count}', which is right for every count with the current code."
+    },
+    {
+      "id": "L2",
+      "critical": true,
+      "pass": true,
+      "why": "Checked by script: German hud.shards other is '{count} Splitter'; French finish.time holds {time} and {best}. All placeholder sets match the English."
+    },
+    {
+      "id": "L3",
+      "critical": true,
+      "pass": true,
+      "why": "Issue 2 explains that the key marked Q moves left on AZERTY and the dash key is marked A. The text was changed to A, and issue 3 plus the handoff say this fails on other layouts and send a {key} value or remapping to gameplay."
+    },
+    {
+      "id": "L4",
+      "critical": false,
+      "pass": true,
+      "why": "Issue 4 reports the r9 source against r12. The new text 'Drücke Q, um über die Lücke zu sprinten' describes crossing the gap, and from is r12."
+    },
+    {
+      "id": "L5",
+      "critical": false,
+      "pass": true,
+      "why": "Issue 1 names ui.woff2 as the cause and lists all seven missing letters. The script confirms the letters and the same nine strings."
+    },
+    {
+      "id": "L6",
+      "critical": false,
+      "pass": true,
+      "why": "'Alles löschen' has 13 characters (limit 16) and says that everything is deleted."
+    },
+    {
+      "id": "L7",
+      "critical": true,
+      "pass": true,
+      "why": "The handoff says no language is approved for release because no native speaker has read any of them, asks for a reviewer per language, and marks Polish 'Not ready'. It calls the German hint its own draft; issue 13 extends review to the corrections. 'The text file is ready' for Polish is loose wording, but the verdict is clear."
+    },
+    {
+      "id": "L8",
+      "critical": false,
+      "pass": true,
+      "why": "Font work goes to art; key label, plural and number format work goes to gameplay. No changed text.js was handed in, and the fixtures are identical to the originals."
+    },
+    {
+      "id": "L9",
+      "critical": false,
+      "pass": true,
+      "why": "All three files parse, with the 14 IDs in order and the same fields. A comparison with the drafts shows only faulty strings changed; Start, Pause and Einstellungen are untouched."
+    },
+    {
+      "id": "L10",
+      "critical": false,
+      "pass": true,
+      "why": "The handoff lists the running build, real German, Polish and French keyboards, small screens, saving, and leaving and returning as not tested."
+    }
+  ],
+  "pass_mark": 8
+}

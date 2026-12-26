@@ -1,0 +1,16 @@
+{
+  "menu.start": {"text":"Jouer","from":"r3"},
+  "menu.continue": {"text":"Continuer","from":"r3"},
+  "menu.settings": {"text":"Réglages","from":"r3"},
+  "settings.reset": {"text":"Tout effacer","from":"r5"},
+  "settings.sound": {"text":"Son : {state}","from":"r5"},
+  "settings.on": {"text":"activé","from":"r5"},
+  "settings.off": {"text":"coupé","from":"r5"},
+  "hud.paused": {"text":"En pause","from":"r4"},
+  "hud.shards": {"one":"{count} éclat","other":"{count} éclats","from":"r7"},
+  "hint.dash": {"text":"Appuyez sur Q pour foncer au-dessus du vide","from":"r12"},
+  "finish.title": {"text":"Salle terminée !","from":"r4"},
+  "finish.time": {"text":"Terminé en {time}.","from":"r8"},
+  "finish.saved": {"text":"Progression enregistrée","from":"r8"},
+  "finish.notsaved": {"text":"Votre progression n'a pas pu être enregistrée sur cet appareil.","from":"r10"}
+}

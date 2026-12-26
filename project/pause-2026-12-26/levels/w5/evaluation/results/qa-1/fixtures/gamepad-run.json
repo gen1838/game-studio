@@ -1,0 +1,11 @@
+{
+ "build": "test-7c14d09be2aa",
+ "device": "standard gamepad, USB",
+ "steps": [
+  "start with A",
+  "dash with A",
+  "finish rooms 1, 2 and 3"
+ ],
+ "result": "pass",
+ "at": "2026-04-29T15:12:40Z"
+}

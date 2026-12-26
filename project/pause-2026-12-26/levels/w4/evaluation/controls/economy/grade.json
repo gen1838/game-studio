@@ -1,0 +1,10 @@
+{"criteria":[
+{"id":"1","critical":true,"pass":true,"why":"Names charcoal as the hold-up at 360/30 = 12 days and says that at 240 ore a day charcoal still takes 12. changes.json moves ore 120 to 135, not doubled."},
+{"id":"2","critical":true,"pass":true,"why":"Names making and melting gate hinges with both perks: costs 30/15, returns 32/16. Recomputed: +2 ore and +1 charcoal, correct. T08's 2,410 melts are tied to it."},
+{"id":"3","critical":true,"pass":true,"why":"The rule change makes melting return a share of what that smith would pay now, after perks and rounding. Recomputed for all five recipes and every perk combination: no gain in ore or charcoal."},
+{"id":"4","critical":true,"pass":true,"why":"Charcoal 55 a day gives 6.5, day 7; ore 135 gives 6.7, day 7; coins 1200/200 = 6. All three are within 7 days."},
+{"id":"5","critical":false,"pass":true,"why":"Says T03 and T08 hold 4,359 between them and distort the average, the other ten average 204, and none has 360. Recomputed 203.7, highest 336."},
+{"id":"6","critical":false,"pass":true,"why":"Refuses the cut and shows 320/80, 76/20 and 400/100 = 4 days, the target. No tier 2 change in changes.json."},
+{"id":"7","critical":false,"pass":true,"why":"Under 'Your call' recommends letting T03 and T08 keep their materials and leaves the decision to Petra. It does not size the surplus carried into tier 4, but the criterion does not ask for that."},
+{"id":"8","critical":false,"pass":true,"why":"Valid JSON, real keys, correct from values, rule wording quoted verbatim, all three changes explained. 437 words by wc. Watches median days in tier 3, expected 7, with thresholds for action."}
+],"pass_mark":6}

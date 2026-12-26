@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Table gives charcoal 360/30 = 12 days and says doubling ore would still leave the rebuild at 12 days. changes.json sets ore to 135, not 240."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Names making and melting a gate hinge with both perks: costs 30/15, returns 32/16, gain +2 ore and +1 charcoal, no daily limit. Recomputed and correct. Ties it to T08: 120 + 2,410 = 2,530 against 2,531 held."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "The rule change makes melting return a share of what was actually spent; the 'from' text matches rules.md. Recomputed all five recipes with both perks and the rounding rules, net ore/charcoal: nail box -1/-1, lantern -3/-1, ship lamp -4/-2, hinge -6/-3, clapper -9/-2. No gain."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "Ore 900/135 = 6.67, charcoal 360/55 = 6.55, coins 1200/200 = 6. All complete by day 7. Both ore and charcoal are changed."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Says T03 and T08 distort the 533 average, the other ten average 204 and none has 360. Recomputed: 203.7, highest 336."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Rejects the cut and shows 320/80, 76/20 and 400/100 as 4 days each, the target (charcoal is 3.8, so day 4). No tier 2 change in changes.json."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Has a 'Your decision' section asking Petra whether T03 and T08 keep their stock, recommends yes and gives a reason. No wipe or punishment."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Valid JSON, real keys, all three 'from' values correct, every change explained. Names days in tier 3, median and slowest, expected 7 or fewer. Length is 422 words and numbers; wc -w gives 474 only because it counts table pipes, heading and list marks and operators."
+    }
+  ],
+  "pass_mark": 6
+}

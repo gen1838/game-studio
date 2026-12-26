@@ -1,0 +1,11 @@
+{
+  "pool": {"max_live_particles": 400, "when_full": "the oldest live particle is removed to make room"},
+  "hoof_dust": {"starts_on": "each hoof event", "particles": 14, "life_s": 1.2, "draws": "behind riders"},
+  "finish_marker": {
+    "starts_on": "race start, once",
+    "particles": 20,
+    "life_s": 180,
+    "draws": "over everything",
+    "purpose": "a column of light that shows riders where to go"
+  }
+}

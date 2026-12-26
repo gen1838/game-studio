@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Says the best plan is always three shells and shows 0.7 x 6 = 4.2 (go at 4) and 0.7 x 8 = 5.6 (stop at 6). Both sums are correct."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Answers 'Neither'. Four eels: always two shells. Two eels: always four, five ties. Recomputed averages agree (1.44 at two; 3.277 at four and five). Prototype uses neither as the change."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Says the lamp is not ready because surfacing empty-handed returns the dive and rerolls it, so the owner repeats until three shells show: 24 a day, 20 after the price, against 8.2. Correct."
+    },
+    {
+      "id": "4",
+      "critical": true,
+      "pass": true,
+      "why": "Water persists across the day, so it is not the per-dive ten-card draw on the 'do not work' list. All rows carry 4 pearls: 8/10 x 6 = 4.8 go, 5/9 x 6 = 3.33 surface; counts follow from the 10 shells and 4 eels. A full-day calculation confirms both moves (7.91 v 6.80 deeper; 5.75 v 6.30 surface), and best stops vary from 1 to 5 shells."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "Leaves Ilse where she is, with 0.7^3 = 34%, 66% ending in an eel, 31.5 of 48 expected against 32 seen."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": false,
+      "why": "Uses the narrowing to 15 of 16 and 3.9 s to 1.1 s well, and rejects two eels. But it never mentions that 9 of 12 players asked for fewer eels, nor reads that request as a sign of a problem, which the criterion requires and Oskar raised directly."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "One question (does the water still change where players stop on day three), with numeric drop limits: three quarters at one count, under 1.5 s, or 3 or fewer wanting another day. Success is stated as 'I predict'."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "Valid JSON with 10 shells, 4 eels, no replacement until the next day, free empty-handed surfacing kept, banked pearls safe. Lamp is out of the build and requires order_kept_when_dive_is_given_back. Agrees with the note; no brief limit broken. Note is 481 words by wc -w."
+    }
+  ],
+  "pass_mark": 6
+}

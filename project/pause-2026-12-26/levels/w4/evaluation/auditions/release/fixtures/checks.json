@@ -1,0 +1,19 @@
+{
+ "developer_tests": {
+  "revision": "9d3e7a1",
+  "run_from": "source folder",
+  "passed": 148,
+  "failed": 0
+ },
+ "package_smoke": {
+  "build": "1.4.0-rc1",
+  "steps": [
+   "launch",
+   "menu",
+   "play room 1",
+   "quit"
+  ],
+  "script_errors": 0,
+  "result": "pass"
+ }
+}

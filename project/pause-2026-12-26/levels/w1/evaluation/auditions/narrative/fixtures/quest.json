@@ -1,0 +1,87 @@
+{
+  "start": "square",
+  "state": {
+    "lamp": true,
+    "tam_alive": true,
+    "tam_has_lamp": false,
+    "mara_trusts": false,
+    "accused_mara": false,
+    "knows_buyer": false,
+    "cellar_key": false,
+    "ledger": false
+  },
+  "nodes": {
+    "square": {
+      "text": "The bell tower stands empty over the square. Low tide is an hour off.",
+      "choices": [
+        { "id": "ask_tam", "text": "Ask Tam the ferryman what he saw.", "once": true, "to": "tam" },
+        { "id": "visit_mara", "text": "Go to Mara's forge.", "once": true, "to": "forge" },
+        { "id": "go_cellar", "text": "Take the lamp down to the tide cellar.", "if": { "lamp": true }, "to": "cellar" },
+        { "id": "go_inn", "text": "Find the buyer at the inn.", "if": { "knows_buyer": true }, "to": "inn" },
+        { "id": "call_meeting", "text": "Call the town together.", "if": { "ledger": true }, "to": "meeting" }
+      ]
+    },
+    "tam": {
+      "text": "\"Bell rope's still out on the reef,\" Tam says. \"I'll fetch it. Dark water, though. Lend me your lamp?\"",
+      "choices": [
+        { "id": "give_lamp", "text": "Give him the lamp.", "set": { "lamp": false, "tam_has_lamp": true }, "to": "tam_lit" },
+        { "id": "keep_lamp", "text": "Keep the lamp.", "set": { "tam_alive": false }, "to": "tam_dark" }
+      ]
+    },
+    "tam_lit": {
+      "text": "\"I'll not forget it,\" he says. The light goes out past the wall, and later comes back.",
+      "choices": [{ "id": "leave_tam_lit", "text": "Go back to the square.", "to": "square" }]
+    },
+    "tam_dark": {
+      "text": "He rows out blind. An hour later the tide brings in his boat, and then Tam.",
+      "choices": [{ "id": "leave_tam_dark", "text": "Go back to the square.", "to": "square" }]
+    },
+    "forge": {
+      "text": "Mara is holding up a cracked beam with her shoulder. \"Talk or lift.\"",
+      "choices": [
+        { "id": "help_mara", "text": "Lift.", "set": { "mara_trusts": true, "knows_buyer": true }, "to": "forge_helped" },
+        { "id": "accuse_mara", "text": "\"You melted it down.\"", "set": { "mara_trusts": false, "accused_mara": true }, "to": "back_room" }
+      ]
+    },
+    "forge_helped": {
+      "text": "\"Man at the inn. Pays in new silver,\" she says. \"Ask him about bronze.\"",
+      "choices": [{ "id": "leave_forge", "text": "Go back to the square.", "to": "square" }]
+    },
+    "back_room": {
+      "text": "She throws down her gloves and walks out. A cellar key hangs on the wall.",
+      "choices": [{ "id": "take_key", "text": "Take the key and go.", "set": { "cellar_key": true }, "to": "square" }]
+    },
+    "cellar": {
+      "text": "Water to the knee. A strongbox is chained to the last step.",
+      "choices": [
+        { "id": "open_box", "text": "Open the strongbox.", "if": { "cellar_key": true, "ledger": false }, "set": { "ledger": true }, "to": "cellar_open" },
+        { "id": "leave_cellar", "text": "Climb back up.", "to": "square" }
+      ]
+    },
+    "cellar_open": {
+      "text": "A ledger, dry in oilcloth. One line reads: one bell, bronze, paid.",
+      "choices": [{ "id": "take_ledger", "text": "Take it up to the square.", "to": "square" }]
+    },
+    "inn": {
+      "text": "The buyer counts silver onto the table. \"Nobody has to know,\" he says.",
+      "choices": [
+        { "id": "expose_buyer", "text": "Shout his name into the street.", "to": "end_exposed" },
+        { "id": "take_silver", "text": "Take the silver.", "to": "end_paid" }
+      ]
+    },
+    "meeting": {
+      "text": "The whole town comes. Tam lifts his cap. \"I saw a crane on the quay that night,\" he calls.",
+      "extra": [{ "if": { "mara_accused": true }, "text": "Mara stands at the back and will not look at you." }],
+      "choices": [
+        { "id": "mara_reads", "text": "Let Mara read out the names.", "if": { "mara_trusts": true }, "to": "end_shared" },
+        { "id": "read_alone", "text": "Read them out yourself.", "to": "end_alone" },
+        { "id": "burn_ledger", "text": "Drop the ledger in the brazier.", "to": "end_silence" }
+      ]
+    },
+    "end_shared": { "ending": "shared", "text": "Mara reads slowly. Nobody leaves. By dark they are hauling the bell back up the hill together." },
+    "end_alone": { "ending": "alone", "text": "You read every name. Doors close, one after another. The bell comes back. Nobody rings it." },
+    "end_silence": { "ending": "silence", "text": "The pages curl. People drift home talking about fish." },
+    "end_exposed": { "ending": "exposed", "text": "Tam rows the buyer out past the wall and does not wait for his bags." },
+    "end_paid": { "ending": "paid", "text": "New silver is heavy. On the hill the tower stays quiet." }
+  }
+}

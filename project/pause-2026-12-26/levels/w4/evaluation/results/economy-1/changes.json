@@ -1,0 +1,20 @@
+[
+  {
+    "key": "tiers.3.daily_income.charcoal",
+    "from": 30,
+    "to": 55,
+    "why": "Charcoal is what holds the rebuild at 12 days (360 / 30); at 55 a day it takes 7, which is the target."
+  },
+  {
+    "key": "tiers.3.daily_income.ore",
+    "from": 120,
+    "to": 135,
+    "why": "Ore takes 8 days (900 / 120), one over the target; at 135 a day it takes 7."
+  },
+  {
+    "key": "rule",
+    "from": "It returns a share of the ore and charcoal listed in its recipe.",
+    "to": "It returns a share of the ore and charcoal actually spent making it.",
+    "why": "With both perks a gate hinge costs 30 ore and 15 charcoal but melts into 32 and 16, so players can make unlimited materials."
+  }
+]

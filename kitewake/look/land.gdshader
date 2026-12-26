@@ -17,6 +17,7 @@ uniform vec4 lime : source_color = vec4(0.97, 0.95, 0.88, 1.0);
 uniform float band = 0.05;    // the smaller, the higher the blocks
 uniform float columns = 0.0;  // 1: tall narrow pillars
 uniform float limewash = 1.0; // 0: none, whatever the mesh says
+uniform bool summed = false;  // true under a sun without shadows, as in the mirror: see kite.gdshader
 uniform float px = 2.0;       // ink at 1080p
 
 varying vec3 wp;
@@ -26,6 +27,7 @@ varying vec3 gap;
 varying vec3 dark;
 varying vec3 given;
 varying float clear;
+varying vec3 whole;
 
 void vertex() {
 	lp = VERTEX;
@@ -72,6 +74,7 @@ void fragment() {
 	dark = vec3(0.0);
 	given = vec3(0.0);
 	clear = 0.0;
+	whole = vec3(0.0);
 	if (h.a > 0.99) { // nothing but haze or a dark shape to see, as inside a cloud: no more work
 		EMISSION = h.rgb;
 	} else {
@@ -104,6 +107,9 @@ void fragment() {
 		open *= step(0.0, under);
 		// Planes show in shade too, as flat tones of the stone itself.
 		col *= (under < 0.0 ? 0.8 : 1.0) * (over > 0.0 ? 1.13 : 1.0) * (COLOR.r < 0.34 + own.x * 0.1 ? 0.86 : 1.0);
+		// Damp and where water runs: darker and cooler, ending block by block. Limewash 0.18 means damp.
+		// Where no sun dries it: darker and cooler, ending block by block. Plain stone is 0.18, damp is 0: see sky/rock_shape.gd.
+		col *= mix(vec3(1.0), vec3(0.66, 0.71, 0.75), step(COLOR.b, 0.11 - own.y * 0.08));
 		// Limewash is brushed on whole blocks.
 		col = mix(col, lime.rgb, step(0.35 + own.y * 0.4, COLOR.b * limewash));
 
@@ -151,6 +157,7 @@ void fragment() {
 		float sink = 1.0 - smoothstep(-30.0, 34.0, wp.y - cloud_y + (big - 0.5) * 50.0);
 		vec4 o = vec4(mix(h.rgb, mix(an_keep(cloud_mid.rgb), h.rgb, h.a), sink), max(h.a, sink));
 		KW_LAND(o)
+		whole = EMISSION;
 		clear = (1.0 - o.a) * kw_under(wp, n.y);
 	}
 }
@@ -158,5 +165,6 @@ void fragment() {
 void light() {
 	// The sun over land has shadows, see anime.gdshader.
 	vec3 lit = dark + gap * an_sun(LIGHT_COLOR);
-	SPECULAR_LIGHT += an_square((an_screen(lit, AN_WHITE) - given) * clear) * an_lit(dot(NORMAL, LIGHT), ATTENUATION);
+	vec3 more = (an_screen(lit, AN_WHITE) - given) * clear;
+	SPECULAR_LIGHT += (summed ? an_square(whole + more) - an_square(whole) : an_square(more)) * an_lit(dot(NORMAL, LIGHT), ATTENUATION);
 }

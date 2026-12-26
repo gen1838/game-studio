@@ -1,0 +1,25 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "scrollbar-clip",
+ "rows": [
+  {
+   "label": "640x360 scrollbar width",
+   "note": true,
+   "detail": 15
+  },
+  {
+   "label": "360x640 scrollbar width",
+   "note": true,
+   "detail": 15
+  },
+  {
+   "label": "clip",
+   "note": true,
+   "detail": [
+    960,
+    540,
+    4.96
+   ]
+  }
+ ]
+}

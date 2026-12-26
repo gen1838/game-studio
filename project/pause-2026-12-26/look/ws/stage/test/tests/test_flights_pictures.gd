@@ -1,0 +1,36 @@
+extends RefCounted
+## Pictures from a flight as a scripted player sees it, only when asked:
+## KITEWAKE_PICTURES="<folder> <flight> <seconds>,<seconds>..." with a window. Draws only just before each one.
+
+const Pilots := preload("res://tests/flights_pilots.gd")
+const WARM := 0.14
+
+
+func test_pictures(t: Check) -> void:
+	t.ok(true, "")
+	var asked := OS.get_environment("KITEWAKE_PICTURES").split(" ", false)
+	if asked.size() < 3:
+		return
+	var moments := Array(asked[2].split_floats(","))
+	var spent := [0.0]
+	RenderingServer.render_loop_enabled = false
+	var watch := func() -> void:
+		spent[0] += 1.0 / 60.0
+		if moments.is_empty():
+			return
+		RenderingServer.render_loop_enabled = spent[0] > moments[0] - WARM
+		if spent[0] >= moments[0]:
+			var facts: FlightFacts = Game.world.runner.get(&"facts")
+			var file := "%s/%s-%03d-%s.png" % [asked[0], asked[1].get_file(), int(moments.pop_front()), facts.step]
+			(Engine.get_main_loop() as SceneTree).root.get_texture().get_image().save_png(file)
+	var hands: Callable = Pilots.fighter("beginner", true, 1)
+	match asked[1].get_file():
+		"pascos_stairs":
+			hands = Pilots.good(load("res://tests/test_flights_play.gd").STAIRS_GOOD)
+		"nine_to_me":
+			hands = load("res://tests/test_flights_rescue.gd").new().call(&"_hands", 1, false)
+		"the_goose":
+			var goose: GDScript = load("res://tests/flights_goose.gd")
+			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
+	await Pilots.fly(t, asked[1], hands, float(moments.back()) + 1.0, 1000, watch)
+	RenderingServer.render_loop_enabled = true

@@ -20,6 +20,9 @@ const GREYED := ["hz", "hs", "zen", "mid", "lit", "cm", "cl", "c"]
 ## Visual layer of rock and everything on it. Only this layer gets the sun that throws shadows: here a sun
 ## with shadows is added after gamma, which the world's materials allow for and other people's do not.
 const LAND_LAYER := 2
+## The same as in World, which the island bake does not have.
+const MIRROR_ONLY := 4
+const MAIN_ONLY := 8
 const SHADOW_FAR := 620.0
 const NO_KITE := Vector4(0.0, -99999.0, 0.0, 0.0)
 
@@ -32,7 +35,8 @@ var _land_sun := DirectionalLight3D.new()
 var _sun := DirectionalLight3D.new()
 var _look := Environment.new()
 var _dome := ShaderMaterial.new()
-var _sea: MeshInstance3D = null
+## For the main picture and, coarser, for the mirror.
+var _seas: Array[MeshInstance3D] = []
 var _falling: AirSigns = null
 var _dressed := false
 
@@ -87,6 +91,9 @@ static func _ready_globals() -> void:
 	add.call(&"sun_dir", RenderingServer.GLOBAL_VAR_TYPE_VEC3, Vector3.UP)
 	add.call(&"shape_k", RenderingServer.GLOBAL_VAR_TYPE_VEC2, Vector2(1.0, 0.0))
 	add.call(&"kite_at", RenderingServer.GLOBAL_VAR_TYPE_VEC4, NO_KITE)
+	add.call(&"kite_2", RenderingServer.GLOBAL_VAR_TYPE_VEC4, NO_KITE)
+	add.call(&"kite_stands", RenderingServer.GLOBAL_VAR_TYPE_VEC2, Vector2.ZERO)
+	add.call(&"kite_size", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 1.0)
 	add.call(&"haze_k", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(200.0, 0.0004, 70.0, 0.9))
 	for one: String in COLOURS.values():
 		add.call(StringName(one), RenderingServer.GLOBAL_VAR_TYPE_COLOR, Color.WHITE)
@@ -96,11 +103,20 @@ static func _ready_globals() -> void:
 	add.call(&"bl", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, _pictures[1])
 
 
+## For what is too small or too heavy for the mirror's picture.
+static func keep_out_of_mirror(from: Node) -> void:
+	if from is GeometryInstance3D:
+		(from as GeometryInstance3D).layers = MAIN_ONLY
+	for node: GeometryInstance3D in from.find_children("*", "GeometryInstance3D", true, false):
+		node.layers = MAIN_ONLY
+
+
 ## The suns alone, which is all a run without a window needs: other parts ask them where the sun stands.
 func _init() -> void:
+	_land_sun.layers = LAND_LAYER # a camera that does not see the land, like the mirror's, draws no shadows for it
 	_land_sun.light_cull_mask = 1 << (LAND_LAYER - 1)
 	_land_sun.shadow_enabled = true
-	# Kites throw no shadow with the sun. The player's has a soft one straight ahead of it, see kw_under.
+	# Kites throw no shadow with the sun. The player's and the nearest other one have a soft one straight ahead, see kw_under.
 	_land_sun.shadow_caster_mask = 1 << (LAND_LAYER - 1)
 	_land_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	_land_sun.directional_shadow_split_1 = 0.22
@@ -137,7 +153,8 @@ func dress() -> void:
 	var place := WorldEnvironment.new()
 	place.environment = _look
 	add_child(place)
-	_make_sea()
+	_make_sea(200, 125, 11200.0, MAIN_ONLY)
+	_make_sea(80, 90, 1500.0, MIRROR_ONLY) # which sees 700 m
 
 
 ## 0 to 24.
@@ -183,7 +200,8 @@ func set_hour(hour: float, weather := 0.0) -> void:
 
 func set_sea(level: float) -> void:
 	sea_level = level
-	_sea.position.y = level
+	for sea in _seas:
+		sea.position.y = level
 	tell(&"cloud_y", level)
 
 
@@ -229,21 +247,21 @@ func set_falling(what: String) -> void:
 		_falling = null
 	if what == "snow" or what == "rain":
 		_falling = AirSigns.snow() if what == "snow" else AirSigns.rain()
+		keep_out_of_mirror(_falling)
 		add_child(_falling)
 
 
 ## The sheet of cloud lies under the camera and moves in steps, so that it never swims.
 func follow(camera: Vector3) -> void:
-	_sea.position = Vector3(snappedf(camera.x, 24.0), sea_level, snappedf(camera.z, 24.0))
+	for sea in _seas:
+		sea.position = Vector3(snappedf(camera.x, 24.0), sea_level, snappedf(camera.z, 24.0))
 
 
-func _make_sea() -> void:
-	_sea = MeshInstance3D.new()
-	var around := 200
+func _make_sea(around: int, rings: int, reach: float, seen_by: int) -> void:
+	var sea := MeshInstance3D.new()
 	var reaches: Array[float] = [6.0, 9.0, 13.0, 19.0, 28.0] # nobody sees the cloud right below him from nearer than this
-	while reaches.size() < 125:
-		reaches.append(40.0 * pow(1.0485, reaches.size() - 5))
-	var rings := reaches.size()
+	while reaches.size() < rings:
+		reaches.append(40.0 * pow(reach / 40.0, (reaches.size() - 5.0) / (rings - 6.0)))
 	var points := PackedVector3Array()
 	var corners := PackedInt32Array()
 	for j in rings:
@@ -263,7 +281,9 @@ func _make_sea() -> void:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.custom_aabb = AABB(Vector3(-15000.0, -300.0, -15000.0), Vector3(30000.0, 700.0, 30000.0))
-	_sea.mesh = mesh
-	_sea.material_override = paint("sea")
-	_sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_sea)
+	sea.mesh = mesh
+	sea.material_override = paint("sea")
+	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sea.layers = seen_by
+	add_child(sea)
+	_seas.append(sea)

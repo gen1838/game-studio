@@ -1,0 +1,11 @@
+{
+  "makes": "Nothing. A low bare rock in full sun, which warms the air above it",
+  "seed": 55,
+  "cell": 1.9,
+  "colours": {"rock_a": "#c9a57e", "rock_b": "#96715f", "crack": "#4a3a48", "grass_a": "#c9a57e", "grass_b": "#a98468", "wall": "#f5edd9", "roof": "#c9803c", "trim": "#4a6f8c"},
+  "limewash": [],
+  "grass_above": 500,
+  "root": {"rough": 4},
+  "extra": [{"kind": "hill", "at": [-2, -2, 5], "r": 25, "r1": 9, "h": 11, "pow": 0.9, "wobble": 0.2, "rough": 2.2, "bed": 6, "soft": 6}],
+  "props": []
+}

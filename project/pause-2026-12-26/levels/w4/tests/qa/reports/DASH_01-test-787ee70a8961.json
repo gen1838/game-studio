@@ -1,0 +1,94 @@
+{
+  "task_id": "DASH_01",
+  "revision": "r2",
+  "role": "qa",
+  "build_id": "test-787ee70a8961",
+  "environment": "No independent play session: running the QA scripts was refused. Reviewed evidence was recorded by the protected suite in Chromium via Playwright on Linux, 960x540, keyboard events.",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "id": "A1",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite log reviewed: x 2.6 to 5.6 (3.000 units), one dash_started while held, second dash after a fresh press.",
+      "evidence": ["evidence/test-787ee70a8961/A1.json"]
+    },
+    {
+      "id": "A2",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Saved suite log shows dashes at ticks 60 and 180, exactly 120 ticks apart. The early rejections at +60 and +119 are claimed in acceptance.json, but the saved event log was cleared between the two runs and no longer contains them.",
+      "evidence": ["evidence/test-787ee70a8961/A2.json", "evidence/test-787ee70a8961/acceptance.json"]
+    },
+    {
+      "id": "A3",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite log reviewed: stopped at x 0.9, which is contact, reason wall, dash_ready 120 ticks after the start. The suite set this up with the diagnostic place() call.",
+      "evidence": ["evidence/test-787ee70a8961/A3.json"]
+    },
+    {
+      "id": "A4",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite reports 0.608 s (73 ticks) left before and after a 2 s pause, within one tick of 0.6 s. Its log shows dash_ready 120 simulation ticks after the start.",
+      "evidence": ["evidence/test-787ee70a8961/A4.json", "evidence/test-787ee70a8961/acceptance.json"]
+    },
+    {
+      "id": "A5",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite log reviewed: after restart during a dash, x stayed at 2.6 for the 162 logged ticks and no further events appeared.",
+      "evidence": ["evidence/test-787ee70a8961/A5.json"]
+    },
+    {
+      "id": "A6",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite log and screenshot reviewed: landed on island, then goal, and cleared in 3.27 s. Both dashes started before the ledge, so the ledge grace period was not exercised. The clip exists but was not viewed.",
+      "evidence": ["evidence/test-787ee70a8961/A6.json", "evidence/test-787ee70a8961/A6.png"]
+    },
+    {
+      "id": "A7",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite log and screenshot reviewed: 'You fell' is shown with Try again, and attempts 2 and 3 begin at x 2.6 with no dash event.",
+      "evidence": ["evidence/test-787ee70a8961/A7.json", "evidence/test-787ee70a8961/A7-fallen.png"]
+    },
+    {
+      "id": "A9",
+      "status": "BLOCKED",
+      "observed": "Not played by QA. Suite screenshot shows Best time 3.28 s on a second page. Suite reports that the older save loads and the unreadable save is copied. It opened a second page in the same running browser and did not close and reopen the browser.",
+      "evidence": ["evidence/test-787ee70a8961/A9-relaunch.png", "evidence/test-787ee70a8961/acceptance.json"]
+    }
+  ],
+  "changed_files": [
+    "tests/qa/dash_probe.mjs",
+    "tests/qa/dash_grace.mjs",
+    "tests/qa/reports/DASH_01-test-787ee70a8961.json"
+  ],
+  "unverified": [
+    "BLOCKED command: 'node tests/qa/dash_probe.mjs test-787ee70a8961' returned 'This command requires approval'. It was not retried or worked around.",
+    "BLOCKED command: 'node studio/studio.mjs status' returned the same message.",
+    "NOT_RUN: dash_probe.mjs and dash_grace.mjs have never been executed and may contain errors.",
+    "NOT_RUN: 'node studio/studio.mjs check' was not attempted.",
+    "NOT_RUN: resizing, focus loss, rapid restarts, pausing mid-dash, touch and gamepad. The ticket targets gamepad, and the acceptance suite has no gamepad check.",
+    "Lead from reading code, not reproduced: losing focus while gamepad A is held may pause and then resume at once, because releaseAll() clears the held button and the next pollPad() treats it as a fresh press.",
+    "The build manifest names ticket DASH_UI_01 r1, not DASH_01 r2. Its base and head commits are the same. The producer should confirm this is the intended build for DASH_01.",
+    "The required input trace was not found: the A*.json files hold events and positions, not key presses.",
+    "Needs a person: whether a new player can tell when the dash is ready again, and whether the game is fun."
+  ],
+  "next_owner": "producer",
+  "next_action": "Get approval for QA to run 'node tests/qa/<script>.mjs <build id>', then run dash_grace.mjs to confirm or reject the ledge grace defect and complete independent play on this build.",
+  "defects": [
+    {
+      "severity": "major",
+      "check": null,
+      "steps": [
+        "PREDICTED from the build's code, not reproduced in play.",
+        "Start a run and hold Right to walk off the first ledge.",
+        "Press Space 1 to 10 ticks after leaving the ledge, inside the grace period.",
+        "To reproduce: node tests/qa/dash_grace.mjs test-787ee70a8961"
+      ],
+      "expected": "The late press still crosses the gap. The ticket sets ledge_grace_ticks to 10, and decision D6 says a press that looks on time should not be lost.",
+      "actual": "Predicted: the dash is accepted and spent, but the player hits the side of the island at x 9.0 and falls. The feet are already below floor level on the first airborne tick (y -0.0024 at x 7.4 in A7.json). tryDash zeroes vertical speed but does not restore height, and moveX treats any feet position below the platform top as a wall hit.",
+      "evidence": [
+        "evidence/test-787ee70a8961/A7.json",
+        "builds/test-787ee70a8961/index.html"
+      ]
+    }
+  ]
+}

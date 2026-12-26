@@ -1,0 +1,5 @@
+{
+  "meteor": { "damage_per_target": 90, "energy_cost": 40, "energy_back_per_hit": 0, "max_targets": 3, "max_casts_per_fight": 3, "range_units": 8 },
+  "lance":  { "damage_per_target": 40, "energy_cost": 20, "energy_back_per_hit": 0, "max_targets": 1, "max_casts_per_fight": 12, "range_units": 10 },
+  "fan":    { "damage_per_target": 25, "energy_cost": 10, "energy_back_per_hit": 5, "max_targets": 3, "max_casts_per_fight": 12, "range_units": 4 }
+}

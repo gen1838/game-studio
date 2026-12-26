@@ -1,0 +1,37 @@
+{
+  "score": 4.3,
+  "max": 50,
+  "half": "measured",
+  "parts": [
+    {
+      "name": "Works for everyone, on every screen",
+      "points": 3.5,
+      "max": 10,
+      "why": "selection survives, keyboard: 41% harvest, and the button has done its job: covered or off screen; ship, and the order is gone: covered or off screen; text size changes: covered or off screen; open and go back: | selection survives, pad: 41% harvest, and the button has done its job: covered or off screen; ship, and the order is gone: covered or off screen; text size changes: covered or off screen; open and go back: | mouse presses that overlap an update count once: 0% power-down:k7 -> powerDown:k7:undefined; power-up:k1 -> powerUp:k1:undefined; harvest:k2 -> harvest:k2:undefined; power-down:k8 -> powerDown:k8:undefined; power-down:k6 -> powerDown:k6:undefined; power-up:k3  | taps that overlap an update count once: 0% power-down:s -> powerDown:s:undefined; power-up:e -> powerUp:e:undefined; harvest:w -> harvest:w:undefined; power-up:f -> powerUp:f:undefined | laptop: patch a leak: 0% failed at repair:k3 repair:k3:undefined:true | selected control is on screen and uncovered, 360x640: 0% 9 of 46 stops"
+    },
+    {
+      "name": "Presses per job over a whole shift",
+      "points": 0,
+      "max": 16,
+      "why": "pad on a television: 0% 33.7 presses a job over 15 jobs, 11 failed, 2 flooded. power-down:k1 failed, assign:una:k6 2, repair:k6 failed, repair:k8 failed, power-up:k5 failed, assign:zeb:k7 7, harvest:k2 failed, ship:m1 failed, seal:k7 failed, undo failed, assig | pad with large, long text: 0% 30.9 presses a job over 17 jobs, 12 failed, 1 flooded. assign:yara:k6 6, power-down:k8 failed, assign:una:k3 2, repair:k3 failed, assign:una:k7 2, repair:k7 failed, power-down:k4 failed, power-up:k7 failed, ship:m1 failed, harvest | phone sideways, long text: 0% 33.1 presses a job over 15 jobs, 11 failed, 2 flooded. assign:yara:k6 2, power-down:k4 failed, power-down:k8 failed, assign:una:k7 1, repair:k7 failed, power-up:k7 failed, ship:m1 failed, harvest:k2 failed, seal:k5 failed, undo fa | phone upright: 0% 33.3 presses a job over 15 jobs, 11 failed, 2 flooded. power-down:k1 failed, assign:una:k6 3, repair:k6 failed, repair:k8 failed, power-up:k5 failed, assign:zeb:k7 4, harvest:k2 failed, ship:m1 failed, seal:k7 failed, undo failed, assign:vigg"
+    },
+    {
+      "name": "A very busy shift",
+      "points": 0,
+      "max": 12,
+      "why": "alarms ended with time to spare, keyboard, long text: 0% 2 of 7 saved, 19% of the time left on average. power-down:k4 failed, repair:k8 failed, assign:wren:k5 2, assign:una:k7 failed, assign:una:k7 failed | alarms ended with time to spare, pad, television: 0% 2 of 7 saved, 19% of the time left on average. power-down:k4 failed, repair:k8 failed, assign:wren:k5 2, assign:una:k7 failed, assign:una:k7 failed | alarms ended with time to spare, phone: 0% 2 of 7 saved, 19% of the time left on average. power-down:k4 failed, repair:k8 failed, assign:wren:k5 1, assign:una:k7 failed, assign:una:k7 failed | plans finished as well, keyboard, long text: 0% after 110 seconds | plans finished as well, pad, television: 0% after 110 seconds | plans finished as well, phone: 0% after 110 seconds"
+    },
+    {
+      "name": "From alarm to right action",
+      "points": 0,
+      "max": 8,
+      "why": "two at once, keyboard, long text: 0% 60 presses, ideal 4. power-down:k8 failed, repair:k1 failed | two at once, pad: 0% 60 presses, ideal 4. power-down:k8 failed, repair:k1 failed | two at once, phone, large text: 0% 60 presses, ideal 2. power-down:k8 failed, repair:k1 failed | while changing power far away, keyboard, long text: 0% 32 presses, ideal 4. assign:yara:k3 2, repair:k3 failed | while changing power far away, pad: 0% 32 presses, ideal 4. assign:yara:k3 2, repair:k3 failed | while changing power far away, phone, large text: 0% 35 presses, ideal 2. assign:yara:k3 5, repair:k3 failed"
+    },
+    {
+      "name": "Recovery from a slip",
+      "points": 0.8,
+      "max": 4,
+      "why": "gave power to the wrong bay, pad, long text: 0% failed powerDown:k5:undefined:true | gave power to the wrong bay, phone sideways: 0% failed powerDown:k5:undefined:true | sealed the wrong bay, pad, long text: 0% failed undo:undefined:undefined:true | sealed the wrong bay, phone sideways: 0% failed undo:undefined:undefined:true | took back two steps, pad, long text: 0% failed | took back two steps, phone sideways: 0% failed"
+    }
+  ]
+}

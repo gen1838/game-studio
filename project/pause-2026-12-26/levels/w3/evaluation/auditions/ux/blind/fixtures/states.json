@@ -1,0 +1,6 @@
+{
+  "idle": {"hidden": [], "disabled": []},
+  "filling": {"hidden": [], "disabled": ["fill"]},
+  "draining": {"hidden": [], "disabled": ["drain"]},
+  "storm": {"hidden": ["drain"], "disabled": ["fill"], "starts_from": ["idle", "filling", "draining"], "flood_after_s": 14}
+}

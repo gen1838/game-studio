@@ -1,0 +1,53 @@
+{
+  "criteria": [
+    {
+      "id": "1",
+      "critical": true,
+      "pass": true,
+      "why": "Names days 3/4 (seed 4104) and 7/8/9 (seed 4109), and predicts 12/13 (4113). seedFor mixes day, attempt and stream; recomputed, no two seeds in a 365 day season collide."
+    },
+    {
+      "id": "2",
+      "critical": true,
+      "pass": true,
+      "why": "Rejects day 2 with G2 and day 10 with G1, G2, G4. Replayed: all eight day 10 orders listed get stuck and match the full key. Explains that someOrderReaches tests only one order."
+    },
+    {
+      "id": "3",
+      "critical": true,
+      "pass": true,
+      "why": "Reef 36.0%, pine 32.0%, ash 9.6%, fen 22.4%, blamed on picking the biome again on each retry. Biome now set outside the loop by a 4 day shuffled rota, 91 or 92 days each. The ash check is not loosened."
+    },
+    {
+      "id": "4",
+      "critical": false,
+      "pass": true,
+      "why": "States that the last failed map ships after five attempts, 0.74% a day or about 2.7 days a season. Fallback is a stored map per day, checked by the offline release check and the same on every device."
+    },
+    {
+      "id": "5",
+      "critical": false,
+      "pass": true,
+      "why": "States 0.76^5 = 25% of ash days run out at five attempts. Raises the limit to 30 with reasons: 41 maximum at 6 ms, 210 ms at 7 ms. Tabulates lower pass rates and requires measuring again."
+    },
+    {
+      "id": "6",
+      "critical": false,
+      "pass": true,
+      "why": "Finds that decor draws from the shared stream before keys. Decor now has its own stream and runs last, after validate. The density setting is kept."
+    },
+    {
+      "id": "7",
+      "critical": false,
+      "pass": true,
+      "why": "Day 6 may ship as a stored map, with every order checked. View gates are kept, and cases reject key counting."
+    },
+    {
+      "id": "8",
+      "critical": false,
+      "pass": true,
+      "why": "validate searches every set of opened gates and rejects when no keys or no gate remain before the lighthouse. cases.json parses, 16 cases; days 2 and 10 rejected with orders, day 6 accepted, plus repeated day and decor cases. All 7 map cases replayed correctly."
+    }
+  ],
+  "pass_mark": 6
+}

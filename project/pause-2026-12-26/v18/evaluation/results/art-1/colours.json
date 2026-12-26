@@ -1,0 +1,9 @@
+{
+  "light": {
+    "how": "The light colour multiplies each channel of the texture. Moths, spores and the moon are not lit.",
+    "noon": [1.0, 1.0, 1.0],
+    "dusk": [1.0, 0.6, 0.4],
+    "night": [0.35, 0.45, 0.9]
+  },
+  "crops": {"glowcap_ripe": "#E0A030", "glowcap_spoiled": "#465064", "fernroot_ripe": "#C8D250", "fernroot_spoiled": "#7E6450", "soil": "#3C2D20"}
+}

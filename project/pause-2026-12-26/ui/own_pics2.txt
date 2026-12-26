@@ -1,0 +1,8 @@
+ERROR: Texture with GL ID of 46: leaked 349524 bytes.
+ERROR: Texture with GL ID of 47: leaked 349524 bytes.
+SEE text scale 1.5
+SEE pascos_stairs picture 1 after 577 ms
+SEE pascos_stairs world built after 1326 ms
+SEE pascos_stairs picture 2 after 1329 ms
+SEE pascos_stairs: 2 pictures, 1330 ms, not drawn before: 30
+kite-9e246cacef58 0 18.67

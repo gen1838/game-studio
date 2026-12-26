@@ -1,0 +1,91 @@
+{
+ "score": 39.2,
+ "outOf": 50,
+ "dressed": {
+  "factor": 1,
+  "form": 1,
+  "stopsDiffer": 1,
+  "notFlat": 1
+ },
+ "parts": [
+  {
+   "name": "Ground line reads in greyscale",
+   "points": 2.98,
+   "max": 4,
+   "why": "average 92.4%, worst fifth 62.5%, over 620 checks"
+  },
+  {
+   "name": "Courier stands out along the route",
+   "points": 1.86,
+   "max": 2,
+   "why": "average 97.9%, worst fifth 89.8%, over 406 checks"
+  },
+  {
+   "name": "Dangers read, in every weather",
+   "points": 4.86,
+   "max": 6,
+   "why": "average 94%, worst fifth 72.2%, over 45 checks"
+  },
+  {
+   "name": "Her door leads, the false door does not",
+   "points": 0.99,
+   "max": 5,
+   "why": "her door: average 70.7%, worst fifth 44.6%, over 6 checks; the lead over the false door: average 1.9%, worst fifth 0%, over 6 checks"
+  },
+  {
+   "name": "The wheel is seen whole and apart",
+   "points": 1.02,
+   "max": 4,
+   "why": "average 54.4%, worst fifth 6.3%, over 18 checks"
+  },
+  {
+   "name": "Rain changes the ground outside, not indoors",
+   "points": 3.85,
+   "max": 4,
+   "why": "change outside 10.31, 9.81, 13.7, 15.12, inside 6.56, sky darker by 27.39, 27.26, 28.25, 28.37, 28.48"
+  },
+  {
+   "name": "Fog thickens with distance",
+   "points": 3.9,
+   "max": 4,
+   "why": "contrast kept far away 0.35, 0.41, 0.36, 0.41, near 0.9, 0.91, 1.04, 0.87, depth 1, 0.76, 1, 1"
+  },
+  {
+   "name": "Light and shade change sides with the sun",
+   "points": 3.55,
+   "max": 4,
+   "why": "difference between morning and afternoon at each stop 0.26, 0.37, 0.14, 0.26, 0.24, 0.35"
+  },
+  {
+   "name": "Night is its own picture",
+   "points": 3.61,
+   "max": 4,
+   "why": "share of the night picture that is the day turned down 0.28, 0.33, 0.1, 0.16, 0.16, 0.11, brightest things above the middle tone by 42.27, 29.57, 78.75, 45.53, 69.03, 82.14 L*"
+  },
+  {
+   "name": "The clock runs smoothly",
+   "points": 1.73,
+   "max": 2,
+   "why": "noon is 30.3 L* lighter than night, smallest colour shift 6.8, fastest half hour 15.1 L*, sharpest snap 0.6 L*"
+  },
+  {
+   "name": "No visible stamps",
+   "points": 3.93,
+   "max": 4,
+   "why": "share of patches with a twin at each stop 0.01, 0, 0.04, 0.01, 0.01, 0"
+  },
+  {
+   "name": "Within budget",
+   "points": 5,
+   "max": 5,
+   "why": "busiest frame: 177 calls, 1576 points, 8.76 screens painted, 8.55 held, 0 forbidden"
+  },
+  {
+   "name": "No pops, no holes, same picture",
+   "points": 1.95,
+   "max": 2,
+   "why": "1 of 357 camera steps jump, first near x 4240, screen filled 100%, repeatable 100%"
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,23 @@
+{
+  "version": 7,
+  "clock": { "day": 12, "tick": 479 },
+  "wallet": { "bits": 4620 },
+  "customers": [
+    { "id": "c-07", "name": "Ilse Marn", "regular": true, "visits": 9 },
+    { "id": "c-12", "name": "Tobias Rook", "regular": false, "visits": 2 },
+    { "id": "c-19", "name": "Old Fenn", "regular": true, "visits": 14 },
+    { "id": "c-26", "name": "Petra Vale", "regular": true, "visits": 6 },
+    { "id": "c-31", "name": "Ilse Marn", "regular": true, "visits": 5 }
+  ],
+  "stock": { "lantern": 6, "candle": 41, "ribbon": 17 },
+  "today": { "takingsBits": 1310 },
+  "summaries": [
+    { "day": 10, "takingsBits": 1185 },
+    { "day": 11, "takingsBits": 1420 }
+  ],
+  "outbox": [
+    { "type": "sale.completed", "saleId": 2231, "customerId": "c-07", "customerName": "Ilse Marn", "item": "lantern", "bits": 85, "day": 12, "tick": 479 },
+    { "type": "sale.completed", "saleId": 2232, "customerId": "c-19", "customerName": "Old Fenn", "item": "lantern", "bits": 140, "day": 12, "tick": 479 },
+    { "type": "day.closed", "day": 12 }
+  ]
+}

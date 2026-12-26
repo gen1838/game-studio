@@ -1,0 +1,260 @@
+{
+ "build": "test-093c05064cf1",
+ "script": "pad-ui",
+ "rows": [
+  {
+   "label": "sound button",
+   "note": true,
+   "detail": "Turn sound on"
+  },
+  {
+   "label": "U3 Start button on title",
+   "note": true,
+   "detail": {
+    "phase": "title"
+   }
+  },
+  {
+   "label": "U3 start",
+   "pass": true,
+   "detail": {
+    "phase": "playing"
+   }
+  },
+  {
+   "label": "U3 dash",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "U3 pause",
+   "pass": true,
+   "detail": "paused"
+  },
+  {
+   "label": "U3 pause holds",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "pad drops out during focus loss, A never released, refocus=false",
+   "note": true,
+   "detail": {
+    "paused": "paused",
+    "whileGone": "paused",
+    "after": "paused",
+    "attempts": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "label": "U3 resume with Start",
+   "pass": true,
+   "detail": "playing"
+  },
+  {
+   "label": "U3 resume with A",
+   "pass": true,
+   "detail": "playing"
+  },
+  {
+   "label": "U3 restart with Back in play",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "tick": 20,
+    "attempt": 2,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "player": {
+     "x": 2.6,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": false
+    }
+   }
+  },
+  {
+   "label": "U3 restart with Back while paused",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "tick": 20,
+    "attempt": 3,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "player": {
+     "x": 2.6,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": false
+    }
+   }
+  },
+  {
+   "label": "pad drops out during focus loss, A never released, refocus=true",
+   "note": true,
+   "detail": {
+    "paused": "paused",
+    "whileGone": "paused",
+    "after": "paused",
+    "attempts": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "label": "A8 shape and label follow the simulation each tick",
+   "pass": true,
+   "detail": {
+    "h0": {
+     "ready": "true",
+     "label": "Dash ready",
+     "offset": "0",
+     "fill": "visible/none/1",
+     "arrow": "visible/inline/1"
+    },
+    "first": [
+     3,
+     120,
+     "false",
+     "Recharging",
+     "100",
+     "visible/none/1"
+    ],
+    "last": [
+     126,
+     0,
+     "true",
+     "Dash ready",
+     "0",
+     "visible/inline/1"
+    ],
+    "mism": []
+   }
+  },
+  {
+   "label": "U3 menu focus after d-pad down, right, stick down",
+   "note": true,
+   "detail": {
+    "f0": "main",
+    "f1": "main",
+    "f2": "main",
+    "f3": "main"
+   }
+  },
+  {
+   "label": "pad drops out during focus loss, Start never released, refocus=false",
+   "note": true,
+   "detail": {
+    "paused": "paused",
+    "whileGone": "paused",
+    "after": "paused",
+    "attempts": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "label": "U3 Start on the fallen screen",
+   "note": true,
+   "detail": "fallen"
+  },
+  {
+   "label": "U3 retry after a fall, dash unspent",
+   "pass": true,
+   "detail": {
+    "phase": "playing",
+    "tick": 20,
+    "attempt": 4,
+    "dash": {
+     "ready": true,
+     "cooldownTicks": 0,
+     "active": false
+    },
+    "player": {
+     "x": 2.6,
+     "y": 0,
+     "ledgeY": 0,
+     "vy": 0,
+     "dir": 1,
+     "grounded": true,
+     "airTicks": 0,
+     "moving": false
+    }
+   }
+  },
+  {
+   "label": "pad drops out during focus loss, Start never released, refocus=true",
+   "note": true,
+   "detail": {
+    "paused": "paused",
+    "whileGone": "paused",
+    "after": "paused",
+    "attempts": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "label": "pad drops out during focus loss, Back never released, refocus=false",
+   "note": true,
+   "detail": {
+    "paused": "paused",
+    "whileGone": "paused",
+    "after": "paused",
+    "attempts": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "label": "U3 A held through fall does not restart",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "label": "U3 no page errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "label": "pad drops out during focus loss, Back never released, refocus=true",
+   "note": true,
+   "detail": {
+    "paused": "paused",
+    "whileGone": "paused",
+    "after": "paused",
+    "attempts": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "label": "fresh A press while window still unfocused",
+   "note": true,
+   "detail": "playing"
+  }
+ ]
+}

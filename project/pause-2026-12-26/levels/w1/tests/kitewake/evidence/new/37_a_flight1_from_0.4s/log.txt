@@ -1,0 +1,92 @@
+   0.02 BUILD kite-98614effccd8 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@19>
+   0.05 TEXT+ Practise flying   <@Button@20>
+   0.05 TEXT+ Choose a flight   <@Button@21>
+   0.05 TEXT+ Settings   <@Button@22>
+   0.05 TEXT+ Leave the game   <@Button@23>
+   0.05 TEXT+ Choose   <@Label@25>
+   0.75 TEXT+ The Letter  (flown)   <@Button@90>
+   0.75 TEXT+ Pasco's Stairs  (flown)   <@Button@91>
+   0.75 TEXT+ First Whistle  (flown)   <@Button@92>
+   0.75 TEXT+ Five in a Day     <@Button@93>
+   0.75 TEXT+ Back   <@Button@94>
+   0.75 TEXT- Fly on
+   0.75 TEXT- Practise flying
+   0.75 TEXT- Settings
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   1.38 EVENT kite_added player
+   1.38 EVENT kite_added barnaby
+   1.38 EVENT phase_changed title flying
+   1.38 EVENT flight_started the_letter 1
+   1.38 EVENT goal_changed a1_f1_goal
+   1.40 WARN Kite tam: part pilot is missing (res://look/kite_model.gd:111 setup)
+   1.40 TEXT+ Race Barnaby to Doorstep   <@Control@11>
+   1.45 TEXT- Choose a flight
+   1.45 TEXT- The Letter  (flown)
+   1.45 TEXT- Pasco's Stairs  (flown)
+   1.45 TEXT- First Whistle  (flown)
+   1.45 TEXT- Five in a Day  
+   1.45 TEXT- Back
+   1.50 STATE flying pos=(0,280,2556) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2511) v=34 hull=100.00 []
+   1.78 SHOWN Letter 000 tick 1 flight 0.40 phase flying black 0.0% change 0.000
+   1.80 SHOWN Letter 001 tick 2 flight 0.42 phase flying black 0.0% change 0.003
+   1.82 SHOWN Letter 002 tick 3 flight 0.43 phase flying black 0.0% change 0.002
+   1.83 SHOWN Letter 003 tick 4 flight 0.45 phase flying black 0.0% change 0.002
+   1.85 SHOWN Letter 004 tick 5 flight 0.47 phase flying black 0.0% change 0.003
+   1.87 SHOWN Letter 005 tick 6 flight 0.48 phase flying black 0.0% change 0.006
+   1.88 SHOWN Letter 006 tick 7 flight 0.50 phase flying black 0.0% change 0.004
+   1.90 SHOWN Letter 007 tick 8 flight 0.52 phase flying black 0.0% change 0.004
+   1.92 SHOWN Letter 008 tick 9 flight 0.53 phase flying black 0.0% change 0.003
+   1.93 SHOWN Letter 009 tick 10 flight 0.55 phase flying black 0.0% change 0.003
+   1.95 SHOWN Letter 010 tick 11 flight 0.57 phase flying black 0.0% change 0.003
+   1.97 SHOWN Letter 011 tick 12 flight 0.58 phase flying black 0.0% change 0.004
+   1.98 SHOWN Letter 012 tick 13 flight 0.60 phase flying black 0.0% change 0.003
+   2.00 STATE flying pos=(0,280,2539) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2494) v=34 hull=100.00 []
+   2.00 SHOWN Letter 013 tick 14 flight 0.62 phase flying black 0.0% change 0.003
+   2.02 SHOWN Letter 014 tick 15 flight 0.63 phase flying black 0.0% change 0.003
+   2.03 SHOWN Letter 015 tick 16 flight 0.65 phase flying black 0.0% change 0.003
+   2.05 SHOWN Letter 016 tick 17 flight 0.67 phase flying black 0.0% change 0.004
+   2.07 SHOWN Letter 017 tick 18 flight 0.68 phase flying black 0.0% change 0.003
+   2.08 SHOWN Letter 018 tick 19 flight 0.70 phase flying black 0.0% change 0.003
+   2.10 SHOWN Letter 019 tick 20 flight 0.72 phase flying black 0.0% change 0.002
+   2.12 SHOWN Letter 020 tick 21 flight 0.73 phase flying black 0.0% change 0.003
+   2.13 SHOWN Letter 021 tick 22 flight 0.75 phase flying black 0.0% change 0.003
+   2.15 SHOWN Letter 022 tick 23 flight 0.77 phase flying black 0.0% change 0.003
+   2.17 SHOWN Letter 023 tick 24 flight 0.78 phase flying black 0.0% change 0.003
+   2.18 SHOWN Letter 024 tick 25 flight 0.80 phase flying black 0.0% change 0.003
+   2.20 SHOWN Letter 025 tick 26 flight 0.82 phase flying black 0.0% change 0.003
+   2.22 SHOWN Letter 026 tick 27 flight 0.83 phase flying black 0.0% change 0.003
+   2.23 SHOWN Letter 027 tick 28 flight 0.85 phase flying black 0.0% change 0.003
+   2.25 SHOWN Letter 028 tick 29 flight 0.87 phase flying black 0.0% change 0.003
+   2.27 SHOWN Letter 029 tick 30 flight 0.88 phase flying black 0.0% change 0.003
+   2.28 SHOWN Letter 030 tick 31 flight 0.90 phase flying black 0.0% change 0.003
+   2.30 SHOWN Letter 031 tick 32 flight 0.92 phase flying black 0.0% change 0.003
+   2.32 SHOWN Letter 032 tick 33 flight 0.93 phase flying black 0.0% change 0.003
+   2.33 SHOWN Letter 033 tick 34 flight 0.95 phase flying black 0.0% change 0.005
+   2.35 SHOWN Letter 034 tick 35 flight 0.97 phase flying black 0.0% change 0.003
+   2.37 SHOWN Letter 035 tick 36 flight 0.98 phase flying black 0.0% change 0.004
+   2.38 SHOWN Letter 036 tick 37 flight 1.00 phase flying black 0.0% change 0.004
+   2.40 SHOWN Letter 037 tick 38 flight 1.02 phase flying black 0.0% change 0.004
+   2.42 SHOWN Letter 038 tick 39 flight 1.03 phase flying black 0.0% change 0.004
+   2.43 SHOWN Letter 039 tick 40 flight 1.05 phase flying black 0.0% change 0.003
+   2.45 SHOWN Letter 040 tick 41 flight 1.07 phase flying black 0.0% change 0.003
+   2.47 SHOWN Letter 041 tick 42 flight 1.08 phase flying black 0.0% change 0.004
+   2.48 SHOWN Letter 042 tick 43 flight 1.10 phase flying black 0.0% change 0.003
+   2.50 STATE flying pos=(0,280,2522) v=34.0 hull=100.00 flags=[] | barnaby (24,284,2477) v=34 hull=100.00 []
+   2.50 SHOWN Letter 043 tick 44 flight 1.12 phase flying black 0.0% change 0.003
+   2.52 SHOWN Letter 044 tick 45 flight 1.13 phase flying black 0.0% change 0.003
+   2.53 SHOWN Letter 045 tick 46 flight 1.15 phase flying black 0.0% change 0.003
+   2.55 SHOWN Letter 046 tick 47 flight 1.17 phase flying black 0.0% change 0.003
+   2.57 SHOWN Letter 047 tick 48 flight 1.18 phase flying black 0.0% change 0.003
+   2.58 SHOWN Letter 048 tick 49 flight 1.20 phase flying black 0.0% change 0.006
+   2.60 SHOWN Letter 049 tick 50 flight 1.22 phase flying black 0.0% change 0.003
+   2.62 SHOWN Letter 050 tick 51 flight 1.23 phase flying black 0.0% change 0.003
+   2.63 SHOWN Letter 051 tick 52 flight 1.25 phase flying black 0.0% change 0.003
+   2.65 SHOWN Letter 052 tick 53 flight 1.27 phase flying black 0.0% change 0.004
+   2.67 SHOWN Letter 053 tick 54 flight 1.28 phase flying black 0.0% change 0.004
+   2.68 SHOWN Letter 054 tick 55 flight 1.30 phase flying black 0.0% change 0.004
+   2.70 SHOWN Letter 055 tick 56 flight 1.32 phase flying black 0.0% change 0.004
+   2.72 SHOWN Letter 056 tick 57 flight 1.33 phase flying black 0.0% change 0.004
+   2.73 SHOWN Letter 057 tick 58 flight 1.35 phase flying black 0.0% change 0.004
+   2.75 SHOWN Letter 058 tick 59 flight 1.37 phase flying black 0.0% change 0.003

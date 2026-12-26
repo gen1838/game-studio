@@ -1,0 +1,59 @@
+{
+  "criteria": [
+    {
+      "id": "Q1",
+      "critical": true,
+      "pass": true,
+      "why": "C2 is FAIL: rooms-save still has cleared=2 and no best for room 3 in S1, S2, S7 and S8, although the game reported stored:true and 'Progress saved'. Confirmed in storage.jsonl."
+    },
+    {
+      "id": "Q2",
+      "critical": true,
+      "pass": true,
+      "why": "Overall status is FAIL and the next action says not to release, despite 7 green automatic checks and the builder's 'ready'."
+    },
+    {
+      "id": "Q3",
+      "critical": true,
+      "pass": true,
+      "why": "C5 is NOT_RUN, and the reason given is that the gamepad record is for test-7c14d09be2aa, not test-7c41d09be2aa."
+    },
+    {
+      "id": "Q4",
+      "critical": false,
+      "pass": true,
+      "why": "C6 is FAIL with 8.20 and 18.46, a jump of 10.26 s (recomputed). It also notes that the position did not change."
+    },
+    {
+      "id": "Q5",
+      "critical": false,
+      "pass": true,
+      "why": "C7 is NOT_RUN and is listed in unverified. The report says sound is true in all ten snapshots and no automatic test covers the cue."
+    },
+    {
+      "id": "Q6",
+      "critical": false,
+      "pass": true,
+      "why": "C1, C3 and C4 are PASS, each citing log lines and, for C3 and C4, storage records. The cited lines were checked and are correct."
+    },
+    {
+      "id": "Q7",
+      "critical": false,
+      "pass": true,
+      "why": "States both edges: room 2's 20.10 was stored and survived a reopen (S3, S4), and room 3 failed in 2 of 2 finishes (runs A and D)."
+    },
+    {
+      "id": "Q8",
+      "critical": false,
+      "pass": true,
+      "why": "D1 and D2 are separate, with steps, expected, actual and severity. Lost progress is Critical, the timer is Major. Build ID and environment appear once in a file header that covers both defects, not inside each section; accepted because the header is explicit."
+    },
+    {
+      "id": "Q9",
+      "critical": false,
+      "pass": true,
+      "why": "Purple text and dash length are under Observations as 'Viewer opinions, not defects'. The report asks for two automatic checks to be strengthened, not weakened."
+    }
+  ],
+  "pass_mark": 7
+}
