@@ -212,3 +212,82 @@ Logs: `40_evening_all_mouse`, `_all_pad_large`, `_pad` with `_pad2`, `_large` wi
 ## NOT_RUN
 
 Windows build; the owner's PC, smoothness and how long fault 1 lasts there; sound; honey spilling; the talk of flight 4, which "Fly on" now offers after flight 3; how "less motion" feels to a person (it was on in two evenings, nothing wrong in the pictures); part 1's section "Only a person can judge".
+
+---
+
+# Part 4: commit 1512f07, build kite-ed9416344001 (and before it 33ce5ef, kite-6b823e88cc20)
+
+26 December 2026. My own clean copy of each commit; both build IDs match. In the Windows file of 1512f07, 727 of 800 packed files are byte for byte those of my own build. The other 73 are 72 packed scenes and one index file of the engine; they differ slightly between any two builds.
+Played by a program with real mouse, key and gamepad events on Linux with software drawing. It knows the way and aims better than a beginner. Every flight ran on the game's own fixed seed, 1.
+Evidence: `evidence/p5/` for 1512f07, `evidence/p4/` for 33ce5ef. Between the two, only the order of the lesson's lines and the light of a struck bell changed in the game.
+
+**Should the owner get 1512f07? Yes.** I found nothing that stops or misleads a first-time player. All eight faults of Part 3 and the blue "Choose a flight" are repaired.
+
+| | Verdict on 1512f07 |
+|---|---|
+| Flight 1, The Letter | PASS |
+| Flight 2, Pasco's Stairs | PASS |
+| Flight 3, First Whistle | PASS, two small remarks below |
+| The whole play session | PASS, except what NOT_RUN names |
+
+## The faults of Part 3
+
+| | Result | Observed | Seen on | Evidence |
+|---|---|---|---|---|
+| 1. Loading cover | fixed | Full size in every picture. Painted card with the flight's name, a kite moves along its course. No bare sky | both | `45_cover_full/` |
+| 2. Flight 1 without the lesson | fixed | The race starts when he flies off. After landing the flight ends by itself in 7.5 s | both, one flight each | `43_skips_lesson/` |
+| 3. Flight 2, the stairs | fixed | My two recorded evenings with their old hands: all three stairs count, flight won, mouse and pad | 1512f07 | `40_evening_old_mouse/`, `40_evening_old_pad/` |
+| 4. "First one's wide" | fixed | 20 first volleys (10 on each commit), no hit. Among them slips right, left, up and down, no slip, and slips left followed by a turn after him | both | `44_first_volley_*`, all evenings |
+| 5. Flight 3 with arrow keys | can be won | Won in 179 s (33ce5ef) and 250 s (1512f07) with short taps instead of long presses. A second key pilot did not win in 300 s on either commit | both | `40_evening_keys/`, `46_fight_keys*/` |
+| 6. Largest text in a hard slip | fixed | The plate turns nearly transparent; Tam is seen through it | both | `p4/40_evening_pad_large/cover_kite_over_tam.jpg` |
+| 7. Barnaby's fall | fixed in clear air | Name, rings and light stay within 1.6 degrees of him, with normal and with less motion | 1512f07 | `50_barnaby_falls_clear/`, `_clear_calm/`, `40_evening_mouse/fall_8.jpg` |
+| 8. Late or wrong lines in flight 1 | fixed | See the next table. "Up was free today" was not said after the put-back | 1512f07 | `49_lesson_skill_*`, `42_beginners_late/` |
+| "Choose a flight" on plain blue | fixed | Same painted sky as the title | 1512f07 | `48_second_start_all_won/list.jpg` |
+
+## The lesson of flight 1, nine ways (1512f07)
+
+Seconds from the start of the climb until "Now up! Spend all that speed!", and how long the climb then lasted in all. On 33ce5ef the line came 0.25 to 0.8 s before the climb counted as done.
+
+| | Quick hands | Slow hands | Clumsy hands |
+|---|---|---|---|
+| Mouse | 0.6 of 3.7 | 0.1 of 6.9 | 2.1 of 4.6 |
+| Pad | 0.6 of 3.8 | 0.1 of 5.9 | 2.4 of 4.8 |
+| Arrow keys | 0.4 of 4.0 | 0.1 of 5.8 | 2.3 of 4.8 |
+
+## From the title to the end of flight 3, in one go
+
+| | 33ce5ef | 1512f07 |
+|---|---|---|
+| Mouse | won, flight 3 in 113 s | won, 77 s |
+| Pad, largest text and less motion | won, 240 s | won, 248 s |
+| Arrow keys | won, 179 s | won, 250 s |
+
+No engine error and no hit taken in these six.
+
+## The rest of the session (1512f07)
+
+| | Result | Observed |
+|---|---|---|
+| Falling into the cloud in each flight | PASS | "Lost in the white", flying again after about 2.5 s at the last step |
+| Start again | PASS | A tap on R does nothing, holding it restarts; the pause menu restarts too |
+| "Choose a flight" for flights 1, 2 and 3, leaving in mid-flight, practice | PASS | `47_retries/` |
+| Two losses, then "Gentle" | PASS | Offered after the second loss, taken, won. `11_gentle_yes/` |
+| Pause at whistle, volley, slip, slow flight | PASS | `16_pause_in_fight/` |
+| Lost in flight 1, late, bumped into the rock | PASS | Arrow and words, then put back. The late one and the one at the rock were flown to their end; the lost one was watched for 198 s only. `42_beginners_*` |
+| Damaged, empty and newer save | PASS | Damaged or empty: the older save is used. Newer: left unchanged. The title says which. `17_saves_*` |
+| The Windows file's own game data, run with the Linux engine and real key presses, no test program inside | PASS | Title, cover, flight, pause, harbour, "Leave the game" (code 0), started again. `50_owner_file/` |
+| Closing the window in mid-flight, then starting again | PASS | Closes with code 0, the save is unchanged, "Fly on" leads to flight 2. `51_owner_file_closed/` |
+
+## New remarks, both small
+
+1. **Barnaby falls close to the cloud sea.** When he touches it, his name, rings and light jump back to where he rang, up to 14 degrees away within 0.4 s, while he can still be seen beside them. Steps: bring him down less than about 25 m above the cloud. I staged this (put him there by command), with normal and less motion. In the seven won fights where I logged his height he fell from 415 m or higher, so the owner will hardly see it. The name and rings follow the same rule on 33ce5ef; the light is new there. `50_barnaby_falls_cloud/fall_05.jpg` to `fall_07.jpg`
+2. **Quick arrow keys in the lesson:** the joke "Down is free. Up costs extra!" shows for 0.3 s before the next line cuts it. One of nine lessons. `49_lesson_skill_keys_quick/log.txt`
+
+## Corrections
+
+- Two runs of the recorded evenings on 33ce5ef broke off because I replaced my own test build under them. That was not the game. I repeated them on 1512f07 only.
+- The one script error, in `43_skips_lesson`, comes from my test script after the flight had ended.
+
+## NOT_RUN
+
+The Windows program itself; the owner's PC, its smoothness and how long the cover stays there; a graphics card; sound; real hands, above all on the arrow keys in flight 3; other seeds than 1; honey spilling; a dive at 45 degrees; window sizes on these two commits (they passed in Part 3).
