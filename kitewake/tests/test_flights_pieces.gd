@@ -59,8 +59,11 @@ func test_round(t: Check) -> void:
 func test_climb(t: Check) -> void:
 	var facts := _facts(t)
 	var piece := FlightPiece.make({"id": "a", "piece": "climb", "to": 150, "place": "warm"}, facts)
-	t.equal(_move(piece, Vector3(0, 149, 0)), &"", "too low")
-	t.equal(_move(piece, Vector3(0, 151, 0)), FlightPiece.DONE, "high enough, with or without warm air")
+	var column := facts.map.place("warm") * Vector3(1, 0, 1)
+	t.equal(_move(piece, column + Vector3(0, 149, 0)), &"", "in the column, too low")
+	t.equal(_move(piece, column + Vector3(500, 151, 0)), &"", "high enough, but not there yet")
+	t.equal(_move(piece, column + Vector3(0, 151, 0)), FlightPiece.DONE, "in the column at the line")
+	t.equal(_move(piece, column + Vector3(0, 400, 0)), FlightPiece.DONE, "or anywhere above it")
 	facts.player.free()
 
 

@@ -12,8 +12,11 @@ const LOST_SECONDS := 10.0
 ## where it is, until the nose is back within the smaller angle.
 const ASTRAY := 75.0
 const ASTRAY_BACK := 55.0
+## For somebody who is high enough and only has to fly into the column.
+const ASTRAY_HIGH := 12.0
 const ASTRAY_SECONDS := 4.0
 const LEARNT := 1.2
+const SEEDS := "res://look/effects/seeds.gd"
 ## Said in every flight, behind its own lines, so that nobody is alone out there.
 const COMMON := [
 	{"say": "any_moved_1", "when": {"moved": 3.0}, "repeat": 10},
@@ -65,6 +68,10 @@ var _up_for := 0.0
 var _down_told_at := -INF
 var _down_told := false
 var _learnt := 0.0
+## Seconds off the way, also when nobody says so.
+var _off_way := 0.0
+## The golden seeds at the top of a climb.
+var _crown: Node3D = null
 
 
 func _ready() -> void:
@@ -244,6 +251,7 @@ func _take(number: int) -> void:
 	facts.in_step = 0.0
 	facts.bout.in_step = 0
 	piece = null
+	_show_crown()
 	if step >= flight["steps"].size():
 		facts.step = ""
 		return
@@ -438,17 +446,34 @@ func _keep_near(delta: float) -> void:
 
 func _watch_way(delta: float) -> void:
 	var astray := false
+	var high: bool = piece != null and piece.has_method(&"is_high") and piece.call(&"is_high")
 	if piece != null and piece.leads() and not "landed" in facts.player.call(&"flags") and facts.seconds - facts.lifted_at > 2.0 and not facts.over_warm_air():
 		var to := piece.target() - facts.player.position
 		var ahead := Steering.heading(facts.player)
 		var off := absf(rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z))))
-		astray = off > (ASTRAY if facts.astray == 0.0 else ASTRAY_BACK)
+		astray = off > (ASTRAY if _off_way == 0.0 else (ASTRAY_HIGH if high else ASTRAY_BACK))
 		# Off to the race instead of the lesson is a way too: soon "race_from" makes it the right one.
 		if astray and not lesson.is_empty() and _may_race():
 			var home := facts.map.place(flight["race_to"]) - facts.player.position
 			astray = absf(rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(home.x, home.z)))) > ASTRAY_BACK
-	facts.astray = facts.astray + delta if astray else 0.0
-	way = piece.target() if facts.astray >= ASTRAY_SECONDS else Vector3.INF
+	_off_way = _off_way + delta if astray else 0.0
+	# High enough already: the arrow leads to the seeds, and nobody says "wrong way".
+	facts.astray = 0.0 if high else _off_way
+	way = piece.target() if _off_way >= ASTRAY_SECONDS else Vector3.INF
+
+
+## As in flight 1, golden seeds are where to go: in the step's own column, from its line to the column's top.
+func _show_crown() -> void:
+	if is_instance_valid(_crown):
+		_crown.queue_free()
+	_crown = null
+	if step >= flight["steps"].size() or not flight["steps"][step].has("seeds") or not ResourceLoader.exists(SEEDS):
+		return
+	var now: Dictionary = flight["steps"][step]
+	var air := facts.map.air_called(now["place"])
+	var line := float(flight.get("sea_level", 0.0)) + float(now["to"])
+	_crown = (load(SEEDS) as GDScript).call(&"column", Vector3(air["at"][0], line, air["at"][1]), LaneMap.warm_radius(air), float(air["top"]) - line, LaneMap.lift(air), int(now["seeds"]))
+	_world.add_child.call_deferred(_crown)
 
 
 ## A step that leads down, for somebody who does not know how: {"stays_up": {"say": key, "after": 20, "again": 30}}.

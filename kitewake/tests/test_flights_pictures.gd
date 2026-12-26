@@ -25,6 +25,8 @@ func test_pictures(t: Check) -> void:
 			(Engine.get_main_loop() as SceneTree).root.get_texture().get_image().save_png(file)
 	var hands: Callable = Pilots.fighter("beginner", true, 1)
 	match asked[1].get_file():
+		"pascos_stairs":
+			hands = Pilots.good(load("res://tests/test_flights_play.gd").STAIRS_GOOD)
 		"nine_to_me":
 			hands = load("res://tests/test_flights_rescue.gd").new().call(&"_hands", 1, false)
 		"the_goose":

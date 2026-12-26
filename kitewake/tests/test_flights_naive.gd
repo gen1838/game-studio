@@ -58,3 +58,66 @@ func test_been_is_been(t: Check) -> void:
 	await Pilots.fly(t, "the_letter", Pilots.good(Play.LETTER_WARM.slice(3)), 90.0, 1000, watch, "dive")
 	t.ok(seen["fell"], "he was in Shrug's warm air and fell")
 	t.equal(seen["after"], true, "and the flight remembers it")
+
+
+## Flight 2: goes on to the next rock as soon as the height is reached, without another circle.
+func test_flight_2_height_is_enough(t: Check) -> void:
+	var path: Array = Play.STAIRS_GOOD.duplicate(true)
+	for one: Dictionary in path:
+		one.erase("until")
+	var seen := {"arrow": 0.0}
+	var watch := func() -> void:
+		if Game.phase == Game.FLYING and Game.world != null and Game.world.runner != null:
+			seen["arrow"] += 1.0 / 60.0 if (Game.world.runner.get(&"way") as Vector3).is_finite() else 0.0
+	var how := await Pilots.fly(t, "pascos_stairs", Pilots.good(path), 240.0, 1000, watch)
+	print("FLOWN Pasco's Stairs, on as soon as he is high enough: %.0f s, ended %s, steps at %s, arrow for %.1f s" % [how["seconds"], how["ended"], how["steps"], seen["arrow"]])
+	t.ok(how["ended"], "whoever has the height has done the stair")
+	t.ok("any_astray_1" not in how["spoken"], "and nobody says \"wrong way\"")
+	t.ok(seen["arrow"] < 3.0, "nor is he sent back: arrow for %.1f s" % seen["arrow"])
+
+
+## Only holds the nose up: straight on, or turning to the column, or to the arrow once there is one. He gets to the
+## height without warm air, and then has to find out where to go.
+func test_flight_2_only_up(t: Check) -> void:
+	for who: String in ["straight on", "to the arrow", "to the column"] as Array[String]:
+		var seen := {"high": {}, "warm": {}, "arrow": -1.0, "words": []}
+		var on_line := func(_who: String, key: String) -> void:
+			var piece: Object = Game.world.runner.get(&"piece")
+			if key.begins_with("any_astray") and piece != null and piece.has_method(&"is_high") and piece.call(&"is_high"):
+				seen["words"].append(snappedf(Game.seconds(), 0.1))
+		var watch := func() -> void:
+			if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null:
+				return
+			var facts: FlightFacts = Game.world.runner.get(&"facts")
+			for line: int in [172, 234, 283]:
+				if facts.falls == 0 and not seen["high"].has(line) and facts.player.position.y >= line:
+					seen["high"][line] = snappedf(facts.seconds, 0.1)
+					seen["warm"][line] = facts.lifted_at == facts.seconds
+			if seen["arrow"] < 0.0 and (Game.world.runner.get(&"way") as Vector3).is_finite():
+				seen["arrow"] = snappedf(facts.seconds, 0.1)
+		Events.line_spoken.connect(on_line)
+		var how := await Pilots.fly(t, "pascos_stairs", func(_map: LaneMap, _step: int) -> Object: return UpStairs.new(who), 150.0, 3, watch)
+		Events.line_spoken.disconnect(on_line)
+		print("FLOWN Pasco's Stairs, only up, %s: stairs done at %s, high at %s, in warm air %s, first arrow %.1f s, wrong way at %s, falls %d" % [who, how["steps"], seen["high"], seen["warm"], seen["arrow"], seen["words"], how["falls"]])
+		t.ok(how["steps"].size() == 3 if who != "straight on" else seen["arrow"] > 0.0, "%s: gets there or is shown where to go" % who)
+		t.equal(seen["words"], [], "%s: nobody calls it the wrong way once he is high enough" % who)
+
+
+class UpStairs:
+	extends "res://tests/test_flights_first_steps.gd".HoldsUp
+	var _who := ""
+
+	func _init(who: String) -> void:
+		super(PlayerPilot.STICK)
+		_who = who
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var runner: Node = Game.world.runner
+		var at: Vector3 = runner.get(&"way")
+		if _who == "to the column" and runner.get(&"piece") != null:
+			at = runner.get(&"piece").call(&"target")
+		if _who == "straight on" or not at.is_finite():
+			return hold(kite, Vector2(0.0, 1.0), delta)
+		var ahead := Steering.heading(kite)
+		var to := at - kite.position
+		return hold(kite, Vector2(clampf(Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z)) / 0.5, -1.0, 1.0), 1.0), delta)

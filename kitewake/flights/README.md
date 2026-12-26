@@ -40,3 +40,5 @@ A line marked "must" in the story waits its turn. Any other is dropped when some
 **Pieces to come:** `follow`. Add the file in `pieces/` and its name in `pieces/piece.gd`.
 
 **To try one step:** `Game.world.runner.skip_to("name")` begins at a step with a checkpoint. The checks do this with `from_step`.
+
+**Climbs.** A `climb` with a `place` is done inside that column at the line or higher, however he got there. `"seeds": 160` hangs golden seeds from the line to the column's top while the step lasts. Whoever is high enough elsewhere sees the arrow, but nobody says "wrong way".
