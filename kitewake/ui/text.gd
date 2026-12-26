@@ -7,6 +7,7 @@ const WORDS := {
 	"go_on": "Fly on",
 	"flights": "Choose a flight",
 	"practice": "Practise flying",
+	"flight": "Flight %d",
 	"settings": "Settings",
 	"quit": "Leave the game",
 	"resume": "Fly on",

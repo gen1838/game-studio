@@ -8,7 +8,6 @@ const NAME := "KITEWAKE"
 
 
 func build() -> void:
-	add_child(UiScenery.new())
 	var cloth := _Name.new()
 	cloth.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	cloth.mouse_filter = MOUSE_FILTER_IGNORE

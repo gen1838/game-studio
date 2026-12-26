@@ -46,7 +46,6 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.theme = UiLook.theme()
 	add_child(_root)
-	_scenery.deck = true
 	_root.add_child(_scenery)
 	_root.add_child(display)
 	display.air_line.danger = display.mirror.in_danger
@@ -82,7 +81,10 @@ func _phase_changed(from: StringName, to: StringName) -> void:
 
 func _enter(phase: StringName, from: StringName = &"") -> void:
 	display.visible = phase in [Game.FLYING, Game.DOWN, Game.PAUSED]
-	_scenery.visible = phase == Game.HARBOUR
+	# The same sky behind every screen of title and harbour, and behind the cover of ui/preparing.gd.
+	_scenery.visible = phase in [Game.TITLE, Game.HARBOUR]
+	_scenery.deck = phase == Game.HARBOUR
+	_scenery.queue_redraw()
 	_close_all()
 	if phase in [Game.TITLE, Game.HARBOUR]:
 		display.clear()
@@ -194,12 +196,17 @@ func _open_flights() -> void:
 
 ## A question left open, the talk before the flight, then the flight.
 func _fly(flight: Dictionary) -> void:
-	var start := func() -> void: Game.open_flight(flight["name"])
+	var start := func() -> void: _open_flight(flight["name"])
 	var talk := UiFlights.talk(flight, false)
 	var question := UiFlights.open_question(flight)
 	if Game.phase == Game.TITLE and not (talk.is_empty() and question.is_empty()):
 		_go(Game.to_harbour)
 	_ask(question, func() -> void: _talk(talk, start))
+
+
+func _open_flight(called: String) -> void:
+	UiCover.flight = called
+	Game.open_flight(called)
 
 
 ## Plays a talk, closes it and goes on. Without lines it goes on at once.
@@ -251,7 +258,7 @@ func _do(what: StringName) -> void:
 			else:
 				_go(Game.to_harbour)
 		&"practice":
-			Game.open_flight(UiFlights.PRACTICE)
+			_open_flight(UiFlights.PRACTICE)
 		&"flights":
 			_open_flights()
 		&"settings":

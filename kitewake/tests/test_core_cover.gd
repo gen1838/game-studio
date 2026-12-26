@@ -2,8 +2,13 @@ extends RefCounted
 ## What the player sees while a flight is prepared (core/preparing.gd): the cover and nothing else, whatever the
 ## size of the window. Measured on the cover and in the picture itself.
 
-## Shares of the picture to look at. The bar lies in the middle, from 0.3 to 0.7.
+## Shares of the picture to look at, all beside the card. Behind (0.1, 0.9) stands the speed plate.
 const SPOTS := [Vector2(0.01, 0.02), Vector2(0.99, 0.02), Vector2(0.01, 0.98), Vector2(0.99, 0.98), Vector2(0.5, 0.25), Vector2(0.5, 0.75), Vector2(0.1, 0.9), Vector2(0.15, 0.5)]
+
+
+## What the cover paints with beside its card (ui/scenery.gd). The plates of the display have other colours. Title and
+## harbour have the same sky, so there only the size tells them apart.
+var _paints: Array[Color] = [UiLook.SKY, UiLook.SKY_LINE, UiLook.SKY_LINE.lightened(0.45), UiLook.LIGHT, UiLook.SUN, UiLook.ISLAND, UiLook.ISLAND.darkened(0.12)]
 
 
 func test_drawn_cover_fills_the_window(t: Check) -> void:
@@ -29,7 +34,7 @@ func test_drawn_cover_fills_the_window(t: Check) -> void:
 	t.tree.root.size = before
 	t.ok(not _layer().visible, "the cover goes away")
 
-	# Now everything has been drawn once. The next flight shows no bar, not even while its world is built.
+	# Now everything has been drawn once. The next flight shows no progress, not even while its world is built.
 	Game.to_harbour()
 	Game.open_flight("first_flight", 1)
 	pictures = 0
@@ -38,7 +43,7 @@ func test_drawn_cover_fills_the_window(t: Check) -> void:
 		if Game.preparing:
 			pictures += 1
 			_look(t, "second flight, picture %d" % pictures)
-			t.ok(not _layer()._bar.is_visible_in_tree(), "second flight: a bar with nothing to prepare")
+			t.equal(_layer()._cover.get(&"part"), 0.0, "second flight: progress with nothing to prepare")
 	t.ok(pictures <= 3, "second flight: %d pictures of cover" % pictures)
 	Game.to_harbour()
 	Preparing.on = false
@@ -56,6 +61,12 @@ func _look(t: Check, when: String) -> void:
 	for spot: Vector2 in SPOTS:
 		var at := Vector2i(spot * Vector2(picture.get_size() - Vector2i.ONE))
 		var seen := picture.get_pixelv(at)
-		if absf(seen.r - Preparing.SKY.r) + absf(seen.g - Preparing.SKY.g) + absf(seen.b - Preparing.SKY.b) > 0.03:
+		# The harbour's deck along the lower edge, and its seams.
+		var deck: bool = _layer()._cover._scenery.deck and spot.y * window.size.y > window.size.y - 96.0
+		if not (_paints + ([UiLook.BOARD, UiLook.BOARD.lerp(UiLook.INK, 0.35)] as Array[Color]) if deck else _paints).any(_near.bind(seen)):
 			t.ok(false, "%s: at %s of %s one sees %s and not the cover" % [when, at, picture.get_size(), seen])
 			return
+
+
+func _near(one: Color, other: Color) -> bool:
+	return absf(one.r - other.r) + absf(one.g - other.g) + absf(one.b - other.b) < 0.03
