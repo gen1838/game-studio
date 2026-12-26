@@ -2,9 +2,11 @@
   "makes": "Dyed wing cloth, until its lane closed nine years ago",
   "seed": 31,
   "state": "closed",
-  "colours": {"rock_a": "#9e8c9e", "rock_b": "#695c75", "crack": "#302942", "grass_a": "#827c62", "grass_b": "#5c5d52", "wall": "#a59ca6", "roof": "#735978", "trim": "#805c6b", "rim": "#d6d2cc"},
-  "band": 0.06,
-  "hill": {"levels": [0, 13, 26, 38], "wild": 0.4, "pow": 1.0},
+  "colours": {"rock_a": "#9e8c9e", "rock_b": "#695c75", "crack": "#302942", "grass_a": "#827c62", "grass_b": "#5c5d52", "wall": "#999890", "roof": "#989585", "trim": "#805c6b", "rim": "#d6d2cc"},
+  "band": 0.06, "cell": 1.5, "triangles": [60000, 11000],
+  "hill": {"levels": [0, 13, 26, 38], "wild": 0.12, "pow": 1.0, "blocks": [0.06, 1.0, 1.3, 0.7]},
+  "streaks": [[34, 37, 34, 26, 1.5], [2, 25, 30, 22, 1.3], [78, 25, 14, 22, 1.6], [40, 37, -34, 30, 1.8]],
+  "damp": 30,
   "shelf": null,
   "root": null,
   "extra": [
@@ -15,7 +17,9 @@
     {"kind": "slab", "at": [30, -106, 0], "size": [24, 16, 20], "wobble": 9, "rough": 3.4, "bed": 9, "soft": 1}
   ],
   "limewash": [[-5, -0.5, 0.62, 0.8]],
+  "houses": {"house_small": ["sunday_low", "sunday_long"], "house_tall": ["sunday_tall"]},
   "machines": [
+    {"type": "main_house", "what": "sunday_house", "at": [-43, 31], "yaw": 0.2, "earth": ["#8b7f68", 8.0, 10.5, 0.9, 6.5]},
     {"type": "one", "what": "clock", "at": [4, 58], "size": 1.15}
   ],
   "props": [

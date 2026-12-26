@@ -21,8 +21,12 @@ const MOVING := ["spin", "breath", "swing", "wave"]
 static var _list: Dictionary = {}
 ## name -> [{"mesh", "at", "far"}], empty when there is no model.
 static var _models: Dictionary[String, Array] = {}
+## What is in a picture -> the first one read with it. See _share_pictures().
+static var _shared: Dictionary[String, Texture2D] = {}
 ## Models made ready for one island's colours: [mesh, ink].
 static var _looks: Dictionary[String, Dictionary] = {}
+## The paints of join_far(), for a sun without shadows.
+static var _summed: Dictionary[String, ShaderMaterial] = {}
 
 
 static func about(called: String) -> Dictionary:
@@ -66,9 +70,11 @@ static func _moves(called: String) -> bool:
 ## Metres up to which a thing shows its near model and its ink.
 static func _reach(called: String) -> float:
 	var size: Array = about(called).get("size", [SMALL])
+	if about(called).has("reach"):
+		return about(called)["reach"]
 	if grown(called) and called != "rim_stone":
 		return PLANT_INK
-	return SMALL_REACH if called == "rim_stone" or size.max() < SMALL else SkyNearFar.FAR
+	return SMALL_REACH if called == "rim_stone" or size.max() < SMALL or about(called).get("inside", false) else SkyNearFar.FAR
 
 
 ## Nodes that show `places` of one kind. skin: the island's colours for wall, roof and trim. steam: 0 to 1, how
@@ -82,9 +88,8 @@ static func show(called: String, places: Array, skin: Dictionary, alive: bool, s
 	var moves := {"spin": spin, "breath": AnimeLook.calm(one.get("breath", 0.0)) * steam if alive else 0.0, "ticks": one.get("ticks", 0.0),
 			"wave": AnimeLook.calm(one.get("wave", 0.0)) if alive else 0.0, "swing": AnimeLook.calm(one.get("swing", 0.0)) * (1.0 if one.get("clockwork", false) else steam if alive else 0.0)}
 	var tones: PackedColorArray = []
-	for i in places.size(): # no two houses are washed in quite the same white
-		var tone := 0.93 + 0.1 * fposmod(i * 0.618, 1.0)
-		tones.append(Color(tone, tone, tone * (0.97 + 0.06 * fposmod(i * 0.382, 1.0))))
+	for i in places.size():
+		tones.append(_tone(i))
 	var shown: Array[MultiMeshInstance3D] = []
 	if model.is_empty() and grown(called):
 		return shown
@@ -141,7 +146,7 @@ static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D
 	var groups: Dictionary[String, Dictionary] = {} # place and nearness, and then a picture, a glow or an ink
 	for called: String in pieces:
 		var one := about(called)
-		if not _few(pieces[called]) or _moves(called):
+		if not _few(called, pieces[called]) or _moves(called):
 			continue
 		taken.append(called)
 		var model := _model(called)
@@ -182,13 +187,54 @@ static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D
 	return taken
 
 
-## Single things, or a stack in one spot like the drums of a winch.
-static func _few(places: Array) -> bool:
-	if places.size() <= SINGLE:
-		return true
+## The far models of an island's things, joined: one or two draws for all of them. For the island seen from afar, where
+## what moves is left to show(), and for the mirror's small picture, where everything bigger than a man stands still.
+static func join_far(pieces: Dictionary, skin: Dictionary, into: Node3D, mirror: bool) -> void:
+	var groups: Dictionary[String, Dictionary] = {}
+	for called: String in pieces:
+		if grown(called) or (_moves(called) if not mirror else _reach(called) < SkyNearFar.FAR):
+			continue
+		var model := _model(called)
+		var two := mirror or model.any(func(part: Dictionary) -> bool: return part["far"])
+		for i in model.size():
+			if model[i]["far"] or not two:
+				var mesh: Mesh = _look("%s %d %s joined" % [called, i, skin], model[i], skin, {})["mesh"]
+				for k: int in pieces[called].size():
+					for surface in mesh.get_surface_count():
+						_pour_surface(groups, "", mesh, surface, pieces[called][k] * model[i]["at"], _tone(k) if not _few(called, pieces[called]) else Color.WHITE)
+	for which in groups:
+		if mirror:
+			if not _summed.has(which):
+				_summed[which] = groups[which]["paint"].duplicate()
+				_summed[which].set_shader_parameter("summed", true)
+			groups[which]["paint"] = _summed[which]
+		var node := _set_down(groups[which], into)
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF # SkyLight.SHADOW_FAR is nearer
+		if mirror:
+			node.layers = SkyLight.MIRROR_ONLY
+		else:
+			node.visibility_range_end = THINGS_FAR
+
+
+## Whether join_far() shows this from afar.
+static func keeps_still(called: String) -> bool:
+	return not grown(called) and not _moves(called)
+
+
+## No two houses are washed in quite the same white.
+static func _tone(i: int) -> Color:
+	var tone := 0.93 + 0.1 * fposmod(i * 0.618, 1.0)
+	return Color(tone, tone, tone * (0.97 + 0.06 * fposmod(i * 0.382, 1.0)))
+
+
+## Single things, or a stack in one spot like the drums of a winch. Not an island's own houses once they stand apart:
+## each spot would want draws of its own.
+static func _few(called: String, places: Array) -> bool:
 	var cells := {}
 	for place: Transform3D in places:
 		cells[(place.origin / CELL).round()] = true
+	if places.size() <= SINGLE:
+		return cells.size() <= 2 or not about(called).has("beside")
 	return places.size() <= 4 * SINGLE and cells.size() <= 2
 
 
@@ -323,10 +369,10 @@ static func _on_screen(arrays: Array, tint: Color, alpha: float) -> PackedColorA
 	return colours
 
 
-static func _pour_surface(groups: Dictionary[String, Dictionary], where: String, mesh: Mesh, surface: int, at: Transform3D) -> void:
+static func _pour_surface(groups: Dictionary[String, Dictionary], where: String, mesh: Mesh, surface: int, at: Transform3D, tone := Color.WHITE) -> void:
 	var paint := mesh.surface_get_material(surface) as ShaderMaterial
 	if paint.shader == SkyLight.paint("paint", "models").shader: # _fewer has been here: its colours are the screen's
-		_pour(_group(groups, where, "plain", paint), mesh.surface_get_arrays(surface), at, Color.WHITE)
+		_pour(_group(groups, where, "plain", paint), mesh.surface_get_arrays(surface), at, tone)
 		return
 	var tint: Variant = paint.get_shader_parameter("tint")
 	var glows: bool = paint.get_shader_parameter("glow") != null
@@ -335,13 +381,13 @@ static func _pour_surface(groups: Dictionary[String, Dictionary], where: String,
 		arrays[Mesh.ARRAY_COLOR] = _on_screen(arrays, tint if tint is Color else Color.WHITE, 0.3 if glows else 1.0)
 		var plain := SkyLight.paint("paint", "models")
 		plain.set_shader_parameter("glow", 0.95)
-		_pour(_group(groups, where, "plain", plain), arrays, at, Color.WHITE)
+		_pour(_group(groups, where, "plain", plain), arrays, at, tone)
 		return
 	var kind := "%s %s" % [paint.get_shader_parameter("picture"), glows]
 	if not groups.has(where + "|" + kind):
 		paint = paint.duplicate()
 		paint.set_shader_parameter("tint", Color.WHITE)
-	_pour(_group(groups, where, kind, paint), mesh.surface_get_arrays(surface), at, (tint as Color).srgb_to_linear() if tint is Color else Color.WHITE)
+	_pour(_group(groups, where, kind, paint), mesh.surface_get_arrays(surface), at, ((tint as Color).srgb_to_linear() if tint is Color else Color.WHITE) * tone)
 
 
 ## A plain shape of the right size, until the owner has chosen a style and the model is there.
@@ -512,6 +558,22 @@ static func _for_ink(plain: ArrayMesh, called: String) -> ArrayMesh:
 	return mesh
 
 
+## Every file brings its own copy of its pictures. Houses with the same plaster must use the same one, or nothing of
+## theirs can be joined.
+static func _share_pictures(mesh: Mesh) -> void:
+	for i in mesh.get_surface_count():
+		var paint := mesh.surface_get_material(i) as BaseMaterial3D
+		if paint == null or paint.albedo_texture == null:
+			continue
+		var picture := paint.albedo_texture.get_image()
+		if picture == null: # without a window
+			continue
+		var content := "%s %d %d" % [picture.get_size(), picture.get_format(), hash(picture.get_data())]
+		if not _shared.has(content):
+			_shared[content] = paint.albedo_texture
+		paint.albedo_texture = _shared[content]
+
+
 static func _read_model(path: String) -> Array:
 	var root: Node = null
 	if ResourceLoader.exists(path):
@@ -534,6 +596,7 @@ static func _read_model(path: String) -> Array:
 		while above is Node3D:
 			at = (above as Node3D).transform * at
 			above = above.get_parent()
+		_share_pictures(node.mesh)
 		parts.append({"mesh": node.mesh, "at": at, "far": node.name.begins_with("far_")})
 	root.free()
 	return parts

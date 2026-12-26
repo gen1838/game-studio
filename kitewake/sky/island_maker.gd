@@ -8,11 +8,11 @@ const MAP := "res://flights/map.json"
 const STYLE := "res://sky/islands/%s.json"
 const BAKED := "res://sky/baked/%s.res"
 ## Count up when the code of this file, RockShape, RockMesher or SkyKit changes what an island looks like.
-const VERSION := 22
+const VERSION := 31
 ## With more triangles than this, an island's plants are a mesh of their own, which ends sooner: two draws more.
 const HEAVY := 35_000
 ## Count up when RockShape, SkyMountain or RockMesher changes: only then is unchanged rock shaped again.
-const ROCK_VERSION := 3
+const ROCK_VERSION := 6
 ## Height of a step in metres.
 const STEP := 0.18
 const LIFE := ["washing", "pennant", "person", "cargo", "bell"]
@@ -24,6 +24,8 @@ var _style: Dictionary
 var _place: Dictionary
 var _kit := SkyKit.new()
 var _alive := true
+## How many of each kind stand already.
+var _turns: Dictionary[String, int] = {}
 var _walks: PackedVector3Array = []
 
 
@@ -131,6 +133,8 @@ func _shape_rock(quick: bool) -> void:
 
 func _place_things() -> void:
 	_props(int(_style.get("seed", 1)))
+	for streak: Array in _style.get("streaks", []):
+		_streak(RockShape.v3(streak), streak[3], streak[4])
 	if _style.has("masonry"):
 		_masonry(_style["masonry"])
 	for last: Dictionary in _style.get("last", []): # what grows beside walls and paths
@@ -245,6 +249,8 @@ func piece(called: String, at: Transform3D, steam := true) -> void:
 		for vent: Array in about.get("vents", []):
 			out.vents.append([at * RockShape.v3(vent), float(vent[3]) * size.x, vent[4] if vent.size() > 4 else "chimney"])
 	for part: Dictionary in about.get("parts", []):
+		if part.get("alive_only", false) and not _alive:
+			continue
 		var on := _kit.at(RockShape.v3(part["at"]), part.get("yaw", 0.0), part.get("size", 1.0))
 		piece(part["what"], at * (on * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO) if part.get("lay", false) else on), steam)
 
@@ -363,6 +369,15 @@ func _prop(p: Dictionary) -> void:
 					_kit.creeper(edge + away * 0.5, away, _span(p["size"], 8.0), _colour(p.get("colour"), Color(0.3, 0.42, 0.22)))
 		"rim":
 			_rim(p)
+		"main_house": # with its yard, which needs room of its own
+			var at := _spot(p)
+			var faces := _faces_round(at, 16.0)
+			at.y = _drawn_ground(faces, at)
+			for i in 6:
+				_kit.houses.append(at + Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 6.0) * 6.0)
+			_thing(p["what"], at, p.get("yaw", 0.0), p)
+			if p.has("earth"):
+				_trodden(_kit.at(at, p.get("yaw", 0.0)), p["earth"], faces)
 		"path":
 			_path(p["through"].map(func(on: Array) -> Vector2: return RockShape.v2(on)), p.get("wide", 2.2), 6.0)
 		"cistern":
@@ -411,7 +426,13 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			var turn := yaw + (_kit.r.randf_range(-0.12, 0.12) if p.get("crooked", true) else 0.0)
 			var scale := _kit.r.randf_range(0.92, 1.14) * size
 			# Not every fire is lit. Chosen by the place, so that nothing else changes with it.
-			piece("house_tall" if tall else "house_small", _kit.at(at, turn, scale), fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
+			var kind := "house_tall" if tall else "house_small"
+			var own: Array = _style.get("houses", {}).get(kind, [])
+			if not own.is_empty(): # the island's own houses in turn, so that no two neighbours are alike
+				_turns[kind] = _turns.get(kind, -1) + 1
+				kind = own[_turns[kind] % own.size()]
+			piece(kind, _kit.at(at, turn, scale), fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
+			_beside(kind, _kit.at(at, turn, scale))
 		"tower", "hall":
 			_kit.houses.append(at)
 			piece(what, _kit.at(at, yaw, size))
@@ -435,8 +456,8 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 		"bush":
 			var colour := _colour(p.get("colour"), Color(0.4, 0.5, 0.25))
 			built("heather" if colour.b > colour.g else "bush", _kit.at(at, _kit.r.randf() * TAU, size))
-		"gourd":
-			_kit.blob(at + Vector3(0, size * 0.4, 0), Vector3(size, size * 0.75, size), _colour(p.get("colour"), Color(0.9, 0.5, 0.2)), 0.05)
+		"pumpkin": # sunk a little, as the ground is seldom level
+			piece("shrug_pumpkin", _kit.at(at + Vector3.DOWN * size * 0.04, yaw, size))
 		"tuft":
 			_kit.tuft(at, size, _colour(p.get("colour"), Color(0.6, 0.6, 0.3)))
 		"goat":
@@ -448,6 +469,25 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 		_:
 			_kit.houses.append(at)
 			piece(what, _kit.at(at, yaw, size))
+
+
+## What people keep beside their door, where the ground is level enough for it.
+func _beside(house: String, at: Transform3D) -> void:
+	var beside: Dictionary = SkyPieces.about(house).get("beside", {})
+	if beside.is_empty():
+		return
+	var own := at * _kit.at(Vector3(beside["at"][0], 0.0, beside["at"][1]), beside["yaw"])
+	var low := INF
+	var high := -INF
+	for on: Vector3 in [own * Vector3(-1.1, 0.0, 0.9), own * Vector3(1.1, 0.0, 0.9), own * Vector3(-1.1, 0.0, 0.1), own * Vector3(1.1, 0.0, 0.1)]:
+		var y := rock.ground(on.x, on.z, at.origin.y + 2.0)
+		low = minf(low, y)
+		high = maxf(high, y)
+	if high - low > 0.35 or absf(low - at.origin.y) > 0.9:
+		return
+	_turns[house] = _turns.get(house, -1) + 1
+	own.origin.y = low
+	piece(beside["what"][_turns[house] % beside["what"].size()], own.orthonormalized())
 
 
 ## Houses, hives or vines in broken rows on the ledges of the first hill, clear of steps and houses.
@@ -870,6 +910,103 @@ func _walk(line: Array[Vector3], wide: float) -> void:
 		if _kit.r.randf() < 0.45:
 			var at := line[i].lerp(line[i + 1], 0.5) + Vector3(_kit.r.randf_range(-0.4, 0.4), -0.1, _kit.r.randf_range(-0.4, 0.4))
 			_kit.box(_kit.at(at, _kit.r.randf() * TAU), Vector3(_kit.r.randf_range(0.7, 1.3), 0.24, _kit.r.randf_range(0.6, 0.9)), SkyKit.STONE.lightened(0.25), 0.85, 0.08)
+
+
+## The rock's faces that look up near a place. RockShape.ground() is up to 0.35 m off: too much for what lies flat.
+func _faces_round(at: Vector3, far: float) -> PackedVector3Array:
+	var found := PackedVector3Array()
+	var all := out.near_rock.get_faces()
+	for i in range(0, all.size(), 3):
+		var middle := (all[i] + all[i + 1] + all[i + 2]) / 3.0
+		if absf(middle.y - at.y) < 4.0 and Vector2(middle.x - at.x, middle.z - at.z).length() < far:
+			found.append_array([all[i], all[i + 1], all[i + 2]])
+	return found
+
+
+## The height of the rock as it is drawn, or `at`'s own where there is none.
+func _drawn_ground(faces: PackedVector3Array, at: Vector3) -> float:
+	var high := -INF
+	for i in range(0, faces.size(), 3):
+		var hit: Variant = Geometry3D.ray_intersects_triangle(at + Vector3.UP * 5.0, Vector3.DOWN, faces[i], faces[i + 1], faces[i + 2])
+		if hit != null:
+			high = maxf(high, hit.y)
+	return high if high > -INF else at.y
+
+
+## Dark stone where rain runs down a wall from `top`, `long` metres, as three runs of unequal length. It lies on the
+## rock as drawn, a hand before it, and starts anew under every ledge.
+func _streak(top: Vector3, long: float, half: float) -> void:
+	var foot := Vector2.ZERO
+	var least := INF
+	for hill in rock.prims_of("hill"):
+		var axis := hill.axis(top.y - hill.at.y)
+		if axis.distance_to(Vector2(top.x, top.z)) < least:
+			least = axis.distance_to(Vector2(top.x, top.z))
+			foot = axis
+	var away := (Vector2(top.x, top.z) - foot).normalized()
+	var out_ := Vector3(away.x, 0.0, away.y)
+	var side := Vector3(-away.y, 0.0, away.x)
+	var faces := PackedVector3Array()
+	var all := out.near_rock.get_faces()
+	for i in range(0, all.size(), 3):
+		var middle := (all[i] + all[i + 1] + all[i + 2]) / 3.0
+		if middle.y < top.y + 6.0 and middle.y > top.y - long - 6.0 and absf((middle - top).dot(side)) < half * 4.0 + 9.0 and absf((middle - top).dot(out_)) < 40.0:
+			faces.append_array([all[i], all[i + 1], all[i + 2]])
+	var wet := Color.html(_style["colours"]["rock_b"]).darkened(0.24)
+	for run: Array in [[-2.3, 0.0, 0.55, 0.6], [0.0, 0.0, 1.0, 1.0], [1.9, 0.12, 0.72, 0.5]]: # [m aside, begins, ends, width]
+		var count := maxi(int(long * (run[2] - run[1]) / 1.1), 4)
+		var before: Array[Vector3] = []
+		for i in count + 1:
+			var t := float(i) / count
+			var y := top.y - long * lerpf(run[1], run[2], t)
+			var wide: float = half * run[3] * pow(1.0 - t, 0.6) * (1.0 + 0.45 * RockShape.n2.get_noise_2d(y * 9.0, top.x + run[0] * 30.0))
+			var middle: Vector3 = side * (run[0] * half + 0.5 * RockShape.n1.get_noise_2d(y * 5.0, top.z + run[0] * 30.0))
+			var now: Array[Vector3] = []
+			for k in 3:
+				var from: Vector3 = Vector3(top.x, y, top.z) + middle + side * wide * (k - 1) + out_ * 30.0
+				var near := INF
+				for j in range(0, faces.size(), 3):
+					var hit: Variant = Geometry3D.ray_intersects_triangle(from, -out_, faces[j], faces[j + 1], faces[j + 2])
+					if hit != null:
+						near = minf(near, from.distance_to(hit))
+				if near < 60.0:
+					now.append(from - out_ * (near - 0.14))
+			if now.size() < 3:
+				before = []
+				continue
+			if not before.is_empty():
+				for k in 2:
+					if absf((now[k] - before[k]).dot(out_)) < 0.8 and absf((now[k + 1] - before[k + 1]).dot(out_)) < 0.8 and absf((now[k] - now[k + 1]).dot(out_)) < 1.8:
+						_kit.s.quad(before[k], now[k], now[k + 1], before[k + 1], wet)
+			before = now
+
+
+## Bare earth round a house, where people work: `earth` is [colour, half width, half length, door x, door z]. Its edge
+## runs in and out as grass creeps back, and flat stones lead from the door.
+func _trodden(house: Transform3D, earth: Array, faces: PackedVector3Array) -> void:
+	const RAYS := 72
+	const RINGS := 4
+	var colour := Color.html(earth[0])
+	var rings: Array[Array] = []
+	for j in RINGS + 1:
+		var ring: Array[Vector3] = []
+		for i in RAYS:
+			var way := Vector2.from_angle(TAU * i / RAYS)
+			var far := 0.9 + 0.36 * RockShape.n1.get_noise_2d(way.x * 40.0 + house.origin.x, way.y * 40.0) + 0.07 * RockShape.n1.get_noise_2d(way.x * 150.0, way.y * 150.0)
+			var on := house * Vector3(way.x * earth[1] * far * j / RINGS, 0.0, way.y * earth[2] * far * j / RINGS)
+			on.y = _drawn_ground(faces, on) + (0.07 if j < RINGS else 0.0)
+			ring.append(on)
+		rings.append(ring)
+	for j in RINGS:
+		for i in RAYS:
+			var k := (i + 1) % RAYS
+			_kit.s.tri(rings[j][i], rings[j + 1][i], rings[j + 1][k], colour)
+			if j > 0:
+				_kit.s.tri(rings[j][i], rings[j + 1][k], rings[j][k], colour)
+	for i in 9:
+		var on := house * Vector3(earth[3] + (0.55 if i % 2 == 0 else -0.5) + _kit.r.randf_range(-0.15, 0.15), 0.0, earth[4] + 0.6 + i * 0.62)
+		on.y = _drawn_ground(faces, on)
+		_kit.box(_kit.at(on, _kit.r.randf() * TAU), Vector3(_kit.r.randf_range(0.75, 1.15), 0.18, _kit.r.randf_range(0.6, 0.85)), SkyKit.STONE.lightened(0.25), 0.88, 0.09)
 
 
 ## A round stone tank at a gully's foot: what rain leaves behind.

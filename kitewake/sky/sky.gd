@@ -11,6 +11,8 @@ const CAP_ABOVE := 45.0
 const CAP_SIZE := [84.0, 26.0, 60.0]
 ## Seconds in which the signs of an air appear or go, when a flight turns it on or off.
 const TURN := 1.5
+## Seconds in which the spot under the feet darkens at touch-down.
+const TOUCH := 0.2
 ## Seconds of flight in which the light moves to another hour.
 const HOUR_TURN := 20.0
 
@@ -30,6 +32,7 @@ var _grey := 0.0
 var _caps: Dictionary[String, Dictionary] = {}
 var _on: Dictionary[String, bool] = {}
 var _there: Dictionary[String, float] = {}
+var _stands := Vector2.ZERO
 ## Clear rooms inside clouds: [the cloud without its hole, middle, half the size].
 var _rooms: Array[Array] = []
 var _signs: Dictionary[String, Node3D] = {}
@@ -52,6 +55,7 @@ func setup(flight: Dictionary) -> void:
 	add_child(light)
 	if seen:
 		light.dress()
+		SkyLight.tell(&"kite_size", KiteMesh.SIZE)
 		light.set_sea(_sea)
 		light.set_falling(weather.get("falling", ""))
 		_far_clouds(flight)
@@ -152,22 +156,20 @@ func _process(delta: float) -> void:
 		return
 	var eye := camera.get_global_transform_interpolated().origin
 	light.follow(eye)
+	_throw_shadows(eye, delta)
 	var here := Air.new()
 	sample_air(eye, here)
 	var clear := 8.0
-	var below := SkyLight.NO_KITE
 	var player: Node3D = Game.world.player if Game.world != null else null
 	if is_instance_valid(player):
 		var wing := player.get_global_transform_interpolated()
 		var kite := wing.origin
-		below = Vector4(kite.x, kite.y, kite.z, atan2(wing.basis.x.z, wing.basis.x.x))
 		if kite.distance_to(eye) < 60.0:
 			# The whole kite stays clear, and what the rules say at the kite is what the player sees.
 			clear = kite.distance_to(eye) + 5.0
 			var there := Air.new()
 			sample_air(kite, there)
 			here.cloud = (here.cloud + there.cloud) * 0.5
-	SkyLight.tell(&"kite_at", below)
 	for room: Array in _rooms:
 		# In a clear room inside a cloud the white begins at the room's wall, wherever the camera looks.
 		var around := LaneMap.amount(room[0], eye)
@@ -176,6 +178,33 @@ func _process(delta: float) -> void:
 			clear = lerpf(clear, maxf(clear, wall), clampf((around - here.cloud) / around, 0.0, 1.0))
 			here.cloud = around
 	light.set_inside_cloud(here.cloud, _sight, clear, _shape_sight)
+
+
+## Where the shaders draw the shadow of the player's kite and of the nearest other one, see kw_under.
+func _throw_shadows(eye: Vector3, delta: float) -> void:
+	var places: Array[Vector4] = [SkyLight.NO_KITE, SkyLight.NO_KITE]
+	var stands := Vector2.ZERO
+	var nearest := INF
+	for kite: Node3D in Game.world.kites() if Game.world != null else []:
+		if not is_instance_valid(kite) or not kite.is_visible_in_tree():
+			continue
+		var wing := kite.get_global_transform_interpolated()
+		var at := wing.origin
+		var other := 0 if kite == Game.world.player else 1
+		if other == 1:
+			if at.distance_to(eye) >= nearest:
+				continue
+			nearest = at.distance_to(eye)
+		# Who hangs in flight stands behind his wing on the deck. Who lies, like Tam, gets up right under it.
+		var look := kite.get_node_or_null(^"Look") as KiteModel
+		if look != null and look.kite != null and look.kite.lies == 0.0:
+			at += wing.basis.z * look.kite.pilot_at.z * 0.7 * _stands[other]
+		places[other] = Vector4(at.x, at.y, at.z, atan2(wing.basis.x.z, wing.basis.x.x))
+		stands[other] = 1.0 if kite.has_method(&"flags") and "landed" in kite.call(&"flags") else 0.0
+	SkyLight.tell(&"kite_at", places[0])
+	SkyLight.tell(&"kite_2", places[1])
+	_stands = _stands.move_toward(stands, delta / TOUCH)
+	SkyLight.tell(&"kite_stands", _stands)
 
 
 ## Metres from a point inside an egg to its shell, along a direction. 0 from outside.
@@ -198,10 +227,12 @@ func _show_signs(air: Dictionary, number: int) -> void:
 			var count := int(air.get("seeds", SEEDS))
 			if count > 0:
 				signs.add_child(SeedsLook.column(Vector3(at[0], _sea, at[1]), LaneMap.warm_radius(air), top - _sea, LaneMap.lift(air), count))
+			SkyLight.keep_out_of_mirror(signs)
 			if _caps.has(id):
 				SkyCloud.put(signs, 3, Transform3D(Basis.from_scale(Vector3(0.8, 0.55, 1.0)), LaneMap.point(_caps[id]["at"])), false, id)
 		"sink":
 			signs.add_child(LeavesLook.sinking(LaneMap.point(at), LaneMap.point(air["size"]), -LaneMap.lift(air)))
+			SkyLight.keep_out_of_mirror(signs)
 		"cloud":
 			SkyCloud.bank(signs, number + 1, LaneMap.point(at), LaneMap.point(air["size"]), id)
 	_signs[id] = signs

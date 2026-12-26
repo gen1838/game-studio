@@ -8,6 +8,7 @@ render_mode cull_disabled, ambient_light_disabled, fog_disabled;
 #include "res://look/anime_move.gdshaderinc"
 #include "res://look/anime_motion.gdshaderinc"
 
+uniform bool summed = false; // see look/land.gdshader
 uniform float glow = 0.0; // how brightly lit windows and lamps shine
 
 const float INK_ENDS = 65.0; // SkyPieces.PLANT_INK
@@ -19,6 +20,7 @@ varying vec3 gap; // what the lit tone has more than the dark one
 varying vec3 dark;
 varying vec3 given;
 varying float clear;
+varying vec3 whole;
 
 void vertex() {
 	an_move(VERTEX, NORMAL, false);
@@ -40,10 +42,12 @@ void fragment() {
 	SPECULAR = 0.0;
 	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
 	KW_LAND(h)
+	whole = EMISSION;
 	clear = (1.0 - lamp) * (1.0 - h.a) * kw_under(wp, normalize(wn).y);
 }
 
 void light() { // see look/anime.gdshader
 	vec3 lit = dark + gap * an_sun(LIGHT_COLOR);
-	SPECULAR_LIGHT += an_square((an_screen(lit, AN_WHITE) - given) * clear) * an_lit(dot(NORMAL, LIGHT), ATTENUATION);
+	vec3 more = (an_screen(lit, AN_WHITE) - given) * clear;
+	SPECULAR_LIGHT += (summed ? an_square(whole + more) - an_square(whole) : an_square(more)) * an_lit(dot(NORMAL, LIGHT), ATTENUATION);
 }

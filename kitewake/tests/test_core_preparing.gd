@@ -34,6 +34,20 @@ func test_no_new_way_of_drawing_in_flight(t: Check) -> void:
 	WorldSky.always_visible = false
 
 
+## Ladle's fires stand far from the start and show only from near. The cover has to find them all the same.
+func test_fires_are_prepared(t: Check) -> void:
+	WorldSky.always_visible = true
+	Game.start_flight("ring_for_ladle", 1)
+	var found := {}
+	for node in Preparing.missing(Game.world):
+		for way in Preparing.ways(node):
+			found[way.get_slice(",", 0)] = true
+	for shader: String in ["fire.gdshader", "furnace_glow.gdshader"]:
+		t.ok(found.has(shader), "%s is not drawn before the flight" % shader)
+	Game.to_harbour()
+	WorldSky.always_visible = false
+
+
 ## The clock stands still behind the cover, all that was held back is shown again, and nothing is left behind.
 func test_drawn_preparing(t: Check) -> void:
 	Preparing.on = true

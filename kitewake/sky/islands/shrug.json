@@ -1,13 +1,18 @@
 {
   "makes": "Clay, roof tiles and prize pumpkins. The kilns in the bowl make the warm air over it",
   "seed": 23,
-  "cell": 3.6,
-  "colours": {"rock_a": "#cc734d", "rock_b": "#8f4d3d", "crack": "#452633", "grass_a": "#7a9e3d", "grass_b": "#477333", "wall": "#f5d6b3", "roof": "#d15c33", "trim": "#408073"},
+  "cell": 2.2, "triangles": [98000, 19000],
+  "colours": {"rock_a": "#cc734d", "rock_b": "#8f4d3d", "crack": "#452633", "grass_a": "#7a9e3d", "grass_b": "#477333", "wall": "#e59d72", "roof": "#cd8661", "trim": "#408073"},
   "band": 0.045,
-  "hill": {"pow": 0.82, "wobble": 0.08, "wild": 0.62, "wild_side": 1.4, "levels": [0, 21, 44, 68, 92, 118], "soft": 9},
-  "root": {"rough": 7, "bed": 15, "pow": 0.6},
+  "hill": {"pow": 0.82, "wobble": 0.08, "wild": 0.42, "blocks": [0.045, 1.5, 2.0, 0.9], "wild_side": 1.4, "levels": [0, 21, 44, 68, 92, 118], "soft": 5},
+  "shelf": {"blocks": [0.045, 1.0, 1.2, 0.5]},
+  "root": {"rough": 0, "pow": 0.6, "drift": [14, -10], "blocks": [0.045, 2.6, 3.0, 1.0]},
+  "streaks": [[0, 92, -121, 62, 2.4], [-104, 68, -60, 46, 1.8], [122, 92, 0, 60, 2.2], [86, 44, -86, 40, 1.6], [-190, 92, -108, 66, 2.4], [0, 68, -224, 56, 2.0]],
+  "damp": 46,
   "limewash": [[-7, -1, 0.95, 0.75]],
+  "houses": {"house_small": ["shrug_low", "shrug_wide"], "house_tall": ["shrug_tall"]},
   "machines": [
+    {"type": "main_house", "what": "shrug_house", "at": [-27, 48], "yaw": 0.25, "earth": ["#c46f4c", 9.0, 10.5, 0.35, 4.6]},
     {"type": "belt", "count": 9, "from": [46, -58], "to": [-12, -58]}
   ],
   "props": [
@@ -16,7 +21,8 @@
     {"type": "one", "what": "tower", "at": [16, 18], "size": 0.5},
     {"type": "scatter", "what": "house", "count": 26, "x": [-105, 105], "z": [-95, 120], "y": [-4, 10], "clear": 15, "slope": 2.2},
     {"type": "scatter", "what": "house", "count": 20, "x": [-140, 140], "z": [-140, 110], "y": [18, 100], "clear": 14, "slope": 3.4},
-    {"type": "scatter", "what": "gourd", "count": 150, "x": [-190, 190], "z": [-190, 150], "y": [-4, 146], "slope": 3, "size": [1.8, 3.4], "colour": "#ff8c1f", "clear": 6},
+    {"type": "scatter", "what": "pumpkin", "count": 10, "x": [-100, 100], "z": [-80, 120], "y": [-4, 6], "slope": 1.2, "size": [3.6, 4.4], "clear": 9},
+    {"type": "scatter", "what": "pumpkin", "count": 140, "x": [-190, 190], "z": [-190, 150], "y": [-4, 146], "slope": 2, "size": [1.6, 2.6], "clear": 6},
     {"type": "scatter", "what": "fruit", "count": 14, "x": [-195, 195], "z": [-195, 160], "y": [-4, 150], "slope": 2.4, "size": [4.5, 6.5], "colour": ["#5c8538", "#6b9040"], "clear": 9},
     {"type": "rim", "gap": 4.2},
     {"type": "one", "what": "pennant", "at": [-60, 150], "size": 15, "colour": "#408073"},

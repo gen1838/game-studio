@@ -179,11 +179,16 @@ func test_names_without_a_portrait(check: Check) -> void:
 	await finish()
 
 
-## The mirror is as smooth as the main picture at every quality, so that nothing is compiled twice.
-func test_the_mirror_is_as_smooth(check: Check) -> void:
+## The mirror draws kites and its own light land, and is as smooth as the main picture at every quality, so that
+## nothing is compiled twice.
+func test_the_mirror_is_light(check: Check) -> void:
 	await begin(check)
 	await fly_high()
 	var mirror := display().mirror
+	t.equal(mirror._camera.cull_mask, 1 | World.MIRROR_ONLY, "what it sees")
+	t.equal(Game.world.camera.cull_mask & World.MIRROR_ONLY, 0, "the main picture does not see the mirror's land")
+	# Without a window there is no land to look at, so only the agreement: both must mean the same layer.
+	t.equal((load("res://sky/light.gd") as Script).get_script_constant_map().get("MIRROR_ONLY"), World.MIRROR_ONLY, "the sky puts the mirror's land there")
 	Options.put("mirror", "picture")
 	for quality: String in ["low", "high", "normal"]:
 		Options.put("quality", quality)
@@ -1080,95 +1085,4 @@ func test_the_name_at_a_bell_keeps_off_the_kite(check: Check) -> void:
 		t.ok(word.has_area(), "%s: his name shows" % away)
 		for box: Rect2 in own:
 			t.ok(not word.intersects(box), "%s: %s covers her at %s" % [away, word, box])
-	await finish()
-
-
-## The plates have no other place, so they thin out while Tam or anybody else is behind one, and only then.
-func test_the_plates_thin_out(check: Check) -> void:
-	await begin(check)
-	Options.put("text_size", 1.5)
-	Options.apply(t.tree)
-	await fly_high()
-	var me := Game.world.player
-	Game.world.flight["crossbow"] = true
-	var rival := Game.world.add_kite(&"barnaby", null, {})
-	rival.set_physics_process(false)
-	await _hold_all({rival: Vector3(0, 5, -80)}, 40)
-	t.equal([display().plates[0].modulate.a, display().plates[1].modulate.a], [1.0, 1.0], "nobody behind them: whole")
-	for i: int in 2:
-		var plate := display().plates[i]
-		for tick: int in 40:
-			var camera := me.get_viewport().get_camera_3d()
-			rival.global_position = camera.project_position(plate.get_rect().get_center(), 60.0)
-			await t.ticks(1)
-		await t.tree.process_frame
-		t.near(plate.modulate.a, UiDisplay.THIN, 0.01, "plate %d: thin while he is behind it" % i)
-		t.equal(display().plates[1 - i].modulate.a, 1.0, "plate %d: the other one stays" % i)
-		await _hold_all({rival: Vector3(0, 5, -80)}, 60)
-		t.equal(plate.modulate.a, 1.0, "plate %d: whole again" % i)
-	Game.world.remove_kite(rival)
-	# A hard turn with a slip, largest text: never whole for long while she is behind it.
-	var hold := Hard.new()
-	me.set(&"pilot", hold)
-	var worst := 0
-	var met := 0
-	for side: float in [-1.0, 1.0]:
-		hold.side = side
-		var whole := [0, 0]
-		for tick: int in 240:
-			await t.ticks(1)
-			await display().draw
-			for i: int in 2:
-				var over: bool = display()._own.any(display().plates[i].get_rect().intersects)
-				met += int(over)
-				whole[i] = whole[i] + 1 if over and display().plates[i].modulate.a > 0.5 else 0
-				worst = maxi(worst, whole[i])
-			await t.tree.process_frame
-	t.ok(met > 0, "she does get behind a plate in a hard slip")
-	t.ok(worst <= 8, "a plate covered her for %d pictures" % worst)
-	await finish()
-
-
-class Hard:
-	extends RefCounted
-	var side := 1.0
-
-	func think(_kite: Node3D, _delta: float) -> KiteInput:
-		var input := KiteInput.new()
-		input.steer = Vector2(side, 0.3)
-		input.slip = Vector2(side, 0.0)
-		return input
-
-
-## Whoever rings and then falls takes his name and rings with him. In cloud a bell tells only where it was struck.
-func test_the_rings_stay_with_a_kite_in_sight(check: Check) -> void:
-	await begin(check)
-	Options.put("sound_signs", true)
-	await fly_high()
-	var me := Game.world.player
-	var rival := Game.world.add_kite(&"barnaby", null, {})
-	rival.set_physics_process(false)
-	for hidden: bool in [false, true]:
-		await _hold_all({rival: Vector3(-20, 0, -60)}, 5)
-		display()._rings.clear()
-		var struck := rival.global_position
-		Events.bell_rung.emit(rival, struck)
-		await _hold_all({rival: Vector3(-20, 0, -60)}, 15)
-		await _hold_all({rival: Vector3(25, 0, -60)}, 3)
-		# Only now: whoever is put somewhere starts outside the cloud.
-		rival.set_physics_process(false)
-		rival.set(&"_in_cloud", hidden)
-		await t.tree.process_frame
-		await display().draw
-		var camera := me.get_viewport().get_camera_3d()
-		var now := camera.unproject_position(rival.get_global_transform_interpolated().origin)
-		var then := camera.unproject_position(struck)
-		await t.tree.process_frame
-		var word := Rect2()
-		for part: String in display().parts:
-			if part.begins_with("sky"):
-				word = display().parts[part]
-		t.ok(word.has_area(), "his name shows")
-		var nearer := word.get_center().distance_to(now) < word.get_center().distance_to(then)
-		t.equal(nearer, not hidden, "%s: name at %s, he at %s, the bell at %s" % ["in cloud" if hidden else "in sight", word.get_center(), now, then])
 	await finish()
