@@ -50,11 +50,11 @@ func _init() -> void:
 		print("BAKED %s%s: rock %d and %d triangles, things %d, cloth %d, %d built things, %d boxes, %.1f s%s" % [id, " " + str(place["state"]) if place.has("state") else "", _count(made.near_rock), _count(made.far_rock),
 				_count(made.things), _count(made.cloth), built, made.solids.size(), (Time.get_ticks_msec() - start) / 1000.0, "" if saved == OK else ", NOT SAVED"])
 	for shape in SkyCloud.SHAPES.size():
-		for far: bool in [false, true]:
-			var path := (SkyCloud.FILE_FAR if far else SkyCloud.FILE) % shape
+		for one: Array in [[SkyCloud.FILE, 72.0], [SkyCloud.FILE_FAR, 42.0], [SkyCloud.FILE_MIRROR, 22.0]]:
+			var path: String = one[0] % shape
 			if ResourceLoader.exists(path) and not all:
 				continue
-			var mesh := SkyCloud.make(shape, 42.0 if far else 72.0)
+			var mesh := SkyCloud.make(shape, one[1])
 			ResourceSaver.save(mesh, out.path_join(path.get_file()), ResourceSaver.FLAG_COMPRESS)
 			print("BAKED cloud %d: %d triangles" % [shape, _count(mesh)])
 

@@ -8,6 +8,7 @@ const LAND := 1
 const FAR := 750.0
 const THINGS_FAR := SkyPieces.THINGS_FAR
 const PLANTS_FAR := 900.0
+const MIRROR_THINGS_FAR := 300.0
 ## Vents of machines are at least this big, those of houses are smaller.
 const MACHINE := 1.4
 ## How far the wind may take steam, and metres it keeps away from warm air.
@@ -87,6 +88,7 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 	paint.set_shader_parameter("columns", style.get("columns", 0.0))
 	_add(baked.near_rock, paint, 0.0, FAR)
 	_add(baked.far_rock, paint, FAR, 0.0).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_show_in_mirror(id, paint)
 	if baked.things != null:
 		_add(baked.things, SkyLight.paint("paint"), 0.0, THINGS_FAR)
 	if baked.plants != null:
@@ -98,6 +100,7 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		skin["rim"] = Color.html(colours["rim"])
 		paint.set_shader_parameter("lime", skin["rim"])
 	var alive: bool = place.get("state", style.get("state", "alive")) != "closed"
+	SkyPieces.join_for_mirror(baked.pieces, skin, self)
 	var joined := SkyPieces.join(baked.pieces, skin, alive, self)
 	for called: String in baked.pieces:
 		if called in joined:
@@ -105,6 +108,21 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		for node in SkyPieces.show(called, baked.pieces[called], skin, alive, steam):
 			node.layers = SkyLight.LAND_LAYER
 			add_child(node, true)
+
+
+## The mirror's small picture shows the rock with a fifth of the triangles from any distance, in the same light but
+## without shadows: its camera does not see LAND_LAYER, and so draws no shadows for it either.
+func _show_in_mirror(id: String, paint: ShaderMaterial) -> void:
+	var own := SkyLight.paint(paint.shader.resource_path, id + " in the mirror")
+	for value: Dictionary in paint.shader.get_shader_uniform_list():
+		own.set_shader_parameter(value["name"], paint.get_shader_parameter(value["name"]))
+	own.set_shader_parameter("summed", true)
+	var things := SkyLight.paint("paint", "in the mirror")
+	things.set_shader_parameter("summed", true)
+	for shown in [_add(baked.far_rock, own, 0.0, 0.0), _add(baked.things, things, 0.0, MIRROR_THINGS_FAR) if baked.things != null else null]:
+		if shown != null:
+			shown.layers = SkyLight.MIRROR_ONLY
+			shown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## The chimneys that puff, in the world. Also asked by the checks.
@@ -122,7 +140,9 @@ func _steam(strength: float, warm: Array) -> void:
 	if strength <= 0.0: # enough for a stove, not for a machine
 		from = from.filter(func(vent: Array) -> bool: return float(vent[1]) < MACHINE)
 	if not from.is_empty():
-		add_child(SteamLook.at(from, strength))
+		var steam := SteamLook.at(from, strength)
+		SkyLight.keep_out_of_mirror(steam)
+		add_child(steam)
 
 
 func _add(mesh: Mesh, paint: Material, from: float, to: float) -> MeshInstance3D:

@@ -179,11 +179,16 @@ func test_names_without_a_portrait(check: Check) -> void:
 	await finish()
 
 
-## The mirror is as smooth as the main picture at every quality, so that nothing is compiled twice.
-func test_the_mirror_is_as_smooth(check: Check) -> void:
+## The mirror draws kites and its own light land, and is as smooth as the main picture at every quality, so that
+## nothing is compiled twice.
+func test_the_mirror_is_light(check: Check) -> void:
 	await begin(check)
 	await fly_high()
 	var mirror := display().mirror
+	t.equal(mirror._camera.cull_mask, 1 | World.MIRROR_ONLY, "what it sees")
+	t.equal(Game.world.camera.cull_mask & World.MIRROR_ONLY, 0, "the main picture does not see the mirror's land")
+	# Without a window there is no land to look at, so only the agreement: both must mean the same layer.
+	t.equal((load("res://sky/light.gd") as Script).get_script_constant_map().get("MIRROR_ONLY"), World.MIRROR_ONLY, "the sky puts the mirror's land there")
 	Options.put("mirror", "picture")
 	for quality: String in ["low", "high", "normal"]:
 		Options.put("quality", quality)

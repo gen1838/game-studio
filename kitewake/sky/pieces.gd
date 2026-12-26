@@ -23,6 +23,8 @@ static var _list: Dictionary = {}
 static var _models: Dictionary[String, Array] = {}
 ## Models made ready for one island's colours: [mesh, ink].
 static var _looks: Dictionary[String, Dictionary] = {}
+## The paints of join_for_mirror(), for a sun without shadows.
+static var _summed: Dictionary[String, ShaderMaterial] = {}
 
 
 static func about(called: String) -> Dictionary:
@@ -180,6 +182,30 @@ static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D
 		if node.has_meta(&"room"):
 			(node as MeshInstance3D).custom_aabb = rooms[node.get_meta(&"room")]
 	return taken
+
+
+## The far models of everything bigger than a man, standing still, joined for the mirror's small picture.
+static func join_for_mirror(pieces: Dictionary, skin: Dictionary, into: Node3D) -> void:
+	var groups: Dictionary[String, Dictionary] = {}
+	for called: String in pieces:
+		if grown(called) or _reach(called) < SkyNearFar.FAR:
+			continue
+		var model := _model(called)
+		for i in model.size():
+			if model[i]["far"]:
+				var mesh: Mesh = _look("%s %d %s joined" % [called, i, skin], model[i], skin, {})["mesh"]
+				for place: Transform3D in pieces[called]:
+					for surface in mesh.get_surface_count():
+						_pour_surface(groups, "", mesh, surface, place * (model[i]["at"] as Transform3D))
+	for which in groups:
+		var paint := groups[which]["paint"] as ShaderMaterial
+		if not _summed.has(which):
+			_summed[which] = paint.duplicate()
+			_summed[which].set_shader_parameter("summed", true)
+		groups[which]["paint"] = _summed[which]
+		var node := _set_down(groups[which], into)
+		node.layers = SkyLight.MIRROR_ONLY
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Single things, or a stack in one spot like the drums of a winch.

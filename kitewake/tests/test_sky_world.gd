@@ -361,7 +361,7 @@ func _ranged() -> Array:
 	var counted := {}
 	for node: GeometryInstance3D in Game.world.sky.find_children("*", "GeometryInstance3D", true, false):
 		var mesh: Mesh = (node as MeshInstance3D).mesh if node is MeshInstance3D else (node as MultiMeshInstance3D).multimesh.mesh if node is MultiMeshInstance3D else null
-		if mesh == null:
+		if mesh == null or node.layers == World.MIRROR_ONLY:
 			continue
 		if not counted.has(mesh):
 			counted[mesh] = mesh.get_faces().size() / 3
@@ -426,4 +426,37 @@ func _pictures(t: Check, places: Dictionary) -> void:
 			t.ok(seen[1] > 0 and seen[1] < 800_000, "%s: %d triangles" % [place[0], seen[1]])
 			t.ok(seen[0] < 200, "%s: %d draws" % [place[0], seen[0]])
 		Game.to_harbour()
+	WorldSky.always_visible = seen_before
+
+
+## The mirror's own picture: at most 60 draws and 150,000 triangles, no shadows. Every place is a heavy one.
+func test_drawn_mirror(t: Check) -> void:
+	t.equal([SkyLight.MIRROR_ONLY, SkyLight.MAIN_ONLY], [World.MIRROR_ONLY, World.MAIN_ONLY], "the same layers as in World")
+	Game.load_progress("")
+	var seen_before := WorldSky.always_visible
+	WorldSky.always_visible = true
+	var view := SubViewport.new()
+	view.size = Vector2i(200, 200)
+	view.positional_shadow_atlas_size = 0
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	Game.add_child(view)
+	view.world_3d = Game.get_viewport().find_world_3d()
+	var camera := Camera3D.new()
+	camera.fov = 62.0
+	camera.far = 700.0
+	camera.cull_mask = 1 | World.MIRROR_ONLY
+	view.add_child(camera)
+	for place: Array in [["nine_to_me", Vector3(-160, 172, 0), 180], ["five_in_a_day", Vector3(0, 190, -79), 120], ["pascos_stairs", Vector3(0, 158, -45), 120]]:
+		Game.start_flight(place[0], 1)
+		camera.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(place[2])), place[1])
+		await t.ticks(3)
+		await RenderingServer.frame_post_draw
+		var seen: Array[int] = []
+		for kind: RenderingServer.ViewportRenderInfoType in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW]:
+			for what: RenderingServer.ViewportRenderInfo in [RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME]:
+				seen.append(RenderingServer.viewport_get_render_info(view.get_viewport_rid(), kind, what))
+		print("COUNT mirror, %s: %d draws, %d triangles; shadows %d triangles" % [place[0], seen[0], seen[1], seen[3]])
+		t.ok(seen[0] <= 60 and seen[1] > 1000 and seen[1] <= 150_000 and seen[3] == 0, "%s: %s" % [place[0], seen])
+		Game.to_harbour()
+	view.free()
 	WorldSky.always_visible = seen_before
