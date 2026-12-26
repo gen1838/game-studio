@@ -15,6 +15,12 @@ Made after `project/kitewake/new-designs/tam-turnaround-gemini.png` (front, side
 
 Measured against the turnaround: head to body, shoulders, sleeves, chest, waist, hem, hips, legs, boots and the scarf round the neck are within 3 percent. Her curls follow the outline of the picture, not each curl.
 
+## Waiting for the owner
+
+`candidates/` holds two flying files, neither is in the game: `tam_pilot_new_head.glb` and `tam_pilot_old_head.glb`. Both have the level pose (hands 0.65 m apart), the short scarf, the small hip bag and the bow of one cloth. Pictures: `tam-for-owner.png`. The files and scripts of the table above are still the old ones.
+
+New head only: a blink needs the picture `candidates/tam_face_blink.png` and the shape key `blink` at 1, together. The key alone smears the lid, the picture alone lies on an open eye. `python3 check_blink.py <glb or gd files>` ends with 1 if only one of the two is used.
+
 ## Change something and rebuild
 
 1. `python3 look.py` counts triangles and names any part that is not closed. Needs numpy.

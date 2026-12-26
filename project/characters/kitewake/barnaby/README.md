@@ -12,3 +12,9 @@ After `project/kitewake/new-designs/barnaby-gemini.png`. The scripts use Tam's p
 Rebuild: `python3 barnaby.py faces`, `python3 barnaby.py parts` (numpy, Pillow), then `python build.py out --far` with Blender's Python module.
 
 Height 1.86 m (accepted by the lead). The chain from the watch to the waistcoat is left out.
+
+## Waiting for the owner
+
+`candidates/` holds Barnaby with new clothes, not in the game: `barnaby.glb`, `barnaby_pilot.glb` and their scripts. Picture: `clothes-beside-approved.png`. The files above are still the old ones. His face and hair are unchanged; they wait for the owner's yes on Tam.
+`python3 cross.py 9` in that folder checks that no layer of the clothes comes through another one, in the poses and between them. It ends with 1 if one does.
+It still ends with 1 today: in 2 of 36 steps, between two poses, the arm presses about 1 mm through the front edge of an arm hole.

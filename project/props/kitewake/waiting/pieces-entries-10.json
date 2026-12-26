@@ -1,0 +1,153 @@
+{
+ "about": "By props, tenth list: Mind the Goat. goat_yard takes the place and turn of goat_house, same origin (foot of the ladder = 0): winch on the deck, fleeces under it, two baskets on the ground. goat_bridge is the start of the rope bridge, at the island's edge: its origin lies on the ground between the first two posts, it runs to +X, the far posts hang free in the air, 3.3 m out. Its stakes stand 0.9 m behind the origin. Where it stands is environment's choice; in the picture it starts right of the ladder. Rows: origin on the ground at the wall, front to +Z, within 1.3 m of the wall, beside the steps, not in front of them.",
+ "goat_yard": {
+  "file": "res://props/goat_yard.glb",
+  "size": [
+   3.9,
+   3.9,
+   5.7
+  ],
+  "solid": true,
+  "triangles": 10006,
+  "boxes": [
+   [
+    [
+     2.18,
+     3.4,
+     -0.9
+    ],
+    [
+     1.2,
+     1.1,
+     1.5
+    ]
+   ],
+   [
+    [
+     3.7,
+     0.4,
+     -0.23
+    ],
+    [
+     0.95,
+     0.8,
+     0.95
+    ]
+   ],
+   [
+    [
+     4.05,
+     0.4,
+     -1.73
+    ],
+    [
+     0.8,
+     0.8,
+     0.8
+    ]
+   ]
+  ]
+ },
+ "goat_bridge": {
+  "file": "res://props/goat_bridge.glb",
+  "size": [
+   4.4,
+   2.5,
+   1.9
+  ],
+  "solid": true,
+  "triangles": 1772,
+  "boxes": [
+   [
+    [
+     1.65,
+     0.0,
+     0
+    ],
+    [
+     3.5,
+     0.4,
+     1.5
+    ]
+   ],
+   [
+    [
+     0,
+     0.5,
+     0.62
+    ],
+    [
+     0.25,
+     1.1,
+     0.25
+    ]
+   ],
+   [
+    [
+     0,
+     0.5,
+     -0.62
+    ],
+    [
+     0.25,
+     1.1,
+     0.25
+    ]
+   ],
+   [
+    [
+     3.3,
+     0.3,
+     0.62
+    ],
+    [
+     0.25,
+     1.6,
+     0.25
+    ]
+   ],
+   [
+    [
+     3.3,
+     0.3,
+     -0.62
+    ],
+    [
+     0.25,
+     1.6,
+     0.25
+    ]
+   ]
+  ]
+ },
+ "goat_row_a": {
+  "file": "res://props/goat_row_a.glb",
+  "size": [
+   2.4,
+   1.5,
+   0.8
+  ],
+  "solid": false,
+  "triangles": 2018
+ },
+ "goat_row_b": {
+  "file": "res://props/goat_row_b.glb",
+  "size": [
+   2.3,
+   1.0,
+   0.9
+  ],
+  "solid": false,
+  "triangles": 1546
+ },
+ "goat_row_c": {
+  "file": "res://props/goat_row_c.glb",
+  "size": [
+   2.4,
+   0.7,
+   0.8
+  ],
+  "solid": false,
+  "triangles": 764
+ }
+}

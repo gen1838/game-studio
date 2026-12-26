@@ -8,7 +8,7 @@
    11.7
   ],
   "solid": true,
-  "triangles": 1608,
+  "triangles": 2150,
   "boxes": [
    [
     [
@@ -90,7 +90,7 @@
    0.9
   ],
   "solid": false,
-  "triangles": 892
+  "triangles": 1098
  },
  "ladle_row_b": {
   "file": "res://props/ladle_row_b.glb",
@@ -100,7 +100,7 @@
    0.8
   ],
   "solid": false,
-  "triangles": 284
+  "triangles": 620
  },
  "ladle_row_c": {
   "file": "res://props/ladle_row_c.glb",

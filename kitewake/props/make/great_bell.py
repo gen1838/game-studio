@@ -1,209 +1,207 @@
-"""Halfloaf's great bell and the steam hammer that strikes it, from flight 21 on. By props.
+"""The great bell of Halfloaf's bell tower and the steam hammer that strikes it, from flight 21 on. By props.
+From new-designs/halfloaf-bell-tower.jpeg; the tower, its ledge and its beams are the house builder's. bell_picture.py paints the bronze.
 Run: PROPS_OUT=<folder> <python with bpy> great_bell.py
 
 It has no clapper and no rope. People ring; this one is struck by a machine, always in the same place, so nobody can hear who is there.
-    great_bell         alone, for the flight that carries it. Origin: where it hangs. 5.4 m wide.
-    great_bell_frame   four posts of Long Breath's timber, Shrug's tiles, and the hammer's cylinder on its bed. Origin: ground, under the bell.
+    great_bell         alone, for the flight that carries it. Origin: the top of its loop, where it hangs. 5.4 m wide.
+    great_bell_runner  the irons it hangs on, with four wheels on the rail. Origin as the bell: they roll out together, and only the bell flies.
+    great_bell_engine  all that stands still on the ledge: bearing, cylinder, wheel's stand, boiler. Origin: ground, under the bell.
     great_hammer       turns about Z at PIVOT. 0 = it touches the bell; REST = drawn back.
-    great_hammer_rod   the piston's rod. Slides along X by slide(angle); its eye runs between the hammer's two cheeks.
+    great_hammer_rod   hangs from the hammer's tail and moves with it, always upright: at(angle) gives the place of its eye.
+    great_hammer_wheel the toothed wheel, turns about Z at WHEEL.
+    great_hammer_pinion turns about Z at PINION, 2.8 times as fast, the other way.
 Front -Y. In the game: x, height, -y."""
-import random
-
-from harbour_things import BELL, bell_shape
+from house_things import BELL_IN
 from machines import *
 
-K, HANG = 8.0, 8.0                                     # the bell's size and the height it hangs at
-PIVOT = Vector((5.35, 0, 1.05))
-BLOW = 2.98                                            # height of the blow: the thick lip of the bell
-FACE_X = 2.70                                          # where the hammer's face is when it touches
-PIN = 1.05                                             # the rod's eye, above the pivot
-REST = -26.0                                           # degrees in the game, about +Z: the head goes away from the bell
-TIMBER = ("#7c6449", "#8f7555", "#6b563f")
-TILES = ("roof:#ffffff", "roof:#f7ece6", "roof:#fff6ea", "roof:#eedcd4")
+LEDGE, LIP, CROWN, HANG, BEAM = 4.8, 6.6, 11.7, 12.4, 12.9      # heights, agreed with the tower
+DROP = HANG - CROWN
+OUTLINE = [(.55, 0), (1.12, .14), (1.52, .46), (1.68, .80), (1.72, 1.36), (1.83, 2.5), (1.96, 3.25), (2.06, 3.62), (2.15, 4.14), (2.47, 4.52), (2.68, 4.86), (2.66, 5.1)]
+PIVOT = Vector((5.10, 0, 5.85))
+TOUCH, OUT = Vector((2.590, 0, 7.04)), Vector((.851, 0, .525))   # where the hammer meets the flank of the lip, and which way that flank looks
+TAIL = Vector((.82, 0, .57))
+WHEEL, WHEEL_R = Vector((6.40, -1.10, 5.78)), .82
+TEETH, SMALL = 28, 10
+MODULE = 2 * WHEEL_R / (TEETH + 1.8)
+PINION = WHEEL + Vector((MODULE * (TEETH + SMALL) / 2, 0, 0))
+REST = -32.0                                           # degrees in the game, about +Z: the head goes up and away from the bell
+STEEL, BRONZE_L, BRONZE_D = "#6f6b69", "#ad8f50", "#7f6839"
+RIVET = "#8b8683"
+PICTURE = {"worn": (os.path.join(os.path.dirname(os.path.abspath(__file__)), "bell.png"),
+                    lambda p, n, c, mid: ((lambda a, b: (b + (a - b + .5) % 1 - .5))(math.atan2(p.y, p.x) / math.tau, math.atan2(mid.y, mid.x) / math.tau % 1), 1 + (p.z + DROP) / 5.1), ())}
 
 
-def slide(angle):
-    """How far the rod goes with the hammer, in metres along X. angle in degrees as the game turns it."""
-    return -PIN * math.sin(math.radians(angle))
+def at(angle):
+    a = math.radians(angle)
+    return Vector((PIVOT.x + TAIL.x * math.cos(a) - TAIL.z * math.sin(a), 0, PIVOT.z + TAIL.x * math.sin(a) + TAIL.z * math.cos(a)))
 
 
 def great_bell():
     m = Model()
-    before = len(m.parts)
-    bell_shape(m, K, 24)
-    m.parts[before:] = [([p + Vector((0, 0, -.55)) for p in q[0]], *q[1:]) for q in m.parts[before:]]
-    m.box((-.52, -1.15, -.42), (.52, 1.15, .02), TIMBER[2])                    # the headstock, bolted under the beam
-    for y in (-.72, .72):
-        m.box((-.60, y - .12, -.98), (.60, y + .12, .05), IRON)
-    # Ilka's mark: her mother's ring of leaves, as on the six handle bells she melted none of.
-    for i in range(12):
-        a = math.tau * (i + .5) / 12
-        o = Vector((math.cos(a), math.sin(a), 0))
-        m.lathe([(0, -.05), (.24, -.05), (.17, .06), (0, .06)], 4, BRASS_LIGHT,
-                Matrix(((-o.y, 0, o.x, o.x * 1.70), (o.x, 0, o.y, o.y * 1.70), (0, 1, 0, -2.45), (0, 0, 0, 1))) @ Matrix.Rotation(-.08, 4, "X") @ Matrix.Diagonal((.72, 1.25, 1, 1)))
-    for z, r in ((-3.55, 1.985), (-4.62, 2.33)):                               # two raised bands
-        m.lathe([(r - .10, z - .07), (r + .035, z - .07), (r + .02, z + .07), (r - .12, z + .07)], 24, other(BELL, 14), ring=True)
+    inner = [(2.34, 5.1), (1.80, 3.9), (1.52, 2.4), (1.30, .85), (0, .70)]
+    m.lathe([(0, 0)] + [(r, -d) for r, d in OUTLINE + inner], 28, ["worn:#ffffff"] * len(OUTLINE) + [BELL_IN] * len(inner), Matrix.Translation((0, 0, -DROP)))
+    for z, h in ((.80, .045), (1.36, .035), (3.62, .035), (4.14, .05)):        # the rims of the two bands stand out: they hold from afar
+        k = next(i for i in range(len(OUTLINE)) if OUTLINE[i][1] >= z)
+        r = OUTLINE[k][0]
+        m.lathe([(r - .10, -DROP - z - h), (r + .055, -DROP - z - h), (r + .05, -DROP - z + h), (r - .12, -DROP - z + h)], 28, BRONZE_L, ring=True)
+    for y in (-.34, .16):                                                      # the loop, cast with it
+        m.plate([(-.44, -DROP - .06), (.44, -DROP - .06), (.40, -.30), (.24, 0), (-.24, 0), (-.40, -.30)], .18, BRONZE_D, Matrix.Translation((0, y + .18, 0)) @ FLAT)
     return m
 
 
 def far_great_bell():
     m = Model()
-    m.lathe([(0, 0), (.5, -.1), (1.3, -.8), (1.75, -2.6), (2.65, -5.5), (0, -5.6)], 10, BELL)
+    m.lathe([(0, 0), (.3, -.02), (1.5, -DROP - .46), (1.72, -DROP - 1.4), (2.0, -DROP - 3.4), (2.68, -DROP - 4.86), (2.6, -DROP - 5.1), (0, -DROP - 5.0)], 10, "#8d7546")
     return m
 
 
-def quarter(parts):
-    """A quarter turn to the left about the upright axis: the roof is made with its ridge along Y."""
-    return [([Vector((-p.y, p.x, p.z)) for p in q[0]], *q[1:]) for q in parts]
-
-
-POST = lambda sx, sy, z: Vector((sx * (4.15 - .50 * z / 8.6), sy * (3.05 - .45 * z / 8.6), z))
-
-
-def frame():
-    m, r = Model(), random.Random(21)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            m.beam(POST(sx, sy, .55), POST(sx, sy, 9.0), .62, .62, TIMBER[0], (0, 1, 0))
-            c = POST(sx, sy, 0)
-            m.lathe([(0, -4), (.78, -4), (.74, .38), (.56, .60), (0, .60)], 4, STONES[0], Matrix.Translation((c.x, c.y, 0)), about=45)
-            # Knee braces to the front and back plates, clear of the bell.
-            m.beam(POST(sx, sy, 5.7), Vector((sx * 2.05, sy * 2.62, 8.50)), .34, .30, TIMBER[1], (0, 1, 0))
-            m.rod(POST(sx, sy, 8.62) - Vector((0, .42 * sy, 0)), POST(sx, sy, 8.62) + Vector((0, .44 * sy, 0)), .10, 6, IRON)
-    for sy in (-1, 1):
-        m.beam((-4.75, sy * 2.60, 8.62), (4.75, sy * 2.60, 8.62), .50, .50, TIMBER[1])
-    m.beam((0, -3.35, 8.48), (0, 3.35, 8.48), .94, .90, TIMBER[2])             # the beam that carries it: one tree
-    for sy in (-1, 1):
-        m.box((-.56, sy * 2.60 - .13, 7.96), (.56, sy * 2.60 + .13, 9.02), IRON)
-        for sx in (-1, 1):
-            m.beam((sx * 3.62, sy * 2.35, 9.02), (sx * 3.62, sy * .2, 9.02), .34, .34, TIMBER[0])
-    # The back is braced across. On the hammer's side the frame is open.
-    m.beam(POST(-1, 1, 1.0) + Vector((0, .1, 0)), POST(1, 1, 7.6) + Vector((0, .1, 0)), .30, .26, TIMBER[1], (0, 1, 0))
-    m.beam(POST(1, 1, 1.0) + Vector((0, .40, 0)), POST(-1, 1, 7.6) + Vector((0, .40, 0)), .30, .26, TIMBER[2], (0, 1, 0))
-    m.beam(POST(-1, -1, 1.2), POST(-1, 1, 1.2), .32, .34, TIMBER[1])
-    m.beam(POST(-1, -1, 4.6), POST(-1, 1, 4.6), .32, .34, TIMBER[1])
-    roof(m, r)
-    engine(m)
-    return m
-
-
-def roof(m, r):
-    t = Model()
-    low, high, out, end = 8.95, 12.15, 4.05, 5.25
-    slope = Vector((out, 0, low - high)).normalized()
+def runner():
+    """Hangs from the rail's two lower edges; the pin goes through the bell's loop and is drawn when two kites have the weight."""
+    m = Model()
+    up = BEAM - HANG
+    m.box((-.13, -.145, -.36), (.13, .145, up - .16), IRON)
+    m.box((-.58, -.60, up - .155), (.58, .60, up - .02), STEEL)
+    m.rod((0, -.50, -.17), (0, .50, -.17), .085, 8, RIVET)
+    m.lathe([(0, 0), (.15, 0), (.15, .07), (0, .07)], 8, BRASS_LIGHT, turned("Y", (0, -.57, -.17)))
     for s in (-1, 1):
-        a, b = Vector((s * out, 0, low)), Vector((s * .01, 0, high))
-        up = Vector((s * -slope.z, 0, slope.x))
-        pts = [Vector((v.x, y, v.z)) + w for v, w in ((a, up * 0), (b, up * 0), (b, -up * .14), (a, -up * .14)) for y in (-end, end)]
-        t.part(pts, [(0, 1, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6), (6, 7, 1, 0), (0, 2, 4, 6), (1, 7, 5, 3)], TIMBER[2])
-        tiles_round(t, (s * .03, high + .02), (s * (out + .05), low + .02), -end - .03, end + .03, 6, .62, TILES, r)
-        for y in (-end - .09, end + .04):
-            t.beam(Vector((s * (out + .04), y + .025, low - .10)), Vector((s * .02, y + .025, high - .07)), .06, .32, TIMBER[1], up)
-        for q in (.10, .5, .88):
-            v = b.lerp(a, q) - up * .27
-            for y0, y1 in ((-end + .02, -3.40), (3.40, end - .02)):
-                t.beam((v.x, y0, v.z), (v.x, y1, v.z), .24, .24, TIMBER[0], up)
-        for y in (-3.62, 3.62):                                                # rafters over the two ends
-            t.beam(Vector((b.x + s * .10, y, b.z - .38)), Vector((a.x - s * .10, y, a.z - .22)), .28, .28, TIMBER[0], up)
-    for y in (-3.62, 3.62):                                                    # weather boards close the ends
-        for i in range(8):
-            x0, x1 = -2.9 + 5.8 * i / 8 + .01, -2.9 + 5.8 * (i + 1) / 8 - .01
-            top = lambda x: high - .36 - (high - low) / out * abs(x)
-            q = [(x0, 9.22), (x1, 9.22), (x1, top(x1)), (x0, top(x0))]
-            t.plate(q, .07, TIMBER[(i * 2) % 3], Matrix.Translation((0, y + .035, 0)) @ FLAT)
-    n = 9
-    for k in range(n):
-        q = (2 * end + .06) / n
-        y = -end - .03 + k * q
-        pts = [Vector((w * c, y + d, high + .02 + h * e)) for d, w, h in ((0, .33, .32), (q + .06, .29, .27)) for c, e in ((-1, 0), (-.7, .72), (0, 1), (.7, .72), (1, 0))]
-        t.part(pts, [(j, j + 1, j + 6, j + 5) for j in range(4)] + [(0, 5, 9, 4), (0, 4, 3, 2, 1), (5, 6, 7, 8, 9)], TILES[(k % 2) * 3], [(j, j + 5) for j in (1, 2, 3)])
-    m.parts += quarter(t.parts)
+        m.box((min(s * .47, s * .58), -.56, up - .015), (max(s * .47, s * .58), .56, up + .34), IRON)
+        for y in (-.34, .34):
+            m.lathe([(0, 0), (.125, 0), (.125, .16), (0, .16)], 10, STEEL, turned("X", (.312 if s > 0 else -.472, y, up + .19)))
+    return m
 
 
-AXIS = PIVOT.z + PIN                                   # height of the cylinder
+def engine():
+    m = Model()
+    z = LEDGE
+    # The hammer's bearing: it takes the blow, so it is the heaviest thing here.
+    m.box((4.95, -.66, z), (5.50, .66, z + .12), IRON)
+    for y in (-.50, .50):
+        m.plate([(4.98, z + .125), (5.46, z + .125), (PIVOT.x + .19, PIVOT.z + .10), (PIVOT.x + .10, PIVOT.z + .24), (PIVOT.x - .10, PIVOT.z + .24), (PIVOT.x - .15, PIVOT.z + .10)], .16, STEEL, Matrix.Translation((0, y + .08, 0)) @ FLAT)
+        s = 1 if y > 0 else -1
+        m.lathe([(0, 0), (.15, 0), (.15, .06), (0, .06)], 10, BRASS_LIGHT, turned("Y", (PIVOT.x, y + (.085 if s > 0 else -.145), PIVOT.z)))
+    m.rod((PIVOT.x, -.41, PIVOT.z), (PIVOT.x, .41, PIVOT.z), .10, 10, IRON)
+    # The small cylinder under its tail.
+    c = Matrix.Translation(((at(0).x + at(REST).x) / 2, 0, 0))
+    m.lathe([(0, z), (.36, z), (.36, z + .08), (.26, z + .08), (.26, z + .52), (.33, z + .52), (.33, z + .60), (.24, z + .60), (.20, z + .44), (0, z + .44)], 14, [IRON, IRON, IRON, STEEL, IRON, IRON, IRON, INKY, INKY], c)
+    m.lathe([(.25, z + .26), (.29, z + .26), (.29, z + .33), (.25, z + .33)], 14, BRASS_LIGHT, c, ring=True)
+    # The wheel's stand: two iron trestles, as drawn.
+    for y in (WHEEL.y - .28, WHEEL.y + .28):
+        m.plate([(5.85, z), (6.95, z), (6.95, z + .10), (6.56, WHEEL.z + .14), (6.24, WHEEL.z + .14), (5.85, z + .10)], .10, IRON, Matrix.Translation((0, y + .05, 0)) @ FLAT,
+                holes=[[(6.12, z + .16), (6.68, z + .16), (6.48, WHEEL.z - .22), (6.32, WHEEL.z - .22)]])
+        m.lathe([(0, 0), (.13, 0), (.13, .05), (0, .05)], 10, BRASS_LIGHT, turned("Y", (WHEEL.x, y + (.055 if y > WHEEL.y else -.105), WHEEL.z)))
+    boiler(m, z)
+    return m
 
 
-def engine(m):
-    """The cylinder on its bed. Lagged with staves, as Shrug's is: iron only where the steam pushes."""
-    x0, x1 = 7.35, 9.35
-    m.box((4.35, -1.35, -4), (10.2, 1.35, .10), STONES[1])
-    for y in (-.92, .92):
-        m.box((4.5, y - .22, .10), (10.0, y + .22, .50), TIMBER[0])
-    for x in (4.75, 6.65, 9.7):
-        m.box((x - .16, -1.24, .505), (x + .16, 1.24, .72), TIMBER[2])
-    for y in (-.92, .92):                                                      # the hammer's bearings
-        m.plate([(PIVOT.x - .52, .505), (PIVOT.x + .52, .505), (PIVOT.x + .24, 1.38), (PIVOT.x - .24, 1.38)], .30, TIMBER[1], Matrix.Translation((0, y + .15, 0)) @ FLAT)
-        m.lathe([(0, 0), (.20, 0), (.20, .05), (0, .05)], 10, BRASS_LIGHT, turned("Y", (PIVOT.x, y + (.15 if y > 0 else -.20), PIVOT.z)))
-    m.rod((PIVOT.x, -1.0, PIVOT.z), (PIVOT.x, 1.0, PIVOT.z), .13, 10, IRON)
-    for x in (7.75, 8.95):                                                     # the cradle
-        m.plate([(-.95, .505), (.95, .505), (.80, AXIS - .30), (-.80, AXIS - .30)], .26, TIMBER[1], Matrix(((0, 0, 1, x - .13), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
-    along_x = turned("X", (0, 0, AXIS))
-    m.lathe([(0, x0), (.72, x0), (.72, x0 + .16), (.64, x0 + .16), (.64, x1 - .16), (.72, x1 - .16), (.72, x1), (0, x1)], 16, ["#6f6b69", IRON, IRON, TIMBER[1], IRON, IRON, "#6f6b69"], along_x)
-    for x in (x0 + .62, x1 - .72):
-        m.lathe([(.63, x), (.69, x), (.69, x + .10), (.63, x + .10)], 16, BRASS_LIGHT, along_x, ring=True)
-    for i in range(8):
-        a = math.tau * (i + .5) / 8
-        m.lathe([(0, x0 - .06), (.06, x0 - .06), (.06, x0 + .02), (0, x0 + .02)], 5, BRASS_LIGHT, turned("X", (0, .57 * math.cos(a), AXIS + .57 * math.sin(a))))
-    m.lathe([(.125, x0 - .28), (.26, x0 - .28), (.26, x0 + .02), (.125, x0 + .02)], 10, BRASS_LIGHT, along_x, ring=True)   # the gland the rod comes out of
-    # Valve chest, the pipe that brings steam (fired clay, from the Tally's kettle) and the one that lets it go.
-    m.box((7.95, -.36, AXIS + .60), (8.85, .36, AXIS + 1.12), "#6f6b69")
-    m.box((7.88, -.42, AXIS + 1.12), (8.92, .42, AXIS + 1.22), IRON)
-    m.tube([(8.55, 1.75, -1.5), (8.55, 1.75, AXIS + .86), (8.55, .30, AXIS + .86)], .20, 8, CLAY_2, .45, 3)
-    for z in (.55, 1.75):
-        m.rod((8.55, 1.75, z), (8.55, 1.75, z + .20), .27, 8, CLAY_3)
-    m.lathe([(0, 0), (.30, 0), (.24, .30), (0, .30)], 8, STONES[0], Matrix.Translation((8.55, 1.75, 0)) @ Matrix.Scale(1.6, 4))
-    m.rod((8.25, 0, AXIS + 1.2), (8.25, 0, AXIS + 2.55), .15, 8, IRON)
-    m.lathe([(0, AXIS + 2.5), (.25, AXIS + 2.5), (.25, AXIS + 2.72), (.15, AXIS + 2.72), (.15, AXIS + 2.6), (0, AXIS + 2.6)], 8, [IRON, IRON, IRON, INKY, INKY], Matrix.Translation((8.25, 0, 0)))
-    m.beam((8.62, -.44, AXIS + .85), (8.62, -.80, AXIS + 1.55), .08, .08, IRON)                    # Maud's lever
-    m.rod((8.62, -.77, AXIS + 1.48), (8.62, -.92, AXIS + 1.78), .075, 6, TIMBER[1])
+def boiler(m, z):
+    a, R, y0 = z + 1.12, .80, .12
+    along = turned("X", (0, y0, a))
+    m.lathe([(0, 7.18), (.50, 7.24), (R + .07, 7.34), (R + .07, 7.46), (R, 7.46), (R, 9.70), (R + .07, 9.70), (R + .07, 9.82), (.50, 9.94), (0, 10.0)], 18,
+            [STEEL, STEEL, IRON, IRON, STEEL, IRON, IRON, STEEL, STEEL], along)
+    for x in (8.22, 9.02):
+        m.lathe([(R - .02, x), (R + .035, x), (R + .035, x + .09), (R - .02, x + .09)], 18, BRASS_LIGHT, along, ring=True)
+    for i in range(10):                                                        # bolts round both ends
+        q = math.tau * (i + .5) / 10
+        for x, w in ((7.27, .10), (9.80, .08)):
+            m.lathe([(0, x), (.05, x), (.05, x + w), (0, x + w)], 5, RIVET, turned("X", (0, y0 + .70 * math.cos(q), a + .70 * math.sin(q))))
+    for x in (7.70, 9.40):                                                     # its two feet
+        m.plate([(-.78, z), (.78, z), (.78, z + .11), (.58, a - .40), (-.58, a - .40), (-.78, z + .11)], .24, IRON, Matrix(((0, 0, 1, x - .12), (1, 0, 0, y0), (0, 1, 0, 0), (0, 0, 0, 1))))
+    m.lathe([(0, a + .70), (.27, a + .70), (.27, a + 1.02), (.20, a + 1.16), (.07, a + 1.20), (.07, a + 1.42), (0, a + 1.42)], 12, BRASS, Matrix.Translation((7.95, y0, 0)))      # valve
+    m.lathe([(0, a + 1.38), (.20, a + 1.38), (.20, a + 1.44), (0, a + 1.44)], 10, BRASS_LIGHT, Matrix.Translation((7.95, y0, 0)))
+    m.lathe([(0, a + .70), (.25, a + .70), (.25, a + .92), (.17, a + .96), (.17, a + 1.95), (.23, a + 1.95), (.23, a + 2.10), (.14, a + 2.10), (.14, a + 1.98), (0, a + 1.98)], 12, [IRON] * 7 + [INKY] * 2, Matrix.Translation((8.68, y0, 0)))
+    for x, y, h, foot in ((9.32, y0 - .30, a + 1.30, (9.32, y0 - .30, a + .60)), (8.75, y0 - 1.02, a + .28, (8.75, y0 - .60, a + .28))):     # two gauges: a hand, no writing
+        m.rod(foot, (x, y, h) if foot[2] != h else (x, y + .02, h), .045, 6, BRASS_LIGHT)
+        g = turned("Y", (x, y, h + (.14 if foot[2] != h else 0)))
+        m.lathe([(0, -.07), (.20, -.07), (.20, .06), (0, .06)], 14, BRASS_LIGHT, g)
+        m.lathe([(0, -.10), (.155, -.10), (.155, -.06), (0, -.06)], 14, "#efe6d2", g)
+        c = g @ Vector((0, 0, -.115))
+        m.beam(c + Vector((-.03, 0, -.03)), c + Vector((.09, 0, .10)), .025, .025, INKY)
+    # Iron pipe to the cylinder, thin brass to the wheel's side. Copper belongs to Doorstep.
+    cx = (at(0).x + at(REST).x) / 2
+    m.tube([(7.42, y0 + .45, a - .30), (6.85, y0 + .45, a - .30), (6.85, y0 + .45, z + .24), (cx + .05, y0 + .45, z + .24), (cx + .05, .20, z + .24)], .075, 8, IRON, .16, 3)
+    m.tube([(9.1, y0 - .72, a - .28), (9.1, y0 - 1.0, a - .28), (7.62, y0 - 1.0, a - .28), (7.62, y0 - .74, a - .28)], .045, 6, BRASS_LIGHT, .12, 2)
+    m.lathe([(.20, 10.12), (.25, 10.12), (.25, 10.17), (.20, 10.17)], 14, BRASS_LIGHT, along, ring=True)                                     # hand wheel at the end
+    m.rod((9.95, y0, a), (10.20, y0, a), .045, 6, IRON)
+    for q in (0, 1, 2):
+        w = Vector((0, math.cos(math.pi * q / 3), math.sin(math.pi * q / 3)))
+        m.beam(Vector((10.145, y0, a)) - w * .21, Vector((10.145, y0, a)) + w * .21, .035, .035 + .004 * q, BRASS_LIGHT, (1, 0, 0))
+    # The pinion that takes the wheel along, on a short shaft out of the boiler's front end.
+    p = PINION
+    m.rod((p.x, p.y + .10, p.z), (p.x, y0 - .55, p.z), .06, 8, RIVET)
+    m.box((p.x - .09, p.y + .17, z), (p.x + .09, p.y + .29, p.z + .12), IRON)
 
 
 def hammer():
-    """Drawn at the blow, the moment it touches. Its two cheeks let the rod's eye pass between them."""
+    """Drawn at the blow. A forged arm, bent at the bearing, with an iron block as head."""
     m = Model()
-    up = BLOW - PIVOT.z
-    for y in (-.36, .36):
-        m.plate([(-.24, -.34), (.24, -.34), (.20, up + .52), (-.20, up + .52)], .18, TIMBER[1], Matrix.Translation((0, y + .09, 0)) @ FLAT)
-        m.lathe([(.14, 0), (.30, 0), (.30, .06), (.14, .06)], 12, IRON, turned("Y", (0, y + (.09 if y > 0 else -.15), 0)), ring=True)
-    m.box((-.19, -.268, up - .52), (.19, .268, up + .40), TIMBER[2])           # what holds the cheeks apart
-    left = FACE_X - PIVOT.x
-    lie = turned("X", (0, 0, up))
-    m.lathe([(0, left), (.42, left), (.52, left + .14), (.52, left + .62), (.40, left + .80), (.38, .34), (.42, .40), (.42, .60), (.36, .68), (0, .68)], 14,
-            ["#7d7875", "#7d7875", "#6f6b69", IRON, IRON, IRON, "#6f6b69", IRON, IRON], lie)
-    m.lathe([(.50, left + .32), (.565, left + .32), (.565, left + .46), (.50, left + .46)], 14, BRASS_LIGHT, lie, ring=True)
+    c = TOUCH + OUT * .62 - PIVOT
+    n, side = OUT, Vector((-OUT.z, 0, OUT.x))
+    e = [(-.62, .30), (-.50, .40), (.42, .40), (.52, .30), (.52, -.30), (.42, -.40), (-.50, -.40), (-.62, -.30)]                              # the head from the side
+    m.plate(e, .86, STEEL, Matrix(((n.x, side.x, 0, c.x), (0, 0, 1, -.43), (n.z, side.z, 0, c.z), (0, 0, 0, 1))))
+    way = Vector((-c.x, 0, -c.z)).normalized()
+    m.beam(c + way * .20, Vector((0, 0, 0)) + way * .10, .26, .34, IRON, (0, 1, 0))
+    m.beam(-TAIL.normalized() * .06, TAIL * .98, .24, .27, IRON, (0, 1, 0))
+    m.lathe([(.105, -.17), (.27, -.17), (.27, .17), (.105, .17)], 14, STEEL, turned("Y"), ring=True)
+    for s in (-1, 1):                                                          # wedges that hold the head
+        m.box((-.10, min(s * .435, s * .47), -.10), (.10, max(s * .435, s * .47), .10), BRASS_LIGHT, Matrix.Translation(c))
+    m.lathe([(0, -.19), (.13, -.19), (.13, .19), (0, .19)], 10, STEEL, turned("Y", TAIL))
     return m
 
 
 def rod():
-    """Origin: the eye, when the hammer touches the bell."""
     m = Model()
-    m.lathe([(0, -.17), (.20, -.17), (.20, .17), (0, .17)], 10, BRASS_LIGHT, turned("Y"))
-    m.rod((.16, 0, 0), (3.1, 0, 0), .095, 8, "#8b8683")
+    for y in (-.255, .195):
+        m.plate([(-.10, -.34), (.10, -.34), (.10, .06), (.05, .11), (-.05, .11), (-.10, .06)], .06, RIVET, Matrix.Translation((0, y + .06, 0)) @ FLAT)
+    m.box((-.10, -.255, -.42), (.10, .255, -.345), RIVET)
+    m.rod((0, 0, -.42), (0, 0, -1.24), .07, 8, RIVET)
     return m
 
 
-def far_frame():
+def wheel():
     m = Model()
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            m.beam(POST(sx, sy, -4), POST(sx, sy, 9.0), .62, .62, TIMBER[0], (0, 1, 0))
-    m.beam((0, -3.3, 8.48), (0, 3.3, 8.48), .94, .9, TIMBER[2])
-    m.plate([(-4.1, 8.9), (4.1, 8.9), (0, 12.3)], 10.6, "roof:#ffffff", Matrix(((0, 0, 1, -5.3), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
-    m.box((4.35, -1.35, -4), (10.2, 1.35, .5), STONES[1])
-    m.rod((7.35, 0, AXIS), (9.35, 0, AXIS), .72, 7, TIMBER[1])
+    outer = gear(TEETH, MODULE)
+    n = 28
+    m.plate(outer, .16, STEEL, Matrix.Translation((0, .08, 0)) @ FLAT, holes=[circle(.60, n)])
+    for i in range(3):
+        w = Vector((math.cos(math.pi * i / 3 + .2), 0, math.sin(math.pi * i / 3 + .2)))
+        for s in (-1, 1):
+            m.beam(w * s * .10, w * s * .64, .10, .09, IRON, (0, 1, 0))
+    m.lathe([(0, -.21), (.15, -.21), (.15, .21), (0, .21)], 12, BRASS_LIGHT, turned("Y"))
+    return m
+
+
+def pinion():
+    """Drawn with a gap towards the wheel, when the wheel is at 0."""
+    m = Model()
+    m.plate(gear(SMALL, MODULE, about=180 / SMALL), .18, IRON, Matrix.Translation((0, .09, 0)) @ FLAT)
+    m.lathe([(0, -.16), (.09, -.16), (.09, -.092), (0, -.092)], 10, BRASS_LIGHT, turned("Y"))
+    return m
+
+
+def far_engine():
+    m = Model()
+    m.box((4.98, -.5, LEDGE), (5.46, .5, PIVOT.z + .2), IRON)
+    m.rod((7.2, .12, LEDGE + 1.12), (10, .12, LEDGE + 1.12), .84, 8, STEEL)
+    m.box((7.55, -.6, LEDGE), (9.55, .8, LEDGE + .6), IRON)
+    m.rod((8.68, .12, LEDGE + 1.8), (8.68, .12, LEDGE + 3.2), .2, 6, IRON)
+    m.rod((WHEEL.x, WHEEL.y - .1, WHEEL.z), (WHEEL.x, WHEEL.y + .1, WHEEL.z), WHEEL_R, 10, STEEL)
     return m
 
 
 def far_hammer():
-    m, up = Model(), BLOW - PIVOT.z
-    m.box((-.22, -.44, -.3), (.22, .44, up + .5), TIMBER[1])
-    m.rod((FACE_X - PIVOT.x, 0, up), (.68, 0, up), .48, 6, "#6f6b69")
+    m, c = Model(), TOUCH + OUT * .62 - PIVOT
+    m.beam(c - OUT * .62, c + OUT * .52, .86, .8, STEEL, (0, 1, 0))
+    m.beam(c, TAIL, .28, .36, IRON, (0, 1, 0))
     return m
 
 
 if __name__ == "__main__":
-    save("great_bell", great_bell(), far_great_bell())
-    save("great_bell_frame", frame(), far_frame())
+    save("great_bell", great_bell(), far_great_bell(), PICTURE)
+    save("great_bell_runner", runner())
+    save("great_bell_engine", engine(), far_engine())
     save("great_hammer", hammer(), far_hammer())
     save("great_hammer_rod", rod())
-    print("PLACES", dict(bell=[0, HANG, 0], hammer=[PIVOT.x, PIVOT.z, 0], rod=[PIVOT.x, AXIS, 0], rest=REST, slide=round(slide(REST), 3)))
+    save("great_hammer_wheel", wheel())
+    save("great_hammer_pinion", pinion())
+    q = lambda v: [round(v.x, 3), round(v.z, 3), round(-v.y, 3)]
+    print("PLACES", dict(bell=[0, HANG, 0], hammer=q(PIVOT), rod=q(at(REST)), rod_blow=q(at(0)), wheel=q(WHEEL), pinion=q(PINION), pinion_turns=-TEETH / SMALL, rest=REST))

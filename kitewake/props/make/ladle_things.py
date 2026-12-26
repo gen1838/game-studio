@@ -35,16 +35,73 @@ def marks():
 
 # ---- parts. x along the wall, -y away from it, the origin in the middle on the ground
 
-def block(m, place, x, y, z, colour, r, seed=0):
-    """One rough block of granite: cut by hand, one corner broken off."""
-    p, n = [], 8
-    for h, k in ((0, .97), (z * .55, 1.0), (z * .93, .975), (z, .90)):         # eight corners: four faces and four cut edges
-        for i, (sx, sy, cx, cy) in enumerate(((-1, -1, .16, 0), (1, -1, .22, 0), (1, -1, 0, .15), (1, 1, 0, .26), (1, 1, .14, 0), (-1, 1, .20, 0), (-1, 1, 0, .16), (-1, -1, 0, .13))):
-            q = 0 if h == z else .022
-            p.append((sx * x / 2 * k * (1 - 2 * cx * .6) + r.uniform(-q, q), sy * y / 2 * k * (1 - 2 * cy * .6) + r.uniform(-q, q), h))
-    f = [tuple(range(n))[::-1], tuple(range(3 * n, 4 * n))] + [(k * n + i, k * n + (i + 1) % n, k * n + n + (i + 1) % n, k * n + n + i) for k in range(3) for i in range(n)]
-    c = [colour, other(colour, 8)] + [other(colour, (-6, 0, 7)[(i * 3 + k) % 3]) for k in range(3) for i in range(n)]
-    m.part(p, f, c, [(n + i, n + (i + 1) % n) for i in range(n)], place=place)
+def hewn(m, place, x, y, z, colour, r, well=None, cracks=()):
+    """Granite cut by hand: the outline wanders, edges are broken off, and cracks run over it as ink. The mark's size stays the largest measure.
+    well: (width, depth, floor) of a trough. cracks: (side, where along it, from the top 0 or from the foot 1, length)."""
+    round_it = []                                                              # the outline: each corner is cut, each side has two points
+    for (ax, ay), (bx, by) in zip(((-1, -1), (1, -1), (1, 1), (-1, 1)), ((1, -1), (1, 1), (-1, 1), (-1, -1))):
+        for q in (r.uniform(.05, .10), r.uniform(.30, .42), r.uniform(.62, .74), 1 - r.uniform(.05, .10)):
+            round_it.append((ax + (bx - ax) * q, ay + (by - ay) * q))
+    n, p = len(round_it), []
+    rings = ((0, .95), (.30, .985), (.66, .97), (.90, .965), (1, .90))
+    far = [r.uniform(.94, 1) for _ in round_it]
+    chip = [r.uniform(0, 1) for _ in round_it]
+    for k, (h, wide) in enumerate(rings):
+        for i, (a, b) in enumerate(round_it):
+            w = wide * far[i] * r.uniform(.985, 1.01)
+            up = h * z
+            if k == 3:
+                up -= .10 * z * chip[i]
+            if k == 4:
+                w *= 1 - .07 * chip[i]
+                up -= .045 * z * r.uniform(0, 1)
+            p.append((min(max(a * w, -1), 1) * x / 2, min(max(b * w, -1), 1) * y / 2, up))
+    f = [(k * n + i, k * n + (i + 1) % n, k * n + n + (i + 1) % n, k * n + n + i) for k in range(4) for i in range(n)]
+    c = [other(colour, (-5, 0, 4, 0)[(i + (i // 4)) % 4]) if k < 3 else other(colour, 11) for k in range(4) for i in range(n)]
+    soft = [(k * n + i, k * n + (i + 1) % n) for k in (1, 2) for i in range(n)]
+    soft += [(k * n + i, k * n + n + i) for k in range(3) for i in range(n) if i % 4 in (1, 2) or (k + i) % 3 == 0]
+    soft += [(3 * n + i, 4 * n + i) for i in range(n) if i % 4 in (1, 2)]
+    f.append(tuple(range(n))[::-1])
+    c.append(colour)
+    if not well:
+        p.append((0, 0, z * .985))
+        f += [(4 * n + i, 4 * n + (i + 1) % n, 5 * n) for i in range(n)]
+        c += [other(colour, 9)] * n
+        soft += [(4 * n + i, 5 * n) for i in range(n)]
+    else:
+        wx, wy, floor = well
+        for h, k in ((z * .97, 1), (floor, .93)):
+            p += [(a * wx / 2 * k * (1 if h == floor else r.uniform(.96, 1.03)), b * wy / 2 * k, h) for a, b in round_it]
+        f += [(4 * n + i, 4 * n + (i + 1) % n, 5 * n + (i + 1) % n, 5 * n + i) for i in range(n)] + [(5 * n + i, 5 * n + (i + 1) % n, 6 * n + (i + 1) % n, 6 * n + i) for i in range(n)] + [tuple(6 * n + i for i in range(n))]
+        c += [other(colour, 9)] * n + [other(colour, -14)] * n + [other(colour, -20)]
+        soft += [(4 * n + i, 5 * n + i) for i in range(n)] + [(5 * n + i, 6 * n + i) for i in range(n) if i % 4 in (1, 2)]
+    m.part(p, f, c, soft, place=place)
+
+    def on(side, s, h):
+        """A point of the surface: side 0 to 3 from the front round to the left, s along it 0 to 1, h height 0 to 1."""
+        q = [[Vector(p[k * n + side * 4 + i]) for i in range(4)] for k in range(5)]
+        k = next(k for k in range(4) if h <= rings[k + 1][0] or k == 3)
+        t = (h - rings[k][0]) / (rings[k + 1][0] - rings[k][0])
+        i = min(2, int(s * 3))
+        g = s * 3 - i
+        return (q[k][i].lerp(q[k][i + 1], g)).lerp(q[k + 1][i].lerp(q[k + 1][i + 1], g), t)
+    for side, s, foot, long in cracks:
+        line, o = [], (Vector((0, -1, 0)), Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)))[side]
+        for i in range(5):
+            h = long * i / 4
+            line.append((s + (0, .055, .02, .085, .06)[i] * (1 if foot else -1), h + .03 if foot else .93 - h, (.006, .005, .004, .003, .001)[i]))
+        v = []
+        for d in (.014, -.05):
+            for sign in (1, -1):
+                for u, h, w in (line if sign > 0 else line[::-1]):
+                    v.append(on(side, min(.99, max(.01, u + sign * w / (x if side % 2 == 0 else y))), h) + o * d)
+        e = len(v) // 2
+        quads = [(i, i + 1, e - 2 - i, e - 1 - i) for i in range(4)]
+        m.part(v, quads + [tuple(e + i for i in q)[::-1] for q in quads] + [(i, e + i, e + (i + 1) % e, (i + 1) % e) for i in range(e)], INKY, place=place)
+
+
+def block(m, place, x, y, z, colour, r):
+    hewn(m, place, x, y, z, colour, r, cracks=((0, .62, 0, .52), (1, .30, 1, .45), (1, .74, 0, .34)))
 
 
 def small_bell(m, place, k):
@@ -133,12 +190,10 @@ def anvil(m, place, k=1.0):
 
 
 def trough(m, place, x, y, z):
-    o, i, f = (x / 2, y / 2), (x / 2 - .19, y / 2 - .19), z * .45
-    p = [(sx * o[0] * k, sy * o[1] * k, h) for h, k in ((0, .95), (z, 1)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    p += [(sx * i[0], sy * i[1], h) for h in (z, f) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    fs = [(3, 2, 1, 0)] + [(a, (a + 1) % 4, 4 + (a + 1) % 4, 4 + a) for a in range(4)] + [(4 + a, 4 + (a + 1) % 4, 8 + (a + 1) % 4, 8 + a) for a in range(4)] + [(8 + a, 8 + (a + 1) % 4, 12 + (a + 1) % 4, 12 + a) for a in range(4)] + [(12, 13, 14, 15)]
-    m.part(p, fs, [ROCK[1]] + [ROCK[0]] * 4 + [ROCK[2]] * 4 + [ROCK[1]] * 4 + [ROCK[1]], place=place)
-    m.box((-i[0] + .004, -i[1] + .004, f - .02), (i[0] - .004, i[1] - .004, z - .11), WATER, place)
+    r = random.Random(11)
+    hewn(m, place, x, y, z, ROCK[0], r, (x - .42, y - .42, z * .45), ((1, .62, 0, .45), (0, .35, 1, .5), (2, .7, 0, .5), (0, .80, 0, .30)))
+    a, b = (x - .42) / 2 * .93, (y - .42) / 2 * .93
+    m.box((-a, -b, z * .45 - .02), (a, b, z - .13), WATER, place)
 
 
 def lumps(m, place, x, y, floor, r):
