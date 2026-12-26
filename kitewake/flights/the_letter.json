@@ -22,6 +22,7 @@
   ],
 
   "race_to": "doorstep.harbour",
+  "race_from": {"within": 2700, "below": 300, "step": "dive"},
   "kites": [
     {"id": "barnaby", "pilot": "racer", "patience": 40, "start": {"position": [-32, 176, 3530], "yaw": 0, "speed": 34},
       "note": "He shows each of the three movements a moment before the player needs it, then waits in the warm air, a little higher.",
@@ -57,11 +58,11 @@
 
   "lines": [
     {"say": "a1_f1_005", "when": {"step": "learn_dive", "since": 0.5}},
-    {"say": "a1_f1_006", "when": {"after": "a1_f1_005"}},
-    {"say": "a1_f1_060", "when": {"done": "learn_dive"}},
-    {"say": "a1_f1_007", "when": {"after": "a1_f1_060"}},
-    {"say": "a1_f1_008", "when": {"after": "a1_f1_007", "done": "learn_climb"}},
-    {"say": "a1_f1_010", "when": {"after": "a1_f1_008", "done": "learn_seeds"}},
+    {"say": "a1_f1_006", "when": {"after": "a1_f1_005", "step": "learn_dive"}},
+    {"say": "a1_f1_060", "when": {"done": "learn_dive", "step": "learn_climb"}},
+    {"say": "a1_f1_007", "when": {"after": "a1_f1_060", "step": "learn_climb"}},
+    {"say": "a1_f1_008", "when": {"step": "learn_seeds"}},
+    {"say": "a1_f1_010", "when": {"step": "dive"}},
     {"say": "a1_f1_020", "when": {"after": "a1_f1_010"}},
     {"say": "a1_f1_030", "when": {"after": "a1_f1_020"}},
     {"say": "a1_f1_040", "when": {"after": "a1_f1_030", "step": "dive"}},

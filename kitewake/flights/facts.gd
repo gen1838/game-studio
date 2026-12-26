@@ -87,6 +87,8 @@ var threw_at := -INF
 var in_wake := 0.0
 ## Seconds spent in each column and cloud.
 var time_in: Dictionary[String, float] = {}
+## Columns and clouds he has been in, also before he was put back.
+var been: Array[String] = []
 var player: Node3D = null
 ## The other kites and their pilots, by name. A pilot with a path also has `path` and `index`.
 var kites: Dictionary = {}
@@ -119,6 +121,8 @@ func update(delta: float) -> void:
 		_inside[id] = map.touches(id, player.position)
 		if _inside[id]:
 			time_in[id] = time_in.get(id, 0.0) + delta
+			if id not in been:
+				been.append(id)
 			if air["kind"] == "warm":
 				lifted_at = seconds
 	if not learning:
@@ -167,7 +171,7 @@ func over_warm_air() -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate()}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
 
 
 func recall(kept: Dictionary) -> void:
@@ -200,9 +204,9 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 		"left":
 			return time_in.get(value, 0.0) > 1.0 and not inside(value) and player.position.y < map.air_called(value)["top"] - LaneMap.FADE
 		"been_in":
-			return time_in.has(value)
+			return value in been
 		"never_in":
-			return not time_in.has(value)
+			return value not in been
 		"above":
 			return height(player) >= value
 		"below":

@@ -114,6 +114,7 @@ func _physics_process(delta: float) -> void:
 	_spent += delta
 	facts.update(delta)
 	_watch_race()
+	_leave_lesson()
 	_tell_sun()
 	_watch_way(delta)
 	_tell_of_whistle()
@@ -369,6 +370,7 @@ func _keep_said() -> void:
 	for key: String in facts.said:
 		if facts.said[key] <= facts.seconds and not before["said"].has(key):
 			before["said"][key] = before["seconds"]
+	before["been"] = facts.been.duplicate()
 	_kept["fought"] = _kept["fought"] or facts.bout.over > 0
 	_keep_landed()
 
@@ -441,6 +443,10 @@ func _watch_way(delta: float) -> void:
 		var ahead := Steering.heading(facts.player)
 		var off := absf(rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z))))
 		astray = off > (ASTRAY if facts.astray == 0.0 else ASTRAY_BACK)
+		# Off to the race instead of the lesson is a way too: soon "race_from" makes it the right one.
+		if astray and not lesson.is_empty() and _may_race():
+			var home := facts.map.place(flight["race_to"]) - facts.player.position
+			astray = absf(rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(home.x, home.z)))) > ASTRAY_BACK
 	facts.astray = facts.astray + delta if astray else 0.0
 	way = piece.target() if facts.astray >= ASTRAY_SECONDS else Vector3.INF
 
@@ -561,6 +567,22 @@ func _watch_race() -> void:
 		if facts.pilots[id] is Racer:
 			var goal := facts.map.place(flight["race_to"])
 			(facts.pilots[id] as Racer).lead = facts.player.position.distance_to(goal) - facts.kites[id].position.distance_to(goal)
+
+
+## "race_from": {"within": metres to `race_to`, "below": height, "step": id}: whoever flies on without the lesson has
+## begun the race. Nothing may wait for something that nobody does. Higher up is somebody who only holds the nose up:
+## he still needs to be told how to come down.
+func _leave_lesson() -> void:
+	if lesson.is_empty() or not _may_race() or facts.player.position.distance_to(facts.map.place(flight["race_to"])) > float(flight["race_from"]["within"]):
+		return
+	for i in flight["steps"].size():
+		if flight["steps"][i]["id"] == flight["race_from"]["step"]:
+			_take(i)
+			return
+
+
+func _may_race() -> bool:
+	return flight.has("race_from") and facts.height(facts.player) < float(flight["race_from"]["below"])
 
 
 func _on_landed(kite: Node3D, _speed: float) -> void:

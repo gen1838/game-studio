@@ -54,8 +54,9 @@ func test_nobody_is_left_alone(t: Check) -> void:
 		Events.line_spoken.disconnect(on_line)
 		print("NOTE %s: wrong way from %.1f s, pointer at %.1f, %s at %.1f, put back with a word at %.1f" % [one[0], seen["went"], seen["way"], seen["key"], seen["line"], seen["moved"]])
 		t.ok(seen["way"] >= 0.0 and seen["way"] - seen["went"] <= 10.0, "%s: the way is shown within 10 s" % one[0])
-		# In the first seconds of the flight Barnaby is still talking, and she lets him finish.
-		t.ok(seen["line"] >= 0.0 and seen["line"] - seen["went"] <= 12.0, "%s: somebody says so within 12 s" % one[0])
+		# In the first seconds of the flight, and when he calls the race, Barnaby is still talking, and she lets him finish.
+		var most := 15.0 if one[1] == "dive" else 12.0
+		t.ok(seen["line"] >= 0.0 and seen["line"] - seen["went"] <= most, "%s: somebody says so within %.0f s" % [one[0], most])
 		t.ok(seen["moved"] > 0.0, "%s: being put back comes with a word" % one[0])
 
 
