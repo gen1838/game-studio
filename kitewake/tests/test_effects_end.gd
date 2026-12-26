@@ -186,3 +186,25 @@ func test_the_great_bell_ends(t: Check) -> void:
 	t.equal(bells._ringing.size(), 0, "the bell is over after its time")
 	t.equal(marks._marks.size(), 0, "the steam is gone")
 	Game.to_harbour()
+
+
+## The cloud takes somebody: a ring all the way round, with "Less motion" as well, where it stands above the cloud.
+func test_a_splash_goes_all_round(t: Check) -> void:
+	Game.start_flight("first_flight", 7)
+	await t.ticks(3)
+	var marks: MarksLook = Game.world.get_node(^"Effects").marks
+	for calm: bool in [false, true]:
+		marks.clear()
+		marks.be_calm(calm)
+		var at := Vector3(0, 100, 0)
+		marks.splash(at)
+		var turns: Array = marks._marks.map(func(mark: MarksLook.Mark) -> float: return fposmod(atan2(mark.at.z - at.z, mark.at.x - at.x), TAU))
+		turns.sort()
+		var widest: float = turns[0] + TAU - turns[-1]
+		for i in range(1, turns.size()):
+			widest = maxf(widest, turns[i] - turns[i - 1])
+		t.ok(widest < PI * 0.5, "calm %s: a gap of %.0f degrees" % [calm, rad_to_deg(widest)])
+		if calm:
+			for mark: MarksLook.Mark in marks._marks:
+				t.ok(mark.speed == Vector3.ZERO and mark.at.y > at.y + 2.0, "it stands, above the cloud")
+	Game.to_harbour()

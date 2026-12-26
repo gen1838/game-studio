@@ -32,14 +32,15 @@ The light asks the patrol how far it goes (`Patrol.reach_along`), 37 rays in tur
 | Rule and picture at 400 random places in and round the cone, with all rays asked in the usual turn, seven a frame | 393 agree; the 7 others lie at most 36 m apart |
 | The same with three rays a frame | NOT_RUN |
 | Night, day, inside, beside, into a cloud, without colour, in flight the_letter | PASS by eye |
-| Stop at rock | NOT_RUN in a picture; the rule asks the same ray |
+| Stop at rock and houses 107 m away, night and day, seen from beside | PASS by eye |
 | Cost of the rays on the shared machine | FAIL: 21 ms for 37 rays, so about 1.7 ms a frame with three. `npc` was asked for a cheaper way |
-| Less motion | NOT_RUN |
+| Less motion: looks the same, at night | PASS by eye. That its slow drift stands still: NOT_RUN, the pictures cannot show it |
 | Frame time on a player's computer | NOT_RUN |
 
 One draw and 720 triangles for each patrol that looks, none otherwise.
 
 ## Falls short
 
+- Where it passes an edge of rock, single pieces of its bright rim hang in the air between wall and house.
 - At ragged cloud edges the light ends in shards, because neighbouring rays stop at very different distances.
 - By day the veil is faint against white cloud; there the edge does the work.

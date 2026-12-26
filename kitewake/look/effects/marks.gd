@@ -152,10 +152,15 @@ func glint(at: Vector3, carried: Vector3) -> void:
 func splash(at: Vector3) -> void:
 	var camera := get_viewport().get_camera_3d()
 	var more := clampf(camera.global_position.distance_to(at) / SPLASH_NEAR, 1.0, 2.8) if camera != null else 1.0
-	for i in 4 if _calm else 9:
-		var way := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 9.0 + _chance.randf_range(-0.2, 0.2))
+	var balls := 7 if _calm else 9
+	for i in balls:
+		var way := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / balls + _chance.randf_range(-0.2, 0.2))
 		var puff := _add(PUFF, at + way * 2.5 * more, _chance.randf_range(1.0, 1.5) * sqrt(more), _chance.randf_range(3.2, 5.2) * more, CLOUD)
-		puff.speed = Vector3.ZERO if _calm else (way * 10.0 + Vector3.UP * _chance.randf_range(8.0, 15.0)) * more
+		if _calm:
+			# The open crown at once, which then stands and fades. Lower it would drown in the white of the cloud.
+			puff.at = at + (way * 5.0 + Vector3.UP * _chance.randf_range(3.0, 5.5)) * more
+			continue
+		puff.speed = (way * 10.0 + Vector3.UP * _chance.randf_range(8.0, 15.0)) * more
 		puff.drag = 2.4
 		puff.sinks = 3.0
 
