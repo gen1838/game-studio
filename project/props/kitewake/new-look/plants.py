@@ -31,38 +31,32 @@ class Plant:
         self.p += points; self.n += [n.normalized() for n in normals]; self.c += colours
         self.f += [tuple(i + k for i in f) for f in faces]
 
-    def mound(self, at, wide, high, sides, rows, low, top, lump=.09):
-        """A lumpy dome without a floor."""
+    def ball(self, at, wide, high, sides, rows, colour):
+        """A soft ball without its underside. colour(up): up from 0 at the foot to 1 on top."""
         turn, ps, ns, cs, fs = self.dice.uniform(0, 6), [], [], [], []
         for j in range(rows):
-            b = math.radians(-8 + 98 * (j / rows) ** .9)
+            b = math.radians((-28, 24, 60)[j] if rows == 3 else (-18, 42)[j] if rows == 2 else 0)
             for i in range(sides):
                 a = math.tau * (i + .5 * (j % 2)) / sides + turn
-                q = 1 + lump * math.sin(3 * a + 1.7 * j)
-                ps.append(V(at) + V((math.cos(a) * math.cos(b) * wide * q, math.sin(a) * math.cos(b) * wide * q, max(math.sin(b), 0) * high * q - (.12 if j == 0 else 0))))
-                ns.append(V((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b) + .25)))
-                cs.append(mix(low, top, (j / rows) ** 1.2))
-        ps.append(V(at) + UP * high); ns.append(UP); cs.append(top)
+                n = V((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)))
+                q = self.dice.uniform(.94, 1.06)
+                ps.append(V(at) + V((n.x * wide * q, n.y * wide * q, n.z * high * q)))
+                ns.append(n); cs.append(colour(max(0, n.z)))
+        ps.append(V(at) + UP * high); ns.append(UP); cs.append(colour(1))
         for j in range(rows - 1):
             for i in range(sides):
                 a, b, c, d = j * sides + i, j * sides + (i + 1) % sides, (j + 1) * sides + i, (j + 1) * sides + (i + 1) % sides
                 fs += [(a, b, c), (b, d, c)] if j % 2 == 0 else [(a, d, c), (a, b, d)]
-        last = (rows - 1) * sides
-        fs += [(last + i, last + (i + 1) % sides, rows * sides) for i in range(sides)]
+        fs += [((rows - 1) * sides + i, (rows - 1) * sides + (i + 1) % sides, rows * sides) for i in range(sides)]
         self.add(ps, ns, cs, fs)
 
-    def ear(self, foot, way, long, wide, low, top):
-        """A blossom: a slim drop of three sides, round in its light. Open below."""
+    def small(self, foot, way, face, long, wide, colour, normal):
+        """A small leaf of two triangles, broadest beyond its middle, with a blunt look from afar."""
         way = way.normalized()
-        x = way.cross(V((.3, 1, 0))).normalized(); y = way.cross(x)
-        ps, ns, cs = [], [], []
-        for t, r in ((.0, .6), (.55, 1.0)):
-            for i in range(3):
-                a = math.tau * (i + t) / 3
-                out = x * math.cos(a) + y * math.sin(a)
-                ps.append(V(foot) + way * long * t + out * wide * r); ns.append(out + UP * .5); cs.append(mix(low, top, t))
-        ps.append(V(foot) + way * long); ns.append(way + UP * .3); cs.append(top)
-        self.add(ps, ns, cs, [f for i in range(3) for f in ((i, (i + 1) % 3, i + 3), ((i + 1) % 3, (i + 1) % 3 + 3, i + 3), (i + 3, (i + 1) % 3 + 3, 6))])
+        side = way.cross(face).normalized()
+        foot = V(foot)
+        ps = [foot, foot + way * long * .58 + side * wide / 2, foot + way * long, foot + way * long * .58 - side * wide / 2]
+        self.add(ps, [normal] * 4, colour if isinstance(colour, list) else [colour] * 4, [(0, 1, 2), (0, 2, 3)])
 
     def leaf(self, foot, way, face, long, wide, low, top, middle, cup=.12, lit=None):
         """A round leaf or petal of five corners, its face turned to `face`, bent at the tip."""
@@ -82,7 +76,7 @@ class Plant:
         high = max(p.z for p in self.p)
         lay = mesh.uv_layers.new(name="UVMap").data
         for l in mesh.loops:                             # glTF turns v round, so this is 0 at the foot in the game
-            lay[l.index].uv = (1.0, 1.0 - max(0.0, self.p[l.vertex_index].z / high))
+            lay[l.index].uv = (1.0, 1.0 - min(1.0, max(0.0, self.p[l.vertex_index].z / high)))
         paint = mesh.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
         paint.data.foreach_set("color_srgb", [x for l in mesh.loops for x in (*self.c[l.vertex_index], 1.0)])
         mesh.color_attributes.active_color = paint
@@ -96,43 +90,59 @@ class Plant:
         print(f"  {name}: {len(mesh.polygons)} triangles, {made.dimensions.x:.2f} x {made.dimensions.z:.2f} x {made.dimensions.y:.2f}, heads-down normals {sum(1 for n in self.n if n.length < .5)}")
 
 
-def shingles(p, lumps, colours, core):
-    """Leaves laid over soft lumps like tiles, tips outwards, so that only the outline is leafy and no bald body shows."""
-    for at, wide, high, count, long in lumps:
-        at = V(at)
-        p.mound(at, wide * .76, high * .78, 6, 2, rgb(core), rgb(core), 0)
-        for i in range(count):
-            a = 2.39996 * i + at.x * 3
-            up = (i + .5) / count                        # 0 at the rim, 1 on top
-            b = math.asin(min(.98, .02 + up * .96))
-            out = V((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)))
-            on = at + V((out.x * wide, out.y * wide, out.z * high)) * .84
-            flat = V((math.cos(a), math.sin(a), 0))
-            way = out * .55 + flat * .5 * up + UP * (.75 * (1 - up) + .15)
-            q = long * p.dice.uniform(.85, 1.15)
-            low, top = colours[p.dice.randrange(len(colours))]
-            p.leaf(on - way.normalized() * q * .28, way, out + UP * .3, q, q * .72, rgb(low), rgb(top), at + UP * high * .1)
+def spots(p, balls, counts, lowest):
+    """Places spread evenly over soft balls, leaving out what lies inside another ball."""
+    for k, ((at, wide, high), n) in enumerate(zip(balls, counts)):
+        made, i = 0, 0
+        while made < n and i < n * 12:
+            z = lowest + (1 - lowest) * ((i * .41421 + .13 * k) % 1)      # not the golden number: the turn uses that
+            a = 2.39996 * i + k
+            i += 1
+            out = V((math.cos(a) * math.sqrt(1 - z * z), math.sin(a) * math.sqrt(1 - z * z), z))
+            on = V(at) + V((out.x * wide, out.y * wide, out.z * high))
+            if on.z < .03 or any(q != k and ((on.x - b[0]) / w) ** 2 + ((on.y - b[1]) / w) ** 2 + ((on.z - b[2]) / h) ** 2 < .98 for q, (b, w, h) in enumerate(balls)):
+                continue
+            made += 1
+            yield k, on, out
 
 
-GREENS = [("#86ab68", "#a9c267"), ("#7fa160", "#9fbb62"), ("#8bad62", "#b7c96f")]
+BUSH = [((0, .05, .56), .50, .46), ((.52, -.12, .36), .44, .40), ((-.50, -.10, .34), .44, .40), ((.10, -.50, .30), .42, .36), ((-.20, .52, .34), .44, .38), ((.50, .46, .26), .36, .32)]
+CUSHIONS = [((0, 0, .12), .60, .36), ((.62, -.10, .06), .42, .28), ((-.58, -.20, .06), .44, .28), ((.10, -.62, .04), .42, .24), ((-.10, .60, .05), .44, .26)]
+GREENS = [rgb(x) for x in ("#8fb068", "#9cba66", "#a9c267", "#b4c96e", "#bccd78")]
 
 
 def bush():
     p = Plant(5)
-    shingles(p, [((0, 0, .04), .74, .90, 32, .36), ((.60, -.28, 0), .52, .58, 17, .32), ((-.52, -.42, 0), .50, .52, 15, .32)], GREENS, "#7b9a58")
+    for k, (at, wide, high) in enumerate(BUSH):
+        p.ball(at, wide * .95, high * .95, 7, 3 if k == 0 else 2, lambda up: mix(rgb("#769759"), rgb("#8dad60"), up))
+    for k, on, out in spots(p, BUSH, (38, 26, 26, 24, 24, 18), -.35):
+        a = p.dice.uniform(0, math.tau)
+        x = out.cross(V((.2, .3, 1))).normalized(); y = out.cross(x)
+        way = out * p.dice.uniform(.25, .75) + (x * math.cos(a) + y * math.sin(a)) * .8 + UP * .35
+        q = p.dice.uniform(.13, .17)
+        p.small(on - out * .03, way, out, q, q * .72, p.dice.choice(GREENS), out + way.normalized() * .45)
     return p
 
 
 def heather():
+    """Low violet cushions, thick with short blossoms, paler at the tips, over a rim of green leaves."""
     p = Plant(5)
-    shingles(p, [((0, 0, 0), .80, .40, 17, .34), ((.62, -.30, 0), .42, .28, 7, .30)], [("#7d9a5c", "#94ab63"), ("#86a062", "#a3b56c")], "#75905a")
-    for i in range(20):                                   # a fan of slim ears, thick in the middle
-        a, r = 2.39996 * i, math.sqrt((i + .4) / 20)
+    for k, (at, wide, high) in enumerate(CUSHIONS):        # violet itself: it must read from afar, and green mixed into violet turns brown
+        p.ball(at, wide, high, 7, 2, lambda up: mix(rgb("#8073a0"), rgb("#9584b2"), up))
+    for k, on, out in spots(p, CUSHIONS, (52, 28, 28, 23, 23), .16):
+        low, top = p.dice.choice((("#957eb3", "#c3aed3"), ("#a08aba", "#d0bfdd"), ("#8f78ae", "#baa4cf")))
+        turn = p.dice.uniform(0, math.tau)
+        way = out * .75 + UP * .75 + V((math.cos(turn), math.sin(turn), 0)) * .3
+        face = out + V((math.cos(turn), math.sin(turn), 0)) * .9
+        q = p.dice.uniform(.12, .17)
+        p.small(on - out * .035, way, face, q, q * .46, [rgb(low), rgb(top), mix(rgb(top), (1, 1, 1), .18), rgb(top)], out + way.normalized() * .4)
+    ring = 34
+    for i in range(ring):
+        a = math.tau * (i + p.dice.uniform(-.3, .3)) / ring
         flat = V((math.cos(a), math.sin(a), 0))
-        foot = flat * r * .72 + V((.16 * (1 if math.cos(a) > 0 else 0), -.06, .30 * (1 - .55 * r * r)))
-        way = UP + flat * (.12 + .62 * r) + V((p.dice.uniform(-.1, .1), p.dice.uniform(-.1, .1), 0))
-        low, top = p.dice.choice((("#8f78ae", "#b7a0cc"), ("#9780b3", "#c3aed3"), ("#8a74a8", "#ab93c4")))
-        p.ear(foot, way, p.dice.uniform(.46, .62), p.dice.uniform(.066, .082), rgb(low), rgb(top))
+        reach = max((flat.dot(V((at[0], at[1], 0))) + math.sqrt(max(0, wide ** 2 - (V((at[0], at[1], 0)) - flat * flat.dot(V((at[0], at[1], 0)))).length ** 2)) for at, wide, high in CUSHIONS))
+        q = p.dice.uniform(.15, .21)
+        p.small(flat * (reach - .05) - UP * .01, flat * .7 + UP * p.dice.uniform(.5, 1.0), flat + UP * .4, q, q * .55, p.dice.choice(GREENS), flat + UP * .5)
     return p
 
 
@@ -158,9 +168,11 @@ def flower(petals, high, reach, wide, open_, low, top, heart, lean, seed):
     return p
 
 
-def far(low, top):
+def far(balls, low, top, extra):
+    """The same balls, only simpler and a little larger, as the leaves are missing."""
     p = Plant(5)
-    p.mound((0, 0, 0), 1.0, .85, 6, 2, rgb(low), rgb(top))
+    for k, (at, wide, high) in enumerate(balls[:5]):
+        p.ball(at, wide * extra, high * extra, 5 if k == 0 else 4, 2 if k == 0 else 1, lambda up: mix(rgb(low), rgb(top), up))
     return p
 
 
@@ -169,8 +181,8 @@ if __name__ == "__main__":
         bpy.ops.wm.read_factory_settings(use_empty=True)
         make()
         bpy.ops.export_scene.gltf(filepath=os.path.join(os.environ["PROPS_OUT"], name + ".glb"), export_format="GLB", export_yup=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False)
-    save("heather", lambda: (heather().out("heather"), far("#8a9f66", "#a795b4").out("far_heather")))
-    save("bush", lambda: (bush().out("bush"), far("#86a764", "#a5bf67").out("far_bush")))
+    save("heather", lambda: (heather().out("heather"), far(CUSHIONS, "#8f84a6", "#ae9cc4", 1.12).out("far_heather")))
+    save("bush", lambda: (bush().out("bush"), far(BUSH, "#84a663", "#a0bc66", 1.10).out("far_bush")))
     save("flower_cream", lambda: flower(6, .34, .105, .085, .80, "#efe6cf", "#fbf6ea", "#f2cf5b", .05, 1).out("flower_cream"))
     save("flower_yellow", lambda: flower(5, .28, .090, .090, .58, "#e6b84a", "#f2cf5b", None, .04, 2).out("flower_yellow"))
     save("flower_coral", lambda: flower(5, .40, .115, .120, .66, "#d97c62", "#e58f72", "#f2cf5b", .07, 3).out("flower_coral"))
