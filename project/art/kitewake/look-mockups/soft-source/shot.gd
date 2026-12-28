@@ -1,13 +1,14 @@
 extends Node3D
 ## --look=0|1 --lines=0|1 --hour=9 --v=1234
 var rival: KiteModel = null
+var flat: ImageTexture = null
 func arg(n: String, d: String) -> String:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--%s=" % n): return a.get_slice("=", 1)
 	return d
 func _ready() -> void:
 	var to := arg("shots", ""); var soft := arg("look", "1") == "1"; var hour := float(arg("hour", "9"))
-	SoftLook.turn(soft, arg("lines", "1") == "1")
+	SoftLook.turn(soft)
 	RenderingServer.global_shader_parameter_set(&"kite_at", Vector4(0, -100000, 0, 0))
 	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_ULTRA)
 	var light := SkyLight.new(); add_child(light); light.dress(); light.set_sea(0.0); light.set_hour(hour)
@@ -25,8 +26,16 @@ func _ready() -> void:
 		await get_tree().process_frame
 		for node: Node in get_tree().get_nodes_in_group(&"look_new") + get_tree().get_nodes_in_group(&"look_old"):
 			if node is MeshInstance3D and (node as MeshInstance3D).material_override != null and ((node as MeshInstance3D).material_override as ShaderMaterial).shader.resource_path.contains("land"): node.visible = node.is_in_group(&"look_old")
+	if arg("v", "").length() > 0 and "789".contains(arg("v", "")[0]): _handed(Vector3(-143, 98, 156))
+	if arg("flat", "0") == "1":
+		var grey := Image.create(8, 8, true, Image.FORMAT_RGBA8); grey.fill(Color(0.5, 0.5, 0.5, 0.5)); flat = ImageTexture.create_from_image(grey)
+		RenderingServer.global_shader_parameter_set(&"soft_strokes", flat)
+	if arg("then", "") != "":
+		for i in 5: await get_tree().process_frame
+		SoftLook.turn(arg("then", "") == "1"); get_node("/root/LookSwitch").call("refresh")
+		soft = arg("then", "") == "1"
 	for v in arg("v", "1234"):
-		if v == "5": SoftLook.turn(true, false); light.set_hour(hour)
+		pass
 		var ground := Vector3(-143.0, 98.0, 156.0)
 		if v == "3" or v == "4":
 			if rival == null:
@@ -35,13 +44,19 @@ func _ready() -> void:
 			eye.look_at(Vector3(-95, 200, 20) if v == "3" else eye.position + Vector3(0.9, 0.10, -0.6))
 			rival.visible = arg("rival", "1") == "1"; rival.transform = Transform3D(Basis(Vector3.UP, eye.rotation.y - 0.3), eye.position - eye.basis.z * 150.0); rival.rotate_object_local(Vector3.BACK, 0.25)
 			for i in 160: rival.pose(34.0, 0.25, 1.1, false, 0.0, 1.0 / 60.0)
+		elif v == "7":
+			kite.visible = false; eye.fov = 45; eye.position = Vector3(-143, 398, 156) + Vector3(-5.5, 2.6, 9.5); eye.look_at(Vector3(-143, 398, 156) + Vector3(0.6, 2.9, 0))
+		elif v == "8":
+			kite.visible = false; eye.fov = 38; eye.position = Vector3(-143, 398, 156) + Vector3(-5.5, 11.5, 8.5); eye.look_at(Vector3(-143, 398, 156) + Vector3(0, 7.2, 0))
+		elif v == "9":
+			kite.visible = false; eye.fov = 40; eye.position = Vector3(-143, 398, 156) + Vector3(-0.8, 1.7, 10.5); eye.look_at(Vector3(-143, 398, 156) + Vector3(-0.5, 0.6, 5.0))
 		elif v == "1":
 			eye.fov = 58; eye.position = Vector3(20, 214, 235); eye.look_at(Vector3(-62, 180, 20))
 			kite.visible = true; kite.on_deck = false; kite.transform = Transform3D(Basis(Vector3.UP, eye.rotation.y - 0.15), eye.position); kite.position += eye.basis * Vector3(1.35, -1.0, -6.2); kite.rotate_object_local(Vector3.BACK, 0.22)
 		else:
 			kite.visible = true; kite.on_deck = true; kite.position = ground + Vector3(0, 1.5, 0); kite.rotation = Vector3(0, PI + 0.12, 0)
 			eye.fov = 42 if v == "2" else 24; eye.position = ground + Vector3(-1.0, 1.3, 3.9); eye.look_at(ground + (Vector3(-0.7, 1.5, 0) if v == "2" else Vector3(-0.05, 1.0, 0)))
-		if soft: light._land_sun.directional_shadow_max_distance = 70.0 if v in "256" else 420.0
+		if soft: light._land_sun.directional_shadow_max_distance = 70.0 if v in "256789" else 420.0
 		for i in 420: kite.pose(34.0 if v == "1" else 21.0, 0.2 if v == "1" else 0.0, 1.1, false, 0.0 if v == "1" else 1.0, 1.0 / 60.0)
 		light.follow(eye.position)
 		for i in 5: await get_tree().process_frame
@@ -70,3 +85,24 @@ func _tufts(mid_: Vector3) -> void: # a stand-in for environment's grass
 	for i in at.size(): many.set_instance_transform(i, at[i]); many.set_instance_custom_data(i, Color(60.0, rnd.randf(), 0, 0))
 	var node := MultiMeshInstance3D.new(); node.multimesh = many; node.layers = SkyLight.LAND_LAYER; node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; node.add_to_group("look_new")
 	var paint := ShaderMaterial.new(); paint.shader = load("res://look/soft/soft_plant.gdshader"); node.material_override = paint; add_child(node); print("SAY tufts %d" % at.size())
+
+func _handed(at: Vector3) -> void: # the newest models of the others, on a lawn of their own above the island
+	at.y += 300.0
+	var S := "/home/user/game-studio/project/"
+	for one: Array in [["environment/kitewake/harbour-house/new-look/house_tall.glb", Vector3(0, 0, 0), 0.0], ["props/kitewake/new-look/models/hive.glb", Vector3(-3.6, 0, 5.2), 0.3], ["props/kitewake/new-look/models/barrel.glb", Vector3(-5.0, 0, 5.0), 0.0],
+			["props/kitewake/new-look/models/heather.glb", Vector3(-2.4, 0, 5.6), 0.0], ["props/kitewake/new-look/models/bush.glb", Vector3(1.8, 0, 5.0), 0.0], ["props/kitewake/new-look/models/heather.glb", Vector3(-1.4, 0, 5.2), 1.0], ["props/kitewake/new-look/models/woodpile.glb", Vector3(4.2, 0, 5.0), 0.0]]:
+		var doc := GLTFDocument.new(); var state := GLTFState.new(); doc.append_from_file(S + one[0], state)
+		var node := doc.generate_scene(state) as Node3D; node.position = at + one[1]; node.rotation.y = one[2]; add_child(node)
+		for part: Node in node.find_children("*", "", true, false):
+			print("SAY ", one[0].get_file(), " ", part.name, " ", part.get_class())
+			if "far" in String(part.name).to_lower() and part is Node3D: part.visible = false
+			var part_mesh: Mesh = part.mesh if part is MeshInstance3D else null
+			if part_mesh == null: continue
+			part.layers = SkyLight.LAND_LAYER
+			for i in part_mesh.get_surface_count():
+				var called := part_mesh.surface_get_material(i).resource_name; var paint := ShaderMaterial.new()
+				paint.shader = load("res://look/soft/soft_plant.gdshader" if called == "plant" else "res://look/soft/soft_piece.gdshader")
+				if called != "plant": paint.set_shader_parameter("kind", -1 if called == "kinds" else 4)
+				part.set_surface_override_material(i, paint); print("SAY  material ", called)
+	var lawn := MeshInstance3D.new(); var plane := PlaneMesh.new(); plane.size = Vector2(60, 60); lawn.mesh = plane; lawn.position = at; lawn.layers = SkyLight.LAND_LAYER
+	var green := ShaderMaterial.new(); green.shader = load("res://look/soft/soft_piece.gdshader"); green.set_shader_parameter("kind", 11); green.set_shader_parameter("tint", Color(0.63, 0.73, 0.35)); lawn.material_override = green; add_child(lawn)

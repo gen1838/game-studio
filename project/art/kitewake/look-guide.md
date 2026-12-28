@@ -2,7 +2,7 @@
 
 By art, for environment and props. First on Doorstep, morning. Style only: light, colour and brush, nothing drawn, modelled or named by Nintendo, none of their files. Values may still move a little after the first sheet; files, inputs and shapes stay. The old look stays switchable (F2), so change nothing it needs: add.
 
-**In one sentence.** Airy, light, slightly muted; the world is rounded and painted, without lines; what matters to play (people, kites, birds, goats, things to use or hit) is toon.
+**In one sentence.** Airy, light, slightly muted; the world is rounded and painted, without lines; what matters to play (people, kites, birds, goats, things to use or hit) is toon. People have thin coloured lines (owner, D46).
 
 ## Palette, morning (colour of the thing itself, sRGB, before light)
 | Thing | Main | Second | Rare |

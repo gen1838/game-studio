@@ -18,9 +18,11 @@ uniform float disc = 1.0;
 uniform float cover = 0.0;   // grey weather: a low lid of cloud
 
 float puff(vec2 u) { float d = texture(bl, u).r; return sqrt(max(1.0 - d * d * 1.25, 0.0)); }
+// Without the sharp seams between two puffs: they would tear thin cloud into shards.
+float soft_puff(vec2 u) { float d = textureLod(bl, u, 4.0).r; return sqrt(max(1.0 - d * d * 1.25, 0.0)); }
 float heap(vec2 u) {
 	u += (vec2(texture(nz, u * 0.21).r, texture(nz, u * 0.21 + 0.5).r) - 0.5) * 0.35;
-	return texture(nz, u * 0.075).r * 0.72 + puff(u * 0.10) * 0.13 + puff(u * 0.27 + 0.3) * 0.08 + texture(nz, u * 0.55).r * 0.11;
+	return texture(nz, u * 0.075).r * 0.72 + soft_puff(u * 0.10) * 0.13 + soft_puff(u * 0.27 + 0.3) * 0.08 + texture(nz, u * 0.55).r * 0.11;
 }
 // Banks that stand on the horizon, wider than high: how deep inside one we look, below 0 outside.
 float bank(vec2 at) { // turns round the sky, height
@@ -52,11 +54,11 @@ void sky() {
 			float turn = atan(v.x, -v.z) / TAU;
 			vec2 here = vec2(turn, y);
 			float b = bank(here);
-			float side = sign(cross(vec3(v.x, 0.0, v.z), vec3(sun_dir.x, 0.0, sun_dir.z)).y); // where the sun is from here
+			float side = clamp(cross(vec3(v.x, 0.0, v.z), vec3(sun_dir.x, 0.0, sun_dir.z)).y * 3.0, -1.0, 1.0); // where the sun is from here
 			float sunny = clamp(0.42 + (b - bank(here + vec2(-side * 0.005, 0.026))) * 5.5 + y * 1.2, 0.0, 1.0);
 			vec3 heap_col = mix(shade, bright, smoothstep(0.05, 0.95, sunny));
 			heap_col = mix(heap_col, hz, mix(0.70, 0.08, smoothstep(0.0, 0.12, y)));
-			col = mix(col, heap_col, smoothstep(0.0, 0.05, b) * smoothstep(0.004, 0.045, y) * shown * (1.0 - cover));
+			col = mix(col, heap_col, smoothstep(0.0, 0.05, b) * smoothstep(0.004, 0.045, y) * smoothstep(0.0, 0.05, b + 0.04 - y * 0.3) * smoothstep(0.30, 0.20, y) * shown * (1.0 - cover));
 		}
 	}
 	vec2 u = v.xz / (y + 0.12);

@@ -44,8 +44,8 @@ void fragment() {
 		float side = dot(bank, normalize(sun_dir * vec3(1.0, 0.35, 1.0))) * 0.5 + 0.5;
 		float t = hh * 0.60 + l * 0.46 + (side - 0.5) * 1.5 + (fine - 0.72) * 0.18 * near + wisp * 0.12 - 0.06;
 		vec3 col = mix(cloud_low.rgb, cloud_mid.rgb, smoothstep(0.16, 0.56, t));
-		col = mix(col, cloud_lit.rgb, smoothstep(0.52, 1.00, t));
-		ALBEDO = mix(an_keep(col), min(col, vec3(1.0)), 0.25 * smoothstep(0.72, 1.0, min(col.r, min(col.g, col.b)))); // the brightest clouds almost white
+		col = mix(col, cloud_lit.rgb, smoothstep(0.56, 1.12, t));
+		ALBEDO = an_keep(col);
 		ALBEDO = mix(ALBEDO, h.rgb, h.a);
 	}
 }

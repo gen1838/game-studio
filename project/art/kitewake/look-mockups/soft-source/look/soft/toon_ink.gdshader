@@ -5,8 +5,6 @@ render_mode unshaded, cull_front, shadows_disabled;
 #include "res://look/anime.gdshaderinc"
 #include "res://look/kite_bend.gdshaderinc"
 
-const bool LINES = true; // soft_look.gd writes false here to show people without lines
-
 uniform float px = 2.5;
 uniform float cap = 0.08;
 uniform float cap_wing = 0.08; // more on a rival
@@ -20,7 +18,7 @@ void vertex() {
 	bool rival = cap_wing > 0.081;
 	bool wing = UV2.x > 0.5 && UV2.x < 1.5;
 	body = UV2.x < 0.5 ? 1.0 : 0.0;
-	if (!(wing && rival) && !(LINES && body > 0.5)) {
+	if (!(wing && rival) && body < 0.5) {
 		POSITION = vec4(0.0, 0.0, -9.0, 1.0); // not drawn
 	} else {
 		vec4 at = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);

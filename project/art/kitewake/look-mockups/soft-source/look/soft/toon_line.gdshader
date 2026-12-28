@@ -6,8 +6,6 @@ render_mode unshaded, cull_disabled, shadows_disabled, blend_mix, depth_draw_nev
 #include "res://look/anime.gdshaderinc"
 #include "res://look/kite_bend.gdshaderinc"
 
-const bool LINES = true; // soft_look.gd writes false here to show people without lines
-
 uniform float px = 2.5;
 uniform float cap = 0.03;
 uniform float until = 60.0;
@@ -31,7 +29,7 @@ void vertex() {
 	what.y *= mix(0.001, 1.0, smoothstep(40.0, 90.0, -at.z));
 	strong = an_line(at, way, UV, PROJECTION_MATRIX[1][1], px * COLOR.a * (wing ? 1.0 + 0.9 * what.y : 0.6), wing ? cap_wing * (1.0 + 3.6 * what.y) : cap * COLOR.a, wing ? until_wing : until);
 	POSITION = PROJECTION_MATRIX * vec4(at, 1.0);
-	if (!wing && !(LINES && what.x > 0.5)) {
+	if (!wing && what.x < 0.5) {
 		POSITION = vec4(0.0, 0.0, -9.0, 1.0); // not drawn
 	}
 }

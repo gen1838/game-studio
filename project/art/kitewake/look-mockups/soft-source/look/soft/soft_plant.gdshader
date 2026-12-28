@@ -1,4 +1,4 @@
-// Grass, flowers and leaves that stand in the wind. COLOR white or the plant's own; UV.y 0 at the foot, 1 at the tip;
+// Grass, flowers and leaves that stand in the wind. COLOR white or the plant's own, as a glTF file has it; UV.y 0 at the foot, 1 at the tip;
 // UV.x 0: takes the colour of the meadow under its root, 1: keeps its own. For a MultiMesh with custom data:
 // x metres from the camera at which it has shrunk to nothing (0: never), y a chance from 0 to 1. By art.
 shader_type spatial;
@@ -11,6 +11,7 @@ uniform bool summed = false;
 
 varying vec3 wp;
 varying vec3 root;   // where it stands; z: 1 with its own colour
+varying vec3 leaf;    // where on the plant, so that its pattern moves with it
 varying float high;
 varying float chance;
 varying vec3 out_;
@@ -23,6 +24,7 @@ void vertex() {
 	high = UV.y;
 	chance = INSTANCE_CUSTOM.y;
 	root = vec3(foot.xz, UV.x);
+	leaf = VERTEX + vec3(chance * 7.0);
 	float ends = INSTANCE_CUSTOM.x;
 	if (ends > 0.0) {
 		VERTEX *= clamp((ends - distance(foot, CAMERA_POSITION_WORLD)) / (0.25 * ends), 0.0, 1.0);
@@ -35,7 +37,12 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 own = root.z > 0.5 ? COLOR.rgb : so_meadow(root.xy) * mix(0.95, 1.05, high) * (0.96 + 0.08 * chance);
+	vec3 own = root.z > 0.5 ? an_color(COLOR.rgb) : so_meadow(root.xy) * mix(0.95, 1.05, high) * (0.96 + 0.08 * chance);
+	if (root.z > 0.5) { // small dabs, so that a bush is leaves also between its leaves; gone where they would flicker
+		float fine = smoothstep(50.0, 160.0, 1.0 / max(length(fwidth(leaf)), 0.0001));
+		float dab = smoothstep(0.30, 0.70, kw_tri(leaf, normalize(out_), 3.2));
+		own *= mix(1.0, mix(0.86, 1.10, dab), fine);
+	}
 	Soft m = so_made(own, S_MEADOW, wp, 1.0, normalize(out_), mix(0.80, 1.0, high), VIEW_MATRIX);
 	m.col *= 1.0 + 0.16 * so_gust(root.xy) * high * soft_wind.w;
 	SOFT_PUT(m)
