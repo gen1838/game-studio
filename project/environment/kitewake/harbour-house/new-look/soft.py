@@ -105,7 +105,7 @@ class Soft:
         for i,t in enumerate(f): # large flat faces keep their own light, the rounding carries the change
             for j in t: q=[k for k in near[key[j]] if part[k]==part[i]]; q=np.array(q); q=q[fn[q]@fn[i]>cs]; m=(fn[q]*L[q][:,None]).sum(0); N.append(m/max(np.linalg.norm(m),1e-9))
         used=sorted(set(q[1] for q in c),reverse=True); me=bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in v],[],f.tolist())
-        for m in (['kinds'] if one else [NAMES[k] for k in used]): x=bpy.data.materials.get(m) or bpy.data.materials.new(m); x.use_nodes=x.use_backface_culling=True; x.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1; me.materials.append(x)
+        for m in (['kinds'] if one else [NAMES[k] for k in used]): x=bpy.data.materials.get(m) or bpy.data.materials.new(m); x.use_nodes=x.use_backface_culling=True; x.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1; x.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(1,1,1,1); me.materials.append(x)
         if not one: me.polygons.foreach_set('material_index',[used.index(q[1]) for q in c])
         rgb=lambda h:V(*(int(h[i:i+2],16)/255 for i in (1,3,5))); col=np.ones((len(f)*3,4)); foot=rgb(FOOT[0]); 
         for i,t in enumerate(f):
