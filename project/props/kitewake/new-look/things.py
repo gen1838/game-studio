@@ -84,6 +84,7 @@ def soft(model, name, wide):
         m = bpy.data.materials.get(kind) or bpy.data.materials.new(kind)
         m.use_nodes = m.use_backface_culling = True
         m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (1, 1, 1, 1)
         mesh.materials.append(m)
     made = bpy.data.objects.new(name, mesh)
     if wide:                                                          # the big flat faces keep their own light, the rounding carries the change

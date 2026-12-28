@@ -84,6 +84,7 @@ class Plant:
         m.use_nodes, m.use_backface_culling = True, False
         b = m.node_tree.nodes["Principled BSDF"]
         b.inputs["Roughness"].default_value = 1.0
+        b.inputs["Base Color"].default_value = (1, 1, 1, 1)        # the colour is in the corners
         mesh.materials.append(m)
         made = bpy.data.objects.new(name, mesh)
         bpy.context.scene.collection.objects.link(made)
