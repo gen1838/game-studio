@@ -235,6 +235,8 @@ static func _tone(i: int) -> Color:
 ## Single things, or a stack in one spot like the drums of a winch. Not an island's own houses once they stand apart:
 ## each spot would want draws of its own.
 static func _few(called: String, places: Array) -> bool:
+	if fresh and about(called).has("new") and about(called).get("solid", false):
+		return false # a new house has ten times its far one's triangles: each is near or far by its own distance
 	var cells := {}
 	for place: Transform3D in places:
 		cells[(place.origin / CELL).round()] = true
