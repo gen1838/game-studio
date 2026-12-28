@@ -3,8 +3,8 @@
 import bpy, bmesh, math, numpy as np
 from mathutils import Vector
 V=lambda *a: np.array(a,float)
-WALL=('#f1ede4',8); FOOT=('#c9bfb4',8); STRAW=('#cdb06d',7); ENDS=('#a98d57',7); WOOD=('#a07d5a',4); WOOD2=('#7f644b',4)
-BLUE=('#7a9bb8',4); BLUE2=('#6b8fb0',4); STONE=('#c6b8a1',5); GREY=('#a3a5a4',5); ROPE=('#b39a70',0); GLASS=('#5f7486',9); HOLE=('#5d4a3b',5)
+WALL=('#f1ede4',8); FOOT=('#c9bfb4',8); STRAW=('#d6ba78',7); ENDS=('#b3965f',7); WOOD=('#a07d5a',4); WOOD2=('#7f644b',4)
+BLUE=('#7399b8',4); BLUE2=('#7399b8',4); FRAME=('#86a9c0',4); STONE=('#cbbda6',5); GREY=('#a3a5a4',5); ROPE=('#b39a70',0); GLASS=('#5f7486',9); HOLE=('#5d4a3b',5)
 NAMES={8:'wall',7:'roof_straw',4:'wood',5:'stone',9:'metal',0:'cloth'}
 class Soft:
     def __init__(s,seed,bend=None): s.v=[]; s.f=[]; s.c=[]; s.part=[]; s.n=0; s.r=np.random.default_rng(seed); s.bend=bend or (lambda p:p); s.shade=[]; s.marks=[]; s.over=[]
@@ -43,7 +43,41 @@ class Soft:
         P=np.array(P,float); T=np.gradient(P,axis=0); R=[]
         for p,t in zip(P,T): t=t/np.linalg.norm(t); a=np.cross(t,V(0,1,0)); a/=np.linalg.norm(a); b=np.cross(t,a); R.append([p+r*(math.cos(q)*a+math.sin(q)*b) for q in np.arange(k)*2*math.pi/k])
         s.grid(R,c,caps=False)
-    def mark(s,name,p): s.marks.append((name,V(*p)))
+    def mark(s,name,p,yaw=0.): s.marks.append((name,V(*p),yaw))
+    # ---- worn plaster: corner colours that fade out into the wall, laid 1 cm on it
+    def onwall(s,pl,tree):
+        O,U,N=pl
+        def f(u,z,out=.012):
+            p=s.bend(O+U*u+V(0,0,z)); hit=tree.ray_cast(Vector(p+N*.5),Vector(-N)); return V(*hit[0])+N*out if hit[0] is not None else p+N*out
+        return f
+    def worn(s,pl,tree,patches=(),cracks=()):
+        """patches: (u, z, half width, half height, strength 0..1); cracks: lists of (u, z, half width of the line)"""
+        at=s.onwall(pl,tree); N=pl[2]
+        def lay(P,T,S,c=WALL):
+            k=len(s.v); s.v+=P; s.shade+=S; 
+            for t in T:
+                a=np.cross(P[t[1]]-P[t[0]],P[t[2]]-P[t[0]]); t=t if a@N>0 else t[::-1]; s.f.append([i+k for i in t]); s.c.append(c); s.part.append(s.n)
+            s.n+=1
+        for u,z,a,b,q in patches:
+            n=8; r=[s.u(.75,1.2) for _ in range(n)]; P=[]; S=[]
+            for e,m in ((1.,0.),(.62,q)):
+                for i in range(n): t=2*math.pi*i/n; x,y=u+a*r[i]*e*math.cos(t),z+b*r[i]*e*math.sin(t); f=s.foot(y); P.append(at(x,y)); S.append(f+(1-f)*m)
+            lay(P,[(i,(i+1)%n,n+i) for i in range(n)]+[((i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[(n,n+i,n+i+1) for i in range(1,n-1)],S)
+        for C in cracks: 
+            P=[]; m=len(C)
+            for u,z,w in C: P+=[at(u-w,z,.014),at(u+w,z,.014)]
+            lay(P,[t for i in range(m-1) for t in ((2*i,2*i+1,2*i+2),(2*i+1,2*i+3,2*i+2))],[.75]*len(P))
+    def bare(s,pl,tree,u,z,L): # stones where plaster has fallen off. L: (from the left, up, width, height) each
+        at=s.onwall(pl,tree); s.worn(pl,tree,[(u,z,.62,.40,.95)])
+        for a,b,w,t in L:
+            bm=bmesh.new(); O=[(0,.05),(.06,0),(w-.05,.01),(w,.06),(w-.02,t-.05),(w-.07,t),(.04,t-.01)]; m=len(O); R=[[bm.verts.new(at(u+a+(x if k else w/2+(x-w/2)*.80),z+b+(y if k else t/2+(y-t/2)*.74),.012 if k else .04)) for x,y in O] for k in (1,0)]
+            bm.faces.new(R[1]); [bm.faces.new((R[0][i],R[0][(i+1)%m],R[1][(i+1)%m],R[1][i])) for i in range(m)]; bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]); bm.normal_update()
+            if sum((f.normal.dot(Vector(pl[2])) for f in bm.faces))<0: bmesh.ops.reverse_faces(bm,faces=bm.faces[:])
+            s.add(bm,STONE,False)
+    def foot(s,z): return max(0.,min(1.,1-z/.75))*.8
+    def tree(s,k0): # the skin made since face k0
+        from mathutils.bvhtree import BVHTree
+        return BVHTree.FromPolygons([tuple(p) for p in s.v],s.f[k0:])
     # ---- walls with real openings
     def walls(s,poly,y0,y1,holes,cuts,w=.08,rim=.035):
         """poly: outline in x and z, drawn out along y. holes: (pl,u0,u1,z0,z1,depth). cuts: heights where the wall may bend"""
@@ -62,7 +96,7 @@ class Soft:
         s.round(bm,rim,1,rimmed,80)
         for z in cuts: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],dist=1e-4,plane_co=(0,0,z),plane_no=(0,0,1))
         gone=[q for q in bm.faces if any((q.calc_center_median()-Vector(O)).dot(Vector(N))<-d+.004 and (q.calc_center_median()-Vector(O)).dot(Vector(N))>-d-.004 and u0<(V(*q.calc_center_median())-O)@U<u1 and z0<q.calc_center_median().z<z1 for (O,U,N),u0,u1,z0,z1,d in holes)]; bmesh.ops.delete(bm,geom=gone,context='FACES')
-        s.add(bm,WALL,True,lambda p:max(0.,min(1.,1-p[2]/.75))*.8)
+        s.add(bm,WALL,True,lambda p:s.foot(p[2]))
     # ---- one mesh
     def mesh(s,name,split=58,one=True):
         v=np.array(s.v); f=np.array(s.f); a=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]); L=np.linalg.norm(a,axis=1); ok=L>1e-8; f,a,L=f[ok],a[ok],L[ok]; c=[q for q,k in zip(s.c,ok) if k]; fn=a/L[:,None]; near={}; key=[tuple(np.round(p,4)) for p in v]
