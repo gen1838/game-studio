@@ -12,5 +12,9 @@ extends Resource
 @export var grass: Dictionary[Vector2i, PackedFloat32Array] = {}
 ## How many of them, the first ones, are still seen from SkyGrass.NEAR to SkyGrass.END.
 @export var grass_far: Dictionary[Vector2i, int] = {}
+## Flowers in the same squares: for each kind of SkyGrass.FLOWERS their places, as in `grass`.
+@export var flowers: Array[Dictionary] = []
+## What stands in place of the old clumps: "heather" and "bush" -> Array of Transform3D.
+@export var plants: Dictionary = {}
 ## And how high the ground lies in the middle of the field.
 @export var grass_high: Dictionary[Vector2i, float] = {}

@@ -52,7 +52,8 @@ func box(x: Transform3D, z: Vector3, k: Color, top := 1.0, wob := 0.0) -> void:
 
 ## A block from its corners: four below, then the four above them. Its edges are `round_` metres round; the light
 ## bends over them, as a corner takes the direction of the side it belongs to.
-func block(p: Array[Vector3], round_: float, k: Color) -> void:
+## `unseen`: numbers of SIDES that lie against rock or other stones. Nothing is made for them.
+func block(p: Array[Vector3], round_: float, k: Color, unseen: Array = []) -> void:
 	const SIDES := [[4, 5, 6, 7], [3, 2, 1, 0], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]
 	var bag := s as SoftBag
 	var middle := Vector3.ZERO
@@ -73,18 +74,23 @@ func block(p: Array[Vector3], round_: float, k: Color) -> void:
 		for i in 4:
 			var here := p[side[i]]
 			var on := here
-			for other: Vector3 in [p[side[(i + 1) % 4]], p[side[(i + 3) % 4]]]:
-				var along := other - here
+			for turn: int in [1, 3]: # away from the edge on the other hand, if anybody sees what lies beyond it
+				var beyond: int = side[(i + 4 - turn) % 4]
+				if unseen.any(func(j: int) -> bool: return SIDES[j] != side and side[i] in SIDES[j] and beyond in SIDES[j]):
+					continue
+				var along := p[side[(i + turn) % 4]] - here
 				on += along.normalized() * minf(round_, along.length() * 0.4)
 			ends[side[i]] = on
 		held.append(ends)
+		if held.size() - 1 in unseen:
+			continue
 		_face(bag, [ends[side[0]], ends[side[1]], ends[side[2]]], [way, way, way], way, k)
 		_face(bag, [ends[side[0]], ends[side[2]], ends[side[3]]], [way, way, way], way, k)
 	for i in 6: # the edges
-		if i == 1: # what lies on the ground needs none
+		if i == 1 or i in unseen: # what lies on the ground needs none
 			continue
 		for j in range(i + 1, 6):
-			if j == 1:
+			if j == 1 or j in unseen:
 				continue
 			var shared: Array = SIDES[i].filter(func(one: int) -> bool: return one in SIDES[j])
 			if shared.size() != 2:
@@ -98,11 +104,12 @@ func block(p: Array[Vector3], round_: float, k: Color) -> void:
 		var turned: Array = []
 		var out := Vector3.ZERO
 		for i in 6:
-			if held[i].has(corner):
+			if held[i].has(corner) and i not in unseen:
 				at.append(held[i][corner])
 				turned.append(ways[i])
 				out += ways[i]
-		_face(bag, at, turned, out, k)
+		if at.size() == 3:
+			_face(bag, at, turned, out, k)
 
 
 func _face(bag: SoftBag, at: Array, turned: Array, out: Vector3, k: Color) -> void:
