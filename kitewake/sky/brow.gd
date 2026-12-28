@@ -11,7 +11,7 @@ const JUMP := 20.0
 
 ## BakedIsland.brow
 var slices: Dictionary = {}
-## [node, its corners in the island's space, its cast_shadow, whether it is left out now]
+## [node, its corners in the island's space, what throws its shadow meanwhile or null, whether it is left out now]
 var things: Array[Array] = []
 var _eye := Vector3.INF
 var _thing := 0
@@ -40,7 +40,20 @@ static func corners_of(mesh: Mesh) -> PackedVector3Array:
 
 
 func add(node: GeometryInstance3D, all: PackedVector3Array) -> void:
-	things.append([node, all, node.cast_shadow, false])
+	var twin: MeshInstance3D = null
+	if node.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+		# There from the start, so that "shadow only" is no new way of drawing first met in flight.
+		twin = MeshInstance3D.new()
+		twin.mesh = (node as MeshInstance3D).mesh
+		twin.material_override = node.material_override
+		twin.layers = node.layers
+		twin.custom_aabb = node.custom_aabb
+		twin.visibility_range_begin = node.visibility_range_begin
+		twin.visibility_range_end = node.visibility_range_end
+		twin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		twin.visible = false
+		node.add_sibling(twin)
+	things.append([node, all, twin, false])
 
 
 func _process(_delta: float) -> void:
@@ -82,11 +95,9 @@ func _leave_out(thing: Array, out: bool) -> void:
 	if thing[3] == out:
 		return
 	thing[3] = out
-	var node: GeometryInstance3D = thing[0]
-	if thing[2] == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-		node.visible = not out
-	else:
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if out else thing[2]
+	(thing[0] as GeometryInstance3D).visible = not out
+	if thing[2] != null:
+		(thing[2] as MeshInstance3D).visible = out
 
 
 ## Whether a slice of the rock lies between an eye below it and a point above it. Both in the island's space.

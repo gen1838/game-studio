@@ -29,3 +29,5 @@ In `candidates/`, in this order:
 - The far version is made from the figure before these two changes, so it is the accepted one.
 
 The grips are 0.65 m apart. The watch chain is in.
+
+`candidates/closed-seat/`: the accepted candidate with the hole below the belt closed (44 triangles more, nothing else changed) and a far version of 3,991 triangles in which every lock and garment is reduced on its own. Its `barnaby.py` and `build.py` replace those in `candidates/` for a rebuild; `python3 holes.py` checks that there is no hole in the clothes in the flying poses, from behind, above and below. Not in the game.

@@ -17,6 +17,7 @@ cpSync(sky, join(copy, 'sky'), { recursive: true, filter: (path) => !/[\\/]make$
 cpSync(join(sky, '..', 'flights'), join(copy, 'flights'), { recursive: true, filter: (path) => !/\.(gd|tscn|uid)$/.test(path) });
 mkdirSync(join(copy, 'look'), { recursive: true }); // the anime look, which pieces.gd names
 for (const file of readdirSync(join(sky, '..', 'look'))) if (/^(anime|ink|land|keep).*\.(gd|gdshader|gdshaderinc)$/.test(file)) cpSync(join(sky, '..', 'look', file), join(copy, 'look', file));
+writeFileSync(join(copy, 'look', 'weather.gd'), 'class_name WeatherLook\nextends MultiMeshInstance3D\nstatic func snow() -> WeatherLook:\n\treturn null\nstatic func rain() -> WeatherLook:\n\treturn null\n'); // light.gd names it, no island needs it
 writeFileSync(join(copy, 'look', 'options.gd'), 'class_name Options\nstatic func on(_name: String) -> bool:\n\treturn false\n'); // the player's settings, which the look asks for
 writeFileSync(join(copy, 'project.godot'), 'config_version=5\n[application]\nconfig/name="Kitewake islands"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n');
 const run = (args) => {

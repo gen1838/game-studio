@@ -37,7 +37,7 @@ var _look := Environment.new()
 var _dome := ShaderMaterial.new()
 ## For the main picture and, coarser, for the mirror.
 var _seas: Array[MeshInstance3D] = []
-var _falling: AirSigns = null
+var _falling: WeatherLook = null
 var _dressed := false
 
 
@@ -246,7 +246,7 @@ func set_falling(what: String) -> void:
 		_falling.queue_free()
 		_falling = null
 	if what == "snow" or what == "rain":
-		_falling = AirSigns.snow() if what == "snow" else AirSigns.rain()
+		_falling = WeatherLook.snow() if what == "snow" else WeatherLook.rain()
 		keep_out_of_mirror(_falling)
 		add_child(_falling)
 
