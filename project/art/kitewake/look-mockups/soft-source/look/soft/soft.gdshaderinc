@@ -85,7 +85,8 @@ vec3 so_painted(vec3 col, int kind, vec3 p, float fine, vec3 n) {
 	float s2 = mix(0.5, so_strokes(p + 3.0, n, 1.0 * fine), smoothstep(8.0, 60.0, dots));
 	float k = (mid - 0.5) * 0.7 + (s1 - 0.5) * 0.45 + (s2 - 0.5) * 0.25;
 	if (kind == S_STONE) {
-		col = mix(col * vec3(1.05, 1.0, 0.93), col * vec3(0.86, 0.94, 1.02), smoothstep(0.36, 0.64, big + k * 0.3));
+		vec3 other = mix(col * vec3(1.05, 1.0, 0.93), col * vec3(0.86, 0.94, 1.02), smoothstep(0.36, 0.64, big + k * 0.3));
+		col = mix(other, col, 0.75 * smoothstep(0.50, 0.80, dot(col, AN_WEIGHT))); // pale stone shows it as blotches
 		col *= 1.0 + k * 0.40;
 		col = mix(col, vec3(0.58, 0.64, 0.42), smoothstep(0.35, 0.8, n.y) * smoothstep(0.48, 0.62, mid) * 0.5);
 	} else if (kind == S_PLASTER) {

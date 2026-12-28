@@ -107,7 +107,6 @@ func _see(node: Variant) -> void:
 		return
 	if node is SkyLight:
 		_light = node
-		_shade_corners(_light._look)
 		# Soft edges of shadow need more room above the ground, or it is striped by its own.
 		_light._land_sun.shadow_blur = 2.0 if on else 1.3
 		_light._land_sun.shadow_bias = 0.10 if on else 0.06
@@ -149,13 +148,6 @@ func _hide(node: Node3D) -> void:
 			one.set_meta(&"soft_layers", (one as GeometryInstance3D).layers)
 			(one as GeometryInstance3D).layers = 0
 			_hidden.append(one)
-
-
-## Dark corners, by the engine.
-func _shade_corners(look: Environment) -> void:
-	look.ssao_enabled = on
-	look.ssao_radius = 0.6
-	look.ssao_intensity = 2.0
 
 
 ## The player's own kite, always near, gets the sun of the land in the new look, so its wing shades the pilot.
