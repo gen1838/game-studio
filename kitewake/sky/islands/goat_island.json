@@ -1,0 +1,46 @@
+{
+  "makes": "Wool for wing cloth, and cheese. Its boiler was taken away",
+  "seed": 41,
+  "cell": 1.7,
+  "triangles": [70000, 13000],
+  "colours": {"rock_a": "#b95d3f", "rock_b": "#7d3c31", "crack": "#38202b", "grass_a": "#93a850", "grass_b": "#6d8440", "wall": "#ffffff", "roof": "#a89886", "roof_far": "#8a7660", "trim": "#7d6248", "rim": "#b5aa9b"},
+  "band": 0.052,
+  "bare_walls": 1.6, "turf": [14, 2.5],
+  "hill": {"levels": [0, 14, 28, 43, 58, 74, 90, 106], "pow": 0.95, "wobble": 0.08, "wild": 0.3, "wild_side": 3.1, "soft": 4, "blocks": [0.052, 1.3, 1.7, 0.8]},
+  "hills": {"0": {"drift": [-16, -42], "r1": 9}, "1": {"drift": [-18, 46], "r1": 10, "levels": [0, 14, 29, 44, 60, 76, 93, 110, 126]}},
+  "shelf": {"blocks": [0.052, 1.0, 1.2, 0.5]},
+  "root": {"rough": 0, "pow": 0.62, "drift": [-10, 8], "blocks": [0.052, 2.4, 2.8, 1.0]},
+  "streaks": [[34, 43, -52, 40, 1.8], [36, 58, 50, 54, 2.2], [-14, 28, -26, 26, 1.4], [20, 74, 72, 40, 1.8]],
+  "damp": 32,
+  "stones": ["#a5614b", "#96543f"],
+  "winch": "hand_winch",
+  "houses": {"house_small": ["goat_low", "goat_store"], "house_tall": ["goat_tall"]},
+  "machines": [
+    {"type": "main_house", "what": "goat_house", "at": [36, 12], "yaw": 0, "earth": ["#c98563", 7.5, 7, 4.2, 0.4]},
+    {"type": "boiler_square", "at": [38, -13], "yaw": 0.12, "size": 6},
+    {"type": "cistern", "at": [34, -31], "size": 3.6},
+    {"type": "earth", "at": [84, 0], "size": [11, 24], "colour": "#c98563"},
+    {"type": "street", "colour": "#c98563", "wide": 3.6, "steam": 0, "through": [[82, 0], [62, 1], [40, 2], [14, -1], [-14, 1], [-46, -2], [-65, 3]], "houses": []},
+    {"type": "street", "colour": "#c98563", "wide": 2.8, "steam": 0, "through": [[63, 0], [62, -18], [52, -40], [42, -58]], "houses": [[15, -1, "low"], [25, 1, "tall"], [29, -1, "low"], [42, -1, "tall"], [52, -1, "low"]]},
+    {"type": "street", "colour": "#c98563", "wide": 2.8, "steam": 0, "through": [[62, 1], [62, 20], [54, 42], [42, 60]], "houses": [[17, 1, "tall"], [29, 1, "low"], [33, -1, "low"], [43, 1, "low"], [55, 1, "tall"]]},
+    {"type": "street", "colour": "#c98563", "wide": 2.6, "through": [[43, 11], [48, 9], [51, 2]]},
+    {"type": "pen", "at": [-77, 3], "size": 11, "yaw": 0, "colour": "#a5624c"},
+    {"type": "rope_bridge", "x": -14, "y": 36}
+  ],
+  "props": [
+    {"type": "steps", "count": 96, "climb": 43, "start": 0.75, "legs": [0.75, 0.7, 0.8]},
+    {"type": "scatter", "what": "house", "count": 12, "x": [-70, 50], "z": [-120, 120], "y": [12, 96], "clear": 11, "slope": 3.4, "deep": 1.9, "face": [260, 0], "steam": 0},
+    {"type": "scatter", "what": "goat", "count": 11, "x": [-85, -69], "z": [-5, 11], "y": [-3, 4], "slope": 1.4, "size": [1.2, 1.6], "clear": 2},
+    {"type": "scatter", "what": "goat", "count": 40, "x": [-80, 50], "z": [-130, 130], "y": [12, 150], "slope": 2.4, "size": [1.2, 1.7], "clear": 2, "group": 4, "near": 5},
+    {"type": "scatter", "what": "goat", "count": 6, "x": [20, 80], "z": [-60, 60], "y": [-3, 4], "slope": 1.4, "size": [1.1, 1.5], "clear": 3},
+    {"type": "scatter", "what": "tuft", "count": 90, "x": [-95, 95], "z": [-95, 95], "y": [-3, 8], "slope": 1.6, "size": [0.6, 1.0], "colour": ["#8ea34d", "#6d8440"], "clear": 3},
+    {"type": "rim", "gap": 4.0},
+    {"type": "one", "what": "pennant", "at": [70, -46], "size": 13},
+    {"type": "one", "what": "pennant", "at": [70, 46], "size": 13}
+  ],
+  "last": [
+    {"type": "wayside", "every": 2, "away": [2.6, 7], "stone": "#a9705a", "flowers": ["#f3ead0", "#e9c95a", "#d98a9a"]},
+    {"type": "roots", "count": 34, "y": [-30, -9], "size": [4, 8]},
+    {"type": "lip", "size": [0.7, 1.5]}
+  ]
+}

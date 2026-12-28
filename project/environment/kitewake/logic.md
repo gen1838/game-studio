@@ -96,7 +96,7 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Harbour here because** the foot is the only flat place.
 - **Danger:** gales, cold, a crowded winter.
 - **Built with** ready column blocks, and wood: the one place with enough.
-- **You see:** wet streaks below the pines, roofs without snow except on the open shed, which nothing warms, stumps beside saplings.
+- **You see:** wet streaks below the pines, snow as in the approved picture: deep on ground and pines, a line on ledges and beams, only flecks on the roofs, because the house is warm; stumps beside saplings.
 
 ### Mind the Goat: wool, cheese
 

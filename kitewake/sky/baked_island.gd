@@ -13,6 +13,8 @@ extends Resource
 @export var cloth: ArrayMesh
 ## The bodies of what SkyPieces calls grown, where they are too many to be drawn as far as `things`. Otherwise null.
 @export var plants: ArrayMesh
+## Level slices through the rock for SkyBrow: {"from", "cell", "apart", "wide", "deep", "high", "full": 1 where all is rock}.
+@export var brow: Dictionary = {}
 ## Every built thing by its name in pieces.json: name -> Array of Transform3D.
 @export var pieces: Dictionary = {}
 ## And the measures they had then: name -> SkyPieces.measure().
