@@ -1,0 +1,48 @@
+# The new look, on one page (D45)
+
+By art, for environment and props. First on Doorstep, morning. Style only: light, colour and brush, nothing drawn, modelled or named by Nintendo, none of their files. Values may still move a little after the first sheet; files, inputs and shapes stay. The old look stays switchable (F2), so change nothing it needs: add.
+
+**In one sentence.** Airy, light, slightly muted; the world is rounded and painted, without lines; what matters to play (people, kites, birds, goats, things to use or hit) is toon.
+
+## Palette, morning (colour of the thing itself, sRGB, before light)
+| Thing | Main | Second | Rare |
+|---|---|---|---|
+| Meadow | `#a9c267` yellow-green | `#c6cf7c` sunny tops | `#86ab68` hollows, `#dccf8e` dry |
+| Rock | `#c9b79c` warm side | `#a3a5a4` cool side | `#8f9a68` moss on ledges |
+| Soil, path | `#c2a57c` | `#a58763` | |
+| Plaster | `#f1ede4` (less yellow than now) | `#dcd7d0` worn | `#c9bfb4` foot of the wall |
+| Thatch, straw | `#cdb06d` | `#a98d57` | |
+| Roof, blue | `#5f86ad` | `#7a9bb8` faded | |
+| Wood | `#a07d5a` | `#7f644b` | |
+| Flowers | `#fbf6ea`, `#f2cf5b` | `#e58f72` | |
+
+No black, no pure white, no saturated green. Deepest colour of a large surface: 45 % brightness.
+
+## Light and shadow
+Sun warm `1.92, 1.72, 1.42`; sky from above cool `.40, .53, .80`; back from the ground warm `.46, .39, .29` (all in the shader). **World:** light goes round the form softly; shadow is the thing's own colour in sky light, never grey or black. **Toon:** two clear tones, a thin rim on the lit side only, small highlights on hair, brass, leather. **Do not paint light, shadow or dark corners into colours**; corners are shaded on the screen.
+
+## Texture
+Everything is made in the shader; no image files. Three sizes: fields 15 to 30 m, patches 4 to 8 m, brush strokes 0.3 by 2 m. On houses and props 2.5 times smaller. Variation of brightness, up and down together: rock 28 %, meadow 24 %, thatch 40 % along the straw, wood 26 % along the grain, plaster 10 %. Strokes finer than 8 pixels per metre fade out. No grain, cracks, single stones or stems drawn into a colour.
+
+## Air by distance
+Clear to 200 m. Then haze: about 15 % at 500 m, 35 % at 1 km, 65 % at 2 km, never over 92 %. It is blue-green `#b9dbe2`, towards the sun `#ffe9c2`. Near: full contrast. Middle: calmer. Far: big shapes only, houses still with a light and a shadow side.
+
+## Shaders, all in `kitewake/look/soft/`
+| File | For | Inputs |
+|---|---|---|
+| `soft_land.gdshader` | ground and rock | as `land.gdshader` today: COLOR r baked shade, g worn edge, b limewash, a grass allowed; the same settings |
+| `soft_piece.gdshader` | houses, props, steps | as `anime.gdshader` today: COLOR, `tint`, `picture`, `glow`, movement; new `kind` |
+| `soft_plant.gdshader` | grass, flowers, bushes, leaves | COLOR; UV.y 0 at the foot, 1 at the tip (how far wind moves it); UV.x 0 grass takes the meadow's colour where it stands, 1 keeps its own |
+| `toon.gdshader` | people, kites, animals, things to use | as `kite.gdshader` today |
+| `soft.gdshaderinc`, `soft_post.gdshader`, `soft_look.gd` | shared parts, screen, switch | art only |
+
+**`kind`** (integer): 0 cloth, 4 wood, 5 stone, 6 leaf, 7 straw, 8 plaster, 9 metal, 10 thin cloth that lets sun through. Models: name the material `wall`, `roof_straw`, `roof_blue`, `wood`, `stone`, `metal`, `cloth`; the switch sets the number. Meshes built in code with one material: `kind` = -1 and the number in UV.x. Without either I guess from the colour, which fails for some.
+
+**Switch.** `soft_look.gd` exchanges shaders by itself. Nodes for the new look only: group `look_new`; for the old only: group `look_old`. Do not add ink to new things.
+
+## Shapes
+- **Environment.** Rock: large rounded masses, edges broken by 0.3 to 0.8 m, fewer and larger ledges, normals smoothed over the bend. Steps: rounded front edge of 4 to 6 cm, uneven heights, grass at their sides. Grass: tufts of 5 to 7 curved blades, 15 to 35 cm, in drifts with gaps, all normals up; only within 60 m, one MultiMesh per 30 m field, thinning out from 40 m. Meadow edges fall softly over the rim. Sea of cloud: large banks with tops at different heights, some free islands of cloud.
+- **Props.** Flowers: 5 to 6 rounded, slightly cupped petals, in groups of 5 to 20, one MultiMesh per kind; no flat stars. Houses: soft edges of 3 to 8 cm, walls slightly bent, thick rounded thatch with a clear shadow under the eave. Clear shape first: it must read at 300 m by outline and two tones.
+
+## Limits
+Whole view 200 draws and 800,000 triangles, shadows included. Doorstep's street was over it (203 and 846,245, east). Leaving out ink gives back about 30 draws and up to 280,000 triangles on the ground; of that at most: grass 6 draws and 60,000, flowers 4 and 20,000, rounder rock and steps 60,000 without new draws, rounder houses 60,000 without new draws. Grass and flowers throw no shadow.
