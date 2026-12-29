@@ -26,13 +26,18 @@ By `props`, 2026-12-29. Models: `kitewake/props/`.
 | Long Breath's yard; sledge; three rows | 8.9 x 1.4 x 7.9; 1.9 x 0.8 x 0.9 | 7,944; 768; 1,032–2,648 | None |
 | Prize pumpkin | 1 x 0.8 | 140 | None |
 | Bell tower's things | 14.9 x 1.5 x 7.3 | 2,654 | None |
+| Kiln, Shrug; its fire | 9 x 13 x 9 | 3,378; 172 | Light |
+| Market: 2 cargo stacks, 3 stalls, 2 carts | 2.7 x 1.6; 3 x 2.9; 1.2 x 2.6 | 432–700 | None |
+| Quilts: 5 wall, 3 rail, 3 gable | 2.4; 1.7; 1.5 wide | 192; 144; 96 | Cloth, by COLOR.a |
+| Packed boxes, two sizes; Nell's pegs | 2.5 x 1.4; 1.5 x 1.2; 0.9 wide | 612; 320; 1,188 | None |
+| Charcoal sack; its pole; pennant | 1.3 x 2; 14.6 high; 4.2 long | 526; not final | Pennant |
 | Crate with shoes; white goose's crate | 1.3, cloth 3.4 wide | 1,812; 1,900 | Cloth; goose, 3 poses |
 
 Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/ladle-yard.png), [Goat](kitewake/goat-yard.png), [Halfloaf](kitewake/halfloaf-things.png), [Long Breath](kitewake/longbreath-things.png), [goats](kitewake/goats-near.png).
 
 `kitewake/waiting/` goes in with its `pieces-entries`.
 
-**New look (D47):** `kitewake/new-look/`: `round.py` remakes the models above, `plants.py` grows plants. [Doorstep](kitewake/new-look/doorstep.png), [islands](kitewake/new-look/islands.png).
+**New look (D47):** `kitewake/new-look/`: `round.py` remakes the models above, `plants.py` grows plants. [Doorstep](kitewake/new-look/doorstep.png), [islands](kitewake/new-look/islands.png), [kiln](kitewake/new-look/kiln.png), [market](kitewake/new-look/market.png), [quilts](kitewake/new-look/quilts.png).
 
 ## How to move them
 
@@ -47,7 +52,9 @@ Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/l
 |---|---|---|
 | Handle bells: clapper waits | environment | 26 Dec |
 | Halfloaf: no loose grain on sacks; no tub by the mill | props | with the islands |
-| Shrug's kiln: needs drawing | props | after the choice |
+| Brick, rubble and plaster show only with art's shader hand-over | art | next |
+| Quilts: faint shadow stripes inside the lilac rail quilt; green weak on grass | props | 2 Jan |
+| Sack at 150 m: 9 pixels, needs its pennant | props, levels | 1 Jan |
 | Goose's wings hard to read beyond 40 m | props, levels | with flight 8 |
-| New look: tally, great bell, crates still old; not seen on the islands | props, environment | next |
+| New look: not seen on the islands | props, environment | next |
 | Speed on the owner's PC | qa | 1 Jan |
