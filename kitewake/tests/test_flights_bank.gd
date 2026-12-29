@@ -1,5 +1,5 @@
 extends RefCounted
-## Flight 18, Please Bank Left: rocks against long shots.
+## Flight 18, Please Bank Left: rocks against long shots. Without KITEWAKE_WHO one expert's fight, and he must win it.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
 
@@ -7,12 +7,13 @@ const Pilots := preload("res://tests/flights_pilots.gd")
 func test_trying(t: Check) -> void:
 	var people := OS.get_environment("KITEWAKE_WHO").split(",", false)
 	var only := int(OS.get_environment("KITEWAKE_ONLY"))
-	for who: String in people if not people.is_empty() else PackedStringArray(["rocks beginner", "open beginner", "slips beginner"]):
-		for number in 4:
+	for who: String in people if not people.is_empty() else PackedStringArray(["rocks expert"]):
+		for number in maxi(int(OS.get_environment("KITEWAKE_FIGHTS")), 1):
 			if only > 0 and number + 1 != only:
 				continue
-			_tell("%s %d" % [who, number + 1], await _fly(t, who, number + 1, 240.0))
-	t.ok(true, "")
+			var how := await _fly(t, who, number + 1, 240.0)
+			_tell("%s %d" % [who, number + 1], how)
+			t.ok(how["ended"] or not people.is_empty(), "%s: over within 240 s" % who)
 
 
 func _fly(t: Check, who: String, number: int, most: float, from := "", watch := Callable()) -> Dictionary:
@@ -25,10 +26,10 @@ func _fly(t: Check, who: String, number: int, most: float, from := "", watch := 
 				how["covered"] += 1
 			seen[0] = maxf(facts.sheltered_at, -INF)
 			how["longest"] = maxf(how["longest"], facts.hidden)
-			if OS.has_environment("KITEWAKE_TRACE") and facts.is_here("vesna") and Engine.get_physics_frames() % 90 == 0:
+			if OS.has_environment("KITEWAKE_TRACE") and facts.is_here("vesna") and Engine.get_physics_frames() % 45 == 0:
 				var her: Node3D = facts.kites["vesna"]
 				var she: Rival = facts.pilots["vesna"]
-				print("NOTE %4.0f s, me x %.0f z %.0f y %.0f %.0f m/s hull %.0f shots %.0f; she %.0f m, %.0f m/s, %s%s, place %.0f m from her, hull %.2f, hidden %.1f" % [facts.seconds, facts.player.position.x, facts.player.position.z, facts.player.position.y, facts.player.get(&"speed"), facts.player.get(&"hull"), facts.player.get(&"shots"), her.position.distance_to(facts.player.position), her.get(&"speed"), she.state, " OPEN" if she.open else "", she.place.distance_to(her.position), facts.bout.hull("vesna"), facts.hidden])
+				print("NOTE %4.0f s, me x %.0f z %.0f y %.0f %.0f m/s hull %.0f shots %.0f; she %.0f m, %.0f m/s, %s%s, place %.0f m from her, hull %.2f, hidden %.1f, off his nose %.0f, wind %.0f" % [facts.seconds, facts.player.position.x, facts.player.position.z, facts.player.position.y, facts.player.get(&"speed"), facts.player.get(&"hull"), facts.player.get(&"shots"), her.position.distance_to(facts.player.position), her.get(&"speed"), she.state, " OPEN" if she.open else "", she.place.distance_to(her.position), facts.bout.hull("vesna"), facts.hidden, rad_to_deg((-facts.player.basis.z).angle_to(her.position - facts.player.position)), her.position.y - facts.player.position.y])
 		if watch.is_valid():
 			watch.call()
 	var warned := func(_kite: Node3D, _target: Node3D) -> void: how["shots"] += 1
@@ -47,7 +48,7 @@ func _tell(who: String, how: Dictionary) -> void:
 ## npc's simulated people, "clumsy", "beginner" or "expert", who see late, aim with a wandering hand and miss whistles.
 ## "open": chases her and looks at no rock. "slips": the same, and slips at a whistle. "rocks": never slips; behind the
 ## nearest rock at a whistle, on to the next one after the shot, and shoots when he sees her open.
-## "both": rocks while there are any near, else a slip. "waits": stays behind the first rock. "up": holds up.
+## "both": the way of "rocks", and he slips at a whistle as well. "waits": stays behind the first rock. "up": holds up.
 class Closer:
 	extends RefCounted
 	const Duel := preload("res://tests/pilots_duel.gd")
@@ -85,7 +86,10 @@ class Closer:
 		if pilot._kite == null:
 			return asked
 		_person.rival = pilot
+		var model: FlightModel = kite.get(&"model")
 		asked = _person.think(kite, delta)
+		# Steering.ask below begins with empty hands: the slip must not be lost.
+		var slip := asked.slip
 		var danger: bool = pilot.state in [Rival.WARN, Rival.VOLLEY] or not pilot.get(&"_out").is_empty()
 		if danger and _whistled < 0.0:
 			_whistled = _time
@@ -95,16 +99,25 @@ class Closer:
 		var gap := her.position.distance_to(kite.position)
 		if _who in ["rocks", "both", "waits"]:
 			var rock := _rocks[0] if _who == "waits" else _next(kite)
-			if _who == "waits":
+			if _who != "waits" and not rock.is_finite():
+				rock = _another(kite.position, pilot.get(&"_looked_at"))
+			# He shoots from there as well, else waiting could not win in any case.
+			if _who == "waits" and not (pilot.open and facts.hidden == 0.0 and gap < 150.0):
 				var shade := _shade(rock, her.position, kite.position.y)
 				var wish := Steering.circle(kite, shade, 40.0) if shade.distance_to(kite.position) < 80.0 else Steering.toward(kite, shade)
 				asked = Steering.ask(kite, Vector3(wish.x, height, 0.0))
+			elif _who == "waits":
+				pass
 			elif _whistled > 0.0 and _time - _whistled >= _late and _nearest(kite.position).distance_to(kite.position) < 170.0:
 				var wish := Steering.toward(kite, _shade(_nearest(kite.position), her.position, kite.position.y))
 				asked = Steering.ask(kite, Vector3(wish.x, height, 0.0))
 			elif rock.is_finite() and not (pilot.open and facts.hidden == 0.0 and gap < 260.0):
 				var wish := Steering.toward(kite, _shade(rock, her.position, kite.position.y))
 				asked = Steering.ask(kite, Vector3(wish.x, height, 0.0))
+		asked.slip = slip
+		# Also on the way to a rock.
+		if not (pilot.open and gap < 150.0 and facts.hidden == 0.0):
+			_person._ease(model, asked)
 		# People see rock, and cloud below them.
 		_turning = maxf(_turning - delta, 0.0)
 		var ahead := Steering.heading(kite)
@@ -128,6 +141,16 @@ class Closer:
 			if kite.position.x > rock.x + 70.0:
 				return rock
 		return Vector3.INF
+
+	## Among the last rocks: the nearest behind which she has not just looked.
+	func _another(at: Vector3, looked: Vector3) -> Vector3:
+		var best := Vector3.INF
+		for rock: Vector3 in _rocks:
+			if looked.is_finite() and rock.distance_to(looked) < 130.0:
+				continue
+			if not best.is_finite() or rock.distance_to(at) < best.distance_to(at):
+				best = rock
+		return best
 
 	func _nearest(at: Vector3) -> Vector3:
 		var best := _rocks[0]
