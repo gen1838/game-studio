@@ -18,14 +18,15 @@ The player always knows what they can do, what just happened and how to go back.
 10. **Keep flashing and big motion out by default.** Turning a flash off after it has hurt someone is too late. Honor the reduced motion setting for anything not essential [5][13][16].
 11. **Prototype cheaply, and expect to throw most of it away.** Deathloop reworked how it teaches the game after each round of player tests, and each fix exposed the next problem [29]. Test paper or gray boxes before polish.
 12. **Fix, then retest, between players.** In the RITE method, when the problem and its fix are both clear, the team changes it before the next player [21]. Small rounds beat one big late test [20][24].
+13. **Every box must earn its place.** Try the information first with no container or on an existing object. A material is one object with a maker, a light and a job. Put detail in one place; keep the rest quiet [33][34].
 
 ## Workflow
 
 1. **List player goals.** Output: a table of goal, action, visible answer, audible answer, way back. Move on when no cell is empty.
 2. **Map states and events.** Output: for each state, the exact field or event it is read from. Move on when the interface owns no timers or rules.
 3. **Draw the screen graph.** Output: screens, first focus, neighbors, back action for keyboard, gamepad and touch. Move on when a walk of the graph reaches every control and returns to play from every screen.
-4. **Gray box at the smallest screen.** Output: layout at 360x640 and 640x360 with 100% and 200% text. Move on when nothing critical is hidden, covered or cut.
-5. **Style it.** Output: colors and sizes with computed ratios beside them. Move on when the quality checks pass.
+4. **Twelve thumbnails** of one screen in three values, differing in idea, not material; choose one. **Then gray box it at the smallest screen.** Output: layout at 360x640 and 640x360 with 100% and 200% text. Move on when nothing critical is hidden, covered or cut.
+5. **Style frame.** Output: one screen painted beside an approved picture, then colors and sizes with computed ratios. Move on when the owner approves it and the checks pass.
 6. **Bind it to the game.** Output: working interface. Move on when pause, restart, failure and tab switching all show the true state.
 7. **Remove a channel.** Output: one pass each for no sound, grayscale, no motion, keyboard only, gamepad only, touch only. Move on when the player can still tell readiness and get back in all six.
 8. **Hand to QA and to players.** Output: the evidence, plus a list of what only a player can confirm. Watch before you explain, and write what they did apart from what they said.
