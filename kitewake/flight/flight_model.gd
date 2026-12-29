@@ -67,6 +67,9 @@ var spread := 0.0
 var yaw_rate := 0.0
 ## m/s upwards from somebody's wake, part of the air of this tick. Kite says it; the hands-off nose uses it.
 var wake := 0.0
+## A line to another kite, said anew before every tick by SharedLine: m/s in any direction, and m/s2 along the path.
+var drawn := Vector3.ZERO
+var tugged := 0.0
 ## m/s that the air of the last tick rose, or sank below 0. For the display and for sound.
 var lift := 0.0
 
@@ -188,9 +191,9 @@ func step(input: KiteInput, air: Air, delta: float) -> void:
 
 	var used := _turn(delta)
 	var before := speed
-	speed = maxf(speed + _acceleration(used) * delta, 1.0)
+	speed = maxf(speed + (_acceleration(used) + tugged) * delta, 1.0)
 
-	velocity = heading() * (before + speed) * 0.5 + Vector3.UP * air.lift + air.wind + _push
+	velocity = heading() * (before + speed) * 0.5 + Vector3.UP * air.lift + air.wind + drawn + _push
 	_push *= exp(-delta / _push_time)
 	position += velocity * delta + _slip_step(delta)
 	bank = steer.x * _bank_limit

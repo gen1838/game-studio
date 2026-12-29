@@ -13,6 +13,7 @@ extends Node
 ##   Sound.layers(3)                how many layers of the crossing (or a fight) play, 1 to 4
 ##   Sound.harbour("ladle")         whose machine turns in the harbour; without it, the last island you were near
 ##   Sound.machine_stops("ladle")   Ilka lets the bellows go: heard once, then quiet. Any other machine just fades
+##   Sound.still(true)              on a deck: no wind at all, and the harbour's machine alone, until still(false)
 ##   Sound.play("tally")            one clack of the Tally, for one kite home
 ## A flight may name its music in its own file: "music": "crossing", or "" for silence.
 ## Every island with a machine in mix.json has its voice at its harbour by itself, up to the flight named there.
@@ -54,6 +55,9 @@ var _loops: Dictionary[String, AudioStreamPlayer] = {}
 ## Every other kite in the air: {"kite", "player"}.
 var _rushes: Array[Dictionary] = []
 var _in_cloud := false
+## Asked for by a flight, and how far it has come: 0 the usual wind, 1 none.
+var _still := false
+var _still_part := 0.0
 var _cloud_part := 0.0
 
 var _pieces: Dictionary[String, Dictionary] = {}
@@ -175,6 +179,13 @@ static func harbour(island: String) -> void:
 static func machine_stops(island: String) -> void:
 	if _it != null:
 		_it._stop_machine(island)
+
+
+## No wind while the kite stands on a deck, so that its harbour's machine is heard alone. In the air there is
+## always wind. It ends with still(false), another flight, a restart, the harbour or the title.
+static func still(on: bool) -> void:
+	if _it != null:
+		_it._still = on
 
 
 # ---- Setting up ---------------------------------------------------------------------------------
@@ -399,6 +410,7 @@ func _quiet() -> void:
 	_rang.clear()
 	_bolts.clear()
 	_in_cloud = false
+	_still = false
 	_fight_until = -1.0
 	_attackers.clear()
 	_end_whistle()
@@ -806,13 +818,14 @@ func _blend_air(delta: float) -> void:
 		var found: Variant = kite.get(&"speed")
 		speed = float(found) if found is float or found is int else 0.0
 	var aground := flying and _landed(kite)
+	_still_part = move_toward(_still_part, 1.0 if _still and aground else 0.0, delta / float(air["still_seconds"]))
 	for kind: String in ["calm", "level", "fast", "luff", "flutter"]:
 		var part := _on_line(air[kind]["speeds"], speed) if flying else 0.0
 		if kind in ["luff", "flutter"]:
 			part = 0.0 if aground else part
 		else:
 			_loops[kind].pitch_scale = 1.0 + (speed - 34.0) / 10.0 * float(air["pitch_per_10"])
-			part = sin(part * PI * 0.5)
+			part = sin(part * PI * 0.5) * (1.0 - _still_part)
 		_fade(_loops[kind], part, float(air[kind]["db"]), delta, 0.25)
 	# The air itself, not the climb: whoever climbs on his own speed hears only the wind grow thin.
 	var lift := Air.sample(kite.position).lift if flying and not aground else 0.0
@@ -944,7 +957,10 @@ func _blend_machines(delta: float, flying: bool) -> void:
 			_near_island = machine["id"]
 		var near := 1.0 - clampf(inverse_lerp(float(rules["near"]), float(rules["far"]), far), 0.0, 1.0)
 		var loud := near * near if flying and not _stopped.has(machine["id"]) else 0.0
-		player.volume_db = move_toward(player.volume_db, linear_to_db(maxf(loud, 0.0001)) + float(rules["db"]) + (float(rules["under_bell"]) if step_back else 0.0), delta * 160.0)
+		var usual := linear_to_db(maxf(loud, 0.0001)) + float(rules["db"])
+		if loud > 0.001:
+			usual = lerpf(usual, float(rules["alone_db"]), _still_part)
+		player.volume_db = move_toward(player.volume_db, usual + (float(rules["under_bell"]) if step_back else 0.0), delta * 160.0)
 		if loud > 0.001:
 			if not player.playing and player.stream != null:
 				player.play(_rng.randf_range(0.0, player.stream.get_length()))

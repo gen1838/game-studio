@@ -17,6 +17,13 @@ uniform vec3 size = vec3(60.0, 300.0, 60.0); // a column: radius, height. Round 
 uniform float lift = 8.0;  // metres a second. They climb as fast as the air does
 uniform float there = 1.0; // less than 1 while its air comes or goes
 uniform float calm = 0.0;  // 1: "Less motion"
+// Air that comes in puffs (PuffLook). Between two puffs only a few small seeds hang in it. Before one, the column fills from
+// below, and it is full when the air begins to lift.
+uniform bool puffs = false;
+uniform float blow = 0.0;   // 0 to 1, what the kite feels
+uniform float front = -1.0; // how high it has filled, 0 at the foot, 1 at the top; below 0 not at all
+uniform float climbed = 0.0; // metres the air has climbed since the start
+const float REST = 0.62;    // size of the seeds between two puffs
 
 varying vec3 wp;
 varying vec2 scale; // x: metres one pixel covers. y: pixels for one at 1080p
@@ -36,6 +43,20 @@ vec2 seed_scale(float far, float zoom, float high) {
 
 float seed_clock() {
 	return kw_time * mix(1.0, 0.5, calm);
+}
+
+// Metres the air has climbed.
+float seed_climb() {
+	return puffs ? climbed * mix(1.0, 0.5, calm) : seed_clock() * lift;
+}
+
+// How much of a puff is there at this share of the height: 0 rest, 1 all.
+float puff_at(float share) {
+	if (!puffs) {
+		return 1.0;
+	}
+	float full = front < 0.0 ? 0.0 : smoothstep(front + 0.03, front - 0.02, share) * mix(0.5, 0.85, smoothstep(front - 0.35, front - 0.02, share));
+	return max(blow, full);
 }
 
 // `off`: metres from the middle. All turn the same way.
@@ -68,7 +89,8 @@ const float VEIL_FULL = 230.0;
 const float VEIL = 0.20; // how thick it is at most
 const vec3 VEIL_DAY = vec3(1.0, 0.90, 0.56);   // light, or it would turn khaki before blue sky
 const vec3 VEIL_NIGHT = vec3(1.0, 0.77, 0.30);
-varying float distant; // 0 near, 1 far
+varying float distant; // 0 near, 1 far; on the veil of a puff more
+varying float thick;   // of that veil
 varying float stroke;
 varying float half_;  // of a seed, metres
 varying float lee;
@@ -88,17 +110,20 @@ void vertex() {
 	stroke = UV2.x;
 	vec3 to_foot = CAMERA_POSITION_WORLD - MODEL_MATRIX[3].xyz;
 	distant = around_view ? 0.0 : smoothstep(VEIL_FROM, VEIL_FULL, length(to_foot.xz));
+	float veil = puffs ? max(distant, smoothstep(size.x * 1.1, size.x * 1.8, length(to_foot.xz))) : distant;
 	if (stroke > 1.5) {
 		vec3 right = normalize(vec3(to_foot.z, 0.0, -to_foot.x) + vec3(1e-4, 0.0, 0.0));
 		along = UV.y;
 		side = UV.x;
 		wp = MODEL_MATRIX[3].xyz + right * UV.x * size.x * 1.05 + vec3(0.0, UV.y * size.y, 0.0);
+		thick = mix(0.65, 1.0, distant);
+		distant = veil;
 		POSITION = distant > 0.01 ? PROJECTION_MATRIX * (VIEW_MATRIX * vec4(wp, 1.0)) : vec4(2.0, 2.0, 2.0, 1.0);
 	} else if (stroke > 0.5) {
 		vec4 own = CUSTOM0;
 		vec3 foot = MODEL_MATRIX[3].xyz;
 		float long_ = LENGTH * mix(0.75, 1.2, own.z);
-		float up = fract(own.w + seed_clock() * lift / (size.y + long_)) * (size.y + long_);
+		float up = fract(own.w + seed_climb() / (size.y + long_)) * (size.y + long_);
 		along = UV.x;
 		side = UV.y;
 		gap = mix(0.22, 0.4, own.y);
@@ -110,7 +135,7 @@ void vertex() {
 		float far = max(length(to), 0.1);
 		scale = seed_scale(far, abs(PROJECTION_MATRIX[1][1]), VIEWPORT_SIZE.y);
 		wide = clamp(WIDE * mix(1.0, 1.55, distant) * scale.x * VIEWPORT_SIZE.y / 1080.0, LEAST, MOST * 1.5);
-		wide *= smoothstep(0.0, 18.0, high) * smoothstep(size.y, size.y - 24.0, high) * seed_there(own.y) * smoothstep(8.0, 34.0, far);
+		wide *= smoothstep(0.0, 18.0, high) * smoothstep(size.y, size.y - 24.0, high) * seed_there(own.y) * smoothstep(8.0, 34.0, far) * puff_at(high / size.y);
 		head = clamp(wide * 2.2 / long_, 0.004, 0.2);
 		vec3 across = normalize(cross(way, to) + vec3(1e-5));
 		wp = p + across * side * (wide * GLOW + scale.x);
@@ -130,9 +155,9 @@ void vertex() {
 			edge = smoothstep(0.5, 0.36, max(max(q.x, q.y), q.z));
 			p += CAMERA_POSITION_WORLD;
 		} else {
-			float up = fract(own.w + clock * lift * mix(0.85, 1.15, own.z) / size.y);
+			float up = fract(own.w + seed_climb() * mix(0.85, 1.15, own.z) / size.y);
 			p = seed_path(MODEL_MATRIX[3].xyz, own.x, size.x * sqrt(mix(0.04, 0.85, own.y)), up * size.y + gust);
-			edge = smoothstep(0.0, 0.06, up) * smoothstep(1.0, 0.9, up);
+			edge = smoothstep(0.0, 0.06, up) * smoothstep(1.0, 0.9, up) * mix(REST, 1.0, puff_at(up));
 		}
 		vec3 to = CAMERA_POSITION_WORLD - p;
 		float far = max(length(to), 0.1);
@@ -163,13 +188,13 @@ float part(vec2 p, vec2 a, vec2 b, float r) {
 void fragment() {
 	if (stroke > 1.5) {
 		// Warm air itself: thick in the middle, in broad threads that climb with it.
-		float climb = along * size.y - seed_clock() * lift;
+		float climb = along * size.y - seed_climb();
 		float threads = texture(nz, vec2(side * 0.55 + sin(climb * 0.016) * 0.05, climb * 0.0016)).r;
 		float body = sqrt(max(1.0 - side * side, 0.0)) * smoothstep(1.0, 0.55, abs(side));
 		float ends = smoothstep(0.0, 0.10, along) * smoothstep(1.0, 0.72, along);
 		float day = clamp(dot(cloud_lit.rgb, AN_WEIGHT) * 1.2, 0.0, 1.0);
 		ALBEDO = seed_paint(mix(VEIL_NIGHT, VEIL_DAY, smoothstep(0.5, 0.9, day)), wp, CAMERA_POSITION_WORLD);
-		ALPHA = VEIL * body * ends * distant * mix(0.35, 1.45, smoothstep(0.34, 0.66, threads)) * there * mix(0.6, 1.0, day);
+		ALPHA = VEIL * body * ends * distant * mix(0.35, 1.45, smoothstep(0.34, 0.66, threads)) * there * mix(0.6, 1.0, day) * (puffs ? (1.4 * puff_at(along) + 0.4) * thick : 1.0);
 	} else if (stroke > 0.5) {
 		if (wide < 0.02) {
 			discard;

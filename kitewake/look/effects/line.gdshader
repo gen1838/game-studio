@@ -1,4 +1,4 @@
-// The thrown line: a rope in ink and flat colour with a hook at its end. UV2.x: 0 the rope, 1 the hook.
+// The thrown line: a rope with a hook at its end, light above and shaded below, each with a thin line of its own deep colour. UV2.x: 0 the rope, 1 the hook.
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled, depth_draw_never;
 #include "res://sky/shaders/world.gdshaderinc"
@@ -8,7 +8,8 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled, depth_draw_
 uniform vec3 rope[17];     // places in the world, from the hand to the hook
 uniform vec4 cord : source_color = vec4(0.93, 0.85, 0.68, 1.0);
 uniform vec4 iron : source_color = vec4(0.45, 0.47, 0.52, 1.0);
-uniform vec4 edge : source_color = vec4(0.13, 0.11, 0.13, 1.0);
+const vec3 CORD_LINE = vec3(0.42, 0.24, 0.13);
+const vec3 IRON_LINE = vec3(0.17, 0.21, 0.32);
 
 uniform bool hooked = true; // false: tied to what hangs there, with no hook to be seen
 
@@ -54,21 +55,25 @@ float hook_at(vec2 p) {
 void fragment() {
 	float inside;
 	vec3 c;
-	float line = 1.6;
+	float line = 1.3;
+	vec3 edge;
 	if (part < 0.5) {
 		inside = half_ - abs(spot.y);
 		// The twist of the rope, seen near by only.
 		float twist = step(0.5, fract(spot.x * 5.0 + spot.y / half_ * 0.35));
-		c = mix(cord.rgb, cord.rgb * an_shade(cord.rgb), twist * step(5.0, half_));
-		line = min(1.6, half_ * 0.42);
+		float low = smoothstep(-0.2, 0.8, spot.y / half_);
+		c = mix(cord.rgb, cord.rgb * an_shade(cord.rgb), max(twist * 0.6 * step(5.0, half_), low * 0.8));
+		line = min(1.3, half_ * 0.36);
+		edge = CORD_LINE;
 	} else {
 		inside = -hook_at(spot) * half_;
-		c = iron.rgb;
+		c = mix(iron.rgb * 1.25, iron.rgb * 0.85, smoothstep(-0.4, 0.5, spot.x));
+		edge = IRON_LINE;
 	}
 	if (inside < -0.45) {
 		discard;
 	}
-	c = mix(edge.rgb, c, smoothstep(line - 0.5, line + 0.5, inside));
+	c = mix(edge, c, smoothstep(line - 0.5, line + 0.5, inside));
 	ALBEDO = an_screen(c * mix(vec3(1.0), an_day(), 0.8), AN_WHITE);
 	ALPHA = clamp(inside + 0.5, 0.0, 1.0);
 }

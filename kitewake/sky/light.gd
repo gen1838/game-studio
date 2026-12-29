@@ -268,6 +268,11 @@ func follow(camera: Vector3) -> void:
 		sea.position = Vector3(snappedf(camera.x, 24.0), sea_level, snappedf(camera.z, 24.0))
 
 
+## The sea's own mesh, for a cloud that hangs overhead.
+func sheet() -> ArrayMesh:
+	return _seas[0].mesh
+
+
 func _make_sea(around: int, rings: int, reach: float, seen_by: int) -> void:
 	var sea := MeshInstance3D.new()
 	var reaches: Array[float] = [6.0, 9.0, 13.0, 19.0, 28.0] # nobody sees the cloud right below him from nearer than this

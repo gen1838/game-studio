@@ -21,6 +21,8 @@ static var always_visible := false
 
 var map: LaneMap = null
 var light: SkyLight = null
+## The ceiling of cloud that comes down in flight 26, or null.
+var high: SkyHighCloud = null
 
 var _air: Array = []
 ## The light moves from one hour to another, starting at a second of the flight.
@@ -59,6 +61,12 @@ func setup(flight: Dictionary) -> void:
 		light.set_sea(_sea)
 		light.set_falling(weather.get("falling", ""))
 		_far_clouds(flight)
+	if flight.has("high_cloud"):
+		high = SkyHighCloud.new(flight["high_cloud"], _sea)
+		_grey = high.grey()
+		add_child(high)
+		if seen:
+			high.dress(light.sheet())
 	_hour_from = flight.get("time_of_day", 9.0)
 	light.set_hour(_hour_from, _grey)
 	for i in _air.size():
@@ -75,7 +83,7 @@ func setup(flight: Dictionary) -> void:
 	var islands := map.islands()
 	# Steam is cloud that has been through a rock. The higher the cloud, the cooler the springs (story, 2b). Where
 	# the cloud takes an island before that, its machines stop then.
-	var warm := _air.filter(func(air: Dictionary) -> bool: return air["kind"] == "warm")
+	var warm := _air.filter(func(air: Dictionary) -> bool: return air["kind"] in ["warm", "puff"])
 	for id: String in islands:
 		var steam := clampf(1.0 - _sea / float(islands[id].get("gone_at", 120.0)), 0.0, 1.0)
 		add_child(SkyIsland.make(id, islands[id], seen, steam, warm))
@@ -95,6 +103,8 @@ func sample_air(at: Vector3, out: Air) -> void:
 		if _on[id]:
 			out.cloud = maxf(out.cloud, LaneMap.amount(_caps[id], at))
 	out.cloud = maxf(out.cloud, smoothstep(_sea + 2.0, _sea - 6.0, at.y))
+	if high != null:
+		out.cloud = maxf(out.cloud, high.white(at.y))
 	# Nobody climbs out over the top of the world.
 	var ceiling := Rules.num("sky.ceiling")
 	if at.y > ceiling:
@@ -114,11 +124,22 @@ func show_hour(hour: float) -> void:
 		light.set_hour(hour, _grey)
 
 
+## The high cloud comes down to its next height (0, 1, 2), or closes after the last one. See SkyHighCloud.
+func lower_cloud(step: int) -> void:
+	if high == null:
+		push_error("WorldSky: this flight has no \"high_cloud\"")
+		return
+	high.lower(step)
+
+
 func hour_now() -> float:
 	return fposmod(_hour_from + _hour_way * clampf((Game.seconds() - _hour_start) / HOUR_TURN, 0.0, 1.0), 24.0)
 
 
 func _physics_process(_delta: float) -> void:
+	if high != null and high.turning():
+		_grey = high.grey()
+		light.set_hour(hour_now(), _grey)
 	if _hour_way != 0.0:
 		light.set_hour(hour_now(), _grey)
 		if Game.seconds() - _hour_start >= HOUR_TURN:
@@ -156,6 +177,8 @@ func _process(delta: float) -> void:
 		return
 	var eye := camera.get_global_transform_interpolated().origin
 	light.follow(eye)
+	if high != null:
+		high.follow(eye)
 	_throw_shadows(eye, delta)
 	var here := Air.new()
 	sample_air(eye, here)
@@ -230,6 +253,9 @@ func _show_signs(air: Dictionary, number: int) -> void:
 			SkyLight.keep_out_of_mirror(signs)
 			if _caps.has(id):
 				SkyCloud.put(signs, 3, Transform3D(Basis.from_scale(Vector3(0.8, 0.55, 1.0)), LaneMap.point(_caps[id]["at"])), false, id)
+		"puff": # warm air that comes in beats
+			signs.add_child(PuffLook.puffing(Vector3(at[0], _sea, at[1]), LaneMap.warm_radius(air), float(air["top"]) - _sea, map.puff(id), int(air.get("seeds", SEEDS))))
+			SkyLight.keep_out_of_mirror(signs)
 		"sink":
 			signs.add_child(LeavesLook.sinking(LaneMap.point(at), LaneMap.point(air["size"]), -LaneMap.lift(air)))
 			SkyLight.keep_out_of_mirror(signs)

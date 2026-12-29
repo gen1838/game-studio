@@ -13,9 +13,14 @@ const SHADER := preload("res://look/effects/lamp.gdshader")
 const RIM := 24
 const MIDDLE := 12
 const RAYS := RIM + MIDDLE + 1
-## So many rays are asked each time, the others keep their answer: all of them five times a second.
-const EACH := 3
-const EVERY := 0.018
+## The rays are asked in turns, sixty a second at most, the others keep their answer. A ray costs 0.15 ms or more: two a turn
+## while he looks, all of them in a third of a second; one a turn from FAR metres on, and while he does not look, so that the
+## answers are there when a look begins. This is only the picture: whether you are seen the patrol asks for itself.
+const EACH := 2
+const EVERY := 1.0 / 60.0
+const FAR := 350.0
+## Radians in one frame. No kite turns so fast.
+const JUMP := 0.3
 ## Metres from you at which the ring begins to close.
 const RING := 7.5
 ## How strong a mirror's beam is beside a lamp's.
@@ -26,6 +31,9 @@ static var _mesh: ArrayMesh = null
 var _paint := EffectShapes.paint(SHADER)
 var _far := PackedFloat32Array()
 var _next := 0
+## Rays that have an answer for the way he looks now.
+var _known := 0
+var _way := Vector3.FORWARD
 var _wait := 0.0
 var _on := 0.0
 var _strong := 1.0
@@ -51,42 +59,52 @@ func follow(kite: Node3D, patrol: Patrol, player: Node3D, delta: float) -> void:
 	_strong = 1.0 if patrol.lamp else MIRROR
 	var ring_only := not patrol.lamp and patrol.sees > 0.02 and is_instance_valid(player)
 	visible = _on > 0.0 or ring_only
-	if not visible:
-		_far.clear()
-		return
-	global_transform = Transform3D.IDENTITY
 	var at := kite.get_global_transform_interpolated().origin
-	_paint.set_shader_parameter(&"lamp_on", _on)
-	_paint.set_shader_parameter(&"lamp_strong", _strong)
-	if _on <= 0.0:
-		_far.clear()
-		_close_ring(_to_you(at, player), patrol.sees, player)
-		return
 	var to := patrol.lamp_way.normalized()
 	var right := to.cross(Vector3.UP if absf(to.y) < 0.95 else Vector3.RIGHT).normalized()
 	var up := right.cross(to)
-	var half := deg_to_rad(patrol.lamp_angle)
-	_half = half
-	_wait -= delta
-	var asked := EACH if _wait <= 0.0 else 0
-	if _far.is_empty():
-		_far.resize(RAYS)
-		asked = RAYS
-	if asked > 0:
-		_wait = EVERY
-	for i in asked:
-		_far[_next] = patrol.reach_along(_ray(_next, to, right, up, half))
-		_next = (_next + 1) % RAYS
+	_half = deg_to_rad(patrol.lamp_angle)
+	_ask(patrol, at, to, right, up, delta)
+	if not visible:
+		return
+	global_transform = Transform3D.IDENTITY
+	_paint.set_shader_parameter(&"lamp_on", _on)
+	_paint.set_shader_parameter(&"lamp_strong", _strong)
+	if _on <= 0.0:
+		_close_ring(_to_you(at, player), patrol.sees, player)
+		return
 	_paint.set_shader_parameter(&"lamp_at", at)
 	_paint.set_shader_parameter(&"lamp_to", to)
 	_paint.set_shader_parameter(&"lamp_right", right)
 	_paint.set_shader_parameter(&"lamp_up", up)
-	_paint.set_shader_parameter(&"lamp_half", half)
+	_paint.set_shader_parameter(&"lamp_half", _half)
 	_paint.set_shader_parameter(&"far_light", _far)
 	_paint.set_shader_parameter(&"noticed", patrol.sees)
 	_paint.set_shader_parameter(&"lamp_reach", patrol.lamp_reach)
 	_paint.set_shader_parameter(&"lamp_calm", 1.0 if Options.on("reduce_motion") else 0.0)
 	_close_ring(to if patrol.lamp else _to_you(at, player), patrol.sees, player)
+
+
+func _ask(patrol: Patrol, at: Vector3, to: Vector3, right: Vector3, up: Vector3, delta: float) -> void:
+	if _far.is_empty():
+		_far.resize(RAYS)
+	# The other way round all at once, from "ahead" to "back": the old answers are for another place.
+	if _way.angle_to(to) > JUMP:
+		_known = 0
+	_way = to
+	_wait = minf(_wait + delta, EVERY * 2.0)
+	var asked := 0
+	while _wait >= EVERY * 0.99:
+		_wait -= EVERY
+		var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+		var near := camera == null or camera.global_position.distance_to(at) < FAR
+		asked += EACH if _on > 0.0 and near else 1
+	if _on > 0.0 and _known < RAYS:
+		asked = RAYS # he looks from the very start, or his light comes on for the first time
+	for i in asked:
+		_far[_next] = patrol.reach_along(_ray(_next, to, right, up, _half))
+		_next = (_next + 1) % RAYS
+	_known = mini(_known + asked, RAYS)
 
 
 ## The axis of a mirror's ring, wherever he looks: seen from behind you it is always round.

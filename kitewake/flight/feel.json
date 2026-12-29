@@ -32,6 +32,29 @@
     "soft": { "value": 2, "unit": "m outside every edge until the lift is gone", "try": [1, 4], "reason": "Leaving it is felt and not a step. Inside the edges the lift is whole, so 45 m still holds with a reach of 50" },
     "path_seconds": { "value": 12, "unit": "s", "try": [8, 15], "reason": "Twelve followers 15 m apart are 180 m: 7 s at 26 m/s" }
   },
+  "shared": {
+    "keep_clear": { "value": 6.3, "unit": "m between two kites under one load, never less", "try": [5, 8], "reason": "The designer wants 6 at least: wings are 4.6 m wide. The line holds them apart like a pole" },
+    "clear_ease": { "value": 2.5, "unit": "m/s of coming nearer, for every m that is left", "try": [1.5, 4], "reason": "The pole is soft: felt from about 9 m on, firm at the end" },
+    "clear_yours": { "value": 0.25, "unit": "share of that push which you get, he takes the rest", "try": [0, 0.5], "reason": "Your kite goes where you steer it" },
+    "tug": { "value": 0.12, "unit": "m/s2 for every m that one is ahead", "try": [0.05, 0.25], "reason": "No kite can hurry, so the line draws on the one behind and holds the one in front" },
+    "tug_most": { "value": 1.5, "unit": "m/s2", "try": [0.8, 2.5], "reason": "As much as a slightly raised or lowered nose" },
+    "level": { "value": 0.2, "unit": "m/s up or down for every m of height between them", "try": [0.1, 0.4], "reason": "The higher one carries more of the load" },
+    "level_most": { "value": 1.5, "unit": "m/s", "try": [0.8, 2.5], "reason": "Less than a gust, or nobody would have to steer" },
+    "gust_edge": { "value": 0.4, "unit": "s in which a gust comes, and goes", "try": [0.2, 0.8], "reason": "Felt at once, but no step" },
+    "ease": { "value": 2, "unit": "times faster than it grew the strain goes back", "try": [1, 4], "reason": "Coming back is rewarded, a short touch does not wipe it out" },
+    "gust_warning": { "value": 2, "unit": "s from the sight of a gust to the gust", "try": [1.5, 3], "reason": "The designer's: line a2_f21_140 is said then" },
+    "swing": { "value": 1.6, "unit": "swings of the bell in 10 s", "try": [1, 2.5], "reason": "A heavy thing on 7 m of line. Only for the eye" }
+  },
+  "partner": {
+    "aside": { "value": 0.03, "unit": "rad of nose for every m he is off his side", "try": [0.02, 0.05], "reason": "Barnaby comes back to his place without swinging past it" },
+    "aside_most": { "value": 0.35, "unit": "rad", "try": [0.2, 0.6], "reason": "As above" },
+    "nose": { "value": 1.5, "unit": "degrees for every m of height", "try": [1, 3], "reason": "He does his whole part, as well as a kite can" },
+    "nose_up": { "value": 8, "unit": "degrees at most", "try": [5, 12], "reason": "As above" },
+    "nose_down": { "value": 14, "unit": "degrees at most", "try": [8, 20], "reason": "As above" }
+  },
+  "puff": {
+    "edge": { "value": 0.3, "unit": "s in which a puff of warm air comes, and goes", "try": [0.1, 0.6], "reason": "Felt at once, but no step. It gives the same height with any edge" }
+  },
   "rock": {
     "hull_head_on": { "value": 25, "unit": "hull", "try": [15, 40], "reason": "Four head-on hits end the first kite" },
     "hull_graze": { "value": 6, "unit": "hull", "try": [0, 12], "reason": "A scrape is a warning" },
@@ -92,7 +115,12 @@
     "slip_time": { "value": 0.14, "unit": "s", "try": [0, 0.3], "reason": "The view follows a sideways jump late, so the jump can be seen" },
     "slip_most": { "value": 2.7, "unit": "m sideways, a third of it up or down", "try": [1.4, 4], "reason": "A fifth of the jump shows on screen, the rest is the world moving" },
     "rock_radius": { "value": 0.6, "unit": "m kept free round the camera", "try": [0.4, 1], "reason": "Wider than the near edge of the picture" },
-    "rock_return": { "value": 0.6, "unit": "s to move out again", "try": [0.3, 1.5], "reason": "In at once, out slowly" }
+    "rock_return": { "value": 0.6, "unit": "s to move out again", "try": [0.3, 1.5], "reason": "In at once, out slowly" },
+    "pair_distance": { "value": 16, "unit": "m behind, two kites under one load", "try": [12, 17], "reason": "Tried in pictures: nearer, one never sees who flies beside" },
+    "pair_aside": { "value": 6.5, "unit": "m to his side", "try": [2, 7], "reason": "As above. You stay left or right of the middle, the load near it" },
+    "pair_height": { "value": 4, "unit": "m above the kite", "try": [3, 6], "reason": "As above" },
+    "pair_down": { "value": 17, "unit": "degrees down", "try": [6, 18], "reason": "The top of the bell, 7 m below, is seen" },
+    "pair_time": { "value": 2, "unit": "s to get there, and back", "try": [1, 3], "reason": "The designer's: it eases in when the load is taken" }
   },
   "camera_wide": {
     "distance_slow": { "value": 9.5, "unit": "m at stall speed", "try": [7, 12], "reason": "This group: the kite of old size, 6.8 m wide. Goes when the owner has played and chosen" },

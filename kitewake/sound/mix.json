@@ -98,14 +98,16 @@
     "sinking": { "db": -4, "lifts": [[0.5, 0], [3, 0.6], [6, 1]] },
     "rush": { "db": -3, "near": 8, "far": 70 },
     "harbour": { "db": -9 },
+    "still_seconds": 0.5,
     "cloud_db": -7,
     "cloud_cut": 850
   },
   "machines": {
-    "about": "Each island's own machine (project/story/kitewake.md, 2b), a quiet place sound. near and far in metres: full, and gone. under_bell: db taken while a bell or the whistle sounds. until: the last flight in which it runs. again: the flight from which it runs once more. stops: its end is heard. valve: enough steam for a safety valve",
+    "about": "Each island's own machine (project/story/kitewake.md, 2b), a quiet place sound. near and far in metres: full, and gone. alone_db: heard with no wind at all (Sound.still), at any distance within far. under_bell: db taken while a bell or the whistle sounds. until: the last flight in which it runs. again: the flight from which it runs once more. stops: its end is heard. valve: enough steam for a safety valve",
     "db": -8,
     "near": 25,
     "far": 240,
+    "alone_db": 0,
     "under_bell": -14,
     "harbour_db": -17,
     "gears_db": -18,
