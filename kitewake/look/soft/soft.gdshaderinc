@@ -13,7 +13,9 @@ const float SO_MORNING = 0.446; // weight of soft_sky on a clear morning
 
 const int S_CLOTH = 0; const int S_SKIN = 1; const int S_HAIR = 2; const int S_LEATHER = 3; const int S_WOOD = 4;
 const int S_STONE = 5; const int S_LEAF = 6; const int S_STRAW = 7; const int S_PLASTER = 8; const int S_METAL = 9;
-const int S_SAIL = 10; const int S_MEADOW = 11; const int S_CLAY = 12; const int S_GLOW = 13; // clay: coloured plaster and tiles, keeps its colour, no moss; glow: embers and lit windows, no shade
+const int S_SAIL = 10; const int S_MEADOW = 11; const int S_CLAY = 12; const int S_GLOW = 13;
+const int S_RUBBLE = 14; const int S_BLOCKS = 15; const int S_BRICK = 16;
+// Clay: coloured plaster and tiles, keeps its colour, no moss. Glow: embers and lit windows, no shade. The last three: laid walls.
 
 // What light() needs. Godot lets no function touch a varying, so it travels in a struct.
 varying vec3 so_col_; varying vec3 so_amb_; varying vec3 so_n_; varying vec3 so_thin_; varying vec3 so_gloss_;
@@ -76,6 +78,65 @@ int so_guess(vec3 c) {
 	if (c.r > 0.6 && sat > 0.35) return S_STRAW;
 	return sat < 0.16 ? S_STONE : S_WOOD;
 }
+// ---- Walls laid in stone. `along`: metres along the wall, from the model (UV.y). `high_`: height in the world.
+float so_dice(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+// kind S_RUBBLE: small flat stones, thick and thin. S_BLOCKS: larger squared ones. Another setting: another line here.
+vec3 so_courses(vec3 col, int kind, float along, float high_) {
+	bool rubble = kind == S_RUBBLE;
+	bool brick = kind == S_BRICK; // bricks, all one size
+	if (!rubble && !brick && kind != S_BLOCKS) return col;
+	vec2 at = vec2(along, high_);
+	vec2 s = brick ? vec2(0.42, 0.17) : rubble ? vec2(0.40, 0.17) : vec2(0.58, 0.34); // the usual stone, wide and high
+	float loose = brick ? 0.12 : rubble ? 1.0 : 0.35;                      // 0 squared to 1 rough
+	vec2 wide = max(fwidth(at), vec2(0.0001)); // metres in a pixel, along and up
+	float slant = smoothstep(0.35, 0.8, wide.x / s.x); // a wall seen from the side: the upright joints go first, the courses stay
+	float even = 1.0 / (rubble || brick ? 0.905 + 0.019 * slant - 0.145 * wide.y / s.y : 0.959 + 0.027 * slant - 0.18 * wide.y / s.y); // the wall keeps its colour on average
+	vec2 rough = vec2(texture(nz, at * 0.21).r, texture(nz, at * 0.21 + 0.4).r) - 0.5;
+	vec2 q = at + rough * loose * s.y * 0.7; // no course is quite level
+	float two = floor(q.y / (2.0 * s.y)); // courses go in pairs, one higher than the other
+	float split = brick ? 0.5 : mix(0.38, 0.62, so_dice(vec2(two, 7.0)));
+	float up = fract(q.y / (2.0 * s.y));
+	float top = step(split, up);
+	float high = 2.0 * s.y * mix(split, 1.0 - split, top);
+	float y = (up - top * split) * 2.0 * s.y;
+	float row = two * 2.0 + top;
+	float length_ = s.x * (brick ? 1.0 : mix(0.8, 1.25, so_dice(vec2(row, 3.0))));
+	float odd = brick ? 0.12 : 0.5;
+	float x = q.x / length_ + so_dice(vec2(row, 1.0)) * 9.0;
+	float n = floor(x);
+	float a = n + (so_dice(vec2(n, row)) - 0.5) * odd; // the joints stand at odd distances
+	float b = n + 1.0 + (so_dice(vec2(n + 1.0, row)) - 0.5) * odd;
+	if (x < a) { b = a; n -= 1.0; a = n + (so_dice(vec2(n, row)) - 0.5) * odd; }
+	else if (x > b) { a = b; n += 1.0; b = n + 1.0 + (so_dice(vec2(n + 1.0, row)) - 0.5) * odd; }
+	vec2 id = vec2(n, row);
+	if (so_dice(id + 17.0) < loose * 0.45) { // two thin ones instead of a thick one
+		high *= 0.5;
+		float upper = step(high, y);
+		y -= upper * high;
+		id += upper * 0.5;
+	}
+	vec2 half_ = vec2((b - a) * length_, high) * 0.5;
+	vec2 c = abs(vec2((x - a) * length_, y) - half_) - half_ + 0.045;
+	c.x -= slant;
+	float soft = c.x > c.y ? wide.x : wide.y;
+	float edge = length(max(c, 0.0)) + min(max(c.x, c.y), 0.0) - 0.045; // 0 at the rim of the stone, less inside
+	float joint = smoothstep(-0.022 - soft, -0.006 + soft * 0.5, edge);
+	float tone = mix(so_dice(id + 41.0), 0.5, slant);
+	float left_ = 0.0; // old plaster on the bricks, where the model's colour goes from brick to sand: ragged, bricks show through
+	vec3 sand = col;
+	if (brick) {
+		float much = smoothstep(0.54, 0.65, col.b / max(col.r, 0.001)) * smoothstep(0.50, 0.62, col.r);
+		col *= mix(vec3(1.0), vec3(0.78, 0.63, 0.61), much);
+		float torn = much + (texture(nz, at * 0.17 + 0.3).r - 0.5) * 1.1 + (texture(nz, at * 0.9).r - 0.5) * 0.5;
+		left_ = smoothstep(0.50, 0.50 + 0.03 + wide.y * 0.6, torn) * step(0.02, much);
+		sand = col * vec3(1.28, 1.59, 1.64) * (0.97 + 0.12 * (texture(nz, at * 0.4).r - 0.5));
+		col *= 1.0 - 0.16 * smoothstep(0.38, 0.50, torn) * step(0.02, much); // its edge throws a little shade
+	}
+	vec3 stone = col * mix(brick ? 0.85 : 0.91, brick ? 1.13 : 1.09, tone) * mix(vec3(0.98, 1.0, 1.02), vec3(1.02, 1.0, 0.97), mix(so_dice(id + 5.0), 0.5, slant));
+	if (brick) stone *= 1.0 - 0.24 * step(0.94, so_dice(id + 77.0)) * (1.0 - slant); // one fired too long
+	stone *= 1.0 + 0.05 * smoothstep(0.0, high * 0.5, y - high * 0.5); // the rounded upper side is a little paler
+	return mix(mix(col, mix(stone, col * 0.70, joint) * even, smoothstep(0.75, 0.28, wide.y / s.y)), sand, left_);
+}
 // `p` metres on the thing, `fine` how many times smaller than on land its pattern is.
 vec3 so_painted(vec3 col, int kind, vec3 p, float fine, vec3 n) {
 	if (kind == S_LEAF || kind == S_MEADOW || kind == S_CLOTH || kind == S_GLOW) return col;
@@ -90,6 +151,8 @@ vec3 so_painted(vec3 col, int kind, vec3 p, float fine, vec3 n) {
 		col = mix(other, col, 0.75 * smoothstep(0.50, 0.80, dot(col, AN_WEIGHT))); // pale stone shows it as blotches
 		col *= 1.0 + k * 0.40;
 		col = mix(col, vec3(0.58, 0.64, 0.42), smoothstep(0.35, 0.8, n.y) * smoothstep(0.48, 0.62, mid) * 0.5);
+	} else if (kind == S_RUBBLE || kind == S_BLOCKS || kind == S_BRICK) { // the colour is laid in so_courses, here only the brush goes over it
+		col *= 1.0 + k * 0.22;
 	} else if (kind == S_PLASTER) {
 		float l = dot(col, AN_WEIGHT); // less yellow than the models' lime
 		col = mix(col, l * vec3(1.01, 1.0, 0.975), 0.55) * (0.99 + (mid - 0.5) * 0.06);
@@ -116,7 +179,7 @@ Soft so_made(vec3 col, int kind, vec3 p, float fine, vec3 n, float open, mat4 vi
 #ifdef SOFT_TOON
 	hour_ = pow(max(hour_, 0.0001), 0.8);
 	m.col = an_square(clamp(col, 0.0, 1.0));
-	if (kind == S_HAIR) m.gloss.xy = vec2(0.30, 1.0);
+	if (kind == S_HAIR) m.gloss.y = -1.0; // its lights are painted on the strands; below 0 so_lit gives dark hair a weak, cool rim
 	if (kind == S_METAL) m.gloss.xy = vec2(0.24, 2.0);
 	if (kind == S_LEATHER) m.gloss.xy = vec2(0.36, 0.5);
 	if (kind == S_SAIL) m.thin = vec3(0.60, 0.46, 0.28);
@@ -127,6 +190,10 @@ Soft so_made(vec3 col, int kind, vec3 p, float fine, vec3 n, float open, mat4 vi
 	m.col = an_square(clamp(col, 0.0, 1.0));
 	if (kind == S_LEAF || kind == S_MEADOW) m.thin = vec3(0.20, 0.26, 0.06);
 	if (kind == S_SAIL) m.thin = vec3(0.6, 0.48, 0.32);
+	if (kind == S_METAL) { // rounded metal: darker where it turns away and down; the highlight is in so_lit
+		m.gloss = vec3(0.0, 1.0, kw_tri(p, n, 0.12 * fine));
+		m.col *= mix(0.75, 1.0, smoothstep(0.05, 0.75, m.n.z)) * mix(0.72, 1.06, smoothstep(-0.55, 0.45, n.y));
+	}
 	m.amb = m.col * mix(soft_ground, soft_sky, smoothstep(0.1, 0.95, n.y * 0.5 + 0.5)) * mix(0.55, 1.0, open);
 #endif
 	return m;
@@ -156,11 +223,14 @@ vec3 so_lit(Soft m, vec3 l, vec3 v, float att) {
 	float s = so_shine(m.n, l, v, m.gloss.x) * m.gloss.y;
 	more += mix(vec3(1.0, 0.95, 0.85), m.col * 2.2, 0.55) * smoothstep(0.18, 0.24, s) * step(0.42, m.gloss.z) * lit * min(m.gloss.y, 1.0) * 0.22 * soft_sun;
 	float edge = 1.0 - clamp(dot(m.n, v), 0.0, 1.0); // a thin rim, on the lit side only
-	return more + (m.col * 0.6 + 0.25) * soft_sun * 0.42 * smoothstep(0.70, 0.76, edge) * smoothstep(0.05, 0.25, side) * lit;
+	vec3 thin_ = m.col * 0.6 + (m.gloss.y < 0.0 ? mix(vec3(0.018, 0.026, 0.045), vec3(0.25), smoothstep(0.03, 0.14, dot(m.col, AN_WEIGHT))) : vec3(0.25));
+	return more + thin_ * soft_sun * 0.42 * smoothstep(0.70, 0.76, edge) * smoothstep(0.05, 0.25, side) * lit;
 #else
 	float w = clamp((side + 0.16) / 1.16, 0.0, 1.0);
 	w = mix(w, smoothstep(0.0, 0.7, w), 0.5);
-	return m.col * soft_sun * (w * smoothstep(0.05, 0.85, att) + m.thin * clamp(-side + 0.2, 0.0, 1.0) * mix(0.3, 1.0, att));
+	float shine = m.gloss.y * smoothstep(0.80, 1.0, dot(m.n, normalize(l + v)) + (m.gloss.z - 0.5) * 0.02); // one broad soft light, no mirror
+	return shine * shine * smoothstep(0.05, 0.85, att) * soft_sun * (m.col * 0.9 + 0.10 * vec3(1.0, 0.94, 0.82))
+		+ m.col * soft_sun * (w * smoothstep(0.05, 0.85, att) + m.thin * clamp(-side + 0.2, 0.0, 1.0) * mix(0.3, 1.0, att));
 #endif
 }
 // For SPECULAR_LIGHT. A sun WITH shadows is added on the screen after gamma, one without is summed as light.

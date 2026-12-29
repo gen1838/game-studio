@@ -1,4 +1,4 @@
-// Washing, flags and hanging leaves in the painted look. By art.
+// Washing, flags, quilts and hanging leaves in the painted look. By art.
 shader_type spatial;
 render_mode cull_disabled, ambient_light_disabled, fog_disabled;
 #include "res://sky/shaders/world.gdshaderinc"
@@ -15,7 +15,10 @@ varying vec3 whole;
 varying float clear;
 
 void vertex() {
-	VERTEX += NORMAL * sin(kw_time * 5.0 + VERTEX.x * 0.9 + VERTEX.y * 0.7) * 0.06 * flutter;
+	// COLOR.a: 0 tied to its rail, 1 free. UV.y: 0 washing and flags, 1 a heavy quilt, which swings wide and slowly.
+	float light_ = sin(kw_time * 5.0 + VERTEX.x * 0.9 + VERTEX.y * 0.7) * 0.06;
+	float heavy = sin(kw_time * 1.6 + VERTEX.x * 0.35 + VERTEX.z * 0.35) * 0.10;
+	VERTEX += NORMAL * mix(light_, heavy, UV.y) * COLOR.a * flutter;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }

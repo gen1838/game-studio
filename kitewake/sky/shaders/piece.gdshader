@@ -28,6 +28,9 @@ void fragment() {
 	vec3 own = texture(picture, UV).rgb * tint.rgb * an_color(COLOR.rgb);
 	int what = kind == -2 ? so_guess(own) : kind == -1 ? int(UV.x + 0.5) : kind;
 	float glows = what == S_GLOW ? 1.0 : glow;
+	if (COLOR.a > 0.91 && COLOR.a < 0.98 && what == S_CLAY && own.r > own.g * 1.35) // tiles of an older roof: 0.96 older, 0.92 oldest
+		own *= COLOR.a > 0.94 ? vec3(0.84, 0.86, 0.88) : vec3(0.62, 0.64, 0.68);
+	own = so_courses(own, what, UV.y, wp.y); // stones and bricks; UV.y metres along the wall
 	Soft m = so_made(own, what, wp, 2.5, so_faced(wn, CAMERA_POSITION_WORLD - wp), 1.0, VIEW_MATRIX);
 	SOFT_PUT(m)
 	given = an_screen(mix(so_tone(m.amb), own, glows), SO_WHITE);

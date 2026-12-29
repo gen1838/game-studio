@@ -16,6 +16,7 @@ uniform vec4 lime : source_color = vec4(0.97, 0.95, 0.88, 1.0);
 uniform float band = 0.05;    // the smaller, the higher the blocks
 uniform float columns = 0.0;  // 1: tall narrow pillars
 uniform float limewash = 1.0; // 0: none, whatever the mesh says
+uniform vec4 moss : source_color = vec4(0.45, 0.50, 0.42, 0.0); // alpha: how much of it grows on damp rock, 0 none
 uniform float snow = 0.0;     // 1: snow lies on all that looks up, with bare earth between (Long Breath)
 uniform vec4 snow_wind = vec4(0.0, 0.0, 1.0, 0.0); // the island's middle (x, z) in its own space, its radius, and how much the wind from -X has blown off: 0 to 1
 uniform bool summed = false;  // true under a sun without shadows, as in the mirror
@@ -71,7 +72,10 @@ void fragment() {
 		col = mix(col, vec3(0.88, 0.84, 0.77), 0.24); // airier than the old stone
 		float under = smoothstep(0.0, size.y * 0.5, edge.z);
 		// Damp stone where no sun dries it.
-		col *= mix(vec3(1.0), vec3(0.80, 0.85, 0.87), step(COLOR.b, 0.11 - own.y * 0.08));
+		float damp = step(COLOR.b, 0.11 - own.y * 0.08);
+		if (moss.a > 0.0) damp = 1.0 - smoothstep(0.02, 0.20, COLOR.b + own.y * 0.08); // moss has no hard edge
+		col *= mix(vec3(1.0), vec3(0.80, 0.85, 0.87), damp);
+		col = mix(col, moss.rgb * (0.78 + 0.44 * own.z), moss.a * mix(0.2, 1.0, damp));
 		col = mix(col, lime.rgb, smoothstep(0.35, 0.6, COLOR.b * limewash + (own.y - 0.5) * 0.2));
 		int kind = COLOR.b * limewash > 0.5 ? S_PLASTER : S_STONE;
 		float open = clamp(COLOR.r * 1.5, 0.0, 1.0) * mix(0.82, 1.0, under) * (1.0 - joint);
@@ -119,6 +123,9 @@ void fragment() {
 			}
 		}
 		m = so_made(col, kind, lp, 1.0, face, open, VIEW_MATRIX);
+		if (kind == S_STONE || kind == S_PLASTER) { // under a ledge the sea of cloud and the sky shine back: cool shade, never near black
+			m.amb = mix(m.amb, m.col * (soft_sky * 0.75 + soft_ground * 0.4) * mix(0.6, 1.0, open), 0.6 * smoothstep(0.25, -0.5, n.y));
+		}
 		if (kind == S_MEADOW) { // the wind turns the pale side of the blades up, wave after wave
 			m.col *= mix(vec3(1.0), vec3(1.20, 1.16, 1.10), so_gust(wp.xz) * soft_wind.w * smoothstep(0.6, 0.9, n.y));
 		}
