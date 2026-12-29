@@ -22,10 +22,12 @@ var out := BakedIsland.new()
 
 var _style: Dictionary
 var _place: Dictionary
-var _kit := SkyKit.new()
+var _kit: SkyKit = SkyKit.new()
 var _alive := true
 ## How many of each kind stand already.
 var _turns: Dictionary[String, int] = {}
+## Makes the things of the new look, see make_soft().
+var soft := false
 var _walks: PackedVector3Array = []
 var _floor: Dictionary[Vector2i, PackedVector3Array] = {} # the rock's faces that look up, by squares of FLOOR metres
 const FLOOR := 6.0
@@ -111,7 +113,7 @@ func make(id: String, place: Dictionary, quick := false, before: BakedIsland = n
 	else:
 		_shape_rock(quick)
 	_place_things()
-	if not quick:
+	if not quick and not soft:
 		out.brow = _slices(out.near_rock.get_aabb())
 	return out
 
@@ -175,17 +177,21 @@ func _shape_rock(quick: bool) -> void:
 
 func _place_things() -> void:
 	_props(int(_style.get("seed", 1)))
-	for streak: Array in _style.get("streaks", []):
+	for streak: Array in [] if soft else _style.get("streaks", []): # drawn water marks; the new look paints damp in its shader
 		_streak(RockShape.v3(streak), streak[3], streak[4])
 	if _style.has("turf"):
 		_turf_edge()
 	if _style.has("masonry"):
 		_masonry(_style["masonry"])
 	for last: Dictionary in _style.get("last", []): # what grows beside walls and paths
+		if soft and last["type"] in ["lip", "tufts"]: # drawn blades; the new look has real grass
+			continue
 		_kit.r.seed = 5
 		_prop(last)
 	var plants := SkyKit.Bag.new()
 	for called: String in out.pieces:
+		if soft and called in ["heather", "bush"]: # they are models there
+			continue
 		if SkyPieces.grown(called):
 			_grow(called, out.pieces[called], plants if called in ["heather", "bush", "tree"] else _kit.s) # a deck and the pale rim are seen from as far as the island
 		out.measures[called] = SkyPieces.measure(called)
@@ -806,8 +812,11 @@ func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, 
 		var low := top - (rise.y - rise.x) / count # the tread slopes, so that the riser is a step people can take
 		var front := low + STEP
 		var stone: Color = _kit.vary(stones[0].lightened(0.25), 0.04)
-		quad.call(on.call(from, inner, low), on.call(from, OUTER, low), on.call(from, OUTER, front), on.call(from, inner, front), stone.darkened(0.5))
-		quad.call(on.call(from, inner, front), on.call(from, OUTER, front), on.call(to, OUTER, top), on.call(to, inner, top), stone)
+		if soft:
+			_soft_step(on, from, to, low - 0.25, front, top, inner, OUTER, i, stone)
+		else:
+			quad.call(on.call(from, inner, low), on.call(from, OUTER, low), on.call(from, OUTER, front), on.call(from, inner, front), stone.darkened(0.5))
+			quad.call(on.call(from, inner, front), on.call(from, OUTER, front), on.call(to, OUTER, top), on.call(to, inner, top), stone)
 		if i % 4 == 0 or i == count - 1:
 			_kit.steps_at.append(on.call((from + to) * 0.5, -0.4, top))
 	var length: float = (on.call(0.0, OUTER, 0.0) as Vector3).distance_to(on.call(1.0, OUTER, 0.0))
@@ -820,12 +829,150 @@ func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, 
 		var stone: Color = _kit.vary(stones[_kit.r.randi() % stones.size()].lightened(0.15), 0.05)
 		var y0 := lerpf(rise.x, rise.y, from)
 		var y1 := lerpf(rise.x, rise.y, to)
+		if soft:
+			(_kit as SkySoftKit).block([on.call(from, OUTER, y0 - 0.4), on.call(to, OUTER, y1 - 0.4), on.call(to, far, y1 - 1.6), on.call(from, far, y0 - 1.6),
+					on.call(from, OUTER, y0 + high), on.call(to, OUTER, y1 + high), on.call(to, far, y1 + high), on.call(from, far, y0 + high)] as Array[Vector3], 0.13, stone, [1])
+			if under > 0.0:
+				quad.call(on.call(from, inner, y0 - under), on.call(to, inner, y1 - under), on.call(to, far, y1 - 1.6), on.call(from, far, y0 - 1.6), stone.darkened(0.3))
+			continue
 		quad.call(on.call(from, far, y0 - 1.6), on.call(to, far, y1 - 1.6), on.call(to, far, y1 + high), on.call(from, far, y0 + high), stone)
 		quad.call(on.call(to, OUTER, y1 - 0.4), on.call(from, OUTER, y0 - 0.4), on.call(from, OUTER, y0 + high), on.call(to, OUTER, y1 + high), stone.darkened(0.08))
 		quad.call(on.call(from, far, y0 + high), on.call(to, far, y1 + high), on.call(to, OUTER, y1 + high), on.call(from, OUTER, y0 + high), stone.lightened(0.12))
 		quad.call(on.call(from, OUTER, y0 - 0.4), on.call(from, far, y0 - 1.6), on.call(from, far, y0 + high), on.call(from, OUTER, y0 + high), stone.darkened(0.2))
 		if under > 0.0:
 			quad.call(on.call(from, inner, y0 - under), on.call(to, inner, y1 - under), on.call(to, far, y1 - 1.6), on.call(from, far, y0 - 1.6), stone.darkened(0.3))
+
+
+## One step of the new look: its front edge is round, and no two are quite as high.
+func _soft_step(on: Callable, from: float, to: float, low: float, front: float, top: float, inner: float, outer: float, i: int, stone: Color) -> void:
+	const ROUND := 0.05
+	var up := 0.02 * sin(i * 2.399)
+	var share := (to - from) * 0.12
+	(_kit as SkySoftKit).block([on.call(from, inner, low), on.call(from, outer, low), on.call(to + share, outer, low), on.call(to + share, inner, low),
+			on.call(from, inner, front + up), on.call(from, outer, front + up), on.call(to + share, outer, top + up), on.call(to + share, inner, top + up)] as Array[Vector3], ROUND, stone, [1, 3, 4, 5])
+
+
+## Everything the new look has of its own. `before`: the island as it is, whose rock, places and dice stay the same.
+func make_soft(id: String, place: Dictionary, before: BakedIsland) -> SoftIsland:
+	soft = true
+	_kit = SkySoftKit.new()
+	make(id, place, false, before)
+	var made := SoftIsland.new()
+	made.key = soft_key(before)
+	made.things = out.things
+	made.cloth = out.cloth
+	made.near_rock = RockBevel.of(before.near_rock, 0.34, 21_000, 40.0) # what is far stays as it is
+	for called: String in ["heather", "bush"]:
+		if out.pieces.has(called):
+			made.plants[called] = out.pieces[called]
+	_grass(made)
+	return made
+
+
+const SOFT_VERSION := 7
+
+static func soft_key(before: BakedIsland) -> String:
+	return "%s %d" % [before.key, SOFT_VERSION]
+
+
+## Tufts on every meadow, in drifts with gaps: not on ways, steps, decks and floors of houses.
+func _grass(made: SoftIsland) -> void:
+	const EACH := 4.6 # clumps of three tufts on a square metre where it grows best
+	var arrays := out.near_rock.surface_get_arrays(0)
+	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var tri: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var drift := FastNoiseLite.new()
+	drift.seed = 5
+	drift.frequency = 0.2 # drifts of 2 to 5 m
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 11
+	var floors: Array[Array] = []
+	for solid: Array in out.solids:
+		floors.append([(solid[0] as Transform3D).affine_inverse(), solid[1] * 0.5 + Vector3(0.4, 1.5, 0.4), (solid[0] as Transform3D).origin])
+	var fields: Dictionary[Vector2i, Array] = {}
+	for i in range(0, tri.size(), 3):
+		var a := at[tri[i]]
+		var b := at[tri[i + 1]]
+		var c := at[tri[i + 2]]
+		var way := (c - a).cross(b - a)
+		var size := way.length() * 0.5
+		if size < 0.001 or way.y / (size * 2.0) < 0.82 or colours[tri[i]].a + colours[tri[i + 1]].a + colours[tri[i + 2]].a < 1.8:
+			continue
+		var count := int(size * EACH + dice.randf())
+		for k in count:
+			var u := dice.randf()
+			var v := dice.randf()
+			if u + v > 1.0:
+				u = 1.0 - u
+				v = 1.0 - v
+			var on := a + (b - a) * u + (c - a) * v
+			var grows := smoothstep(-0.32, 0.3, drift.get_noise_2d(on.x, on.z))
+			if dice.randf() > grows * 0.35 + 0.65 or not _free_for_grass(on, floors):
+				continue
+			var field := Vector2i(floori(on.x / SkyGrass.FIELD), floori(on.z / SkyGrass.FIELD))
+			if not fields.has(field):
+				fields[field] = []
+			fields[field].append([on, way.normalized(), grows])
+	for i in SkyGrass.FLOWERS.size():
+		made.flowers.append({})
+	for field in fields:
+		_flowers(made, field, fields[field], drift, dice)
+		var numbers: PackedFloat32Array = []
+		var tufts := fields[field] # their order is by triangle: mix it, as the first ones are those seen from afar
+		for i in range(tufts.size() - 1, 0, -1):
+			var j := dice.randi() % (i + 1)
+			var other: Array = tufts[i]
+			tufts[i] = tufts[j]
+			tufts[j] = other
+		var lasting := int(tufts.size() * SkyGrass.LASTING)
+		var farthest := int(tufts.size() * SkyGrass.FARTHEST)
+		var high := 0.0
+		for i in tufts.size():
+			var on: Vector3 = tufts[i][0]
+			high += on.y / tufts.size()
+			var up := (tufts[i][1] as Vector3).lerp(Vector3.UP, 0.5).normalized()
+			var turn := Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, dice.randf() * TAU)
+			turn = turn.scaled_local(Vector3.ONE * lerpf(0.5, 1.05, tufts[i][2]) * dice.randf_range(0.85, 1.2) * (1.3 if tufts[i][2] > 0.95 and dice.randf() < 0.12 else 1.0))
+			on -= up * 0.02
+			numbers.append_array([turn.x.x, turn.y.x, turn.z.x, on.x, turn.x.y, turn.y.y, turn.z.y, on.y, turn.x.z, turn.y.z, turn.z.z, on.z,
+					dice.randf_range(48.0, SkyGrass.END) if i < farthest else dice.randf_range(32.0, SkyGrass.MIDDLE) if i < lasting else dice.randf_range(14.0, 20.0), dice.randf(), 0.0, 0.0])
+		made.grass[field] = numbers
+		made.grass_far[field] = lasting
+		made.grass_high[field] = high
+
+
+## In some squares of the meadow one group of 5 to 20 flowers of a kind. The same kind grows in the same part of it.
+func _flowers(made: SoftIsland, field: Vector2i, tufts: Array, drift: FastNoiseLite, dice: RandomNumberGenerator) -> void:
+	if tufts.size() < 30 or dice.randf() > 0.4:
+		return
+	var middle: Vector3 = tufts[dice.randi() % tufts.size()][0]
+	var kind := clampi(int((drift.get_noise_2d(field.x * 0.9 + 300.0, field.y * 0.9) + 0.45) / 0.3), 0, SkyGrass.FLOWERS.size() - 1)
+	var most := dice.randi_range(5, 20)
+	var numbers: PackedFloat32Array = []
+	for tuft: Array in tufts:
+		var on: Vector3 = tuft[0] + Vector3(0.12, -0.02, 0.1)
+		if numbers.size() >= most * SkyGrass.FLOWER_NUMBERS or on.distance_to(middle) > 1.7 or dice.randf() < 0.25:
+			continue
+		var turn := Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * dice.randf_range(0.9, 1.35))
+		numbers.append_array([turn.x.x, turn.y.x, turn.z.x, on.x, turn.x.y, turn.y.y, turn.z.y, on.y, turn.x.z, turn.y.z, turn.z.z, on.z, 1.0, 1.0, 1.0, 1.0, dice.randf_range(40.0, 60.0), dice.randf(), 0.0, 0.0])
+	if numbers.size() >= 5 * SkyGrass.FLOWER_NUMBERS:
+		made.flowers[kind][field] = numbers
+
+
+func _free_for_grass(on: Vector3, floors: Array[Array]) -> bool:
+	if _near_deck(on, 1.0) or _kit.near_step(on, -0.3):
+		return false
+	for one: Array in floors:
+		if absf(one[2].x - on.x) < 14.0 and absf(one[2].z - on.z) < 14.0:
+			var inside: Vector3 = (one[0] as Transform3D * on).abs()
+			var room: Vector3 = one[1]
+			if inside.x < room.x and inside.y < room.y and inside.z < room.z:
+				return false
+	for way in _walks:
+		if absf(way.x - on.x) < 1.4 and absf(way.z - on.z) < 1.4 and absf(way.y - on.y) < 2.0:
+			return false
+	return true
 
 
 ## A stair cut into the cliff, from a street below the island up to its rim.
@@ -977,6 +1124,9 @@ func _wall_stone(a: Vector3, b: Vector3, y: float, high: float, shift: float, st
 		var up := Vector3.UP * (high * _kit.r.randf_range(0.88, 0.96))
 		var back := -out_way * 1.1
 		var colour: Color = stones[_kit.r.randi() % stones.size()]
+		if soft:
+			(_kit as SkySoftKit).block([p, q, q + back, p + back, p + up, q + up, q + up + back, p + up + back] as Array[Vector3], 0.14, colour, [1, 4])
+			continue
 		_kit.s.quad(p, q, q + up, p + up, colour)
 		_kit.s.quad(p + up, q + up, q + up + back, p + up + back, colour.lightened(0.12))
 

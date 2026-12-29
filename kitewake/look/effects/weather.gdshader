@@ -1,3 +1,4 @@
+// The painted look: look/effects/weather.gdshader with soft swathes in place of the drawn scraps. Snow and rain are the same.
 // What fills the air round the camera: snow, rain, and inside a cloud its scraps. A box that goes with the camera, while
 // everything in it stands or drifts in the real air: so it also shows how fast you fly.
 shader_type spatial;
@@ -72,8 +73,8 @@ void vertex() {
 			strong *= smoothstep(4.0, 7.0, far);
 		} else {
 			// Never between the camera and the player.
-			half_ = vec2(mix(4.0, 9.0, own.w), mix(1.5, 3.0, fract(own.w * 3.7)));
-			strong *= smoothstep(14.0, 24.0, far);
+			half_ = vec2(mix(10.0, 21.0, own.w), mix(5.0, 9.0, fract(own.w * 3.7)));
+			strong *= smoothstep(16.0, 38.0, far);
 		}
 	}
 	vec2 room = 1.0 + 1.5 * covers / half_;
@@ -93,21 +94,17 @@ void vertex() {
 void fragment() {
 	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
 	if (kind == 2) {
-		// Round heads above, drawn out to thin ends: a scrap torn off by the wind. Its colours are those of the cloud it is
-		// in, one step lighter and one darker.
+		// A swathe without an edge: thick in the middle, torn by noise, light above and a little darker below.
 		float long_ = floor(seed_of) / 10.0;
 		float own = fract(seed_of);
-		float x = at_.x / long_;
-		float hull = 1.0 - x * x;
-		float heads = 0.36 * abs(sin(at_.x * 1.9 + own * 20.0)) + 0.22 * abs(sin(at_.x * 3.7 + own * 50.0));
-		float top = hull * (0.35 + heads) - at_.y;
-		float below = at_.y + hull * (0.16 + 0.10 * sin(at_.x * 1.3 + own * 30.0));
-		float inside = min(top, below);
-		float soft = max(length(vec2(dFdx(inside), dFdy(inside))), 1e-5);
-		float edge = clamp(inside / soft + 0.5, 0.0, 1.0);
-		float lit = clamp((at_.y - hull * (0.05 + 0.55 * heads)) / soft + 0.5, 0.0, 1.0);
-		ALBEDO = h.rgb * mix(vec3(0.83, 0.86, 0.91), vec3(1.13, 1.11, 1.09), lit);
-		ALPHA = edge * strong * 0.65 * (1.0 - h.a * 0.4); // a rock behind it must stay a dark shape
+		vec2 q = vec2(at_.x / long_, at_.y);
+		vec2 u = at_ * 0.055 + vec2(own * 7.0, own * 3.0);
+		float torn = texture(nz, u).r * 0.6 + texture(nz, u * 2.7 + 0.3).r * 0.4;
+		float body = 1.0 - dot(q, q) + (torn - 0.5) * 1.5;
+		float thick = smoothstep(0.05, 0.95, body) * smoothstep(1.0, 0.6, length(q));
+		float lit = clamp(0.5 + q.y * 0.5 + (torn - 0.5) * 1.6, 0.0, 1.0);
+		ALBEDO = h.rgb * mix(vec3(0.86, 0.89, 0.93), vec3(1.10, 1.09, 1.07), smoothstep(0.1, 0.9, lit));
+		ALPHA = thick * strong * 0.62 * (1.0 - h.a * 0.4); // a rock behind it must stay a dark shape
 	} else if (kind == 1) {
 		float inside = (sqrt(clamp(1.0 - at_.x * at_.x, 0.0, 1.0)) - abs(at_.y)) / pixel;
 		vec3 body = at_.y > 0.0 ? RAIN_LIT : RAIN_SHADE;

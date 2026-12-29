@@ -90,15 +90,23 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		paint.set_shader_parameter(called, Color.html(colours[called]))
 	paint.set_shader_parameter("band", style.get("band", 0.05))
 	paint.set_shader_parameter("columns", style.get("columns", 0.0))
-	_add(baked.near_rock, paint, 0.0, FAR)
-	_add(baked.far_rock, paint, FAR, 0.0).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var soft := _soft(id, place)
+	_add(soft.near_rock if soft != null else baked.near_rock, paint, 0.0, FAR)
+	var far := _add(soft.far_rock if soft != null and soft.far_rock != null else baked.far_rock, paint, FAR, 0.0)
+	far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_show_in_mirror(id, paint)
 	if baked.things != null:
-		_add(baked.things, SkyLight.paint("paint"), 0.0, THINGS_FAR)
-	if baked.plants != null:
-		brow.add(_add(baked.plants, SkyLight.paint("paint"), 0.0, PLANTS_FAR), SkyBrow.corners_of(baked.plants))
+		_add_soft(baked.things, soft.things if soft != null else null, "paint")
+	if baked.plants != null and soft == null:
+		var plants := _add(baked.plants, SkyLight.paint("paint"), 0.0, PLANTS_FAR)
+		brow.add(plants, SkyBrow.corners_of(baked.plants))
 	if baked.cloth != null:
-		_add(baked.cloth, SkyLight.paint("cloth"), 0.0, THINGS_FAR)
+		_add_soft(baked.cloth, soft.cloth if soft != null else null, "cloth")
+	if soft != null:
+		var grass := SkyGrass.new()
+		grass.name = "Grass"
+		grass.setup(soft, SkyLight.paint("grass", id), PLANTS_FAR)
+		add_child(grass)
 	var skin := {"wall": Color.html(colours["wall"]), "roof": Color.html(colours["roof"]), "trim": Color.html(colours["trim"])}
 	if colours.has("roof_far"):
 		skin["roof_far"] = Color.html(colours["roof_far"])
@@ -110,19 +118,14 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 	for gone: String in place.get("without", []): # a flight's "changes" may take something away
 		pieces.erase(gone)
 	SkyPieces.join_far(pieces, skin, self, true)
-	var swap := SkyIslandFar.new()
-	for node: Node in [swap, swap.near, swap.far]:
-		add_child(node)
-	SkyPieces.join_far(pieces, skin, swap.far, false)
-	var joined := SkyPieces.join(pieces, skin, alive, swap.near)
-	for node: Node in swap.near.get_children():
-		brow.add(node as GeometryInstance3D, node.get_meta(&"corners"))
+	for grown: String in pieces.keys().filter(SkyPieces.grown): # they are in the island's own mesh or in its grass
+		pieces.erase(grown)
+	_show_pieces(pieces, skin, alive, steam, self, brow)
 	for called: String in pieces:
-		if called in joined:
-			continue
-		for node in SkyPieces.show(called, pieces[called], skin, alive, steam):
-			node.layers = SkyLight.LAND_LAYER
-			(swap.near if SkyPieces.keeps_still(called) else self).add_child(node, true)
+		if not SkyPieces.keeps_still(called):
+			for node in SkyPieces.show(called, pieces[called], skin, alive, steam):
+				node.layers = SkyLight.LAND_LAYER
+				add_child(node, true)
 	if baked.brow.is_empty(): # shaped in a hurry
 		brow.free()
 	else:
@@ -137,6 +140,36 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		fire.transform = at * Transform3D(Basis(Vector3.UP, PI * 0.5), HEARTH)
 		SkyLight.keep_out_of_mirror(fire)
 		add_child(fire)
+
+
+## All that keeps still, under `into`.
+func _show_pieces(pieces: Dictionary, skin: Dictionary, alive: bool, steam: float, into: Node3D, brow: SkyBrow) -> void:
+	var swap := SkyIslandFar.new()
+	for node: Node in [swap, swap.near, swap.far]:
+		into.add_child(node)
+	SkyPieces.join_far(pieces, skin, swap.far, false)
+	var joined := SkyPieces.join(pieces, skin, alive, swap.near)
+	for node: Node in swap.near.get_children():
+		brow.add(node as GeometryInstance3D, node.get_meta(&"corners"))
+	for called: String in pieces:
+		if called not in joined and SkyPieces.keeps_still(called):
+			for node in SkyPieces.show(called, pieces[called], skin, alive, steam):
+				node.layers = SkyLight.LAND_LAYER
+				swap.near.add_child(node, true)
+
+
+## The rounder shapes of this island, or null while it still has the old ones.
+func _soft(id: String, place: Dictionary) -> SoftIsland:
+	var path := "res://sky/baked/soft_%s.res" % id
+	if place.has("state") or not ResourceLoader.exists(path):
+		return null
+	var found := load(path) as SoftIsland
+	return found if found != null and found.key == IslandMaker.soft_key(baked) else null
+
+
+## `soft`: the rounder shape, which says in UV.x what it is made of; without one the old shape.
+func _add_soft(old: ArrayMesh, soft: ArrayMesh, paint: String) -> void:
+	_add(old if soft == null else soft, SkyLight.paint(paint) if soft == null or paint != "paint" else SkyPieces.kinds(), 0.0, THINGS_FAR)
 
 
 ## The mirror's small picture shows the rock with a fifth of the triangles from any distance, in the same light but

@@ -1,3 +1,4 @@
+// Smoke and steam in the painted look: look/effects/steam_plume.gdshader without its line, softer at the edge.
 // One plume of steam, drawn as one shape on one card that faces the camera: a fat stem in the mouth of its chimney, a chain
 // of rounded puffs that grow and lean over with the wind, and at the end of each puff one or two small curls.
 // A pipe breathes: three puffs and a rest. A chimney goes on and on.
@@ -161,10 +162,11 @@ void fragment() {
 	vec3 body = mix(grey, white, lit);
 	// The line only where it is in shade, running out to nothing towards the light.
 	vec2 out_ = vec2(dFdx(edge), -dFdy(edge));
-	float ink = more.w * smoothstep(-0.05, 0.45, -dot(normalize(out_ + vec2(1e-6)), light));
+	body = mix(mix(cloud_mid.rgb, cloud_low.rgb, 0.25), white, smoothstep(-0.55, 0.55, -plume(at - light * more.x * 0.34) / more.x));
+	float ink = 0.0 * more.w * smoothstep(-0.05, 0.45, -dot(normalize(out_ + vec2(1e-6)), light));
 	vec3 line = mix(an_ink(grey), grey, 0.35);
 	body = mix(body, line, (1.0 - smoothstep(ink - 0.5, ink + 0.5, inside)) * clamp(ink, 0.0, 1.0));
 	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
 	ALBEDO = mix(an_screen(body, AN_WHITE), h.rgb, h.a);
-	ALPHA = clamp(inside + 0.5, 0.0, 1.0);
+	ALPHA = smoothstep(0.0, 0.42, -edge / more.x) * mix(0.92, 0.45, clamp(at.y / (more.x * 4.0), 0.0, 1.0));
 }
