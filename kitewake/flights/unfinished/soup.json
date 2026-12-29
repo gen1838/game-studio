@@ -1,0 +1,74 @@
+{
+  "order": 17,
+  "title": "Soup",
+  "about": "Follow {vesna} at dusk, unseen.",
+  "story": "a2_f17",
+  "next": "please_bank_left",
+  "sea_level": 80,
+  "time_of_day": 19,
+  "crossbow": false,
+  "islands": ["goat_island"],
+  "new_islands": {
+    "goat_island": {
+      "centre": [-590, 165, 2900], "radius": 100, "depth": 150,
+      "hills": [
+        {"at": [-600, 165, 2835], "foot": 52, "top": 14, "height": 120},
+        {"at": [-600, 165, 2965], "foot": 52, "top": 14, "height": 140}
+      ],
+      "decks": {"harbour": {"at": [-480, 167, 2900], "yaw": 0, "length": 60, "width": 30}},
+      "note": "Mind the Goat, exactly as in flight 16."
+    }
+  },
+  "race_to": "goat_island.harbour",
+  "start": {"position": [970, 238, 3340], "yaw": 270, "pitch": 0, "speed": 32},
+
+  "air": [
+    {"id": "sink_first", "kind": "sink", "at": [330, 200, 3345], "size": [200, 260, 200]},
+    {"id": "sink_north", "kind": "sink", "at": [290, 200, 3055], "size": [280, 260, 200]},
+    {"id": "cloud_first", "kind": "cloud", "at": [720, 237, 3378], "size": [460, 80, 80], "note": "Long banks 12 to 20 m beside her line, one on each stretch, where the player is when she looks. Farther off they are no cover: from the glint to the look there are 2 s."},
+    {"id": "cloud_between", "kind": "cloud", "at": [240, 235, 3243], "size": [440, 80, 80]},
+    {"id": "cloud_last", "kind": "cloud", "at": [-20, 235, 3238], "size": [400, 80, 80]}
+  ],
+
+  "places": {
+    "at_the_bend": [440, 235, 3205],
+    "past_the_sink": [110, 235, 3195],
+    "before_the_goat": [-300, 235, 3185]
+  },
+
+  "kites": [
+    {"id": "vesna", "light": true, "pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[560, 235, 3330], [440, 235, 3205], [110, 235, 3195]], "start": {"position": [880, 235, 3330], "yaw": 270, "speed": 30}}
+  ],
+
+  "steps": [
+    {"id": "behind", "piece": "follow", "kite": "vesna", "place": "at_the_bend", "goal": "a2_f17_goal", "hint": "a2_f17_hint",
+      "others": {"vesna": {"pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[560, 235, 3330], [440, 235, 3205], [110, 235, 3195]]}}},
+    {"id": "between", "piece": "follow", "kite": "vesna", "place": "past_the_sink",
+      "others": {"vesna": {"pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[280, 235, 3200], [110, 235, 3195], [-60, 235, 3190]]}},
+      "checkpoint": {"position": [535, 240, 3278], "yaw": 320, "speed": 30, "kites": {"vesna": {"position": [470, 235, 3215], "yaw": 290, "speed": 30}}}},
+    {"id": "last", "piece": "follow", "kite": "vesna", "place": "before_the_goat",
+      "others": {"vesna": {"pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[-60, 235, 3190], [-300, 235, 3185], [-420, 235, 3175]]}},
+      "checkpoint": {"position": [200, 240, 3208], "yaw": 275, "speed": 30, "kites": {"vesna": {"position": [110, 235, 3195], "yaw": 275, "speed": 30}}}},
+    {"id": "home", "piece": "until", "when": {"landed": "vesna", "after": "a2_f17_190", "near": "goat_island.harbour", "within": 450}, "place": "goat_island.harbour",
+      "others": {"vesna": {"pilot": "racer", "patience": 0, "path": [{"land": "goat_island.harbour", "side": -9}]}},
+      "checkpoint": {"position": [-240, 240, 3190], "yaw": 275, "speed": 30, "kites": {"vesna": {"position": [-360, 235, 3150], "yaw": 250, "speed": 30}}}}
+  ],
+  "failed": [
+    {"when": {"kite": "vesna", "state": "caught", "unsaid": "a2_f17_170"}, "say": "a2_f17_170"},
+    {"when": {"kite": "vesna", "state": "caught"}, "say": "a2_f17_180"}
+  ],
+  "harbour": "goat_island",
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f17_100", "when": {"at": 1.5}},
+    {"say": "a2_f17_110", "when": {"glinted": 4}},
+    {"say": "a2_f17_120", "when": {"kite": "vesna", "noticed": 0.2}},
+    {"say": "a2_f17_130", "when": {"close_call": 1}},
+    {"say": "a2_f17_140", "when": {"kite": "vesna", "far": 240, "not_done": "last"}, "repeat": 15, "most": 2},
+    {"say": "a2_f17_150", "when": {"done": "behind"}},
+    {"say": "a2_f17_160", "when": {"done": "between"}},
+    {"say": "a2_f17_210", "when": {"done": "last"}},
+    {"say": "a2_f17_190", "when": {"step": "home", "since": 6}}
+  ]
+}

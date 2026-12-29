@@ -7,13 +7,24 @@ extends FlightPiece
 func tick(_delta: float) -> StringName:
 	if away_from_place() > float(step.get("within", 100.0)) or step.has("after") and not facts.is_true({"after": step["after"]}):
 		return &""
-	return DONE if step.get("states", ["with"]).any(func(state: String) -> bool: return facts.is_true({"kite": step["kite"], "state": state})) else &""
+	return DONE if _all().all(_is_there) else &""
 
 
 func target() -> Vector3:
-	if step.get("points_back", false) and facts.is_true({"kite": step["kite"], "state": "lost"}):
-		return facts.kites[step["kite"]].position
+	if step.get("points_back", false):
+		for id: String in _all():
+			if facts.is_true({"kite": id, "state": "lost"}):
+				return facts.kites[id].position
 	return facts.map.place(step["place"])
+
+
+## "all": several who must arrive, instead of `kite` alone.
+func _all() -> Array:
+	return step.get("all", [step["kite"]])
+
+
+func _is_there(id: String) -> bool:
+	return step.get("states", ["with"]).any(func(state: String) -> bool: return facts.is_true({"kite": id, "state": state}))
 
 
 func leads() -> bool:

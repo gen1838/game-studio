@@ -161,7 +161,7 @@ func test_mirror(t: Check) -> void:
 			begins = clock[0]
 		looked += int(him.looking_now)
 	t.equal(glints.size(), 2, "one glint for each look")
-	t.near(begins - glints[0], 1.0, 0.15, "seconds from the glint to the look")
+	t.near(begins - glints[0], Rules.num("follow.mirror_warning"), 0.15, "seconds from the glint to the look")
 	t.near(looked / 60.0, 2.0 * Rules.num("follow.mirror_look"), 0.2, "seconds of looking in two turns")
 	Game.to_title()
 

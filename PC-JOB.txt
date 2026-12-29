@@ -1,0 +1,14 @@
+Fourth test job of levels B for the main PC, 29 December 2026: repairs after b1
+==============================================================================
+
+Branch: main 03ec5cd or later plus everything under kitewake/ in this folder (list: files.txt). It replaces the first and third job's files.
+KITEWAKE_LONG=1, one command for each line, a row file for each, as before. Send back what each printed and its rows.
+
+  test_flights_calm.gd:test_seven_expert
+  test_flights_calm.gd:test_seven_clumsy
+  test_flights_three.gd:test_one_pass_is_not_enough
+  test_flights_fergus.gd:test_never_rings
+  test_flights_data
+
+test_seven_...: two flights of about 500 s each, one after the other. If one is stopped after 300 s, send its rows: "ended true" in the
+first flight already tells most. Passed: the last line says "all N passed" and the exit code is 0. No failure is expected.
