@@ -1,0 +1,23 @@
+﻿last mouse or keyboard use 0 s ago, so 8 of 32 threads
+
+=== b3-deck part 0-puff: exit 0, 19 s
+kite-38ad145c6363, the working tree, ready after 16.2 s
+slowest: test_flight_puff.gd:test_puffs_in_the_air 0.0 s, test_flight_puff.gd:test_the_next_one_is_known 0.0 s, test_flight_puff.gd:test_one_puff_lifts 0.0 s, test_flight_puff.gd:test_puffs_come_and_go 0.0 s, test_flight_puff.gd:test_a_new_beat 0.0 s
+all 5 passed in 19 s
+
+=== b3-deck part 0-nobody_flies: exit 0, 51 s
+kite-38ad145c6363, the working tree, ready after 1.6 s
+slowest: test_flights_furnace.gd:test_nobody_flies 46.7 s
+all 1 passed in 51 s
+
+=== b3-deck part 1-flies_past: exit 0, 77 s
+kite-38ad145c6363, the working tree, ready after 15.8 s
+slowest: test_flights_furnace.gd:test_flies_past 58.9 s
+all 1 passed in 77 s
+
+=== b3-deck part 1-ingas_deck: exit 0, 104 s
+kite-38ad145c6363, the working tree, ready after 1.6 s
+slowest: test_flights_furnace.gd:test_ingas_deck 99.3 s
+all 1 passed in 104 s
+
+b3-deck at 3595a0a: 4 parts, 0 with a failure in this run
