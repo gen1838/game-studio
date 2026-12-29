@@ -38,7 +38,7 @@ No. | Flight: its one idea | In the air | Place, air | Who; story | Min; purpose
 27★ | **The Worst Pilot's Pace.** Leading blind | See section 4 | Whole lane; white | Twelve villagers; Maud signs | 8; tests 5, 25 | Lead, ring. L
 28★ | **Spring.** Being led | Fly in Jory's wake | Lane; sun, one island lit | Maud's blank page | 4; a rest | Race. S
 
-**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated seconds in the air, no falls: flight 1: lessons 38 to 65 for late newcomers, then the race, 89 to 119; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107 (measured before a stair was done by height in its warm air, 26 December). **Built since, simulated, seconds.** 3, 20 fights each: clumsy 122, beginner 101, all won. **Known miss (FAIL), accepted by the designer for 27 December:** clumsy, never climbs: 17 won (limit 18), median 368 (limit 300). Cause unknown. **An opening** (313 measured): at most 4.0 in view, up to 16 from the first open moment; the limit of 4 means in view. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7: 163 to 236. 8, not switched on yet: careful 144 to 147; goose alone: slow 10, fast 32. 16, not switched on: 156 to 256, once 387; second turn: flying on 53, striking first 77, only showing them to her: never. Total length: `project/kitewake/length.md`.
+**Sum:** 192 minutes were planned. **Flights 1 and 2 are built, and shorter than planned** (4 and 5). Simulated seconds in the air, no falls: flight 1: lessons 38 to 65 for late newcomers, then the race, 89 to 119; flight 2, with the honey brought down, clean 84, clumsy 91, spilling it 107 (measured before a stair was done by height in its warm air, 26 December). **Built since, simulated, seconds.** 3, 20 fights each: clumsy 122, beginner 101, all won. **Known miss (FAIL), accepted by the designer for 27 December:** clumsy, never climbs: 17 won (limit 18), median 368 (limit 300). Cause unknown. **An opening** (313 measured): at most 4.0 in view, up to 16 from the first open moment; the limit of 4 means in view. 4: four laps 361, the fifth with the duel 197. 5: by ear 46. 6: 86 to 135. 7: 163 to 236. 8 (29 December, on the whole of main, 34 of 34 checks): careful 115 to 121, beginner 106, clumsy 117, 190 and 272 with one fall; goose alone: slow 10 to 11, always fast 40 to 97, from below 25 to 66, ignoring the hint 54 to 174. **For qa, help the player is not told about:** each time you come near fast the crate tires a little, sinks and jumps less far, until even a fast catch works; each narrow, slow miss (under 25 m) lengthens the line's reach by 2 m, at most by 4; a tired crate may be caught in a gentle turn; after 90 s without a catch she comes up to 20 m towards you, never below 100 m. A fall or a restart keeps this. Careful players catch her in 10 to 13 s and meet none of it. 16, not switched on: 156 to 256, once 387; second turn: flying on 53, striking first 77, only showing them to her: never. Total length: `project/kitewake/length.md`.
 
 **Closest pair: 7 and 23,** both searching cloud. In 7 he answers your bell. In 23 nobody does: silence it and stay under 25 m/s, or Jory's glow fades.
 
@@ -113,3 +113,31 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 - **Lost in cloud:** only 60 m deep, so anyone climbs out in 21 s. Flight 7 needs a 250 m bank; the last day, white above the warm air.
 - **Duel:** cloud never rises mid-flight. High cloud comes *down*.
 - **The story's needs** (its section 9) are accepted: 13, four in the patrol; 14, the one column is the bakery chimney; 21, Maud's scene; 23, Jory never answers; 24, Pasco's door last; 26 and 27, the great bell (`Effects.great_bell` beside `Sound.ring`, so that deaf players see it; the harbour in 21 needs its own Effects node); the choice after 27.
+
+## 6. Where the flights stand (29 December, evening)
+
+Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratchpad/levels/m10b` (main c09890d plus flight 8's hand-over plus the later flights). Times are of scripted pilots, not people.
+
+| Flight | State | Figures | Still to do |
+|---|---|---|---|
+| 8 | passes on Halfloaf's second bake: 13 of 13 | careful 115–121, beginner 106, clumsy 117–272 s with one fall | `project/levels/handover-flight-8/`; lands with that bake, then delete `flights/unfinished/the_goose.json` |
+| 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | fly again after Ladle's bake (Arne's deck and shoulder) |
+| 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in the PC package `for-pc2/` beside m10b, then hand over |
+| 15 | passes, usual three pilots too | careful 97–98, beginner 99–104, clumsy 117–122 s; wrong side costs 27–36 s | in the PC package; fly again after Goat island's bake |
+| 9 | on the second bake: 122–202 s, no falls of their own except one | – | the touch after Pim was the pilot, not the way (he flew at the hill); flying again |
+| 16 | passes on Halfloaf's second bake: 5 of 5 | 206 and 252 s | once more after Goat island's bake, then hand over |
+| 13 | being flown | – | fault found: the lamps ahead turned back at the step "behind" and caught everybody; mended |
+| 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | hand over; pale edge at night before qa |
+| 11 | first half: going to his bell is quicker than refusing it (26–144 s against 81–281) | – | being flown again with the hull counted |
+| 18 | in main since d6d2390 | `project/levels/flight-18/` | fly it to the designer's limits |
+| Crack | A's lighter rock (`light.bin`): 12 of 12 pilots through, no falls | out of the hill in 8–25 s; clumsy 3–5 knocks | once more with houses when A's Doorstep bake is in main |
+
+**"Wrong way" is no longer said within 450 m of the deck** (`land.gd`, `post.gd`), but whoever has flown past the deck is still told; this also holds in flights 1 and 2.
+
+**13.** Clouds must be 220 m wide; 140 is too small to circle in. Banks at z 400, 760, 1120 and 1480. The patrol stands right at checkpoints with these starts: second cloud, Vesna 455; third, patrol_3 130; fourth, patrol_2 80. From the very start no start catches whoever rushes yet: Vesna's best (100) fills her sight to 0.75, and 1 means caught; at the fourth cloud patrol_2 (325) reaches 0.82.
+
+**14.** Straight up never reaches the lamp and one alone needs 41 s: both as wanted. With gannet or wren there is one whistle, 59–66 s. Two herons give four whistles (18, 26, 45, 59 s) and 77–84 s.  Designer, 29 December: both raiders are herons, nothing new from npc; column 2.5, cold air 3, start 180 at 27 m/s stay. Limits, five runs a line: beginner median 70–150 s, all light the lamp; clumsy 4 of 5; two whistles in every run, each bird at least once; up outside the column never 260 in 150 s. Never slipping: fly five, write down time and hull, no limit. First one run that prints how far each bolt passes that pilot: npc measured 16–17 hull per attack, I saw 0 (my mistake: hull counts to 100; in truth all six bolts hit, 36 hull). A miss goes to him, no further values. The pale edge at night is still needed before qa. Lines 190, 200 and hint_2 are out.
+
+**For qa, 10b.** At the start the arrow leads to Hob. Fly high over his house without landing: the mountain lies straight ahead. Do you see it in time?
+
+**For qa, 14.** The designer lowered the beginner's limit from 70 to 65 s after the measurement. All figures are simulated, five runs a line; nobody has flown it. Before you begin, the raiders need their pale edge at night. Does the hull on the screen go down when you do not slip?
