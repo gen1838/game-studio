@@ -5,7 +5,7 @@ from mathutils import Vector
 V=lambda *a: np.array(a,float)
 WALL=('#f1ede4',8); FOOT=('#c9bfb4',8); STRAW=('#d6ba78',7); ENDS=('#b3965f',7); WOOD=('#a07d5a',4); WOOD2=('#7f644b',4)
 BLUE=('#7399b8',4); BLUE2=('#7399b8',4); FRAME=('#86a9c0',4); STONE=('#cbbda6',5); GREY=('#a3a5a4',5); ROPE=('#b39a70',0); GLASS=('#5f7486',9); HOLE=('#5d4a3b',5)
-NAMES={8:'wall',7:'roof_straw',4:'wood',5:'stone',9:'metal',0:'cloth'}
+NAMES={13:'glow',12:'clay',8:'wall',7:'roof_straw',4:'wood',5:'stone',9:'metal',0:'cloth'}
 class Soft:
     def __init__(s,seed,bend=None): s.v=[]; s.f=[]; s.c=[]; s.part=[]; s.n=0; s.r=np.random.default_rng(seed); s.bend=bend or (lambda p:p); s.shade=[]; s.marks=[]; s.over=[]
     def u(s,a,b): return s.r.uniform(a,b)
@@ -50,10 +50,10 @@ class Soft:
         def f(u,z,out=.012):
             p=s.bend(O+U*u+V(0,0,z)); hit=tree.ray_cast(Vector(p+N*.5),Vector(-N)); return V(*hit[0])+N*out if hit[0] is not None else p+N*out
         return f
-    def worn(s,pl,tree,patches=(),cracks=()):
+    def worn(s,pl,tree,patches=(),cracks=(),c=WALL):
         """patches: (u, z, half width, half height, strength 0..1); cracks: lists of (u, z, half width of the line)"""
         at=s.onwall(pl,tree); N=pl[2]
-        def lay(P,T,S,c=WALL):
+        def lay(P,T,S,c=c):
             k=len(s.v); s.v+=P; s.shade+=S; 
             for t in T:
                 a=np.cross(P[t[1]]-P[t[0]],P[t[2]]-P[t[0]]); t=t if a@N>0 else t[::-1]; s.f.append([i+k for i in t]); s.c.append(c); s.part.append(s.n)
@@ -97,6 +97,10 @@ class Soft:
         for z in cuts: bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],dist=1e-4,plane_co=(0,0,z),plane_no=(0,0,1))
         gone=[q for q in bm.faces if any((q.calc_center_median()-Vector(O)).dot(Vector(N))<-d+.004 and (q.calc_center_median()-Vector(O)).dot(Vector(N))>-d-.004 and u0<(V(*q.calc_center_median())-O)@U<u1 and z0<q.calc_center_median().z<z1 for (O,U,N),u0,u1,z0,z1,d in holes)]; bmesh.ops.delete(bm,geom=gone,context='FACES')
         s.add(bm,WALL,True,lambda p:s.foot(p[2]))
+    def along(s,v,f,c,fn):
+        """UV.x: the kind. UV.y, for walls laid in stone (14, 15): metres along the wall; the glTF export turns y into 1-y, so 1-metres is written"""
+        out=np.zeros((len(f),3,2)); k=np.array([q[1] for q in c]); out[:,:,0]=k[:,None]; w=(k==14)|(k==15); P=v[f]; x=(np.abs(fn[:,0])>np.abs(fn[:,1]))[:,None]
+        out[:,:,1]=np.where(w[:,None],1-np.where(x,P[:,:,1]+3.7,P[:,:,0]),0); return out.reshape(-1,2)
     # ---- one mesh
     def mesh(s,name,split=58,one=True):
         v=np.array(s.v); f=np.array(s.f); a=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]); L=np.linalg.norm(a,axis=1); ok=L>1e-8; f,a,L=f[ok],a[ok],L[ok]; c=[q for q,k in zip(s.c,ok) if k]; fn=a/L[:,None]; near={}; key=[tuple(np.round(p,4)) for p in v]
@@ -107,9 +111,9 @@ class Soft:
         used=sorted(set(q[1] for q in c),reverse=True); me=bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in v],[],f.tolist())
         for m in (['kinds'] if one else [NAMES[k] for k in used]): x=bpy.data.materials.get(m) or bpy.data.materials.new(m); x.use_nodes=x.use_backface_culling=True; x.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1; x.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(1,1,1,1); me.materials.append(x)
         if not one: me.polygons.foreach_set('material_index',[used.index(q[1]) for q in c])
-        rgb=lambda h:V(*(int(h[i:i+2],16)/255 for i in (1,3,5))); col=np.ones((len(f)*3,4)); foot=rgb(FOOT[0]); 
+        rgb=lambda h:V(*(int(h[i:i+2],16)/255 for i in (1,3,5))); col=np.ones((len(f)*3,4)); foot=rgb(getattr(s,'footc',FOOT[0])); 
         for i,t in enumerate(f):
             for k,j in enumerate(t): col[i*3+k,:3]=rgb(c[i][0])*(1-s.shade[j])+foot*s.shade[j]
-        me.uv_layers.new(name='UVMap').data.foreach_set('uv',np.repeat([[q[1],0.] for q in c],3,0).astype(np.float32).ravel())
+        me.uv_layers.new(name='UVMap').data.foreach_set('uv',s.along(v,f,c,fn).astype(np.float32).ravel())
         at=me.color_attributes.new('Color','BYTE_COLOR','CORNER'); at.data.foreach_set('color_srgb',col.astype(np.float32).ravel()); me.color_attributes.active_color=at
         me.polygons.foreach_set('use_smooth',[True]*len(f)); me.normals_split_custom_set([tuple(n) for n in N]); me.update(); o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o); return o
