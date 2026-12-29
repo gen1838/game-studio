@@ -42,9 +42,15 @@ def quilt(name, thick, front, behind, wide, across, down, colours, seed):
     faces, tint, normals, free = [], [], [], []
     smooth = [Vector() for _ in points]
     quads = [(j, i, (j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1)) for j in range(len(way) - 1) for i in range(n - 1)]
-    for _, _, q in quads:
+    last = len(way) - 2
+    turned = {last, 0} if behind else {last}                         # the hem's turned edge: must not tilt the light on the sheet, or its inside gets striped
+    for j, _, q in quads:
+        if j in turned: continue
         g = (points[q[1]] - points[q[0]]).cross(points[q[3]] - points[q[0]])
         for v in q: smooth[v] += g
+    for i in range(n):
+        smooth[(last + 1) * n + i] = smooth[last * n + i].copy()
+        if behind: smooth[i] = smooth[n + i].copy()
     if smooth[(len(way) - 4) * n + 2].y > 0:                             # its front looks out, away from the wall
         quads = [(j, i, q[::-1]) for j, i, q in quads]; smooth = [-g for g in smooth]
     for j, i, q in quads:
