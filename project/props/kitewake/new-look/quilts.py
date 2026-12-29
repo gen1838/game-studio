@@ -57,7 +57,7 @@ def quilt(name, thick, front, behind, wide, across, down, colours, seed):
     smooth = [g.normalized() for g in smooth]
     count = len(points)
     corners = [p + g * THICK for p, g in zip(points, smooth)] + points        # outside, inside
-    sides, tone = {}, {}
+    sides, gap = {}, THICK
     for j, i, q in quads:
         middle = sum((points[v] for v in q), Vector()) / 4
         rim = i in (0, n - 2) or j in hems
@@ -65,12 +65,15 @@ def quilt(name, thick, front, behind, wide, across, down, colours, seed):
         k = d.uniform(.93, 1.06)
         if j in turned: continue
         c = [min(1, x * k) for x in c]
-        faces += [q, tuple(v + count for v in q[::-1])]
-        for v in q:                                                  # stuffed: each patch is a little round
-            normals.append((smooth[v] + (points[v] - middle).normalized() * .22).normalized())
-            tint += c + [way[v // n][2]]
-        for v in q[::-1]:
-            normals.append(-smooth[v]); tint += c + [way[v // n][2]]
+        for three in (q[:3], (q[0], q[2], q[3])):                    # both sides cut along the same diagonal, or the inside pokes through
+            faces += [three, tuple(v + count for v in three[::-1])]
+            for v in three:                                          # stuffed: each patch is a little round
+                normals.append((smooth[v] + (points[v] - middle).normalized() * .22).normalized())
+                tint += c + [way[v // n][2]]
+            for v in three[::-1]:
+                normals.append(-smooth[v]); tint += c + [way[v // n][2]]
+            up = (points[three[1]] - points[three[0]]).cross(points[three[2]] - points[three[0]]).normalized()
+            gap = min([gap] + [(corners[v] - corners[v + count]).dot(up) for v in three])
         for a, b in zip(q, q[1:] + q[:1]):
             sides[a, b] = (c, middle)
     for (a, b), (c, middle) in sides.items():
@@ -84,15 +87,15 @@ def quilt(name, thick, front, behind, wide, across, down, colours, seed):
     points, faces = [corners[v] for v in used], [tuple(place[v] for v in f) for f in faces]
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(points, [], faces)
-    mesh.uv_layers.new(name="UVMap").data.foreach_set("uv", [0.0, 1.0] * (len(faces) * 4))
+    mesh.uv_layers.new(name="UVMap").data.foreach_set("uv", [0.0, 1.0] * len(mesh.loops))
     mesh.color_attributes.new("Color", "BYTE_COLOR", "CORNER").data.foreach_set("color_srgb", tint)
     mesh.normals_split_custom_set([tuple(v) for v in normals])
-    m = bpy.data.materials.new("kinds"); m.use_nodes = True
+    m = bpy.data.materials.new("kinds"); m.use_nodes = True; m.use_backface_culling = True
     m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (1, 1, 1, 1)
     mesh.materials.append(m)
     bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, mesh))
     low = [min(v[a] for v in points) for a in range(3)]; high = [max(v[a] for v in points) for a in range(3)]
-    print("QUILT", name, len(faces) * 2, "triangles", [round(h - l, 2) for l, h in zip(low, high)])
+    print("QUILT", name, sum(len(f) - 2 for f in faces), "triangles, thinnest", round(gap, 3), [round(h - l, 2) for l, h in zip(low, high)])
 
 
 for shape, (thick, front, behind, wide, across, down, which) in SHAPES.items():
