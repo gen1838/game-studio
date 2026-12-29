@@ -49,10 +49,9 @@ def hem(u,z):
 def seam(V,F):
     """in front the cloth of the coat draws back under the foot of the collar, so the collar stands free on it, with its wings whole"""
     t=np.array(NECK);w,f=I(V[:,2],t[:,0],t[:,1]),I(V[:,2],t[:,0],t[:,2]);x=np.abs(V[:,0]);y=.010-f*(1-np.minimum(x/w,.97)**2.1)**(1/2.1)+.0045
-    d=np.where(V[:,1]<0,np.maximum(0,y-V[:,1])*sm((V[:,2]-1.350)/.016)*(1-sm((x-.054)/.022)),0);n=len(V)//2;V[:n,1]+=d[:n];N_=np.zeros((n,3))      # the lining is laid anew under the moved cloth
-    for f in F:
-        for i in range(1,len(f)-1): N_[[f[0],f[i],f[i+1]]]+=np.cross(V[f[i]]-V[f[0]],V[f[i+1]]-V[f[0]])
-    N_=nrm(N_+1e-15);old=V[:n]-V[n:];N_*=np.sign((N_*old).sum()) or 1;k=sm(d[:n]/.002)[:,None];V[n:]=V[:n]-(old*(1-k)+N_*np.linalg.norm(old,axis=1)[:,None]*k)
+    d=np.where(V[:,1]<0,np.maximum(0,y-V[:,1])*sm((V[:,2]-1.350)/.016)*(1-sm((x-.054)/.022)),0);n=len(V)//2;off=V[n:]-V[:n];y0=V[:n,1].copy();V[:n,1]+=d[:n]
+    # there the lining is the same cloth once more, moved straight inwards as a whole: two equal sheets apart cannot cross
+    k=(sm((V[:n,2]-1.285)/.03)*sm((.012-y0)/.02))[:,None];V[n:]=V[:n]+off*(1-k)+np.array([0,1.,0])*k*(.011-.007*np.maximum(sm((V[:n,2:]-1.385)/.02),(1-sm((x[:n,None]-.050)/.02))*sm((V[:n,2:]-1.36)/.01)))
 def coat():
     n=44;zs=[.374,.42,.49,.57,.65,.73,.80,.87,.94,1.0,OPEN,1.085,1.12,1.16,1.20,1.24,1.28,1.32,1.35,1.374,1.39,1.402,1.411,1.4175];t=np.linspace(0,2*np.pi,n,endpoint=False)
     uv,F=K.grid(np.repeat(t[None],len(zs),0),zs,True)
@@ -62,8 +61,9 @@ def coat():
     for i in range(top_):
         d=.030*(SLIT-zs[i])/(SLIT-.374);dup[i*n+h]=len(uv);uv.append([np.pi+d,zs[i]]);uv[i*n+h]=[np.pi-d,zs[i]]
     F=[[dup.get(v,v) if (f[0]%n)==h else v for v in f] for f in F]
-    uv,F=K.cut(np.array(uv),F,front);uv,F=K.cut(uv,F,lambda q:I(np.abs((q[:,0]+np.pi)%(2*np.pi)-np.pi),[.13,.30],[1.3785,1.45])-q[:,1])
-    uv=np.array(uv,float);k=ripple(uv[:,0],uv[:,1]);uv[:,1]=hem(uv[:,0],uv[:,1]);p=K.shell(T,'coat',uv,F,np.append(OUT+k,[])[:len(uv)],IN+k,C['coat'],colin=C['lining']);seam(p['V'],[tuple(f) for f in F]);coat.made=(p,uv,[tuple(f) for f in F])
+    uv,F=K.cut(np.array(uv),F,front);uv,F=K.cut(uv,F,lambda q:I(np.abs((q[:,0]+np.pi)%(2*np.pi)-np.pi),[.13,.24,.55,.75],[1.3785,1.3930,1.3930,1.45])-q[:,1])
+    uv=np.array(uv,float);F=[g for f in F for g in ([(f[0],f[i],f[i+1]) for i in range(1,len(f)-1)] if min(uv[v,1] for v in f)>1.27 else [f])]      # round the collar cloth and lining are folded along the same lines
+    k=ripple(uv[:,0],uv[:,1]);uv[:,1]=hem(uv[:,0],uv[:,1]);p=K.shell(T,'coat',uv,F,np.append(OUT+k,[])[:len(uv)],IN+k,C['coat'],colin=C['lining']);seam(p['V'],[tuple(f) for f in F]);p['C'][:]=[C['coat'] if len({v<len(uv) for v in f})==2 and p['V'][list(f)][:,2].min()>1.36 else c for f,c in zip(p['F'],p['C'])];coat.made=(p,uv,[tuple(f) for f in F])
 def usharp(x,z): return float(T.u_of_x(x,z))
 def trims():
     w=.0098;zs=[.375,.50,.65,.80,.95,OPEN,1.095,1.139,1.19,1.24,1.27,1.295,1.315,1.332,1.345]
@@ -379,7 +379,7 @@ def head():
 def thinlining():
     """the lining between the waist and the collar is never seen: fewer triangles there, the body stays closed"""
     import thin
-    p=coat.made[0];n=len(coat.made[1]);z=p['V'][:,2];i=[k for k,q in enumerate(S.parts) if q is p][0];S.parts[i]=thin.thinbody(p,np.nonzero((np.arange(len(z))>=n)&(z>1.10))[0],620)[0]
+    p=coat.made[0];n=len(coat.made[1]);z=p['V'][:,2];i=[k for k,q in enumerate(S.parts) if q is p][0];S.parts[i]=thin.thinbody(p,np.nonzero((np.arange(len(z))>=n)&(z>1.10)&~((z>1.27)&(p['V'][:,1]<.02)))[0],620)[0]
 def build():
     S.parts.clear();legs();fly();boots();coat();trims();coatfolds();front();brooch();neck();collar();straps();pockets();arms();hands();pot();head();thinlining();return S.parts
 # ---------------------------------------------------------------- poses
