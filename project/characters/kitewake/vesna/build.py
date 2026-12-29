@@ -60,14 +60,46 @@ def tris(): return {o.name:sum(len(p.vertices)-2 for p in o.data.polygons) for o
 def export(path,**k):
     bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',export_yup=True,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_normals=True,export_texcoords=True,export_materials='EXPORT',export_cameras=False,export_lights=False,**k);print(path,os.path.getsize(path)//1024,'kB',tris(),sum(tris().values()))
 NAME=D['name'];SECOND=[k for k in D['poses'] if k not in('stand','hang','rest')][0];OBJ=D['objects'];FACE=HERE+'/%s_face_%s.png'%(NAME,os.environ.get('FACE','calm'))
-def far(pose):
-    """distant version: every part welded to a coarse copy, 1,500 triangles in all"""
-    for name,obj,target in(('far_pilot','pilot',1000),('far_head','head',500)):
-        src=bpy.data.objects[obj]
-        if obj=='head': keep=('skull','cap','band');
-        me=src.data.copy();o=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(o);o.location=src.location
-        n=sum(len(p.vertices)-2 for p in me.polygons);m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,target/n);m.use_collapse_triangulate=True
-        dg=bpy.context.evaluated_depsgraph_get();o.data=bpy.data.meshes.new_from_object(o.evaluated_get(dg),depsgraph=dg);o.modifiers.clear()
+def tidy(old,me):
+    """a simple part: closed ones turned outwards, colour of the nearest old face, the soft normals of the old surface"""
+    import bmesh
+    from mathutils.kdtree import KDTree
+    b=bmesh.new();b.from_mesh(me)
+    if all(e.is_manifold for e in b.edges):
+        bmesh.ops.recalc_face_normals(b,faces=b.faces)
+        if b.calc_volume(signed=True)<0: bmesh.ops.reverse_faces(b,faces=b.faces)
+    b.to_mesh(me);b.free()
+    on=np.array([list(c.vector) for c in old.corner_normals]);fk=KDTree(len(old.polygons));ck=KDTree(len(old.loops))
+    for f in old.polygons: fk.insert(f.center,f.index)
+    for l in old.loops: ck.insert(old.vertices[l.vertex_index].co,l.index)
+    fk.balance();ck.balance();oc=old.color_attributes['Color'].data;nc=me.color_attributes['Color'].data;cn=[]
+    for f in me.polygons:
+        i=fk.find(f.center)[1];c=list(oc[old.polygons[i].loop_start].color_srgb)
+        for l in f.loop_indices:
+            nc[l].color_srgb=c;s=np.zeros(3);fn=np.array(f.normal)
+            for _,j,d in ck.find_n(me.vertices[me.loops[l].vertex_index].co,10):
+                n=on[j]
+                if n@fn>.25: s+=n/(d+.002)
+            cn.append(tuple(s/np.linalg.norm(s)) if np.linalg.norm(s)>1e-6 else tuple(fn))
+    me.normals_split_custom_set(cn)
+def far(pose,mt,mf,hip):
+    """distant version: every part made simple on its own, so that no layer comes through another and every lock keeps its place in the outline"""
+    import bmesh
+    for name,obj,mats in(('far_pilot','pilot',[mt]),('far_head','head',[mt,mf])):
+        at=hip if obj=='pilot' else point(J['Head'],'Head',pose);L=[]
+        for p,want,cut in D['far']:
+            if p['obj']!=obj: continue
+            q=dict(p)
+            if q.get('UV') is None and obj=='head': q['UV']=[[(0.,0.)]*len(f) for f in q['F']]
+            o=make('f',[q],mats,at,pose)[0]
+            if cut is not None:
+                b=bmesh.new();b.from_mesh(o.data);b.faces.ensure_lookup_table();bmesh.ops.delete(b,geom=[f for f,c in zip(list(b.faces),cut) if not c],context='FACES');b.to_mesh(o.data);b.free()
+            n=sum(len(f.vertices)-2 for f in o.data.polygons);m=o.modifiers.new('d','DECIMATE');m.ratio=min(1,want/n);m.use_collapse_triangulate=True;L.append(o)
+        for o in L:
+            dg=bpy.context.evaluated_depsgraph_get();me=bpy.data.meshes.new_from_object(o.evaluated_get(dg),depsgraph=dg);o.modifiers.clear();old=o.data;o.data=me;tidy(old,me)
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in L: o.select_set(True)
+        bpy.context.view_layer.objects.active=L[0];bpy.ops.object.join();L[0].name=name;L[0].data.name=name
 def pilot():
     reset();mt=material('paint');mf=material('face',FACE);hip=point(J['Hips'],'Hips','hang')
     def rel(v): return v-hip
@@ -75,9 +107,9 @@ def pilot():
     for s,n in(('Left','grip_l'),('Right','grip_r')):
         e=bpy.data.objects.new(n,None);bpy.context.scene.collection.objects.link(e);e.empty_display_size=.05
         a=(J[s+'Fingers1']+J[s+'Fingers2'])/2;f=J[s+'Fingers1']-J[s+'Hand'];f/=np.linalg.norm(f);p=np.cross(f,[0,1.,0]);p/=np.linalg.norm(p);p=p if p[2]<0 else -p;e.location=point(J[s+'Fingers1']+p*.030+f*.006,s+'Hand','hang')
+    if '--far' in sys.argv: far('hang',mt,mf,hip)
     # origin of the file: between the hips
     for o in bpy.data.objects: o.location=Vector(o.location)-Vector(hip)
-    if '--far' in sys.argv: far('hang')
     bpy.context.view_layer.update();print('grips',[tuple(round(x,3) for x in bpy.data.objects[n].location) for n in('grip_l','grip_r')]);export(OUT+'/%s_pilot.glb'%NAME)
 def rigged():
     reset();mt=material('paint');mf=material('face',FACE);sc=bpy.context.scene;ad=bpy.data.armatures.new('Rig');ar=bpy.data.objects.new('Rig',ad);sc.collection.objects.link(ar);bpy.context.view_layer.objects.active=ar;bpy.ops.object.mode_set(mode='EDIT')

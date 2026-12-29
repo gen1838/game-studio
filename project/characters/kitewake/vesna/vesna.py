@@ -28,7 +28,7 @@ def grab(fn,*a):
     return S.parts[n:]
 # ---------------------------------------------------------------- the coat: one surface from the collar to the hem
 #      z   half width, front, back. Outline read off the drawing
-BODY=[(.374,.268,.165,.245),(.480,.248,.159,.226),(.640,.220,.150,.199),(.800,.189,.137,.169),(.920,.164,.124,.144),(.990,.150,.114,.126),(1.050,.132,.101,.106),(1.108,.121,.098,.092),(1.165,.126,.111,.094),(1.232,.143,.127,.102),(1.300,.157,.117,.107),(1.332,.1715,.103,.104),(1.356,.1690,.083,.097),(1.374,.1565,.0705,.090),(1.389,.1330,.0620,.082),(1.403,.1010,.0560,.075),(1.418,.057,.0500,.060)]
+BODY=[(.374,.268,.168,.246),(.480,.248,.156,.214),(.640,.220,.143,.183),(.800,.189,.132,.160),(.920,.164,.123,.143),(.990,.150,.114,.126),(1.050,.132,.101,.106),(1.108,.121,.098,.092),(1.165,.126,.111,.094),(1.232,.143,.127,.102),(1.300,.157,.117,.107),(1.332,.1715,.103,.104),(1.356,.1670,.083,.097),(1.374,.1510,.0705,.090),(1.389,.1265,.0620,.082),(1.403,.0960,.0560,.075),(1.418,.057,.0500,.060)]
 NK=lambda z:.5*sm((z-1.385)/.05)
 def weight(P):
     """the one rule by which every layer of the coat follows the bones"""
@@ -42,10 +42,17 @@ OUT=.003;IN=-.0015;OPEN=1.050;SLIT=.80
 EDGE=lambda z:I(z,[.374,.95,1.050,1.139,1.24,1.345],[.176,.088,.080,.081,.099,.104])     # x of the gold edge: skirt and bib in one line, as drawn
 def au(u): return np.abs((np.asarray(u,float)+np.pi)%(2*np.pi)-np.pi)
 def lobes(u): a=au(u);return np.exp(-((a-1.02)/.17)**2)+np.exp(-((a-1.80)/.20)**2)+.9*np.exp(-((a-2.52)/.19)**2)     # where the long folds of the skirt stand out
-def ripple(u,z): return .017*sm((.86-np.asarray(z,float))/.46)*lobes(u)
+def ripple(u,z): return .027*sm((.93-np.asarray(z,float))/.56)*lobes(u)
 def hem(u,z):
     """the hem swings: lowest at the front corners, as drawn, up at the sides, with a dip under every long fold"""
-    d=I(au(u),[.55,.75,1.0,1.35,1.65,2.1,2.7,3.14],[-.027,-.024,-.010,.020,.033,.022,.008,.008])-.007*lobes(u);return np.asarray(z,float)+d*sm((.66-np.asarray(z,float))/.286)
+    d=I(au(u),[.55,.75,1.0,1.35,1.65,2.1,2.7,3.14],[-.027,-.024,-.010,.020,.033,.022,.008,.008])-.013*lobes(u);return np.asarray(z,float)+d*sm((.66-np.asarray(z,float))/.286)
+def seam(V,F):
+    """in front the cloth of the coat draws back under the foot of the collar, so the collar stands free on it, with its wings whole"""
+    t=np.array(NECK);w,f=I(V[:,2],t[:,0],t[:,1]),I(V[:,2],t[:,0],t[:,2]);x=np.abs(V[:,0]);y=.010-f*(1-np.minimum(x/w,.97)**2.1)**(1/2.1)+.0045
+    d=np.where(V[:,1]<0,np.maximum(0,y-V[:,1])*sm((V[:,2]-1.350)/.016)*(1-sm((x-.054)/.022)),0);n=len(V)//2;V[:n,1]+=d[:n];N_=np.zeros((n,3))      # the lining is laid anew under the moved cloth
+    for f in F:
+        for i in range(1,len(f)-1): N_[[f[0],f[i],f[i+1]]]+=np.cross(V[f[i]]-V[f[0]],V[f[i+1]]-V[f[0]])
+    N_=nrm(N_+1e-15);old=V[:n]-V[n:];N_*=np.sign((N_*old).sum()) or 1;k=sm(d[:n]/.002)[:,None];V[n:]=V[:n]-(old*(1-k)+N_*np.linalg.norm(old,axis=1)[:,None]*k)
 def coat():
     n=44;zs=[.374,.42,.49,.57,.65,.73,.80,.87,.94,1.0,OPEN,1.085,1.12,1.16,1.20,1.24,1.28,1.32,1.35,1.374,1.39,1.402,1.411,1.4175];t=np.linspace(0,2*np.pi,n,endpoint=False)
     uv,F=K.grid(np.repeat(t[None],len(zs),0),zs,True)
@@ -56,7 +63,7 @@ def coat():
         d=.030*(SLIT-zs[i])/(SLIT-.374);dup[i*n+h]=len(uv);uv.append([np.pi+d,zs[i]]);uv[i*n+h]=[np.pi-d,zs[i]]
     F=[[dup.get(v,v) if (f[0]%n)==h else v for v in f] for f in F]
     uv,F=K.cut(np.array(uv),F,front);uv,F=K.cut(uv,F,lambda q:I(np.abs((q[:,0]+np.pi)%(2*np.pi)-np.pi),[.13,.30],[1.3785,1.45])-q[:,1])
-    uv=np.array(uv,float);k=ripple(uv[:,0],uv[:,1]);uv[:,1]=hem(uv[:,0],uv[:,1]);p=K.shell(T,'coat',uv,F,np.append(OUT+k,[])[:len(uv)],IN+k,C['coat'],colin=C['lining']);coat.made=(p,uv,[tuple(f) for f in F])
+    uv=np.array(uv,float);k=ripple(uv[:,0],uv[:,1]);uv[:,1]=hem(uv[:,0],uv[:,1]);p=K.shell(T,'coat',uv,F,np.append(OUT+k,[])[:len(uv)],IN+k,C['coat'],colin=C['lining']);seam(p['V'],[tuple(f) for f in F]);coat.made=(p,uv,[tuple(f) for f in F])
 def usharp(x,z): return float(T.u_of_x(x,z))
 def trims():
     w=.0098;zs=[.375,.50,.65,.80,.95,OPEN,1.095,1.139,1.19,1.24,1.27,1.295,1.315,1.332,1.345]
@@ -98,12 +105,12 @@ def badge(T_,name,uz,off,h,col,W=None):
 EMB=pickle.load(open(HERE+'/emblems.pkl','rb'))
 def brooch(): badge(T,'goat',PIC.many(EMB['goat']),OUT+.0018,.0035,C['goldL'])
 # ---------------------------------------------------------------- standing collar
-NECK=[(1.340,.073,.0760,.077),(1.375,.0635,.0730,.070),(1.400,.0575,.0660,.064),(1.430,.0550,.0600,.060),(1.475,.0545,.0575,.059)]
+NECK=[(1.340,.073,.0760,.077),(1.375,.0630,.0730,.070),(1.400,.0565,.0655,.064),(1.433,.0525,.0575,.0605),(1.475,.0520,.0550,.0595)]
 def nweight(P):
     z=P[:,2];n=I(z,[1.37,1.43],[.5,.92]);w=weight(np.stack([P[:,0],P[:,1],np.minimum(z,1.40)],1));w={k:v*(1-n)/np.maximum(1-w['Neck'],1e-9) for k,v in w.items() if k!='Neck'};w['Neck']=n;return w
 NT=K.Torso(NECK,.010,nweight,ex=2.1);NPIC=K.Drawing(NT,440,249.2,1.447,MPP,YAW)
-TOPC=lambda u:I(np.abs(u),[.2,.9,1.6,2.4,3.15],[1.4235,1.4365,1.4500,1.4570,1.4590])     # upper edge
-GAP=lambda z:I(z,[1.36,1.378,1.400,1.4235,1.47],[.0005,.0010,.0085,.0150,.020])            # half the opening in front
+TOPC=lambda u:I(np.abs(u),[.2,.9,1.6,2.4,3.15],[1.4320,1.4430,1.4520,1.4570,1.4585])     # upper edge
+GAP=lambda z:I(z,[1.36,1.378,1.400,1.4320,1.47],[.0005,.0010,.0055,.0115,.016])            # half the opening in front
 def collar():
     def rows(gap,top,zb,m=25,k=5):
         us=[];q=np.linspace(0,1,k)
@@ -121,12 +128,12 @@ def collar():
     uv,F=rows(lambda z:GAP(z)*.45,lambda u:TOPC(u)+I(abs(u),[0,.5,1.5],[-.0045,.0008,.0012]),1.352,21,4);K.shell(NT,'inner',uv,F,-.0010,-.0040,C['white'])
     # gold edge: up the opening and round the top
     for s in(1,-1):
-        zs=[1.3745,1.386,1.400,1.413,1.4235];L=[(float(NT.u_of_x(GAP(z)-.0002,z))*s,z) for z in zs];R=[(float(NT.u_of_x(GAP(z)+.0078,z))*s,z+(.0002 if z<1.42 else .0018)) for z in zs]
+        zs=[1.3745,1.388,1.403,1.418,1.4320];L=[(float(NT.u_of_x(GAP(z)-.0002,z))*s,z) for z in zs];R=[(float(NT.u_of_x(GAP(z)+.0078,z))*s,z+(.0002 if z<1.43 else .0018)) for z in zs]
         K.plate(NT,'trim',L if s>0 else R,R if s>0 else L,.0045,.0020,[C['gold']])
     a=np.concatenate([np.linspace(.27,3.0,12),[np.pi]]);a=np.concatenate([a,2*np.pi-a[-2::-1]]);g=lambda d:[(u,TOPC(u if u<np.pi else u-2*np.pi)+d) for u in a];K.plate(NT,'trim',g(.0012),g(-.0068),.0046,.0020,[C['gold']])
-    w=NPIC.many(EMB['wingL']);c=w.mean(0);w=c+(w-c)*[.86,.88]+[.10,-.001];badge(NT,'wing',w,.0062,.0028,C['goldL']);badge(NT,'wing',w*[-1,1],.0062,.0028,C['goldL'])
+    w=NPIC.many(EMB['wingL']);c=w.mean(0);w=c+(w-c)*[.94,.94]+[.06,.004];badge(NT,'wing',w,.0062,.0028,C['goldL']);badge(NT,'wing',w*[-1,1],.0062,.0028,C['goldL'])
 def neck():
-    t=np.linspace(0,2*np.pi,20,endpoint=False);R=[ring((0,.010,z),X,Y,w,w,f,b,20,2) for z,w,f,b in((1.36,.050,.047,.052),(1.40,.046,.044,.050),(1.425,.0405,.039,.045),(1.445,.0370,.035,.041))];V,F=loft(R);k=sm((V[:,2]-1.36)/.05);part('pilot','neck',V,F,C['skin'],{'UpperChest':.5*(1-k),'Neck':.5+.5*k})
+    t=np.linspace(0,2*np.pi,20,endpoint=False);R=[ring((0,.010,z),X,Y,w,w,f,b,20,2) for z,w,f,b in((1.36,.050,.047,.052),(1.40,.046,.044,.050),(1.425,.0405,.039,.045),(1.445,.0370,.035,.041))];V,F=loft(R);k=sm((V[:,2]-1.36)/.05);part('pilot','neck',V,F,[C['lining'] if V[list(f),2].max()<1.361 else C['skin'] for f in F],{'UpperChest':.5*(1-k),'Neck':.5+.5*k})
 def straps():
     """shoulder straps along the ridge, gold on both long edges and round the outer end, a button near the collar"""
     zz=np.array([1.4085,1.4025,1.396,1.390,1.384,1.3775,1.3705]);hw=np.array([.0165,.0185,.0200,.0210,.0218,.0220,.0215])
@@ -203,13 +210,15 @@ def coatfolds():
     for L,R in(([(493,328),(491,350),(492,372)],[(493,328),(497,350),(503,376)]),([(484,353),(487,366),(488,382)],[(484,353),(493,366),(500,380)])): oncoat('fold',frompic(L,R),FOLD)
     oncoat('fold',frompic([(494,376),(499,381),(505,386)],[(494,376),(498,383),(505,389)]),DEEP,.0012)
     oncoat('fold',frompic([(352,322),(349,333),(345,345)],[(352,322),(351,333),(347,346)]),DEEP)
-    oncoat('shade',frompic([(498,552),(508,580),(519,610),(530,650),(540,690),(548,730),(553,780),(557,820),(561,905)],[(516,556),(533,590),(545,620),(555,650),(563,690),(571,740),(576,790),(581,830),(586,905)]),FOLD)
+    L,R=PIC.many([(498,552),(508,580),(519,610),(530,650),(540,690),(548,730),(553,780),(557,820),(561,905)]),PIC.many([(516,556),(533,590),(545,620),(555,650),(563,690),(571,740),(576,790),(581,830),(586,905)])
+    R[:,0]=np.minimum(R[:,0],L[:,0]+I(R[:,1],[.37,.60,.80,.95],[.27,.22,.15,.08]));oncoat('shade',np.vstack([L,R[::-1]]),FOLD)      # its left edge is traced; the drawing sees its far edge only at the outline, so its width is my own reading: one side of the fold
     oncoat('light',np.vstack([PIC.many([(319,590),(305,655),(296,740),(288,848)]),PIC.many([(326,590),(312,655),(303,740),(294,852)])[::-1]]),LITE)
     # behind and at her right side the drawing shows nothing: my own reading, after the folds in front
     for x in(1,-1):
         f=lambda q,c=FOLD:oncoat('fold',np.array(q,float)*[x,1],c)
         f([(1.72,1.150),(2.05,1.128),(2.45,1.118),(2.08,1.114),(1.74,1.126)]);f([(1.70,1.098),(2.0,1.090),(2.28,1.092),(2.0,1.078),(1.70,1.078)]);f([(1.98,1.285),(2.22,1.235),(2.52,1.205),(2.24,1.215),(2.02,1.245)])
         f([(2.10,.985),(2.19,.80),(2.24,.60),(2.27,.37),(2.02,.37),(2.06,.60),(2.08,.80)]);f([(2.86,.74),(2.92,.55),(2.96,.37),(2.78,.37),(2.83,.55)])
+    oncoat('fold',[(1.62,.88),(1.68,.72),(1.72,.55),(1.75,.36),(1.60,.36),(1.61,.55),(1.61,.72)],FOLD)
     f=lambda q:oncoat('fold',np.array(q,float)*[-1,1],FOLD);f([(1.36,.93),(1.42,.75),(1.45,.55),(1.47,.38),(1.27,.38),(1.32,.55),(1.35,.75)])
     oncoat('seamline',[(np.pi-.006,1.345),(np.pi+.006,1.345),(np.pi+.008,1.10),(np.pi+.006,.80),(np.pi-.006,.80),(np.pi-.008,1.10)],C['ink'])
 # ---------------------------------------------------------------- folds of the sleeves
@@ -274,7 +283,7 @@ def arms():
             p=frame_at(s,q)[0];g=.0065*np.exp(-((q-L1)/.045)**2);bump=.0095*np.exp(-((q-.290)/.022)**2)*np.maximum(np.cos(t-np.radians(318)),0)**2+.0045*np.exp(-((q-.178)/.016)**2)*np.maximum(np.cos(t-np.radians(345)),0)+(.0050*np.exp(-((q-.235)/.012)**2)+.0045*np.exp(-((q-.330)/.014)**2)-.0040*np.exp(-((q-.262)/.010)**2))*np.maximum(np.cos(t-np.radians(150)),0);R.append(p+(cross_(q,rr,k)-p)*(1+g/.05*np.sin(2*t+q*95)*.5+bump/.05)[:,None]);Wt.append(mix(bone(q),0) if q>.1 else bone(q))
         V,F=loft(np.array(R));names={m for w in Wt for m in w};part('pilot','sleeve'+s,V,F,C['coat'],{m:np.concatenate([np.broadcast_to(w.get(m,0.),n) for w in Wt]) for m in names})
         sleevefolds(s,S.parts[-1])
-        P,w,nn=edge(1.0,.0045-.0035*up**6);ribbon('seam',P,nn,.0022,.0009,C['ink'],lambda V:{m:np.repeat(v,4) for m,v in w.items()},closed=True)['A'][:]=0
+        P,w,nn=edge(1.0,.0045-.0035*up**6);sd=nrm(np.cross(np.roll(P,-1,0)-np.roll(P,1,0),nn))*.0008;part('pilot','seam',np.concatenate([P+sd,P-sd])+np.tile(nn,(2,1))*.0009,[(i,(i+1)%n,n+(i+1)%n,n+i)[::1 if s=='Left' else -1] for i in range(n)],DEEP,{m:np.tile(np.broadcast_to(v,n),2) for m,v in w.items()},A=np.zeros(2*n),NV=np.tile(nn,(2,1)))      # one thin line, no ink of its own
         tube('cuff',[(E-.105,.0405,1),(E-.104,.0465,1),(E-.060,.0475,1),(E-.0150,.0490,1),(E-.0148,.0435,1),(E-.050,.0400,1)],C['coat'],sharp=(1,3,4))
         W=lambda V:{s+'LowerArm':np.ones(len(V))}
         p,d,o,f=frame_at(s,E-.100);r=.0474;q=p+np.outer(np.cos(t)*r,o)+np.outer(np.sin(t)*r,f);ribbon('cuffband',q,q-p,.0085,.0022,C['gold'],W,closed=True)
@@ -405,8 +414,25 @@ def close():
     P=build();R,Tr=G.bones(stand());M=TN.merge(G.moved(P,R,Tr));f=Image.open(HERE+'/vesna_face_calm.png');o=Image.new('RGB',(2400,1600));k=0
     for c,sp,az,el in(((0,0,1.36),.42,23,2),((0,0,1.36),.42,-50,15),((0,0,1.36),.42,150,15),((-.01,-.22,1.0),.44,23,2),((-.01,-.22,1.0),.44,-30,30),((0,0,.12),.42,60,10)): o.paste(TN.view(M,az,el,np.array(c),sp,800,800,face=f,line=3),(800*(k%3),800*(k//3)));k+=1
     o.save(HERE+'/_close.png')
+def farparts():
+    """which parts the version for far away is made of and how many triangles each may keep. Every part is made simple on its own; what lies on the coat stands off it a little more, because a coarse coat would come through"""
+    want=dict(legLeft=110,legRight=110,bootLeft=90,bootRight=90,soleLeft=24,soleRight=24,coat=530,button=10,goat=40,strap=136,collar=110,inner=40,neck=36,sleeveLeft=150,sleeveRight=150,cuffLeft=40,cuffRight=40,cuffband=30,glovecuffLeft=44,glovecuffRight=44,palmLeft=32,palmRight=32,finger=24,thumbLeft=20,thumbRight=20,skull=315,ear=26,mass=310,bun=150,wisp=24);out=[];gl=0
+    for p in build():
+        n=sum(len(f)-2 for f in p['F']);k=p['name'];V=p['V'];size=np.ptp(V,0).max()
+        if p['obj']=='pot': continue
+        if k in('shade','fold') and size>.20 or k=='trim':
+            c=np.array([0,.004,0]);d=(V-c)*[1,1,0];p=dict(p,V=V+d/np.linalg.norm(d,axis=1)[:,None]*(.0030 if k=='trim' else .0045));w=int(n*(.38 if k=='trim' else .45))
+        elif k=='bell': w=max(8,int(n*.16))
+        elif k=='glint':
+            gl+=1
+            if gl>1: continue
+            p=dict(p,V=V+p['NV']*.0025);w=130
+        elif k in want: w=want[k]
+        else: continue
+        out.append((dict(p,A=np.zeros(len(V))),w,None))
+    return out
 def parts():
-    P=build();o=dict(name='vesna',parts=[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface','posed')} for p in P],J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in POSES.items()},objects=['pilot','head','pot'],face=HERE+'/vesna_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
+    pick=lambda P:[{k:p.get(k) for k in('obj','name','V','F','C','A','S','W','UV','NV','nface','posed')} for p in P];FP=[(pick([p])[0],n,c) for p,n,c in farparts()];P=build();o=dict(name='vesna',far=FP,parts=pick(P),J=J,PAR=S.PAR,ORD=G.ORD,poses={n:G.bones(f()) for n,f in POSES.items()},objects=['pilot','head','pot'],face=HERE+'/vesna_face_calm.png');o['poses']['rest']=G.bones(({},{},np.zeros(3)));pickle.dump(o,open(HERE+'/parts.pkl','wb'))
 def look(only=None):
     import toon as TN
     from PIL import Image

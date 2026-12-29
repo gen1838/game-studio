@@ -112,7 +112,7 @@ func _sow(sizes: Array) -> void:
 					slope = Vector2(x, z).normalized().rotated(dice.randf_range(-0.9, 0.9)) * -dice.randf_range(0.35, 0.8)
 				top = maxf(top, level)
 			elif not rim.is_empty() and far > rim[0] and far < rim[1] and _groups.get_noise_2d(x * 1.7, z * 1.7 + 300.0) > 1.0 - 2.0 * float(rim[2]):
-				top += float(rim[3]) * dice.randf_range(0.5, 1.0)
+				top += float(rim[3]) * dice.randf_range(0.15, 1.3)
 			base += (dice.randf() - 0.5) * 1.6 * uneven
 			high = maxf(high, top + wide * slope.length())
 			low = minf(low, base)

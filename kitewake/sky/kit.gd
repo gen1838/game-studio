@@ -22,6 +22,9 @@ var c := Bag.new()
 var r := RandomNumberGenerator.new()
 const WOOD := Color(0.42, 0.29, 0.2)
 const WOODL := Color(0.62, 0.46, 0.31)
+## Boards that have stood in rain and sun for years: the palest, and the darkest.
+const WEATHERED := Color(0.79, 0.7, 0.585)
+const WEATHERED_DARK := Color(0.61, 0.52, 0.415)
 const LIME := Color(0.96, 0.93, 0.85)
 const STONE := Color(0.6, 0.54, 0.48)
 const BLUE := Color(0.1, 0.32, 0.66)
@@ -55,6 +58,10 @@ const WIND := Vector3(1, 0, 0.25)
 func vary(k: Color, a := 0.08) -> Color:
 	var q := 1.0 + r.randf_range(-a, a)
 	return Color(clampf(k.r * q, 0, 1), clampf(k.g * q, 0, 1), clampf(k.b * q, 0, 1), k.a)
+
+## What follows is wood, whatever its colour: old boards are as grey as stone. Only the new look asks (SkySoftKit).
+func wooden(_on: bool) -> void:
+	pass
 
 # Box with its base at the origin of x; "top" shrinks the upper face.
 func box(x: Transform3D, z: Vector3, k: Color, top := 1.0, wob := 0.0) -> void:
@@ -215,8 +222,9 @@ func pennant(p: Vector3, h: float, l: float, k: Color, k2 := Color(-1, 0, 0)) ->
 		pts.append(p + Vector3(0, h - 0.8 - t * t * l * 0.12, 0) + d * t * l + side * sin(t * 7.0 + p.x) * 0.35 * l * 0.2 * t); w.append(lerpf(0.75, 0.08, t) * l * 0.13)
 	strip(pts, w, Vector3.UP, k, k2)
 
-func washing(a: Vector3, b: Vector3, ks: Array, sz := 1.8) -> void:
-	beam(a - Vector3(0, 5, 0), a, 0.16, WOODL); beam(b - Vector3(0, 5, 0), b, 0.16, WOODL)
+## `posts`: how far down the two posts reach.
+func washing(a: Vector3, b: Vector3, ks: Array, sz := 1.8, posts := Vector2(5.0, 5.0)) -> void:
+	beam(a - Vector3(0, posts.x, 0), a, 0.16, WOODL); beam(b - Vector3(0, posts.y, 0), b, 0.16, WOODL)
 	var n := int((b - a).length() / (sz * 1.15)); var d := WIND.normalized()
 	for i in n:
 		var p := func(t: float) -> Vector3: return a.lerp(b, t) - Vector3(0, sin(t * PI) * 0.7, 0)
@@ -333,13 +341,12 @@ func deck(l: float, w: float) -> void:
 	for i in n:
 		var z := (i + 0.5) * l / n - l * 0.5
 		var pale := i < 3 or i >= n - 3
-		box(at(Vector3(r.randf_range(-0.12, 0.12), -0.5, z)), Vector3(w, 0.5, l / n - 0.12), LIME if pale else vary(WOODL, 0.12))
-	box(at(Vector3(0.0, -0.56, 0.0)), Vector3(w - 0.4, 0.42, l - 0.4), WOODL.darkened(0.22)) # joists: without them cloud shines through every gap, and from afar the deck flickers
-	box(at(Vector3(0.0, -0.46, 0.0)), Vector3(0.7, 0.5, l * 0.72), LIME)
+		box(at(Vector3(r.randf_range(-0.12, 0.12), -0.5, z)), Vector3(w, 0.5, l / n - 0.12), LIME.darkened(r.randf_range(0.02, 0.12)) if pale else WEATHERED.lerp(WEATHERED_DARK, r.randf()))
+	box(at(Vector3(0.0, -0.56, 0.0)), Vector3(w - 0.4, 0.42, l - 0.4), WEATHERED_DARK.darkened(0.15)) # joists: without them cloud shines through every gap, and from afar the deck flickers
 	for q: float in [-1.0, 1.0]:
 		beam(Vector3(q * w * 0.5, -0.3, -l * 0.5), Vector3(q * w * 0.5, -0.3, l * 0.5), 0.7, LIME)
 	for i in 5: # a gangway to the land
-		box(at(Vector3(-w * 0.5 - 1.6 - i * 2.8, -0.55 - i * 0.12, 4.0)), Vector3(2.6, 0.4, 7.0), vary(WOODL, 0.12))
+		box(at(Vector3(-w * 0.5 - 1.6 - i * 2.8, -0.55 - i * 0.12, 4.0)), Vector3(2.6, 0.4, 7.0), WEATHERED.lerp(WEATHERED_DARK, r.randf()))
 
 # A gear wheel standing upright, its middle at the origin, turning round Z.
 func gear(q: float, thick: float, teeth: int, k: Color, spokes := 6) -> void:

@@ -1,0 +1,74 @@
+{
+  "order": 16,
+  "title": "Kind Regards",
+  "about": "Fly {otto}'s bell to {halfloaf}. {vesna} guards you.",
+  "story": "a2_f16",
+  "sea_level": 80,
+  "time_of_day": 15,
+  "load": {"id": "bell", "weight": "heavy", "scale": 0.5, "hang": [2.3, 0.2, -0.8]},
+  "islands": ["goat_island", "halfloaf", "halfloaf_tower"],
+  "new_islands": {
+    "goat_island": {
+      "centre": [-590, 165, 2900], "radius": 100, "depth": 150,
+      "hills": [
+        {"at": [-600, 165, 2835], "foot": 52, "top": 14, "height": 120},
+        {"at": [-600, 165, 2965], "foot": 52, "top": 14, "height": 140}
+      ],
+      "decks": {"harbour": {"at": [-480, 167, 2900], "yaw": 0, "length": 60, "width": 30}},
+      "note": "Mind the Goat: two horns and a saddle, place from the map of the environment role. The deck hangs on the side that looks towards Halfloaf. A first shape, not baked."
+    }
+  },
+  "race_to": "halfloaf.harbour",
+  "start": {"position": [-440, 215, 2880], "yaw": 80, "pitch": 0, "speed": 30},
+
+  "air": [
+    {"id": "cloud_north", "kind": "cloud", "at": [420, 130, 3120], "size": [300, 110, 220]}
+  ],
+
+  "kites": [
+    {"id": "vesna", "pilot": "vesna", "friend": true, "long_shots": true, "start": {"position": [-395, 226, 2898], "yaw": 80, "speed": 30}},
+    {"id": "raider_a", "from": "first", "pilot": "raider", "bird": "gannet", "start_hull": 0.33, "start": {"position": [-430, 310, 2620], "yaw": 100, "speed": 34}},
+    {"id": "raider_b", "from": "second", "pilot": "raider", "bird": "heron", "start_hull": 0.66, "start": {"position": [700, 300, 2400], "yaw": 230, "speed": 34}},
+    {"id": "raider_c", "from": "home", "pilot": "raider", "bird": "gannet", "target": "vesna", "start_hull": 0.66, "start": {"position": [560, 330, 3060], "yaw": 300, "speed": 34}},
+    {"id": "raider_d", "from": "home", "pilot": "raider", "bird": "gannet", "target": "vesna", "start_hull": 0.66, "start": {"position": [640, 340, 2420], "yaw": 240, "speed": 34}}
+  ],
+
+  "places": {"over_harbour": [1160, 240, 2560]},
+
+  "steps": [
+    {"id": "calm", "piece": "until", "when": [{"after": "a2_f16_120"}, {"at": 20}], "place": "halfloaf.harbour", "goal": "a2_f16_goal"},
+    {"id": "first", "piece": "fight", "against": "raider_a", "hint": "a2_f16_hint",
+      "checkpoint": {"position": [-250, 225, 2850], "yaw": 80, "speed": 30, "kites": {"vesna": {"position": [-255, 230, 2880], "yaw": 80, "speed": 31}}}},
+    {"id": "between", "piece": "until", "when": [{"after": "a2_f16_240"}, {"since": 25}], "place": "halfloaf.harbour",
+      "checkpoint": {"position": [-60, 228, 2810], "yaw": 80, "speed": 30, "kites": {"vesna": {"position": [-65, 233, 2840], "yaw": 80, "speed": 31}}}},
+    {"id": "second", "piece": "fight", "against": "raider_b",
+      "checkpoint": {"position": [150, 230, 2780], "yaw": 80, "speed": 30, "kites": {"vesna": {"position": [145, 235, 2810], "yaw": 80, "speed": 31}}}},
+    {"id": "home", "piece": "land", "on": "halfloaf.harbour", "leads": 250, "hint": "a2_f16_hint_2", "hint_when": {"since": 3},
+      "others": {"vesna": {"pilot": "racer", "patience": 900, "ahead": 60, "path": [{"fly": [640, 245, 2660]}, {"fly": [950, 245, 2520]}, {"circle": "over_harbour", "to": 600}]}},
+      "checkpoint": {"position": [330, 235, 2740], "yaw": 80, "speed": 30, "kites": {"vesna": {"position": [430, 245, 2740], "yaw": 80, "speed": 31}}}}
+  ],
+  "failed": [{"when": {"step": "home", "kite": "vesna", "hull_below": 0.12}, "then": "checkpoint"}],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f16_250", "when": {"back": 3, "falls": 1}},
+    {"say": "a2_f16_260", "when": {"back": 3, "after": "a2_f16_250"}, "repeat": 10},
+    {"say": "a2_f16_100", "when": {"at": 1.5}},
+    {"say": "a2_f16_110", "when": {"after": "a2_f16_100"}},
+    {"say": "a2_f16_120", "when": {"after": "a2_f16_110", "wait": 1}},
+    {"say": "a2_f16_130", "when": {"step": "first"}},
+    {"say": "a2_f16_140", "when": {"after": "a2_f16_130"}},
+    {"say": "a2_f16_150", "when": {"felled_by_friend": "raider_a"}},
+    {"say": "a2_f16_160", "when": {"after": "a2_f16_150"}},
+    {"say": "a2_f16_170", "when": {"after": "a2_f16_160"}},
+    {"say": "a2_f16_180", "when": {"felled_by_friend": "raider_b"}},
+    {"say": "a2_f16_200", "when": [{"dodge": "stayed"}, {"dodge": "late"}, {"dodge": "early"}]},
+    {"say": "a2_f16_210", "when": [{"step": "between", "after": "a2_f16_170"}, {"step": "between", "since": 4, "unsaid": "a2_f16_150"}]},
+    {"say": "a2_f16_220", "when": {"after": "a2_f16_210"}},
+    {"say": "a2_f16_230", "when": {"after": "a2_f16_220"}},
+    {"say": "a2_f16_240", "when": {"after": "a2_f16_230"}},
+    {"say": "a2_f16_270", "when": {"step": "home"}},
+    {"say": "a2_f16_280", "when": [{"after": "a2_f16_270", "in_front": "raider_c"}, {"after": "a2_f16_270", "in_front": "raider_d"}]},
+    {"say": "a2_f16_290", "when": [{"kite": "raider_c", "struck": 2}, {"kite": "raider_d", "struck": 2}]}
+  ]
+}

@@ -20,10 +20,19 @@ static func of(mesh: ArrayMesh, wide: float, most: int, eye: float) -> ArrayMesh
 		place.append(spot[name])
 	var flat: PackedVector3Array = [] # which way each triangle looks
 	var half: Dictionary[Vector2i, int] = {} # from place to place -> the triangle's corner it starts at
+	var still: Dictionary[int, bool] = {} # places that stay where they are
 	for i in range(0, tri.size(), 3):
 		flat.append((at[tri[i + 2]] - at[tri[i]]).cross(at[tri[i + 1]] - at[tri[i]]).normalized())
 		for k in 3:
-			half[Vector2i(place[tri[i + k]], place[tri[i + (k + 1) % 3]])] = i + k
+			var way := Vector2i(place[tri[i + k]], place[tri[i + (k + 1) % 3]])
+			if half.has(way): # two parts of the rock touch along this edge: nobody can say which planes belong together
+				still[way.x] = true
+				still[way.y] = true
+			half[way] = i + k
+	for one in half:
+		if not half.has(Vector2i(one.y, one.x)):
+			still[one.x] = true
+			still[one.y] = true
 	var edges: Array[Array] = [] # [how much it counts, corner in one triangle, corner in the other, whether it is broken]
 	for one in half:
 		var back := Vector2i(one.y, one.x)
@@ -63,13 +72,13 @@ static func of(mesh: ArrayMesh, wide: float, most: int, eye: float) -> ArrayMesh
 		var sum := Vector3.ZERO
 		for into: Vector3 in pull[corner]:
 			sum += into
-		if sum.length() < 0.2:
+		if sum.length() < 0.2 or still.has(place[corner]):
 			continue
 		sum = sum.normalized()
 		var tight := 1.0
 		for into: Vector3 in pull[corner]:
 			tight = minf(tight, into.dot(sum))
-		go[corner] = sum * minf(wide / maxf(tight, 0.5), least[corner] * 0.38)
+		go[corner] = sum * minf(minf(wide / maxf(tight, 0.5), wide * 1.1), least[corner] * 0.38)
 	for turn in 6: # no triangle may turn over
 		var good := true
 		for i in range(0, tri.size(), 3):
@@ -89,19 +98,24 @@ static func of(mesh: ArrayMesh, wide: float, most: int, eye: float) -> ArrayMesh
 		var b := tri[_next(edge[1])]
 		var c := tri[edge[2]] # at b's place
 		var d := tri[_next(edge[2])] # at a's place
+		# Also where nothing has moved: a hole's rim must be told all the way round.
+		if a != d:
+			(round_.get_or_add(place[a], {}) as Dictionary).get_or_add(d, []).append(a)
+		if b != c:
+			(round_.get_or_add(place[b], {}) as Dictionary).get_or_add(b, []).append(c)
 		if go[a] == Vector3.ZERO and go[b] == Vector3.ZERO and go[c] == Vector3.ZERO and go[d] == Vector3.ZERO:
 			continue
 		_add(tri, at, b, a, d)
 		_add(tri, at, b, d, c)
-		round_.get_or_add(place[a], {})[d] = a
-		round_.get_or_add(place[b], {})[b] = c
 	for one in round_: # the holes where several strips meet
 		var next: Dictionary = round_[one]
 		while not next.is_empty():
 			var loop: Array[int] = [next.keys()[0]]
 			while next.has(loop[-1]):
-				var to: int = next[loop[-1]]
-				next.erase(loop[-1])
+				var here := loop[-1]
+				var to: int = next[here].pop_back()
+				if next[here].is_empty():
+					next.erase(here)
 				if to == loop[0]:
 					break
 				loop.append(to)

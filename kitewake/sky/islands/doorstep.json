@@ -1,6 +1,8 @@
 {
   "makes": "Honey, and wax for wing cloth",
   "seed": 11,
+  "decks": {"gran": "paving", "bea": "hives", "hob": "roof", "nell": "washing", "sten": "stone", "ada": "tidy", "pasco": "balcony"},
+  "moved": [{"from": [35.2, 76.3], "to": [48.2, 88.7], "yaw": 0.9}, {"from": [26.6, 81.3], "to": [34.8, 93.0], "yaw": 0.55}, {"from": [16.4, 68.4], "to": [59.0, 83.0], "yaw": 0.8}, {"from": [60, 3], "to": [57.6, 3]}],
   "colours": {"rock_a": "#b8a27e", "rock_b": "#8f7a60", "crack": "#3d334a", "grass_a": "#aeb769", "grass_b": "#7f9150", "wall": "#f7f4e8", "roof": "#dfc387", "trim": "#7ea4b8"},
   "band": 0.07, "cell": 1.6, "triangles": [72000, 13000],
   "hill": {"levels": [0, 13, 30, 42, 59, 71, 88, 100, 114], "drift": [4, -4], "wobble": 0.09,
@@ -26,6 +28,8 @@
   "damp": 34,
   "masonry": {"stones": ["#b8a27e", "#a8936f", "#c4b18e", "#9a866a"], "rubble": 260, "from": 2.2, "to": 5.0, "feet": [0, 0, 0, 31, 72]},
   "last": [
+    {"type": "path", "through": [[-84, 52], [-87, 44], [-86, 36]], "wide": 2.0},
+    {"type": "path", "through": [[-70, 72], [-78, 74]], "wide": 2.0},
     {"type": "roots", "count": 46, "y": [-30, -9], "size": [4, 9]},
     {"type": "lip", "size": [0.8, 1.7]},
     {"type": "tufts", "every": 3, "size": [0.7, 1.1], "colour": ["#7f9150", "#93a45c"]}
