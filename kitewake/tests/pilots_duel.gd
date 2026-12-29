@@ -90,6 +90,11 @@ class Person:
 	var rival: Rival
 	var chance := RandomNumberGenerator.new()
 	var skill: Dictionary
+	## Lets the nose down and turns softly when he gets slow, as whoever feels the kite getting weak does. Off, a
+	## long hard turn after somebody ends at 16 m/s and never stops. Flight 18 asks for it; the others were measured without.
+	var keeps_speed := false
+	## The whistle is for somebody else: he goes on chasing and shooting. Flight 20.
+	var bystander := false
 	## Set to a time after the pennant to slip exactly then.
 	var slip_at := -1.0
 
@@ -103,6 +108,7 @@ class Person:
 	var _calm := 0.0
 	var _coming_down := false
 	var _late := 0.0
+	var _slow := false
 	var _wander := Vector2.ZERO
 	var _past: PackedVector3Array = []
 	var _past_velocity: PackedVector3Array = []
@@ -125,19 +131,19 @@ class Person:
 		var there: Vector3 = _past[back] + old * _late * 0.7
 		_wander += _wander * (-delta / 0.4) + Vector2(chance.randfn(), chance.randfn()) * skill["wander"] * sqrt(2.0 * delta / 0.4)
 
-		if rival._warned_at != _attack and rival.state == Rival.WARN:
+		if rival._warned_at != _attack and rival.state == Rival.WARN and not bystander:
 			_attack = rival._warned_at
 			_answered = false
 			_count += 1
 			_side = -_side
 			_seen = chance.randf() > skill["miss"] or slip_at >= 0.0
 			_notices = _time + (slip_at if slip_at >= 0.0 else maxf(0.25, chance.randfn(skill["react"], skill["spread"])))
-		var under_fire := rival.state in Rival.ATTACKING
+		var under_fire := rival.state in Rival.ATTACKING and not bystander
 		if next_plan != &"" and _count >= change_after and rival.state in Rival.REPOSITIONING:
 			plan = next_plan
 			dives = plan in [CLIMB, WARM]
 			next_plan = &""
-		if rival.state in [Rival.WARN, Rival.VOLLEY] and _seen and not _answered and _time >= _notices:
+		if rival.state in [Rival.WARN, Rival.VOLLEY] and not bystander and _seen and not _answered and _time >= _notices:
 			_answered = true
 			if slips:
 				asked.slip = Vector2(_side, 0.0)
@@ -157,6 +163,7 @@ class Person:
 		var climbs := plan == FROM_ABOVE and not _coming_down
 		var chases := rival.state == Rival.LEAVE or rival.state == Rival.PASS and (passed or rival.head_on) \
 				or plan in [CHASE, FROM_ABOVE] and (not under_fire or rival.head_on and rival.state != Rival.PASS)
+		chases = chases or bystander
 		var wish: Vector3 = Rival._pitched(ahead, 0.0)
 		var gain := 1.5
 		if climbs and (distance > 130.0 or not chases):
@@ -186,12 +193,19 @@ class Person:
 			wish = Rival._pitched(wish, 3.0)
 		var turn := Vector2(ahead.x, ahead.z).angle_to(Vector2(wish.x, wish.z))
 		asked.steer = Vector2(turn * maxf(cos(model.pitch), 0.3), asin(clampf(wish.y, -1.0, 1.0)) - model.pitch) * gain / model.turn_rate(model.speed)
+		if keeps_speed:
+			_ease(model, asked)
 		if plan == HOLDS_UP:
 			var to_him := Vector2(ahead.x, ahead.z).angle_to(Vector2(shaken.x, shaken.z))
 			asked.steer = Vector2(clampf(to_him * float(skill["gain"]) / model.turn_rate(model.speed), -1.0, 1.0), 1.0)
 			chases = true
 		asked.fire = chases and not model.stalled and in_view and distance < 220.0 and rad_to_deg(ahead.angle_to(target)) < skill["cone"]
 		return asked
+
+	func _ease(model: FlightModel, asked: KiteInput) -> void:
+		_slow = model.speed < (28.0 if _slow else 23.0)
+		if _slow:
+			asked.steer = Vector2(clampf(asked.steer.x, -0.5, 0.5), clampf((deg_to_rad(-10.0 if model.position.y > 180.0 else 0.0) - model.pitch) * 4.0, -1.0, 1.0))
 
 
 var time := 0.0
@@ -324,6 +338,8 @@ func _fly_bolts() -> void:
 		if Geometry3D.get_closest_point_to_segment(mark.position, from, bolt["at"]).distance_to(mark.position) < radius:
 			if mine:
 				var hurt: float = _damage * clampf(bolt["speed"] / _level, _force.x, _force.y) * (_open_times if rival.open else 1.0)
+				if rival.has_method(&"before_hit"):
+					rival.call(&"before_hit", hurt)
 				him.hull = maxf(him.hull - hurt, minf(him.hull, rival.hull_floor))
 				if not dealt.is_empty():
 					dealt[-1] += hurt

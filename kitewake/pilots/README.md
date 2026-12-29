@@ -6,9 +6,11 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
 |---|---|---|
 | `rival` | The first rival | see below |
 | `barnaby` | Attacks out of the sun, rolls, shuns cloud | |
-| `vesna` | Flight 4: like `rival`, not showing off. With `long_shots` (16, 18): one bolt from 200 to 260 m, aimed where your turn takes you, then she apologises, straight and open. From half hull two shots, open only if both miss. As a `friend` she flies beside you and shoots raiders in front of her | `long_shots`; `place`: stays there until you are within 200 m |
+| `vesna` | Flight 4: like `rival`, not showing off. With `long_shots` (16, 18): one bolt from 200 to 260 m, aimed where your turn takes you, then she apologises, straight and open. From half hull two shots, open only if both miss. With `runs` (18): she keeps her distance; wait behind rock and she comes to look, once at each rock, with wings spread in front of you, then slips off behind it. As a `friend` she flies beside you and shoots raiders in front of her | `long_shots`; `place`: stays there until you are within 200 m |
 | `fergus` | Hides in the nearest cloud with a false bell; from half hull comes to yours. States `hide`, `comes_out` | |
-| `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird` |
+| `maud` | Flight 26. Strikes whoever is slow or beneath her, open while she climbs back beneath you. Three parts of her hull: `part`, signals `part_begun(part)` and `good_moment_came(number)` | `part`: begins there |
+| `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird`; `ignores_you` with `target` (20): never fights you, hull `fight.metal_raider_hull` |
+| `guarded` | Flight 20: Ilka. Notices nothing. Each volley that hits costs a third; signal `volley_hit(count)`; `mend()` after a wave | `path`, `loop`, `speed` |
 | `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost` | `behind`, `reach`, `torn` |
 | `lost` | Rings in cloud, answers, bolts once. `state`: `calling`, `bolting`, `found`; then give the kite a `follower` | `place` |
 | `patrol` | Must not see you: `sees` 0 to 1, `state` `flying`, `looking`, `caught` | `path`, `loop`, `speed`, `looks` (`around`, `ahead`, `back`), `lamp` (false: a mirror), `kind` |
