@@ -7,7 +7,7 @@ By ux, 29 December 2026. For the picture session on the owner's PC. Nothing here
 | | 1. The brush | 2. The sailcloth |
 |---|---|---|
 | Idea | No panels at all. Words are painted by one loaded brush; dark strokes hold the facts, red means danger | One source, the kite: patched cloth, bent spar, cord, stitches. Each piece is tied to something and has a job |
-| Darks against our light sky | Indigo strokes that come in from the edge; shaded deck; the blue hour | Indigo-dyed cloth; shaded wood; the floor of a dark loft |
+| Darks against our light sky | Indigo strokes that come in from the edge; shaded deck; the blue hour | Indigo-dyed cloth; shaded wood; a dark sewing table |
 | Made with love in one place | The end of a stroke, where the bristles lift | Lashings, stitches and patches |
 | Risk | Too empty, or like a poster | Too many props |
 
@@ -76,13 +76,13 @@ By ux, 29 December 2026. For the picture session on the owner's PC. Nothing here
 
 ## 3B. Choosing a flight, the sailcloth
 
-> A finished 16:9 screen from an original flying game where the player chooses the next journey, painted like the attached pictures. View straight down on the dark floor of a sail loft: wide old planks, dark brown, worn paler along the path where people walk. An old cream and orange kite wing, too patched to fly, is spread across the floor and fills two thirds of the picture, cut by the left edge. It serves as a chart. Five small islands are painted on its cloth in faded green, brick red and grey.
+> A finished 16:9 screen from an original flying game where the player chooses the next journey, painted like the attached pictures. View straight down on a long sewing table under the roof of an old harbour house: wide dark brown planks, worn paler along the edge where people lean, with a few old needle scratches. A cream and orange kite wing, too often mended to fly, is spread along the table and fills two thirds of the picture, cut by the left edge. Its patches are cream, grey and faded blue. It serves as a chart. Three small islands are painted on its cloth by hand, in faded green, ochre and grey. Farther along lies one dark, bare patch without a name. The rest of the cloth is empty.
 >
-> The journeys already flown are sewn across the cloth from island to island in thick orange thread, stitch by stitch, slightly crooked. The next one is only a dotted line of blue chalk from the third island to the fourth, and there the needle waits, with its thread still in it, beside a small brass bell used as a weight. At the edge of the cloth stand two worn leather boots, taken off; the toes of two grey woollen socks just enter the picture from below.
+> The two journeys already flown are sewn from island to island in thick orange thread, stitch by stitch, slightly crooked. The next one is only a dotted line of blue chalk that leaves the third island and ends on empty cloth. There the needle waits, with the orange thread still in it, beside a small brass bell used as a weight. A worn brown leather post satchel lies on the corner of the table, its strap trailing over the edge of the cloth.
 >
 > On the bare dark planks at the lower right, with no panel, in a warm cream bookish serif: "First Whistle" large, and under it, small: "Pasco's Stairs", "The Letter".
 >
-> One window, out of the picture at the upper left, throws a soft warm patch of morning light over the needle and the third island; the rest lies in calm brown shadow. Matte paint, shade with clear edges, detail at needle, knots and patches only. No parchment, compass, gears, copper, coins, candles, frames, boxes or buttons. No other words, no signature.
+> One small roof window, out of the picture at the upper left, throws a soft warm patch of morning light over the needle and the third island; the rest lies in calm brown shadow. Matte paint, shade with clear edges, detail at needle, knots and patches only. No people, shoes, red cloth, parchment, compass, gears, copper, coins, candles, frames, boxes or buttons. No other words, no signature.
 
 ---
 
@@ -95,10 +95,13 @@ By ux, 29 December 2026. For the picture session on the owner's PC. Nothing here
 | KITEWAKE, SLIP!, figures | Our own drawn letters | SLIP! once for each language |
 | Everything in serif | Real type in a free font, any language | Painted words are only the pattern for it |
 | Torn wing bay | Being ordered from the kite's artist | Without it, this screen shows no damage |
-| Hung sail, loft floor, blue hour | Real scene or one large painted picture | Cost and clicking not tested |
+| Hung sail, blue hour | Real scene or one large painted picture | Cost and clicking not tested |
+| Sewing table with the wing | One painted picture without islands or thread | Must hold 28 flights; cost and clicking not tested |
+| Islands on the wing | A separate painted piece each, shown once she has been there; Sunday a dark patch without a name | Needs the story's record of places visited |
+| Orange stitches, chalk line, needle | Drawn by code along each route, stitch by stitch | Slightly uneven, never a plain dashed line |
 | Light | Neutral painting, tinted by the hour | Strong painted sun would clash with evening flights |
 | Empty red beside SLIP! | The true button is put there by the game | Buttons are never painted |
 
 **Left out on purpose, still to be placed:** height, sight on a rival ahead, mirror, "Slow!", "Low!", goal, pause. "Practise flying" joins the menu later. In 2A and 2B the attack comes from behind, as in the rules.
 
-**For the owner and narrative:** the loft, the wing as a chart and the boots are new ideas, not in the story yet. The boots nod to the owner's guide, where pilots walk a painted map without shoes; the wing and the thread are ours.
+**By narrative's answer:** the wing is Tam's own, from her second kite (the one she flies now is called *Third Attempt*). It lies on the long sewing table under the roof of Doorstep's harbour house, with her post satchel and her own small brass bell. An island is painted on it only once she has been there. Using a wing as the chart is still a proposal until the owner approves a painting.
