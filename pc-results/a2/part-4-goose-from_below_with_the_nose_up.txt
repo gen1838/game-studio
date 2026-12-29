@@ -1,0 +1,22 @@
+== test_flights_goose.gd:test_from_below_with_the_nose_up, 71 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE from below 1 near her, second:metres/above/speed: 25:43/16/26/0.0 26:38/7/22/0.8 27:18/3/21/0.2
+NOTE from below 2 near her, second:metres/above/speed: 25:38/12/26/0.3 26:33/5/22/0.5 27:13/0/22/0.1 28:10/-0/21/0.6 29:32/6/25/0.3 44:46/18/25/0.0 45:39/10/22/0.8 46:21/6/20/0.2
+NOTE from below 3 near her, second:metres/above/speed: 25:49/16/29/0.0 26:38/6/25/0.8 27:23/1/23/0.6 28:28/-1/20/1.0 29:24/-1/18/1.0
+NOTE from below 4 near her, second:metres/above/speed: 20:46/16/30/0.0 21:40/6/26/0.8 22:36/1/23/1.0 23:23/-1/21/0.3 24:27/-1/19/1.0 25:19/-2/17/0.9 26:18/1/18/0.5 27:39/6/20/0.3 43:44/16/25/0.0 44:39/9/21/0.9 45:20/6/20/0.3
+NOTE from below 5 near her, second:metres/above/speed: 38:40/11/29/0.1 39:22/3/26/0.2 40:14/-0/22/1.0 41:20/-1/20/1.0 42:33/-1/17/1.0 43:28/-1/15/0.9 44:38/1/16/0.8 45:39/2/16/0.8 46:34/3/16/0.7 47:30/4/16/0.7 48:26/5/16/0.7 49:24/5/16/0.7 50:27/6/16/0.9 51:39/9/16/0.5 52:56/12/19/0.1 68:42/16/24/0.0 69:20/10/22/0.0
+NOTE from below 6 near her, second:metres/above/speed: 52:57/14/33/0.0 53:37/5/30/0.7 54:29/0/28/0.9 55:23/-1/25/0.2 56:23/-2/23/1.0 57:25/-1/22/0.7 58:43/5/23/0.2 73:46/18/26/0.0 74:36/9/22/0.9 75:15/4/20/0.3
+NOTE from below 7 near her, second:metres/above/speed: 25:42/11/29/0.0 26:35/4/25/0.7 27:35/0/22/1.0 28:23/-1/21/0.9 29:25/-2/18/1.0 30:49/-2/16/1.0 31:38/-0/15/0.8 32:25/1/16/0.8 33:40/3/16/0.8 34:29/4/16/0.7 35:39/4/16/0.8 36:40/5/16/0.7 37:29/6/16/0.7 38:42/6/16/0.7 39:43/6/16/0.7 40:34/7/16/0.7 41:25/7/16/0.7 42:17/8/16/0.7 43:17/8/16/0.8 44:30/11/16/0.6 45:48/14/19/0.1 61:56/21/25/0.0 62:34/13/23/0.0 63:14/7/22/0.0
+NOTE from below 8 near her, second:metres/above/speed: 27:38/12/26/0.3 28:34/5/22/0.5 29:13/1/22/0.1
+NOTE from below 9 near her, second:metres/above/speed: 20:39/12/29/0.2 21:34/4/25/0.5 22:37/1/22/0.9 23:22/-1/21/0.9 24:24/-1/18/1.0 25:21/-2/17/1.0 26:18/-0/16/0.8 27:36/5/18/0.3 28:56/10/22/0.0 43:47/21/25/0.0 44:37/13/22/0.8 45:24/9/20/0.3 46:5/7/20/0.2 47:14/6/19/0.1 48:33/11/23/0.0 63:53/24/26/0.0 64:35/16/23/0.6 65:25/10/20/0.5
+NOTE from below 10 near her, second:metres/above/speed: 52:48/12/32/0.0 53:37/3/29/0.8 54:30/-0/26/1.0 55:19/-1/24/0.9 56:12/-2/21/1.0
+FLOWN The Goose, ten times from below: [27.5, 47.1, 30.3, 45.8, 158.9, 75.7, 63.0, 28.8, 65.7, 56.2]
+FAIL test_flights_goose.gd:test_from_below_with_the_nose_up
+     all catch her without the brake within 90 s, the slowest after 159
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 68172 test_flights_goose.gd:test_from_below_with_the_nose_up FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

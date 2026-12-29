@@ -1,0 +1,7 @@
+== test_flights_ring.gd:test_ladle_by_ear, 18 s, code 0
+FLOWN Ring for {ladle}, by ear 1: 46 s, steps at [29.1, 44.1], falls 0, missed decks 0, knocks 0, stalls 0, where [], spoken ["a2_f5_100", "a2_f5_110", "a2_f5_120", "a2_f5_130", "a2_f5_180"]
+FLOWN Ring for {ladle}, by ear 2: 46 s, steps at [29.0, 44.1], falls 0, missed decks 0, knocks 0, stalls 0, where [], spoken ["a2_f5_100", "a2_f5_110", "a2_f5_120", "a2_f5_130", "a2_f5_180"]
+TIME 15229 test_flights_ring.gd:test_ladle_by_ear ok
+CHECKS passed=1 failed=0
+
+all passed

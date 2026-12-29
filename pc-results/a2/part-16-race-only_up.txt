@@ -1,0 +1,11 @@
+== test_flights_race.gd:test_only_up, 129 s, code 0
+NOTE race, only holds up 1: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 0 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 2: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 3: apart 316 m at most, 175 in the middle, further than 250 m for 27% of the time; his lead 12 to 297 m; first barnaby, landed { "barnaby": 141.2 }
+NOTE race, only holds up 4: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 5: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up: player first in 0 of 5
+TIME 126358 test_flights_race.gd:test_only_up ok
+CHECKS passed=1 failed=0
+
+all passed

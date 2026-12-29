@@ -1,0 +1,18 @@
+== test_flights_regards.gd:test_they_go_for_her, 108 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, they go for her, straight 1: 53 s, ended true, steps at [51.4], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "120", "280"]
+FLOWN Kind Regards, they go for her, slow 1: 74 s, ended true, steps at [71.5], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "y_1", "120", "280"]
+FLOWN Kind Regards, they go for her, helps 1: 72 s, ended true, steps at [70.0], falls 0 [], her hull 0.44, fallen ["raider_c"], struck { "raider_c": 4 }, spoken ["270", "100", "110", "120", "280", "290"]
+FLOWN Kind Regards, they go for her, shows 1: 120 s, ended false, steps at [], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "280", "120", "y_1"]
+FAIL test_flights_regards.gd:test_they_go_for_her
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 106076 test_flights_regards.gd:test_they_go_for_her FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

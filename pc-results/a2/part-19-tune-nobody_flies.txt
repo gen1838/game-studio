@@ -1,0 +1,6 @@
+== test_flights_tune.gd:test_nobody_flies, 11 s, code 0
+FLOWN Tune, never touches the stick:60 s, ended false, steps at [], falls 0 [], spoken ["100", "1", "1", "2"]
+TIME 7617 test_flights_tune.gd:test_nobody_flies ok
+CHECKS passed=1 failed=0
+
+all passed

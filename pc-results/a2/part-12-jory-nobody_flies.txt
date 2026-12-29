@@ -1,0 +1,6 @@
+== test_flights_jory.gd:test_nobody_flies, 12 s, code 0
+FLOWN never touches the stick:60 s, ended false, steps at [10.8], falls 0 [], spoken ["100", "110", "120", "130", "170", "1", "170", "1", "2"]
+TIME 9366 test_flights_jory.gd:test_nobody_flies ok
+CHECKS passed=1 failed=0
+
+all passed

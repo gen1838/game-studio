@@ -1,0 +1,6 @@
+== test_flights_tune.gd:test_tune_expert, 17 s, code 0
+FLOWN Tune, expert 1:103 s, ended true, steps at [22.8, 86.8, 100.3], falls 0 [], spoken ["100", "130", "140"]
+TIME 14047 test_flights_tune.gd:test_tune_expert ok
+CHECKS passed=1 failed=0
+
+all passed

@@ -1,0 +1,14 @@
+== test_flights_goose.gd:test_a_fall_in_every_step, 51 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, falling in letter: 123 s, { "for": 5.01666666666665, "fell": true, "back": "letter", "had": 0, "has": 0 }, ended true, falls 1
+FLOWN The Goose, falling in shoes: 112 s, { "for": 5.01666666666665, "fell": true, "back": "shoes", "had": 0, "has": 0 }, ended true, falls 1
+FLOWN The Goose, falling in goose: 122 s, { "for": 5.01666666666665, "fell": true, "back": "goose", "had": 2, "has": 2 }, ended true, falls 1
+FLOWN The Goose, falling in home: 116 s, { "for": 5.01666666666665, "fell": true, "back": "home", "had": 3, "has": 3 }, ended true, falls 1
+FAIL test_flights_goose.gd:test_a_fall_in_every_step
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 48674 test_flights_goose.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

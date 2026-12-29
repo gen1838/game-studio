@@ -1,0 +1,13 @@
+== test_flights_goose.gd:test_the_goose, 49 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, by careful hands 1: 116 s, steps at [27.4, 60.2, 73.2, 113.5], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FLOWN The Goose, by careful hands 2: 121 s, steps at [27.4, 64.4, 78.2, 118.8], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_110", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FLOWN The Goose, by careful hands 3: 115 s, steps at [27.4, 60.4, 73.4, 112.9], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FAIL test_flights_goose.gd:test_the_goose
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 45178 test_flights_goose.gd:test_the_goose FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

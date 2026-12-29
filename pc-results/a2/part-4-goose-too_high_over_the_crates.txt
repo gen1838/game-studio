@@ -1,0 +1,12 @@
+== test_flights_goose.gd:test_too_high_over_the_crates, 24 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE too high in shoes: signs [["a2_f8_goal", 0.0], ["a2_f8_goal", 0.0], ["[line]", 4.0], ["[line] Come in slow and straight, then throw the line.", 6.5], ["a2_f8_hint_down", 18.1], ["a2_f8_goal", 33.8], ["a2_f8_hint_down", 48.8], ["a2_f8_goal", 65.0]], steps [], at (1434, 250, 2449)
+NOTE too high in goose: signs [["a2_f8_goal", 0.0], ["a2_f8_goal", 0.0], ["a2_f8_hint_down", 15.6], ["a2_f8_goal", 25.4]], steps [], at (1599, 249, 2481)
+FAIL test_flights_goose.gd:test_too_high_over_the_crates
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 22208 test_flights_goose.gd:test_too_high_over_the_crates FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

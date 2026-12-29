@@ -1,0 +1,7 @@
+== test_flights_rescue.gd:test_the_rescue, 42 s, code 0
+FLOWN Nine to Me, by ear 1: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.8, 111.5, 151.3, 155.3, 161.6], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+FLOWN Nine to Me, by ear 2: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.7, 111.3, 152.0, 156.0, 162.2], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_130", "a2_f7_110", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+TIME 39551 test_flights_rescue.gd:test_the_rescue ok
+CHECKS passed=1 failed=0
+
+all passed

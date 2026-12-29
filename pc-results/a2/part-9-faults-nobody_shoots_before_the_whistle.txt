@@ -1,0 +1,9 @@
+== test_flights_faults.gd:test_nobody_shoots_before_the_whistle, 44 s, code 0
+NOTE straight on: first whistle after 23.1 s, bolts before 0, after 38, his hull then 150
+NOTE back: first whistle after 19.2 s, bolts before 0, after 42, his hull then 150
+NOTE to the east: first whistle after 18.8 s, bolts before 0, after 43, his hull then 150
+NOTE in circles: first whistle after 29.2 s, bolts before 0, after 12, his hull then 150
+TIME 40589 test_flights_faults.gd:test_nobody_shoots_before_the_whistle ok
+CHECKS passed=1 failed=0
+
+all passed

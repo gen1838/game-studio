@@ -1,0 +1,14 @@
+== test_flights_goose.gd:test_only_up, 38 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, only up, turning to the goal: 200 s, steps at [120.0], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_100", "any_astray_1", "any_astray_2"]
+NOTE only up: signs [["any_post_goal", 0.0], ["[spread] A small deck. Touch down slowly.", 6.5], ["a2_f8_goal", 120.0], ["[line] Come in slow and straight, then throw the line.", 126.5], ["[line]", 130.7], ["a2_f8_hint_down", 135.0], ["a2_f8_goal", 148.7], ["a2_f8_hint_down", 175.3], ["a2_f8_goal", 191.9]], at (1418, 256, 2489)
+FLOWN The Goose, only up, never turning: 200 s, steps at [22.9], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "any_lost_1", "any_astray_2", "a2_f8_200", "any_moved_1", "a2_f8_100", "any_astray_2", "any_astray_2"]
+NOTE only up: signs [["any_post_goal", 0.0], ["[spread] A small deck. Touch down slowly.", 6.5], ["a2_f8_goal", 22.9], ["[line] Come in slow and straight, then throw the line.", 29.4], ["a2_f8_hint_down", 39.9], ["a2_f8_hint_down", 69.9], ["a2_f8_goal", 79.2], ["a2_f8_goal", 89.2], ["[line]", 93.2], ["[line] Come in slow and straight, then throw the line.", 95.7], ["a2_f8_hint_down", 105.1], ["a2_f8_hint_down", 135.1], ["a2_f8_hint_down", 165.1], ["a2_f8_goal", 186.3], ["a2_f8_hint_down", 195.1], ["a2_f8_goal", 196.3]], at (1216, 237, 2375)
+FAIL test_flights_goose.gd:test_only_up
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 35221 test_flights_goose.gd:test_only_up FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

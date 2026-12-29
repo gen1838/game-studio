@@ -1,0 +1,15 @@
+== test_flights_regards.gd:test_only_up, 85 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, only up: 150 s, ended false, steps at [10.9], falls 2 [["bolt", (818, 337, 2658), 69.6], ["bolt", (803, 331, 2664), 130.2]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FAIL test_flights_regards.gd:test_only_up
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 82559 test_flights_regards.gd:test_only_up FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

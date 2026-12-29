@@ -1,0 +1,10 @@
+== test_flights_data.gd:test_starts_and_checkpoints_are_safe, 38 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FAIL test_flights_data.gd:test_starts_and_checkpoints_are_safe
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 35452 test_flights_data.gd:test_starts_and_checkpoints_are_safe FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

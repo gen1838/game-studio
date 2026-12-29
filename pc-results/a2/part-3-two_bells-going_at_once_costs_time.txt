@@ -1,0 +1,20 @@
+== test_flights_two_bells.gd:test_going_at_once_costs_time, 102 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE compares 4 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, compares 4: 26 s, ended false, steps at [12.6, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+NOTE compares 5 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, compares 5: 26 s, ended false, steps at [12.5, 25.8], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+NOTE compares 6 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, compares 6: 26 s, ended false, steps at [12.5, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+NOTE goes 4 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, goes 4: 48 s, ended false, steps at [24.6, 47.8], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+NOTE goes 5 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, goes 5: 53 s, ended false, steps at [25.2, 52.5], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+NOTE goes 6 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, goes 6: 50 s, ended false, steps at [23.0, 49.6], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+FLOWN Two Bells, far pairs: { "compares": [25.8, 26.1, 26.1], "goes": [47.8, 49.6, 52.5] }
+TIME 99263 test_flights_two_bells.gd:test_going_at_once_costs_time ok
+CHECKS passed=1 failed=0
+
+all passed

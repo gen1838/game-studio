@@ -1,0 +1,7 @@
+== test_flights_naive.gd:test_flight_1_without_the_lesson, 35 s, code 0
+FLOWN The Letter without the lesson, good: 118 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_170", "a1_f1_181"]
+FLOWN The Letter without the lesson, clumsy: 120 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_170", "a1_f1_181"]
+TIME 32159 test_flights_naive.gd:test_flight_1_without_the_lesson ok
+CHECKS passed=1 failed=0
+
+all passed

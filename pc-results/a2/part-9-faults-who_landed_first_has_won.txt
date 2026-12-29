@@ -1,0 +1,6 @@
+== test_flights_faults.gd:test_who_landed_first_has_won, 25 s, code 0
+FLOWN The Letter, late: 141 s, ended true, spoken ["a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_190", "a1_f1_180", "a1_f1_150", "a1_f1_184"]
+TIME 22607 test_flights_faults.gd:test_who_landed_first_has_won ok
+CHECKS passed=1 failed=0
+
+all passed

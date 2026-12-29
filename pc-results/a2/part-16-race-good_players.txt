@@ -1,0 +1,11 @@
+== test_flights_race.gd:test_good_players, 70 s, code 0
+NOTE race, good, through the arch 1: apart 206 m at most, 48 in the middle, further than 250 m for 0% of the time; his lead -65 to 54 m; first player, landed { "player": 93.8, "barnaby": 95.6 }
+NOTE race, good, through the arch 2: apart 235 m at most, 49 in the middle, further than 250 m for 0% of the time; his lead -235 to 45 m; first player, landed { "player": 93.2 }
+NOTE race, good, through the arch 3: apart 247 m at most, 47 in the middle, further than 250 m for 0% of the time; his lead -246 to 69 m; first player, landed { "player": 94.4 }
+NOTE race, good, through the arch 4: apart 205 m at most, 50 in the middle, further than 250 m for 0% of the time; his lead -73 to 48 m; first player, landed { "player": 93.5, "barnaby": 95.3 }
+NOTE race, good, through the arch 5: apart 229 m at most, 46 in the middle, further than 250 m for 0% of the time; his lead -228 to 52 m; first player, landed { "player": 93.7 }
+NOTE race, good, through the arch: player first in 5 of 5
+TIME 67533 test_flights_race.gd:test_good_players ok
+CHECKS passed=1 failed=0
+
+all passed

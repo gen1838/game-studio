@@ -1,0 +1,6 @@
+== test_flights_laps.gd:test_repeating_lap_1, 34 s, code 0
+FLOWN Five in a Day repeats lap 1: steps at [38.2, 84.1, 123.9, 175.3], falls 2, knocks 0, stalls 0, where [["hull", (36, 166, 918), 214.0], ["hull", (0, 153, 937), 217.9], ["hull", (-1, 160, 957), 219.0], ["hull", (-6, 164, 961), 219.6], ["hull", (-30, 156, 935), 221.3], ["hull", (-74, 147, 945), 224.7], ["rock", (-74, 147, 945), 224.7], ["hull", (38, 192, 924), 263.9], ["hull", (57, 199, 936), 265.1], ["hull", (11, 178, 927), 268.5], ["hull", (52, 170, 917), 270.9], ["hull", (92, 157, 947), 274.5], ["rock", (92, 157, 947), 274.5]]
+TIME 30938 test_flights_laps.gd:test_repeating_lap_1 ok
+CHECKS passed=1 failed=0
+
+all passed

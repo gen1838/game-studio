@@ -1,0 +1,7 @@
+== test_flights_tune.gd:test_out_of_time_diver, 20 s, code 0
+FLOWN Tune, diver:99 s, ended true, steps at [18.7, 82.4, 95.7], falls 0 [], spoken ["100", "110", "130", "140"]
+NOTES diver, seconds late: -1.2 at 46 m/s; -0.4 at 41 m/s; -0.7 at 38 m/s; -0.1 at 35 m/s; 0.0 at 35 m/s; 0.3 at 31 m/s; 0.2 at 29 m/s; 0.6 at 33 m/s; 0.1 at 31 m/s; 0.3 at 32 m/s; 0.4 at 31 m/s; 0.3 at 29 m/s; 0.6 at 32 m/s; 0.1 at 31 m/s
+TIME 16374 test_flights_tune.gd:test_out_of_time_diver ok
+CHECKS passed=1 failed=0
+
+all passed

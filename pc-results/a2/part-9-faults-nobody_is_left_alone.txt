@@ -1,0 +1,8 @@
+== test_flights_faults.gd:test_nobody_is_left_alone, 45 s, code 0
+NOTE past the deck: wrong way from 12.0 s, pointer at 16.4, a1_f1_190 at 17.4, put back with a word at 69.2
+NOTE east from the start: wrong way from 1.2 s, pointer at 5.1, any_astray_1 at 7.1, put back with a word at 58.5
+NOTE east in the race: wrong way from 1.2 s, pointer at 6.0, any_astray_1 at 15.5, put back with a word at 58.5
+TIME 41748 test_flights_faults.gd:test_nobody_is_left_alone ok
+CHECKS passed=1 failed=0
+
+all passed

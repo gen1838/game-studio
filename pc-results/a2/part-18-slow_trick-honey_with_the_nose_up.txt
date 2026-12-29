@@ -1,0 +1,7 @@
+== test_flights_slow_trick.gd:test_honey_with_the_nose_up, 18 s, code 0
+NOTE honey, nose as a careful pilot: ended true after 28 s, steps at [19.7, 26.3], spilt 0, falls 0, told to come down at []
+NOTE honey, nose held up: ended false after 100 s, steps at [], spilt 0, falls 0, told to come down at [20.0, 83.9]
+TIME 15863 test_flights_slow_trick.gd:test_honey_with_the_nose_up ok
+CHECKS passed=1 failed=0
+
+all passed

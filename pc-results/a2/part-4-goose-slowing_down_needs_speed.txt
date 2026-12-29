@@ -1,0 +1,12 @@
+== test_flights_goose.gd:test_slowing_down_needs_speed, 26 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, home slowly: spoken ["a2_f8_200", "a2_f8_180", "any_astray_1", "any_lost_1", "any_astray_2"]
+FLOWN The Goose, home fast, then slowly: spoken ["a2_f8_200", "a2_f8_180", "a2_f8_180", "a2_f8_190", "any_astray_1", "any_lost_1", "any_astray_2", "any_moved_1"]
+FAIL test_flights_goose.gd:test_slowing_down_needs_speed
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 23647 test_flights_goose.gd:test_slowing_down_needs_speed FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

@@ -1,0 +1,11 @@
+== test_flights_race.gd:test_slow_newcomers, 80 s, code 0
+NOTE race, newcomer 1: apart 304 m at most, 73 in the middle, further than 250 m for 12% of the time; his lead -58 to 258 m; first barnaby, landed { "barnaby": 109.1, "player": 112.7 }
+NOTE race, newcomer 2: apart 409 m at most, 93 in the middle, further than 250 m for 16% of the time; his lead -117 to 117 m; first player, landed { "player": 105.5, "barnaby": 109.5 }
+NOTE race, newcomer 3: apart 282 m at most, 67 in the middle, further than 250 m for 9% of the time; his lead -46 to 248 m; first barnaby, landed { "barnaby": 113.5, "player": 119.0 }
+NOTE race, newcomer 4: apart 383 m at most, 113 in the middle, further than 250 m for 16% of the time; his lead -49 to 164 m; first barnaby, landed { "barnaby": 99.2, "player": 105.5 }
+NOTE race, newcomer 5: apart 261 m at most, 57 in the middle, further than 250 m for 4% of the time; his lead -60 to 260 m; first barnaby, landed { "barnaby": 103.8, "player": 112.7 }
+NOTE race, newcomer: player first in 1 of 5
+TIME 77812 test_flights_race.gd:test_slow_newcomers ok
+CHECKS passed=1 failed=0
+
+all passed

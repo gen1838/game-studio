@@ -1,0 +1,9 @@
+== test_flights_first_steps.gd:test_only_holding_up, 45 s, code 0
+NOTE only up, by mouse: in the seeds after 29.2 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 44.9 s, put back at 63.7 s
+NOTE only up, by keys: in the seeds after 29.2 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 44.9 s, put back at 63.7 s
+NOTE only up, by stick: in the seeds after 29.4 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 45.1 s, put back at 63.8 s
+NOTE only up, by mouse, with rests: in the seeds after 28.4 s at 283 m, highest 415 m, sank 0.0 m in all, told to dive at 44.4 s, put back at 63.1 s
+TIME 42331 test_flights_first_steps.gd:test_only_holding_up ok
+CHECKS passed=1 failed=0
+
+all passed

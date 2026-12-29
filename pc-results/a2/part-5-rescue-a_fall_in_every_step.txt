@@ -1,0 +1,7 @@
+== test_flights_rescue.gd:test_a_fall_in_every_step, 42 s, code 0
+FLOWN Nine to Me, falling in wide: 167 s, back in wide, ended true, falls 1, steps at [53.0, 64.0, 78.0, 90.0, 103.0, 114.0, 154.0, 158.0, 165.0]
+FLOWN Nine to Me, falling in lead: 184 s, back in search, ended true, falls 1, steps at [53.0, 60.0, 76.0, 88.0, 101.0, 111.0, 133.0, 172.0, 176.0, 182.0]
+TIME 39109 test_flights_rescue.gd:test_a_fall_in_every_step ok
+CHECKS passed=1 failed=0
+
+all passed

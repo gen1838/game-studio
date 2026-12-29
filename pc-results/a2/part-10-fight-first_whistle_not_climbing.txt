@@ -1,0 +1,6 @@
+== test_flights_fight.gd:test_first_whistle_not_climbing, 19 s, code 0
+FLOWN First Whistle beginner, does not climb: 112 s, steps at [82.6, 108.3], falls 0, attacks since 4, knocks 0, stalls 0, where [["hull", (-87, 315, 488), 51.2], ["hull", (-89, 315, 492), 51.4], ["hull", (-91, 315, 497), 51.6], ["hull", (-94, 315, 502), 51.8], ["hull", (-96, 315, 507), 52.0]], spoken ["a1_f3_100", "a1_f3_110", "a1_f3_130", "a1_f3_120", "a1_f3_140", "a1_f3_150", "a1_f3_130", "a1_f3_180", "a1_f3_200", "a1_f3_190", "a1_f3_230", "a1_f3_240", "a1_f3_210"]
+TIME 16438 test_flights_fight.gd:test_first_whistle_not_climbing ok
+CHECKS passed=1 failed=0
+
+all passed

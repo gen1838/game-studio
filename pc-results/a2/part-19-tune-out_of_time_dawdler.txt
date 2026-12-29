@@ -1,0 +1,7 @@
+== test_flights_tune.gd:test_out_of_time_dawdler, 24 s, code 0
+FLOWN Tune, dawdler:137 s, ended true, steps at [32.5, 118.4, 133.5], falls 0 [], spoken ["100", "120", "120", "130", "140"]
+NOTES dawdler, seconds late: 1.7 at 23 m/s; 0.9 at 23 m/s; 2.6 at 23 m/s; 0.9 at 23 m/s; 0.0 at 23 m/s; 1.8 at 23 m/s; 0.9 at 23 m/s; 2.6 at 23 m/s; 0.9 at 23 m/s; 1.7 at 23 m/s; 1.9 at 23 m/s; 0.9 at 23 m/s; 2.5 at 23 m/s; 0.9 at 23 m/s
+TIME 20083 test_flights_tune.gd:test_out_of_time_dawdler ok
+CHECKS passed=1 failed=0
+
+all passed

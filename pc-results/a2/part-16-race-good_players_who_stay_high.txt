@@ -1,0 +1,11 @@
+== test_flights_race.gd:test_good_players_who_stay_high, 66 s, code 0
+NOTE race, good, stays high 1: apart 210 m at most, 59 in the middle, further than 250 m for 0% of the time; his lead -71 to 52 m; first player, landed { "player": 89.1, "barnaby": 91.1 }
+NOTE race, good, stays high 2: apart 242 m at most, 69 in the middle, further than 250 m for 0% of the time; his lead -242 to 53 m; first player, landed { "player": 88.9 }
+NOTE race, good, stays high 3: apart 210 m at most, 65 in the middle, further than 250 m for 0% of the time; his lead -85 to 53 m; first player, landed { "player": 89.0, "barnaby": 91.4 }
+NOTE race, good, stays high 4: apart 213 m at most, 64 in the middle, further than 250 m for 0% of the time; his lead -76 to 54 m; first player, landed { "player": 89.3, "barnaby": 91.5 }
+NOTE race, good, stays high 5: apart 247 m at most, 69 in the middle, further than 250 m for 0% of the time; his lead -247 to 54 m; first player, landed { "player": 89.0 }
+NOTE race, good, stays high: player first in 5 of 5
+TIME 64052 test_flights_race.gd:test_good_players_who_stay_high ok
+CHECKS passed=1 failed=0
+
+all passed

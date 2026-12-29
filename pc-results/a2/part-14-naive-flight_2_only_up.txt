@@ -1,0 +1,8 @@
+== test_flights_naive.gd:test_flight_2_only_up, 26 s, code 0
+FLOWN Pasco's Stairs, only up, straight on: stairs done at [], high at { 172: 1.8, 234: 21.0, 283: 37.7 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the arrow: stairs done at [19.7, 40.3, 73.3], high at { 172: 1.8, 234: 29.4, 283: 52.3 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the column: stairs done at [6.3, 19.7, 36.7], high at { 172: 1.8, 234: 19.7, 283: 35.8 }, in warm air { 172: false, 234: true, 283: false }, first arrow -1.0 s, wrong way at [], falls 0
+TIME 23608 test_flights_naive.gd:test_flight_2_only_up ok
+CHECKS passed=1 failed=0
+
+all passed

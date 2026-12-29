@@ -1,0 +1,16 @@
+== test_flights_toll.gd:test_other_hands, 158 s, code 0
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, careful 1: 98 s, ended true, steps at [21.5, 43.2, 57.7, 91.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, careful 2: 98 s, ended true, steps at [21.7, 43.2, 57.8, 91.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, careful 3: 97 s, ended true, steps at [21.4, 43.2, 57.6, 91.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 1: 99 s, ended true, steps at [21.4, 44.9, 61.3, 92.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 2: 100 s, ended true, steps at [23.1, 45.3, 62.4, 94.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 3: 104 s, ended true, steps at [21.6, 45.0, 61.3, 98.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 1: 122 s, ended true, steps at [30.8, 58.6, 77.4, 116.3], falls 0, knocks 1, stalls 0, where [["hull", (-114, 249, 3042), 49.7]], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 2: 117 s, ended true, steps at [30.6, 55.0, 73.4, 111.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 3: 117 s, ended true, steps at [28.4, 54.7, 72.9, 111.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+TIME 155299 test_flights_toll.gd:test_other_hands ok
+CHECKS passed=1 failed=0
+
+all passed

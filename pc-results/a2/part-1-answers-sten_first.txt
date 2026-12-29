@@ -1,0 +1,14 @@
+== test_flights_answers.gd:test_sten_first, 165 s, code 0
+FLOWN Answers Home, sten first, careful 2: 197 s, ended true, steps at [155.7, 194.7], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 3: 195 s, ended true, steps at [154.7, 193.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 4: 197 s, ended true, steps at [155.5, 194.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 2: 203 s, ended true, steps at [160.8, 201.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 3: 201 s, ended true, steps at [158.3, 199.1], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 4: 200 s, ended true, steps at [158.0, 197.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 2: 223 s, ended true, steps at [177.2, 220.5], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 3: 216 s, ended true, steps at [170.0, 214.0], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 4: 227 s, ended true, steps at [180.0, 224.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+TIME 161644 test_flights_answers.gd:test_sten_first ok
+CHECKS passed=1 failed=0
+
+all passed

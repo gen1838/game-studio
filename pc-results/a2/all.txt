@@ -1,0 +1,1075 @@
+﻿last mouse or keyboard use 290 s ago, so 8 of 32 threads
+
+=== a2 part 1-answers-no_letters_sent: exit 0, 50 s
+== test_flights_answers.gd:test_no_letters_sent, 14 s, code 0
+FLOWN Answers Home, only gran: 76 s, ended true, steps at [45.5, 73.7], missed decks 1, falls 0, knocks 0, stalls 0, where [], visited ["gran"], spoken ["100", "110", "120"]
+TIME 11078 test_flights_answers.gd:test_no_letters_sent ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 1-answers-answers_home: exit 0, 138 s
+== test_flights_answers.gd:test_answers_home, 117 s, code 0
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 182 s, ended true, steps at [145.9, 180.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 195 s, ended true, steps at [153.6, 192.5], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 188 s, ended true, steps at [151.7, 186.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 202 s, ended true, steps at [158.8, 200.0], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 215 s, ended true, steps at [171.8, 213.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 218 s, ended true, steps at [174.5, 215.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+TIME 109730 test_flights_answers.gd:test_answers_home ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 2-toll-the_toll: exit 0, 119 s
+== test_flights_toll.gd:test_the_toll, 117 s, code 0
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, north then south: 97 s, ended true, steps at [22.1, 42.9, 57.5, 90.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, straight then south: 84 s, ended true, steps at [13.0, 33.6, 49.1, 77.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, straight then straight: 100 s, ended true, steps at [13.0, 35.0, 65.6, 94.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "220", "230", "180", "190"]
+TIME 114078 test_flights_toll.gd:test_the_toll ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 1-answers-sten_first: exit 0, 200 s
+== test_flights_answers.gd:test_sten_first, 165 s, code 0
+FLOWN Answers Home, sten first, careful 2: 197 s, ended true, steps at [155.7, 194.7], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 3: 195 s, ended true, steps at [154.7, 193.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 4: 197 s, ended true, steps at [155.5, 194.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 2: 203 s, ended true, steps at [160.8, 201.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 3: 201 s, ended true, steps at [158.3, 199.1], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 4: 200 s, ended true, steps at [158.0, 197.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 2: 223 s, ended true, steps at [177.2, 220.5], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 3: 216 s, ended true, steps at [170.0, 214.0], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 4: 227 s, ended true, steps at [180.0, 224.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+TIME 161644 test_flights_answers.gd:test_sten_first ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 3-two_bells-two_bells: exit 0, 96 s
+== test_flights_two_bells.gd:test_two_bells, 94 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE compares 1 near Arne's deck, every second: (1425, 325, 1742) (1417, 330, 1722) (1407, 331, 1703) (1395, 330, 1684) (1381, 327, 1664) (1366, 323, 1642) (1348, 318, 1619) (1329, 312, 1595) (1308, 306, 1570) (1286, 300, 1543) (1264, 293, 1517) (1246, 288, 1495) (1228, 283, 1474) (1211, 277, 1453) (1196, 273, 1435) (1183, 269, 1420) (1170, 265, 1404) (1158, 263, 1390)v (1152, 263, 1383)v (1147, 264, 1377) (1131, 254, 1358) (1114, 240, 1337) (1097, 226, 1318) (1081, 212, 1298) (1065, 199, 1279) (1049, 186, 1260) (1035, 174, 1243) (1022, 165, 1228) (1009, 158, 1213)
+FLOWN Two Bells, compares 1: 85 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 72.7, 82.9], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+NOTE compares 2 near Arne's deck, every second: (1423, 326, 1737) (1414, 330, 1718) (1404, 331, 1699) (1392, 329, 1679) (1377, 326, 1658) (1361, 322, 1637) (1343, 317, 1614) (1324, 311, 1589) (1302, 305, 1563) (1280, 298, 1536) (1259, 292, 1511) (1241, 287, 1490) (1224, 281, 1469) (1207, 276, 1448) (1192, 272, 1431) (1179, 268, 1416) (1166, 264, 1400) (1156, 263, 1388)v (1152, 263, 1383)v (1143, 263, 1372) (1127, 250, 1353) (1110, 236, 1331) (1094, 222, 1312) (1077, 209, 1292) (1061, 195, 1273) (1046, 183, 1254) (1033, 172, 1238) (1020, 163, 1223) (1007, 157, 1208)
+FLOWN Two Bells, compares 2: 85 s, ended true, steps at [8.5, 20.9, 34.5, 51.1, 72.5, 82.7], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+NOTE compares 3 near Arne's deck, every second: (1424, 327, 1737) (1414, 331, 1716) (1402, 331, 1695) (1388, 329, 1673) (1372, 325, 1651) (1355, 320, 1628) (1335, 314, 1603) (1314, 308, 1577) (1292, 302, 1551) (1269, 295, 1523) (1250, 289, 1500) (1232, 284, 1479) (1215, 279, 1458) (1199, 274, 1439) (1186, 270, 1423) (1173, 266, 1408) (1160, 263, 1393)v (1153, 263, 1384)v (1151, 263, 1382) (1135, 257, 1363) (1118, 243, 1342) (1101, 229, 1322) (1085, 216, 1303) (1068, 202, 1283) (1052, 189, 1264) (1038, 177, 1247) (1025, 167, 1232) (1012, 160, 1216) (999, 154, 1201)
+FLOWN Two Bells, compares 3: 81 s, ended true, steps at [8.5, 20.9, 34.7, 48.3, 69.3, 79.5], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+TIME 91728 test_flights_two_bells.gd:test_two_bells ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 2-toll-other_hands: exit 0, 160 s
+== test_flights_toll.gd:test_other_hands, 158 s, code 0
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, careful 1: 98 s, ended true, steps at [21.5, 43.2, 57.7, 91.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, careful 2: 98 s, ended true, steps at [21.7, 43.2, 57.8, 91.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, careful 3: 97 s, ended true, steps at [21.4, 43.2, 57.6, 91.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 1: 99 s, ended true, steps at [21.4, 44.9, 61.3, 92.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 2: 100 s, ended true, steps at [23.1, 45.3, 62.4, 94.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 3: 104 s, ended true, steps at [21.6, 45.0, 61.3, 98.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 1: 122 s, ended true, steps at [30.8, 58.6, 77.4, 116.3], falls 0, knocks 1, stalls 0, where [["hull", (-114, 249, 3042), 49.7]], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 2: 117 s, ended true, steps at [30.6, 55.0, 73.4, 111.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 3: 117 s, ended true, steps at [28.4, 54.7, 72.9, 111.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+TIME 155299 test_flights_toll.gd:test_other_hands ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 2-toll-the_same_side_again_costs_time: exit 0, 154 s
+== test_flights_toll.gd:test_the_same_side_again_costs_time, 152 s, code 0
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, only the second, south 1: 35 s, ended false, steps at [19.6, 34.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 2: 35 s, ended false, steps at [19.9, 35.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 3: 35 s, ended false, steps at [19.5, 34.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 4: 35 s, ended false, steps at [20.4, 35.4], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 5: 35 s, ended false, steps at [19.8, 34.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, north 1: 72 s, ended false, steps at [32.7, 71.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 2: 66 s, ended false, steps at [31.7, 65.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 3: 72 s, ended false, steps at [33.0, 71.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 4: 68 s, ended false, steps at [30.1, 68.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 5: 71 s, ended false, steps at [32.0, 70.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, straight 1: 63 s, ended false, steps at [20.4, 62.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 2: 62 s, ended false, steps at [20.1, 62.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 3: 63 s, ended false, steps at [20.5, 63.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 4: 60 s, ended false, steps at [19.6, 60.4], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 5: 62 s, ended false, steps at [20.2, 62.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, second turn, seconds until Runa's deck: { "south": [34.7, 34.7, 34.9, 35.0, 35.4], "north": [65.6, 68.1, 70.6, 71.6, 71.9], "straight": [60.4, 62.0, 62.2, 62.9, 63.0] }
+FLOWN The Toll, second turn, lowest: { "south": 201.499496459961, "north": 181.052520751953, "straight": 171.740371704102 }
+TIME 149141 test_flights_toll.gd:test_the_same_side_again_costs_time ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 3-two_bells-going_at_once_costs_time: exit 0, 104 s
+== test_flights_two_bells.gd:test_going_at_once_costs_time, 102 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE compares 4 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, compares 4: 26 s, ended false, steps at [12.6, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+NOTE compares 5 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, compares 5: 26 s, ended false, steps at [12.5, 25.8], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+NOTE compares 6 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, compares 6: 26 s, ended false, steps at [12.5, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+NOTE goes 4 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, goes 4: 48 s, ended false, steps at [24.6, 47.8], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+NOTE goes 5 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, goes 5: 53 s, ended false, steps at [25.2, 52.5], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+NOTE goes 6 near Arne's deck, every second: 
+FLOWN Two Bells, the far pairs, goes 6: 50 s, ended false, steps at [23.0, 49.6], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+FLOWN Two Bells, far pairs: { "compares": [25.8, 26.1, 26.1], "goes": [47.8, 49.6, 52.5] }
+TIME 99263 test_flights_two_bells.gd:test_going_at_once_costs_time ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 7-answered-an_answer_changes_an_island: exit 0, 6 s
+== test_flights_answered.gd:test_an_answer_changes_an_island, 4 s, code 0
+TIME 2 test_flights_answered.gd:test_an_answer_changes_an_island ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 3-two_bells-weaker_ears: exit 0, 114 s
+== test_flights_two_bells.gd:test_weaker_ears, 112 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE beginner 1 near Arne's deck, every second: (1422, 328, 1733) (1412, 331, 1712) (1400, 331, 1692) (1386, 328, 1671) (1370, 324, 1649) (1353, 319, 1625) (1333, 314, 1601) (1312, 308, 1575) (1290, 301, 1548) (1268, 295, 1521) (1249, 289, 1498) (1231, 284, 1477) (1214, 278, 1457) (1198, 274, 1438) (1185, 270, 1422) (1172, 266, 1407) (1159, 263, 1392)v (1153, 263, 1384)v (1149, 264, 1380) (1134, 259, 1361) (1119, 246, 1341) (1104, 230, 1322) (1088, 219, 1303) (1072, 208, 1284) (1057, 193, 1266) (1044, 181, 1249) (1032, 173, 1235) (1020, 163, 1220) (1007, 157, 1205)
+FLOWN Two Bells, beginner 1: 88 s, ended true, steps at [8.5, 26.2, 41.1, 54.9, 75.9, 86.5], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+NOTE beginner 2 near Arne's deck, every second: (1424, 328, 1736) (1414, 332, 1715) (1402, 331, 1694) (1388, 329, 1673) (1372, 325, 1651) (1355, 320, 1628) (1335, 314, 1604) (1315, 308, 1578) (1293, 302, 1551) (1270, 295, 1524) (1250, 289, 1501) (1233, 284, 1479) (1215, 279, 1459) (1199, 274, 1440) (1186, 270, 1424) (1173, 266, 1408) (1161, 263, 1393)v (1153, 263, 1384)v (1151, 263, 1382) (1135, 261, 1363) (1120, 247, 1344) (1104, 232, 1326) (1089, 221, 1306) (1073, 209, 1287) (1058, 194, 1269) (1043, 183, 1252) (1031, 174, 1238) (1019, 164, 1223) (1006, 158, 1208)
+FLOWN Two Bells, beginner 2: 89 s, ended true, steps at [8.5, 26.2, 41.1, 55.3, 76.5, 87.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+NOTE clumsy 1 near Arne's deck, every second: (1424, 328, 1736) (1415, 332, 1717) (1405, 332, 1698) (1392, 330, 1679) (1378, 326, 1658) (1361, 322, 1637) (1343, 317, 1613) (1323, 311, 1589) (1302, 305, 1563) (1280, 298, 1536) (1259, 292, 1511) (1241, 287, 1489) (1223, 281, 1468) (1206, 276, 1448) (1192, 272, 1431) (1179, 268, 1416) (1166, 263, 1400) (1156, 263, 1388)v (1152, 263, 1383)v (1142, 265, 1371) (1126, 255, 1356) (1111, 239, 1338) (1094, 235, 1319) (1081, 216, 1305) (1065, 214, 1284) (1052, 195, 1272) (1037, 190, 1251) (1025, 181, 1238) (1013, 171, 1225) (1001, 164, 1211) (989, 153, 1198)
+FLOWN Two Bells, clumsy 1: 90 s, ended true, steps at [8.5, 22.4, 39.1, 53.8, 75.8, 87.8], wrong 0, falls 0, knocks 0, stalls 1, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+NOTE clumsy 2 near Arne's deck, every second: (1423, 328, 1735) (1415, 332, 1716) (1404, 332, 1697) (1392, 330, 1678) (1377, 326, 1658) (1361, 322, 1636) (1343, 317, 1613) (1323, 311, 1588) (1302, 305, 1562) (1280, 298, 1536) (1259, 292, 1510) (1241, 286, 1489) (1223, 281, 1468) (1206, 276, 1448) (1192, 272, 1431) (1179, 268, 1415) (1166, 263, 1400) (1156, 263, 1387)v (1151, 263, 1383)v (1142, 265, 1371) (1128, 255, 1353) (1113, 239, 1335) (1097, 234, 1316) (1085, 216, 1301) (1068, 214, 1282) (1057, 195, 1267) (1040, 191, 1248) (1029, 181, 1235) (1018, 171, 1220) (1006, 164, 1206) (995, 153, 1193)
+FLOWN Two Bells, clumsy 2: 94 s, ended true, steps at [8.6, 21.1, 40.2, 57.9, 79.9, 91.9], wrong 0, falls 0, knocks 0, stalls 1, where [], spoken ["100", "110", "180", "190", "150", "200", "210"]
+TIME 110000 test_flights_two_bells.gd:test_weaker_ears ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 8-data-every_flight: exit 0, 5 s
+== test_flights_data.gd:test_every_flight, 3 s, code 0
+TIME 277 test_flights_data.gd:test_every_flight ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 7-answered-a_step_changes_the_beat: exit 0, 13 s
+== test_flights_answered.gd:test_a_step_changes_the_beat, 11 s, code 0
+TIME 7003 test_flights_answered.gd:test_a_step_changes_the_beat ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 8-data-the_cloud_takes_what_the_story_says: exit 0, 5 s
+== test_flights_data.gd:test_the_cloud_takes_what_the_story_says, 3 s, code 0
+TIME 13 test_flights_data.gd:test_the_cloud_takes_what_the_story_says ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 8-data-starts_and_checkpoints_are_safe: exit 1, 41 s
+== test_flights_data.gd:test_starts_and_checkpoints_are_safe, 38 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FAIL test_flights_data.gd:test_starts_and_checkpoints_are_safe
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 35452 test_flights_data.gd:test_starts_and_checkpoints_are_safe FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 3-two_bells-a_fall_in_every_step: exit 0, 146 s
+== test_flights_two_bells.gd:test_a_fall_in_every_step, 144 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE compares 1 near Arne's deck, every second: (1422, 328, 1733) (1413, 331, 1714) (1402, 331, 1695) (1389, 329, 1675) (1375, 325, 1654) (1358, 321, 1632) (1339, 316, 1609) (1319, 310, 1584) (1298, 304, 1558) (1276, 297, 1531) (1255, 291, 1507) (1238, 286, 1485) (1220, 280, 1465) (1203, 275, 1445) (1190, 271, 1428) (1177, 267, 1413) (1164, 263, 1397)v (1154, 263, 1386)v (1151, 263, 1382)v (1139, 262, 1368) (1123, 248, 1349) (1106, 233, 1328) (1090, 220, 1309) (1073, 206, 1289) (1057, 193, 1270) (1042, 180, 1252) (1029, 170, 1237) (1016, 162, 1221) (1003, 156, 1206)
+FLOWN Two Bells, falling in pair_1, back in pair_1: 90 s, ended true, steps at [14.0, 26.3, 40.1, 56.8, 78.3, 88.4], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (2240, -30, 2659), 3.0]], spoken ["100", "170", "100", "110", "180", "190", "150", "200", "210"]
+NOTE compares 1 near Arne's deck, every second: (1424, 326, 1739) (1416, 330, 1720) (1406, 331, 1701) (1393, 330, 1681) (1379, 327, 1661) (1363, 322, 1639) (1346, 317, 1616) (1326, 312, 1592) (1305, 306, 1567) (1283, 299, 1540) (1261, 293, 1514) (1243, 287, 1492) (1226, 282, 1471) (1209, 277, 1451) (1194, 273, 1433) (1181, 269, 1418) (1168, 264, 1402) (1157, 263, 1389)v (1152, 263, 1383)v (1145, 264, 1374) (1130, 252, 1355) (1112, 238, 1334) (1096, 224, 1314) (1080, 211, 1295) (1064, 197, 1275) (1048, 184, 1256) (1034, 173, 1240) (1022, 164, 1225) (1009, 158, 1210)
+FLOWN Two Bells, falling in pair_2, back in pair_2: 89 s, ended true, steps at [8.5, 25.2, 39.1, 55.7, 77.1, 87.3], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (2131, -30, 2422), 11.5]], spoken ["100", "110", "170", "180", "190", "150", "200", "210"]
+NOTE compares 1 near Arne's deck, every second: (1424, 323, 1743) (1415, 329, 1722) (1405, 330, 1702) (1393, 329, 1682) (1379, 326, 1661) (1362, 322, 1639) (1344, 317, 1615) (1325, 311, 1591) (1304, 305, 1565) (1281, 299, 1538) (1260, 292, 1512) (1242, 287, 1491) (1225, 282, 1470) (1207, 276, 1449) (1193, 272, 1432) (1180, 268, 1417) (1167, 264, 1401) (1156, 263, 1388)v (1152, 263, 1383)v (1143, 264, 1373) (1128, 251, 1354) (1110, 236, 1333) (1094, 223, 1313) (1077, 210, 1294) (1061, 196, 1275) (1045, 183, 1256) (1032, 172, 1240) (1020, 164, 1225) (1007, 157, 1209)
+FLOWN Two Bells, falling in pair_3, back in pair_3: 89 s, ended true, steps at [8.5, 20.8, 38.9, 55.8, 76.7, 86.9], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1789, -29, 2298), 23.8]], spoken ["100", "110", "180", "170", "180", "190", "150", "200", "210"]
+NOTE compares 1 near Arne's deck, every second: (1427, 322, 1752) (1420, 327, 1732) (1411, 330, 1714) (1401, 331, 1695) (1389, 329, 1676) (1375, 325, 1655) (1359, 321, 1634) (1341, 316, 1611) (1321, 310, 1586) (1300, 304, 1561) (1278, 298, 1534) (1258, 292, 1509) (1240, 286, 1488) (1222, 281, 1467) (1205, 276, 1447) (1191, 272, 1430) (1178, 268, 1415) (1165, 263, 1399) (1155, 263, 1387)v (1151, 263, 1383)v (1141, 263, 1370) (1126, 250, 1351) (1109, 235, 1330) (1093, 221, 1310) (1077, 208, 1290) (1061, 195, 1271) (1045, 182, 1253) (1032, 171, 1237) (1020, 163, 1222) (1007, 157, 1206)
+FLOWN Two Bells, falling in pair_4, back in pair_4: 90 s, ended true, steps at [8.5, 20.8, 34.6, 56.1, 77.7, 87.8], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1742, -29, 1913), 37.6]], spoken ["100", "110", "180", "190", "170", "150", "200", "210"]
+NOTE compares 1 near Arne's deck, every second: (1404, 325, 1743) (1398, 329, 1717) (1389, 329, 1692) (1376, 327, 1667) (1360, 322, 1641) (1342, 317, 1616) (1322, 311, 1589) (1300, 304, 1562) (1277, 298, 1533) (1256, 291, 1508) (1238, 286, 1486) (1221, 281, 1465) (1204, 276, 1445) (1190, 271, 1429) (1177, 267, 1413) (1164, 263, 1398)v (1155, 263, 1386)v (1151, 263, 1382)v (1140, 262, 1369) (1124, 248, 1349) (1107, 234, 1328) (1091, 220, 1309) (1075, 207, 1289) (1059, 193, 1270) (1043, 181, 1252) (1030, 170, 1236) (1018, 162, 1221) (1005, 156, 1206)
+FLOWN Two Bells, falling in arne, back in arne: 88 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 75.7, 85.9], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1423, -29, 1736), 54.2]], spoken ["100", "110", "180", "190", "150", "170", "150", "200", "210"]
+NOTE compares 1 near Arne's deck, every second: (1421, 328, 1732) (1412, 331, 1713) (1401, 331, 1693) (1388, 329, 1674) (1373, 325, 1653) (1357, 321, 1631) (1338, 315, 1607) (1318, 309, 1582) (1297, 303, 1556) (1274, 296, 1529) (1254, 291, 1505) (1237, 285, 1484) (1219, 280, 1463) (1202, 275, 1443) (1189, 271, 1427) (1176, 267, 1412) (1163, 263, 1396)v (1154, 263, 1386)v (1151, 263, 1382)v (1138, 261, 1367) (1122, 247, 1348) (1105, 232, 1327) (1065, 274, 1280) (1050, 262, 1261) (1036, 251, 1244) (1024, 241, 1229) (1012, 231, 1215) (1000, 221, 1200) (988, 211, 1185) (977, 203, 1168) (982, 202, 1148) (998, 201, 1139) (1014, 200, 1144) (1025, 199, 1156) (1032, 198, 1172) (1040, 197, 1190) (1048, 197, 1210) (1057, 197, 1231) (1066, 197, 1253) (1075, 196, 1276) (1070, 186, 1298) (1048, 176, 1299) (1034, 169, 1278) (1026, 164, 1258) (1017, 160, 1239) (1007, 156, 1222)
+FLOWN Two Bells, falling in home, back in home: 104 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 72.7, 102.1], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1101, -30, 1322), 75.7]], spoken ["100", "110", "180", "190", "150", "200", "210", "170", "210"]
+TIME 140877 test_flights_two_bells.gd:test_a_fall_in_every_step ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-nobody_shoots_before_the_whistle: exit 0, 46 s
+== test_flights_faults.gd:test_nobody_shoots_before_the_whistle, 44 s, code 0
+NOTE straight on: first whistle after 23.1 s, bolts before 0, after 38, his hull then 150
+NOTE back: first whistle after 19.2 s, bolts before 0, after 42, his hull then 150
+NOTE to the east: first whistle after 18.8 s, bolts before 0, after 43, his hull then 150
+NOTE in circles: first whistle after 29.2 s, bolts before 0, after 12, his hull then 150
+TIME 40589 test_flights_faults.gd:test_nobody_shoots_before_the_whistle ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-a_fall_does_not_wake_him: exit 0, 24 s
+== test_flights_faults.gd:test_a_fall_does_not_wake_him, 22 s, code 0
+TIME 18980 test_flights_faults.gd:test_a_fall_does_not_wake_him ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-who_landed_first_has_won: exit 0, 27 s
+== test_flights_faults.gd:test_who_landed_first_has_won, 25 s, code 0
+FLOWN The Letter, late: 141 s, ended true, spoken ["a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_190", "a1_f1_180", "a1_f1_150", "a1_f1_184"]
+TIME 22607 test_flights_faults.gd:test_who_landed_first_has_won ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-the_stairs_need_warm_air: exit 0, 12 s
+== test_flights_faults.gd:test_the_stairs_need_warm_air, 10 s, code 0
+FLOWN {pasco}'s Stairs with the nose up: steps at []
+TIME 7008 test_flights_faults.gd:test_the_stairs_need_warm_air ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-he_gives_it_away_first: exit 0, 11 s
+== test_flights_faults.gd:test_he_gives_it_away_first, 9 s, code 0
+TIME 6964 test_flights_faults.gd:test_he_gives_it_away_first ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-nobody_is_left_alone: exit 0, 47 s
+== test_flights_faults.gd:test_nobody_is_left_alone, 45 s, code 0
+NOTE past the deck: wrong way from 12.0 s, pointer at 16.4, a1_f1_190 at 17.4, put back with a word at 69.2
+NOTE east from the start: wrong way from 1.2 s, pointer at 5.1, any_astray_1 at 7.1, put back with a word at 58.5
+NOTE east in the race: wrong way from 1.2 s, pointer at 6.0, any_astray_1 at 15.5, put back with a word at 58.5
+TIME 41748 test_flights_faults.gd:test_nobody_is_left_alone ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 9-faults-lap_five_points_to_the_kilns: exit 0, 18 s
+== test_flights_faults.gd:test_lap_five_points_to_the_kilns, 17 s, code 0
+NOTE lap five, flies off: arrow at 5.1 s, words at 18.1, first attack at 78.5, steps [78.5]
+NOTE lap five, as meant: arrow at -1.0 s, words at -1.0, first attack at 39.8, steps [39.8]
+TIME 14332 test_flights_faults.gd:test_lap_five_points_to_the_kilns ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 10-fight-first_whistle_climbing: exit 0, 19 s
+== test_flights_fight.gd:test_first_whistle_climbing, 17 s, code 0
+FLOWN First Whistle beginner, climbs: 94 s, steps at [63.1, 90.5], falls 0, attacks since 3, knocks 2, stalls 0, where [["hull", (195, 152, 2015), 57.7], ["hull", (188, 148, 2061), 69.0]], spoken ["a1_f3_100", "a1_f3_110", "a1_f3_130", "a1_f3_120", "a1_f3_140", "a1_f3_180", "a1_f3_200", "a1_f3_190", "a1_f3_230", "a1_f3_130", "a1_f3_240", "a1_f3_210"]
+TIME 14566 test_flights_fight.gd:test_first_whistle_climbing ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 10-fight-first_whistle_not_climbing: exit 0, 21 s
+== test_flights_fight.gd:test_first_whistle_not_climbing, 19 s, code 0
+FLOWN First Whistle beginner, does not climb: 112 s, steps at [82.6, 108.3], falls 0, attacks since 4, knocks 0, stalls 0, where [["hull", (-87, 315, 488), 51.2], ["hull", (-89, 315, 492), 51.4], ["hull", (-91, 315, 497), 51.6], ["hull", (-94, 315, 502), 51.8], ["hull", (-96, 315, 507), 52.0]], spoken ["a1_f3_100", "a1_f3_110", "a1_f3_130", "a1_f3_120", "a1_f3_140", "a1_f3_150", "a1_f3_130", "a1_f3_180", "a1_f3_200", "a1_f3_190", "a1_f3_230", "a1_f3_240", "a1_f3_210"]
+TIME 16438 test_flights_fight.gd:test_first_whistle_not_climbing ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 10-fight-table: exit 0, 4 s
+== test_flights_fight.gd:test_table, 2 s, code 0
+TIME 0 test_flights_fight.gd:test_table ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 10-fight-out_of_the_sun: exit 0, 14 s
+== test_flights_fight.gd:test_out_of_the_sun, 13 s, code 0
+FLOWN Out of the Sun beginner: 61 s, steps at [33.3, 57.6], falls 0, attacks since 2, knocks 0, stalls 0, where [], spoken ["a2_f6_100", "a2_f6_110", "a2_f6_120", "a2_f6_200", "a2_f6_210", "a2_f6_150", "a2_f6_170"]
+TIME 10426 test_flights_fight.gd:test_out_of_the_sun ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 10-fight-two_losses_earn_the_offer: exit 0, 9 s
+== test_flights_fight.gd:test_two_losses_earn_the_offer, 7 s, code 0
+TIME 4942 test_flights_fight.gd:test_two_losses_earn_the_offer ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 10-fight-early_and_late_have_a_word: exit 0, 9 s
+== test_flights_fight.gd:test_early_and_late_have_a_word, 7 s, code 0
+TIME 4485 test_flights_fight.gd:test_early_and_late_have_a_word ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 11-first_steps-every_sign_late_by_mouse: exit 0, 18 s
+== test_flights_first_steps.gd:test_every_sign_late_by_mouse, 16 s, code 0
+NOTE late by 3 s, mouse: 2 flown, all three after 42 to 50 s, median 50, falls 0
+TIME 13712 test_flights_first_steps.gd:test_every_sign_late_by_mouse ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 11-first_steps-every_sign_late_by_keys: exit 0, 17 s
+== test_flights_first_steps.gd:test_every_sign_late_by_keys, 15 s, code 0
+NOTE late by 3 s, keys: 2 flown, all three after 38 to 41 s, median 41, falls 0
+TIME 12755 test_flights_first_steps.gd:test_every_sign_late_by_keys ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 11-first_steps-barnaby_shows_and_waits: exit 0, 16 s
+== test_flights_first_steps.gd:test_barnaby_shows_and_waits, 14 s, code 0
+NOTE Barnaby waits: 45 m from the column at most, spoken ["a1_f1_005", "a1_f1_006", "any_astray_1", "any_lost_1", "a1_f1_195"]
+TIME 11805 test_flights_first_steps.gd:test_barnaby_shows_and_waits ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 11-first_steps-every_sign_late_by_stick: exit 0, 18 s
+== test_flights_first_steps.gd:test_every_sign_late_by_stick, 17 s, code 0
+NOTE late by 3 s, stick: 2 flown, all three after 48 to 49 s, median 49, falls 0
+TIME 14243 test_flights_first_steps.gd:test_every_sign_late_by_stick ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 11-first_steps-only_holding_up: exit 0, 46 s
+== test_flights_first_steps.gd:test_only_holding_up, 45 s, code 0
+NOTE only up, by mouse: in the seeds after 29.2 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 44.9 s, put back at 63.7 s
+NOTE only up, by keys: in the seeds after 29.2 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 44.9 s, put back at 63.7 s
+NOTE only up, by stick: in the seeds after 29.4 s at 286 m, highest 415 m, sank 0.0 m in all, told to dive at 45.1 s, put back at 63.8 s
+NOTE only up, by mouse, with rests: in the seeds after 28.4 s at 283 m, highest 415 m, sank 0.0 m in all, told to dive at 44.4 s, put back at 63.1 s
+TIME 42331 test_flights_first_steps.gd:test_only_holding_up ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 12-jory-hurry: exit 0, 17 s
+== test_flights_jory.gd:test_hurry, 15 s, code 0
+FLOWN Jory, hurry:99 s, ended true, steps at [10.7, 25.7, 49.6, 65.3, 91.0, 98.4], falls 0 [], spoken ["100", "110", "120", "130", "170", "170", "140", "150", "180", "160", "190", "200", "210", "220", "230", "240", "250", "260"]
+TIME 12764 test_flights_jory.gd:test_hurry ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 12-jory-nobody_flies: exit 0, 14 s
+== test_flights_jory.gd:test_nobody_flies, 12 s, code 0
+FLOWN never touches the stick:60 s, ended false, steps at [10.8], falls 0 [], spoken ["100", "110", "120", "130", "170", "1", "170", "1", "2"]
+TIME 9366 test_flights_jory.gd:test_nobody_flies ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 12-jory-jory: exit 0, 34 s
+== test_flights_jory.gd:test_jory, 32 s, code 0
+FLOWN Jory, expert 1:90 s, ended true, steps at [11.0, 27.3, 39.0, 55.5, 82.3, 88.8], falls 0 [], spoken ["100", "110", "120", "130", "140", "150", "160", "190", "200", "210", "220", "230", "240", "250", "260"]
+FLOWN Jory, beginner 1:90 s, ended true, steps at [11.0, 27.3, 39.0, 55.6, 76.7, 89.0], falls 0 [], spoken ["100", "110", "120", "130", "140", "150", "160", "190", "200", "210", "220", "230", "240", "250", "260"]
+FLOWN Jory, clumsy 1:90 s, ended true, steps at [11.1, 27.4, 39.1, 55.8, 77.0, 89.4], falls 0 [], spoken ["100", "110", "120", "130", "140", "150", "160", "190", "200", "210", "220", "230", "240", "250", "260"]
+TIME 29477 test_flights_jory.gd:test_jory ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 13-laps-following_the_seeds: exit 0, 40 s
+== test_flights_laps.gd:test_following_the_seeds, 38 s, code 0
+FLOWN Five in a Day follows the seeds: steps at [38.2, 84.1, 123.9, 169.5, 211.9, 259.9, 306.6, 361.1], falls 0, knocks 1, stalls 0, where [["hull", (35, 204, 953), 302.0]]
+TIME 35678 test_flights_laps.gd:test_following_the_seeds ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 13-laps-repeating_lap_1: exit 0, 35 s
+== test_flights_laps.gd:test_repeating_lap_1, 34 s, code 0
+FLOWN Five in a Day repeats lap 1: steps at [38.2, 84.1, 123.9, 175.3], falls 2, knocks 0, stalls 0, where [["hull", (36, 166, 918), 214.0], ["hull", (0, 153, 937), 217.9], ["hull", (-1, 160, 957), 219.0], ["hull", (-6, 164, 961), 219.6], ["hull", (-30, 156, 935), 221.3], ["hull", (-74, 147, 945), 224.7], ["rock", (-74, 147, 945), 224.7], ["hull", (38, 192, 924), 263.9], ["hull", (57, 199, 936), 265.1], ["hull", (11, 178, 927), 268.5], ["hull", (52, 170, 917), 270.9], ["hull", (92, 157, 947), 274.5], ["rock", (92, 157, 947), 274.5]]
+TIME 30938 test_flights_laps.gd:test_repeating_lap_1 ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 13-laps-vesna: exit 0, 30 s
+== test_flights_laps.gd:test_vesna, 28 s, code 0
+FLOWN Five in a Day, beginner, from lap 5: 188 s, steps at [39.8, 148.5, 185.7], falls 0, spoken ["a1_f4_160", "Round Shrug\'s kilns, then home.", "a1_f4_180", "a1_f4_170", "a1_f4_190", "a1_f4_200", "a1_f4_210", "a1_f4_220", "a1_f4_240"]
+TIME 25326 test_flights_laps.gd:test_vesna ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 14-naive-been_is_been: exit 0, 20 s
+== test_flights_naive.gd:test_been_is_been, 18 s, code 0
+TIME 15762 test_flights_naive.gd:test_been_is_been ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 14-naive-flight_1_words_in_time: exit 0, 28 s
+== test_flights_naive.gd:test_flight_1_words_in_time, 26 s, code 0
+TIME 23469 test_flights_naive.gd:test_flight_1_words_in_time ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 14-naive-flight_1_without_the_lesson: exit 0, 36 s
+== test_flights_naive.gd:test_flight_1_without_the_lesson, 35 s, code 0
+FLOWN The Letter without the lesson, good: 118 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_170", "a1_f1_181"]
+FLOWN The Letter without the lesson, clumsy: 120 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_170", "a1_f1_181"]
+TIME 32159 test_flights_naive.gd:test_flight_1_without_the_lesson ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 14-naive-flight_2_height_is_enough: exit 0, 16 s
+== test_flights_naive.gd:test_flight_2_height_is_enough, 14 s, code 0
+FLOWN Pasco's Stairs, on as soon as he is high enough: 85 s, ended true, steps at [5.5, 20.4, 38.8, 52.7, 76.8, 83.4], arrow for 0.8 s
+TIME 11231 test_flights_naive.gd:test_flight_2_height_is_enough ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-goto: exit 0, 4 s
+== test_flights_pieces.gd:test_goto, 2 s, code 0
+TIME 14 test_flights_pieces.gd:test_goto ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-round: exit 0, 4 s
+== test_flights_pieces.gd:test_round, 2 s, code 0
+TIME 59 test_flights_pieces.gd:test_round ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-climb: exit 0, 4 s
+== test_flights_pieces.gd:test_climb, 2 s, code 0
+TIME 16 test_flights_pieces.gd:test_climb ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-land: exit 0, 4 s
+== test_flights_pieces.gd:test_land, 2 s, code 0
+TIME 15 test_flights_pieces.gd:test_land ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 14-naive-flight_2_only_up: exit 0, 28 s
+== test_flights_naive.gd:test_flight_2_only_up, 26 s, code 0
+FLOWN Pasco's Stairs, only up, straight on: stairs done at [], high at { 172: 1.8, 234: 21.0, 283: 37.7 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the arrow: stairs done at [19.7, 40.3, 73.3], high at { 172: 1.8, 234: 29.4, 283: 52.3 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the column: stairs done at [6.3, 19.7, 36.7], high at { 172: 1.8, 234: 19.7, 283: 35.8 }, in warm air { 172: false, 234: true, 283: false }, first arrow -1.0 s, wrong way at [], falls 0
+TIME 23608 test_flights_naive.gd:test_flight_2_only_up ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-race: exit 0, 4 s
+== test_flights_pieces.gd:test_race, 2 s, code 0
+TIME 15 test_flights_pieces.gd:test_race ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-carry: exit 0, 4 s
+== test_flights_pieces.gd:test_carry, 2 s, code 0
+TIME 24 test_flights_pieces.gd:test_carry ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 14-naive-flight_1_up_is_said_at_once: exit 0, 27 s
+== test_flights_naive.gd:test_flight_1_up_is_said_at_once, 25 s, code 0
+NOTE "Now up!", mouse: 0.5 s after the sign, 5.5 s before the climb is done; dive done at 6.6 s; { "": 0.0, "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.59999999999998, "a1_f1_060": 10.3833333333334, "a1_f1_008": 12.6166666666669, "learn_seeds": 12.6166666666669, "a1_f1_010": 41.7999999999989, "dive": 41.7999999999989 }
+NOTE "Up for free!", mouse: 0.00 s after the climb is done
+NOTE "Now up!", keys: 0.0 s after the sign, 5.9 s before the climb is done; dive done at 7.2 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.16666666666665, "learn_climb": 7.16666666666665, "a1_f1_060": 10.4500000000001, "a1_f1_008": 13.0833333333336, "learn_seeds": 13.0833333333336, "a1_f1_010": 41.3166666666656, "dive": 41.3166666666656 }
+NOTE "Up for free!", keys: 0.00 s after the climb is done
+NOTE "Now up!", stick: 0.5 s after the sign, 5.3 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.56666666666665, "a1_f1_060": 10.3833333333334, "a1_f1_008": 12.4333333333335, "learn_seeds": 12.4333333333335, "a1_f1_010": 49.3999999999985, "dive": 49.3999999999985 }
+NOTE "Up for free!", stick: 0.00 s after the climb is done
+NOTE "Now up!", good: 0.3 s after the sign, 3.2 s before the climb is done; dive done at 3.7 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_007": 4.06666666666667, "learn_climb": 3.73333333333333, "a1_f1_008": 7.26666666666665, "learn_seeds": 7.26666666666665, "a1_f1_010": 35.3166666666659, "dive": 35.3166666666659 }
+NOTE "Up for free!", good: 0.00 s after the climb is done
+TIME 22051 test_flights_naive.gd:test_flight_1_up_is_said_at_once ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-a_piece_nobody_made_is_reported: exit 0, 4 s
+== test_flights_pieces.gd:test_a_piece_nobody_made_is_reported, 2 s, code 0
+TIME 1 test_flights_pieces.gd:test_a_piece_nobody_made_is_reported ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-conditions: exit 0, 4 s
+== test_flights_pieces.gd:test_conditions, 2 s, code 0
+TIME 2 test_flights_pieces.gd:test_conditions ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-checkpoints: exit 0, 7 s
+== test_flights_pieces.gd:test_checkpoints, 5 s, code 0
+TIME 3103 test_flights_pieces.gd:test_checkpoints ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-nobody_gets_lost: exit 0, 8 s
+== test_flights_pieces.gd:test_nobody_gets_lost, 6 s, code 0
+TIME 3742 test_flights_pieces.gd:test_nobody_gets_lost ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-signing_the_book: exit 0, 5 s
+== test_flights_pieces.gd:test_signing_the_book, 3 s, code 0
+TIME 114 test_flights_pieces.gd:test_signing_the_book ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 16-race-good_players_who_stay_high: exit 0, 69 s
+== test_flights_race.gd:test_good_players_who_stay_high, 66 s, code 0
+NOTE race, good, stays high 1: apart 210 m at most, 59 in the middle, further than 250 m for 0% of the time; his lead -71 to 52 m; first player, landed { "player": 89.1, "barnaby": 91.1 }
+NOTE race, good, stays high 2: apart 242 m at most, 69 in the middle, further than 250 m for 0% of the time; his lead -242 to 53 m; first player, landed { "player": 88.9 }
+NOTE race, good, stays high 3: apart 210 m at most, 65 in the middle, further than 250 m for 0% of the time; his lead -85 to 53 m; first player, landed { "player": 89.0, "barnaby": 91.4 }
+NOTE race, good, stays high 4: apart 213 m at most, 64 in the middle, further than 250 m for 0% of the time; his lead -76 to 54 m; first player, landed { "player": 89.3, "barnaby": 91.5 }
+NOTE race, good, stays high 5: apart 247 m at most, 69 in the middle, further than 250 m for 0% of the time; his lead -247 to 54 m; first player, landed { "player": 89.0 }
+NOTE race, good, stays high: player first in 5 of 5
+TIME 64052 test_flights_race.gd:test_good_players_who_stay_high ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 16-race-good_players: exit 0, 72 s
+== test_flights_race.gd:test_good_players, 70 s, code 0
+NOTE race, good, through the arch 1: apart 206 m at most, 48 in the middle, further than 250 m for 0% of the time; his lead -65 to 54 m; first player, landed { "player": 93.8, "barnaby": 95.6 }
+NOTE race, good, through the arch 2: apart 235 m at most, 49 in the middle, further than 250 m for 0% of the time; his lead -235 to 45 m; first player, landed { "player": 93.2 }
+NOTE race, good, through the arch 3: apart 247 m at most, 47 in the middle, further than 250 m for 0% of the time; his lead -246 to 69 m; first player, landed { "player": 94.4 }
+NOTE race, good, through the arch 4: apart 205 m at most, 50 in the middle, further than 250 m for 0% of the time; his lead -73 to 48 m; first player, landed { "player": 93.5, "barnaby": 95.3 }
+NOTE race, good, through the arch 5: apart 229 m at most, 46 in the middle, further than 250 m for 0% of the time; his lead -228 to 52 m; first player, landed { "player": 93.7 }
+NOTE race, good, through the arch: player first in 5 of 5
+TIME 67533 test_flights_race.gd:test_good_players ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 15-pieces-the_fallen_stay_down: exit 1, 85 s
+== test_flights_pieces.gd:test_the_fallen_stay_down, 83 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FAIL test_flights_pieces.gd:test_the_fallen_stay_down
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 80784 test_flights_pieces.gd:test_the_fallen_stay_down FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 17-ring-ladle_by_ear: exit 0, 19 s
+== test_flights_ring.gd:test_ladle_by_ear, 18 s, code 0
+FLOWN Ring for {ladle}, by ear 1: 46 s, steps at [29.1, 44.1], falls 0, missed decks 0, knocks 0, stalls 0, where [], spoken ["a2_f5_100", "a2_f5_110", "a2_f5_120", "a2_f5_130", "a2_f5_180"]
+FLOWN Ring for {ladle}, by ear 2: 46 s, steps at [29.0, 44.1], falls 0, missed decks 0, knocks 0, stalls 0, where [], spoken ["a2_f5_100", "a2_f5_110", "a2_f5_120", "a2_f5_130", "a2_f5_180"]
+TIME 15229 test_flights_ring.gd:test_ladle_by_ear ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 17-ring-a_bell_answers: exit 0, 10 s
+== test_flights_ring.gd:test_a_bell_answers, 8 s, code 0
+TIME 4709 test_flights_ring.gd:test_a_bell_answers ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 18-slow_trick-honey_with_the_nose_up: exit 0, 20 s
+== test_flights_slow_trick.gd:test_honey_with_the_nose_up, 18 s, code 0
+NOTE honey, nose as a careful pilot: ended true after 28 s, steps at [19.7, 26.3], spilt 0, falls 0, told to come down at []
+NOTE honey, nose held up: ended false after 100 s, steps at [], spilt 0, falls 0, told to come down at [20.0, 83.9]
+TIME 15863 test_flights_slow_trick.gd:test_honey_with_the_nose_up ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-tune_expert: exit 0, 19 s
+== test_flights_tune.gd:test_tune_expert, 17 s, code 0
+FLOWN Tune, expert 1:103 s, ended true, steps at [22.8, 86.8, 100.3], falls 0 [], spoken ["100", "130", "140"]
+TIME 14047 test_flights_tune.gd:test_tune_expert ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 16-race-slow_newcomers: exit 0, 82 s
+== test_flights_race.gd:test_slow_newcomers, 80 s, code 0
+NOTE race, newcomer 1: apart 304 m at most, 73 in the middle, further than 250 m for 12% of the time; his lead -58 to 258 m; first barnaby, landed { "barnaby": 109.1, "player": 112.7 }
+NOTE race, newcomer 2: apart 409 m at most, 93 in the middle, further than 250 m for 16% of the time; his lead -117 to 117 m; first player, landed { "player": 105.5, "barnaby": 109.5 }
+NOTE race, newcomer 3: apart 282 m at most, 67 in the middle, further than 250 m for 9% of the time; his lead -46 to 248 m; first barnaby, landed { "barnaby": 113.5, "player": 119.0 }
+NOTE race, newcomer 4: apart 383 m at most, 113 in the middle, further than 250 m for 16% of the time; his lead -49 to 164 m; first barnaby, landed { "barnaby": 99.2, "player": 105.5 }
+NOTE race, newcomer 5: apart 261 m at most, 57 in the middle, further than 250 m for 4% of the time; his lead -60 to 260 m; first barnaby, landed { "barnaby": 103.8, "player": 112.7 }
+NOTE race, newcomer: player first in 1 of 5
+TIME 77812 test_flights_race.gd:test_slow_newcomers ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-tune_beginner: exit 0, 19 s
+== test_flights_tune.gd:test_tune_beginner, 17 s, code 0
+FLOWN Tune, beginner 1:105 s, ended true, steps at [23.3, 88.2, 101.6], falls 0 [], spoken ["100", "130", "140"]
+TIME 14815 test_flights_tune.gd:test_tune_beginner ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-tune_clumsy: exit 0, 23 s
+== test_flights_tune.gd:test_tune_clumsy, 21 s, code 0
+FLOWN Tune, clumsy 1:111 s, ended true, steps at [24.3, 93.6, 107.6], falls 0 [], spoken ["100", "130", "140"]
+TIME 17050 test_flights_tune.gd:test_tune_clumsy ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-out_of_time_even: exit 0, 23 s
+== test_flights_tune.gd:test_out_of_time_even, 21 s, code 0
+FLOWN Tune, even:106 s, ended true, steps at [23.8, 90.1, 103.4], falls 0 [], spoken ["100", "130", "140"]
+NOTES even, seconds late: 0.0 at 36 m/s; -0.0 at 34 m/s; 0.5 at 35 m/s; 0.0 at 33 m/s; 0.0 at 34 m/s; 0.5 at 34 m/s; 0.1 at 32 m/s; 0.7 at 34 m/s; 0.1 at 32 m/s; 0.3 at 33 m/s; 0.5 at 34 m/s; 0.1 at 32 m/s; 0.7 at 34 m/s; 0.1 at 32 m/s
+TIME 16540 test_flights_tune.gd:test_out_of_time_even ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-out_of_time_dawdler: exit 0, 26 s
+== test_flights_tune.gd:test_out_of_time_dawdler, 24 s, code 0
+FLOWN Tune, dawdler:137 s, ended true, steps at [32.5, 118.4, 133.5], falls 0 [], spoken ["100", "120", "120", "130", "140"]
+NOTES dawdler, seconds late: 1.7 at 23 m/s; 0.9 at 23 m/s; 2.6 at 23 m/s; 0.9 at 23 m/s; 0.0 at 23 m/s; 1.8 at 23 m/s; 0.9 at 23 m/s; 2.6 at 23 m/s; 0.9 at 23 m/s; 1.7 at 23 m/s; 1.9 at 23 m/s; 0.9 at 23 m/s; 2.5 at 23 m/s; 0.9 at 23 m/s
+TIME 20083 test_flights_tune.gd:test_out_of_time_dawdler ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 16-race-only_up: exit 0, 130 s
+== test_flights_race.gd:test_only_up, 129 s, code 0
+NOTE race, only holds up 1: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 0 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 2: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 3: apart 316 m at most, 175 in the middle, further than 250 m for 27% of the time; his lead 12 to 297 m; first barnaby, landed { "barnaby": 141.2 }
+NOTE race, only holds up 4: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 5: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up: player first in 0 of 5
+TIME 126358 test_flights_race.gd:test_only_up ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-out_of_time_diver: exit 0, 23 s
+== test_flights_tune.gd:test_out_of_time_diver, 20 s, code 0
+FLOWN Tune, diver:99 s, ended true, steps at [18.7, 82.4, 95.7], falls 0 [], spoken ["100", "110", "130", "140"]
+NOTES diver, seconds late: -1.2 at 46 m/s; -0.4 at 41 m/s; -0.7 at 38 m/s; -0.1 at 35 m/s; 0.0 at 35 m/s; 0.3 at 31 m/s; 0.2 at 29 m/s; 0.6 at 33 m/s; 0.1 at 31 m/s; 0.3 at 32 m/s; 0.4 at 31 m/s; 0.3 at 29 m/s; 0.6 at 32 m/s; 0.1 at 31 m/s
+TIME 16374 test_flights_tune.gd:test_out_of_time_diver ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 19-tune-nobody_flies: exit 0, 14 s
+== test_flights_tune.gd:test_nobody_flies, 11 s, code 0
+FLOWN Tune, never touches the stick:60 s, ended false, steps at [], falls 0 [], spoken ["100", "1", "1", "2"]
+TIME 7617 test_flights_tune.gd:test_nobody_flies ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 4-goose-flying_past_the_letter: exit 1, 36 s
+== test_flights_goose.gd:test_flying_past_the_letter, 34 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, past the letter: 193 s, steps at [113.3, 137.8, 150.9, 191.0], falls 1, knocks 0, stalls 0, where [["cloud_sea", (1339, -20, 2287), 113.8]], spoken ["any_astray_1", "a2_f8_200", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FAIL test_flights_goose.gd:test_flying_past_the_letter
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 30984 test_flights_goose.gd:test_flying_past_the_letter FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-the_goose: exit 1, 51 s
+== test_flights_goose.gd:test_the_goose, 49 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, by careful hands 1: 116 s, steps at [27.4, 60.2, 73.2, 113.5], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FLOWN The Goose, by careful hands 2: 121 s, steps at [27.4, 64.4, 78.2, 118.8], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_110", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FLOWN The Goose, by careful hands 3: 115 s, steps at [27.4, 60.4, 73.4, 112.9], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+FAIL test_flights_goose.gd:test_the_goose
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 45178 test_flights_goose.gd:test_the_goose FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-slowing_down_needs_speed: exit 1, 28 s
+== test_flights_goose.gd:test_slowing_down_needs_speed, 26 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, home slowly: spoken ["a2_f8_200", "a2_f8_180", "any_astray_1", "any_lost_1", "any_astray_2"]
+FLOWN The Goose, home fast, then slowly: spoken ["a2_f8_200", "a2_f8_180", "a2_f8_180", "a2_f8_190", "any_astray_1", "any_lost_1", "any_astray_2", "any_moved_1"]
+FAIL test_flights_goose.gd:test_slowing_down_needs_speed
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 23647 test_flights_goose.gd:test_slowing_down_needs_speed FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-coming_fast_does_not_do_for_the_goose: exit 1, 43 s
+== test_flights_goose.gd:test_coming_fast_does_not_do_for_the_goose, 41 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE goose, pace 22, 1, weight '', second:speed/metres: 0.0:32/281 0.5:32/265 1.0:33/249 1.5:33/232 2.0:34/215 2.6:34/198 3.1:35/180 3.6:35/163 4.1:31/146 4.6:27/132 5.1:23/119 5.7:23/108 6.2:23/97 6.7:23/85 7.2:23/74 7.7:23/62 8.2:23/51 8.7:23/40 9.2:23/29 9.7:23/18
+NOTE goose, pace 22, 2, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/215 2.6:34/197 3.1:34/180 3.6:35/163 4.1:31/146 4.6:26/132 5.2:23/120 5.7:23/108 6.2:23/97 6.7:23/85 7.2:23/74 7.7:23/63 8.2:23/52 8.8:23/41 9.3:23/30 9.8:23/19 10.3:23/8 10.8:22/4
+NOTE goose, pace 22, 3, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/215 2.6:34/198 3.1:34/180 3.6:35/163 4.1:31/146 4.6:26/132 5.2:23/120 5.7:23/108 6.2:23/97 6.7:23/86 7.2:23/74 7.7:23/63 8.2:23/52 8.8:23/41 9.3:23/30 9.8:23/19 10.3:23/8
+NOTE goose, pace 22, 4, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/214 2.6:34/197 3.1:35/180 3.6:35/162 4.1:31/146 4.6:27/131 5.2:23/119 5.7:23/108 6.2:23/96 6.7:23/85 7.2:23/74 7.7:23/62 8.2:23/51 8.8:23/40 9.3:23/29 9.8:23/18 10.3:23/8
+NOTE goose, pace 22, 5, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/232 2.1:33/215 2.6:34/198 3.1:34/180 3.6:34/163 4.1:31/146 4.6:26/132 5.2:23/120 5.7:23/109 6.2:23/97 6.7:23/86 7.2:23/75 7.7:23/63 8.2:23/52 8.8:23/41 9.3:23/30 9.8:23/20 10.3:23/9 10.8:22/5
+NOTE goose, pace 28, 1, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/214 2.6:34/197 3.1:35/180 3.6:35/162 4.1:31/146 4.6:29/131 5.2:29/117 5.7:29/102 6.2:29/88 6.7:29/73 7.2:29/59 7.7:29/45! 8.2:28/37 8.8:28/34 9.3:28/26! 9.8:26/31 10.3:26/20! 10.8:25/22 11.3:24/26 11.8:23/33! 12.3:21/44 12.8:20/35 13.3:20/26 13.8:20/25! 14.3:19/33 14.8:18/25 15.3:17/32! 15.8:16/40 16.3:15/33 16.8:15/26 17.3:15/31! 17.8:15/42 18.3:15/37 18.9:15/32 19.4:15/27 19.9:16/20! 20.4:16/29 20.9:15/26 21.4:15/19! 22.0:16/23 22.5:17/31 23.0:18/37 23.5:18/44 24.0:19/53 24.5:19/62 25.0:20/71 25.6:20/80 26.1:21/90 26.6:21/101 27.1:22/113 27.6:22/124 28.1:23/136 28.7:23/148 29.2:23/160 29.7:22/171 30.2:21/178 30.7:20/181 31.2:19/180 31.8:18/175 32.3:18/168 32.8:17/160 33.3:18/152 33.8:19/142 34.3:20/132 34.9:21/122 35.4:22/110
+NOTE goose, pace 28, 2, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/215 2.6:34/197 3.1:34/180 3.6:35/163 4.1:31/146 4.6:29/131 5.2:29/117 5.7:29/103 6.2:29/88 6.7:29/74 7.2:29/59 7.7:29/45 8.2:28/37! 8.8:28/36 9.3:28/28! 9.8:27/34 10.3:26/24! 10.8:26/19 11.3:25/21 11.8:23/26! 12.3:22/39 12.8:21/30 13.3:20/26! 13.8:19/35 14.3:18/32 14.8:18/25! 15.3:18/33 15.8:17/38 16.3:16/31 16.8:16/26! 17.3:15/36 17.8:15/40 18.3:15/35 18.9:15/29 19.4:15/22! 19.9:16/24 20.4:15/27 20.9:15/22! 21.4:16/16 22.0:17/26 22.5:17/31 23.0:18/38 23.5:19/47 24.0:19/55 24.5:20/65 25.0:20/75 25.6:21/85 26.1:21/96 26.6:22/107 27.1:22/118 27.6:22/130 28.1:23/141 28.7:23/153 29.2:23/165 29.7:21/174 30.2:19/179 30.7:18/181 31.2:17/179 31.8:17/175 32.3:16/169 32.8:15/162 33.3:16/154 33.8:17/146 34.3:18/137 34.9:20/128 35.4:20/118
+NOTE goose, pace 28, 3, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/215 2.6:34/198 3.1:34/180 3.6:35/163 4.1:31/146 4.6:29/132 5.2:29/117 5.7:29/103 6.2:29/89 6.7:29/74 7.2:29/60 7.7:29/45 8.2:28/37! 8.8:28/36 9.3:28/28! 9.8:27/33 10.3:26/23! 10.8:26/21 11.3:24/24 11.8:23/29! 12.3:21/42 12.8:20/33 13.3:20/24! 13.8:19/29 14.3:19/32 14.8:18/25! 15.3:17/33 15.8:16/38 16.3:16/31 16.8:15/25! 17.3:15/35 17.8:15/41 18.3:15/35 18.9:15/29 19.4:15/22! 19.9:16/22 20.4:15/26 20.9:15/14! 21.4:16/22 22.0:17/27 22.5:18/33 23.0:18/41 23.5:19/49 24.0:20/59 24.5:20/68 25.0:21/79 25.6:21/89 26.1:21/100 26.6:22/111 27.1:22/122 27.6:23/134 28.1:23/146 28.7:23/158 29.2:22/169 29.7:21/177 30.2:19/180 30.7:18/181 31.2:17/178 31.8:16/173 32.3:16/166 32.8:16/159 33.3:17/151 33.8:18/142 34.3:19/133 34.9:20/123 35.4:20/113
+NOTE goose, pace 28, 4, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/231 2.1:34/214 2.6:34/197 3.1:35/180 3.6:35/162 4.1:31/146 4.6:29/131 5.2:29/117 5.7:29/103 6.2:29/88 6.7:29/74 7.2:29/59 7.7:29/45 8.2:28/38! 8.8:28/37 9.3:28/30! 9.8:27/35 10.3:26/24! 10.8:26/21 11.3:25/23 11.8:23/29! 12.3:22/41 12.8:20/32 13.3:20/24! 13.8:19/30 14.3:18/33 14.8:18/25! 15.3:18/32 15.8:17/39 16.3:16/32 16.8:17/23! 17.3:17/19 17.8:16/24 18.3:15/36! 18.9:15/51 19.4:15/47 19.9:15/43 20.4:15/38 20.9:15/32 21.4:16/26 22.0:17/29! 22.5:16/42 23.0:15/37 23.5:15/33 24.0:15/29 24.5:16/25 25.0:16/23 25.6:16/23 26.1:17/26 26.6:18/31 27.1:19/38 27.6:19/46 28.1:20/55 28.7:20/65 29.2:21/75 29.7:21/86 30.2:22/96 30.7:22/107 31.2:22/119 31.8:23/131 32.3:23/142 32.8:23/154 33.3:23/166 33.8:21/176 34.3:19/182 34.9:18/185 35.4:17/184
+NOTE goose, pace 28, 5, weight '', second:speed/metres: 0.0:32/280 0.5:32/264 1.0:33/248 1.5:33/232 2.1:33/215 2.6:34/198 3.1:34/180 3.6:34/163 4.1:31/146 4.6:29/132 5.2:29/118 5.7:28/103 6.2:28/89 6.7:28/74 7.2:28/60 7.7:28/46 8.2:28/37! 8.8:28/37 9.3:28/28! 9.8:27/33 10.3:26/24! 10.8:26/20 11.3:24/24 11.8:23/28! 12.3:22/40 12.8:20/32 13.3:20/24! 13.8:19/31 14.3:18/32 14.8:18/25! 15.3:17/33 15.8:17/38 16.3:16/31 16.8:15/25! 17.3:15/35 17.8:15/41 18.3:15/35 18.9:15/30 19.4:15/22! 19.9:16/22 20.4:15/26 20.9:15/12! 21.4:16/22 22.0:17/21! 22.5:18/30 23.0:19/40 23.5:19/49 24.0:20/58 24.5:20/68 25.0:21/78 25.6:21/88 26.1:21/99 26.6:22/110 27.1:22/122 27.6:23/133 28.1:23/145 28.7:23/157 29.2:22/169 29.7:21/177 30.2:19/182 30.7:18/183 31.2:18/181 31.8:17/176 32.3:16/170 32.8:16/163 33.3:16/155 33.8:18/147 34.3:19/138 34.9:20/128 35.4:21/118
+FLOWN The Goose, only the goose: slowly [10.2, 10.9, 10.3, 10.3, 11.0], fast [42.8, 40.7, 40.3, 45.4, 97.0]
+FAIL test_flights_goose.gd:test_coming_fast_does_not_do_for_the_goose
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 38662 test_flights_goose.gd:test_coming_fast_does_not_do_for_the_goose FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-weaker_hands: exit 1, 89 s
+== test_flights_goose.gd:test_weaker_hands, 87 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, beginner 1: 106 s, steps at [19.9, 54.7, 68.3, 103.7], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+NOTE beginner 1 on the way home, every 4 s: (1540, 174, 2436) 20 | (1465, 179, 2406) 21 | (1388, 187, 2375) 21 | (1310, 195, 2344) 21 | (1232, 202, 2313) 21 | (1167, 199, 2338) 21 | (1132, 188, 2426) 25 | (1124, 169, 2521) 22
+NOTE beginner 1 frightens her at second:speed (! upset): 
+FLOWN The Goose, beginner 2: 106 s, steps at [19.9, 54.7, 68.7, 103.9], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+NOTE beginner 2 on the way home, every 4 s: (1570, 178, 2455) 19 | (1501, 177, 2423) 20 | (1425, 184, 2392) 21 | (1347, 192, 2361) 21 | (1268, 199, 2329) 21 | (1190, 202, 2311) 19 | (1143, 193, 2382) 24 | (1126, 177, 2476) 24 | (1123, 159, 2559) 21
+NOTE beginner 2 frightens her at second:speed (! upset): 
+FLOWN The Goose, clumsy 1: 279 s, steps at [22.9, 62.4, 186.3, 276.7], falls 1, knocks 0, stalls 0, where [["hull", (1130, 143, 2454), 225.2], ["hull", (1162, 142, 2498), 229.6], ["hull", (1179, 138, 2550), 233.3], ["hull", (1129, 131, 2541), 236.1], ["hull", (1117, 120, 2511), 237.7], ["hull", (1115, 103, 2539), 247.6], ["rock", (1115, 103, 2539), 247.6]], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_110", "any_astray_1", "any_astray_2", "any_astray_2", "a2_f8_110", "a2_f8_180", "a2_f8_200"]
+NOTE clumsy 1 on the way home, every 4 s: (1668, 143, 2516) 17 | (1619, 135, 2529) 16 | (1552, 135, 2493) 20 | (1481, 136, 2456) 20 | (1410, 137, 2420) 20 | (1340, 138, 2383) 21 | (1269, 147, 2346) 19 | (1197, 148, 2312) 18 | (1154, 142, 2360) 20 | (1132, 141, 2436) 21 | (1170, 145, 2481) 16 | (1190, 141, 2539) 17 | (1130, 128, 2537) 23 | (1163, 119, 2487) 17 | (1166, 109, 2536) 15 | (1382, 194, 2392) 29 | (1298, 199, 2353) 22 | (1222, 204, 2317) 20 | (1163, 198, 2345) 21 | (1131, 189, 2427) 22 | (1124, 164, 2510) 25 | (1122, 156, 2585) 18
+NOTE clumsy 1 after her, every second metres/above/speed: 240/21/29 235/14/23 218/15/20 199/15/19 180/17/20 161/19/20 141/17/19 122/22/21 102/21/20 82/18/20 63/21/21 42/22/21 22/19/20 7/17/20 20/15/19 39/15/20 59/13/20 79/13/21 99/12/21 120/11/21 140/10/21 161/9/21 179/11/20 189/10/17 190/13/16 184/15/15 172/18/15 158/20/16 141/22/17 123/23/19 103/24/21 83/22/20 63/19/20 43/24/21 23/23/21 4/20/20 18/18/20 37/18/20 57/17/21 78/16/21 99/15/21 120/13/21 142/14/22 162/11/21 181/12/19 190/12/17 191/15/16 184/16/15 173/20/15 158/22/16 141/23/17 123/25/19 103/26/21 82/24/20 62/21/20 43/26/22 22/25/21 4/22/20 19/20/20 38/20/21 59/18/21 80/17/21 101/16/21 122/14/21 144/15/22 165/12/21 182/13/19 191/13/16 190/15/16 183/17/15 170/20/15 155/22/16 138/23/18 120/24/20 99/25/21 79/22/20 59/20/19 40/25/22 19/22/20 6/20/20 23/18/20 43/17/20 63/15/20 83/15/21 104/13/21 125/12/21 147/11/21 167/10/21 184/10/19 192/10/16 191/12/16 183/13/15 170/15/15 155/16/16 137/15/18 119/16/19 98/16/21 78/11/20 57/8/20 37/13/22 16/9/20 5/5/19 23/3/19 42/2/19 61/0/20 81/-1/21 102/-2/21 123/-3/21 144/-5/21 165/-6/22 184/-4/20 192/-5/17 191/-2/16 183/-0/15 170/3/15 155/4/16 138/4/18 120/5/20 100/4/21 79/1/20 59/2/22 38/-1/21 18/1/22
+NOTE clumsy 1 frightens her at second:speed (! upset): 
+FLOWN The Goose, clumsy 2: 190 s, steps at [22.9, 62.1, 144.9, 187.7], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "any_astray_1", "a2_f8_210", "a2_f8_220", "any_astray_2", "a2_f8_180"]
+NOTE clumsy 2 on the way home, every 4 s: (1656, 171, 2492) 21 | (1624, 167, 2448) 17 | (1549, 168, 2421) 20 | (1472, 176, 2394) 20 | (1395, 183, 2367) 21 | (1318, 191, 2339) 21 | (1240, 200, 2312) 20 | (1175, 199, 2324) 18 | (1139, 186, 2391) 22 | (1126, 178, 2471) 20 | (1123, 158, 2550) 19
+NOTE clumsy 2 after her, every second metres/above/speed: 237/13/28 241/22/27 227/16/22 207/18/20 188/16/19 170/20/20 150/20/20 130/20/19 111/25/21 91/22/20 71/20/20 52/25/22 31/23/20 12/21/20 10/18/20 29/17/19 48/17/20 67/15/20 87/15/21 108/13/21 128/14/22 149/11/21 169/12/21 184/11/18 189/13/16 185/15/15 176/17/15 162/21/15 146/22/17 128/23/18 108/25/20 87/25/20 66/22/20 46/22/20 25/26/21 4/23/20 16/21/20 37/20/21 59/19/21 81/18/21 103/17/22 125/12/21 147/5/22 169/-6/21 187/-11/20 197/-19/17 197/-25/16 189/-31/15 177/-35/15 163/-40/16 146/-45/19 127/-45/23 104/-42/25 83/-26/30 59/-23/21 40/-20/20 28/-6/25 33/-5/18 23/-4/16 13/-2/15 8/1/15 16/3/16 32/3/17 49/2/18 67/1/19 86/0/19 106/-1/20 126/-2/20 147/-4/21 168/-5/21 183/-3/19 188/-2/16 184/-1/15 174/2/15 161/4/15 145/6/17 128/7/18 109/8/20 89/7/20 69/5/20 49/4/21 29/1/20 9/-1/21
+NOTE clumsy 2 frightens her at second:speed (! upset): 118:24
+FLOWN The Goose, clumsy 3: 117 s, steps at [22.9, 62.5, 76.1, 114.8], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180"]
+NOTE clumsy 3 on the way home, every 4 s: (1544, 170, 2426) 17 | (1472, 171, 2400) 20 | (1397, 179, 2372) 20 | (1322, 180, 2344) 20 | (1247, 186, 2316) 20 | (1181, 183, 2317) 17 | (1143, 187, 2378) 19 | (1127, 174, 2456) 24 | (1123, 164, 2538) 17
+NOTE clumsy 3 after her, every second metres/above/speed: 242/15/26 239/19/24 223/15/20 205/18/20 186/17/20 166/20/21 146/20/21 126/13/20 106/10/21 86/8/20 65/7/21 45/5/21 25/4/21 8/2/21
+NOTE clumsy 3 frightens her at second:speed (! upset): 
+FAIL test_flights_goose.gd:test_weaker_hands
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 84606 test_flights_goose.gd:test_weaker_hands FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-the_clumsy_get_her: exit 1, 46 s
+== test_flights_goose.gd:test_the_clumsy_get_her, 44 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE clumsy 1 near her, second:metres/above/speed: 9:56/-6/24/0.0 10:34/-10/22/0.0 11:22/3/26/0.1 12:38/6/19/0.7 13:34/5/17/0.9 14:27/8/16/0.9 15:20/10/15/1.0 16:16/13/15/0.9 17:19/15/16/0.0 18:33/14/18/0.0 19:51/13/19/0.0 36:50/8/21/0.0 37:31/6/21/0.0 38:11/3/21/0.0
+NOTE clumsy 2 near her, second:metres/above/speed: 10:39/-10/23/0.1 11:21/-1/24/0.1 12:40/8/21/0.7 13:36/7/17/0.8 14:30/10/16/0.9 15:22/11/15/1.0 16:16/14/15/0.9 17:16/16/16/0.0 18:28/16/17/0.0 19:44/16/19/0.0 36:51/11/21/0.0 37:31/8/21/0.0 38:12/6/21/0.0
+NOTE clumsy 3 near her, second:metres/above/speed: 9:48/-3/22/0.0 10:28/-0/22/0.0 11:30/6/22/0.2 12:36/4/17/0.8 13:29/6/17/0.9 14:20/8/16/1.0 15:12/10/15/1.0 16:12/13/16/0.1 17:25/13/17/0.0 18:42/12/18/0.0 36:38/-13/21/0.0 37:38/-11/19/0.7 38:24/-1/22/0.8 39:5/2/21/0.3
+NOTE clumsy 4 near her, second:metres/above/speed: 9:57/0/23/0.0 10:37/-2/21/0.1 11:18/6/24/0.0 12:10/2/22/0.1 13:26/3/22/0.0 14:46/2/22/0.0 30:59/9/22/0.0 31:37/7/21/0.0 32:15/6/22/0.0
+NOTE clumsy 5 near her, second:metres/above/speed: 9:48/-5/22/0.0 10:28/-1/22/0.0 11:9/2/22/0.0
+NOTE clumsy 6 near her, second:metres/above/speed: 10:38/-10/22/0.0 11:20/-1/25/0.0 12:36/3/19/0.7 13:31/2/17/0.8 14:25/5/16/0.9 15:20/7/15/1.0 16:17/10/15/0.9 17:22/11/17/0.0 18:37/11/18/0.0 19:54/10/19/0.0 36:41/6/21/0.0 37:20/6/22/0.0
+NOTE clumsy 7 near her, second:metres/above/speed: 9:49/-6/22/0.0 10:29/-3/22/0.0 11:9/2/23/0.0
+NOTE clumsy 8 near her, second:metres/above/speed: 10:40/-7/21/0.0 11:21/2/24/0.0 12:38/2/20/0.8 13:33/1/17/0.8 14:26/4/17/0.8 15:17/5/15/1.0 16:12/8/15/0.9 17:17/10/16/0.0 18:31/10/18/0.0 19:49/9/19/0.0 36:44/-4/21/0.0 37:25/-4/20/0.1 38:9/2/22/0.0
+NOTE clumsy 9 near her, second:metres/above/speed: 10:39/-18/22/0.1 11:22/-8/25/0.1 12:43/-1/20/0.7 13:39/-2/17/0.8 14:32/1/16/0.9 15:22/2/15/1.0 16:14/5/15/0.9 17:12/7/15/0.9 18:23/8/17/0.0 19:40/8/18/0.0 20:59/7/19/0.0 36:55/3/21/0.0 37:35/4/21/0.0 38:15/4/21/0.0
+NOTE clumsy 10 near her, second:metres/above/speed: 9:47/-12/23/0.0 10:27/-9/22/0.0 11:31/-0/23/0.3 12:34/-2/17/0.8 13:28/1/16/0.9 14:22/2/15/1.0 15:17/4/15/0.9 16:18/7/16/0.1 17:29/7/17/0.0 18:45/7/18/0.0 35:50/4/21/0.0 36:29/5/22/0.0 37:9/2/21/0.0
+FLOWN The Goose, ten times clumsy: [38.2, 38.3, 39.4, 32.6, 11.6, 37.5, 11.6, 38.0, 38.3, 37.3]
+FAIL test_flights_goose.gd:test_the_clumsy_get_her
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 41005 test_flights_goose.gd:test_the_clumsy_get_her FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-from_below_with_the_nose_up: exit 1, 72 s
+== test_flights_goose.gd:test_from_below_with_the_nose_up, 71 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE from below 1 near her, second:metres/above/speed: 25:43/16/26/0.0 26:38/7/22/0.8 27:18/3/21/0.2
+NOTE from below 2 near her, second:metres/above/speed: 25:38/12/26/0.3 26:33/5/22/0.5 27:13/0/22/0.1 28:10/-0/21/0.6 29:32/6/25/0.3 44:46/18/25/0.0 45:39/10/22/0.8 46:21/6/20/0.2
+NOTE from below 3 near her, second:metres/above/speed: 25:49/16/29/0.0 26:38/6/25/0.8 27:23/1/23/0.6 28:28/-1/20/1.0 29:24/-1/18/1.0
+NOTE from below 4 near her, second:metres/above/speed: 20:46/16/30/0.0 21:40/6/26/0.8 22:36/1/23/1.0 23:23/-1/21/0.3 24:27/-1/19/1.0 25:19/-2/17/0.9 26:18/1/18/0.5 27:39/6/20/0.3 43:44/16/25/0.0 44:39/9/21/0.9 45:20/6/20/0.3
+NOTE from below 5 near her, second:metres/above/speed: 38:40/11/29/0.1 39:22/3/26/0.2 40:14/-0/22/1.0 41:20/-1/20/1.0 42:33/-1/17/1.0 43:28/-1/15/0.9 44:38/1/16/0.8 45:39/2/16/0.8 46:34/3/16/0.7 47:30/4/16/0.7 48:26/5/16/0.7 49:24/5/16/0.7 50:27/6/16/0.9 51:39/9/16/0.5 52:56/12/19/0.1 68:42/16/24/0.0 69:20/10/22/0.0
+NOTE from below 6 near her, second:metres/above/speed: 52:57/14/33/0.0 53:37/5/30/0.7 54:29/0/28/0.9 55:23/-1/25/0.2 56:23/-2/23/1.0 57:25/-1/22/0.7 58:43/5/23/0.2 73:46/18/26/0.0 74:36/9/22/0.9 75:15/4/20/0.3
+NOTE from below 7 near her, second:metres/above/speed: 25:42/11/29/0.0 26:35/4/25/0.7 27:35/0/22/1.0 28:23/-1/21/0.9 29:25/-2/18/1.0 30:49/-2/16/1.0 31:38/-0/15/0.8 32:25/1/16/0.8 33:40/3/16/0.8 34:29/4/16/0.7 35:39/4/16/0.8 36:40/5/16/0.7 37:29/6/16/0.7 38:42/6/16/0.7 39:43/6/16/0.7 40:34/7/16/0.7 41:25/7/16/0.7 42:17/8/16/0.7 43:17/8/16/0.8 44:30/11/16/0.6 45:48/14/19/0.1 61:56/21/25/0.0 62:34/13/23/0.0 63:14/7/22/0.0
+NOTE from below 8 near her, second:metres/above/speed: 27:38/12/26/0.3 28:34/5/22/0.5 29:13/1/22/0.1
+NOTE from below 9 near her, second:metres/above/speed: 20:39/12/29/0.2 21:34/4/25/0.5 22:37/1/22/0.9 23:22/-1/21/0.9 24:24/-1/18/1.0 25:21/-2/17/1.0 26:18/-0/16/0.8 27:36/5/18/0.3 28:56/10/22/0.0 43:47/21/25/0.0 44:37/13/22/0.8 45:24/9/20/0.3 46:5/7/20/0.2 47:14/6/19/0.1 48:33/11/23/0.0 63:53/24/26/0.0 64:35/16/23/0.6 65:25/10/20/0.5
+NOTE from below 10 near her, second:metres/above/speed: 52:48/12/32/0.0 53:37/3/29/0.8 54:30/-0/26/1.0 55:19/-1/24/0.9 56:12/-2/21/1.0
+FLOWN The Goose, ten times from below: [27.5, 47.1, 30.3, 45.8, 158.9, 75.7, 63.0, 28.8, 65.7, 56.2]
+FAIL test_flights_goose.gd:test_from_below_with_the_nose_up
+     all catch her without the brake within 90 s, the slowest after 159
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 68172 test_flights_goose.gd:test_from_below_with_the_nose_up FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-a_fall_keeps_her_tired: exit 1, 20 s
+== test_flights_goose.gd:test_a_fall_keeps_her_tired, 18 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FAIL test_flights_goose.gd:test_a_fall_keeps_her_tired
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 14996 test_flights_goose.gd:test_a_fall_keeps_her_tired FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-too_high_over_the_crates: exit 1, 26 s
+== test_flights_goose.gd:test_too_high_over_the_crates, 24 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE too high in shoes: signs [["a2_f8_goal", 0.0], ["a2_f8_goal", 0.0], ["[line]", 4.0], ["[line] Come in slow and straight, then throw the line.", 6.5], ["a2_f8_hint_down", 18.1], ["a2_f8_goal", 33.8], ["a2_f8_hint_down", 48.8], ["a2_f8_goal", 65.0]], steps [], at (1434, 250, 2449)
+NOTE too high in goose: signs [["a2_f8_goal", 0.0], ["a2_f8_goal", 0.0], ["a2_f8_hint_down", 15.6], ["a2_f8_goal", 25.4]], steps [], at (1599, 249, 2481)
+FAIL test_flights_goose.gd:test_too_high_over_the_crates
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 22208 test_flights_goose.gd:test_too_high_over_the_crates FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-only_up: exit 1, 39 s
+== test_flights_goose.gd:test_only_up, 38 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, only up, turning to the goal: 200 s, steps at [120.0], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_100", "any_astray_1", "any_astray_2"]
+NOTE only up: signs [["any_post_goal", 0.0], ["[spread] A small deck. Touch down slowly.", 6.5], ["a2_f8_goal", 120.0], ["[line] Come in slow and straight, then throw the line.", 126.5], ["[line]", 130.7], ["a2_f8_hint_down", 135.0], ["a2_f8_goal", 148.7], ["a2_f8_hint_down", 175.3], ["a2_f8_goal", 191.9]], at (1418, 256, 2489)
+FLOWN The Goose, only up, never turning: 200 s, steps at [22.9], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "any_lost_1", "any_astray_2", "a2_f8_200", "any_moved_1", "a2_f8_100", "any_astray_2", "any_astray_2"]
+NOTE only up: signs [["any_post_goal", 0.0], ["[spread] A small deck. Touch down slowly.", 6.5], ["a2_f8_goal", 22.9], ["[line] Come in slow and straight, then throw the line.", 29.4], ["a2_f8_hint_down", 39.9], ["a2_f8_hint_down", 69.9], ["a2_f8_goal", 79.2], ["a2_f8_goal", 89.2], ["[line]", 93.2], ["[line] Come in slow and straight, then throw the line.", 95.7], ["a2_f8_hint_down", 105.1], ["a2_f8_hint_down", 135.1], ["a2_f8_hint_down", 165.1], ["a2_f8_goal", 186.3], ["a2_f8_hint_down", 195.1], ["a2_f8_goal", 196.3]], at (1216, 237, 2375)
+FAIL test_flights_goose.gd:test_only_up
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 35221 test_flights_goose.gd:test_only_up FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-ignoring_the_hint: exit 1, 105 s
+== test_flights_goose.gd:test_ignoring_the_hint, 103 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+NOTE ignores the hint 1 near her, second:metres/above/speed: 7:44/-10/35/0.0 8:30/-10/33/0.9 9:27/-10/30/1.0 10:23/-10/27/1.0 11:23/-10/24/1.0 12:24/-10/22/0.8 13:36/-10/20/1.0 14:23/-10/18/0.8 15:35/-10/16/1.0 16:21/-9/15/0.7 17:26/-7/15/1.0 18:46/-5/15/0.9 19:47/-3/15/0.9 20:36/-1/15/0.8 21:26/1/16/0.8 22:39/2/16/0.8 23:26/3/16/0.7 24:48/4/16/0.8 25:38/5/16/0.7 26:28/5/16/0.7 27:18/6/16/0.7 28:14/6/16/0.4 29:22/6/18/0.0 30:39/6/19/0.0 31:58/6/21/0.0 50:52/0/26/0.0 51:38/-1/25/0.8 52:24/-2/24/0.9 53:15/-2/22/0.9 54:6/-2/21/0.1 55:28/-2/22/0.0 56:51/-2/23/0.0 76:37/-2/28/0.5 77:18/-2/28/0.3 78:14/-3/25/1.0 79:27/-3/22/1.0 80:39/-3/20/1.0 81:25/-3/17/1.0 82:34/-3/15/1.0 83:28/-1/15/0.8 84:37/0/16/0.8 85:27/1/16/0.8 86:42/2/16/0.8 87:33/3/16/0.7 88:30/4/16/0.7 89:39/4/16/0.7 90:30/5/16/0.7 91:20/4/16/0.7 92:14/3/16/0.7 93:22/2/18/0.0 94:38/2/19/0.0 95:58/2/21/0.0 114:49/-3/29/0.0 115:28/-3/28/0.5 116:18/-3/27/1.0 117:23/-3/24/1.0 118:29/-3/21/1.0 119:33/-3/19/1.0 120:30/-3/16/1.0 121:32/-2/15/0.9 122:31/0/15/0.8 123:29/2/16/0.8 124:36/2/16/0.8 125:28/2/16/0.8 126:19/2/16/0.7 127:14/2/16/0.5 128:22/2/18/0.0 129:38/2/19/0.0 130:58/2/21/0.0 149:51/-1/28/0.0 150:27/-2/28/0.4 151:13/-2/27/1.0
+NOTE ignores the hint 2 near her, second:metres/above/speed: 7:34/-10/35/0.5 8:21/-10/32/0.8 9:19/-10/29/0.7 10:25/-10/26/1.0 11:32/-10/23/1.0 12:24/-10/21/1.0 13:30/-10/19/1.0 14:30/-10/17/1.0 15:30/-10/15/0.9 16:17/-8/16/0.7 17:26/-6/15/0.9 18:52/-4/15/0.9 19:43/-2/15/0.9 20:31/-0/15/0.8 21:34/1/16/0.8 22:34/2/16/0.8 23:30/3/16/0.7 24:44/4/16/0.8 25:34/5/16/0.7 26:24/5/16/0.7 27:15/6/16/0.7 28:16/6/17/0.0 29:29/6/18/0.0 30:46/6/20/0.0 50:42/-0/26/0.1 51:34/-2/24/0.7 52:27/-2/23/1.0 53:7/-2/21/0.7
+NOTE ignores the hint 3 near her, second:metres/above/speed: 7:34/-10/35/0.5 8:21/-10/32/0.8 9:19/-10/29/0.7 10:25/-10/26/1.0 11:32/-10/23/1.0 12:24/-10/21/1.0 13:30/-10/19/1.0 14:30/-10/17/1.0 15:30/-10/15/0.9 16:17/-8/16/0.7 17:26/-6/15/0.9 18:52/-4/15/0.9 19:43/-2/15/0.9 20:31/-0/15/0.8 21:34/1/16/0.8 22:34/2/16/0.8 23:30/3/16/0.7 24:44/4/16/0.8 25:34/5/16/0.7 26:24/5/16/0.7 27:15/6/16/0.7 28:16/6/17/0.0 29:29/6/18/0.0 30:46/6/20/0.0 50:42/-0/26/0.1 51:34/-2/24/0.7 52:27/-2/23/1.0 53:7/-2/21/0.7 54:14/-2/21/0.0 55:37/-2/23/0.0 75:50/-1/28/0.0 76:34/-2/28/0.8 77:21/-3/27/1.0 78:24/-3/24/1.0 79:28/-3/21/1.0 80:33/-3/19/1.0 81:32/-3/16/1.0 82:29/-2/15/0.9 83:38/-1/15/0.8 84:33/1/16/0.8 85:29/2/16/0.8 86:39/3/16/0.8 87:28/4/16/0.7 88:43/4/16/0.8 89:36/4/16/0.7 90:26/5/16/0.7 91:17/4/16/0.7 92:16/3/16/0.0 93:28/2/18/0.0 94:46/2/20/0.0 114:39/-3/29/0.3 115:17/-3/29/0.2 116:11/-3/26/1.0 117:24/-3/23/1.0 118:39/-3/20/1.0 119:29/-3/18/1.0 120:38/-3/16/1.0 121:28/-1/15/0.8 122:34/1/16/0.8 123:25/2/16/0.7 124:33/2/16/0.8 125:25/2/16/0.7 126:17/2/16/0.7 127:16/2/17/0.0 128:28/2/18/0.0 129:46/2/20/0.0 149:41/-2/28/0.2 150:16/-2/28/0.2 151:8/-2/26/1.0
+NOTE ignores the hint 4 near her, second:metres/above/speed: 7:47/-10/35/0.0 8:32/-10/33/1.0 9:26/-10/30/1.0 10:21/-10/28/1.0 11:22/-10/25/1.0 12:26/-10/22/0.9 13:35/-10/20/1.0 14:22/-10/18/0.7 15:36/-10/16/1.0 16:23/-9/15/0.8 17:27/-7/15/1.0 18:43/-5/15/0.9 19:48/-3/15/0.9 20:37/-1/15/0.8 21:25/0/16/0.8 22:39/2/16/0.8 23:28/3/16/0.7 24:45/4/16/0.8 25:39/4/16/0.7 26:29/5/16/0.7 27:19/6/16/0.7 28:14/6/16/0.7 29:21/6/18/0.0 30:37/6/19/0.0 31:56/6/21/0.0 50:54/1/26/0.0 51:38/-1/25/0.8 52:24/-2/24/0.7 53:17/-2/22/1.0 54:4/-2/21/0.2 55:26/-2/22/0.0 56:49/-2/23/0.0 76:38/-2/29/0.4 77:20/-2/28/0.0 78:15/-3/25/1.0 79:28/-3/23/1.0 80:40/-3/20/1.0 81:25/-3/17/1.0 82:35/-3/15/1.0 83:27/-1/15/0.8 84:38/0/15/0.8 85:28/1/16/0.8 86:43/2/16/0.8 87:34/3/16/0.7 88:28/4/16/0.7 89:40/4/16/0.7 90:30/5/16/0.7 91:21/4/16/0.7 92:15/3/16/0.7 93:21/3/17/0.0 94:37/2/19/0.0 95:56/2/20/0.0 114:52/-3/29/0.0 115:30/-3/28/0.6 116:20/-3/28/1.0 117:20/-3/25/1.0 118:27/-3/22/1.0 119:34/-3/19/1.0 120:28/-3/17/1.0 121:33/-2/15/0.9 122:29/-0/15/0.8 123:29/1/16/0.8 124:37/2/16/0.8 125:29/2/16/0.8 126:20/2/16/0.7 127:15/2/16/0.7 128:21/2/18/0.0 129:37/2/19/0.0 130:56/2/21/0.0 149:53/-1/28/0.0 150:29/-2/28/0.4 151:14/-2/27/1.0
+NOTE ignores the hint 5 near her, second:metres/above/speed: 7:33/-10/35/0.6 8:21/-10/32/0.8 9:19/-10/29/0.6 10:25/-10/26/1.0 11:32/-10/23/1.0 12:25/-10/21/1.0 13:29/-10/18/1.0 14:30/-10/17/1.0 15:30/-10/15/0.9 16:18/-8/16/0.8 17:27/-6/15/0.9 18:52/-4/15/0.9 19:43/-2/15/0.9 20:30/-0/15/0.8 21:35/1/16/0.8 22:34/2/16/0.8 23:31/3/16/0.7 24:44/4/16/0.8 25:34/5/16/0.7 26:23/5/16/0.7 27:15/6/16/0.7 28:16/6/17/0.0 29:29/6/18/0.0 30:47/6/20/0.0 50:41/-1/26/0.2 51:33/-2/24/0.6 52:26/-2/23/1.0 53:6/-2/21/0.7
+NOTE ignores the hint 6 near her, second:metres/above/speed: 7:33/-10/35/0.6 8:21/-10/32/0.9 9:18/-10/29/0.6 10:24/-10/26/1.0 11:33/-10/23/1.0 12:25/-10/21/1.0 13:29/-10/18/1.0 14:31/-10/17/1.0 15:30/-10/15/0.9 16:18/-8/16/0.8 17:27/-6/15/0.9 18:52/-4/15/0.9 19:43/-2/15/0.9 20:30/-0/15/0.8 21:35/1/16/0.8 22:33/2/16/0.8 23:31/3/16/0.7 24:44/4/16/0.7 25:34/5/16/0.7 26:23/5/16/0.7 27:15/6/16/0.7 28:16/6/17/0.0 29:29/6/18/0.0 30:47/6/20/0.0 50:41/-1/26/0.2 51:33/-2/24/0.6 52:26/-2/23/1.0 53:6/-2/21/0.7
+NOTE ignores the hint 7 near her, second:metres/above/speed: 7:34/-10/35/0.5 8:21/-10/32/0.8 9:19/-10/29/0.7 10:25/-10/26/1.0 11:32/-10/23/1.0 12:24/-10/21/1.0 13:30/-10/19/1.0 14:30/-10/17/1.0 15:30/-10/15/0.9 16:17/-8/16/0.7 17:26/-6/15/0.9 18:52/-4/15/0.9 19:43/-2/15/0.9 20:31/-0/15/0.8 21:34/1/16/0.8 22:34/2/16/0.8 23:30/3/16/0.7 24:44/4/16/0.8 25:34/5/16/0.7 26:24/5/16/0.7 27:15/6/16/0.7 28:16/6/17/0.0 29:29/6/18/0.0 30:46/6/20/0.0 50:42/-0/26/0.1 51:34/-2/24/0.7 52:27/-2/23/1.0 53:7/-2/21/0.7 54:14/-2/21/0.0 55:37/-2/23/0.0 75:50/-1/28/0.0 76:34/-2/28/0.8 77:21/-3/27/1.0 78:24/-3/24/1.0 79:28/-3/21/1.0 80:33/-3/19/1.0 81:32/-3/16/1.0 82:29/-2/15/0.9 83:38/-1/15/0.8 84:33/1/16/0.8 85:29/2/16/0.8 86:39/3/16/0.8 87:28/4/16/0.7 88:43/4/16/0.8 89:36/4/16/0.7 90:26/5/16/0.7 91:17/4/16/0.7 92:16/3/16/0.0 93:28/2/18/0.0 94:46/2/20/0.0 114:39/-3/29/0.3 115:17/-3/29/0.2 116:11/-3/26/1.0 117:24/-3/23/1.0 118:39/-3/20/1.0 119:29/-3/18/1.0 120:38/-3/16/1.0 121:28/-1/15/0.8 122:34/1/16/0.8 123:25/2/16/0.7 124:33/2/16/0.8 125:25/2/16/0.7 126:17/2/16/0.7 127:16/2/17/0.0 128:28/2/18/0.0 129:46/2/20/0.0 149:41/-2/28/0.2 150:16/-2/28/0.2 151:8/-2/26/1.0
+NOTE ignores the hint 8 near her, second:metres/above/speed: 7:52/-10/35/0.0 8:32/-10/34/1.0 9:23/-10/31/1.0 10:19/-10/28/1.0 11:20/-10/25/1.0 12:29/-10/22/1.0 13:32/-10/20/1.0 14:24/-10/18/0.7 15:38/-10/16/1.0 16:25/-9/15/0.8 17:26/-7/16/1.0 18:38/-6/15/0.9 19:49/-4/15/0.9 20:39/-2/15/0.8 21:26/0/16/0.8 22:41/2/16/0.8 23:29/3/16/0.7 24:41/4/16/0.8 25:41/4/16/0.7 26:30/5/16/0.7 27:20/6/16/0.7 28:14/6/16/0.7 29:19/6/17/0.0 30:35/6/19/0.0 31:53/6/20/0.0 50:58/1/26/0.0 51:38/-1/26/0.6 52:25/-2/24/0.2 53:20/-2/22/1.0 54:2/-2/21/0.7 55:22/-2/22/0.0 56:45/-2/23/0.0 76:40/-2/29/0.2 77:24/-2/28/0.4 78:18/-3/26/1.0 79:30/-3/23/1.0 80:37/-3/20/1.0 81:27/-3/18/1.0 82:37/-3/16/1.0 83:25/-2/15/0.9 84:39/0/15/0.8 85:29/1/16/0.8 86:40/2/16/0.8 87:35/3/16/0.7 88:25/4/16/0.7 89:41/4/16/0.8 90:32/5/16/0.7 91:22/4/16/0.7 92:15/3/16/0.7 93:19/3/17/0.0 94:34/2/19/0.0 95:53/2/20/0.0 114:56/-3/29/0.0 115:34/-3/29/0.7 116:17/-3/28/0.9 117:15/-3/25/1.0 118:22/-3/22/1.0 119:36/-3/19/1.0 120:25/-3/17/1.0 121:34/-2/15/0.9 122:26/-0/15/0.8 123:31/1/16/0.8 124:35/2/16/0.8 125:30/2/16/0.8 126:21/2/16/0.7 127:15/2/16/0.7 128:19/2/17/0.0 129:34/2/19/0.0 130:53/2/20/0.0 149:57/-1/28/0.0 150:33/-2/28/0.5 151:15/-2/27/0.9
+NOTE ignores the hint 9 near her, second:metres/above/speed: 7:36/-10/35/0.3 8:22/-10/32/0.6 9:23/-10/29/0.8 10:28/-10/27/1.0 11:29/-10/24/1.0 12:23/-10/21/0.9 13:32/-10/19/1.0 14:27/-10/17/1.0 15:32/-10/15/1.0 16:17/-8/16/0.3 17:24/-7/15/0.9 18:53/-5/15/0.9 19:44/-3/15/0.9 20:32/-1/15/0.8 21:31/1/16/0.8 22:35/2/16/0.8 23:27/3/16/0.7 24:45/4/16/0.8 25:35/5/16/0.7 26:25/5/16/0.7 27:16/6/16/0.7 28:15/6/16/0.0 29:27/6/18/0.0 30:44/6/20/0.0 50:44/-0/26/0.0 51:37/-2/25/0.8 52:27/-2/24/1.0 53:9/-2/21/0.7 54:12/-2/21/0.0 55:34/-2/23/0.0 56:58/-2/24/0.0 75:53/-1/28/0.0 76:36/-2/28/0.8 77:19/-3/27/0.9 78:20/-3/24/1.0 79:25/-3/22/1.0 80:35/-3/19/1.0 81:29/-3/17/1.0 82:31/-3/15/0.9 83:35/-1/15/0.8 84:34/1/16/0.8 85:27/2/16/0.8 86:40/3/16/0.8 87:30/3/16/0.7 88:39/4/16/0.8 89:37/4/16/0.7 90:27/5/16/0.7 91:18/4/16/0.7 92:15/3/16/0.1 93:26/2/18/0.0 94:44/2/20/0.0 114:42/-3/29/0.1 115:20/-3/28/0.3 116:13/-3/26/1.0 117:25/-3/23/1.0 118:39/-3/21/1.0 119:30/-3/18/1.0 120:38/-3/16/1.0 121:29/-1/15/0.8 122:35/1/16/0.8 123:26/2/16/0.8 124:34/2/16/0.8 125:26/2/16/0.8 126:17/2/16/0.7 127:15/2/16/0.0 128:26/2/18/0.0 129:44/2/20/0.0 149:43/-2/28/0.0 150:20/-2/28/0.2 151:9/-2/26/1.0 152:29/-2/26/0.0 153:57/-2/27/0.0 172:37/-1/28/0.5 173:12/-2/28/0.7 174:11/-2/26/0.2
+NOTE ignores the hint 10 near her, second:metres/above/speed: 7:43/-10/35/0.0 8:29/-10/33/0.9 9:27/-10/30/1.0 10:23/-10/27/1.0 11:24/-10/24/1.0 12:23/-10/22/0.8 13:36/-10/20/1.0 14:23/-10/18/0.9 15:35/-10/16/1.0 16:21/-9/15/0.7 17:26/-7/15/1.0 18:46/-5/15/0.9 19:47/-3/15/0.9 20:36/-1/15/0.8 21:26/1/16/0.8 22:38/2/16/0.8 23:26/3/16/0.7 24:48/4/16/0.8 25:38/5/16/0.7 26:28/5/16/0.7 27:18/6/16/0.7 28:14/6/16/0.4 29:23/6/18/0.0 30:39/6/19/0.0 31:59/6/21/0.0 50:51/0/26/0.0 51:38/-1/25/0.8 52:24/-2/24/0.9 53:15/-2/22/0.9
+FLOWN The Goose, ten times ignores the hint: [151.6, 54.0, 151.5, 151.5, 54.0, 54.0, 151.6, 151.5, 174.3, 53.8]
+FAIL test_flights_goose.gd:test_ignoring_the_hint
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 100026 test_flights_goose.gd:test_ignoring_the_hint FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 5-rescue-the_raider: exit 0, 19 s
+== test_flights_rescue.gd:test_the_raider, 18 s, code 0
+FLOWN Nine to Me to the raider: steps at [53.1, 59.7, 76.2, 88.0], falls 0, warned [["barnaby", 74.3]], hits on Barnaby 2, his hull 0.84, he is at (593, 255, 696), at most 436 m away, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060"]
+NOTE raider: 60 fly_by 426 m, he (562, 253, 284); 60 gain 425 m, he (562, 253, 285); 61 get_behind 392 m, he (587, 252, 299); 66 dive 156 m, he (757, 250, 405); 74 warn 119 m, he (859, 250, 651); 75 volley 97 m, he (862, 250, 681)
+TIME 15259 test_flights_rescue.gd:test_the_raider ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 4-goose-a_crate_left_alone_is_lost: exit 1, 39 s
+== test_flights_goose.gd:test_a_crate_left_alone_is_lost, 37 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, circling and watching: 330 s, steps at [], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_200", "a2_f8_100", "any_astray_1", "a2_f8_150", "a2_f8_150"]
+FAIL test_flights_goose.gd:test_a_crate_left_alone_is_lost
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 34315 test_flights_goose.gd:test_a_crate_left_alone_is_lost FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 4-goose-a_fall_in_every_step: exit 1, 53 s
+== test_flights_goose.gd:test_a_fall_in_every_step, 51 s, code 1
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, falling in letter: 123 s, { "for": 5.01666666666665, "fell": true, "back": "letter", "had": 0, "has": 0 }, ended true, falls 1
+FLOWN The Goose, falling in shoes: 112 s, { "for": 5.01666666666665, "fell": true, "back": "shoes", "had": 0, "has": 0 }, ended true, falls 1
+FLOWN The Goose, falling in goose: 122 s, { "for": 5.01666666666665, "fell": true, "back": "goose", "had": 2, "has": 2 }, ended true, falls 1
+FLOWN The Goose, falling in home: 116 s, { "for": 5.01666666666665, "fell": true, "back": "home", "had": 3, "has": 3 }, ended true, falls 1
+FAIL test_flights_goose.gd:test_a_fall_in_every_step
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+TIME 48674 test_flights_goose.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 5-rescue-the_rescue: exit 0, 44 s
+== test_flights_rescue.gd:test_the_rescue, 42 s, code 0
+FLOWN Nine to Me, by ear 1: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.8, 111.5, 151.3, 155.3, 161.6], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+FLOWN Nine to Me, by ear 2: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.7, 111.3, 152.0, 156.0, 162.2], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_130", "a2_f7_110", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+TIME 39551 test_flights_rescue.gd:test_the_rescue ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 5-rescue-rough_hands: exit 0, 26 s
+== test_flights_rescue.gd:test_rough_hands, 24 s, code 0
+FLOWN Nine to Me, rough hands 1: 184.03 s, ended true, falls 0, knocks 0, stalls 0, steps at [65.0, 72.0, 88.0, 102.0, 114.0, 123.0, 172.0, 176.0, 182.0], where []
+TIME 21964 test_flights_rescue.gd:test_rough_hands ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 5-rescue-a_fall_in_every_step: exit 0, 44 s
+== test_flights_rescue.gd:test_a_fall_in_every_step, 42 s, code 0
+FLOWN Nine to Me, falling in wide: 167 s, back in wide, ended true, falls 1, steps at [53.0, 64.0, 78.0, 90.0, 103.0, 114.0, 154.0, 158.0, 165.0]
+FLOWN Nine to Me, falling in lead: 184 s, back in search, ended true, falls 1, steps at [53.0, 60.0, 76.0, 88.0, 101.0, 111.0, 133.0, 172.0, 176.0, 182.0]
+TIME 39109 test_flights_rescue.gd:test_a_fall_in_every_step ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 5-rescue-leaving_him_behind: exit 0, 20 s
+== test_flights_rescue.gd:test_leaving_him_behind, 18 s, code 0
+NOTE hurry: 0 search calling 364 m, he (450, 240, 600), I (800, 250, 700); 6 search calling 170 m, he (469, 240, 697), I (638, 245, 685); 12 search calling 111 m, he (402, 240, 601), I (485, 241, 676); 18 search calling 108 m, he (365, 240, 525), I (406, 238, 625); 24 lead with 36 m, he (371, 233, 564), I (335, 237, 568); 30 lead with 104 m, he (293, 237, 587), I (215, 236, 655); 36 lead with 57 m, he (110, 235, 720), I (71, 235, 761); 42 lead fading 30 m, he (-68, 233, 851), I (-86, 233, 876); 48 lead fading 39 m, he (-224, 232, 965), I (-249, 231, 995); 54 lead lost 112 m, he (-355, 231, 1022), I (-415, 230, 1116); 60 lead lost 211 m, he (-262, 231, 990), I (-422, 229, 1127); 66 lead lost 141 m, he (-310, 231, 1103), I (-449, 217, 1084); 72 lead lost 153 m, he (-378, 231, 996), I (-433, 202, 1136); 78 lead lost 209 m, he (-252, 231, 1008), I (-442, 187, 1082); 84 lead lost 123 m, he (-338, 231, 1100), I (-440, 172, 1136); 90 lead lost 151 m, he (-359, 231, 976), I (-435, 156, 1082); 96 lead lost 241 m, he (-247, 231, 1035), I (-447, 141, 1135); 102 lead lost 123 m, he (-363, 231, 1087), I (-428, 126, 1085); 108 lead lost 239 m, he (-333, 231, 964), I (-454, 110, 1132); 114 lead lost 217 m, he (-254, 231, 1063), I (-422, 95, 1088)
+FLOWN Nine to Me, in a hurry: steps at [20.8], falls 0, he is lost, spoken ["a2_f7_010", "a2_f7_020", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_150", "a2_f7_160", "a2_f7_160"]
+TIME 15540 test_flights_rescue.gd:test_leaving_him_behind ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 5-rescue-everybody_finds_him: exit 0, 29 s
+== test_flights_rescue.gd:test_everybody_finds_him, 28 s, code 0
+FLOWN Nine to Me, search alone: [20.8, 20.2, 17.6, 21.1, 19.0, 18.4, 17.6, 21.1]
+TIME 25337 test_flights_rescue.gd:test_everybody_finds_him ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a2 part 6-regards-only_flying_on: exit 1, 90 s
+== test_flights_regards.gd:test_only_flying_on, 88 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, only flying on: 240 s, ended false, steps at [10.9, 29.1, 47.6], falls 1 [["bolt", (965, 314, 2754), 159.8]], her hull 1.00, fallen ["raider_a"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250"]
+FAIL test_flights_regards.gd:test_only_flying_on
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 85791 test_flights_regards.gd:test_only_flying_on FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 6-regards-kind_regards: exit 1, 124 s
+== test_flights_regards.gd:test_kind_regards, 122 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, shown to her, then helping 1: 252 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 250.4], falls 1 [["bolt", (379, 230, 2963), 139.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290"]
+FLOWN Kind Regards, shown to her, then helping 2: 206 s, ended true, steps at [10.9, 33.4, 53.7, 122.6, 203.9], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "y_1", "280", "t_1"]
+FAIL test_flights_regards.gd:test_kind_regards
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 119949 test_flights_regards.gd:test_kind_regards FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 6-regards-they_go_for_her: exit 1, 110 s
+== test_flights_regards.gd:test_they_go_for_her, 108 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, they go for her, straight 1: 53 s, ended true, steps at [51.4], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "120", "280"]
+FLOWN Kind Regards, they go for her, slow 1: 74 s, ended true, steps at [71.5], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "y_1", "120", "280"]
+FLOWN Kind Regards, they go for her, helps 1: 72 s, ended true, steps at [70.0], falls 0 [], her hull 0.44, fallen ["raider_c"], struck { "raider_c": 4 }, spoken ["270", "100", "110", "120", "280", "290"]
+FLOWN Kind Regards, they go for her, shows 1: 120 s, ended false, steps at [], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "280", "120", "y_1"]
+FAIL test_flights_regards.gd:test_they_go_for_her
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 106076 test_flights_regards.gd:test_they_go_for_her FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 6-regards-only_up: exit 1, 87 s
+== test_flights_regards.gd:test_only_up, 85 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, only up: 150 s, ended false, steps at [10.9], falls 2 [["bolt", (818, 337, 2658), 69.6], ["bolt", (803, 331, 2664), 130.2]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FAIL test_flights_regards.gd:test_only_up
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 82559 test_flights_regards.gd:test_only_up FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a2 part 6-regards-a_fall_in_every_step: exit 1, 171 s
+== test_flights_regards.gd:test_a_fall_in_every_step, 169 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: halfloaf_tower is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, falling in calm, back in calm: 172 s, ended true, steps at [17.2, 40.4, 60.5, 103.1, 170.2], falls 1 [["rock", (-381, 215, 2869), 2.0]], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "250", "100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280"]
+FLOWN Kind Regards, falling in first, back in first: 178 s, ended true, steps at [10.9, 37.0, 57.7, 94.1, 175.7], falls 1 [["rock", (-110, 227, 2793), 12.9]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "250", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280"]
+FLOWN Kind Regards, falling in between, back in between: 191 s, ended true, steps at [10.9, 33.2, 51.5, 123.0, 189.2], falls 1 [["rock", (-29, 209, 2872), 35.2]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "250", "210", "220", "230", "240", "180", "270", "280"]
+FLOWN Kind Regards, falling in second, back in second: 168 s, ended true, steps at [10.9, 33.2, 53.6, 94.2, 166.4], falls 1 [["rock", (395, 223, 2755), 55.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290"]
+FLOWN Kind Regards, falling in home, back in home: 255 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 252.8], falls 2 [["bolt", (379, 230, 2963), 139.5], ["rock", (27, 259, 2918), 180.2]], her hull 0.44, fallen ["raider_b", "raider_c"], struck { "raider_c": 4 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "260", "270", "280", "290"]
+FAIL test_flights_regards.gd:test_a_fall_in_every_step
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA (res://sky/mesher.gd:130 in build)
+     Condition "err != OK" is true. (res://sky/mesher.gd:130 in build)
+TIME 166383 test_flights_regards.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+a2 at 9b45949: 95 parts, 20 with a failure in this run

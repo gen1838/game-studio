@@ -1,0 +1,7 @@
+== test_flights_faults.gd:test_lap_five_points_to_the_kilns, 17 s, code 0
+NOTE lap five, flies off: arrow at 5.1 s, words at 18.1, first attack at 78.5, steps [78.5]
+NOTE lap five, as meant: arrow at -1.0 s, words at -1.0, first attack at 39.8, steps [39.8]
+TIME 14332 test_flights_faults.gd:test_lap_five_points_to_the_kilns ok
+CHECKS passed=1 failed=0
+
+all passed

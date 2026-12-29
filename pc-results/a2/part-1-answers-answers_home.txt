@@ -1,0 +1,11 @@
+== test_flights_answers.gd:test_answers_home, 117 s, code 0
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 182 s, ended true, steps at [145.9, 180.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 195 s, ended true, steps at [153.6, 192.5], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 188 s, ended true, steps at [151.7, 186.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 202 s, ended true, steps at [158.8, 200.0], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 215 s, ended true, steps at [171.8, 213.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 218 s, ended true, steps at [174.5, 215.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+TIME 109730 test_flights_answers.gd:test_answers_home ok
+CHECKS passed=1 failed=0
+
+all passed
