@@ -113,3 +113,27 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 - **Lost in cloud:** only 60 m deep, so anyone climbs out in 21 s. Flight 7 needs a 250 m bank; the last day, white above the warm air.
 - **Duel:** cloud never rises mid-flight. High cloud comes *down*.
 - **The story's needs** (its section 9) are accepted: 13, four in the patrol; 14, the one column is the bakery chimney; 21, Maud's scene; 23, Jory never answers; 24, Pasco's door last; 26 and 27, the great bell (`Effects.great_bell` beside `Sound.ring`, so that deaf players see it; the harbour in 21 needs its own Effects node); the choice after 27.
+
+## 6. Where the flights stand (29 December, evening)
+
+Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratchpad/levels/m10b` (main 17e1537 plus flight 8's hand-over plus the later flights). Times are of scripted pilots, not people.
+
+| Flight | State | Figures | Still to do |
+|---|---|---|---|
+| 8 | handed over: `project/levels/handover-flight-8/` | 34 of 34 checks | lands with Halfloaf's second bake; then delete `flights/unfinished/the_goose.json` |
+| 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | fly again after Ladle's bake (Arne's deck and shoulder) |
+| 10b | lands in every order | 182–227 s, only Gran 76 s | Sten first: two pilots brushed the mountain; being flown again |
+| 15 | passes, 2 of 2 | 84–100 s; wrong side costs 27–36 s; never below 171 m | the usual three pilots; fly again after Goat island's bake |
+| 9 | 3 of 4 | 122–232 s, one beginner 296 s with a fall | everybody touches (1016,180,2683) after Pim, on the rough Halfloaf: look again on the bake |
+| 16 | built, same Goat island as 15 | – | fly again after the bake |
+| 13 | second gap still open | – | see below |
+| 14 | decided, to be flown | two herons 77–84 s | see below |
+| 11 | waits for npc's change to `pilots/fergus.gd` | – | ringing high draws him out |
+| 18 | uncommitted work in the tree: `cover.gd`, `piece.gd`, `facts.gd`, `bout.gd` | `project/levels/flight-18/` | do not overwrite |
+| Crack | Gorge flown by 12 pilots | – | again on A's lighter bake |
+
+**"Wrong way" is no longer said within 450 m of the deck** (`land.gd`, `post.gd`); this also holds in flights 1 and 2.
+
+**13.** Clouds must be 220 m wide; 140 is too small to circle in. Banks at z 400, 760, 1120 and 1480. The patrol stands right at checkpoints with these starts: second cloud, Vesna 455; third, patrol_3 130; fourth, patrol_2 80. From the very start no start catches whoever rushes yet: Vesna's best (100) fills her sight to 0.75, and 1 means caught; at the fourth cloud patrol_2 (325) reaches 0.82.
+
+**14.** Straight up never reaches the lamp and one alone needs 41 s: both as wanted. With gannet or wren there is one whistle, 59–66 s. Two herons give four whistles (18, 26, 45, 59 s) and 77–84 s. Never slipping is still unpunished. Designer, 29 December: both raiders are herons, nothing new from npc; column 2.5, cold air 3, start 180 at 27 m/s stay. Limits, five runs a line: beginner median 70–150 s, all light the lamp; clumsy 4 of 5; two whistles in every run, each bird at least once; up outside the column never 260 in 150 s. Never slipping: fly five, write down time and hull, no limit. First one run that prints how far each bolt passes that pilot: npc measured 16–17 hull per attack, I saw 0. A miss goes to him, no further values. The pale edge at night is still needed before qa. Lines 190, 200 and hint_2 are out.

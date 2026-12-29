@@ -24,15 +24,21 @@ MAUD, flight 26. pilots/maud.gd, test_pilots_maud.gd, pilots_duel.gd. good_momen
   NOT_RUN with the final values: only up, laps, clumsy low and slow: `run.mjs maud` below.
 
 FLIGHT 20. pilots/guarded.gd (Ilka), raider.gd with "ignores_you", test_pilots_metal.gd.
-@@METAL@@
+  UNFINISHED. Works and is checked: nobody helps her, she falls at the third volley, a third of her hull each; the raiders never
+  fight the player, also not when she is gone; two hits before his volley drive one off.
+  NOT solved: nobody saves her. Cloud computer, waves of two, 5 fights a line, saved / median length of the lost wave:
+    asleep 0 of 5 / 59 s   clumsy 0 / 59 s   beginner 0 / 59 s   expert 0 / 70 s   hunts beginner 0 / 59 s
+  The simulated defender is new and may simply be bad, so this does not show that people fail. The pacing is with the designer.
+  Tried values, for these raiders only, habits.json group raider: metal_warning 2.5 s, metal_from 160 m, metal_pause 10 s.
+  Not a comparison: KITEWAKE_METAL=usual in the test uses 100 m, the usual raiders have 120.
 
 CHECKS
-@@CHECKS@@
+  Fresh copy of 1f527b7 with this folder: test_pilots, test_flights_data, _bank, _answered, _jory: all 95 passed, 260 s.
+  NOT_RUN: the whole set of checks; Maud's fall with Lost or the followers after it; Maud and flight 20 in a real flight.
   Trials are short in the ordinary run now (one expert in 18, two fights a line with Maud, one climb with the twelve).
 
 FOR THE PC, from the root of a checkout with this folder's kitewake/ copied over it:
   node project/npc/handover-29dec/run.mjs maud 6
-  node project/npc/handover-29dec/run.mjs metal 5
   Every run must end with "all ran". Results in project/npc/handover-29dec/results/.
   Passed: Maud, longest quiet at most 45 s in every line; up and laps: none won; low clumsy: at most 9 won, or at least 458 s in the median.
-  Metal: npc reads it.
+  Tried here with two fights a line, laps: none won, longest quiet 37 s.

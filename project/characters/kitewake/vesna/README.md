@@ -18,8 +18,9 @@ Rebuild:
 - `python3 cross.py 9`: no layer of the clothes may come through another, in the poses and between them.
 - `python3 hairclothes.py`: the same for the hair against the clothes.
 - `python3 holes.py vesna`: no hole in the clothes in any flying pose, from behind, above and below, also with the legs swung.
+- `python3 lining.py`: the lining of the coat does not come through the cloth round the collar (limit 40 pixels in the closest view; now at most 20). Lining seen from inside, through the slit of the collar, is only told.
 
-29,224 triangles near with the pot (27,744 without), 3,984 far. The far version is made part by part, so no layer comes through another. Height 1.77 m with the bun. A rebuild gives the same files; in `vesna.glb` two bones with equal hold can swap places at a few corners, which changes nothing.
+29,342 triangles near with the pot (27,862 without), 3,984 far. The far version is made part by part, so no layer comes through another. Height 1.77 m with the bun. A rebuild gives the same files; in `vesna.glb` two bones with equal hold can swap places at a few corners, which changes nothing.
 
 Folds are thin painted sheets cut out of the cloth itself (`paint` in `vesna.py`), so they follow it in every pose. The nose line is a ribbon before the nose, not in the face pictures, so that it stays a line from the side.
 
