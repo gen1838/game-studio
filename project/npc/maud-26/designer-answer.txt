@@ -1,0 +1,5 @@
+Designer, 29 December 2026, evening (final):
+- 35 hull per good moment and her climb from 60 m: confirmed. Values are in kitewake/rules/numbers.json.
+- Longest quiet time, whistle to whistle: 45 s, a limit for tests, for every way of playing. Ordinary rounds 25 to 30 s.
+- In a long calm the player can always tell where she is: ahead or in the mirror; after 5 s in neither, an arrow at the screen edge (not red, not flashing; ux). From about 20 s a faint wind in her wings from her direction, not her bell (sound). No line, no warning.
+- npc, when needed again: fly "only up", laps and clumsy low and slow with the final values; remove the copies of good_moment and ahead_of_you from habits.json.

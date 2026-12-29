@@ -83,7 +83,7 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 | **Vesna, flight 4** | She attacks like the first rival, close and from behind, with 100 hull. Her long shots appear in 16, for you, and in 18, against you |
 | **Watchers** (13, 17) | One rule: do not stay 2 s in their sight. In 13 it is a lamp shining forward, 20 degrees either side, in 17 a mirror looking back, 15, that glints before each look. Cloud and rock hide you. Caught: back to the last hiding place |
 | **Raiders who ignore you** (20) | They run the normal attack on Ilka. **A pilot busy with someone else is open to you.** Two hits drive him off. Ilka falls at the third volley nobody stops |
-| **The shrinking sky** (26) | High cloud comes down each time Maud loses a third of her hull; the cloud sea stays. Room: 180, 140, 100 m. When she falls it closes. Her small bell answers yours 200 m away. Lead her 600 m to Doorstep's bell: about a minute, from pieces already tested |
+| **The shrinking sky** (26) | Maud strikes whoever is slow or beneath her. Climbing back past you, she is open. High cloud comes down each time Maud loses a third of her hull; the cloud sea stays. Room: 180, 140, 100 m. When she falls it closes. Her small bell answers yours 200 m away. Lead her 600 m to Doorstep's bell |
 | **The slow crossing** (27) | Ring, and twelve lamps on the mirror's rim light up, one place for each family. No bell goes silent, because that would look like a fault. The ringer you reach says how many are missing and keeps ringing; the next starts at eight. After 60 s the missing find him |
 
 ## 3. Structure and length
