@@ -273,6 +273,9 @@ class Stoker:
 			hanging += int(load["hooked"])
 			if not load["hooked"] and (not next.is_finite() or away_from(kite, load["at"]) < away_from(kite, next)):
 				next = load["at"]
+		if next.is_finite():
+			# Over it, not at it: it hangs only 10 m above the hill.
+			next += Vector3.UP * 11.0
 		if hanging > 0 and not (_both and next.is_finite() and kite.position.y > next.y - 30.0):
 			_rises = false
 			var over := Vector3(FURNACE.x, 203.0, FURNACE.z)

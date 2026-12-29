@@ -17,8 +17,8 @@
   "steps": [
     {"id": "inga", "piece": "post", "on": "ladle.inga", "to": "ada", "goal": "a2_f19_goal"},
     {"id": "up", "piece": "climb", "to": 245, "place": "rim_air", "checkpoint": {"position": [900, 262, 1467], "yaw": 125, "speed": 28}},
-    {"id": "first", "piece": "stoke", "place": "furnace", "air": "breath", "sacks": [{"id": "sack_a", "at": [981, 305, 1414]}], "beats": [6, 4.8], "hint": "a2_f19_hint", "checkpoint": {"position": [990, 322, 1580], "yaw": 0, "speed": 28}},
-    {"id": "rest", "piece": "stoke", "place": "furnace", "air": "breath", "sacks": [{"id": "sack_b", "at": [1019, 305, 986]}, {"id": "sack_c", "at": [1124, 305, 1024]}], "beats": [4.8, 3.8], "hint": "a2_f19_hint_2", "checkpoint": {"position": [1036, 300, 1250], "yaw": 0, "speed": 28}, "again": {"position": [1036, 300, 1250], "yaw": 0, "speed": 28}},
+    {"id": "first", "piece": "stoke", "place": "furnace", "air": "breath", "sacks": [{"id": "sack_a", "at": [981, 288, 1414]}], "beats": [6, 4.8], "hint": "a2_f19_hint", "checkpoint": {"position": [990, 322, 1580], "yaw": 0, "speed": 28}},
+    {"id": "rest", "piece": "stoke", "place": "furnace", "air": "breath", "sacks": [{"id": "sack_b", "at": [1019, 288, 986]}, {"id": "sack_c", "at": [1124, 288, 1024]}], "beats": [4.8, 3.8], "hint": "a2_f19_hint_2", "checkpoint": {"position": [1036, 300, 1250], "yaw": 0, "speed": 28}, "again": {"position": [1036, 300, 1250], "yaw": 0, "speed": 28}},
     {"id": "home", "piece": "land", "on": "ladle.harbour", "leads": 400, "checkpoint": {"position": [1262, 312, 1290], "yaw": 195, "speed": 32}}
   ],
   "linger": 3,
