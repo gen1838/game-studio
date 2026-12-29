@@ -28,6 +28,7 @@ void fragment() {
 	vec3 own = texture(picture, UV).rgb * tint.rgb * an_color(COLOR.rgb);
 	int what = kind == -2 ? so_guess(own) : kind == -1 ? int(UV.x + 0.5) : kind;
 	float glows = what == S_GLOW ? 1.0 : glow;
+	own = so_courses(own, what, UV.y, wp.y); // stones and bricks; UV.y metres along the wall
 	Soft m = so_made(own, what, wp, 2.5, so_faced(wn, CAMERA_POSITION_WORLD - wp), 1.0, VIEW_MATRIX);
 	SOFT_PUT(m)
 	given = an_screen(mix(so_tone(m.amb), own, glows), SO_WHITE);

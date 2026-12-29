@@ -159,8 +159,11 @@
     "warning_time": { "value": 0.9, "unit": "s", "try": [0.9, 1.2], "from": "flight 26", "reason": "npc" },
     "volley_size": { "value": 3, "unit": "bolts", "try": [2, 4], "from": "flight 26", "reason": "npc" },
     "bolt_damage": { "value": 12, "unit": "hull", "try": [9, 14], "from": "flight 26", "reason": "npc" },
-    "attacks_below_speed": { "value": 24, "unit": "m/s, your speed", "try": [22, 28], "from": "flight 26", "reason": "She attacks only a pilot who is slow or beneath her: the whole game in one rival" },
-    "half_hull_gap": { "value": 3, "unit": "s to a second warning", "try": [2.5, 4], "from": "flight 26", "reason": "npc" }
+    "attacks_below_speed": { "value": 24, "unit": "m/s, your speed", "try": [22, 28], "from": "flight 26", "reason": "She strikes at once whoever is slower than this and beneath her. Whoever is faster and above her while she climbs back has his good moment" },
+    "half_hull_gap": { "value": 3, "unit": "s to a second warning, from 120 hull on", "try": [2.5, 4], "from": "flight 26", "reason": "Only if you are still slow or beneath her" },
+    "good_moment": { "value": 35, "unit": "hull at least, for hitting her while she is open, you faster than attacks_below_speed and above her", "try": [30, 40], "from": "flight 26", "reason": "Two of them end a part of 60. Every other hit counts as usual. With ahead_of_you 60, medians of 20 fights: clumsy 229 s, beginner 161, expert 89; low and slow 434 (npc simulation)" },
+    "ahead_of_you": { "value": 60, "unit": "m from you, then she climbs back", "try": [50, 90], "from": "flight 26", "reason": "At 90 beginners hit nothing in half of her moments and needed 227 s, at 60 161 s (npc simulation)" },
+    "quiet_limit": { "value": 45, "unit": "s from whistle to whistle, at most", "try": [35, 50], "from": "flight 26", "reason": "A limit for the checks, not a timer. Measured: 36 to 41 at most. Calm rounds are her character" }
   },
   "raider": {
     "gannet_hull": { "value": 60, "unit": "hull", "try": [40, 80], "from": "flight 7", "reason": "Dives like first_rival" },
