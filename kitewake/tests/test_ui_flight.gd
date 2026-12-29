@@ -1209,3 +1209,21 @@ func _shows_warning(asks: bool, where: String) -> void:
 	t.ok(mirror.in_danger() and mirror.parts.has("warning"), "%s: the pennant hangs" % where)
 	t.equal(mirror._slip.visible, asks, "%s: the slip button" % where)
 	t.equal(mirror._warning_word(), UiText.of("slip_now" if asks else "whistle"), "%s: the word" % where)
+
+
+## Whoever leaves flight 1 in the middle of a step finds no card of it at the start of another flight.
+func test_a_step_goes_with_its_flight(check: Check) -> void:
+	await begin(check)
+	for leave: Callable in [Game.restart, Game.to_harbour, Game.to_title]:
+		await fly_high()
+		var teacher := Teacher.new()
+		Game.world.runner = teacher
+		teacher.lesson = {"move": "dive", "goal": "a1_f1_goal_dive", "hint": "a1_f1_hint_dive", "share": 0.4}
+		await wait(3)
+		var card := display().lesson
+		t.ok(card.visible, "the step shows")
+		leave.call()
+		t.ok(not card.visible and card.now.is_empty(), "%s takes the card away at once" % leave.get_method())
+		teacher.free()
+		await wait(3)
+	await finish()

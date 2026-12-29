@@ -1,8 +1,8 @@
-// The whole sign for sinking air in one draw, and the opposite of rising seeds in everything but the ink: dark leaves that
-// rock down from side to side, tip first, and slate strokes that fall between them, heavy below, thin above. Near the ground
+// The whole sign for sinking air in one draw, and the opposite of rising seeds in everything: dark leaves that
+// rock down from side to side, tip first, and soft slate-blue strokes that fall between them, heavy below, thin above. Near the ground
 // falling air has to go somewhere: there leaves and strokes turn outward.
 shader_type spatial;
-render_mode unshaded, blend_mix, cull_disabled, depth_draw_always, shadows_disabled, fog_disabled;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 #include "res://sky/shaders/world.gdshaderinc"
 #include "res://look/anime.gdshaderinc"
 #include "res://look/anime_move.gdshaderinc"
@@ -21,12 +21,11 @@ const vec3 LEAF_LIT = vec3(0.66, 0.36, 0.20);
 const vec3 LEAF_SHADE = vec3(0.42, 0.23, 0.19);
 const vec3 FALL_LIT = vec3(0.76, 0.84, 0.93);
 const vec3 FALL_SHADE = vec3(0.33, 0.42, 0.63);
-const vec3 FALL_INK = vec3(0.15, 0.10, 0.12);
-const vec3 AIR_INK = vec3(0.24, 0.33, 0.52); // softer than on solid things, as on the speed lines
+const vec3 LEAF_LINE = vec3(0.30, 0.13, 0.12); // the leaf's own deep colour
 
 varying vec3 wp;
 varying float covers; // metres one pixel covers
-varying float line;   // the ink in pixels
+varying float line;   // of a leaf, in pixels
 varying float stroke;
 varying float half_;  // of a leaf, metres
 varying float turned; // how much of its width a leaf shows, below 0 its back
@@ -34,12 +33,6 @@ varying float along;  // of a stroke, 0 at the thin end above, 1 at the heavy en
 varying float side;
 varying float wide;
 varying float head;
-varying float seed_of;
-
-// Air has no hard edge: on one side the line breaks off again and again.
-float edge_held(float at_, float side_, float seed_) {
-	return side_ > 0.0 ? 1.0 : smoothstep(0.10, -0.05, sin(at_ * 13.0 + seed_ * 40.0) * sin(at_ * 5.7 + seed_ * 17.0));
-}
 
 float fall_clock() {
 	return kw_time * mix(1.0, 0.5, calm);
@@ -68,10 +61,9 @@ void vertex() {
 	vec3 middle = MODEL_MATRIX[3].xyz;
 	float clock = fall_clock();
 	float zoom = abs(PROJECTION_MATRIX[1][1]);
-	line = 1.6 * VIEWPORT_SIZE.y / 1080.0;
+	line = 1.2 * VIEWPORT_SIZE.y / 1080.0;
 	if (stroke > 0.5) {
 		float long_ = long_stroke * mix(0.75, 1.2, own.y);
-		seed_of = own.z;
 		along = UV.x;
 		side = UV.y;
 		vec3 p;
@@ -145,7 +137,7 @@ void vertex() {
 void fragment() {
 	vec3 body;
 	float inside;
-	float ink = line;
+	float cover;
 	if (stroke > 0.5) {
 		if (wide < covers * 2.2) { // only a hairline would be left of it
 			discard;
@@ -155,11 +147,13 @@ void fragment() {
 		float broad = thick * thick * (1.0 - end * end);
 		float in_ = broad - side * side;
 		inside = in_ / max(length(vec2(dFdx(in_), dFdy(in_))), 1e-5);
-		if (inside < -0.45) {
+		if (in_ < 0.0) {
 			discard;
 		}
-		ink = min(line * 0.75, sqrt(max(broad, 0.0)) * wide / covers * 0.4) * edge_held(along * 1.5, side, seed_of);
-		body = mix(FALL_LIT, FALL_SHADE, step(-0.05, side));
+		// Soft across: light on one side, slate on the other, without a step.
+		float off = side / sqrt(max(broad, 0.0001));
+		cover = smoothstep(1.0, 0.45, abs(off)) * smoothstep(0.0, 1.0, inside);
+		body = mix(FALL_LIT, FALL_SHADE, smoothstep(-0.55, 0.15, off));
 	} else {
 		if (half_ < 0.01) {
 			discard;
@@ -176,17 +170,18 @@ void fragment() {
 		if (inside < -0.45) {
 			discard;
 		}
-		body = x > 0.0 ? LEAF_SHADE : LEAF_LIT;
+		body = mix(LEAF_LIT, LEAF_SHADE, smoothstep(-pixel, max(pixel, 0.12), x));
 		// The rib in the middle and four side ribs, while there is room for them.
 		float rib = min(abs(x), abs(fract((y - abs(x) * 0.9) * 2.4) - 0.5) / 2.4 + step(broad * 0.7, abs(x)));
-		body = mix(body, FALL_INK, (1.0 - smoothstep(0.4, 1.2, rib / pixel)) * smoothstep(0.055, 0.03, pixel) * step(y, 0.72) * 0.8);
-		ink *= mix(1.0, 0.65, smoothstep(0.07, 0.12, pixel));
+		body = mix(body, LEAF_LINE, (1.0 - smoothstep(0.4, 1.2, rib / pixel)) * smoothstep(0.055, 0.03, pixel) * step(y, 0.72) * 0.6);
+		float thin = line * mix(1.0, 0.65, smoothstep(0.07, 0.12, pixel));
+		body = mix(body, LEAF_LINE, 1.0 - smoothstep(thin - 0.5, thin + 0.5, inside));
+		cover = clamp(inside + 0.5, 0.0, 1.0);
 	}
-	body = mix(body, stroke > 0.5 ? AIR_INK : FALL_INK, (1.0 - smoothstep(ink - 0.5, ink + 0.5, inside)) * smoothstep(0.0, 0.4, ink));
 	// A sign, like the seeds: it gets darker with the day, but not as much as the land, and haze takes only half of it.
 	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
 	ALBEDO = mix(an_screen(body * mix(vec3(1.0), an_day(), 0.35), AN_WHITE), h.rgb, h.a * 0.5);
-	ALPHA = clamp(inside + 0.5, 0.0, 1.0) * (stroke > 0.5 ? smoothstep(0.02, 0.55, along) * 0.9 : 1.0);
+	ALPHA = cover * (stroke > 0.5 ? smoothstep(0.02, 0.55, along) * 0.9 : 1.0);
 	if (ALPHA < 0.04) {
 		discard;
 	}

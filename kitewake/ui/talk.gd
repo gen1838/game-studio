@@ -70,6 +70,7 @@ func now() -> Dictionary:
 	var line := Words.line(_keys[_at])
 	if line.get("where", "") == "letter":
 		var pages := _box.pages(line["text"])
+		line["red"] = UiSheet.red_of(line)
 		line["text"] = pages[mini(_page, pages.size() - 1)]
 		line["more"] = pages.size()
 	return line
@@ -178,16 +179,7 @@ class _Box:
 
 	## A letter is cut into pages between its paragraphs, so that large text still fits.
 	func pages(text: String) -> Array[String]:
-		var made: Array[String] = []
-		var room := _foot() - 66.0 - 62.0
-		for part: String in text.split("\n\n"):
-			var longer := part if made.is_empty() else made[-1] + "\n\n" + part
-			var tall := UiLook.font().get_multiline_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, _letter_wide() - 72.0, _text_size()).y
-			if made.is_empty() or tall > room:
-				made.append(part)
-			else:
-				made[-1] = longer
-		return made
+		return UiSheet.cut(text, _letter_wide() - 72.0, _foot() - 66.0 - 62.0, _text_size())
 
 	## The box grows with its words and always ends above the buttons.
 	func words_box() -> Rect2:
@@ -212,7 +204,9 @@ class _Box:
 		var paper := UiPaper.panel(UiLook.LIGHT if letter else talk._faces.colour_of(who), 4)
 		paper.stitch = UiLook.STITCH if letter else Color(UiLook.INK, 0.45)
 		draw_style_box(paper, box)
-		_words(line["text"], box.position + Vector2(36.0, 36.0 if letter else 29.0), box.size.x - 72.0)
+		var red: Array[String] = []
+		red.assign(line.get("red", []))
+		UiSheet.write(self, line["text"], red, box.position + Vector2(36.0, 36.0 if letter else 29.0), box.size.x - 72.0, _text_size(), talk._shown)
 		var called := talk._faces.name_of(who)
 		if called.is_empty():
 			return
@@ -223,19 +217,6 @@ class _Box:
 		sign.nails = true
 		draw_style_box(sign, Rect2(Vector2(x, box.position.y - board.y + 14.0), board))
 		UiLook.letters(self, called, Vector2(x + 24.0, box.position.y - board.y + 27.0), high, UiLook.INK)
-
-	## The words as far as they show. Lines break where the finished text breaks, so that no word jumps.
-	func _words(text: String, at: Vector2, wide: float) -> void:
-		var whole := TextParagraph.new()
-		whole.width = wide
-		whole.add_string(text, UiLook.font(), _text_size())
-		for i: int in whole.get_line_count():
-			var part := whole.get_line_range(i)
-			var till := mini(part.y, int(minf(talk._shown, text.length())))
-			var words := text.substr(part.x, maxi(0, till - part.x)).strip_edges(false)
-			if not words.is_empty():
-				draw_string(UiLook.font(), at + Vector2(0.0, whole.get_line_ascent(i)), words, HORIZONTAL_ALIGNMENT_LEFT, -1, _text_size(), UiLook.INK)
-			at.y += whole.get_line_size(i).y
 
 	## Speaker in full colour and forward; listener smaller, lower and paler.
 	func _portrait(who: String, speaks: bool, box: Rect2, line: Dictionary) -> void:

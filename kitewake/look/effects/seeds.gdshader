@@ -25,6 +25,7 @@ const vec3 HEART = vec3(1.0, 0.93, 0.62);
 const vec3 GOLD = vec3(1.0, 0.76, 0.20);
 const vec3 AMBER = vec3(0.96, 0.60, 0.10); // away from the sun and in the glow
 const vec3 DEEP = vec3(0.80, 0.41, 0.04);  // its shaded side: it keeps the sign readable by lightness alone
+const vec3 BROWN = vec3(0.46, 0.22, 0.03); // the same on the strokes: pale cloud on a poor screen leaves only lightness
 const vec3 KERNEL = vec3(0.52, 0.28, 0.08);
 const float GLOW = 1.9; // how far the glow of a stroke reaches, in halves of its width
 const float STEEP = 4.5; // metres up for one metre round: it must read as up and not as round
@@ -186,9 +187,11 @@ void fragment() {
 		if (broad <= 0.0 || a < 0.01) {
 			discard;
 		}
-		vec3 c = mix(GOLD, DEEP, smoothstep(-0.05, 0.75, side / sqrt(max(broad, 0.0001))));
+		float round_ = side / sqrt(max(broad, 0.0001));
+		vec3 c = mix(GOLD, BROWN, smoothstep(-0.35, 0.39, round_));
 		c = mix(c, HEART, smoothstep(0.62, 0.0, length(vec2(off, 0.0) - vec2(0.0))) * 0.85 * smoothstep(0.25, -0.35, side));
-		ALBEDO = seed_paint(mix(AMBER, c, body_), wp, CAMERA_POSITION_WORLD);
+		vec3 rim = mix(AMBER, vec3(0.62, 0.34, 0.06), smoothstep(0.0, 0.6, round_));
+		ALBEDO = seed_paint(mix(rim, c, body_), wp, CAMERA_POSITION_WORLD);
 		ALPHA = a;
 	} else {
 		if (half_ < 0.01) {

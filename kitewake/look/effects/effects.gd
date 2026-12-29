@@ -79,6 +79,7 @@ func _ready() -> void:
 	_read_settings()
 	CloudTop.prepare()
 	add_child(_lamp_sample)
+	add_child(_light_sample)
 
 
 ## World takes the effects of a flight out of the tree and frees them only at the end of the tick. What is still
@@ -229,6 +230,10 @@ func _on_kite_removed(kite: Node3D) -> void:
 var _lamps: Dictionary = {}
 ## Never used. With it the way of drawing is there before the flight begins, see core/preparing.gd.
 var _lamp_sample := LampLook.new()
+var _light_sample := SmallLight.new()
+## Small lights of kites with the meta `light`, whoever flies them.
+const LIGHT := &"light"
+var _lights: Dictionary = {}
 
 
 ## Where a mirror hangs on a kite, until Vesna's model has one of its own.
@@ -261,8 +266,22 @@ func _shine(delta: float) -> void:
 			var told := _on_mirror.bind(kite)
 			if not patrol.mirror_glints.is_connected(told):
 				patrol.mirror_glints.connect(told)
-			continue
 		if not _lamps.has(kite):
 			_lamps[kite] = LampLook.new()
 			add_child(_lamps[kite])
 		(_lamps[kite] as LampLook).follow(kite, patrol, _player(), delta)
+	_small_lights(kites)
+
+
+func _small_lights(kites: Array) -> void:
+	for kite: Variant in _lights.keys():
+		if not is_instance_valid(kite) or kite not in kites or not (kite as Node3D).get_meta(LIGHT, false):
+			(_lights[kite] as Node).queue_free()
+			_lights.erase(kite)
+	for kite: Node3D in kites:
+		if not kite.get_meta(LIGHT, false):
+			continue
+		if not _lights.has(kite):
+			_lights[kite] = SmallLight.new()
+			add_child(_lights[kite])
+		(_lights[kite] as SmallLight).follow(kite)

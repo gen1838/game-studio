@@ -78,6 +78,8 @@ const WORDS := {
 	"done": "Done",
 	"whistle": "Whistle!",
 	"slip_now": "Slip!",
+	"letter_over": "Turn over",
+	"letter_away": "Put away",
 	"open": "Open",
 	"chasing": "Chasing %s",
 	"a_friend": "a friend",

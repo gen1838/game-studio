@@ -96,12 +96,24 @@ static func _bold(height: float) -> float:
 static var text_scale := 1.0
 
 
+static var _other_hand: FontVariation = null
+
+
 static func size(base: float) -> int:
 	return roundi(base * text_scale)
 
 
 static func font() -> Font:
 	return ThemeDB.fallback_font
+
+
+## Another hand in a letter: the same letters, slanted. They stay as wide, so lines break in the same places.
+static func other_hand() -> Font:
+	if _other_hand == null:
+		_other_hand = FontVariation.new()
+		_other_hand.base_font = font()
+		_other_hand.variation_transform = Transform2D(Vector2(1.0, 0.24), Vector2(0.0, 1.0), Vector2.ZERO)
+	return _other_hand
 
 
 ## The theme for every ordinary control.

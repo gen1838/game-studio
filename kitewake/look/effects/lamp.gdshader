@@ -20,11 +20,12 @@ uniform vec3 ring_to = vec3(0.0, 0.0, 1.0); // the ring's axis
 uniform float ring_wide = 0.0;       // its radius in metres, 0: there is none
 uniform float noticed = 0.0;         // 0 to 1
 uniform float lamp_on = 1.0;
+uniform float lamp_strong = 1.0;     // less for a mirror; the ring stays as it is
 uniform float lamp_reach = 250.0;    // metres in clear air
 uniform float lamp_calm = 0.0;       // 1: "Less motion"
 
 const vec3 LAMP_LIGHT = vec3(0.90, 0.96, 1.0);
-const vec3 LAMP_INK = vec3(0.10, 0.12, 0.20);
+const vec3 LAMP_INK = vec3(0.16, 0.27, 0.46);
 
 varying vec3 wp;
 varying flat float part;  // 0 the side, 1 the end, 2 the ring
@@ -75,7 +76,7 @@ void vertex() {
 	}
 	per_pixel = max(distance(wp, CAMERA_POSITION_WORLD), 0.1) * 2.0 / (VIEWPORT_SIZE.y * zoom);
 	POSITION = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(wp, 1.0));
-	if ((part > 1.5 && ring_wide <= 0.0) || lamp_on < 0.01) {
+	if (part > 1.5 ? ring_wide <= 0.0 : lamp_on < 0.01) {
 		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
 	}
 }
@@ -115,5 +116,5 @@ void fragment() {
 		strong = max(strong, max(held * 0.95, dark * 0.6));
 	}
 	ALBEDO = an_screen(colour, AN_WHITE);
-	ALPHA = clamp(strong * lamp_on, 0.0, 1.0);
+	ALPHA = clamp(strong * (part > 1.5 ? 1.0 : lamp_on * lamp_strong), 0.0, 1.0);
 }

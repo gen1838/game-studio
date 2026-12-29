@@ -3,6 +3,8 @@ extends MeshInstance3D
 ## The light of one patrol's lamp, drawn where the rule sees you and nowhere else: how far it goes is asked from
 ## Patrol.reach_along, so cloud and rock stop the picture as they stop his eyes. While he notices you (`sees`), a ring
 ## closes on you; closed means caught. One draw call, none while he does not look.
+## Whoever looks in a mirror instead throws a fainter beam back while he looks, just as wide as what he sees, and has the
+## same ring, also when he hears you.
 ##
 ##   var light := LampLook.new()
 ##   light.follow(kite, patrol, player, delta)   every frame
@@ -16,6 +18,8 @@ const EACH := 3
 const EVERY := 0.018
 ## Metres from you at which the ring begins to close.
 const RING := 7.5
+## How strong a mirror's beam is beside a lamp's.
+const MIRROR := 0.55
 
 static var _mesh: ArrayMesh = null
 
@@ -24,6 +28,7 @@ var _far := PackedFloat32Array()
 var _next := 0
 var _wait := 0.0
 var _on := 0.0
+var _strong := 1.0
 var _half := 1.0
 
 
@@ -41,13 +46,22 @@ func _ready() -> void:
 
 
 func follow(kite: Node3D, patrol: Patrol, player: Node3D, delta: float) -> void:
-	_on = move_toward(_on, 1.0 if patrol.looking_now and patrol.lamp else 0.0, delta * 5.0)
-	visible = _on > 0.0
+	# The mirror's beam must not outlast her look: it is there and gone in a tenth of a second.
+	_on = move_toward(_on, 1.0 if patrol.looking_now else 0.0, delta * (5.0 if patrol.lamp else 10.0))
+	_strong = 1.0 if patrol.lamp else MIRROR
+	var ring_only := not patrol.lamp and patrol.sees > 0.02 and is_instance_valid(player)
+	visible = _on > 0.0 or ring_only
 	if not visible:
 		_far.clear()
 		return
 	global_transform = Transform3D.IDENTITY
 	var at := kite.get_global_transform_interpolated().origin
+	_paint.set_shader_parameter(&"lamp_on", _on)
+	_paint.set_shader_parameter(&"lamp_strong", _strong)
+	if _on <= 0.0:
+		_far.clear()
+		_close_ring(_to_you(at, player), patrol.sees, player)
+		return
 	var to := patrol.lamp_way.normalized()
 	var right := to.cross(Vector3.UP if absf(to.y) < 0.95 else Vector3.RIGHT).normalized()
 	var up := right.cross(to)
@@ -69,11 +83,15 @@ func follow(kite: Node3D, patrol: Patrol, player: Node3D, delta: float) -> void:
 	_paint.set_shader_parameter(&"lamp_up", up)
 	_paint.set_shader_parameter(&"lamp_half", half)
 	_paint.set_shader_parameter(&"far_light", _far)
-	_paint.set_shader_parameter(&"lamp_on", _on)
 	_paint.set_shader_parameter(&"noticed", patrol.sees)
 	_paint.set_shader_parameter(&"lamp_reach", patrol.lamp_reach)
 	_paint.set_shader_parameter(&"lamp_calm", 1.0 if Options.on("reduce_motion") else 0.0)
-	_close_ring(to, patrol.sees, player)
+	_close_ring(to if patrol.lamp else _to_you(at, player), patrol.sees, player)
+
+
+## The axis of a mirror's ring, wherever he looks: seen from behind you it is always round.
+func _to_you(at: Vector3, player: Node3D) -> Vector3:
+	return (player.get_global_transform_interpolated().origin - at).normalized() if is_instance_valid(player) else Vector3.FORWARD
 
 
 ## Round you, wide at first: you see it from the first moment and can judge how much time is left.

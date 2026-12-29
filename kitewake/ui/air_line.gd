@@ -4,6 +4,7 @@ extends Control
 ## has passed. Lines marked "must" in the story wait for that; the rest is dropped.
 ## A line with "cuts": true takes the place of the one that shows and of all that wait; they do not come back.
 ## Under a whistle it waits like a "must".
+## A letter is no speech: sheet.gd shows it.
 
 const GAP := 0.25
 
@@ -30,7 +31,7 @@ static func speakers() -> Array[String]:
 	for line: Dictionary in Game.world.flight.get("lines", []):
 		var key := str(line.get("say", ""))
 		var who := str(Words.line(key).get("who", "")) if Words.has(key) else ""
-		if not who.is_empty() and who not in found:
+		if not who.is_empty() and who not in found and not UiSheet.is_letter(key):
 			found.append(who)
 	return found
 
@@ -44,6 +45,8 @@ func clear() -> void:
 
 ## `text` is a key of the story's lines, or finished words.
 func say(speaker: String, text: String) -> void:
+	if UiSheet.is_letter(text):
+		return
 	var entry := Words.line(text) if Words.has(text) else {"who": speaker, "text": text}
 	var must: bool = entry.get("must", str(entry.get("note", "")).contains("must"))
 	if str(entry["who"]).is_empty():
