@@ -1,0 +1,16 @@
+kite-91f90101b8e5, AMD Radeon RX 6700 XT, Windows, window (1920, 1080), V-Sync off
+title: reading ahead took 0.9 s in 414 pictures, the longest 6 ms
+  passed: no picture at the title over 50 ms
+parts of a start, in ms (the start of the_letter below is a second one)
+  all models of the list: 1161
+  one mesh of 15421 corners back from the graphics card: 1.37
+  all finished islands from the disk: 2713
+  building the_letter, time 1: 4229
+  building the_letter, time 2: 347
+  end of the_letter, time 1: flight_ended 0.0, clearing the world 0.7, ui.gd 16.9, rest until drawing, where the old world is let go 49.0, picture 1.1, picture 2.9, picture 2.3
+  end of the_letter, time 2: flight_ended 0.0, clearing the world 0.8, ui.gd 20.4, rest until drawing, where the old world is let go 23.1, picture 1.2, picture 3.3, picture 2.6
+the_letter: finished after 151 s, falls 0, 35476 pictures
+  middle 3.7 ms (269 a second), worst 1% 10.8 ms on average, longest stop 58 ms
+  until half a second into the flight: 1.5 s in 148 pictures, the longest 0.6 s
+  FAILED: 2 pictures in flight needed more than 20 ms for scripts, loading or compiling
+  over 20 ms: 2 pictures (most of it scripts and loading 2, drawing and compiling 0, waiting for the card 0); over 50 ms: 1

@@ -1,0 +1,18 @@
+﻿started 01:20:21, idle for 301 s
+commit 9c9b99b
+window pictures: 0 in ~\Documents\Kitewake\helper\pictures\drawn-9c9b99b-light
+kite-3f88ed9aff0f, the working tree, ready after 26.4 s
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+PICTURE first_flight, 3: 0.0% black
+PICTURE cover as the screen itself shows it, places with its colours: (640, 360) 0 of 8, (900, 300) 0 of 8, (640, 360) 0 of 8, (500, 500) 0 of 8, (900, 300) 0 of 8, (640, 360) 0 of 8
+PICTURE the_letter, 1: 0.0% black
+PICTURE the_letter, 2: 0.0% black
+PICTURE the_letter, 3: 0.0% black
+PICTURE the_letter again, 1: 0.0% black
+PICTURE the_letter again, 2: 0.0% black
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+slowest: test_core_cover.gd:test_drawn_cover_fills_the_window 26.6 s, test_sky_world.gd:test_drawn_mirror 25.0 s, test_core_pictures.gd:test_drawn_first_pictures 23.2 s, test_sky_world.gd:test_drawn_heaviest_places 23.0 s, test_core_ahead.gd:test_drawn_ahead_waits_in_flight 15.8 s
+all 8 passed in 110 s
+exit 0, ended 01:22:11, PC still for 80 s
