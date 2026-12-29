@@ -106,8 +106,6 @@ func _thing(thing: Dictionary) -> void:
 			for i in node.mesh.get_surface_count() if thing.has(move) else 0:
 				(node.mesh.surface_get_material(i) as ShaderMaterial).set_shader_parameter(move, thing[move])
 		node.layers = SkyLight.LAND_LAYER
-		if not thing.get("far", false):
-			AnimeLook.dress(node)
 		if not parts.has(str(node.name)):
 			parts[str(node.name)] = []
 		parts[str(node.name)].append(node)

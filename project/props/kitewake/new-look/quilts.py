@@ -1,0 +1,76 @@
+"""Patchwork quilts hung out: over Doorstep's walls (flight 24), over rails and at gables of Long Breath (25). By props.
+Run: PROPS_OUT=<folder> <python with bpy> quilts.py
+Origin: top, middle, on the wall, rail or pole; width along X; front to +Z in the game (here -Y). One sheet, seen from both sides.
+COLOR.rgb the cloth, COLOR.a how free it is: 0 where it lies on, 1 at the hem. UV.x 0 (cloth). Faded colours; no red, no gold.
+"""
+import bpy, math, os, random
+from mathutils import Vector
+COLOURS = {"blue": "7f9bb3 a3b7c6 d9d4c6 6b86a0", "green": "8fa686 adbd9f dcd8c5 77916f", "cream": "e6dcc6 d2c5ab c3cbc9 bcae94", "lilac": "a394b4 beb1ca ddd7cf 8c7da0", "brown": "9d8069 b89d84 ddd0bb 836a56", "grey": "8f9699 aeb3b3 d8d5cb 747d83"}
+# half thickness of what it lies on, length in front, behind, width, patches across, patches down
+SHAPES = {"wall": (.22, 1.22, .62, 2.4, 6, 3, ("blue", "green", "cream", "lilac", "brown")),
+          "rail": (.05, 1.25, 1.0, 1.7, 4, 3, ("blue", "lilac", "brown")),
+          "gable": (.03, 1.8, 0, 1.5, 4, 4, ("green", "cream", "grey"))}
+
+
+def quilt(name, thick, front, behind, wide, across, down, colours, seed):
+    d = random.Random(seed)
+    tones = [[int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)] for c in colours.split()]
+    edge = .12
+    xs = [-wide / 2, -wide / 2 + edge] + [-wide / 2 + edge + (wide - 2 * edge) * i / across for i in range(1, across)] + [wide / 2 - edge, wide / 2]
+    # the way down the cloth: (y, z, how free, border?)
+    way = []
+    if behind:
+        way += [(thick + .035, -behind + .02, 1), (thick + .055, -behind, 1), (thick + .05, -behind + edge, .88)]
+        way += [(thick + .035, -behind * .45, .45), (thick + .02, -.06, .02)]
+    way += [(thick * .7, .012, 0), (-thick * .7, .012, 0), (-thick - .02, -.06, .02)]
+    way += [(-thick - .02 - .035 * i / down, -.06 - (front - edge - .06) * i / down, (.06 + (front - edge - .06) * i / down) / front) for i in range(1, down + 1)]
+    way += [(-thick - .06, -front, 1), (-thick - .035, -front + .02, 1)]
+    hems = {0, 1, len(way) - 2, len(way) - 3} if behind else {len(way) - 2, len(way) - 3}
+    phase = d.uniform(0, 6)
+    hand = {}                                                        # cut and sewn by hand: no seam is quite straight
+    for j in range(len(way)):
+        for i in range(2, len(xs) - 2):
+            hand[i, j] = d.uniform(-.035, .035)
+    def at(i, j):                                                    # folds that open towards the hem, the corners hang lower
+        y, z, free = way[j]
+        side = 1 if y > 0 else -1
+        x = (xs[i] + hand.get((i, j), 0)) * (1 - .035 * free)
+        fold = .075 * free * math.sin(xs[i] * 5.1 + phase) + .03 * free * math.sin(xs[i] * 11 + phase * 2)
+        return Vector((x, y + side * max(-.02, fold), z - .05 * free * (abs(xs[i]) * 2 / wide) ** 3 + .015 * free * math.sin(xs[i] * 4 + phase)))
+    points = [at(i, j) for j in range(len(way)) for i in range(len(xs))]
+    n = len(xs)
+    faces, tint, normals, free = [], [], [], []
+    smooth = [Vector() for _ in points]
+    quads = [(j, i, (j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1)) for j in range(len(way) - 1) for i in range(n - 1)]
+    for _, _, q in quads:
+        g = (points[q[1]] - points[q[0]]).cross(points[q[3]] - points[q[0]])
+        for v in q: smooth[v] += g
+    if smooth[(len(way) - 4) * n + 2].y > 0:                             # its front looks out, away from the wall
+        quads = [(j, i, q[::-1]) for j, i, q in quads]; smooth = [-g for g in smooth]
+    for j, i, q in quads:
+        middle = sum((points[v] for v in q), Vector()) / 4
+        rim = i in (0, n - 2) or j in hems
+        c = tones[3] if rim else tones[d.choice((0, 0, 0, 1, 1, 2, 3)) if d.random() < .55 else (i + j) % 2]
+        k = d.uniform(.93, 1.06)
+        faces.append(q)
+        for v in q:                                                  # stuffed: each patch is a little round
+            normals.append((smooth[v].normalized() + (points[v] - middle).normalized() * .22).normalized())
+            tint += [min(1, x * k) for x in c] + [way[v // n][2]]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    mesh.uv_layers.new(name="UVMap").data.foreach_set("uv", [0.0, 1.0] * (len(faces) * 4))
+    mesh.color_attributes.new("Color", "BYTE_COLOR", "CORNER").data.foreach_set("color_srgb", tint)
+    mesh.normals_split_custom_set([tuple(v) for v in normals])
+    m = bpy.data.materials.new("kinds"); m.use_nodes = True
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (1, 1, 1, 1)
+    mesh.materials.append(m)
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, mesh))
+    low = [min(v[a] for v in points) for a in range(3)]; high = [max(v[a] for v in points) for a in range(3)]
+    print("QUILT", name, len(faces) * 2, "triangles", [round(h - l, 2) for l, h in zip(low, high)])
+
+
+for shape, (thick, front, behind, wide, across, down, which) in SHAPES.items():
+    for k, colour in enumerate(which):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        quilt(f"quilt_{shape}_{colour}", thick, front, behind, wide, across, down, COLOURS[colour], 10 * len(shape) + k)
+        bpy.ops.export_scene.gltf(filepath=os.path.join(os.environ["PROPS_OUT"], f"quilt_{shape}_{colour}.glb"), export_format="GLB", export_yup=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False)
