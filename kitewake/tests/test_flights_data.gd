@@ -3,7 +3,7 @@ extends RefCounted
 ## starts and checkpoints inside rock, words that are too long. Anyone who edits a flight can run it:
 ## node kitewake/tools/test.mjs flights_data
 
-const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes",
+const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
 		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands"]
 
 
@@ -36,10 +36,15 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 			t.ok(step.has(need), "%s needs \"%s\"" % [where, need])
 		for field: String in ["place", "on", "from"]:
 			t.ok(not step.has(field) or map.has_place(step[field]), "%s: there is a place \"%s\"" % [where, step.get(field, "")])
+		for id: String in step.get("beat", {}):
+			t.equal(map.air_called(id).get("kind", ""), "puff", "%s changes the beat of a puff" % where)
 		for field: String in ["goal", "hint"]:
 			t.ok(not step.has(field) or Words.has(step[field]), "%s: there is a line \"%s\"" % [where, step.get(field, "")])
 		var button: String = step.get("button", "steer")
 		t.ok(button == "steer" or InputMap.has_action(button), "%s: there is a button \"%s\"" % [where, button])
+	for one: Dictionary in flight.get("changes_if", []):
+		t.ok(one.get("island", "") in flight["islands"] and not one.get("flag", {}).is_empty() and one.get("change") is Dictionary,
+				"%s: \"changes_if\" names one of its islands, an answer and a change" % called)
 	for who: String in flight.get("signs", []):
 		t.ok(Words.fill("{%s}" % who) != "{%s}" % who, "%s: \"%s\" has a name to sign with" % [called, who])
 	for air: Dictionary in flight.get("air", []):

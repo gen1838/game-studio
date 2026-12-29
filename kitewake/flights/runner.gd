@@ -228,10 +228,26 @@ func _turn_air() -> void:
 		_give_air(facts.pilots[id])
 
 
+## The puffs of warm air as they come at the start, and then with every new beat from the steps before `number`.
+func _beat_puffs(number: int) -> void:
+	for map: Variant in [facts.map, _world.sky.get(&"map")]:
+		if map is LaneMap:
+			map.begin_puffs()
+	for i in number:
+		_change_beat(flight["steps"][i])
+
+
+## "beat": {"kettle": 8} in a step: from now on that air blows every 8 seconds. One clock serves all maps.
+func _change_beat(now: Dictionary) -> void:
+	for id: String in now.get("beat", {}):
+		facts.map.puff(id).beat(float(now["beat"][id]), Game.seconds())
+
+
 # Steps
 
 func _begin() -> void:
 	_turn_air()
+	_beat_puffs(0)
 	# In runs without a window there is a light too, and pilots who use the sun look at it.
 	for light: Node in _world.sky.find_children("*", "DirectionalLight3D", true, false):
 		_sun = light
@@ -264,6 +280,7 @@ func _take(number: int) -> void:
 	facts.step = now["id"]
 	_bring_kites(facts.step)
 	_change_others(now.get("others", {}))
+	_change_beat(now)
 	_show_hour()
 	if now.has("music"):
 		_play_music(now["music"])
@@ -426,6 +443,7 @@ func _restore(kept: Dictionary) -> void:
 			_bring_kites(id)
 	for i: int in kept["step"]:
 		_change_others(flight["steps"][i].get("others", {}))
+	_beat_puffs(kept["step"])
 	for id: String in kept["kites"]:
 		# Who had fallen by then stays down. Brought back, he would fight on without a hull, and nobody could stop him.
 		if kept["kites"][id]["hull"] <= 0.0:

@@ -55,7 +55,19 @@ func _find_islands() -> void:
 			continue
 		var island: Dictionary = known[id].duplicate(true)
 		island.merge(flight.get("changes", {}).get(id, {}), true)
+		# What an answer changed, chosen in an earlier flight. The sky is built before any piece runs.
+		for one: Dictionary in flight.get("changes_if", []):
+			if one["island"] == id and answered(one["flag"]):
+				island.merge(one["change"], true)
 		_islands[id] = island
+
+
+## {"bell_at": "sunday"}: has the player's story these answers? Without an answer it has not.
+static func answered(flags: Dictionary) -> bool:
+	for flag: String in flags:
+		if str(Game.progress.get("flags", {}).get(flag, "")) != str(flags[flag]):
+			return false
+	return true
 
 
 ## Warm columns ("warm"), warm air in puffs ("puff"), sinking air ("sink") and clouds ("cloud"), as written in the flight.
