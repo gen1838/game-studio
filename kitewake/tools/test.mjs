@@ -1,10 +1,10 @@
 // node kitewake/tools/test.mjs [--own <folder>[,<folder>]] [--only <part of a name>[,...]]
 // Everything: every function in tests/test_*.gd, then "driver" (the same drive twice, an unknown action,
-// a script error), then "release" (a release pack without a trace of the driver). Two at a time.
-// --only takes parts of "test_core.gd:test_rules", "driver" or "release". Ends with 0 only if all passed.
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+// a script error), "release" (a release pack without a trace of the driver) and "tools" (line ends, room on the disk).
+// Two at a time. --only takes parts of "test_core.gd:test_rules", "driver", "release" or "tools". Ends with 0 only if all passed.
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { engine, explain, exportStage, gather, host, limit, needEngine, option, place, program, runGame, stage, takeTurn, testProgram, tools, workspace } from './lib.mjs';
+import { engine, explain, exportStage, gather, host, limit, needEngine, option, place, program, runGame, sameEnds, stage, sweep, takeTurn, testProgram, tooFull, tools, use, workspace } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const ws = workspace(option(args, '--own'));
@@ -64,6 +64,7 @@ for (const name of names.filter((name) => !drawn.includes(name))) {
 }
 for (const [i, part] of parts.entries()) jobs.push({ time: part.time, run: () => heavy(() => units(part.names, join(work, `home-${i}`))) });
 if (wanted('driver')) jobs.push({ time: 6000, run: driver });
+if (wanted('tools')) jobs.push({ time: 0, run: async () => toolsThemselves() });
 if (wanted('release')) jobs.push({ time: 12000, run: release });
 if (!jobs.length) check(false, `no check has "${only}" in its name`);
 await Promise.all(jobs.sort((a, b) => b.time - a.time).map((job) => job.run()));
@@ -135,6 +136,23 @@ async function driver() {
   check(title.code === 0 && !title.errors.length, 'driver: Game.quit at the title, with music playing, leaves nothing in use', title.errors.join('\n     '));
   check(wrong.code === 1, 'driver: an unknown action ends with 1');
   check(broken.code === 1 && broken.lines.some((line) => line.error), 'driver: a script error is logged and ends with 1', tail(broken.text, 5));
+}
+
+function toolsThemselves() {
+  // The engine names its stored shaders after their text, so a carriage return would change all the names.
+  const shaders = [...files].filter(([path]) => /\.gdshader(inc)?$/.test(path));
+  check(shaders.length > 10 && shaders.every(([, bytes]) => !bytes.includes(13)), 'tools: no shader is packed with a carriage return');
+  check(shaders.every(([path, bytes]) => sameEnds(path, Buffer.from(bytes.toString().replaceAll('\n', '\r\n'))).equals(bytes)), 'tools: a shader that git gave Windows line ends is packed as before');
+  const runs = join(work, 'sweep');
+  const long = new Date(Date.now() - 3 * 3600_000);
+  for (const name of ['old', 'old-but-needed', 'new']) {
+    if (name === 'old-but-needed') use(join(runs, name));
+    else mkdirSync(join(runs, name), { recursive: true });
+    if (name !== 'new') utimesSync(join(runs, name), long, long);
+  }
+  sweep([runs, join(work, 'not-there')]);
+  check(readdirSync(runs).sort().join() === 'new,old-but-needed', 'tools: only a program unused for two hours is removed', readdirSync(runs).join());
+  check(tooFull(1.4 * 1024 ** 3).includes('only 1.4 GB are free') && tooFull(1.6 * 1024 ** 3) === '', 'tools: stop below 1.5 GB of room');
 }
 
 async function release() {

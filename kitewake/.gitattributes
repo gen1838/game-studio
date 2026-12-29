@@ -1,0 +1,3 @@
+# The engine names its stored shaders after their text, so it must be the same on Windows.
+*.gdshader text eol=lf
+*.gdshaderinc text eol=lf

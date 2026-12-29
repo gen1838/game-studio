@@ -94,7 +94,8 @@ Details added on 2026-12-25:
 - **`--own <folder>[,<folder>]`** works with the next four: they use the last commit plus only these folders from the working tree, in a private copy under `kitewake/.tools/own/`. Every role uses it. `kitewake/core/README.md` says more.
 - `node kitewake/tools/shot.mjs <drive.json> [--size 1920x1080]`: plays a drive and prints where the pictures and the log are. Without `out` or `file` they go to `shots/<drive>/` in `kitewake/.tools/` or in the private copy. Without `shots` it needs no window.
 - `node kitewake/tools/test.mjs [--only <part of a name>]`: developer checks, two processes at a time. `driver` and `release` are names too. A check called `test_drawn_...` runs with a window in a process of its own; only such a run reports materials that are drawn wrong.
-- `node kitewake/tools/measure.mjs [--full] [--flights a,b] [--seconds 600] [--again]`: flies flights 1 to 3 by itself in real time and writes down every picture over 16.7 ms. `--again` keeps the shaders compiled by the run before.
+- `node kitewake/tools/measure.mjs [--full] [--flights a,b] [--seconds 600] [--again]`: flies flights 1 to 3 by itself in real time and writes down every picture over 16.7 ms. `--again` keeps the shaders compiled by the run before. `--parts` also times the start and the end of a flight piece by piece.
+- The tools remove packed programs in `.tools/` that nobody has used for two hours, and stop when less than 1.5 GB is free on the disk.
 - `node kitewake/tools/build.mjs test|windows|linux [folder]`: prints the build ID, `kite-` and 12 characters from a hash of the sources. A test build and a release of the same game share the ID. Program files stay out of Git.
 
 Without `--own` the commands take turns, and a file somebody is still writing can break your run. That way is for the final check before a commit.
