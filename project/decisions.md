@@ -49,3 +49,4 @@
 | D45 | The new look goes as close as possible to Breath of the Wild's rendering style, built first on Doorstep as a test one can fly. Style only: our own models, textures and designs | The owner, 2026-12-28, after seeing the mix E: "now ready the same look as Breath of the Wild" | Owner |
 | D46 | In the new look, people keep thin coloured lines | The owner, 2026-12-28, after seeing Tam with and without lines on sheet F: "Thin lines" | Owner |
 | D47 | The new look (build kite-02552afcb6cf, after Breath of the Wild's rendering style, thin lines on people) is accepted for the whole game and replaces the ink look | The owner, 2026-12-29: "Yes, use this look" | Owner |
+| D48 | The full story (28 flights, 18b, second turns, the post) in the new look is due on 8 January 2027 instead of 4 January. D32 (no compromise on quality) stays | The owner, 2026-12-29, to the lead's proposal of 12 January: "make it 8 january" | Owner |
