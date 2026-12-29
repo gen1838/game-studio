@@ -1,0 +1,81 @@
+Test job of levels B for the main PC, 29 December 2026
+======================================================
+
+Branch: main 92cb912 plus everything under kitewake/ in this folder (list: files.txt). Numbers only, no pictures, no window.
+Change nothing in the tests and nothing in the game. A failed test is a result, not something to repair.
+
+Settings for every line
+  KITEWAKE_LONG=1               five tries for each kind of player instead of one (three in flight 25, two in 24)
+  KITEWAKE_FLOWN=<full path>    a text file of its own for each part, such as part-01.txt; rows are added to it
+
+  Git Bash:    KITEWAKE_LONG=1 KITEWAKE_FLOWN="<full path>/part-01.txt" node kitewake/tools/test.mjs --only <names>
+  PowerShell:  $env:KITEWAKE_LONG="1"; $env:KITEWAKE_FLOWN="<full path>\part-01.txt"; node kitewake/tools/test.mjs --only <names>
+
+One part after the other, in this order. After each part save what it printed (all of it) and its row file, so that a power
+cut costs one part only. A part that was cut off is started again with a NEW row file.
+Times: parts 1 and 2 took 3 minutes together on the cloud computer. All others have never been run; I expect
+1 to 6 minutes each. Please stop any part after 30 minutes and go on with the next.
+The test tool stops a process after 300 s. "did not finish ... Stopped after 300 s" then means "too slow", not "wrong":
+write it down and run that test alone, once, without KITEWAKE_LONG.
+Long Breath (parts 0, 12 to 15) is not baked yet and is shaped at the start; "is not up to date in sky/baked/" is expected.
+
+Part 0, first: does everything load? If this fails with a script error, stop here and send the output.
+  test_flights_data,test_flights_three.gd:test_lamps,test_flights_calm.gd:test_nobody_flies
+
+Part 1, flight 17
+  test_flights_soup
+Part 2, flights 22 and 18b
+  test_flights_calm.gd:test_tune,test_flights_calm.gd:test_jory,test_flights_calm.gd:test_hurry,test_pilots_patrol
+Part 2b, flight 19, only its beginning: Inga's deck (environment B waits for this result; it is needed by 1 January)
+  test_flights_furnace
+Part 3, flight 28
+  test_flights_calm.gd:test_spring
+Part 4, flight 28
+  test_flights_calm.gd:test_where_the_bell_went
+Part 5, flight 22b
+  test_flights_calm.gd:test_answers
+Part 6, flight 22b
+  test_flights_calm.gd:test_one_answer,test_flights_calm.gd:test_a_fall_after_a_door
+Part 7, flight 24
+  test_flights_calm.gd:test_seven_expert
+Part 8, flight 24
+  test_flights_calm.gd:test_seven_beginner
+Part 9, flight 24
+  test_flights_calm.gd:test_seven_clumsy
+Part 10, flight 12
+  test_flights_fergus.gd:test_with_ears
+Part 11, flight 12
+  test_flights_fergus.gd:test_without_ears,test_flights_fergus.gd:test_nobody_flies
+Part 12, flight 25
+  test_flights_three.gd:test_three_expert
+Part 13, flight 25
+  test_flights_three.gd:test_three_beginner
+Part 14, flight 25
+  test_flights_three.gd:test_three_clumsy
+Part 15, flight 25
+  test_flights_three.gd:test_one_pass,test_flights_three.gd:test_a_fall,test_flights_three.gd:test_nobody_leads
+Part 16, older flights that use the files I changed
+  test_flights_rescue,test_flights_goose,test_flights_regards,test_flights_pieces
+
+What counts as passed
+  A part has passed if its last line says "all N passed" and the exit code is 0. Anything else has failed.
+  One failure is known. The designer has decided on it, and the second job (for-pc-2) holds the corrected check:
+    part 2, test_tune_out_of_time: "hurrier hears a2_f22_110". Any other failure in part 2 is new.
+  In part 16 a failure counts against my files only if the same test passes on plain main 92cb912. Please run a failed
+  test there once.
+
+  What the tests ask, in short:
+    17   expert and beginner home 5 of 5, clumsy at least 4 of 5; a beginner caught 3 times at most; straight behind her nobody
+         gets through; on each stretch a cloud really hides him, and nobody is caught in one
+    22   everybody gets to the end, and nobody speaks after "Do that again."
+    18b  everybody home, all lines said, nobody hears "wrong way"
+    28   everybody home, all lines said; over Sunday the lines fit where the bell went
+    22b  everybody home with three answers written down; a fall does not cost a door
+    24   everybody at all seven doors, all letters read
+    19   expert and beginner land on Inga's deck and leave again without a fall 5 of 5, clumsy at least 4 of 5
+    12   everybody home; whoever does not listen fails or needs 20 s more
+    25   everybody brings all three down; landing on the first approach is not enough; a fall does not cost who is down
+
+Please send back
+  For each part: the printed output and the row file, as text. The rows matter also when all has passed: they hold the times,
+  the falls and where people stop on the small decks.

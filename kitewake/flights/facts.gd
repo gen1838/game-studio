@@ -36,10 +36,20 @@ extends RefCounted
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
+## While following somebody: glinted: his mirror gave its sign in the last so many seconds
+##   kite / noticed: at least this share, 0 to 1, of being caught      close_call: nearly caught, so many seconds ago at most
+##   flag: {"name": value} as the save file has it, such as the answer to a question between flights. In a list it must be among them
+## With "tune": note: the last one came "early", "late" or "right", just now
+## With "doors": door: he stands at that one now      visited: he has been there
+##   door_heard: a second "after", for the talk at a door that must be over before its letter is read
 ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
 ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
 ##   posted: the letter from that door was delivered
 ##   threw: how the last throw missed, "far" or "fast", for a moment after it
+##   carries: at least so many loads hang on his kite
+## With several who follow: lost_count: exactly so many of them are lost now
+## With "stoke": ridden, missed_puffs: at least so many in a row      between_puffs: came in between two, so many seconds ago at most
+## With "guard": guarded_below: she has less than this share of her hull
 ## A list of conditions means: any one of them.
 
 const PLAYER := "player"
@@ -82,8 +92,22 @@ var loads: Dictionary = {}
 ## Letters delivered, by the list in the save file: {"post_sent": ["sten"]}.
 var posted: Dictionary = {}
 var flinched_at := -INF
+## Following somebody: his mirror's last sign, and when the player was last nearly caught.
+## With "tune": how the last note came, "early", "late" or "right". With "doors": where he stands, and where he has been.
+var note := ""
+var note_at := -INF
+var door := ""
+var visited: Array[String] = []
+var glinted_at := -INF
+var close_call_at := -INF
 var threw := ""
 var threw_at := -INF
+## With "stoke": puffs ridden and missed in a row, and when he last came into the air between two.
+var ridden := 0
+var missed_puffs := 0
+var between_at := -INF
+## With "guard": the share of her hull left to the one he guards.
+var guarded := 1.0
 ## Seconds spent in another kite's wake.
 var in_wake := 0.0
 ## Seconds spent in each column and cloud.
@@ -124,7 +148,7 @@ func update(delta: float) -> void:
 			time_in[id] = time_in.get(id, 0.0) + delta
 			if id not in been:
 				been.append(id)
-			if air["kind"] == "warm":
+			if air["kind"] in ["warm", "puff"]:
 				lifted_at = seconds
 	if not learning:
 		fastest = maxf(fastest, player.get(&"speed"))
@@ -172,19 +196,23 @@ func over_warm_air() -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
 
 
 func recall(kept: Dictionary) -> void:
 	for field: String in kept:
 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
+	# The clock goes back: what happened after that moment has not happened.
+	note_at = -INF
+	glinted_at = -INF
+	close_call_at = -INF
 
 
 ## Fields a condition may have, for the check that finds slips of the pen.
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "glinted", "noticed", "close_call", "note", "door", "visited", "door_heard", "flag", "threw", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "guarded_below", "posted", "astray", "moved", "crept", "slower_than"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -320,8 +348,38 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return posted.values().any(func(doors: Array) -> bool: return value in doors)
 		"flinched":
 			return seconds - flinched_at <= value
+		"note":
+			return note == value and seconds - note_at <= 1.0
+		"door_heard":
+			return said.has(value) and seconds >= said[value]
+		"flag":
+			return value.keys().all(func(id: String) -> bool:
+				var kept: Variant = Game.progress["flags"].get(id, "")
+				return value[id] in kept if kept is Array else str(kept) == str(value[id]))
+		"door":
+			return door == value
+		"visited":
+			return value in visited
+		"glinted":
+			return seconds - glinted_at <= value
+		"noticed":
+			return pilots.get(when["kite"]) is Patrol and pilots[when["kite"]].sees >= value
+		"close_call":
+			return seconds - close_call_at <= value
 		"threw":
 			return threw == value and seconds - threw_at <= 1.0
+		"lost_count":
+			return pilots.values().filter(func(pilot: Object) -> bool: return pilot is Follower and pilot.state == Follower.LOST).size() == int(value)
+		"ridden":
+			return ridden >= value
+		"missed_puffs":
+			return missed_puffs >= value
+		"between_puffs":
+			return seconds - between_at <= value
+		"carries":
+			return loads.values().filter(func(load: Dictionary) -> bool: return load["hooked"]).size() >= value
+		"guarded_below":
+			return guarded < value
 		"wait", "within", "kite":
 			return true
 	push_error("Flight: no condition is called \"%s\"" % field)

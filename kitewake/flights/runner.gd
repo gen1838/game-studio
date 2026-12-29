@@ -87,7 +87,7 @@ func _ready() -> void:
 	facts.bout = FlightBout.new(_world.player)
 	facts.bells = FlightBells.new(flight.get("bells", []), _world, _world.player)
 	if flight.has("load"):
-		facts.loads[flight["load"]["id"]] = {"at": facts.player.position, "hooked": true, "sinking": false,
+		facts.loads[flight["load"]["id"]] = {"at": facts.player.position, "hooked": true, "sinking": false, "stands": flight["load"].get("stands", ""),
 				"hang": LaneMap.point(flight["load"].get("hang", [2.2, -1.1, -0.6])), "scale": float(flight["load"].get("scale", 1.0))}
 	if flight.has("load") or flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] == "hook"):
 		var loads := FlightLoads.new()
@@ -135,7 +135,11 @@ func _physics_process(delta: float) -> void:
 		if _learnt <= 0.0:
 			_step_done()
 	elif piece != null:
-		match piece.tick(delta):
+		var how := piece.tick(delta)
+		if not piece.checkpoint.is_empty():
+			_keep(piece.checkpoint)
+			piece.checkpoint = {}
+		match how:
 			FlightPiece.DONE when not lesson.is_empty():
 				_learnt = LEARNT
 			FlightPiece.DONE:
@@ -599,9 +603,19 @@ func _add_kite(data: Dictionary) -> void:
 	if pilot != null:
 		facts.pilots[data["id"]] = pilot
 		facts.kites[data["id"]] = _world.add_kite(StringName(data["id"]), pilot, data.get("start", {}))
+		# A small lamp under the kite, drawn by effects, whoever flies it.
+		if data.get("light", false) or _has_lamp(data):
+			facts.kites[data["id"]].set_meta(&"light", true)
+
+
+## "lamp": a door on Doorstep. If the player brought its answer home, this kite carries a lamp and holds the wake longer.
+func _has_lamp(data: Dictionary) -> bool:
+	return data.has("lamp") and data["lamp"] in Game.progress["flags"].get("post_answered", [])
 
 
 func _make_pilot(data: Dictionary) -> Object:
+	if _has_lamp(data):
+		data = data.merged({"reach": Rules.num("lead.answered_reach")}, true)
 	var pilot: Object = Racer.new(data, facts.map)
 	if data.has("pilot") and data["pilot"] != "racer":
 		var script := "res://pilots/%s.gd" % data["pilot"]

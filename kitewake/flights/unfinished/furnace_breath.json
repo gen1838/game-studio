@@ -1,0 +1,29 @@
+{
+  "order": 19,
+  "title": "Furnace Breath",
+  "about": "Bring charcoal to the furnace.",
+  "story": "a2_f19",
+  "sea_level": 80,
+  "time_of_day": 17,
+  "crossbow": false,
+  "islands": ["ladle"],
+  "changes": {"ladle": {"decks": {
+    "harbour": {"at": [1000, 152, 1200], "yaw": 320, "length": 60, "width": 30},
+    "inga": {"at": [841, 236, 1425], "yaw": 125, "length": 40, "width": 16}
+  }}},
+  "start": {"position": [420, 330, 1130], "yaw": 125, "pitch": 0, "speed": 30},
+  "places": {"outside": [1005, 240, 1540]},
+
+  "steps": [
+    {"id": "inga", "piece": "post", "on": "ladle.inga", "to": "ada", "goal": "a2_f19_goal"},
+    {"id": "outside", "piece": "goto", "place": "outside", "within": 70, "checkpoint": {"position": [900, 262, 1467], "yaw": 125, "speed": 28}},
+    {"id": "home", "piece": "land", "on": "ladle.harbour"}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f19_220", "when": {"landed": "player", "step": "inga"}},
+    {"say": "a2_f19_230", "when": {"after": "a2_f19_220"}},
+    {"say": "a2_f19_240", "when": {"after": "a2_f19_230"}}
+  ]
+}
