@@ -89,7 +89,7 @@ func _ready() -> void:
 	if flight.has("load"):
 		facts.loads[flight["load"]["id"]] = {"at": facts.player.position, "hooked": true, "sinking": false,
 				"hang": LaneMap.point(flight["load"].get("hang", [2.2, -1.1, -0.6])), "scale": float(flight["load"].get("scale", 1.0))}
-	if flight.has("load") or flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] == "hook"):
+	if flight.has("load") or flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] in ["hook", "chase"]):
 		var loads := FlightLoads.new()
 		loads.facts = facts
 		_world.add_child.call_deferred(loads)
@@ -135,7 +135,11 @@ func _physics_process(delta: float) -> void:
 		if _learnt <= 0.0:
 			_step_done()
 	elif piece != null:
-		match piece.tick(delta):
+		var how := piece.tick(delta)
+		if not piece.checkpoint.is_empty():
+			_keep(piece.checkpoint)
+			piece.checkpoint = {}
+		match how:
 			FlightPiece.DONE when not lesson.is_empty():
 				_learnt = LEARNT
 			FlightPiece.DONE:
@@ -430,6 +434,7 @@ func _restore(kept: Dictionary) -> void:
 	facts.back_at = facts.seconds
 	_groups.assign(kept["groups"])
 	_times = kept["times"]
+	facts.said_times = _times
 	facts.spilt = kept["spilt"]
 	facts.spilling = 0.0
 	_hinted.clear()
@@ -464,6 +469,11 @@ func _restore(kept: Dictionary) -> void:
 			# He shows how it goes only once.
 			if kept["fought"]:
 				facts.pilots[id].set(&"introduces_himself", false)
+	# A new try begins with watchers who know nothing.
+	for id: String in facts.pilots:
+		if facts.pilots[id] is Patrol:
+			facts.pilots[id].set(&"sees", 0.0)
+			facts.pilots[id].set(&"state", Patrol.FLYING)
 	_take(kept["step"])
 	_kept = kept
 
@@ -480,6 +490,7 @@ func _keep_near(delta: float) -> void:
 		Events.goal_changed.emit(flight["steps"][step]["goal"])
 	_lost += delta
 	if _lost > LOST_SECONDS:
+		facts.moved_at = facts.seconds # also before: a piece asks while it begins again
 		back_to_checkpoint()
 		facts.moved_at = facts.seconds
 
@@ -587,14 +598,29 @@ func _bring_kites(step_or_name: String) -> void:
 
 ## What the others do from this step on: {"barnaby": {"path": [...]}} is a new way for a racer,
 ## {"barnaby": {"pilot": "lost", ...}} another pilot in the same kite, {"raider": {"leaves": true}} sends him home.
+## {"raider": {"habit": "guards", "place": [x, y, z]}} gives the same pilot a habit.
 func _change_others(others: Dictionary) -> void:
 	for id: String in others:
 		var data: Dictionary = others[id]
 		var kite: Node3D = facts.kites.get(id)
 		if not is_instance_valid(kite):
 			continue
+		if data.has("habit") and not data.has("pilot"):
+			# The same pilot, with his hull and all he knows, but from now on he guards a place, or waits for a bell.
+			facts.pilots[id].set(&"habit", StringName(data["habit"]))
+			facts.pilots[id].set(&"place", LaneMap.point(data["place"]))
+			continue
 		if data.get("leaves", false):
 			_send_away(id)
+			continue
+		if facts.pilots.get(id) is Patrol and not data.has("pilot"):
+			# The same patrol goes on with another way or another look. What he has noticed so far stays, and on
+			# the same round he does not turn back to its first point.
+			var same: bool = data.has("path") and facts.pilots[id].path == data["path"].map(LaneMap.point)
+			var news := data.duplicate()
+			if same:
+				news.erase("path")
+			facts.pilots[id].call(&"setup", news)
 			continue
 		var pilot := _make_pilot(data)
 		if pilot != null:
@@ -647,7 +673,7 @@ func _give_air(pilot: Object) -> void:
 ## A racer sees how far ahead he is, as you see him in front of you or in the mirror.
 func _watch_race() -> void:
 	for id: String in facts.pilots:
-		if facts.pilots[id] is Racer:
+		if facts.pilots[id] is Racer and flight.has("race_to"):
 			var goal := facts.map.place(flight["race_to"])
 			(facts.pilots[id] as Racer).lead = facts.player.position.distance_to(goal) - facts.kites[id].position.distance_to(goal)
 
@@ -728,6 +754,7 @@ func _say(key: String, line: Dictionary) -> void:
 	_voice_free = (facts.seconds if _cuts(line) else maxf(_voice_free, facts.seconds)) + reading_seconds(text)
 	facts.said[key] = _voice_free
 	_times[key] = _times.get(key, 0) + 1
+	facts.said_times = _times
 	Events.line_spoken.emit(who, words)
 
 

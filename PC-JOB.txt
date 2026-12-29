@@ -1,0 +1,32 @@
+Flights: the older ones again, plus 10, 10b and 15. Numbers only, no window, no pictures.
+
+files/ holds the WHOLE kitewake/ tree, on main c09890d. Replace kitewake/ with it (do not merge). Nothing in it is meant for main yet.
+Then, from the repository's folder, one after the other. Save the whole output of each ("tools/test.mjs" hides the seconds, so please use numbers.mjs):
+
+1. node project/levels/numbers.mjs test_flights_answers.gd:test_answers_home,test_flights_answers.gd:test_sten_first,test_flights_answers.gd:test_no_letters_sent
+2. node project/levels/numbers.mjs test_flights_toll.gd:test_the_toll,test_flights_toll.gd:test_other_hands,test_flights_toll.gd:test_the_same_side_again_costs_time
+3. node project/levels/numbers.mjs test_flights_two_bells.gd:test_two_bells,test_flights_two_bells.gd:test_going_at_once_costs_time,test_flights_two_bells.gd:test_weaker_ears,test_flights_two_bells.gd:test_a_fall_in_every_step
+4. node project/levels/numbers.mjs test_flights_goose.gd:test_the_goose,test_flights_goose.gd:test_weaker_hands,test_flights_goose.gd:test_flying_past_the_letter,test_flights_goose.gd:test_coming_fast_does_not_do_for_the_goose,test_flights_goose.gd:test_slowing_down_needs_speed,test_flights_goose.gd:test_from_below_with_the_nose_up,test_flights_goose.gd:test_ignoring_the_hint,test_flights_goose.gd:test_the_clumsy_get_her,test_flights_goose.gd:test_a_fall_keeps_her_tired,test_flights_goose.gd:test_only_up,test_flights_goose.gd:test_too_high_over_the_crates,test_flights_goose.gd:test_a_fall_in_every_step,test_flights_goose.gd:test_a_crate_left_alone_is_lost
+5. node project/levels/numbers.mjs test_flights_rescue.gd:test_the_raider,test_flights_rescue.gd:test_the_rescue,test_flights_rescue.gd:test_a_fall_in_every_step,test_flights_rescue.gd:test_rough_hands,test_flights_rescue.gd:test_leaving_him_behind,test_flights_rescue.gd:test_everybody_finds_him
+6. node project/levels/numbers.mjs test_flights_regards.gd:test_kind_regards,test_flights_regards.gd:test_only_flying_on,test_flights_regards.gd:test_they_go_for_her,test_flights_regards.gd:test_only_up,test_flights_regards.gd:test_a_fall_in_every_step
+7. node project/levels/numbers.mjs test_flights_answered.gd:test_an_answer_changes_an_island,test_flights_answered.gd:test_a_step_changes_the_beat
+8. node project/levels/numbers.mjs test_flights_data.gd:test_every_flight,test_flights_data.gd:test_the_cloud_takes_what_the_story_says,test_flights_data.gd:test_starts_and_checkpoints_are_safe
+9. node project/levels/numbers.mjs test_flights_faults.gd:test_nobody_shoots_before_the_whistle,test_flights_faults.gd:test_nobody_is_left_alone,test_flights_faults.gd:test_who_landed_first_has_won,test_flights_faults.gd:test_a_fall_does_not_wake_him,test_flights_faults.gd:test_the_stairs_need_warm_air,test_flights_faults.gd:test_he_gives_it_away_first,test_flights_faults.gd:test_lap_five_points_to_the_kilns
+10. node project/levels/numbers.mjs test_flights_fight.gd:test_first_whistle_climbing,test_flights_fight.gd:test_first_whistle_not_climbing,test_flights_fight.gd:test_out_of_the_sun,test_flights_fight.gd:test_table,test_flights_fight.gd:test_two_losses_earn_the_offer,test_flights_fight.gd:test_early_and_late_have_a_word
+11. node project/levels/numbers.mjs test_flights_first_steps.gd:test_only_holding_up,test_flights_first_steps.gd:test_every_sign_late_by_mouse,test_flights_first_steps.gd:test_every_sign_late_by_keys,test_flights_first_steps.gd:test_every_sign_late_by_stick,test_flights_first_steps.gd:test_barnaby_shows_and_waits
+12. node project/levels/numbers.mjs test_flights_jory.gd:test_jory,test_flights_jory.gd:test_hurry,test_flights_jory.gd:test_nobody_flies
+13. node project/levels/numbers.mjs test_flights_laps.gd:test_following_the_seeds,test_flights_laps.gd:test_repeating_lap_1,test_flights_laps.gd:test_vesna
+14. node project/levels/numbers.mjs test_flights_naive.gd:test_flight_1_without_the_lesson,test_flights_naive.gd:test_flight_1_words_in_time,test_flights_naive.gd:test_been_is_been,test_flights_naive.gd:test_flight_2_height_is_enough,test_flights_naive.gd:test_flight_2_only_up,test_flights_naive.gd:test_flight_1_up_is_said_at_once
+15. node project/levels/numbers.mjs test_flights_pieces.gd:test_goto,test_flights_pieces.gd:test_round,test_flights_pieces.gd:test_climb,test_flights_pieces.gd:test_land,test_flights_pieces.gd:test_race,test_flights_pieces.gd:test_carry,test_flights_pieces.gd:test_a_piece_nobody_made_is_reported,test_flights_pieces.gd:test_conditions,test_flights_pieces.gd:test_checkpoints,test_flights_pieces.gd:test_the_fallen_stay_down,test_flights_pieces.gd:test_nobody_gets_lost,test_flights_pieces.gd:test_signing_the_book
+16. node project/levels/numbers.mjs test_flights_race.gd:test_good_players,test_flights_race.gd:test_good_players_who_stay_high,test_flights_race.gd:test_slow_newcomers,test_flights_race.gd:test_only_up
+17. node project/levels/numbers.mjs test_flights_ring.gd:test_ladle_by_ear,test_flights_ring.gd:test_a_bell_answers
+18. node project/levels/numbers.mjs test_flights_slow_trick.gd:test_honey_with_the_nose_up
+19. node project/levels/numbers.mjs test_flights_tune.gd:test_tune_expert,test_flights_tune.gd:test_tune_beginner,test_flights_tune.gd:test_tune_clumsy,test_flights_tune.gd:test_out_of_time_even,test_flights_tune.gd:test_out_of_time_dawdler,test_flights_tune.gd:test_out_of_time_diver,test_flights_tune.gd:test_nobody_flies
+
+1 is flight 10b, 2 is 15 with the careful, beginner and clumsy pilots, 3 is 10, 4 is 8, 6 is 16. The rest is older.
+If there is no time for all, 1 to 3 first, then from 7 on, then 4 to 6.
+
+Passed: the last line says "all passed" and the exit code is 0.
+Not passed: any line FAIL, or a check without a line "TIME ... ok" (it broke off or ran out of 20 minutes).
+Read NOTES.txt first: some FAIL lines come from islands that are not baked yet.
+A pass means only that the scripted pilots came through. I still read the seconds, falls and knocks before I hand a flight over.

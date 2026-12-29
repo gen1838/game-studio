@@ -64,9 +64,15 @@ static func tell(text: String) -> void:
 		file.store_line(text)
 
 
+## Letters delivered in earlier flights, for a flight that asks.
+static var sent: Array = []
+
+
 ## Starts a flight in the sky the player gets: sky/sky.tscn, or the plain one where that is missing.
 static func start(flight: String) -> void:
 	Game.load_progress("")
+	if not sent.is_empty():
+		Game.progress["flags"]["post_sent"] = sent.duplicate()
 	Game.start_flight(flight, 1)
 	# Drifting seeds have nothing to do here, and cost time.
 	Game.world.sky.set_process(false)
