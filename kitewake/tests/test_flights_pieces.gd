@@ -166,6 +166,52 @@ func test_checkpoints(t: Check) -> void:
 	Game.to_harbour()
 
 
+## A rival who was shot down stays down, whatever happens to the player afterwards: after a fall, and put back without one.
+func test_the_fallen_stay_down(t: Check) -> void:
+	for falls: bool in [true, false]:
+		Pilots.start("unfinished/kind_regards")
+		await t.ticks(5)
+		# One rival: his fall ends the step, and the next one keeps a checkpoint.
+		Game.world.runner.call(&"skip_to", "first")
+		await t.ticks(5)
+		await _shoot_down(t, "raider_a")
+		t.equal((Game.world.runner.get(&"facts") as FlightFacts).step, "between", "on to the next step")
+		await _back(t, falls)
+		t.equal(_raiders(), [] as Array[String], "one rival, down: stays down, fall %s" % falls)
+		# Two rivals, one of them down.
+		Game.world.runner.call(&"skip_to", "home")
+		await t.ticks(5)
+		await _shoot_down(t, "raider_c")
+		Game.world.runner.call(&"_keep", {"position": [330, 235, 2740], "yaw": 80, "speed": 30})
+		await _back(t, falls)
+		t.equal(_raiders(), ["raider_d"] as Array[String], "two rivals, one down: only the other is back, fall %s" % falls)
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		t.ok(facts.bout.hull("raider_d") > 0.0 and facts.bout.hull("raider_c") == 0.0, "with a hull of his own")
+		Game.to_harbour()
+
+
+func _shoot_down(t: Check, id: String) -> void:
+	(Game.world.runner.get(&"facts").kites[id] as Kite).lose_hull(1000.0, "bolt")
+	await t.ticks(5)
+
+
+func _back(t: Check, falls: bool) -> void:
+	if falls:
+		(Game.world.player as Kite).lose_hull(1000.0, "rock")
+		await t.ticks(int(Rules.num("sky.restart_time") * 60.0) + 30)
+	else:
+		Game.world.runner.call(&"back_to_checkpoint")
+		await t.ticks(30)
+
+
+func _raiders() -> Array[String]:
+	var there: Array[String] = []
+	for id: String in Game.world.runner.get(&"facts").kites:
+		if id.begins_with("raider"):
+			there.append(id)
+	return there
+
+
 ## Flying away for ever brings you back.
 func test_nobody_gets_lost(t: Check) -> void:
 	Pilots.start("pascos_stairs")

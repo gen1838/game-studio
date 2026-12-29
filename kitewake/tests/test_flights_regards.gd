@@ -39,7 +39,7 @@ func test_only_up(t: Check) -> void:
 
 func test_a_fall_in_every_step(t: Check) -> void:
 	for at: String in ["calm", "first", "between", "second", "home"]:
-		var seen := {"for": 0.0, "fell": false, "back": ""}
+		var seen := {"for": 0.0, "fell": false, "back": "", "ghosts": []}
 		var watch := func() -> void:
 			if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null:
 				return
@@ -51,9 +51,11 @@ func test_a_fall_in_every_step(t: Check) -> void:
 					(Game.world.player as Kite).lose_hull(1000.0, "rock")
 			elif seen["fell"] and seen["back"] == "" and not (Game.world.player as Kite).fallen:
 				seen["back"] = facts.step
+				seen["ghosts"] = facts.kites.keys().filter(func(id: String) -> bool: return facts.bout.hull(id) <= 0.0)
 		var how := await _fly(t, "helps", 1, 600.0, "", watch)
 		_tell("falling in %s, back in %s" % [at, seen["back"]], how)
 		t.ok(seen["fell"] and seen["back"] != "", "falls in %s" % at)
+		t.equal(seen["ghosts"], [], "nobody who had fallen is back")
 		t.ok(how["ended"], "after a fall in %s the flight can still be won" % at)
 
 
@@ -72,13 +74,12 @@ func _tell(who: String, how: Dictionary) -> void:
 			how["where"].filter(func(one: Array) -> bool: return one[0] != "hull"), facts.bout.hull("vesna"), facts.bout.fallen, facts.bout.struck, how["spoken"].map(func(key: String) -> String: return key.right(3))])
 
 
-## With the weight of the bell, which the kite itself does not know yet, and never slipping.
+## The kite itself knows the weight of the bell. He never slips.
 ## "straight" only flies on, "slow" circles once before that. "shows" turns towards whoever attacks, so that he comes before Vesna's nose. "helps" does the same and also shoots.
 class Laden:
 	extends RefCounted
 	var _who := ""
 	var _chance := RandomNumberGenerator.new()
-	var _heavy := false
 	var _final := false
 	var _off := Vector3.ZERO
 	var _new_off := 0.0
@@ -88,9 +89,6 @@ class Laden:
 		_chance.seed = number * 77
 
 	func think(kite: Node3D, delta: float) -> KiteInput:
-		if not _heavy:
-			_heavy = true
-			(kite.get(&"model") as FlightModel)._pull -= Rules.num("carry.heavy_pull_lost")
 		var facts: FlightFacts = Game.world.runner.get(&"facts")
 		_new_off -= delta
 		if _new_off <= 0.0:

@@ -123,6 +123,7 @@ func _physics_process(delta: float) -> void:
 		_begin()
 	_spent += delta
 	facts.update(delta)
+	facts.player.set(&"weight", StringName(flight["load"]["weight"]) if flight.has("load") else (&"light" if facts.loads.values().any(func(load: Dictionary) -> bool: return load["hooked"] and not load.get("stowed", false)) else &""))
 	_watch_race()
 	_leave_lesson()
 	_tell_sun()
@@ -426,6 +427,12 @@ func _restore(kept: Dictionary) -> void:
 	for i: int in kept["step"]:
 		_change_others(flight["steps"][i].get("others", {}))
 	for id: String in kept["kites"]:
+		# Who had fallen by then stays down. Brought back, he would fight on without a hull, and nobody could stop him.
+		if kept["kites"][id]["hull"] <= 0.0:
+			_send_away(id)
+			if id not in facts.bout.fallen:
+				facts.bout.fallen.append(id)
+			continue
 		_world.put(facts.kites[id], kept["kites"][id])
 		if kept["kites"][id]["index"] != null:
 			facts.pilots[id].set(&"index", kept["kites"][id]["index"])
@@ -551,8 +558,11 @@ func _islands() -> Array[Dictionary]:
 # Other kites
 
 ## A kite with "from" joins when that step begins. `step_or_name`: the step, or who is needed.
+## By step: nobody who has fallen. By name: whoever is asked for.
 func _bring_kites(step_or_name: String) -> void:
 	for kite: Dictionary in flight.get("kites", []):
+		if kite["id"] in facts.bout.fallen and step_or_name != kite["id"]:
+			continue
 		if step_or_name in [kite.get("from", ""), kite["id"]] and not facts.kites.has(kite["id"]):
 			_add_kite(kite)
 
@@ -566,9 +576,7 @@ func _change_others(others: Dictionary) -> void:
 		if not is_instance_valid(kite):
 			continue
 		if data.get("leaves", false):
-			facts.kites.erase(id)
-			facts.pilots.erase(id)
-			_world.remove_kite(kite)
+			_send_away(id)
 			continue
 		var pilot := _make_pilot(data)
 		if pilot != null:
@@ -576,6 +584,14 @@ func _change_others(others: Dictionary) -> void:
 			kite.set(&"pilot", pilot)
 			if pilot is Node:
 				kite.add_child(pilot)
+
+
+func _send_away(id: String) -> void:
+	var kite: Variant = facts.kites.get(id)
+	facts.kites.erase(id)
+	facts.pilots.erase(id)
+	if is_instance_valid(kite):
+		_world.remove_kite(kite)
 
 
 func _add_kite(data: Dictionary) -> void:
