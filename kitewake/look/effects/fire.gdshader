@@ -1,4 +1,4 @@
-// The fire in Ladle's furnace, in one draw: coals that cool, and flames in flat orange and straw with an ink edge.
+// The fire in Ladle's furnace, in one draw: coals that cool, and flames from deep orange outside to straw inside, that run into each other.
 // Never red: red means danger. UV2.x: 0 a face of a coal, 1 the card with the flames.
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
@@ -10,7 +10,8 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 uniform vec4 outer : source_color = vec4(0.93, 0.55, 0.20, 1.0);
 uniform vec4 middle : source_color = vec4(0.97, 0.76, 0.36, 1.0);
 uniform vec4 heart : source_color = vec4(1.0, 0.93, 0.70, 1.0);
-uniform vec4 edge : source_color = vec4(0.36, 0.16, 0.09, 1.0);
+uniform vec4 edge : source_color = vec4(0.80, 0.36, 0.10, 1.0); // the outermost, thinnest part of a flame
+uniform vec4 crust : source_color = vec4(0.33, 0.17, 0.12, 1.0); // where two coals meet
 uniform vec4 ash : source_color = vec4(0.46, 0.43, 0.41, 1.0);
 uniform vec4 coal : source_color = vec4(0.27, 0.21, 0.19, 1.0);
 // 1 burns, 0 no flame.
@@ -99,9 +100,9 @@ void fragment() {
 		// Dark crust in the middle of each face, the heat shows at the cracks. The edge is bent, not ruled.
 		float out_there = max(abs(spot.x), abs(spot.y)) + 0.10 * sin(spot.x * 3.1 + lump) * sin(spot.y * 2.7 + lump * 1.7);
 		c = cold;
-		c = out_there > 1.12 - hot * 0.62 ? outer.rgb : c;
-		c = out_there > 1.16 - hot * 0.36 ? middle.rgb : c;
-		c = mix(mix(edge.rgb, vec3(0.10, 0.08, 0.08), 1.0 - glow), c, smoothstep(0.7, 1.7, rim));
+		c = mix(c, outer.rgb, smoothstep(-0.12, 0.08, out_there - 1.12 + hot * 0.62));
+		c = mix(c, middle.rgb, smoothstep(-0.10, 0.08, out_there - 1.16 + hot * 0.36));
+		c = mix(mix(crust.rgb, vec3(0.16, 0.13, 0.13), 1.0 - glow), c, smoothstep(0.3, 1.8, rim));
 	} else {
 		if (flames < 0.02) {
 			discard;
@@ -114,11 +115,11 @@ void fragment() {
 		if (inside < -0.45) {
 			discard;
 		}
-		c = outer.rgb;
-		c = mix(c, middle.rgb, smoothstep(-0.5, 0.5, blaze(p, when, 0.70) / pixel));
-		c = mix(c, heart.rgb, smoothstep(-0.5, 0.5, blaze(p, when, 0.42) / pixel));
-		float line = 2.2 / shown;
-		c = mix(edge.rgb, c, smoothstep(line - 0.6, line + 0.6, inside));
+		// Soft by metres and not by pixels, so that a near flame is as soft as a far one.
+		float soft = max(0.14, pixel);
+		c = mix(edge.rgb, outer.rgb, smoothstep(0.0, soft, inside * pixel));
+		c = mix(c, middle.rgb, smoothstep(-soft, soft, blaze(p, when, 0.70)));
+		c = mix(c, heart.rgb, smoothstep(-soft, soft, blaze(p, when, 0.42)));
 	}
 	ALBEDO = an_screen(c, AN_WHITE);
 }

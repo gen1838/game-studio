@@ -25,10 +25,14 @@ var _shown := 0.0
 ## `foot`: the middle of the column at the cloud.
 static func column(foot: Vector3, radius: float, height: float, lift: float, count: int) -> SeedsLook:
 	var made := SeedsLook.new()
-	made.position = foot
-	made._build(count, roundi(float(count) / EACH) if count >= FEW else 0, {&"size": Vector3(radius, height, radius), &"lift": lift})
-	made.custom_aabb = AABB(Vector3(-radius, -5.0, -radius), Vector3(radius * 2.0, height + 10.0, radius * 2.0)).grow(5.0)
+	made._column(foot, radius, height, lift, count)
 	return made
+
+
+func _column(foot: Vector3, radius: float, height: float, lift: float, count: int) -> void:
+	position = foot
+	_build(count, roundi(float(count) / EACH) if count >= FEW else 0, {&"size": Vector3(radius, height, radius), &"lift": lift})
+	custom_aabb = AABB(Vector3(-radius, -5.0, -radius), Vector3(radius * 2.0, height + 10.0, radius * 2.0)).grow(5.0)
 
 
 ## The few that pass close by while the camera itself is in warm air.

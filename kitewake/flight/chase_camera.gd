@@ -14,6 +14,8 @@ extends Camera3D
 ## - Setting "reduce_motion" (ui/options.gd): no roll, no change of width or distance, no
 ##   looking ahead.
 ##   In a dive it still falls back, or the kite would hide the place ahead.
+## - Two kites under one load (`beside`): it falls back, moves to his side and looks down, so that both kites and
+##   the load are in the picture. It takes two seconds to do so, and steering feels the same.
 ##
 ## It moves in the physics tick, right after the kite; the engine draws both between two ticks.
 
@@ -22,6 +24,8 @@ const LAND := 1
 const JUMP := 30.0
 
 var target: Node3D = null
+## 1 or -1: somebody shares your load on your right or left. 0: you fly alone. SharedLoad sets it.
+var beside := 0.0
 
 var _yaw := 0.0
 ## The kite's pitch, a moment late.
@@ -30,6 +34,8 @@ var _roll := 0.0
 var _speed := 0.0
 ## How far the wings are open: Tam's legs hang lower then.
 var _open := 0.0
+## The same as `beside`, eased.
+var _beside := 0.0
 var _anchor := Vector3.INF
 var _reach := 0.0
 var _probe := SphereShape3D.new()
@@ -63,6 +69,7 @@ func _follow(delta: float) -> void:
 		_roll = 0.0
 		_speed = model.speed
 		_open = model.spread
+		_beside = beside
 		_anchor = at
 
 	# The view may lead or trail the nose by this much at most, also after a bounce off rock.
@@ -79,18 +86,21 @@ func _follow(delta: float) -> void:
 	_anchor = _anchor.lerp(at, _share(delta, Feel.num("camera.slip_time")))
 	var quick := 0.35 if calm else clampf(inverse_lerp(_slow, 55.0, _speed), 0.0, 1.0)
 	fov = lerpf(Feel.num("camera.fov_slow"), Feel.num("camera.fov_fast"), quick)
+	_beside = move_toward(_beside, beside, delta / Feel.num("camera.pair_time"))
+	var pair := smoothstep(0.0, 1.0, absf(_beside))
 	var turn := _nose * pitch_share(_nose)
 	var view := Basis.from_euler(Vector3(turn, _yaw, _roll))
 	var diving := smoothstep(0.0, Feel.num("camera.dive_rise_full"), -rad_to_deg(_nose))
 	var far := lerpf(_num("distance_slow"), _num("distance_fast"), quick) * (1.0 + Feel.num("camera.dive_back") * diving)
-	var up := Vector3.UP * _num("height")
+	far = lerpf(far, Feel.num("camera.pair_distance"), pair)
+	var up := Vector3.UP * lerpf(_num("height"), Feel.num("camera.pair_height"), pair)
 	# So far may the camera be above the kite, square to the view, with the feet still in the picture.
 	var down := Feel.num("camera.feet_down") + Feel.num("camera.feet_open") * _open * diving
 	var feet := Vector3(0.0, -down, Feel.num("camera.feet_back")).rotated(Vector3.RIGHT, _nose - turn)
 	var edge := tan(deg_to_rad(fov) * 0.5) * Feel.num("camera.low_most")
 	var room := (far + up.dot(view.z) - feet.z) * edge + feet.y
 	var rise := _soft_min(_num("dive_rise") * diving, room - up.dot(view.y))
-	var arm := view.z * far + up + view.y * rise
+	var arm := view.z * far + up + view.y * rise + view.x * Feel.num("camera.pair_aside") * pair * signf(_beside)
 	# Never so late that the kite leaves the picture, which is less high than wide and small near rock.
 	var late := view.inverse() * (_anchor - at)
 	var most := Vector3(1.0, 0.35, 0.35) * _num("slip_most") * _reach
@@ -99,7 +109,9 @@ func _follow(delta: float) -> void:
 
 	var free := _free_way(arm)
 	_reach = free if fresh else minf(free, lerpf(_reach, 1.0, _share(delta, Feel.num("camera.rock_return"))))
-	global_transform = Transform3D(view, _anchor + arm * _reach)
+	# Only the eye looks down: moving with it, the camera would rise, and the load would stay as low in the picture.
+	var look := view * Basis(Vector3.RIGHT, -deg_to_rad(Feel.num("camera.pair_down")) * pair)
+	global_transform = Transform3D(look, _anchor + arm * _reach)
 	if fresh:
 		reset_physics_interpolation()
 
