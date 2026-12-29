@@ -33,6 +33,9 @@ func _init(of_flight: Dictionary, shared: Dictionary = {}) -> void:
 			push_error("LaneMap: %s is missing or is not JSON" % FILE)
 	for air: Dictionary in flight.get("air", []):
 		_air[air.get("id", "")] = air
+		# One clock for each, kept with the air, so that all maps of a flight and the look have the same.
+		if air["kind"] == "puff" and not air.has("clock"):
+			air["clock"] = AirPuff.new(air.get("first", 0.0), air.get("every", 0.0))
 	_airs = _air.values()
 	_find_islands()
 	_find_decks()
@@ -55,7 +58,7 @@ func _find_islands() -> void:
 		_islands[id] = island
 
 
-## Warm columns ("warm"), sinking air ("sink") and clouds ("cloud"), as written in the flight.
+## Warm columns ("warm"), warm air in puffs ("puff"), sinking air ("sink") and clouds ("cloud"), as written in the flight.
 func air() -> Array:
 	return _airs
 
@@ -105,6 +108,18 @@ func place(id: String) -> Vector3:
 	return Vector3.ZERO
 
 
+## The clock of an air of kind "puff": when it blows and when next. Ask it with Game.seconds().
+func puff(id: String) -> AirPuff:
+	return air_called(id).get("clock")
+
+
+## A flight begins, also again: its puffs come as the file says. The sky outlives a restart, so tell its map too.
+func begin_puffs() -> void:
+	for air: Dictionary in _airs:
+		if air["kind"] == "puff":
+			(air["clock"] as AirPuff).begin(air.get("first", 0.0), air.get("every", 0.0))
+
+
 ## How much of a column or cloud there is at a point: 0 outside, 1 well inside.
 func inside(id: String, at: Vector3) -> float:
 	return amount(air_called(id), at)
@@ -124,7 +139,7 @@ static func amount(air: Dictionary, at: Vector3) -> float:
 	if air.is_empty() or air.get("off", false):
 		return 0.0
 	var where: Array = air["at"]
-	if air["kind"] == "warm":
+	if air["kind"] == "warm" or air["kind"] == "puff":
 		var away := Vector2(at.x - where[0], at.z - where[1]).length() / warm_radius(air)
 		var top: float = air["top"]
 		return smoothstep(1.0, EDGE, away) * smoothstep(top, top - FADE, at.y)
@@ -149,8 +164,10 @@ static func warm_radius(air: Dictionary) -> float:
 	return air.get("radius", Rules.num("sky.column_radius"))
 
 
-## m/s, upwards. Without "lift" in the file the design's number counts.
+## m/s, upwards. Without "lift" in the file the design's number counts. A puff's is that of this moment.
 static func lift(air: Dictionary) -> float:
+	if air["kind"] == "puff":
+		return (air["clock"] as AirPuff).lift(Game.seconds())
 	if air["kind"] == "sink":
 		return -float(air.get("sink", Rules.num("sky.lee_sink")))
 	return air.get("lift", Rules.num("sky.column_lift")) if air["kind"] == "warm" else 0.0

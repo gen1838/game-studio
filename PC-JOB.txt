@@ -1,0 +1,39 @@
+Third test job of levels B for the main PC, 29 December 2026: flight 19, Furnace Breath
+======================================================================================
+
+Branch: plain main (92cb912 or later) plus everything under kitewake/ in this folder (list: files.txt). It holds the first job's files too,
+so NOT on top of the first or second job. Run it after those two.
+Saving and sending back as in the first job's JOB.txt. KITEWAKE_LONG=1, except in the last part.
+Nothing of this has ever been run. If part 0 ends with a script error, stop and send me the output.
+
+ONE COMMAND FOR EACH LINE below, never two in one --only. The tool puts several test functions into one process and stops that process
+after 300 s. A single function that is stopped all the same: once more without KITEWAKE_LONG (not the test_trips ones: send their rows).
+
+Part 0, does it load
+  test_flight_puff
+  test_flights_furnace.gd:test_nobody_flies
+Part 1, Inga's deck (as in part 2b of the first job; the way out now ends in warm air)
+  test_flights_furnace.gd:test_ingas_deck
+  test_flights_furnace.gd:test_flies_past
+Part 2, whole flights
+  test_flights_furnace.gd:test_furnace_expert
+  test_flights_furnace.gd:test_furnace_beginner
+  test_flights_furnace.gd:test_furnace_clumsy
+Part 3, one trip or two (always five flights each)
+  test_flights_furnace.gd:test_trips_beginner_both
+  test_flights_furnace.gd:test_trips_beginner_single
+  test_flights_furnace.gd:test_trips_clumsy_both
+  test_flights_furnace.gd:test_trips_clumsy_single
+  test_flights_furnace.gd:test_trips_expert_both
+  test_flights_furnace.gd:test_trips_expert_single
+Part 4
+  test_flights_furnace.gd:test_beat_and_fall
+Part 5, older flights, WITHOUT KITEWAKE_LONG (runner.gd and lane_map.gd changed)
+  test_flights_goose
+  test_flights_rescue
+  test_flights_regards
+  test_flights_data
+
+Passed: the last line says "all N passed" and the exit code is 0.
+In part 5 a failure counts against my files only if the same test passes on plain main. Please run a failed test there once.
+The TRIPS rows of part 3 matter even when it passes: the designer decides by them.

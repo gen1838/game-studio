@@ -225,8 +225,10 @@
     "seen_time": { "value": 2, "unit": "s in sight until you are caught", "try": [1.5, 3], "from": "flight 13", "reason": "Crossing the lamp 100 m away takes 2.1 s in level flight, 1.4 in a dive: spend height to get past" },
     "forget_time": { "value": 3, "unit": "s until it is forgotten", "try": [2, 5], "from": "flight 13", "reason": "The lamp whitens and a bell ticks faster while you are seen" },
     "lamp_turn": { "value": 15, "unit": "degrees/s", "try": [10, 25], "from": "flight 13", "reason": "Sweeps 90 degrees in 6 s, slowly enough to plan" },
-    "mirror_look": { "value": 2, "unit": "s", "try": [1.5, 3], "from": "flight 17", "reason": "Vesna looks back only now and then" },
-    "mirror_every": { "value": 8, "unit": "s", "try": [6, 12], "from": "flight 17", "reason": "Her mirror glints 1 s before each look" }
+    "mirror_look": { "value": 2.8, "unit": "s", "try": [2.4, 3.2], "from": "flight 17", "reason": "Vesna looks back only now and then. Longer than seen_time, or nobody straight behind her would ever be caught (it was 2). From the glint on, mirror_warning + seen_time to get aside" },
+    "mirror_angle": { "value": 15, "unit": "degrees either side", "try": [12, 20], "from": "flight 17", "reason": "designer, a test value: at 20, whoever moved in time was caught at 15 to 20 degrees off. 27 m aside at 100 m. Lamps keep sight_angle" },
+    "mirror_warning": { "value": 2, "unit": "s from the glint to the look", "try": [1, 2.5], "from": "flight 17", "reason": "It was 1: a scripted expert who reacts in 0.2 s, 130 m behind her, was caught 55 times in 400 s" },
+    "mirror_every": { "value": 8, "unit": "s", "try": [6, 12], "from": "flight 17", "reason": "Her mirror glints mirror_warning before each look" }
   },
   "fight": {
     "in_the_air": { "value": 3, "unit": "rivals, at most", "try": [2, 3], "from": "flight 14", "reason": "npc" },

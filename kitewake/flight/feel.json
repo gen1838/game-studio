@@ -32,6 +32,9 @@
     "soft": { "value": 2, "unit": "m outside every edge until the lift is gone", "try": [1, 4], "reason": "Leaving it is felt and not a step. Inside the edges the lift is whole, so 45 m still holds with a reach of 50" },
     "path_seconds": { "value": 12, "unit": "s", "try": [8, 15], "reason": "Twelve followers 15 m apart are 180 m: 7 s at 26 m/s" }
   },
+  "puff": {
+    "edge": { "value": 0.3, "unit": "s in which a puff of warm air comes, and goes", "try": [0.1, 0.6], "reason": "Felt at once, but no step. It gives the same height with any edge" }
+  },
   "rock": {
     "hull_head_on": { "value": 25, "unit": "hull", "try": [15, 40], "reason": "Four head-on hits end the first kite" },
     "hull_graze": { "value": 6, "unit": "hull", "try": [0, 12], "reason": "A scrape is a warning" },
