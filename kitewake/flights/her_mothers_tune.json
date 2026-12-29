@@ -1,0 +1,31 @@
+{
+  "order": 22,
+  "title": "Her Mother's Tune",
+  "about": "Brush six bells for {ilka}.",
+  "story": "a2_f22",
+  "next": "last_answers",
+  "sea_level": 80,
+  "time_of_day": 18.5,
+  "crossbow": false,
+  "islands": ["ladle"],
+  "start": {"position": [728, 312, 1327], "yaw": 16, "pitch": 0, "speed": 30},
+
+  "steps": [
+    {"id": "first", "piece": "tune", "goal": "a2_f22_goal", "hint": "a2_f22_hint", "music": "",
+      "bells": [[783, 298, 1142], [850, 294, 1032], [904, 300, 997], [1094, 294, 995], [1148, 299, 1031], [1217, 296, 1139]]},
+    {"id": "again", "piece": "tune", "leads": 250,
+      "bells": [[783, 298, 1142], [850, 294, 1032], [904, 300, 997], [1094, 294, 995], [1148, 299, 1031], [1217, 296, 1139]],
+      "checkpoint": {"position": [1262, 312, 1290], "yaw": 195, "speed": 32}},
+    {"id": "home", "piece": "land", "on": "ladle.harbour", "leads": 400,
+      "checkpoint": {"position": [1262, 312, 1290], "yaw": 195, "speed": 32}}
+  ],
+  "linger": 3,
+
+  "lines": [
+    {"say": "a2_f22_100", "when": {"at": 1.5}},
+    {"say": "a2_f22_110", "when": {"note": "early", "not_done": "first"}, "repeat": 8, "most": 2},
+    {"say": "a2_f22_120", "when": {"note": "late", "not_done": "first"}, "repeat": 8, "most": 2},
+    {"say": "a2_f22_130", "when": {"done": "first"}},
+    {"say": "a2_f22_140", "when": {"after": "a2_f22_130"}}
+  ]
+}
