@@ -20,7 +20,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **16** | Keep raiders in Vesna's sights | They attack her. A busy raider is open | Fly on, or turn a kite that cannot slip? | Carry, fight | Second raider down | 3 |
 | **17, left out** | Stay out of her mirror | Failed its test: waiting in the open beat both answers. Was: she circles a rock to see who follows | Turn with her behind it, or drop into cloud and lose sight of her? | Follow | Before the rock | 3 |
 | **19, choice left out** | Ride a steady beat | Every load quickens it; this stays. The choice failed its test: one trip took 16 s, two 70 | Two sacks in one heavy trip, or two trips? | Carry | First load down | 3 |
-| **20** | Drive raiders off Ilka | Waves 3 and 4 wait at the top of her column | Stay, or climb ahead and clear it? | Fight | Second wave over | 2 |
+| **20** | Drive raiders off Ilka | The third and last wave waits at the top of her column | Stay, or climb ahead and clear it? | Fight | Second wave over | 2 |
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
 | **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
 
