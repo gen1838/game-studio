@@ -13,12 +13,14 @@ var _paints: Array[Color] = [UiLook.SKY, UiLook.SKY_LINE, UiLook.SKY_LINE.lighte
 
 func test_drawn_cover_fills_the_window(t: Check) -> void:
 	var before := t.tree.root.size
+	t.ok(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED, "a check runs in a small window, not in mode %d" % DisplayServer.window_get_mode())
 	Preparing.on = true
 	Preparing._done.clear()
 	Game.to_title()
 	Game.open_flight("first_flight", 1)
 	var pictures := 0
 	var sizes := {}
+	var on_screen := PackedStringArray()
 	while Game.preparing and pictures < 300:
 		await RenderingServer.frame_post_draw
 		if not Game.preparing:
@@ -29,8 +31,12 @@ func test_drawn_cover_fills_the_window(t: Check) -> void:
 			_look(t, "picture %d" % pictures)
 			sizes[t.tree.root.size] = true
 		if pictures % 4 == 0:
+			t.equal(DisplayServer.window_get_size(), t.tree.root.size, "picture %d: the real window and the picture in it" % pictures)
+			if on_screen.size() < 6:
+				on_screen.append("%s %s" % [t.tree.root.size, _on_screen()])
 			t.tree.root.size = [Vector2i(500, 500), Vector2i(900, 300), before][pictures / 4 % 3]
 	t.ok(pictures > 12 and sizes.size() >= 3, "only %d pictures in %d sizes of the window" % [pictures, sizes.size()])
+	print("PICTURE cover as the screen itself shows it, places with its colours: %s" % ", ".join(on_screen))
 	t.tree.root.size = before
 	t.ok(not _layer().visible, "the cover goes away")
 
@@ -66,6 +72,17 @@ func _look(t: Check, when: String) -> void:
 		if not (_paints + ([UiLook.BOARD, UiLook.BOARD.lerp(UiLook.INK, 0.35)] as Array[Color]) if deck else _paints).any(_near.bind(seen)):
 			t.ok(false, "%s: at %s of %s one sees %s and not the cover" % [when, at, picture.get_size(), seen])
 			return
+
+
+## Only told and not judged: another window may lie over this one.
+func _on_screen() -> String:
+	var picture := DisplayServer.screen_get_image_rect(Rect2i(DisplayServer.window_get_position(), DisplayServer.window_get_size()))
+	if picture == null or picture.is_empty():
+		return "no picture"
+	var good := 0
+	for spot: Vector2 in SPOTS:
+		good += int(_paints.any(_near.bind(picture.get_pixelv(Vector2i(spot * Vector2(picture.get_size() - Vector2i.ONE))))))
+	return "%d of %d" % [good, SPOTS.size()]
 
 
 func _near(one: Color, other: Color) -> bool:

@@ -68,8 +68,11 @@ func _ready() -> void:
 		if argument.begins_with("--drive="):
 			_begin(argument.trim_prefix("--drive="))
 		elif argument.begins_with("--check"):
+			# Now and not in _check: the ui is made ready in between, and would make the window full screen.
+			Game.pause_without_focus = false
 			_check.call_deferred(argument.trim_prefix("--check").trim_prefix("="))
 		elif argument.begins_with("--measure="):
+			Game.pause_without_focus = false
 			_measure.call_deferred(argument.trim_prefix("--measure="))
 
 
@@ -272,7 +275,6 @@ func _plain(value: Variant) -> Variant:
 
 ## Whole flights in real time, with the time of every picture: core/driver/frame_watch.gd, tools/measure.mjs.
 func _measure(file: String) -> void:
-	Game.pause_without_focus = false
 	Game.load_progress("")
 	var meter: Node = load("res://core/driver/frame_watch.gd").new()
 	add_child(meter)
@@ -283,7 +285,6 @@ func _measure(file: String) -> void:
 
 
 func _check(part: String) -> void:
-	Game.pause_without_focus = false
 	_no_cover()
 	Game.load_progress("")
 	var runner: Node = load("res://tests/run.gd").new()
