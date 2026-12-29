@@ -48,6 +48,13 @@ def make(name,i):
         elif name=='halfloaf_belltower': t.rubble(28,a=(.3,.5),high=.5,z1=4.2,colour=STONE_)
         else: t.rubble(18,colour=STONE_)
         print(name,'near parts',sorted(t.count.items(),key=lambda q:-q[1])[:9]); q=farm(); [ribs(s,5) for s in q.solids] if name!='halfloaf_belltower' else 0
-        r=Turned(q,FROWS if name in loaf_row.BUILD else FLOOK,True,E=getattr(t,'E',6.),marks=False,wallnames=() if 'sails' in name else ('wall',),**k); return t.h,r.h,o
+        if name=='halfloaf_belltower': q.solids=[s for s in q.solids if s['c'][0]!='paint:#6f7d4a'] # two green boxes in the old look
+        r=Turned(q,FROWS if name in loaf_row.BUILD else FLOOK,True,E=getattr(t,'E',6.),marks=False,wallnames=() if 'sails' in name else ('wall',),**k)
+        if name=='halfloaf_belltower': # the near ivy's own ragged outline, flat
+            d=tower.Tower(23); tower.ivy(d)
+            for s in d.solids:
+                if s['name']!='ivy' or not s['c'][0].startswith('worn'): continue
+                v=s['v']; m=len(v)//2; g=[int(x) for x in range(m)]; out=v[m]-v[0]; P=[v[m+x] for x in g]; n=sum(np.cross(P[x],P[(x+1)%m]) for x in g); P=P if n@out>0 else P[::-1]; bm=bmesh.new(); bm.faces.new([bm.verts.new(p) for p in P]); bm.normal_update(); r.h.add(bm,('#87965a',6),False)
+        return t.h,r.h,o
     return f
 export(HERE,{n:make(n,i) for i,n in enumerate(SETS)},sys.argv[1:])

@@ -19,10 +19,23 @@ def door(h,pl,a,b,z0,z1,cuts,lint,cols,side,which):
     for i in range(4): u=a+f+w*i; bx(h,pl,u+.008,u+w-.008,n-.05,n+.035,z0-.03,z1-f+.01,cols[i%2],'door')
 sunday.door=door
 import copy; FAR=copy.copy(LOOK); FAR.roof='#a7a396' # the slates' thick edges make the near roof a little lighter
+def patches(o,k): # a far roof keeps the tones of its slates: every large slope in three broad patches, grey, bluish and a little moss
+    v=list(o['v']); F=[]; C=[]; j=k
+    for f,c in zip(o['f'],o['c']):
+        p=o['v'][f]
+        if len(f)==4 and c.startswith('roof'):
+            m=np.cross(p[1]-p[0],p[2]-p[0]); a=np.linalg.norm(m)
+            if a>2.5 and m[2]/a>.3:
+                q=int(np.argmin([abs(p[i][2]-p[(i+1)%4][2]) for i in range(4)])); A,B,D,E=(p[(q+i)%4] for i in range(4)); n=len(v); h=rgb(c[5:12]); j+=1
+                for s,t in ((0,0),(.18,.50),(.84,.58),(1,1)): v+=[A*(1-s)+B*s,E*(1-t)+D*t]
+                for i in range(3): F.append([n+2*i,n+2*i+2,n+2*i+3,n+2*i+1]); C.append('roof:'+hx(np.minimum(1,h*(V(.94,.96,.99),V(1.03,1.03,1.03),V(.99,.995,.93))[(i+j)%3])))
+                continue
+        F.append(f); C.append(c)
+    o['v']=np.array(v); o['f']=F; o['c']=C
 def make(name,i):
     near,farm,o=sunday.BUILD[name]; big=name=='sunday_house'
     def f():
         t=Turned(near(),LOOK,False,40+i,cut=not big); t.everything(); t.quoins(2.75 if big else None,back=big); t.everything(); print(name,'near stones',t.rubble(40 if big else 20),sorted(t.count.items(),key=lambda q:-q[1])[:9])
-        r=Turned(farm(),FAR,True,40+i,marks=False); return t.h,r.h,o
+        q=farm(); [patches(s,i) for s in q.solids]; r=Turned(q,FAR,True,40+i,marks=False); return t.h,r.h,o
     return f
 export(HERE,{n:make(n,i) for i,n in enumerate(sunday.BUILD)},sys.argv[1:])
