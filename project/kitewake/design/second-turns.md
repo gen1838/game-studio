@@ -2,7 +2,7 @@
 
 By `designer`, 2026-12-25. The lead decided to build both. Details are **proposed**; minutes are guesses for an average player.
 
-## 1. Second turns: 13 flights left of 15
+## 1. Second turns: 11 flights left of 15
 
 **Test for each:** a scripted pilot who repeats his first answer must fail or need 20 s longer. Otherwise leave the turn out.
 
@@ -15,16 +15,16 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **11** | Refuse his bell | He falls silent. Ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
 | **12, not counted** | Heavy: turn wide | Failed its test: simulated beginners land as quickly without the echo. It stays as story and help. No lamp, no bell. Sunday's cliff echoes your ring | Brake now, or trust one more echo? | Ring, land | School in sight | 2 |
 | **13** | Hide in cloud | The cloud ends. Lamps shine forward | Leave cover and follow 60 m behind the last lamp? | Follow | Last cloud | 3 |
-| **14** | Climb while two take turns | They stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
+| **14, left out** | Climb while two take turns | Failed its test: climbing on took 8 s, ringing 31. Was: they stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
 | **15** | Cross sinking air | The wind turns, and the sheltered side with it. The scarf shows it | From which side do you come in? | Carry | First band passed | 3 |
 | **16** | Keep raiders in Vesna's sights | They attack her. A busy raider is open | Fly on, or turn a kite that cannot slip? | Carry, fight | Second raider down | 3 |
 | **17, left out** | Stay out of her mirror | Failed its test: waiting in the open beat both answers. Was: she circles a rock to see who follows | Turn with her behind it, or drop into cloud and lose sight of her? | Follow | Before the rock | 3 |
-| **19** | Ride a steady beat | Every load quickens it | Two sacks in one heavy trip, or two trips? | Carry | First load down | 3 |
+| **19, choice left out** | Ride a steady beat | Every load quickens it; this stays. The choice failed its test: one trip took 16 s, two 70 | Two sacks in one heavy trip, or two trips? | Carry | First load down | 3 |
 | **20** | Drive raiders off Ilka | Waves 3 and 4 wait at the top of her column | Stay, or climb ahead and clear it? | Fight | Second wave over | 2 |
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
 | **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
 
-**37 minutes at most, without 12 and 17:** 20 in flights 2 to 14, 17 after. **Timed so far, flight 2** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. Flight 6 also took about half (26 to 49 s, single runs). If the others shrink like that, the sum is about 21, of which 19 lie in flights 8 to 25. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
+**31 minutes at most, without 12, 14, 17 and 19:** 17 in flights 2 to 13, 14 after. **Timed so far, flight 2** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. Flight 6 also took about half (26 to 49 s, single runs). If the others shrink like that, the sum is about 21, of which 19 lie in flights 8 to 25. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 
