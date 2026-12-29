@@ -27,18 +27,18 @@ Found by levels B: in 28 Sunday looked dead even when Fergus calls "The kettle's
 
 | Idea | From the guide | What it becomes here | Where | Who | Hours |
 |---|---|---|---|---|---|
-| **1. The island answers in cloth** | An answer readable from the sky | A household that says "go" hangs its quilts over the wall, each a different faded colour. Flying on, you see the whole island answer, and which doors you have asked. Ada's wall stays bare | 24 | props, levels B | 1*, if cloth can appear after a door |
+| **1. The island answers in cloth** | An answer readable from the sky | A household that says "go" hangs its quilts over the wall, each a different faded colour. Flying on, you see the whole island answer, and which doors you have asked. Ada's wall stays bare | 24 | props (one quilt), environment A (wall spots), levels B | levels B under 1; others not asked |
 | **2. Packed since May** | A thing seen before it is understood | A few boxes under a cloth by the doors of Gran, Nell and Sten; half as many at Bea and Ulf's; none at Hob's and Ada's. They stand there from flight 1. In 24 you see that everybody had been ready, and only Tam had not been told | 1 to 24 | environment A, in the bake Doorstep's decks need anyway | 0.5* |
-| **3. Too many quilts** | A guest expected all over the island | From the air Long Breath looks like washing day: far more bedding on the balconies than its people need. Then Wynn says that the beds have been made up since May. The same cloth that said "we're coming" here says "come" | 25, on the way in | environment B | 0.5*, if it needs no extra bake |
+| **3. Too many quilts** | A guest expected all over the island | From the air Long Breath looks like washing day: far more bedding on the balconies than its people need. Then Wynn says that the beds have been made up since May. The same cloth that said "we're coming" here says "come" | 25, on the way in | environment B | 0.5*; loose props, no extra bake |
 | **4. The clock, seen, then heard** | Quiet after open air | The first thing out of the white is Sunday's clock. At touchdown wind and music stop; three seconds of slow ticking; then "Nobody, this is Tam." You hear that the island is empty, and that somebody winds a clock there | 12 only | levels B, audio | 1* |
-| **5. The same way twice** | The dot you know on the way back | From Sunday on, 28 follows the way of flight 1, through the arch, slowly, with time to look. The dark island nobody would name is now one you know | 28 | levels B | 0.5* |
+| **5. The same way twice** | The dot you know on the way back | 28 passes Sunday as flight 1 did: the dark island nobody would name is now one you know. At the arch Jory goes round, not through. He has had one gap in a rock | 28 | levels B | under 1 |
 
 **Conditions**
 - **Nobody mentions any of it.**
-- **1:** no red (danger) and no gold (seeds). If cloth cannot appear after a door without a new rule, all of it hangs at the start of 25. Hob's comes out too: he is willing, only late.
+- **1:** no red (danger), no gold (seeds). A quilt hangs only where Tam has asked. Hob's too: he is willing, only late.
 - **2:** the meeting was on 2 May, before flight 1, so it is true from the start. The boxes must look dull.
 - **4:** if the wider gap makes the landing too easy, the cloud stays as it is and the sound alone does it.
-- **5:** no detour, and no "Mind your scarf!" again: 28 has enough echoes.
+- **5:** no detour. A dive through the arch would also spend "Big dive! Brake at the end!" too early.
 
 If only one: **2.** It changes how the first half of the game looks when you think back.
 
@@ -67,7 +67,7 @@ All wait for the owner's decision on the chapters.
 
 **In reserve,** only if a planned bake leaves the hour: a lime scrapers' walk under Doorstep's rim; a slag tongue under Ladle's furnace.
 
-**A question for the owner,** on Maud's sheet: may her writing cuff be worn shiny?
+**For the owner, later,** with Maud's sheet: may her writing cuff be shiny?
 
 ## 3. What we leave out, and why
 
