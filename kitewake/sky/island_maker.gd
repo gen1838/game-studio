@@ -31,6 +31,8 @@ var _layer := ""
 var _turns: Dictionary[String, int] = {}
 ## Makes the things of the new look, see make_soft().
 var soft := false
+## Where a street lies high over its ground.
+var ramps: Array[Vector3] = []
 ## Tilled earth, where no grass grows: [from the island to its own space, half its size, middle]; none longer than 24 m.
 var tilled: Array[Array] = []
 var _walks: PackedVector3Array = []
@@ -873,7 +875,12 @@ func _small_deck(deck: Dictionary, kind: String) -> void:
 		_kit.box(x * _kit.at(Vector3(side * size.x * 0.33, -2.05, 0.0)), Vector3(0.95, 0.9, size.z * 0.985), DECK_BEAM)
 	for share: float in [-0.38, 0.0, 0.38]:
 		var sides := [-1.0, 1.0]
-		sides.sort_custom(func(a: float, b: float) -> bool: return ground.call(a * size.x * 0.33, share * size.z) < ground.call(b * size.x * 0.33, share * size.z))
+		sides.sort_custom(func(a: float, b: float) -> bool:
+			var one: float = ground.call(a * size.x * 0.33, share * size.z)
+			var other: float = ground.call(b * size.x * 0.33, share * size.z)
+			if absf(one - other) > 0.01:
+				return one < other
+			return rock.sdf(x * Vector3(a * size.x * 0.33, -8.0, share * size.z)) < rock.sdf(x * Vector3(b * size.x * 0.33, -8.0, share * size.z))) # no rock right below either: the side of the cliff
 		var feet: Array[Vector3] = [] # of the pair nearer to the rock; the outer pair stands on them too if it finds no rock
 		for side: float in sides:
 			var down: float = ground.call(side * size.x * 0.33, share * size.z)

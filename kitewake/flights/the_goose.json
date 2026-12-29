@@ -3,26 +3,9 @@
   "title": "The Goose",
   "about": "Bring back {vesna}'s crates.",
   "story": "a2_f8",
-  "next": "stop_thief",
   "sea_level": 40,
   "time_of_day": 10,
   "islands": ["halfloaf", "sun_rock_halfloaf"],
-  "new_islands": {
-    "halfloaf": {
-      "centre": [1000, 150, 2600], "radius": 200, "depth": 140,
-      "hills": [
-        {"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45},
-        {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}
-      ],
-      "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."},
-      "decks": {
-        "harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30},
-        "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}
-      },
-      "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."
-    },
-    "sun_rock_halfloaf": {"centre": [1480, 100, 2600], "radius": 40, "depth": 80, "gone_at": 120, "note": "Low, bare and sunlit, in front of the bite. Under crate_air in flight 8."}
-  },
   "start": {"position": [1235, 205, 2500], "yaw": 330, "pitch": 0, "speed": 32},
 
   "air": [
@@ -36,15 +19,15 @@
       "stays_up": {"say": "a2_f8_hint_down", "after": 15, "again": 30, "above": 25},
       "crates": [
         {"id": "crate_left", "at": [1330, 190, 2420], "drift": [1.0, 0, 0.3]},
-        {"id": "crate_right", "at": [1430, 190, 2790], "drift": [1.2, -0.6, 0], "lost_below": 48}
+        {"id": "crate_right", "at": [1430, 190, 2700], "drift": [1.2, -0.6, 0], "lost_below": 48}
       ],
       "checkpoint": {"position": [1130, 205, 2360], "yaw": 100, "speed": 32}},
     {"id": "goose", "piece": "hook", "goal": "a2_f8_goal", "hint": "a2_f8_hint_2", "hint_when": {"flinched": 3},
       "stays_up": {"say": "a2_f8_hint_down", "after": 15, "again": 30, "above": 25},
-      "crates": [{"id": "crate_goose", "at": [1700, 175, 2600], "drift": [0.8, 0, 0], "shy": 24}],
-      "checkpoint": {"position": [1440, 195, 2700], "yaw": 100, "speed": 32}},
+      "crates": [{"id": "crate_goose", "at": [1560, 175, 2480], "drift": [0.8, 0, 0], "shy": 24}],
+      "checkpoint": {"position": [1330, 195, 2640], "yaw": 55, "speed": 32}},
     {"id": "home", "piece": "land", "on": "halfloaf.harbour", "leads": 250,
-      "checkpoint": {"position": [1560, 200, 2450], "yaw": 270, "speed": 30}}
+      "checkpoint": {"position": [1440, 195, 2420], "yaw": 290, "speed": 30}}
   ],
   "linger": 2,
 
@@ -61,7 +44,8 @@
     {"say": "a2_f8_160", "when": {"step": "goose", "crate_near": 160}},
     {"say": "a2_f8_170", "when": {"after": "a2_f8_160"}},
     {"say": "a2_f8_210", "when": {"flinched": 2}},
-    {"say": "a2_f8_180", "when": [{"hooked": "crate_goose", "since": 0.5}, {"hooked": "crate_goose", "faster": 32}], "repeat": 9, "most": 3},
-    {"say": "a2_f8_190", "when": {"after": "a2_f8_180", "hooked": "crate_goose", "slower": 26}}
+    {"say": "a2_f8_220", "when": {"after": "a2_f8_210"}},
+    {"say": "a2_f8_180", "when": [{"hooked": "crate_goose", "since": 0.5, "unsaid": "a2_f8_180"}, {"hooked": "crate_goose", "faster": 32}], "repeat": 5, "most": 3},
+    {"say": "a2_f8_190", "when": {"after": "a2_f8_180", "said_twice": "a2_f8_180", "slower": 26}}
   ]
 }

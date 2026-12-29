@@ -6,7 +6,7 @@
   "sea_level": 80,
   "time_of_day": 15,
   "load": {"id": "bell", "weight": "heavy", "scale": 0.5, "hang": [2.3, 0.2, -0.8]},
-  "islands": ["goat_island", "halfloaf"],
+  "islands": ["goat_island", "halfloaf", "halfloaf_tower"],
   "new_islands": {
     "goat_island": {
       "centre": [-590, 165, 2900], "radius": 100, "depth": 150,
@@ -16,19 +16,6 @@
       ],
       "decks": {"harbour": {"at": [-480, 167, 2900], "yaw": 0, "length": 60, "width": 30}},
       "note": "Mind the Goat: two horns and a saddle, place from the map of the environment role. The deck hangs on the side that looks towards Halfloaf. A first shape, not baked."
-    },
-    "halfloaf": {
-      "centre": [1000, 150, 2600], "radius": 200, "depth": 140,
-      "hills": [
-        {"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45},
-        {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}
-      ],
-      "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."},
-      "decks": {
-        "harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30},
-        "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}
-      },
-      "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."
     }
   },
   "race_to": "halfloaf.harbour",

@@ -19,6 +19,8 @@ var facts: FlightFacts = null
 const ANGRY := 160.0
 const WINGS := 1.0
 const CALM_SPEED := 26.0
+## Worn out: how high its cloth still stands, 1 is full.
+const SLACK := 0.62
 
 var _shown: Dictionary[String, Node3D] = {}
 ## Metres from the kite, for those on the line.
@@ -59,6 +61,12 @@ func _physics_process(delta: float) -> void:
 			_fold(_shown[id], false)
 			_shown[id].position = load["at"]
 		if load.get("shy", false):
+			# Tired, it cannot hold the crate level any more.
+			_shown[id].rotation.x = lerp_angle(_shown[id].rotation.x, 0.0 if load["hooked"] else deg_to_rad(22.0) * float(load.get("tired", 0.0)), 1.0 - exp(-delta))
+			var cloth := _shown[id].find_child("cloth", true, false) as Node3D
+			if cloth != null:
+				# The slack cloth sinks down over it: that is seen from far, as the tilt is not.
+				cloth.scale.y = lerpf(cloth.scale.y, lerpf(1.0, SLACK, float(load.get("tired", 0.0))), 1.0 - exp(-delta))
 			_feel(_shown[id], load)
 
 
@@ -72,7 +80,7 @@ func _ready() -> void:
 func _feel(goose: Node3D, load: Dictionary) -> void:
 	var to: Vector3 = facts.player.position - goose.position
 	var pose := &"calm"
-	if facts.seconds - maxf(facts.flinched_at, _honked_at) < WINGS:
+	if facts.seconds - maxf(facts.flinched_at, _honked_at) < WINGS or not load["hooked"] and load.get("upset", false):
 		pose = &"wings"
 	elif load["hooked"] and float(facts.player.get(&"speed")) > CALM_SPEED or not load["hooked"] and to.length() < ANGRY:
 		pose = &"angry"
@@ -100,7 +108,6 @@ static func _model(id: String) -> Node3D:
 			for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 				part.mesh = AnimeLook.painted(part.mesh, {})
 				part.layers = SkyLight.LAND_LAYER
-				AnimeLook.dress(part)
 			return model
 	var box := MeshInstance3D.new()
 	var shape := BoxMesh.new()

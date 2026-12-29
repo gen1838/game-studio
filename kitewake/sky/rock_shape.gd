@@ -159,7 +159,11 @@ func tint(p: Vector3, n: Vector3) -> Vector3:
 		if q.cliffs and p.y > q.at.y + 1.0:
 			var from := Vector2(p.x, p.z) - q.axis(p.y - q.at.y)
 			if (q.cliffs.windy(from.angle()) > 0.5 and n.y < 0.95) or q.cliffs.bare(from.angle()) > 0.3: grass = 0.12
+	var mossy := 0.0 # moss and damp with no edge, where the recipe says "fades"
 	for one: Dictionary in painted:
+		if one.has("fades"):
+			mossy = maxf(mossy, _moss(p, n, one))
+			continue
 		var off := Vector2(p.x, p.z) - v2(one["at"])
 		var ends := 0.03 * n1.get_noise_1d(p.y * 9.0)
 		var y := p.y
@@ -174,12 +178,35 @@ func tint(p: Vector3, n: Vector3) -> Vector3:
 				"bare": grass = 0.12
 				"lime": l = 1.0; grass = 0.12
 				"wet": l = DAMP; light = 0.45; grass = 0.12
-	if damp > 0.0 and absf(n.y) < 0.8 and n.z < 0.25 and _shaded(p) and l <= PLAIN:
+	if mossy > 0.0 or painted.any(func(one: Dictionary) -> bool: return one.has("fades")):
+		if damp > 0.0:
+			mossy = maxf(mossy, _shade(p) * smoothstep(0.95, 0.7, absf(n.y)) * smoothstep(0.55, 0.0, n.z))
+		if l <= PLAIN:
+			l = lerpf(l, DAMP, mossy)
+	elif damp > 0.0 and absf(n.y) < 0.8 and n.z < 0.25 and _shaded(p) and l <= PLAIN:
 		l = DAMP
 	return Vector3(l, grass, light)
+## How much moss a painted wall has at a point, 0 to 1: it thins out over some metres at each of its ends.
+func _moss(p: Vector3, n: Vector3, one: Dictionary) -> float:
+	var off := Vector2(p.x, p.z) - v2(one["at"])
+	var far := off.length()
+	var turn := fposmod(off.angle(), TAU)
+	var wander := 9.0 * n1.get_noise_3dv(p * 2.0)
+	var fade := 7.0
+	return float(one.get("share", 1.0)) * smoothstep(0.75, 0.4, n.y) \
+			* smoothstep(-fade, fade, (turn - one["angles"][0]) * far + wander) * smoothstep(-fade, fade, (one["angles"][1] - turn) * far + wander) \
+			* smoothstep(-fade, fade, far - one["r"][0] + wander) * smoothstep(-fade, fade, one["r"][1] - far + wander) \
+			* smoothstep(one["y"][0] - 1.0, one["y"][0] + 1.0, p.y) * smoothstep(one["y"][1] + 3.0, one["y"][1] - 3.0, p.y)
+
+
 ## The side of a hill, or of the whole island below its rim, that no sun ever dries. The damp climbs as high as `damp`
 ## in the middle of that side and sinks towards its ends, with an uneven edge.
 func _shaded(p: Vector3) -> bool:
+	return _in_shade(p, 0.0) > 0.5
+func _shade(p: Vector3) -> float:
+	return _in_shade(p, 5.0)
+## 0 to 1. `fade`: metres over which it begins and ends, 0 for a sharp edge.
+func _in_shade(p: Vector3, fade: float) -> float:
 	var on := Vector2(p.x, p.z)
 	var way := on
 	if p.y > 0.5:
@@ -191,10 +218,14 @@ func _shaded(p: Vector3) -> bool:
 					least = from.length() - q.smooth_r(p.y - q.at.y)
 					way = from if least < 25.0 else on
 	var north := -way.normalized().y
-	if north < 0.15:
-		return false
+	if north < (0.15 if fade == 0.0 else 0.05):
+		return 0.0
 	var uneven := n1.get_noise_2d(p.x * 2.5, p.z * 2.5) * 16.0
-	return p.y < damp * smoothstep(0.1, 0.75, north) + uneven and p.y > -34.0 * smoothstep(0.1, 0.75, north) + uneven
+	var top := damp * smoothstep(0.1, 0.75, north) + uneven
+	var foot := -34.0 * smoothstep(0.1, 0.75, north) + uneven
+	if fade == 0.0:
+		return 1.0 if p.y < top and p.y > foot else 0.0
+	return smoothstep(-fade, fade, top - p.y) * smoothstep(-fade, fade, p.y - foot) * smoothstep(0.05, 0.3, north)
 func ground(x: float, z: float, y: float) -> float:
 	for i in 500:
 		if sdf(Vector3(x, y, z)) < 0.05: return y
