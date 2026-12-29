@@ -18,3 +18,5 @@ extends Resource
 @export var plants: Dictionary = {}
 ## And how high the ground lies in the middle of the field.
 @export var grass_high: Dictionary[Vector2i, float] = {}
+## What only one state of the island has, as in BakedIsland: state -> {"things", "cloth"}.
+@export var loose: Dictionary = {}

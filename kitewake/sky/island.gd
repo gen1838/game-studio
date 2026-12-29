@@ -29,12 +29,17 @@ static func make(id: String, place: Dictionary, visible_too: bool, steam := 1.0,
 	var island := SkyIsland.new()
 	island.name = id
 	island.position = IslandMaker.middle(place)
-	island.baked = finished(id, place)
+	island.baked = finished(id, place).in_state(state_of(id, place))
 	island._land()
 	if visible_too:
 		island._show(id, place, steam)
 		island._steam(steam, warm)
 	return island
+
+
+## "alive" or "closed": as the flight says, else as the island's own file says.
+static func state_of(id: String, place: Dictionary) -> String:
+	return place.get("state", IslandMaker.style_of(id).get("state", "alive"))
 
 
 ## From sky/baked/, or shaped now, roughly and slowly, when the map or the style has changed since.
@@ -90,6 +95,12 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		paint.set_shader_parameter(called, Color.html(colours[called]))
 	paint.set_shader_parameter("band", style.get("band", 0.05))
 	paint.set_shader_parameter("columns", style.get("columns", 0.0))
+	paint.set_shader_parameter("snow", style.get("snow", 0.0))
+	if style.has("moss"): # [colour, how much of it on damp rock]
+		paint.set_shader_parameter("moss", Color(Color.html(style["moss"][0]), style["moss"][1]))
+	if style.has("snow_wind"): # [x, z, radius, how much it has blown off]
+		var wind: Array = style["snow_wind"]
+		paint.set_shader_parameter("snow_wind", Vector4(wind[0], wind[1], wind[2], wind[3]))
 	var soft := _soft(id, place)
 	_add(soft.near_rock if soft != null else baked.near_rock, paint, 0.0, FAR)
 	var far := _add(soft.far_rock if soft != null and soft.far_rock != null else baked.far_rock, paint, FAR, 0.0)
@@ -102,6 +113,12 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		brow.add(plants, SkyBrow.corners_of(baked.plants))
 	if baked.cloth != null:
 		_add_soft(baked.cloth, soft.cloth if soft != null else null, "cloth")
+	var state := state_of(id, place)
+	var more: Dictionary = baked.loose.get(state, {}) # washing, a bell's rope, people: only in this state
+	var rounder: Dictionary = soft.loose.get(state, {}) if soft != null else {}
+	for one: String in ["things", "cloth"]:
+		if more.get(one) != null:
+			_add_soft(more[one], rounder.get(one), "paint" if one == "things" else "cloth")
 	if soft != null:
 		var grass := SkyGrass.new()
 		grass.name = "Grass"
@@ -113,7 +130,7 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 	if colours.has("rim"): # old lime, which nobody has burnt afresh
 		skin["rim"] = Color.html(colours["rim"])
 		paint.set_shader_parameter("lime", skin["rim"])
-	var alive: bool = place.get("state", style.get("state", "alive")) != "closed"
+	var alive := state != "closed"
 	var pieces := baked.pieces.duplicate()
 	for gone: String in place.get("without", []): # a flight's "changes" may take something away
 		pieces.erase(gone)
@@ -161,7 +178,7 @@ func _show_pieces(pieces: Dictionary, skin: Dictionary, alive: bool, steam: floa
 ## The rounder shapes of this island, or null while it still has the old ones.
 func _soft(id: String, place: Dictionary) -> SoftIsland:
 	var path := "res://sky/baked/soft_%s.res" % id
-	if place.has("state") or not ResourceLoader.exists(path):
+	if not ResourceLoader.exists(path):
 		return null
 	var found := load(path) as SoftIsland
 	return found if found != null and found.key == IslandMaker.soft_key(baked) else null

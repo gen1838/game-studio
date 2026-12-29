@@ -24,10 +24,15 @@ var _style: Dictionary
 var _place: Dictionary
 var _kit: SkyKit = SkyKit.new()
 var _alive := true
+## In an island with "two_states": what only one of them has, by state, while things are placed. See _only().
+var _layers: Dictionary[String, Dictionary] = {}
+var _layer := ""
 ## How many of each kind stand already.
 var _turns: Dictionary[String, int] = {}
 ## Makes the things of the new look, see make_soft().
 var soft := false
+## Tilled earth, where no grass grows: [from the island to its own space, half its size, middle]; none longer than 24 m.
+var tilled: Array[Array] = []
 var _walks: PackedVector3Array = []
 var _floor: Dictionary[Vector2i, PackedVector3Array] = {} # the rock's faces that look up, by squares of FLOOR metres
 const FLOOR := 6.0
@@ -74,18 +79,19 @@ static func local(place: Dictionary) -> Dictionary:
 
 
 static func key(id: String, place: Dictionary) -> String:
-	return JSON.stringify([VERSION, local(place), style_of(id), place.get("state", "")], "", true).md5_text()
+	return JSON.stringify([VERSION, local(place), style_of(id), "" if style_of(id).get("two_states", false) else place.get("state", "")], "", true).md5_text()
 
 
 ## True when the finished island still fits the map, its style and the measures of the things that stand on it.
 static func is_fresh(made: BakedIsland, id: String, place: Dictionary) -> bool:
 	return made != null and made.key == key(id, place) \
-			and made.pieces.keys().all(func(called: String) -> bool: return made.measures.get(called, "") == SkyPieces.measure(called))
+			and made.measures.has_all(made.pieces.keys()) and made.measures.keys().all(func(called: String) -> bool: return made.measures[called] == SkyPieces.measure(called))
 
 
-## File name of the finished island. A flight may show an island in another state than its usual one.
+## File name of the finished island. A flight may show an island in another state than its usual one: with "two_states" in
+## its style both are in one file, otherwise the other state is baked as an island of its own.
 static func file(id: String, place: Dictionary) -> String:
-	return BAKED % (id + ("-" + str(place["state"]) if place.has("state") else ""))
+	return BAKED % (id + ("-" + str(place["state"]) if place.has("state") and not style_of(id).get("two_states", false) else ""))
 
 
 static func _list(at: Vector3) -> Array:
@@ -97,9 +103,9 @@ static func _list(at: Vector3) -> Array:
 func make(id: String, place: Dictionary, quick := false, before: BakedIsland = null) -> BakedIsland:
 	_style = style_of(id)
 	_place = local(place)
-	_alive = place.get("state", _style.get("state", "alive")) != "closed"
+	_alive = (_style.get("state", "alive") if _style.get("two_states", false) else place.get("state", _style.get("state", "alive"))) != "closed"
 	out.key = key(id, place)
-	var plan := {"shape": _shape(), "limewash": _style.get("limewash", []), "grass_above": _style.get("grass_above", -4.0), "spots": _style.get("spots", []), "damp": _style.get("damp", 0.0)}
+	var plan := {"shape": _shape(), "limewash": _style.get("limewash", []), "grass_above": _style.get("grass_above", -4.0), "spots": _style.get("spots", []), "painted": _style.get("painted", []), "damp": _style.get("damp", 0.0)}
 	if _style.has("bare_walls"):
 		plan["bare_walls"] = _style["bare_walls"]
 	if _style.has("turf"):
@@ -177,8 +183,9 @@ func _shape_rock(quick: bool) -> void:
 
 func _place_things() -> void:
 	_props(int(_style.get("seed", 1)))
-	for streak: Array in [] if soft else _style.get("streaks", []): # drawn water marks; the new look paints damp in its shader
-		_streak(RockShape.v3(streak), streak[3], streak[4])
+	for streak: Array in _style.get("streaks", []): # drawn water marks: [x, y, z, m long, half its width, colour]
+		if not soft or streak.size() > 5: # the new look paints damp in its shader, but knows no dye
+			_streak(RockShape.v3(streak), streak[3], streak[4], Color.html(streak[5] if streak.size() > 5 else _style["colours"]["rock_b"]).darkened(0.0 if streak.size() > 5 else 0.24))
 	if _style.has("turf"):
 		_turf_edge()
 	if _style.has("masonry"):
@@ -190,10 +197,10 @@ func _place_things() -> void:
 		_prop(last)
 	var plants := SkyKit.Bag.new()
 	for called: String in out.pieces:
-		if soft and called in ["heather", "bush"]: # they are models there
+		if soft and called in SOFT_PLANTS: # they are models there
 			continue
 		if SkyPieces.grown(called):
-			_grow(called, out.pieces[called], plants if called in ["heather", "bush", "tree"] else _kit.s) # a deck and the pale rim are seen from as far as the island
+			_grow(called, out.pieces[called], plants if called in SOFT_PLANTS else _kit.s) # a deck and the pale rim are seen from as far as the island
 		out.measures[called] = SkyPieces.measure(called)
 	out.plants = null
 	if plants.v.size() / 3 > HEAVY:
@@ -204,6 +211,46 @@ func _place_things() -> void:
 		_kit.s.c.append_array(plants.c)
 	out.things = _kit.s.mesh() if _kit.s.v.size() > 0 else null
 	out.cloth = _kit.c.mesh() if _kit.c.v.size() > 0 else null
+	for state in _layers:
+		var layer := _layers[state]
+		for called: String in layer["pieces"]:
+			if SkyPieces.grown(called) and not (soft and called in SOFT_PLANTS):
+				_grow(called, layer["pieces"][called], layer["s"])
+			out.measures[called] = SkyPieces.measure(called)
+		out.loose[state] = {"things": layer["s"].mesh() if layer["s"].v.size() > 0 else null, "cloth": layer["c"].mesh() if layer["c"].v.size() > 0 else null}
+		if not soft:
+			out.loose[state].merge({"pieces": layer["pieces"], "solids": layer["solids"], "vents": layer["vents"]})
+
+
+## Places what only one state of the island has, "alive" or "closed". With "two_states" both are placed, each in its own
+## layer, so that a flight can choose without another bake; otherwise only that of the state that is made.
+func _only(state: String, place: Callable) -> void:
+	if not _style.get("two_states", false):
+		if _alive == (state == "alive"):
+			place.call()
+		return
+	if _layer != "":
+		if _layer == state:
+			place.call()
+		return
+	if not _layers.has(state):
+		var empty: SkyKit = SkySoftKit.new() if soft else SkyKit.new()
+		_layers[state] = {"s": empty.s, "c": empty.c, "pieces": {}, "solids": [], "vents": []}
+	var layer := _layers[state]
+	var both := [_kit.s, _kit.c, out.pieces, out.solids, out.vents]
+	_layer = state
+	_kit.s = layer["s"]
+	_kit.c = layer["c"]
+	out.pieces = layer["pieces"]
+	out.solids = layer["solids"]
+	out.vents = layer["vents"]
+	place.call()
+	_layer = ""
+	_kit.s = both[0]
+	_kit.c = both[1]
+	out.pieces = both[2]
+	out.solids = both[3]
+	out.vents = both[4]
 
 
 ## See SkyPieces.grown().
@@ -295,14 +342,18 @@ func piece(called: String, at: Transform3D, steam := true) -> void:
 	var boxes: Array = about.get("boxes", [[[0, about["size"][1] * 0.5, 0], about["size"]]] if about["solid"] else [])
 	for box: Array in boxes:
 		out.solids.append([(at * Transform3D(Basis.IDENTITY, RockShape.v3(box[0]))).orthonormalized(), RockShape.v3(box[1]) * size])
-	if steam and _alive:
-		for vent: Array in about.get("vents", []):
-			out.vents.append([at * RockShape.v3(vent), float(vent[3]) * size.x, vent[4] if vent.size() > 4 else "chimney"])
+	if steam and about.has("vents"):
+		_only("alive", func() -> void:
+			for vent: Array in about["vents"]:
+				out.vents.append([at * RockShape.v3(vent), float(vent[3]) * size.x, vent[4] if vent.size() > 4 else "chimney"]))
 	for part: Dictionary in about.get("parts", []):
-		if part.get("alive_only", false) and not _alive:
-			continue
 		var on := _kit.at(RockShape.v3(part["at"]), part.get("yaw", 0.0), part.get("size", 1.0))
-		piece(part["what"], at * (on * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO) if part.get("lay", false) else on), steam)
+		var put := func() -> void:
+			piece(part["what"], at * (on * Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO) if part.get("lay", false) else on), steam)
+		if part.get("alive_only", false):
+			_only("alive", put)
+		else:
+			put.call()
 
 
 ## Doorstep's honey hoist: a cable with a box car from the foot of the first hill to its hives. Rows of houses
@@ -384,19 +435,25 @@ func _props(seed_number: int) -> void:
 				_prop(machine)
 	for called: String in _place["decks"]:
 		_kit.r.seed = seed_number * 1000 + called.hash() % 997
+		if not _place["decks"][called].get("harbour", _place["decks"][called]["length"] >= 50.0): # a household's own, with no harbour behind it
+			_small_deck(_place["decks"][called], _style.get("decks", {}).get(called, "planks"))
+			continue
 		_deck(_place["decks"][called], _style.get("bells", {}).get(called, {}))
 	var index := 0
 	for prop: Dictionary in _style.get("props", []):
 		index += 1
 		_kit.r.seed = seed_number * 1000 + index # one prop never disturbs another
-		if (prop["type"] in LIFE or prop.get("alive_only", false)) and not _alive:
-			continue
-		if prop.get("closed_only", false) and _alive:
-			continue
-		_prop(prop)
+		if prop["type"] in LIFE or prop.get("what", "") in LIFE or prop.get("alive_only", false):
+			_only("alive", _prop.bind(prop))
+		elif prop.get("closed_only", false):
+			_only("closed", _prop.bind(prop))
+		else:
+			_prop(prop)
 
 
 func _prop(p: Dictionary) -> void:
+	if SkyPlaceThings.make(self, p): # what only one island has
+		return
 	match p["type"]:
 		"steps":
 			_steps(p)
@@ -415,7 +472,7 @@ func _prop(p: Dictionary) -> void:
 				var angle := _kit.r.randf() * TAU
 				var edge := rock.edge(angle, _kit.r.randf_range(p["y"][0], p["y"][1]), _reach())
 				var away := Vector3(cos(angle), 0.0, sin(angle))
-				if Vector2(edge.x, edge.z).length() > 5.0:
+				if Vector2(edge.x, edge.z).length() > 5.0 and not _in_passage(edge, 7.0):
 					_kit.creeper(edge + away * 0.5, away, _span(p["size"], 8.0), _colour(p.get("colour"), Color(0.3, 0.42, 0.22)))
 		"rim":
 			_rim(p)
@@ -425,6 +482,10 @@ func _prop(p: Dictionary) -> void:
 			for i in 6:
 				_kit.houses.append(at + Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 6.0) * 6.0)
 			_thing(p["what"], at, p.get("yaw", 0.0), p)
+			if p.get("lit_when_closed", false): # somebody stayed
+				_only("closed", func() -> void:
+					for vent: Array in SkyPieces.about(p["what"]).get("vents", []):
+						out.vents.append([_kit.at(at, p.get("yaw", 0.0), p.get("size", 1.0)) * RockShape.v3(vent), float(vent[3]) * float(p.get("size", 1.0)), vent[4] if vent.size() > 4 else "chimney"]))
 			if p.has("earth"):
 				_trodden(_kit.at(at, p.get("yaw", 0.0)), p["earth"])
 		"street":
@@ -458,13 +519,18 @@ func _prop(p: Dictionary) -> void:
 			_patch(_kit.at(_spot(p), p.get("yaw", 0.0)), p["size"][0], p["size"][1], Color.html(p["colour"]), p.get("lift", 0.12), int(p.get("rays", 48)))
 		"path":
 			_path(p["through"].map(func(on: Array) -> Vector2: return RockShape.v2(on)), p.get("wide", 2.2), 6.0)
+		"cellars":
+			_cellars(p)
+		"tiles_drying":
+			_tiles_drying(p)
+		"gutter":
+			_gutter(p)
 		"cistern":
 			_cistern(_spot(p), p["size"])
 		"spring": # the vent in its cleft
 			var at := _spot(p)
 			_kit.houses.append(at)
-			if _alive:
-				out.vents.append([at, float(p["size"]), "pipe"])
+			_only("alive", func() -> void: out.vents.append([at, float(p["size"]), "pipe"]))
 		"roots":
 			for i in int(p["count"]):
 				_root(_kit.r.randf() * TAU, _kit.r.randf_range(p["y"][0], p["y"][1]), _span(p["size"], 6.0))
@@ -476,13 +542,13 @@ func _prop(p: Dictionary) -> void:
 				var y := rock.ground(from.x, from.z, from.y + 1.5)
 				if absf(y - from.y) < 0.5:
 					_kit.tuft(Vector3(from.x, y - 0.05, from.z), _span(p["size"], 0.9), _colour(p.get("colour"), Color(0.5, 0.57, 0.31)))
-		"bell":
-			var at := _kit.at(_spot(p), p.get("yaw", 0.0))
-			_bell_frame(at, p["size"], true)
-		"frame":
-			_bell_frame(_kit.at(_spot(p), p.get("yaw", 0.0)), p["size"], false)
+		"bell", "frame": # a frame stands there also when its bell is gone
+			_bell_frame(_kit.at(_spot(p), p.get("yaw", 0.0)), p["size"])
 		"washing":
-			_kit.washing(RockShape.v3(p["a"]), RockShape.v3(p["b"]), p["colours"].map(func(c: String) -> Color: return Color.html(c)), p.get("size", 1.8))
+			var a := RockShape.v3(p["a"])
+			var b := RockShape.v3(p["b"])
+			var posts := Vector2(a.y - rock.ground(a.x, a.z, a.y), b.y - rock.ground(b.x, b.z, b.y)) + Vector2.ONE * 0.5
+			_kit.washing(a, b, p["colours"].map(func(c: String) -> Color: return Color.html(c)), p.get("size", 1.8), posts if maxf(posts.x, posts.y) < 14.0 else Vector2(5.0, 5.0))
 		"cargo":
 			_kit.cargo(_spot(p))
 		"racks":
@@ -496,6 +562,12 @@ func _prop(p: Dictionary) -> void:
 
 
 func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
+	for moved: Dictionary in _style.get("moved", []) if what == "house" else []: # out from under a deck, say; its row keeps its dice
+		if Vector2(at.x - moved["from"][0], at.z - moved["from"][1]).length() < 2.5:
+			at = Vector3(moved["to"][0], 0.0, moved["to"][1])
+			at.y = rock.ground(at.x, at.z, moved.get("below", 12.0))
+			yaw = moved.get("yaw", yaw)
+			break
 	var size := _span(p.get("size"), 1.0)
 	match what:
 		"house":
@@ -509,11 +581,14 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			if not own.is_empty(): # the island's own houses in turn, so that no two neighbours are alike
 				_turns[kind] = _turns.get(kind, -1) + 1
 				kind = own[_turns[kind] % own.size()]
-			piece(kind, _kit.at(at, turn, scale), fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
-			_beside(kind, _kit.at(at, turn, scale))
-		"tower", "hall":
+			var stands := _settled(kind, _kit.at(at, turn, scale))
+			piece(kind, stands, fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
+			_beside(kind, stands)
+		"tower", "hall", "shrug_kiln":
 			_kit.houses.append(at)
 			piece(what, _kit.at(at, yaw, size))
+			if p.get("fire", false):
+				piece(what + "_fire", _kit.at(at, yaw, size))
 		"hive", "crane":
 			built(what, _kit.at(at, yaw, size))
 		"tree":
@@ -546,7 +621,47 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			_kit.person(at, yaw, _colour(p.get("colour"), Color(0.3, 0.4, 0.5)), p.get("wave", false))
 		_:
 			_kit.houses.append(at)
-			piece(what, _kit.at(at, yaw, size))
+			piece(what, _settled(what, _kit.at(at, yaw, size)))
+
+
+## A house stands as high as the ground, as drawn, before its first door: "door" in pieces.json, a list of
+## [x, z of the sill's front, half its width, yaw]. Where the ground falls away from a door, stone steps lead down.
+const SILL := 0.05
+const TREAD := 0.34
+
+func _settled(house: String, at: Transform3D, most := 1.5) -> Transform3D: # `most`: metres it may go down
+	var doors: Array = SkyPieces.about(house).get("door", [])
+	if doors.is_empty():
+		return at
+	var high := -INF
+	for side: float in [-0.8, 0.0, 0.8]:
+		for ahead: float in [0.15, 0.6]:
+			high = maxf(high, _drawn_ground(at * _before(doors[0], side, ahead)))
+	at.origin.y = clampf(high, at.origin.y - most, at.origin.y + 0.8)
+	if soft:
+		var dice := _kit.r.state # the first look knows no steps and must go on with the same dice
+		for door: Array in doors:
+			_door_steps(at, door)
+		_kit.r.state = dice
+	return at
+
+
+static func _before(door: Array, side: float, ahead: float) -> Vector3:
+	return Vector3(door[0], 0.0, door[1]) + Vector3(side * door[2], 0.0, ahead).rotated(Vector3.UP, door[3])
+
+
+func _door_steps(at: Transform3D, door: Array) -> void:
+	var out_way := at * Transform3D(Basis(Vector3.UP, door[3]), Vector3.ZERO)
+	var sill := (at * Vector3(0.0, SILL, 0.0)).y
+	for i in 12:
+		var top := sill - 0.17 * (i + 1)
+		var middle := at * _before(door, 0.0, TREAD * (i + 0.5))
+		var low := INF
+		for side: float in [-1.0, 0.0, 1.0]:
+			low = minf(low, _drawn_ground(at * _before(door, side, TREAD * (i + 1.2))))
+		if low > top + 0.17 - 0.15: # from here one steps onto the ground
+			return
+		_kit.box(Transform3D(out_way.basis.orthonormalized(), Vector3(middle.x, minf(low, top) - 0.4, middle.z)), Vector3((float(door[2]) * 2.0 + 0.5) * at.basis.get_scale().x, top - minf(low, top) + 0.4, TREAD * 1.1), SkyKit.STONE)
 
 
 ## A goat on its ledge looks over the edge, one on level ground grazes, and any other stands with one foot raised.
@@ -713,49 +828,280 @@ func _deck(deck: Dictionary, bell: Dictionary) -> void:
 	var foot: Vector3 = ground.call(edge - 17.0 - (0.0 if land_on_left else 6.0), 25.0 * near)
 	piece(_style.get("winch", "harbour_winch"), _kit.at(Vector3(foot.x, minf(foot.y, at.y - 1.0), foot.z), yaw))
 	if bell.is_empty():
-		_bell_frame(_kit.at(ground.call(edge - 13.0, -15.0), side.basis.get_euler().y + 0.25), 11.0, _alive)
+		_bell_frame(_kit.at(ground.call(edge - 13.0, -15.0), side.basis.get_euler().y + 0.25), 11.0)
 	else:
 		var stand := Vector3(bell["at"][0], 0.0, bell["at"][1])
 		stand.y = rock.ground(stand.x, stand.z, at.y + 6.0)
 		_kit.houses.append(stand) # houses make room for it
-		_bell_frame(_kit.at(stand, bell.get("yaw", side.basis.get_euler().y)), bell.get("high", 11.0), _alive)
-	if _alive:
+		_bell_frame(_kit.at(stand, bell.get("yaw", side.basis.get_euler().y)), bell.get("high", 11.0))
+	_only("alive", func() -> void:
 		built("crane", _kit.at(ground.call(edge - 9.0, 17.0), side.basis.get_euler().y + 1.2, 1.1))
 		_kit.cargo(ground.call(edge - 13.0, 13.0))
 		_kit.person(ground.call(edge - 9.0, 4.0), side.basis.get_euler().y + PI / 2.0, Color(0.72, 0.28, 0.2), true)
-		_kit.person(ground.call(edge - 10.5, 1.0), side.basis.get_euler().y + PI / 2.0, Color(0.2, 0.35, 0.5))
+		_kit.person(ground.call(edge - 10.5, 1.0), side.basis.get_euler().y + PI / 2.0, Color(0.2, 0.35, 0.5)))
 
 
-## What carries a deck: beams laid on the rim, and two rows of struts whose feet are let into the cliff below it.
+## A household's landing place, made by its people from what they had: "stone", a paved terrace that ends in planks;
+## "planks", odd boards on beams; "balcony", short boards with a rail towards the hill; "roof", the flat top of a
+## shed with straw along its eaves. Where rock is near it stands on it, elsewhere braces reach back to the cliff.
+func _small_deck(deck: Dictionary, kind: String) -> void:
+	var at := RockShape.v3(deck["at"])
+	var x := _kit.at(at, -deg_to_rad(deck.get("yaw", 0.0)))
+	var size := Vector3(deck["width"], 2.0, deck["length"])
+	out.solids.append([x * _kit.at(Vector3.DOWN), size, "deck"])
+	var before := _kit.r.state # the rest of the island keeps its dice
+	var dice := RandomNumberGenerator.new()
+	dice.seed = hash([kind, at.round()])
+	var foot := {"stone": SkyKit.STONE.darkened(0.12), "roof": _kit.wall}.get(kind, SkyKit.STONE) as Color
+	var ground := func(px: float, pz: float) -> float: # the rock's height below the deck's top, there
+		var on := x * Vector3(px, 0.0, pz)
+		return at.y - rock.ground(on.x, on.z, at.y + 1.0)
+	var long := 7
+	for i in long:
+		for j in 3:
+			var px := size.x * (j - 1) / 3.0
+			var pz := size.z * ((i + 0.5) / long - 0.5)
+			var down: float = ground.call(px, pz)
+			for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+				down = maxf(down, ground.call(px + q.x * size.x * 0.15, pz + q.y * size.z * 0.45 / long))
+			if down < DECK_WALL: # a wall of stones or the shed itself, down to the rock
+				_kit.box(x * _kit.at(Vector3(px, -down - 1.0, pz)), Vector3(size.x / 3.0 - 0.02, down + 0.35, size.z / long - 0.02), foot)
+	_kit.wooden(true)
+	for i in 6: # joists under the boards, and two great beams that carry them
+		_kit.box(x * _kit.at(Vector3(0.0, -1.2, size.z * (i - 2.5) * 0.19)), Vector3(size.x * 0.97, 0.6, 0.6), DECK_BEAM.lightened(0.08))
+	for side: float in [-1.0, 1.0]:
+		_kit.box(x * _kit.at(Vector3(side * size.x * 0.33, -2.05, 0.0)), Vector3(0.95, 0.9, size.z * 0.985), DECK_BEAM)
+	for share: float in [-0.38, 0.0, 0.38]:
+		var sides := [-1.0, 1.0]
+		sides.sort_custom(func(a: float, b: float) -> bool: return ground.call(a * size.x * 0.33, share * size.z) < ground.call(b * size.x * 0.33, share * size.z))
+		var feet: Array[Vector3] = [] # of the pair nearer to the rock; the outer pair stands on them too if it finds no rock
+		for side: float in sides:
+			var down: float = ground.call(side * size.x * 0.33, share * size.z)
+			if down >= DECK_WALL:
+				feet = _brace(x, Vector3(side * size.x * 0.33, -1.8, share * size.z), feet)
+			else: # here the wall stands on rock, and so can the struts of the other side
+				for beside: float in [-1.15, 1.15]:
+					feet.append(Vector3(side * size.x * 0.2, -down - 0.6, share * size.z + beside))
+	_kit.wooden(false)
+	var whole := Rect2(-size.x * 0.5, -size.z * 0.5, size.x, size.z)
+	var landward := 1.0 if ground.call(size.x * 0.5 + 5.0, 0.0) < ground.call(-size.x * 0.5 - 5.0, 0.0) else -1.0
+	match kind:
+		"paving", "stone":
+			_flags(x, Rect2(-size.x * 0.5, -size.z * 0.175, size.x, size.z * 0.675), kind == "paving", dice)
+			_boards(x, Rect2(-size.x * 0.5, -size.z * 0.5, size.x, size.z * 0.325), false, 0.5, dice)
+		"hives", "balcony":
+			_boards(x, whole, true, 0.25, dice)
+		"tidy":
+			_boards(x, whole, false, 0.0, dice, 0.25)
+		"roof":
+			_boards(x, whole, false, 0.1, dice)
+			for side: float in [-1.0, 1.0]:
+				for i in 9: # straw along the eaves
+					var tilt := Basis(Vector3.BACK, side * -0.7)
+					_kit.box(x * Transform3D(tilt, Vector3(side * (size.x * 0.5 + 0.55), -0.85, size.z * ((i + 0.5) / 9.0 - 0.5))), Vector3(1.9, 0.5, size.z / 9.0 + 0.05), Color.html(_style["colours"]["roof"]).darkened(dice.randf_range(0.0, 0.12)))
+		_:
+			_boards(x, whole, false, 0.8, dice)
+	_limed_edges(x, size, kind == "tidy", dice)
+	for z: float in [-0.46, 0.46]:
+		built("deck_lantern", x * _kit.at(Vector3(landward * (size.x * 0.5 + 0.5), 0.0, z * size.z)))
+	var way_in := _deck_steps(x * (Transform3D.IDENTITY if landward < 0.0 else Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)), size) * -landward
+	_deck_side(x, size, kind, landward, way_in)
+	_kit.r.state = before
+
+
+## Deeper than this below a small deck its rock is too far for a wall: beams and struts carry it there.
+const DECK_WALL := 6.5
+## What carries a deck.
+const DECK_BEAM := Color(0.55, 0.455, 0.35)
+
+
+## What people here do with every edge that somebody could fall over: white lime with a broad brush, worn by feet and
+## rain, along both long edges, and a white stone at each corner.
+func _limed_edges(x: Transform3D, size: Vector3, tidy: bool, dice: RandomNumberGenerator) -> void:
+	for side: float in [-1.0, 1.0]:
+		var z := -size.z * 0.5 + 0.9
+		while z < size.z * 0.5 - 1.2:
+			var length := minf(size.z if not soft else 3.0 if tidy else dice.randf_range(0.9, 3.4), size.z * 0.5 - 0.9 - z)
+			var wide := 0.5 if tidy else dice.randf_range(0.32, 0.72)
+			_kit.box(x * _kit.at(Vector3(side * (size.x * 0.5 - 0.12 - wide * 0.5), -0.06, z + length * 0.5)), Vector3(wide, 0.09, length), SkyKit.LIME.darkened(dice.randf_range(0.02, 0.05 if tidy else 0.16)))
+			z += length + (0.12 if tidy else dice.randf_range(0.08, 0.35) if dice.randf() < 0.7 else dice.randf_range(0.8, 2.0))
+		for end: float in [-1.0, 1.0]:
+			_kit.box(x * _kit.at(Vector3(side * (size.x * 0.5 - 0.35), -1.2, end * (size.z * 0.5 - 0.4))), Vector3(1.1, 1.24, 1.1), SkyKit.LIME.darkened(0.04))
+
+
+## Stone laid over the walls of a deck. `neat`: small pale flags in rows; otherwise great rough slabs as the rock gave them.
+func _flags(x: Transform3D, field: Rect2, neat: bool, dice: RandomNumberGenerator) -> void:
+	var tint := SkyKit.STONE.lightened(0.42) if neat else SkyKit.STONE.darkened(0.04)
+	if not soft: # only the mirror shows it so
+		_kit.box(x * _kit.at(Vector3(field.get_center().x, -0.5, field.get_center().y)), Vector3(field.size.x, 0.5, field.size.y), tint)
+		return
+	var rows := 15 if neat else 7
+	for i in rows:
+		var deep := field.size.y / rows
+		var count := 8 if neat else dice.randi_range(3, 4)
+		var cuts: Array[float] = [0.0]
+		for j in range(1, count): # neat rows are set off by half a stone, so that no joint runs through
+			cuts.append(clampf((j - (0.5 if neat and i % 2 == 1 else 0.0) + (0.0 if neat else dice.randf_range(-0.22, 0.22))) / count, 0.03, 0.97))
+		cuts.append(1.0)
+		for j in count:
+			var from := field.position.x + cuts[j] * field.size.x
+			var to := field.position.x + cuts[j + 1] * field.size.x
+			_kit.box(x * _kit.at(Vector3((from + to) * 0.5, -0.5 - dice.randf_range(0.0, 0.04), field.position.y + (i + 0.5) * deep)), Vector3(to - from - (0.1 if neat else 0.2), 0.5, deep - (0.1 if neat else 0.2)), tint.lightened(dice.randf_range(0.0, 0.2)).darkened(dice.randf_range(0.0, 0.1)))
+
+
+## What tells from the air whose deck it is, on its landward side, beyond the edge and lower than a man:
+## nothing stands where a kite lands. `way_in`: where the steps are.
+func _deck_side(x: Transform3D, size: Vector3, kind: String, landward: float, way_in: float) -> void:
+	var edge := landward * size.x * 0.5
+	if kind in ["hives", "balcony"]:
+		_kit.wooden(true)
+		for i in 9:
+			var z := size.z * (i / 8.0 - 0.5) * 0.9
+			if absf(z - way_in) < 2.6:
+				continue
+			_kit.box(x * _kit.at(Vector3(edge + landward * 0.15, -0.2, z)), Vector3(0.26, 1.3, 0.26), DECK_BEAM)
+			if i < 8 and absf(z + size.z * 0.056 - way_in) > 3.6:
+				_kit.box(x * _kit.at(Vector3(edge + landward * 0.15, 0.95, z + size.z * 0.056)), Vector3(0.28, 0.16, size.z * 0.113), SkyKit.WEATHERED)
+		_kit.wooden(false)
+	if kind in ["hives", "washing"]: # they stand on a ledge of their own
+		_kit.wooden(true)
+		for part: Array in [[-0.45, way_in - 1.6], [way_in + 1.6, 0.45]] if absf(way_in) < size.z * 0.5 else [[-0.45, size.z * 0.45]]:
+			var from: float = part[0] * size.z if part[0] == -0.45 else part[0]
+			var to: float = part[1] * size.z if part[1] == 0.45 else part[1]
+			if to - from < 3.0:
+				continue
+			_kit.box(x * _kit.at(Vector3(edge + landward * 1.35, -0.7, (from + to) * 0.5)), Vector3(2.1, 0.25, to - from), SkyKit.WEATHERED_DARK)
+			for z: float in [from + 0.5, to - 0.5]:
+				_kit.beam(x * Vector3(edge + landward * 2.1, -0.7, z), x * Vector3(edge, -2.2, z), 0.35, DECK_BEAM)
+			if kind == "hives":
+				for i in int((to - from) / 2.2):
+					built("hive", x * _kit.at(Vector3(edge + landward * 1.45, -0.45, from + 1.1 + i * 2.2), -landward * PI * 0.5, 1.15))
+			else:
+				var a := x * Vector3(edge + landward * 1.6, 1.75, from + 0.4)
+				var b := x * Vector3(edge + landward * 1.6, 1.75, to - 0.4)
+				_prop({"type": "washing", "a": [a.x, a.y, a.z], "b": [b.x, b.y, b.z], "colours": ["#f7f0db", "#8fb3cf", "#f7f0db", "#c9b6d8", "#efe2b4"], "size": 1.5})
+		_kit.wooden(false)
+	if kind == "stone": # a kerb of the same rock
+		for i in 9 if soft else 0:
+			var z := size.z * (-0.14 + i * 0.075)
+			if absf(z - way_in) > 2.6:
+				_kit.box(x * _kit.at(Vector3(edge + landward * 0.55, -0.9, z)), Vector3(1.0, 1.3 + 0.2 * (i % 3), size.z * 0.07), SkyKit.STONE.lightened(0.06 * (i % 2)), 0.9)
+
+
+## Boards over `field` (x and z of a deck). `odd`: how unevenly they end; the solid part ends with the field.
+## `mixed`: how far one board differs from the next, up to 1.
+func _boards(x: Transform3D, field: Rect2, across: bool, odd: float, dice: RandomNumberGenerator, mixed := 1.0) -> void:
+	var wide := field.size.y if across else field.size.x
+	var far := field.size.x if across else field.size.y
+	var count := roundi(wide / 0.95) if soft else 1 # the old shape is only seen in the mirror
+	_kit.wooden(true)
+	for i in count:
+		var w := wide / count
+		var side := -wide * 0.5 + (i + 0.5) * w
+		var joint := far * dice.randf_range(-0.2, 0.2)
+		for half: Array in [[-far * 0.5 - dice.randf_range(0.0, odd), joint], [joint, far * 0.5 + dice.randf_range(0.0, odd)]]:
+			var middle: float = (half[0] + half[1]) * 0.5
+			var length: float = half[1] - half[0] - 0.06
+			var on := Vector3(middle, -0.42, side) if across else Vector3(side, -0.42, middle)
+			on += Vector3(field.get_center().x, dice.randf_range(-0.05, 0.0), field.get_center().y)
+			_kit.box(x * _kit.at(on), Vector3(length, 0.42, w - 0.07) if across else Vector3(w - 0.07, 0.42, length), SkyKit.WEATHERED.lerp(SkyKit.WEATHERED_DARK, 0.4 + (dice.randf() - 0.4) * mixed))
+	_kit.wooden(false)
+
+
+## Two great struts side by side from a deck's beam down to the nearest rock, on whichever side that is. Each foot
+## stands on a stone bracket let into the rock, and a short beam ties the two. Without rock in reach they stand on
+## `spare`. Returns their two feet.
+func _brace(x: Transform3D, from: Vector3, spare: Array[Vector3]) -> Array[Vector3]:
+	for step in range(4, 40):
+		var run := step * 0.6
+		for steep: float in [1.0, 1.7]:
+			for way: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
+				var slope := (way + Vector3.DOWN * steep).normalized()
+				if rock.sdf(x * (from + slope * run)) >= 0.0:
+					continue
+				var beside := way.cross(Vector3.UP)
+				var feet: Array[Vector3] = []
+				for side: float in [-1.15, 1.15]:
+					var top := from + beside * side
+					var length := run - 2.4
+					while length < run + 8.0 and rock.sdf(x * (top + slope * length)) >= 0.0:
+						length += 0.3
+					var foot := top + slope * (length - 0.9)
+					feet.append(foot)
+					_kit.beam(x * top, x * foot, 1.0, DECK_BEAM.lightened(0.05))
+					if not soft:
+						continue
+					_kit.wooden(false)
+					var seat := x * Transform3D(Basis(way, Vector3.UP, beside), foot + way * 0.5)
+					_kit.box(seat * _kit.at(Vector3(0.0, -0.75, 0.0)), Vector3(2.6, 0.9, 1.9), SkyKit.STONE.lightened(0.12))
+					_kit.box(seat * _kit.at(Vector3(0.6, -1.6, 0.0)), Vector3(1.9, 0.85, 1.5), SkyKit.STONE)
+					_kit.wooden(true)
+				var tie := from + slope * run * 0.45
+				_kit.beam(x * (tie - beside * 1.9), x * (tie + beside * 1.9), 0.55, DECK_BEAM)
+				return feet
+	if spare.size() == 2:
+		var apart := (spare[1] - spare[0]).normalized() * 1.15
+		for i in 2:
+			_kit.beam(x * (from + apart * (i * 2 - 1)), x * spare[i], 1.0, DECK_BEAM.lightened(0.05))
+		var tie := from.lerp((spare[0] + spare[1]) * 0.5, 0.45)
+		_kit.beam(x * (tie - apart * 1.6), x * (tie + apart * 1.6), 0.55, DECK_BEAM)
+		return spare
+	push_error("a deck of this island has a strut without a foot at %s" % from)
+	return []
+
+
+## Wooden steps from a small deck down to where its people live. `x` has the land on its -x side.
+## Says how far along the deck they are.
+func _deck_steps(x: Transform3D, size: Vector3) -> float:
+	for z: float in [6.0, -6.0, 13.0, -13.0, 0.0]:
+		for out_by in range(1, 13):
+			var on := x * Vector3(-size.x * 0.5 - out_by, 0.0, z)
+			var down := x.origin.y - rock.ground(on.x, on.z, x.origin.y + 3.0)
+			if down < -0.6 or down > out_by * 0.95:
+				continue
+			var count := maxi(1, roundi(maxf(down, 0.2) / 0.25))
+			_kit.wooden(true)
+			for i in count:
+				_kit.box(x * _kit.at(Vector3(-size.x * 0.5 - out_by * (i + 0.5) / count, -0.15 - down * (i + 0.5) / count, z)), Vector3(out_by / float(count) + 0.06, 0.12, 1.8), DECK_BEAM)
+			for edge: float in [-0.95, 0.95]:
+				_kit.beam(x * Vector3(-size.x * 0.5, -0.3, z + edge), x * Vector3(-size.x * 0.5 - out_by, -0.3 - down, z + edge), 0.22, DECK_BEAM)
+			_kit.wooden(false)
+			return z
+	return 1000.0
+
+
+## What carries a harbour's deck: beams laid on the rim, and great struts in pairs whose feet stand on stone brackets let
+## into the cliff below it.
 func _deck_struts(x: Transform3D, size: Vector3) -> void:
-	var side := Vector3(0.0, 0.0, 1.0)
-	for i in 7:
-		var z := size.z * (-0.45 + i * 0.15)
-		var foot := func(down: float) -> Vector3: # where the rock begins, seen from under the deck
-			var on := Vector3(size.x * 0.4, -down, z * 0.92)
-			while on.x > -size.x * 0.5 - 40.0 and rock.sdf(x * on) > 0.0:
-				on.x -= 0.5
-			return on - Vector3(1.2, 0.0, 0.0)
-		var beam := func(a: Vector3, b: Vector3, thick: float) -> void:
-			_kit.beam(x * a, x * b, thick, SkyKit.WOOD)
-		var rim: Vector3 = foot.call(1.6)
-		beam.call(Vector3(maxf(rim.x - 1.5, -size.x * 0.5 - 14.0), -1.0, z), Vector3(size.x * 0.49, -1.0, z), 0.6)
-		var low: Vector3 = foot.call(19.0)
-		var high: Vector3 = foot.call(10.0)
-		for one: Array in [[low, Vector3(size.x * 0.44, -1.2, z), 0.85], [high, Vector3(0.0, -1.2, z), 0.7]]:
-			var at: Vector3 = one[0]
-			beam.call(at, one[1], one[2])
-			_kit.box(x * _kit.at(at + Vector3(0.9, -1.3, 0.0)), Vector3(1.6, 1.3, 1.8), SkyKit.STONE, 1.25) # a stone seat under its foot
-	for down: float in [0.45, 0.75]: # one long beam ties the outer struts together
-		var y := -1.2 - down * 7.0
-		_kit.beam(x * Vector3(size.x * (0.44 - down * 0.32), y, 0.0) - x.basis * side * size.z * 0.46, x * Vector3(size.x * (0.44 - down * 0.32), y, 0.0) + x.basis * side * size.z * 0.46, 0.45, SkyKit.WOOD)
+	_kit.wooden(true)
+	for share: float in [-0.4, -0.135, 0.135, 0.4]:
+		for beside: float in [-1.2, 1.2]:
+			var z := size.z * share + beside
+			var foot := func(down: float) -> Vector3: # where the rock begins, seen from under the deck
+				var on := Vector3(size.x * 0.4, -down, z * 0.95)
+				while on.x > -size.x * 0.5 - 40.0 and rock.sdf(x * on) > 0.0:
+					on.x -= 0.5
+				return on - Vector3(0.4, 0.0, 0.0)
+			var rim: Vector3 = foot.call(1.6)
+			_kit.beam(x * Vector3(maxf(rim.x - 1.5, -size.x * 0.5 - 14.0), -1.0, z), x * Vector3(size.x * 0.49, -1.0, z), 0.75, DECK_BEAM)
+			for one: Array in [[foot.call(19.0), Vector3(size.x * 0.42, -2.2, z)], [foot.call(10.0), Vector3(0.0, -2.2, z)]]:
+				var at: Vector3 = one[0]
+				_kit.beam(x * at, x * (one[1] as Vector3), 1.1, DECK_BEAM.lightened(0.05))
+				if not soft: # the mirror's small picture does without
+					continue
+				_kit.wooden(false)
+				_kit.box(x * _kit.at(at + Vector3(-0.2, -1.4, 0.0)), Vector3(3.0, 1.0, 2.0), SkyKit.STONE.lightened(0.12))
+				_kit.box(x * _kit.at(at + Vector3(-0.8, -2.4, 0.0)), Vector3(2.2, 1.0, 1.6), SkyKit.STONE)
+				_kit.wooden(true)
+	for along: float in [size.x * 0.42, 0.0]: # two great beams under the joists, which the struts carry
+		_kit.beam(x * Vector3(along, -1.85, -size.z * 0.49), x * Vector3(along, -1.85, size.z * 0.49), 0.95, DECK_BEAM)
+	_kit.wooden(false)
 
 
 ## The bell is its own piece, so that a lane can lose it. Models are 10 m (frame) and 4 m (bell) high.
-func _bell_frame(at: Transform3D, high: float, bell: bool) -> void:
+func _bell_frame(at: Transform3D, high: float) -> void:
 	built("bell_frame", at.scaled_local(Vector3.ONE * high / 10.0))
-	if bell:
-		piece("bell", (at * _kit.at(Vector3(0.0, high * 0.96, 0.0))).scaled_local(Vector3.ONE * high * 0.1))
+	_only("alive", func() -> void: piece("bell", (at * _kit.at(Vector3(0.0, high * 0.96, 0.0))).scaled_local(Vector3.ONE * high * 0.1)))
 
 
 ## A zigzag stair with exactly p.count steps up the first hill.
@@ -861,15 +1207,18 @@ func make_soft(id: String, place: Dictionary, before: BakedIsland) -> SoftIsland
 	made.key = soft_key(before)
 	made.things = out.things
 	made.cloth = out.cloth
-	made.near_rock = RockBevel.of(before.near_rock, 0.34, 21_000, 40.0) # what is far stays as it is
-	for called: String in ["heather", "bush"]:
+	made.loose = out.loose
+	made.near_rock = RockBevel.of(before.near_rock, 0.27, int(_style.get("bevel", 21_000)), 40.0) # what is far stays as it is
+	for called: String in SOFT_PLANTS:
 		if out.pieces.has(called):
 			made.plants[called] = out.pieces[called]
 	_grass(made)
 	return made
 
 
-const SOFT_VERSION := 7
+const SOFT_VERSION := 11
+## Grown things that are models of their own in the new look.
+const SOFT_PLANTS := ["heather", "bush", "tree"]
 
 static func soft_key(before: BakedIsland) -> String:
 	return "%s %d" % [before.key, SOFT_VERSION]
@@ -882,6 +1231,7 @@ func _grass(made: SoftIsland) -> void:
 	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
 	var tri: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var thick: float = _style.get("grass", 1.0) # 1: meadow, 0.05: a few tufts through snow, and no flowers
 	var drift := FastNoiseLite.new()
 	drift.seed = 5
 	drift.frequency = 0.2 # drifts of 2 to 5 m
@@ -890,6 +1240,7 @@ func _grass(made: SoftIsland) -> void:
 	var floors: Array[Array] = []
 	for solid: Array in out.solids:
 		floors.append([(solid[0] as Transform3D).affine_inverse(), solid[1] * 0.5 + Vector3(0.4, 1.5, 0.4), (solid[0] as Transform3D).origin])
+	floors.append_array(tilled)
 	var fields: Dictionary[Vector2i, Array] = {}
 	for i in range(0, tri.size(), 3):
 		var a := at[tri[i]]
@@ -899,7 +1250,7 @@ func _grass(made: SoftIsland) -> void:
 		var size := way.length() * 0.5
 		if size < 0.001 or way.y / (size * 2.0) < 0.82 or colours[tri[i]].a + colours[tri[i + 1]].a + colours[tri[i + 2]].a < 1.8:
 			continue
-		var count := int(size * EACH + dice.randf())
+		var count := int(size * EACH * thick + dice.randf())
 		for k in count:
 			var u := dice.randf()
 			var v := dice.randf()
@@ -916,8 +1267,12 @@ func _grass(made: SoftIsland) -> void:
 			fields[field].append([on, way.normalized(), grows])
 	for i in SkyGrass.FLOWERS.size():
 		made.flowers.append({})
+	var all := 0
 	for field in fields:
-		_flowers(made, field, fields[field], drift, dice)
+		all += fields[field].size()
+	for field in fields:
+		if thick > 0.5:
+			_flowers(made, field, fields[field], drift, dice)
 		var numbers: PackedFloat32Array = []
 		var tufts := fields[field] # their order is by triangle: mix it, as the first ones are those seen from afar
 		for i in range(tufts.size() - 1, 0, -1):
@@ -928,6 +1283,8 @@ func _grass(made: SoftIsland) -> void:
 		var lasting := int(tufts.size() * SkyGrass.LASTING)
 		var farthest := int(tufts.size() * SkyGrass.FARTHEST)
 		var high := 0.0
+		if all > MANY and not _landing_near(field):
+			tufts.resize(lasting) # who flies by is too far away for the rest
 		for i in tufts.size():
 			var on: Vector3 = tufts[i][0]
 			high += on.y / tufts.size()
@@ -958,6 +1315,20 @@ func _flowers(made: SoftIsland, field: Vector2i, tufts: Array, drift: FastNoiseL
 		numbers.append_array([turn.x.x, turn.y.x, turn.z.x, on.x, turn.x.y, turn.y.y, turn.z.y, on.y, turn.x.z, turn.y.z, turn.z.z, on.z, 1.0, 1.0, 1.0, 1.0, dice.randf_range(40.0, 60.0), dice.randf(), 0.0, 0.0])
 	if numbers.size() >= 5 * SkyGrass.FLOWER_NUMBERS:
 		made.flowers[kind][field] = numbers
+
+
+## An island with more clumps than this has the short-lived ones only near its decks and its great house.
+const MANY := 200_000
+
+func _landing_near(field: Vector2i) -> bool:
+	var on := (Vector2(field) + Vector2(0.5, 0.5)) * SkyGrass.FIELD
+	for called: String in _place["decks"]:
+		if on.distance_to(Vector2(_place["decks"][called]["at"][0], _place["decks"][called]["at"][2])) < 90.0:
+			return true
+	for machine: Dictionary in _style.get("machines", []):
+		if machine["type"] == "main_house" and on.distance_to(RockShape.v2(machine["at"])) < 60.0:
+			return true
+	return false
 
 
 func _free_for_grass(on: Vector3, floors: Array[Array]) -> bool:
@@ -1040,10 +1411,12 @@ func _racks(p: Dictionary) -> void:
 			out.solids.append([_kit.at(Vector3(x, (y + high) * 0.5, p["z"] + z)), Vector3(1.0, high - y, 1.0)])
 		_kit.beam(Vector3(x, high - 1.0, p["z"] - 13.0), Vector3(x, high - 1.0, p["z"] + 15.0), 0.7, SkyKit.WOOD)
 		out.solids.append([_kit.at(Vector3(x, high - 1.0, p["z"] + 1.0)), Vector3(1.0, 1.0, 28.0)])
-		if _alive or float(i) in p.get("rags", []):
-			var low := 4.0 if _alive else _kit.r.randf_range(high * 0.35, high * 0.6)
+		var hang := func(low: float, short: float) -> void:
 			var z: float = p["z"]
-			_kit.c.quad(Vector3(x, high - 1.0, z - 8.0), Vector3(x, high - 1.0, z + 9.0), Vector3(x + 2.5, low, z + 8.0), Vector3(x + 2.0, low + (0.0 if _alive else 5.0), z - 8.0), _colour(p["colours"], Color.RED))
+			_kit.c.quad(Vector3(x, high - 1.0, z - 8.0), Vector3(x, high - 1.0, z + 9.0), Vector3(x + 2.5, low, z + 8.0), Vector3(x + 2.0, low + short, z - 8.0), _colour(p["colours"], Color.RED))
+		if float(i) in p.get("rags", []):
+			_only("closed", func() -> void: hang.call(_kit.r.randf_range(high * 0.35, high * 0.6), 5.0))
+		_only("alive", hang.bind(4.0, 0.0))
 
 
 ## Dry-stone walls hold up a terrace wherever something stands on it, and rubble lies under the bare cliffs.
@@ -1141,7 +1514,14 @@ func _path(through: Array, wide: float, from: float) -> void:
 		for k in count + (1 if i == through.size() - 2 else 0):
 			var on := a.lerp(b, float(k) / count)
 			line.append(Vector3(on.x, rock.ground(on.x, on.y, from), on.y))
+	if not soft:
+		_walk(line, wide)
+		return
+	var shown := _kit.s
+	_kit.s = SkyKit.Bag.new() # the first look's way half sinks into the drawn rock; what it notes for others still counts
 	_walk(line, wide)
+	_kit.s = shown
+	_worn_way(_curve(through.map(func(on: Vector2) -> Array: return [on.x, on.y])), wide * 0.5, Color.html(_style.get("earth", "#c49a5c")))
 
 
 func _walk(line: Array[Vector3], wide: float) -> void:
@@ -1191,7 +1571,7 @@ func _drawn_ground(at: Vector3) -> float:
 
 ## Dark stone where rain runs down a wall from `top`, `long` metres, as three runs of unequal length. It lies on the
 ## rock as drawn, a hand before it, and starts anew under every ledge.
-func _streak(top: Vector3, long: float, half: float) -> void:
+func _streak(top: Vector3, long: float, half: float, wet: Color) -> void:
 	var foot := Vector2.ZERO
 	var least := INF
 	for hill in rock.prims_of("hill"):
@@ -1208,7 +1588,6 @@ func _streak(top: Vector3, long: float, half: float) -> void:
 		var middle := (all[i] + all[i + 1] + all[i + 2]) / 3.0
 		if middle.y < top.y + 6.0 and middle.y > top.y - long - 6.0 and absf((middle - top).dot(side)) < half * 4.0 + 9.0 and absf((middle - top).dot(out_)) < 40.0:
 			faces.append_array([all[i], all[i + 1], all[i + 2]])
-	var wet := Color.html(_style["colours"]["rock_b"]).darkened(0.24)
 	for run: Array in [[-2.3, 0.0, 0.55, 0.6], [0.0, 0.0, 1.0, 1.0], [1.9, 0.12, 0.72, 0.5]]: # [m aside, begins, ends, width]
 		var count := maxi(int(long * (run[2] - run[1]) / 1.1), 4)
 		var before: Array[Vector3] = []
@@ -1351,18 +1730,18 @@ func _slates(p: Dictionary) -> void:
 			_kit.box(at * Transform3D(Basis(Vector3.FORWARD, 0.16), Vector3((i - 4) * 0.42, -0.1, _kit.r.randf_range(-0.08, 0.08))), Vector3(0.2, _kit.r.randf_range(1.2, 1.6), 1.9), _kit.vary(Color.html(p["stone"]), 0.12))
 
 
-## A trodden way with houses along it whose doors look onto it: "houses" is [metres along, side, kind] each, where side
-## -1 is left and 1 right as one walks from the first point.
-func _street(p: Dictionary) -> void:
+func _curve(through: Array) -> Curve2D:
 	var curve := Curve2D.new()
-	var through: Array = p["through"]
 	for i in through.size():
 		var before := RockShape.v2(through[maxi(i - 1, 0)])
 		var after := RockShape.v2(through[mini(i + 1, through.size() - 1)])
 		var pull := (after - before) / 6.0 if i > 0 and i < through.size() - 1 else Vector2.ZERO
 		curve.add_point(RockShape.v2(through[i]), -pull, pull)
-	var colour := Color.html(p["colour"])
-	var half: float = p.get("wide", 3.6) * 0.5
+	return curve
+
+
+## Bare earth on the rock as drawn, with a worn edge. Rows of five points across it, about 1.8 m apart.
+func _worn_way(curve: Curve2D, half: float, colour: Color) -> Array[Array]:
 	var count := ceili(curve.get_baked_length() / 1.8)
 	var rows: Array[Array] = []
 	for i in count + 1:
@@ -1379,14 +1758,25 @@ func _street(p: Dictionary) -> void:
 			here.y = _drawn_ground(here) + (0.12 if absf(off) <= maxf(left, right) and off != -left - 0.28 and off != right + 0.28 else 0.03)
 			row.append(here)
 		rows.append(row)
-		_walks.append(row[2])
-		if i % 2 == 0:
-			_kit.steps_at.append(row[2])
 	for i in count:
 		for k in 4:
 			_kit.s.quad(rows[i][k], rows[i + 1][k], rows[i + 1][k + 1], rows[i][k + 1], colour if k in [1, 2] else colour.darkened(0.42))
 	for end: Vector3 in [rows[0][2], rows[-1][2]]: # a way ends round, or runs into the earth it leads to
 		_patch(_kit.at(end, 0.0), half * 1.12, half * 1.12, colour, 0.12, 14)
+	return rows
+
+
+## A trodden way with houses along it whose doors look onto it: "houses" is [metres along, side, kind] each, where side
+## -1 is left and 1 right as one walks from the first point.
+func _street(p: Dictionary) -> void:
+	var colour := Color.html(p["colour"])
+	var half: float = p.get("wide", 3.6) * 0.5
+	var curve := _curve(p["through"])
+	var rows := _worn_way(curve, half, colour)
+	for row: Array in rows:
+		_walks.append(row[2])
+	for i in range(0, rows.size(), 2):
+		_kit.steps_at.append(rows[i][2])
 	if p.has("overgrown"): # nobody has walked here for years: grass comes up in the middle
 		for row: Array in rows:
 			if _kit.r.randf() < p["overgrown"]:
@@ -1535,6 +1925,74 @@ func _clay_pit(p: Dictionary) -> void:
 			_kit.s.quad(rings[j + 1][i], rings[j][i], rings[j][k], rings[j + 1][k], here)
 
 
+## Doors into a slope, each in a short wall of rough stones: clay stays wet behind them. "at": [x, z, yaw of the way out].
+func _cellars(p: Dictionary) -> void:
+	var stone := Color.html(p["stone"])
+	for place: Array in p["at"]:
+		var at := _kit.at(Vector3(place[0], 0.0, place[1]), place[2])
+		at.origin.y = _drawn_ground(at * Vector3(0.0, 0.0, 1.4)) - 0.1
+		_kit.houses.append(at.origin)
+		var lay := func(x: float, y: float, wide: float, high: float) -> void:
+			_kit.box(at * _kit.at(Vector3(x, y, _kit.r.randf_range(-0.07, 0.07)), _kit.r.randf_range(-0.03, 0.03)), Vector3(wide * 0.97, high * 0.97, 1.1), _kit.vary(stone, 0.1), 0.97, 0.03)
+		for side: float in [-1.0, 1.0]:
+			for course in 4:
+				var y := -0.5 + course * 0.72
+				var split := _kit.r.randf_range(0.5, 0.75)
+				lay.call(side * (0.95 + split * 0.5), y, split, 0.72)
+				lay.call(side * (0.95 + split + (1.35 - split) * 0.5), y, 1.35 - split, 0.72)
+			lay.call(side * 2.85, -0.5, 1.1, 1.3) # its wings hold the earth back
+			lay.call(side * 2.7, 0.8, 0.8, 0.7)
+		lay.call(0.0, 2.38, 3.3, 0.5)
+		for x: float in [-1.55, -0.45, 0.7, 1.7]:
+			lay.call(x, 2.86, 1.05, 0.42)
+		for i in 3:
+			_kit.box(at * _kit.at(Vector3((i - 1) * 0.63, 0.0, -0.12)), Vector3(0.6, 2.36, 0.14), _kit.vary(Color.html(p["wood"]), 0.08))
+		for y: float in [0.5, 1.75]:
+			_kit.box(at * _kit.at(Vector3(0.0, y, -0.02)), Vector3(1.7, 0.2, 0.1), Color.html(p["wood"]).darkened(0.15))
+		lay.call(0.0, -0.28, 1.8, 0.36)
+		out.solids.append([at * _kit.at(Vector3(0.0, 1.5, 0.0)), Vector3(4.6, 3.4, 1.1)])
+
+
+## New tiles leaning on low boards in the sun. "at": [x, z, yaw], a board is 5 m long.
+func _tiles_drying(p: Dictionary) -> void:
+	var clay := Color.html(p["colour"])
+	for place: Array in p["at"]:
+		var at := _kit.at(Vector3(place[0], 0.0, place[1]), place[2])
+		at.origin.y = _drawn_ground(at.origin)
+		_kit.houses.append(at.origin)
+		for x: float in [-2.1, 0.0, 2.1]:
+			_kit.box(at * _kit.at(Vector3(x, -0.3, 0.0)), Vector3(0.4, 0.75, 0.8), _kit.vary(SkyKit.STONE, 0.1), 0.92)
+		_kit.box(at * _kit.at(Vector3(0.0, 0.44, 0.0)), Vector3(5.0, 0.12, 0.9), SkyKit.WOODL)
+		for i in 9:
+			if _kit.r.randf() < 0.1: # one has been taken
+				continue
+			_kit.box(at * Transform3D(Basis(Vector3.FORWARD, 0.42), Vector3((i - 4) * 0.52 - 0.1, 0.54, _kit.r.randf_range(-0.04, 0.04))), Vector3(0.09, 0.62, 0.72), _kit.vary(clay, 0.1))
+
+
+## A channel of split slate that led used dye from the vats to the island's edge; the stain is still in it.
+func _gutter(p: Dictionary) -> void:
+	var line: Array[Vector3] = []
+	for i in p["through"].size() - 1:
+		var a := RockShape.v2(p["through"][i])
+		var b := RockShape.v2(p["through"][i + 1])
+		var count := maxi(int(a.distance_to(b) / 1.9), 1)
+		for k in count + (1 if i == p["through"].size() - 2 else 0):
+			var on := a.lerp(b, float(k) / count)
+			line.append(Vector3(on.x, _drawn_ground(Vector3(on.x, rock.ground(on.x, on.y, 20.0), on.y)), on.y))
+			_walks.append(line[-1]) # no grass in it
+	for i in line.size() - 1:
+		var way := (line[i + 1] - line[i])
+		if absf(way.y) > 1.2:
+			continue
+		var side := Vector3(-way.z, 0.0, way.x).normalized()
+		var stain := Color.html(p["stain"]).lerp(Color.html(p["stone"]), 0.25 + 0.3 * _kit.r.randf())
+		_kit.s.quad(line[i] + side * 0.42 + Vector3.UP * 0.16, line[i + 1] + side * 0.42 + Vector3.UP * 0.16, line[i + 1] - side * 0.42 + Vector3.UP * 0.16, line[i] - side * 0.42 + Vector3.UP * 0.16, stain)
+		for edge: float in [-0.55, 0.55]:
+			if _kit.r.randf() < 0.12: # nine years: some have fallen away
+				continue
+			_kit.box(_kit.at(line[i].lerp(line[i + 1], 0.5) + side * edge + Vector3.DOWN * 0.3, atan2(way.x, way.z) + _kit.r.randf_range(-0.05, 0.05)), Vector3(0.22, 0.72, way.length() * 0.96), _kit.vary(Color.html(p["stone"]), 0.08), 0.95)
+
+
 ## A round stone tank at a gully's foot: what rain leaves behind.
 func _cistern(at: Vector3, size: float) -> void:
 	_kit.houses.append(at)
@@ -1549,12 +2007,20 @@ func _cistern(at: Vector3, size: float) -> void:
 	out.solids.append([_kit.at(at + Vector3.UP * 0.3), Vector3(size * 1.8, 2.0, size * 1.8)])
 
 
+## Is a passage cut through the rock within `more` metres of here? Nothing hangs into a way that is flown.
+func _in_passage(at: Vector3, more: float) -> bool:
+	for one in rock.prims_of("chain"):
+		if one.mode == "cut" and one.dist(at) < more:
+			return true
+	return false
+
+
 ## Heather and trees reach through the soil and hang out below the rim.
 func _root(angle: float, y: float, long: float) -> void:
 	var away := Vector3(cos(angle), 0.0, sin(angle))
 	var side := Vector3(-away.z, 0.0, away.x)
 	var at := rock.edge(angle, y, _reach()) - away * 0.8
-	if Vector2(at.x, at.z).length() < 8.0:
+	if Vector2(at.x, at.z).length() < 8.0 or _in_passage(at, 7.0):
 		return
 	var bark := Color.html("#6f5642")
 	for branch in 3:

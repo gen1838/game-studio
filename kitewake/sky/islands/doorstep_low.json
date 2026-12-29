@@ -3,8 +3,9 @@
   "seed": 17,
   "colours": {"rock_a": "#b8a27e", "rock_b": "#8f7a60", "crack": "#3d334a", "grass_a": "#aeb769", "grass_b": "#7f9150", "wall": "#f7f4e8", "roof": "#dfc387", "trim": "#7ea4b8"},
   "band": 0.045,
+  "moved": [{"from": [-1, 87], "to": [-1, 82]}, {"from": [77, 49], "to": [73.5, 48]}],
   "props": [
-    {"type": "one", "what": "tower", "at": [18, 44], "size": 0.72},
+    {"type": "one", "what": "wax_house", "at": [18, 44], "size": 0.72},
     {"type": "bell", "at": [44, 66], "size": 10, "yaw": 0.3},
     {"type": "scatter", "what": "house", "count": 34, "x": [-84, 84], "z": [8, 88], "y": [-3, 4], "clear": 11.5, "slope": 1.8, "tall": 0.5},
     {"type": "washing", "a": [-20, 7, 70], "b": [-36, 7, 64], "colours": ["#f7f0db", "#eb7350", "#4080bf", "#f7cc66", "#f7f0db"], "size": 2.2},

@@ -89,7 +89,7 @@ static func show(called: String, places: Array, skin: Dictionary, alive: bool, s
 			"wave": AnimeLook.calm(one.get("wave", 0.0)) if alive else 0.0, "swing": AnimeLook.calm(one.get("swing", 0.0)) * (1.0 if one.get("clockwork", false) else steam if alive else 0.0)}
 	var tones: PackedColorArray = []
 	for i in places.size():
-		tones.append(_tone(i))
+		tones.append(_tone(i, called))
 	var shown: Array[MultiMeshInstance3D] = []
 	if model.is_empty() and grown(called):
 		return shown
@@ -183,7 +183,7 @@ static func join_far(pieces: Dictionary, skin: Dictionary, into: Node3D, mirror:
 				var mesh: Mesh = _look("%s %d %s joined" % [called, i, skin], model[i], skin, {})["mesh"]
 				for k: int in pieces[called].size():
 					for surface in mesh.get_surface_count():
-						_pour_surface(groups, "", mesh, surface, pieces[called][k] * model[i]["at"], _tone(k) if not _few(called, pieces[called]) else Color.WHITE)
+						_pour_surface(groups, "", mesh, surface, pieces[called][k] * model[i]["at"], _tone(k, called) if not _few(called, pieces[called]) else Color.WHITE)
 	for which in groups:
 		if mirror:
 			if not _summed.has(which):
@@ -204,9 +204,11 @@ static func keeps_still(called: String) -> bool:
 
 
 ## No two houses are washed in quite the same white.
-static func _tone(i: int) -> Color:
+static func _tone(i: int, called := "") -> Color:
 	var tone := 0.93 + 0.1 * fposmod(i * 0.618, 1.0)
-	return Color(tone, tone, tone * (0.97 + 0.06 * fposmod(i * 0.382, 1.0)))
+	# Alpha: the age of its tiles, for look/anime.gdshader. 1 new, 0.96 weathered, 0.92 old and dark.
+	var age: float = [1.0, 0.96, 1.0, 0.92, 0.96][(i * 7 + i / 5) % 5] if about(called).get("roofs", false) else 1.0
+	return Color(tone, tone, tone * (0.97 + 0.06 * fposmod(i * 0.382, 1.0)), age)
 
 
 ## Single things, or a stack in one spot like the drums of a winch. Not an island's own houses once they stand apart:

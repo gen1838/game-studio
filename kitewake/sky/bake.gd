@@ -34,6 +34,7 @@ func _init() -> void:
 				place.merge(changes[id], true)
 				wanted.append([id, place])
 	var done := {}
+	var fresh := {} # what this run has shaped: load() still finds the file from before
 	for one: Array in wanted:
 		var id: String = one[0]
 		var place: Dictionary = one[1]
@@ -48,17 +49,19 @@ func _init() -> void:
 			continue
 		var start := Time.get_ticks_msec()
 		var made := IslandMaker.new().make(id, place, false, before)
+		if not place.has("state"):
+			fresh[id] = made
 		var saved := ResourceSaver.save(made, out.path_join(path.get_file()), ResourceSaver.FLAG_COMPRESS)
 		var built := 0
 		for called: String in made.pieces:
 			built += made.pieces[called].size()
 		print("BAKED %s%s: rock %d and %d triangles, things %d, cloth %d, %d built things, %d boxes, %.1f s%s" % [id, " " + str(place["state"]) if place.has("state") else "", _count(made.near_rock), _count(made.far_rock),
 				_count(made.things), _count(made.cloth), built, made.solids.size(), (Time.get_ticks_msec() - start) / 1000.0, "" if saved == OK else ", NOT SAVED"])
-	for id: String in ["doorstep", "doorstep_low"]: # what they have besides for the new look
+	for id: String in islands: # what each has besides for the new look
 		var path := "res://sky/baked/soft_%s.res" % id
-		var whole: BakedIsland = load(IslandMaker.file(id, islands[id]))
+		var whole: BakedIsland = fresh[id] if fresh.has(id) else load(IslandMaker.file(id, islands[id]))
 		var old: SoftIsland = load(path) if ResourceLoader.exists(path) else null
-		if whole == null or old != null and old.key == IslandMaker.soft_key(whole) or not only.is_empty() and id not in only:
+		if whole == null or old != null and old.key == IslandMaker.soft_key(whole) and not fresh.has(id) or not only.is_empty() and id not in only: # an island shaped again gets both, whatever its key says
 			continue
 		var start := Time.get_ticks_msec()
 		var made := IslandMaker.new().make_soft(id, islands[id], whole)

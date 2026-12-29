@@ -9,7 +9,7 @@ extends Node3D
 ## `takes` to get lower. What hangs below `under()` is only seen, thin, and no deeper than HANGS.
 
 ## How grey the light on the land is under each height, and seconds in which it changes.
-const GREY: Array[float] = [0.45, 0.65, 0.85]
+const GREY: Array[float] = [0.35, 0.65, 0.95]
 const GREY_TURN := 8.0
 
 ## The banks hang so far below the height of the rule at most: there the white is still thin.
@@ -29,6 +29,7 @@ var _start := -1000.0
 var _long := 1.0
 var _grey_from := GREY[0]
 var _sheet: MeshInstance3D = null
+var _veil: MeshInstance3D = null # softens the edge where rock goes into the cloud
 var _mist: HighMistLook = null # by effects: how near the ceiling is
 
 
@@ -92,10 +93,21 @@ func dress(sheet: ArrayMesh) -> void:
 	_sheet.mesh = sheet
 	var paint := ShaderMaterial.new()
 	paint.shader = load("res://sky/shaders/high_cloud.gdshader")
+	paint.render_priority = -8 # it is clear where rock pierces it: before mist and everything else that is
 	_sheet.material_override = paint
 	_sheet.custom_aabb = AABB(Vector3(-12000.0, -90.0, -12000.0), Vector3(24000.0, 180.0, 24000.0))
 	_sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_sheet)
+	var flat := PlaneMesh.new()
+	flat.size = Vector2(9000.0, 9000.0)
+	_veil = MeshInstance3D.new()
+	_veil.mesh = flat
+	var thin := paint.duplicate() as ShaderMaterial
+	thin.set_shader_parameter("veil", true)
+	thin.render_priority = -7
+	_veil.material_override = thin
+	_veil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_veil)
 	_mist = HighMistLook.new()
 	add_child(_mist)
 
@@ -104,5 +116,11 @@ func follow(camera: Vector3) -> void:
 	if _sheet != null:
 		var low := under()
 		_sheet.position = Vector3(snappedf(camera.x, 24.0), low, snappedf(camera.z, 24.0))
+		for one: MeshInstance3D in [_sheet, _veil]:
+			var paint := one.material_override as ShaderMaterial
+			paint.set_shader_parameter("under", low)
+			paint.set_shader_parameter("gloom", clampf(inverse_lerp(GREY[0], GREY[-1], grey()), 0.0, 1.0))
+		_veil.position = Vector3(camera.x, low - 5.0, camera.z)
 		_sheet.visible = camera.y < low + SOFT and low > _sea
+		_veil.visible = _sheet.visible
 		_mist.follow(low)

@@ -77,7 +77,7 @@ func test_models_replace_stand_ins(t: Check) -> void:
 ## Single things are joined. Their colours must stay those they have in a row of their own.
 func test_joined_things_keep_their_colours(t: Check) -> void:
 	var skin := {"wall": Color.html("#f5edd9"), "roof": Color.html("#c9803c"), "trim": Color.html("#4a6f8c")}
-	for called: String in ["hoist_house", "belt_house", "barrel"]:
+	for called: String in ["belt_house", "barrel", "woodpile"]: # and no new house: see the next test
 		var alone := SkyPieces.show(called, [Transform3D.IDENTITY], skin, true)
 		var into := Node3D.new()
 		SkyPieces.join({called: [Transform3D.IDENTITY]}, skin, true, into)
@@ -98,6 +98,14 @@ func test_joined_things_keep_their_colours(t: Check) -> void:
 		for node in alone:
 			node.free()
 		into.free()
+
+
+## A new house has ten times the triangles of its far shape, so each is near or far by itself and is never joined.
+func test_new_houses_are_not_joined(t: Check) -> void:
+	var into := Node3D.new()
+	var took := SkyPieces.join({"hoist_house": [Transform3D.IDENTITY], "barrel": [Transform3D.IDENTITY]}, {}, true, into)
+	t.equal(took, ["barrel"], "what was joined; the caller shows the rest one by one")
+	into.free()
 
 
 func test_air_is_what_the_map_says(t: Check) -> void:
@@ -272,16 +280,27 @@ func test_decks_are_seen_as_far_as_their_island(t: Check) -> void:
 		var made := load(IslandMaker.file(id, on_map[id])) as BakedIsland
 		if made.things == null:
 			continue
-		var points: PackedVector3Array = made.things.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var faces := made.things.get_faces()
 		for solid: Array in made.solids:
 			if solid.size() > 2:
 				seen += 1
 				var back := (solid[0] as Transform3D).affine_inverse()
-				var room := AABB(-(solid[1] as Vector3) * 0.5, solid[1]).grow(0.4)
-				var within := 0
-				for point in points:
-					within += int(room.has_point(back * point))
-				t.ok(within > 1000, "%s: %d corners of boards stand in the mesh that is seen from afar" % [id, within])
+				var half := (solid[1] as Vector3) * 0.5
+				var room := AABB(-half, half * 2.0).grow(0.4)
+				var near: PackedVector3Array = []
+				for i in range(0, faces.size(), 3):
+					if room.has_point(back * ((faces[i] + faces[i + 1] + faces[i + 2]) / 3.0)):
+						near.append_array([back * faces[i], back * faces[i + 1], back * faces[i + 2]])
+				var held := 0
+				var asked := 0
+				for x in range(ceili(-half.x) + 1, floori(half.x)):
+					for z in range(ceili(-half.z) + 1, floori(half.z)):
+						asked += 1
+						for i in range(0, near.size(), 3):
+							if Geometry3D.ray_intersects_triangle(Vector3(x + 0.13, half.y + 0.6, z + 0.13), Vector3.DOWN, near[i], near[i + 1], near[i + 2]) != null:
+								held += 1
+								break
+				t.ok(held > asked * 0.9, "%s: %d of %d places on a deck have boards in the mesh that is seen from afar" % [id, held, asked])
 	t.ok(seen == wanted and seen > 0, "%d decks of the map's %d" % [seen, wanted])
 
 

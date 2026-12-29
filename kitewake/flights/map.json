@@ -6,7 +6,16 @@
     "doorstep": {
       "centre": [-135, 148, 0], "radius": 125, "depth": 130,
       "hills": [{"at": [-150, 148, 0], "foot": 95, "top": 24, "height": 130}],
-      "decks": {"harbour": {"at": [0, 150, 0], "yaw": 0, "length": 60, "width": 30}},
+      "decks": {
+        "harbour": {"at": [0, 150, 0], "yaw": 0, "length": 60, "width": 30},
+        "gran": {"at": [-102, 150, 120], "yaw": 70, "length": 40, "width": 16},
+        "bea": {"at": [-93, 210, -17], "yaw": 335, "length": 40, "width": 16},
+        "hob": {"at": [-102, 179, 70], "yaw": 45, "length": 40, "width": 16},
+        "nell": {"at": [-197, 181, 57], "yaw": 135, "length": 40, "width": 16},
+        "sten": {"at": [-226, 151, 80], "yaw": 140, "length": 40, "width": 16},
+        "ada": {"at": [-118, 241, 34], "yaw": 45, "length": 40, "width": 16},
+        "pasco": {"at": [-148, 273, 4], "yaw": 90, "length": 40, "width": 16}
+      },
       "note": "The deck runs along the rim, so missing it means open sky and not the hill. 212 steps lead from the village, high on the hill, to the hives."
     },
     "doorstep_low": {

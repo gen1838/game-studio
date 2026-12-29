@@ -9,6 +9,8 @@ const LEAF_KIND := 6.0
 
 
 class SoftBag extends SkyKit.Bag:
+	var wood: PackedInt32Array = [] ## from which corner on everything is wood, up to which, and so on
+
 	func smooth(at: Array, ways: Array, colour: Color) -> void:
 		v.append_array([at[0], at[1], at[2]])
 		n.append_array([ways[0], ways[1], ways[2]])
@@ -16,8 +18,11 @@ class SoftBag extends SkyKit.Bag:
 
 	func mesh() -> ArrayMesh:
 		var uv: PackedVector2Array = []
-		for one in c:
-			uv.append(Vector2(kind_of(one), 0.0))
+		var part := 0
+		for i in c.size():
+			while part < wood.size() and wood[part] <= i:
+				part += 1
+			uv.append(Vector2(WOOD_KIND if part % 2 == 1 else kind_of(c[i]), 0.0))
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = v
@@ -37,6 +42,12 @@ class SoftBag extends SkyKit.Bag:
 
 func _init() -> void:
 	s = SoftBag.new()
+
+
+func wooden(on: bool) -> void:
+	var bag := s as SoftBag
+	if (bag.wood.size() % 2 == 1) != on:
+		bag.wood.append(bag.v.size())
 
 
 func box(x: Transform3D, z: Vector3, k: Color, top := 1.0, wob := 0.0) -> void:
