@@ -13,6 +13,8 @@ signal volley_hit(count: int)
 ## For Kite: bolts cannot take her hull below this.
 var hull_floor := 0.0
 var volleys := 0
+## She falls at this one.
+var volleys_most := Rules.num("fight.guarded_volleys")
 
 var _last_by: Node3D = null
 var _last_at := -INF
@@ -59,7 +61,7 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, damage: float, _position: Vector3) -
 		return
 	if by != _last_by or _time - _last_at > _number(&"one_volley"):
 		volleys += 1
-		hull_floor = maxf(number(&"hull") * (1.0 - volleys / Rules.num("fight.guarded_volleys")), 0.0)
+		hull_floor = maxf(number(&"hull") * (1.0 - volleys / volleys_most), 0.0)
 		# The bolt itself takes the last of it, and it alone can bring her down.
 		var more := float(_kite.get(&"hull")) - hull_floor - damage
 		if more > 0.0:

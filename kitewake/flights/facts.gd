@@ -43,6 +43,7 @@ extends RefCounted
 ## With "tune": note: the last one came "early", "late" or "right", just now
 ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
 ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
+##   said_twice: that line was said at least twice
 ##   posted: the letter from that door was delivered
 ##   threw: how the last throw missed, "far" or "fast", for a moment after it
 ## A list of conditions means: any one of them.
@@ -86,6 +87,8 @@ var falls := 0
 var loads: Dictionary = {}
 ## Letters delivered, by the list in the save file: {"post_sent": ["sten"]}.
 var posted: Dictionary = {}
+## How often each line was said. The runner keeps count.
+var said_times: Dictionary = {}
 var flinched_at := -INF
 ## With "tune": how the last note came, "early", "late" or "right".
 var note := ""
@@ -200,7 +203,7 @@ func recall(kept: Dictionary) -> void:
 ## Fields a condition may have, for the check that finds slips of the pen.
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
-			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
 			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
 
 
@@ -210,6 +213,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return seconds >= value
 		"after":
 			return said.has(value) and seconds >= said[value] + float(when.get("wait", 0.0))
+		"said_twice":
+			return said_times.get(value, 0) >= 2
 		"unsaid":
 			return not said.has(value)
 		"near":

@@ -7,6 +7,14 @@ const Duel := preload("res://tests/pilots_duel.gd")
 const HIGH := 1500.0
 ## s, then a wave counts as not over.
 const MOST := 150.0
+## The third version of flight 20, tried here alone until it holds.
+const AHEAD := {&"warning_time": 4.0, &"attack_distance_max": 312.0, &"metal_gains": 58.0, &"ahead_speed": 36.0, &"ahead_below": 15.0, &"dive_speed": 36.0}
+const AHEAD_FROM := 450.0
+const AHEAD_LOW := 40.0
+const WAVE := 4
+const VOLLEYS := 3
+## Where the defender keeps, in m ahead of her.
+const PLACES: Array[float] = [80.0, 0.0, -80.0]
 
 
 class Straight:
@@ -16,29 +24,45 @@ class Straight:
 		return Steering.ask(kite, Vector3.ZERO)
 
 
-## The good defender of project/kitewake/design/flight-20.md: 200 m behind her and 50 above, in S-bends. When a raider dives he
-## flies straight at her beside his line, lets him pass, and shoots him from behind. "perfect" has no delay and no error.
+## Flies straight on and can be hit, for the aim check.
+class Mark:
+	extends Straight
+
+	func bolt_damage() -> float:
+		return 0.0
+
+
+## The defender of project/kitewake/design/flight-20.md: near her and a little above. At the whistle, after his own delay, he
+## turns to the raider with his nose a little down and shoots at where the raider will be. "perfect" has no delay and no
+## error, and shoots only what passes within 3 m of him by his reckoning; people shoot within their cone.
 class Defender:
 	extends RefCounted
-	const PERFECT := {"react": 0.0, "spread": 0.0, "miss": 0.0, "lag": 0.0, "gain": 8.0, "wander": 0.0, "lead": 1.0, "cone": 3.0, "nose": 20.0, "spend": 15.2, "cruise": 31.0}
-	## Seconds from being passed to the first bolt.
-	const FIRST := {"clumsy": 1.5, "beginner": 1.0, "expert": 0.5, "perfect": 0.0}
-	const ATTACK: Array[StringName] = [Rival.DIVE, Rival.WARN, Rival.VOLLEY, Rival.PASS]
-	var person := Duel.Person.new()
+	const PERFECT := {"react": 0.0, "spread": 0.0, "miss": 0.0, "lag": 0.0, "gain": 8.0, "wander": 0.0, "lead": 1.0, "cone": 0.0}
+	const ATTACK: Array[StringName] = [Rival.WARN]
+	## m ahead of her where he keeps.
+	var place := 0.0
+	## m by which a bolt may miss for him to shoot, by his own reckoning.
+	const SURE := 3.0
+	var skill: Dictionary
+	var chance := RandomNumberGenerator.new()
 	var raiders: Array[Raider] = []
 	var ilka: Node3D
-	var first := 0.0
 	var doing := ""
+	## m by which a bolt that leaves now would miss him, INF out of reach. Without anybody's errors.
+	var misses := INF
+	var bolt_speed := Rules.num("player_arms.bolt_speed")
+	var reach := Rules.num("player_arms.bolt_life")
 	var _time := 0.0
-	var _in_front := 0.0
+	var _heard := -INF
+	var _late := 0.0
+	var _side := 1.0
+	var _wander := Vector2.ZERO
+	var _past: PackedVector3Array = []
+	var _past_velocity: PackedVector3Array = []
+	var _last_aim := Vector3.ZERO
 
 	func _init(who: String) -> void:
-		person.skill = PERFECT if who == "perfect" else Duel.PEOPLE.get(who, PERFECT)
-		first = FIRST.get(who, 0.0)
-		person.plan = Duel.CHASE
-		person.slips = false
-		person.keeps_speed = true
-		person.bystander = true
+		skill = Duel.PEOPLE.get(who, PERFECT)
 
 	func think(kite: Node3D, delta: float) -> KiteInput:
 		_time += delta
@@ -47,44 +71,139 @@ class Defender:
 			if is_instance_valid(one._kite) and one.state in ATTACK:
 				his = one
 		if his == null:
-			_in_front = 0.0
-			doing = "post"
-			return _keep_post(kite)
-		if person.rival != his:
-			person.rival = his
-			person._past.clear()
-			person._past_velocity.clear()
-		# Always, so that he has seen him coming.
-		var asked := person.think(kite, delta)
-		if (his._kite.position - kite.position).dot(-kite.basis.z) > 0.0:
-			_in_front += delta
-			doing = "shoots" if _in_front >= first else "sees him"
-			asked.fire = asked.fire and _in_front >= first
-			return asked
-		_in_front = 0.0
-		doing = "lets him pass"
-		var line: Vector3 = Rival._flat(ilka.position - his._kite.position)
-		var wish := Steering.toward(kite, ilka.position + line.cross(Vector3.UP) * 15.0 + Vector3.UP * 20.0)
-		if his.state == Rival.WARN and float(kite.get(&"speed")) < 32.0:
-			wish.y = minf(wish.y, -6.0)
-		return Steering.ask(kite, wish)
+			_heard = -INF
+			misses = INF
+			doing = "near her"
+			return _keep_near(kite)
+		if _heard < 0.0:
+			_heard = _time
+			_late = maxf(chance.randfn(skill["react"], skill["spread"]), 0.0)
+			# Whoever misses the whistle hears it a second later.
+			_late += 1.0 if chance.randf() < skill["miss"] else 0.0
+			forget()
+		var asked := at_him(kite, his._kite, delta)
+		if _time - _heard < _late:
+			doing = "has not noticed"
+			return _keep_near(kite)
+		doing = "at him"
+		return asked
 
-	func _keep_post(kite: Node3D) -> KiteInput:
-		var her: Vector3 = Rival._flat(-ilka.basis.z)
-		var post := ilka.position - her * 200.0 + Vector3.UP * 50.0
-		var off := post - kite.position
-		var ahead := -off.dot(her)
-		var level := Vector2(off.x, off.z).length()
-		if level > 120.0 and ahead < 60.0:
-			return Steering.ask(kite, Steering.toward(kite, post + her * 60.0))
-		# As much of a bend as he is too fast for her.
-		var bend := deg_to_rad(clampf(30.0 + ahead * 0.5, 0.0, 45.0)) * signf(sin(_time * TAU / 8.0))
-		var wish := Steering.toward(kite, kite.position + (her * 100.0 + Vector3(off.x, 0.0, off.z) * 0.3).rotated(Vector3.UP, bend) + Vector3.UP * off.y)
+	func forget() -> void:
+		_past.clear()
+		_past_velocity.clear()
+		_last_aim = Vector3.ZERO
+
+	func at_him(kite: Node3D, him: Node3D, delta: float) -> KiteInput:
+		var model: FlightModel = kite.get(&"model")
+		var ahead := -kite.basis.z
+		var velocity: Vector3 = him.get(&"velocity")
+		misses = _miss(kite.position, ahead, him.position, velocity)
+		_past.append(him.position)
+		_past_velocity.append(velocity)
+		var lag: float = skill["lag"]
+		if lag > 0.0 and rad_to_deg(ahead.angle_to(him.position - kite.position)) > 55.0:
+			lag += 0.35
+		var back := maxi(0, _past.size() - 1 - roundi(lag / delta))
+		var seen := _past[back] + _past_velocity[back] * lag * 0.7
+		var aim := (seen + _past_velocity[back] * _bolt_time(kite.position, seen, _past_velocity[back]) * float(skill["lead"]) - kite.position).normalized()
+		_wander += _wander * (-delta / 0.4) + Vector2(chance.randfn(), chance.randfn()) * float(skill["wander"]) * sqrt(2.0 * delta / 0.4)
+		var right := ahead.cross(Vector3.UP).normalized()
+		var wish := (aim + right * deg_to_rad(_wander.x) + right.cross(ahead) * deg_to_rad(_wander.y)).normalized()
+		var narrow := maxf(cos(model.pitch), 0.3)
+		var turn := Vector2(ahead.x, ahead.z).angle_to(Vector2(wish.x, wish.z))
+		var rise := asin(clampf(wish.y, -1.0, 1.0))
+		var rate := Vector2(turn * narrow, 0.0) * float(skill["gain"])
+		if absf(turn) > deg_to_rad(25.0):
+			# In the turn the nose goes a little down, more the slower he is.
+			rise = minf(rise, deg_to_rad(-clampf((30.0 - model.speed) * 3.0, 0.0, 20.0)))
+		elif model.speed < 20.0:
+			rise = minf(rise, 0.0)
+		elif skill["wander"] == 0.0 and _last_aim != Vector3.ZERO:
+			# He goes along with the raider and does not lag behind him.
+			rate.x += Vector2(_last_aim.x, _last_aim.z).angle_to(Vector2(aim.x, aim.z)) / delta * narrow
+			rate.y += (asin(clampf(aim.y, -1.0, 1.0)) - asin(clampf(_last_aim.y, -1.0, 1.0))) / delta
+		_last_aim = aim
+		rate.y += (rise - model.pitch) * float(skill["gain"])
+		var asked := KiteInput.new()
+		asked.steer = (rate / model.turn_rate(model.speed)).clamp(-Vector2.ONE, Vector2.ONE)
+		if skill["wander"] == 0.0:
+			asked.fire = misses < SURE
+		else:
+			asked.fire = seen.distance_to(kite.position) < 220.0 and rad_to_deg(ahead.angle_to(aim)) < float(skill["cone"])
+		return asked
+
+	## s until a bolt from here meets somebody who flies on like this.
+	func _bolt_time(from: Vector3, at: Vector3, velocity: Vector3) -> float:
+		var time := 0.0
+		for i in 5:
+			time = (at + velocity * time - from).length() / bolt_speed
+		return time
+
+	func _miss(from: Vector3, way: Vector3, at: Vector3, velocity: Vector3) -> float:
+		var off := at - from
+		var closing := velocity - way * bolt_speed
+		var when := -off.dot(closing) / closing.length_squared()
+		return (off + closing * when).length() if when > 0.0 and when < reach else INF
+
+	## Her way, in bows from side to side over her, because he is the faster one: at 28 m/s or more, within 80 m.
+	func _keep_near(kite: Node3D) -> KiteInput:
 		var speed := float(kite.get(&"speed"))
-		if speed < 28.0:
-			wish.y = minf(wish.y, -4.0)
-		wish.z = clampf((speed - 30.0) * 0.4, 0.0, 1.0)
-		return Steering.ask(kite, wish)
+		var hers: Vector3 = ilka.get(&"velocity")
+		var along := Vector3(hers.x, 0.0, hers.z).normalized()
+		var across := along.cross(Vector3.UP)
+		var off := kite.position - ilka.position
+		var beside := off.dot(across)
+		if beside * _side > 20.0:
+			_side = -_side
+		var wanted := clampf(hers.length() - (off.dot(along) - place) * 0.35, 4.0, speed)
+		var sideways := sqrt(maxf(speed * speed - wanted * wanted, 0.0)) * _side
+		if absf(beside) > 60.0:
+			sideways = clampf(-beside * 0.5, -absf(sideways), absf(sideways))
+		var way := along * wanted + across * sideways
+		var ahead := -kite.basis.z
+		var turn := Vector2(ahead.x, ahead.z).angle_to(Vector2(way.x, way.z)) / deg_to_rad(28.0)
+		var nose := clampf((ilka.position.y + 35.0 - kite.position.y) * 0.5, -12.0, 8.0)
+		if speed < 31.0:
+			nose = minf(nose, (28.5 - speed) * -4.0 if speed < 28.5 else (speed - 28.5) * 3.0)
+		return Steering.ask(kite, Vector3(turn, maxf(nose, -20.0), 0.0))
+
+
+## The defender's aim alone, before any fight: somebody flies straight on 60 m ahead, level, then sinking and across.
+func test_aim(t: Check) -> void:
+	for how: Array in [["straight ahead", 0.0, 0.0], ["40 degrees across", 40.0, 0.0], ["his nose 20 degrees off", 0.0, 20.0]]:
+		Game.start_flight("first_flight", 1)
+		var world := Game.world
+		var defender := Defender.new("perfect")
+		var kite := world.add_kite(&"mark", Mark.new(), {"position": [0, HIGH, -60], "yaw": how[1], "speed": 32})
+		var aiming := Aiming.new()
+		aiming.defender = defender
+		aiming.him = kite
+		world.player.pilot = aiming
+		world.put(world.player, {"position": [0, HIGH, 0], "yaw": how[2], "speed": 32})
+		var count := {"fired": 0, "hits": 0}
+		var fired := func(by: Node3D, _at: Vector3, _way: Vector3) -> void: count["fired"] += int(by == world.player)
+		var hit := func(_mark: Node3D, by: Node3D, _damage: float, _at: Vector3) -> void: count["hits"] += int(by == world.player)
+		Events.bolt_fired.connect(fired)
+		Events.bolt_hit.connect(hit)
+		for i in 60 * 5:
+			kite.set(&"hull", 1000.0)
+			await t.tree.physics_frame
+		aiming.him = null
+		await t.ticks(60 * 2)
+		Events.bolt_fired.disconnect(fired)
+		Events.bolt_hit.disconnect(hit)
+		print("METAL AIM %s: %d bolts, %d hit" % [how[0], count["fired"], count["hits"]])
+		t.ok(count["fired"] >= 5 and count["hits"] >= 0.9 * count["fired"], "%s: %d of %d bolts hit" % [how[0], count["hits"], count["fired"]])
+		Game.to_title()
+
+
+class Aiming:
+	extends RefCounted
+	var defender: Defender
+	var him: Node3D
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		return defender.at_him(kite, him, delta) if him != null else KiteInput.new()
 
 
 ## Nobody helps her: each volley that hits costs a quarter, she falls at the fourth, and nobody ever fights the player.
@@ -156,57 +275,85 @@ func test_waves(t: Check) -> void:
 		var clean := 0
 		var home := 0
 		var times: Array[int] = []
-		var attacks := 0
-		var stopped := 0
 		var lost: Array = []
+		var all := [0, 0]
 		for number in fights:
-			var how := await _fight(t, who, number + 1)
+			var how := await _fight(who, number)
 			clean += int(how["home"] and how["lost"].is_empty())
 			home += int(how["home"])
-			if how["home"]:
-				times.append(how["time"])
-			attacks += how["attacks"]
-			stopped += how["stopped"]
+			times.append(how["time"])
 			lost.append_array(how["lost"])
-			print("METAL FIGHT %s %d: %s after %d s, lost [wave, s] %s, waves %s s, attacks %d, stopped before a bolt hit her %d" % [who, number + 1, "home" if how["home"] else "not home", how["time"], how["lost"], how["waves"], how["attacks"], how["stopped"]])
+			all[0] += how["stopped"]
+			all[1] += how["attacks"]
+			print("METAL FIGHT %s %d, %.0f m ahead of her: %s after %d s, lost [wave, s] %s, waves %s s, stopped %d of %d" % [who, number + 1, PLACES[number % 3], "home" if how["home"] else "not home", how["time"], how["lost"], how["waves"], how["stopped"], how["attacks"]])
 		times.sort()
-		print("METAL %s: home without losing a wave %d, home within 6 minutes %d of %d, median %d s, attacks stopped %d of %d, lost %s" % [who, clean, home, fights,
-				times[times.size() / 2] if not times.is_empty() else -1, stopped, attacks, lost])
+		print("METAL %s: home without losing a wave %d, home within 6 minutes %d of %d, median %d s, attacks stopped %d of %d, lost %s" % [who, clean, home, fights, times[times.size() / 2], all[0], all[1], lost])
 	t.ok(true, "flown")
 
 
-## All waves, a lost one again from its beginning, at most six minutes. Nobody there: until she falls.
-func _fight(t: Check, who: String, number: int) -> Dictionary:
+## Three waves, a lost one again from its beginning, at most six minutes. Nobody there: until she falls.
+func _fight(who: String, number: int) -> Dictionary:
 	var how := {"home": false, "time": 0, "lost": [], "waves": [], "attacks": 0, "stopped": 0}
 	var trace := OS.has_environment("KITEWAKE_TRACE")
 	var defender := Defender.new(who)
-	defender.person.chance.seed = hash("metal %s %d" % [who, number])
+	defender.chance.seed = hash("metal %s %d" % [who, number])
+	defender.place = PLACES[number % 3]
+	var dice := RandomNumberGenerator.new()
+	dice.seed = hash("start %d" % number)
+	var count := {"fired": 0}
+	var fired := func(by: Node3D, _at: Vector3, _way: Vector3) -> void: count["fired"] += int(by == Game.world.player)
+	Events.bolt_fired.connect(fired)
+	var tree: SceneTree = Engine.get_main_loop()
 	var seconds := 0.0
 	var wave := 0
-	var waves := int(Rules.num("fight.waves"))
 	var world := {}
-	while wave < waves and seconds < 360.0:
+	while wave < 3 and seconds < 360.0:
 		if world.is_empty():
 			world = _world(Straight.new() if who == "asleep" else defender)
+			(world["ilka"] as Guarded).volleys_most = VOLLEYS
+			_leg(world, 0.0)
+			var she: Node3D = world["kite"]
+			Game.world.put(Game.world.player, {"position": [she.position.x + dice.randf_range(-20.0, 20.0), she.position.y + 35.0, she.position.z - defender.place], "yaw": 0, "speed": 30})
 		var ilka: Guarded = world["ilka"]
 		var kite: Node3D = world["kite"]
+		var me: Node3D = Game.world.player
 		defender.ilka = kite
 		ilka.mend()
-		var raiders := _wave(kite, wave, int(Rules.num("fight.wave_size" if wave < waves - 1 else "fight.last_wave_size")))
-		defender.raiders.assign(raiders)
-		var warned := [0]
-		for one in raiders:
-			one.state_changed.connect(func(_from: StringName, to: StringName, _why: String) -> void: warned[0] += int(to == Rival.WARN))
+		var raiders: Array[Raider] = []
+		defender.raiders = raiders
+		var next := 0.0
+		var side := 1.0 if dice.randf() < 0.5 else -1.0
+		var now: Dictionary = {}
 		var ticks := 0
-		while ticks < 60 * MOST and kite.get(&"fallen") != true and raiders.any(func(one: Raider) -> bool: return one.state not in [Rival.FALL, Raider.HOME]):
-			await t.tree.physics_frame
+		while kite.get(&"fallen") != true and ticks < 60 * MOST:
+			if raiders.size() < WAVE and ticks >= next * 60.0:
+				raiders.append(_from_ahead(kite, "%d_%d" % [wave, raiders.size()], side * dice.randf_range(0.0, 20.0)))
+				side = -side
+				next += dice.randf_range(12.0, 15.0)
+			elif raiders.size() == WAVE and raiders.all(func(one: Raider) -> bool: return one.state in [Rival.FALL, Raider.HOME]):
+				break
+			await tree.physics_frame
 			ticks += 1
+			for one in raiders:
+				if one.state == Rival.WARN and now.is_empty():
+					var off := me.position - kite.position
+					now = {"by": one, "at": ticks, "could": -1.0, "along": off.dot(-kite.basis.z), "up": off.y, "speed": float(me.get(&"speed")), "fired": count["fired"], "volleys": ilka.volleys,
+							"far": one._kite.position.distance_to(me.position), "nose": rad_to_deg((-me.basis.z).angle_to(one._kite.position - me.position))}
+			if not now.is_empty():
+				var his: Raider = now["by"]
+				if now["could"] < 0.0 and his.state == Rival.WARN and defender.misses < Defender.SURE:
+					now["could"] = (ticks - now["at"]) / 60.0
+				if his.state in [Raider.HOME, Rival.FALL] or kite.get(&"fallen") == true:
+					var stopped: bool = his._bolts == 0
+					how["attacks"] += 1
+					how["stopped"] += int(stopped)
+					print("METAL ATTACK %s %d wave %d: he is %.0f m ahead of her, %.0f above, %.0f m/s, raider %.0f m away, %.0f degrees off his nose; %s; bolts %d; %s, volleys that hit her %d" % [who, number + 1, wave + 1, now["along"], now["up"], now["speed"], now["far"], now["nose"],
+							"could hit %.1f s before the first bolt" % (his.warning_seconds() - now["could"]) if now["could"] >= 0.0 else "could never hit", count["fired"] - now["fired"], "stopped" if stopped else "NOT stopped", ilka.volleys - now["volleys"]])
+					now = {}
 			if trace and ticks % 30 == 0:
-				var you := Game.world.player
-				print("NOTE w%d %5.1f %s, %.0f m from her, up %.0f, %.0f m/s, shots %.0f; %s; volleys %d" % [wave + 1, ticks / 60.0, defender.doing, you.position.distance_to(kite.position), you.position.y - kite.position.y, you.get(&"speed"), you.get(&"shots"), raiders.map(func(one: Raider) -> String: return "%s %.0f m, nose %.0f, up %.0f, %.0f from her" % [one.state, one._kite.position.distance_to(you.position), rad_to_deg((-you.basis.z).angle_to(one._kite.position - you.position)), one._kite.position.y - you.position.y, one._kite.position.distance_to(kite.position)] if one.state not in [Rival.FALL, Raider.HOME] else String(one.state)), ilka.volleys])
+				print("NOTE w%d %5.1f %s, %.0f m ahead of her, up %.0f, %.0f m/s, shots %.0f; %s; volleys %d" % [wave + 1, ticks / 60.0, defender.doing, (me.position - kite.position).dot(-kite.basis.z), me.position.y - kite.position.y, me.get(&"speed"), me.get(&"shots"),
+						raiders.filter(func(one: Raider) -> bool: return one.state not in [Rival.FALL, Raider.HOME]).map(func(one: Raider) -> String: return "%s %.0f m, nose %.0f, up %.0f, %.0f from her, %.0f m/s" % [one.state, one._kite.position.distance_to(me.position), rad_to_deg((-me.basis.z).angle_to(one._kite.position - me.position)), one._kite.position.y - me.position.y, one._kite.position.distance_to(kite.position), one._kite.get(&"speed")]), ilka.volleys])
 		seconds += ticks / 60.0
-		how["attacks"] += warned[0]
-		how["stopped"] += maxi(warned[0] - ilka.volleys, 0)
 		if kite.get(&"fallen") == true or ticks >= 60 * MOST:
 			how["lost"].append([wave + 1, roundi(ticks / 60.0)])
 			Game.to_title()
@@ -216,17 +363,83 @@ func _fight(t: Check, who: String, number: int) -> Dictionary:
 			continue
 		how["waves"].append(roundi(ticks / 60.0))
 		wave += 1
-		defender.raiders.clear()
-		if wave < waves:
-			await t.ticks(60 * int(Rules.num("fight.wave_gap")))
-			seconds += Rules.num("fight.wave_gap")
+		defender.raiders = []
+		if wave < 3:
+			# A wide bend between two waves, then straight on again.
+			_leg(world, 90.0 if dice.randf() < 0.5 else -90.0)
+			for i in 60 * 25:
+				await tree.physics_frame
+			seconds += 25.0
 		for one in raiders:
 			if is_instance_valid(one._kite):
 				Game.world.remove_kite(one._kite)
-	how["home"] = wave >= waves and seconds <= 360.0
+	Events.bolt_fired.disconnect(fired)
+	how["home"] = wave >= 3 and seconds <= 360.0
 	how["time"] = roundi(seconds)
 	Game.to_title()
 	return how
+
+
+## Her way from here: a bend of so many degrees with a radius of 330 m, about 23 s, then straight on.
+func _leg(world: Dictionary, bend: float) -> void:
+	var ilka: Guarded = world["ilka"]
+	var kite: Node3D = world["kite"]
+	var way := -kite.basis.z
+	way = Vector3(way.x, 0.0, way.z).normalized()
+	var at := Vector3(kite.position.x, HIGH, kite.position.z)
+	var path := PackedVector3Array()
+	for i in 9 if bend != 0.0 else 0:
+		way = way.rotated(Vector3.UP, deg_to_rad(bend / 9.0))
+		at += way * 330.0 * absf(deg_to_rad(bend / 9.0))
+		path.append(at)
+	for i in 8:
+		at += way * 400.0
+		path.append(at)
+	ilka.path.assign(Array(path))
+	ilka._next = 0
+
+
+func _from_ahead(ilka: Node3D, named: String, aside: float) -> Raider:
+	var raider := Raider.new()
+	raider.setup({"bird": "gannet", "target": "ilka", "ignores_you": true, "from_ahead": true, "busy_is_open": true})
+	for key: StringName in AHEAD:
+		raider._known[key] = AHEAD[key]
+	var hers: Vector3 = ilka.get(&"velocity")
+	var way := Vector3(hers.x, 0.0, hers.z).normalized().rotated(Vector3.UP, deg_to_rad(aside)) * AHEAD_FROM
+	var at := ilka.position + way + Vector3.DOWN * AHEAD_LOW
+	raider._kite = Game.world.add_kite(StringName("metal_%s" % named), raider, {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(way.x, way.z)), "speed": AHEAD[&"ahead_speed"]})
+	return raider
+
+
+## From ahead: he shoots once and is gone; hit before his first bolt he never shoots.
+func test_from_ahead(t: Check) -> void:
+	for hit: bool in [false, true]:
+		var world := _world(Straight.new())
+		var ilka: Guarded = world["ilka"]
+		ilka.volleys_most = VOLLEYS
+		_leg(world, 0.0)
+		var raider := _from_ahead(world["kite"], "one", 15.0)
+		var from := 0.0
+		var since := 0
+		for i in 60 * 30:
+			await t.tree.physics_frame
+			if raider.state == Rival.WARN and from == 0.0:
+				from = raider._distance
+				since = i
+				if hit:
+					Events.bolt_hit.emit(raider._kite, Game.world.player, 7.0, raider._kite.position)
+			if raider.state == Rival.VOLLEY and since > 0:
+				t.near((i - since) / 60.0, 4.0, 0.1, "s from whistle to volley")
+				t.near(raider._distance, 80.0, 25.0, "m, there he shoots")
+				since = 0
+			if raider.state == Raider.HOME:
+				break
+		t.near(from, 310.0, 10.0, "m, there he whistles")
+		t.equal(raider.state, Raider.HOME, "he comes only once")
+		await t.ticks(60 * 5)
+		t.equal(ilka.volleys, 0 if hit else 1, "volleys that hit her")
+		t.equal(raider.state, Raider.HOME, "for good")
+		Game.to_title()
 
 
 func _world(pilot: RefCounted) -> Dictionary:
@@ -240,12 +453,12 @@ func _world(pilot: RefCounted) -> Dictionary:
 	return {"ilka": ilka, "kite": world.add_kite(&"ilka", ilka, {"position": [0, HIGH, 0], "yaw": 0, "speed": 24})}
 
 
-func _wave(ilka: Node3D, wave := 0, many := 2) -> Array[Raider]:
+func _wave(ilka: Node3D, wave := 0, many := 2, from := 0.0) -> Array[Raider]:
 	var out: Array[Raider] = []
 	for i in many:
 		var raider := Raider.new()
 		raider.setup({"bird": "gannet", "target": "ilka", "ignores_you": true, "busy_is_open": true})
-		var way := Vector3.BACK.rotated(Vector3.UP, wave * 1.7 + i * 0.5) * 330.0
+		var way := Vector3.BACK.rotated(Vector3.UP, from + wave * 1.7 + i * 0.5) * 330.0
 		var at := ilka.position + way + Vector3.UP * 60.0
 		raider._kite = Game.world.add_kite(StringName("metal_%d_%d" % [wave, i]), raider, {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(way.x, way.z)), "speed": 32})
 		out.append(raider)

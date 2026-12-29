@@ -116,24 +116,28 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 
 ## 6. Where the flights stand (29 December, evening)
 
-Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratchpad/levels/m10b` (main 17e1537 plus flight 8's hand-over plus the later flights). Times are of scripted pilots, not people.
+Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratchpad/levels/m10b` (main c09890d plus flight 8's hand-over plus the later flights). Times are of scripted pilots, not people.
 
 | Flight | State | Figures | Still to do |
 |---|---|---|---|
-| 8 | handed over: `project/levels/handover-flight-8/` | 34 of 34 checks | lands with Halfloaf's second bake; then delete `flights/unfinished/the_goose.json` |
+| 8 | passes on Halfloaf's second bake: 13 of 13 | careful 115–121, beginner 106, clumsy 117–272 s with one fall | `project/levels/handover-flight-8/`; lands with that bake, then delete `flights/unfinished/the_goose.json` |
 | 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | fly again after Ladle's bake (Arne's deck and shoulder) |
-| 10b | lands in every order | 182–227 s, only Gran 76 s | Sten first: two pilots brushed the mountain; being flown again |
-| 15 | passes, 2 of 2 | 84–100 s; wrong side costs 27–36 s; never below 171 m | the usual three pilots; fly again after Goat island's bake |
-| 9 | 3 of 4 | 122–232 s, one beginner 296 s with a fall | everybody touches (1016,180,2683) after Pim, on the rough Halfloaf: look again on the bake |
-| 16 | built, same Goat island as 15 | – | fly again after the bake |
-| 13 | second gap still open | – | see below |
-| 14 | decided, to be flown | two herons 77–84 s | see below |
-| 11 | waits for npc's change to `pilots/fergus.gd` | – | ringing high draws him out |
-| 18 | uncommitted work in the tree: `cover.gd`, `piece.gd`, `facts.gd`, `bout.gd` | `project/levels/flight-18/` | do not overwrite |
-| Crack | Gorge flown by 12 pilots | – | again on A's lighter bake |
+| 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in the PC package `for-pc2/` beside m10b, then hand over |
+| 15 | passes, usual three pilots too | careful 97–98, beginner 99–104, clumsy 117–122 s; wrong side costs 27–36 s | in the PC package; fly again after Goat island's bake |
+| 9 | on the second bake: 122–202 s, no falls of their own except one | – | the touch after Pim was the pilot, not the way (he flew at the hill); flying again |
+| 16 | passes on Halfloaf's second bake: 5 of 5 | 206 and 252 s | once more after Goat island's bake, then hand over |
+| 13 | being flown | – | fault found: the lamps ahead turned back at the step "behind" and caught everybody; mended |
+| 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | hand over; pale edge at night before qa |
+| 11 | first half: going to his bell is quicker than refusing it (26–144 s against 81–281) | – | being flown again with the hull counted |
+| 18 | in main since d6d2390 | `project/levels/flight-18/` | fly it to the designer's limits |
+| Crack | A's lighter rock (`light.bin`): 12 of 12 pilots through, no falls | out of the hill in 8–25 s; clumsy 3–5 knocks | once more with houses when A's Doorstep bake is in main |
 
-**"Wrong way" is no longer said within 450 m of the deck** (`land.gd`, `post.gd`); this also holds in flights 1 and 2.
+**"Wrong way" is no longer said within 450 m of the deck** (`land.gd`, `post.gd`), but whoever has flown past the deck is still told; this also holds in flights 1 and 2.
 
 **13.** Clouds must be 220 m wide; 140 is too small to circle in. Banks at z 400, 760, 1120 and 1480. The patrol stands right at checkpoints with these starts: second cloud, Vesna 455; third, patrol_3 130; fourth, patrol_2 80. From the very start no start catches whoever rushes yet: Vesna's best (100) fills her sight to 0.75, and 1 means caught; at the fourth cloud patrol_2 (325) reaches 0.82.
 
-**14.** Straight up never reaches the lamp and one alone needs 41 s: both as wanted. With gannet or wren there is one whistle, 59–66 s. Two herons give four whistles (18, 26, 45, 59 s) and 77–84 s. Never slipping is still unpunished. Designer, 29 December: both raiders are herons, nothing new from npc; column 2.5, cold air 3, start 180 at 27 m/s stay. Limits, five runs a line: beginner median 70–150 s, all light the lamp; clumsy 4 of 5; two whistles in every run, each bird at least once; up outside the column never 260 in 150 s. Never slipping: fly five, write down time and hull, no limit. First one run that prints how far each bolt passes that pilot: npc measured 16–17 hull per attack, I saw 0. A miss goes to him, no further values. The pale edge at night is still needed before qa. Lines 190, 200 and hint_2 are out.
+**14.** Straight up never reaches the lamp and one alone needs 41 s: both as wanted. With gannet or wren there is one whistle, 59–66 s. Two herons give four whistles (18, 26, 45, 59 s) and 77–84 s.  Designer, 29 December: both raiders are herons, nothing new from npc; column 2.5, cold air 3, start 180 at 27 m/s stay. Limits, five runs a line: beginner median 70–150 s, all light the lamp; clumsy 4 of 5; two whistles in every run, each bird at least once; up outside the column never 260 in 150 s. Never slipping: fly five, write down time and hull, no limit. First one run that prints how far each bolt passes that pilot: npc measured 16–17 hull per attack, I saw 0 (my mistake: hull counts to 100; in truth all six bolts hit, 36 hull). A miss goes to him, no further values. The pale edge at night is still needed before qa. Lines 190, 200 and hint_2 are out.
+
+**For qa, 10b.** At the start the arrow leads to Hob. Fly high over his house without landing: the mountain lies straight ahead. Do you see it in time?
+
+**For qa, 14.** The designer lowered the beginner's limit from 70 to 65 s after the measurement. All figures are simulated, five runs a line; nobody has flown it. Before you begin, the raiders need their pale edge at night. Does the hull on the screen go down when you do not slip?

@@ -430,6 +430,7 @@ func _restore(kept: Dictionary) -> void:
 	facts.back_at = facts.seconds
 	_groups.assign(kept["groups"])
 	_times = kept["times"]
+	facts.said_times = _times
 	facts.spilt = kept["spilt"]
 	facts.spilling = 0.0
 	_hinted.clear()
@@ -480,6 +481,7 @@ func _keep_near(delta: float) -> void:
 		Events.goal_changed.emit(flight["steps"][step]["goal"])
 	_lost += delta
 	if _lost > LOST_SECONDS:
+		facts.moved_at = facts.seconds # also before: a piece asks while it begins again
 		back_to_checkpoint()
 		facts.moved_at = facts.seconds
 
@@ -728,6 +730,7 @@ func _say(key: String, line: Dictionary) -> void:
 	_voice_free = (facts.seconds if _cuts(line) else maxf(_voice_free, facts.seconds)) + reading_seconds(text)
 	facts.said[key] = _voice_free
 	_times[key] = _times.get(key, 0) + 1
+	facts.said_times = _times
 	Events.line_spoken.emit(who, words)
 
 

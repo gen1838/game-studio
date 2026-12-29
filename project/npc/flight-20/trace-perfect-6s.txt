@@ -1,0 +1,339 @@
+METAL ATTACKS perfect 1 [wave, s to nose on him, s left then, stopped]: [[1, 7.2, -1.2, false], [1, 5.7, 0.3, false], [1, 0.3, 5.7, true], [2, -1.0, -1.0, false], [2, -1.0, -1.0, false], [2, -1.0, -1.0, false], [2, -1.0, -1.0, false], [2, -1.0, -1.0, true], [2, 2.8, 3.2, true], [3, -1.0, -1.0, false], [3, 7.3, -1.2, false], [3, -1.0, -1.0, false], [3, -1.0, -1.0, false]]
+METAL FIGHT perfect 1: not home after 443 s, lost [wave, s] [[2, 146], [3, 118]], waves [99, 31] s, attacks 13, stopped before a bolt hit her 3
+METAL ATTACKS perfect 2 [wave, s to nose on him, s left then, stopped]: [[1, 10.6, -4.6, false], [1, 4.2, 1.8, true], [1, 0.9, 5.1, true], [2, 0.7, 5.3, true], [2, 0.8, 5.2, true], [3, 7.6, -1.6, false], [3, -1.0, -1.0, false], [3, 6.0, 0.0, false], [3, -1.0, -1.0, true], [3, 1.8, 4.2, true]]
+METAL FIGHT perfect 2: home after 312 s, lost [wave, s] [], waves [87, 31, 144] s, attacks 10, stopped before a bolt hit her 6
+METAL ATTACKS perfect 3 [wave, s to nose on him, s left then, stopped]: [[1, -1.0, -1.0, false], [1, 4.4, 1.6, false], [1, -1.0, -1.0, false], [1, -1.0, -1.0, true], [1, -1.0, -1.0, false], [1, 2.1, 3.9, false], [1, 2.4, 3.6, true], [2, 1.5, 4.5, true], [2, -1.0, -1.0, true], [3, 6.4, -0.4, false], [3, -1.0, -1.0, false], [3, -1.0, -1.0, false], [3, -1.0, -1.0, false]]
+METAL FIGHT perfect 3: not home after 386 s, lost [wave, s] [[1, 134], [3, 104]], waves [62, 36] s, attacks 13, stopped before a bolt hit her 4
+METAL perfect: home without losing a wave 1, home within 6 minutes 1 of 3, median 312 s, attacks stopped 13 of 36, lost [[2, 146], [3, 118], [1, 134], [3, 104]]
+
+First 330 half seconds.
+w1   0.5 near her, 67 m from her, up 20, 28 m/s, shots 12; ["gain 404 m, nose 78, up 43, 347 from her", "gain 411 m, nose 100, up 43, 352 from her"]; volleys 0
+w1   1.0 near her, 62 m from her, up 20, 27 m/s, shots 12; ["gain 412 m, nose 49, up 49, 359 from her", "gain 424 m, nose 69, up 49, 369 from her"]; volleys 0
+w1   1.5 near her, 55 m from her, up 20, 27 m/s, shots 12; ["gain 419 m, nose 57, up 54, 373 from her", "gain 433 m, nose 75, up 54, 386 from her"]; volleys 0
+w1   2.0 near her, 50 m from her, up 20, 28 m/s, shots 12; ["gain 428 m, nose 69, up 60, 388 from her", "gain 445 m, nose 86, up 60, 403 from her"]; volleys 0
+w1   2.5 near her, 47 m from her, up 20, 28 m/s, shots 12; ["get_behind 440 m, nose 72, up 66, 404 from her", "get_behind 459 m, nose 88, up 66, 421 from her"]; volleys 0
+w1   3.0 near her, 43 m from her, up 20, 28 m/s, shots 12; ["get_behind 450 m, nose 73, up 71, 418 from her", "get_behind 470 m, nose 87, up 71, 436 from her"]; volleys 0
+w1   3.5 near her, 40 m from her, up 20, 29 m/s, shots 12; ["get_behind 454 m, nose 74, up 74, 426 from her", "get_behind 471 m, nose 84, up 74, 441 from her"]; volleys 0
+w1   4.0 near her, 36 m from her, up 20, 29 m/s, shots 12; ["get_behind 448 m, nose 73, up 76, 426 from her", "get_behind 462 m, nose 79, up 76, 437 from her"]; volleys 0
+w1   4.5 near her, 33 m from her, up 20, 29 m/s, shots 12; ["get_behind 434 m, nose 70, up 76, 418 from her", "get_behind 444 m, nose 74, up 77, 427 from her"]; volleys 0
+w1   5.0 near her, 29 m from her, up 20, 29 m/s, shots 12; ["get_behind 414 m, nose 62, up 76, 406 from her", "get_behind 425 m, nose 66, up 77, 415 from her"]; volleys 0
+w1   5.5 near her, 26 m from her, up 20, 29 m/s, shots 12; ["get_behind 392 m, nose 45, up 75, 394 from her", "get_behind 404 m, nose 49, up 77, 405 from her"]; volleys 0
+w1   6.0 near her, 27 m from her, up 20, 27 m/s, shots 12; ["get_behind 365 m, nose 17, up 75, 382 from her", "get_behind 378 m, nose 19, up 76, 394 from her"]; volleys 0
+w1   6.5 near her, 37 m from her, up 20, 26 m/s, shots 12; ["get_behind 336 m, nose 24, up 74, 371 from her", "get_behind 350 m, nose 21, up 76, 384 from her"]; volleys 0
+w1   7.0 near her, 51 m from her, up 19, 25 m/s, shots 12; ["get_behind 310 m, nose 54, up 74, 359 from her", "get_behind 323 m, nose 51, up 76, 373 from her"]; volleys 0
+w1   7.5 near her, 67 m from her, up 19, 23 m/s, shots 12; ["get_behind 289 m, nose 84, up 74, 348 from her", "get_behind 302 m, nose 81, up 76, 362 from her"]; volleys 0
+w1   8.0 near her, 83 m from her, up 18, 22 m/s, shots 12; ["get_behind 272 m, nose 112, up 75, 337 from her", "get_behind 285 m, nose 109, up 76, 352 from her"]; volleys 0
+w1   8.5 near her, 96 m from her, up 17, 21 m/s, shots 12; ["get_behind 259 m, nose 137, up 75, 327 from her", "get_behind 271 m, nose 135, up 76, 341 from her"]; volleys 0
+w1   9.0 near her, 105 m from her, up 16, 20 m/s, shots 12; ["get_behind 248 m, nose 159, up 75, 317 from her", "get_behind 260 m, nose 157, up 76, 332 from her"]; volleys 0
+w1   9.5 near her, 112 m from her, up 16, 19 m/s, shots 12; ["get_behind 237 m, nose 165, up 75, 308 from her", "get_behind 249 m, nose 166, up 76, 322 from her"]; volleys 0
+w1  10.0 near her, 117 m from her, up 15, 19 m/s, shots 12; ["get_behind 225 m, nose 155, up 75, 299 from her", "get_behind 237 m, nose 157, up 76, 313 from her"]; volleys 0
+w1  10.5 near her, 120 m from her, up 14, 20 m/s, shots 12; ["get_behind 212 m, nose 150, up 75, 291 from her", "dive 224 m, nose 151, up 75, 303 from her"]; volleys 0
+w1  11.0 near her, 122 m from her, up 13, 21 m/s, shots 12; ["get_behind 199 m, nose 148, up 75, 284 from her", "dive 209 m, nose 146, up 71, 289 from her"]; volleys 0
+w1  11.5 near her, 124 m from her, up 13, 22 m/s, shots 12; ["get_behind 187 m, nose 148, up 75, 276 from her", "dive 196 m, nose 142, up 66, 274 from her"]; volleys 0
+w1  12.0 at him, 125 m from her, up 12, 23 m/s, shots 12; ["get_behind 174 m, nose 145, up 75, 269 from her", "warn 183 m, nose 134, up 60, 259 from her"]; volleys 0
+w1  12.5 at him, 123 m from her, up 12, 22 m/s, shots 12; ["get_behind 159 m, nose 124, up 75, 258 from her", "warn 166 m, nose 107, up 54, 244 from her"]; volleys 0
+w1  13.0 at him, 121 m from her, up 13, 20 m/s, shots 12; ["get_behind 142 m, nose 102, up 73, 245 from her", "warn 145 m, nose 82, up 48, 229 from her"]; volleys 0
+w1  13.5 at him, 123 m from her, up 13, 18 m/s, shots 12; ["get_behind 125 m, nose 83, up 72, 232 from her", "warn 119 m, nose 62, up 41, 214 from her"]; volleys 0
+w1  14.0 at him, 130 m from her, up 13, 17 m/s, shots 12; ["get_behind 115 m, nose 66, up 72, 227 from her", "warn 92 m, nose 45, up 36, 200 from her"]; volleys 0
+w1  14.5 at him, 142 m from her, up 12, 17 m/s, shots 12; ["get_behind 112 m, nose 58, up 73, 230 from her", "warn 65 m, nose 43, up 32, 185 from her"]; volleys 0
+w1  15.0 at him, 154 m from her, up 10, 18 m/s, shots 12; ["get_behind 109 m, nose 62, up 75, 231 from her", "warn 43 m, nose 55, up 29, 171 from her"]; volleys 0
+w1  15.5 at him, 165 m from her, up 8, 17 m/s, shots 12; ["get_behind 104 m, nose 68, up 77, 227 from her", "warn 34 m, nose 67, up 26, 157 from her"]; volleys 0
+w1  16.0 at him, 173 m from her, up 6, 17 m/s, shots 12; ["get_behind 98 m, nose 76, up 79, 218 from her", "warn 41 m, nose 67, up 23, 144 from her"]; volleys 0
+w1  16.5 at him, 180 m from her, up 4, 17 m/s, shots 12; ["get_behind 91 m, nose 84, up 81, 208 from her", "warn 56 m, nose 57, up 21, 130 from her"]; volleys 0
+w1  17.0 at him, 184 m from her, up 3, 17 m/s, shots 12; ["get_behind 86 m, nose 92, up 83, 201 from her", "warn 72 m, nose 42, up 18, 117 from her"]; volleys 0
+w1  17.5 at him, 188 m from her, up 1, 17 m/s, shots 12; ["get_behind 86 m, nose 99, up 85, 202 from her", "warn 87 m, nose 27, up 16, 103 from her"]; volleys 0
+w1  18.0 at him, 190 m from her, up -1, 17 m/s, shots 12; ["get_behind 91 m, nose 103, up 88, 214 from her", "volley 102 m, nose 20, up 15, 90 from her"]; volleys 0
+w1  18.5 at him, 193 m from her, up -3, 19 m/s, shots 12; ["get_behind 101 m, nose 113, up 91, 235 from her", "volley 117 m, nose 19, up 13, 78 from her"]; volleys 0
+w1  19.0 at him, 194 m from her, up -5, 20 m/s, shots 12; ["get_behind 117 m, nose 119, up 93, 263 from her", "pass 130 m, nose 11, up 13, 65 from her"]; volleys 1
+w1  19.5 at him, 195 m from her, up -4, 20 m/s, shots 10; ["get_behind 132 m, nose 121, up 94, 292 from her", "pass 143 m, nose 0, up 14, 54 from her"]; volleys 1
+w1  20.0 at him, 196 m from her, up -3, 20 m/s, shots 7; ["get_behind 147 m, nose 131, up 94, 318 from her", "pass 155 m, nose 1, up 14, 43 from her"]; volleys 1
+w1  20.5 at him, 197 m from her, up -2, 21 m/s, shots 5; ["get_behind 159 m, nose 138, up 94, 336 from her", "pass 166 m, nose 1, up 15, 34 from her"]; volleys 1
+w1  21.0 near her, 198 m from her, up -2, 21 m/s, shots 4; ["get_behind 166 m, nose 146, up 95, 347 from her", "home"]; volleys 1
+w1  21.5 near her, 198 m from her, up -3, 22 m/s, shots 4; ["get_behind 168 m, nose 148, up 95, 349 from her", "home"]; volleys 1
+w1  22.0 near her, 199 m from her, up -3, 23 m/s, shots 4; ["get_behind 164 m, nose 148, up 96, 344 from her", "home"]; volleys 1
+w1  22.5 near her, 199 m from her, up -4, 24 m/s, shots 4; ["get_behind 159 m, nose 147, up 96, 336 from her", "home"]; volleys 1
+w1  23.0 near her, 198 m from her, up -5, 24 m/s, shots 4; ["get_behind 153 m, nose 145, up 95, 327 from her", "home"]; volleys 1
+w1  23.5 near her, 198 m from her, up -6, 25 m/s, shots 5; ["get_behind 147 m, nose 143, up 95, 318 from her", "home"]; volleys 1
+w1  24.0 near her, 196 m from her, up -7, 26 m/s, shots 5; ["get_behind 140 m, nose 140, up 95, 308 from her", "home"]; volleys 1
+w1  24.5 near her, 195 m from her, up -6, 26 m/s, shots 5; ["get_behind 133 m, nose 133, up 94, 297 from her", "home"]; volleys 1
+w1  25.0 near her, 193 m from her, up -6, 26 m/s, shots 5; ["get_behind 127 m, nose 126, up 93, 285 from her", "home"]; volleys 1
+w1  25.5 near her, 192 m from her, up -5, 26 m/s, shots 5; ["get_behind 119 m, nose 130, up 91, 273 from her", "home"]; volleys 1
+w1  26.0 near her, 191 m from her, up -5, 26 m/s, shots 6; ["get_behind 113 m, nose 117, up 91, 261 from her", "home"]; volleys 1
+w1  26.5 near her, 189 m from her, up -5, 26 m/s, shots 6; ["get_behind 108 m, nose 121, up 90, 248 from her", "home"]; volleys 1
+w1  27.0 near her, 188 m from her, up -4, 26 m/s, shots 6; ["get_behind 103 m, nose 108, up 89, 235 from her", "home"]; volleys 1
+w1  27.5 near her, 186 m from her, up -4, 26 m/s, shots 6; ["get_behind 100 m, nose 105, up 89, 222 from her", "home"]; volleys 1
+w1  28.0 near her, 182 m from her, up -3, 26 m/s, shots 7; ["get_behind 101 m, nose 98, up 88, 210 from her", "home"]; volleys 1
+w1  28.5 near her, 175 m from her, up -3, 26 m/s, shots 7; ["get_behind 111 m, nose 95, up 88, 203 from her", "home"]; volleys 1
+w1  29.0 near her, 164 m from her, up -1, 26 m/s, shots 7; ["get_behind 125 m, nose 101, up 87, 202 from her", "home"]; volleys 1
+w1  29.5 near her, 152 m from her, up -1, 26 m/s, shots 7; ["get_behind 138 m, nose 97, up 87, 199 from her", "home"]; volleys 1
+w1  30.0 near her, 139 m from her, up -0, 26 m/s, shots 7; ["get_behind 152 m, nose 103, up 86, 198 from her", "home"]; volleys 1
+w1  30.5 near her, 127 m from her, up 1, 26 m/s, shots 8; ["get_behind 167 m, nose 101, up 85, 200 from her", "home"]; volleys 1
+w1  31.0 near her, 115 m from her, up 0, 26 m/s, shots 8; ["get_behind 182 m, nose 104, up 85, 205 from her", "home"]; volleys 1
+w1  31.5 near her, 104 m from her, up 1, 26 m/s, shots 8; ["get_behind 197 m, nose 108, up 84, 212 from her", "home"]; volleys 1
+w1  32.0 near her, 93 m from her, up 1, 26 m/s, shots 8; ["get_behind 211 m, nose 108, up 84, 220 from her", "home"]; volleys 1
+w1  32.5 near her, 84 m from her, up 1, 26 m/s, shots 8; ["get_behind 222 m, nose 115, up 84, 226 from her", "home"]; volleys 1
+w1  33.0 near her, 76 m from her, up 2, 26 m/s, shots 9; ["get_behind 226 m, nose 117, up 83, 226 from her", "home"]; volleys 1
+w1  33.5 near her, 69 m from her, up 1, 26 m/s, shots 9; ["get_behind 222 m, nose 117, up 83, 220 from her", "home"]; volleys 1
+w1  34.0 near her, 62 m from her, up 2, 26 m/s, shots 9; ["get_behind 212 m, nose 121, up 83, 210 from her", "home"]; volleys 1
+w1  34.5 near her, 56 m from her, up 2, 26 m/s, shots 9; ["get_behind 199 m, nose 128, up 84, 200 from her", "home"]; volleys 1
+w1  35.0 near her, 53 m from her, up 2, 26 m/s, shots 10; ["get_behind 189 m, nose 148, up 85, 192 from her", "home"]; volleys 1
+w1  35.5 near her, 53 m from her, up 2, 26 m/s, shots 10; ["get_behind 187 m, nose 147, up 86, 193 from her", "home"]; volleys 1
+w1  36.0 near her, 53 m from her, up 2, 26 m/s, shots 10; ["get_behind 195 m, nose 147, up 86, 206 from her", "home"]; volleys 1
+w1  36.5 near her, 54 m from her, up 3, 26 m/s, shots 10; ["get_behind 214 m, nose 158, up 86, 228 from her", "home"]; volleys 1
+w1  37.0 near her, 53 m from her, up 3, 26 m/s, shots 10; ["get_behind 242 m, nose 152, up 87, 256 from her", "home"]; volleys 1
+w1  37.5 near her, 52 m from her, up 3, 26 m/s, shots 11; ["dive 274 m, nose 164, up 88, 286 from her", "home"]; volleys 1
+w1  38.0 near her, 51 m from her, up 4, 26 m/s, shots 11; ["dive 303 m, nose 157, up 88, 312 from her", "home"]; volleys 1
+w1  38.5 near her, 50 m from her, up 4, 26 m/s, shots 11; ["dive 327 m, nose 163, up 89, 331 from her", "home"]; volleys 1
+w1  39.0 near her, 49 m from her, up 5, 26 m/s, shots 11; ["dive 342 m, nose 159, up 89, 342 from her", "home"]; volleys 1
+w1  39.5 near her, 47 m from her, up 4, 26 m/s, shots 11; ["dive 348 m, nose 156, up 90, 344 from her", "home"]; volleys 1
+w1  40.0 near her, 45 m from her, up 5, 26 m/s, shots 12; ["dive 346 m, nose 157, up 87, 339 from her", "home"]; volleys 1
+w1  40.5 near her, 43 m from her, up 5, 26 m/s, shots 12; ["dive 339 m, nose 152, up 83, 331 from her", "home"]; volleys 1
+w1  41.0 near her, 41 m from her, up 6, 26 m/s, shots 12; ["dive 330 m, nose 157, up 77, 321 from her", "home"]; volleys 1
+w1  41.5 near her, 39 m from her, up 6, 26 m/s, shots 12; ["dive 320 m, nose 151, up 72, 310 from her", "home"]; volleys 1
+w1  42.0 near her, 36 m from her, up 7, 26 m/s, shots 12; ["dive 309 m, nose 155, up 66, 297 from her", "home"]; volleys 1
+w1  42.5 near her, 33 m from her, up 7, 26 m/s, shots 12; ["dive 296 m, nose 151, up 61, 284 from her", "home"]; volleys 1
+w1  43.0 near her, 28 m from her, up 8, 26 m/s, shots 12; ["dive 283 m, nose 150, up 54, 269 from her", "home"]; volleys 1
+w1  43.5 at him, 22 m from her, up 8, 25 m/s, shots 12; ["warn 268 m, nose 134, up 49, 251 from her", "home"]; volleys 1
+w1  44.0 at him, 25 m from her, up 8, 24 m/s, shots 12; ["warn 249 m, nose 106, up 44, 230 from her", "home"]; volleys 1
+w1  44.5 at him, 37 m from her, up 9, 22 m/s, shots 12; ["warn 224 m, nose 81, up 38, 208 from her", "home"]; volleys 1
+w1  45.0 at him, 53 m from her, up 10, 21 m/s, shots 12; ["warn 197 m, nose 59, up 32, 185 from her", "home"]; volleys 1
+w1  45.5 at him, 68 m from her, up 11, 19 m/s, shots 12; ["warn 168 m, nose 41, up 25, 163 from her", "home"]; volleys 1
+w1  46.0 at him, 81 m from her, up 11, 18 m/s, shots 12; ["warn 140 m, nose 28, up 20, 142 from her", "home"]; volleys 1
+w1  46.5 at him, 92 m from her, up 10, 17 m/s, shots 12; ["warn 115 m, nose 21, up 16, 121 from her", "home"]; volleys 1
+w1  47.0 at him, 101 m from her, up 9, 17 m/s, shots 12; ["warn 94 m, nose 19, up 12, 101 from her", "home"]; volleys 1
+w1  47.5 at him, 108 m from her, up 7, 16 m/s, shots 12; ["warn 81 m, nose 18, up 9, 82 from her", "home"]; volleys 1
+w1  48.0 at him, 113 m from her, up 6, 16 m/s, shots 12; ["warn 78 m, nose 17, up 6, 64 from her", "home"]; volleys 1
+w1  48.5 at him, 117 m from her, up 4, 16 m/s, shots 12; ["warn 82 m, nose 15, up 4, 47 from her", "home"]; volleys 1
+w1  49.0 at him, 120 m from her, up 3, 16 m/s, shots 12; ["warn 93 m, nose 6, up 2, 31 from her", "home"]; volleys 1
+w1  49.5 at him, 123 m from her, up 2, 17 m/s, shots 9; ["volley 106 m, nose 4, up -1, 17 from her", "home"]; volleys 2
+w1  50.0 at him, 125 m from her, up 2, 18 m/s, shots 7; ["volley 120 m, nose 1, up -2, 5 from her", "home"]; volleys 2
+w1  50.5 at him, 127 m from her, up 2, 18 m/s, shots 5; ["pass 133 m, nose 6, up -0, 6 from her", "home"]; volleys 2
+w1  51.0 near her, 129 m from her, up -0, 20 m/s, shots 5; ["leave 141 m, nose 17, up 11, 16 from her", "home"]; volleys 2
+w1  51.5 near her, 130 m from her, up -2, 20 m/s, shots 5; ["leave 148 m, nose 20, up 21, 26 from her", "home"]; volleys 2
+w1  52.0 near her, 131 m from her, up -2, 21 m/s, shots 5; ["leave 155 m, nose 27, up 28, 33 from her", "home"]; volleys 2
+w1  52.5 near her, 133 m from her, up -3, 22 m/s, shots 5; ["leave 162 m, nose 31, up 34, 40 from her", "home"]; volleys 2
+w1  53.0 near her, 133 m from her, up -4, 23 m/s, shots 5; ["leave 167 m, nose 32, up 40, 47 from her", "home"]; volleys 2
+w1  53.5 near her, 134 m from her, up -5, 24 m/s, shots 5; ["leave 172 m, nose 33, up 46, 53 from her", "home"]; volleys 2
+w1  54.0 near her, 133 m from her, up -6, 25 m/s, shots 5; ["leave 176 m, nose 35, up 51, 58 from her", "home"]; volleys 2
+w1  54.5 near her, 133 m from her, up -7, 26 m/s, shots 6; ["leave 179 m, nose 36, up 57, 63 from her", "home"]; volleys 2
+w1  55.0 near her, 132 m from her, up -7, 26 m/s, shots 6; ["leave 181 m, nose 32, up 62, 67 from her", "home"]; volleys 2
+w1  55.5 near her, 131 m from her, up -7, 26 m/s, shots 6; ["leave 182 m, nose 37, up 65, 71 from her", "home"]; volleys 2
+w1  56.0 near her, 130 m from her, up -6, 26 m/s, shots 6; ["leave 182 m, nose 32, up 65, 72 from her", "home"]; volleys 2
+w1  56.5 near her, 129 m from her, up -6, 26 m/s, shots 7; ["leave 182 m, nose 37, up 65, 73 from her", "home"]; volleys 2
+w1  57.0 near her, 127 m from her, up -5, 26 m/s, shots 7; ["leave 182 m, nose 35, up 64, 74 from her", "home"]; volleys 2
+w1  57.5 near her, 126 m from her, up -5, 26 m/s, shots 7; ["leave 183 m, nose 35, up 65, 76 from her", "home"]; volleys 2
+w1  58.0 near her, 125 m from her, up -4, 26 m/s, shots 7; ["leave 183 m, nose 39, up 65, 77 from her", "home"]; volleys 2
+w1  58.5 near her, 124 m from her, up -4, 26 m/s, shots 7; ["leave 184 m, nose 35, up 66, 79 from her", "home"]; volleys 2
+w1  59.0 near her, 122 m from her, up -4, 26 m/s, shots 8; ["leave 184 m, nose 41, up 66, 81 from her", "home"]; volleys 2
+w1  59.5 near her, 120 m from her, up -3, 26 m/s, shots 8; ["leave 185 m, nose 36, up 66, 84 from her", "home"]; volleys 2
+w1  60.0 near her, 115 m from her, up -3, 26 m/s, shots 8; ["gain 186 m, nose 43, up 67, 89 from her", "home"]; volleys 2
+w1  60.5 near her, 105 m from her, up -2, 26 m/s, shots 8; ["gain 187 m, nose 43, up 67, 99 from her", "home"]; volleys 2
+w1  61.0 near her, 93 m from her, up -2, 26 m/s, shots 8; ["gain 191 m, nose 50, up 71, 114 from her", "home"]; volleys 2
+w1  61.5 near her, 79 m from her, up -1, 26 m/s, shots 9; ["gain 195 m, nose 59, up 75, 131 from her", "home"]; volleys 2
+w1  62.0 near her, 65 m from her, up 0, 26 m/s, shots 9; ["gain 202 m, nose 63, up 79, 150 from her", "home"]; volleys 2
+w1  62.5 near her, 51 m from her, up 0, 26 m/s, shots 9; ["gain 211 m, nose 82, up 85, 169 from her", "home"]; volleys 2
+w1  63.0 near her, 42 m from her, up -1, 26 m/s, shots 9; ["get_behind 225 m, nose 102, up 90, 190 from her", "home"]; volleys 2
+w1  63.5 near her, 35 m from her, up -1, 26 m/s, shots 9; ["get_behind 241 m, nose 107, up 93, 211 from her", "home"]; volleys 2
+w1  64.0 near her, 28 m from her, up -0, 26 m/s, shots 10; ["get_behind 255 m, nose 109, up 94, 230 from her", "home"]; volleys 2
+w1  64.5 near her, 22 m from her, up 0, 26 m/s, shots 10; ["get_behind 263 m, nose 113, up 93, 243 from her", "home"]; volleys 2
+w1  65.0 near her, 17 m from her, up 0, 26 m/s, shots 10; ["get_behind 263 m, nose 105, up 92, 248 from her", "home"]; volleys 2
+w1  65.5 near her, 15 m from her, up -1, 25 m/s, shots 10; ["get_behind 257 m, nose 87, up 91, 250 from her", "home"]; volleys 2
+w1  66.0 near her, 24 m from her, up -2, 24 m/s, shots 10; ["get_behind 244 m, nose 64, up 91, 250 from her", "home"]; volleys 2
+w1  66.5 near her, 39 m from her, up -2, 23 m/s, shots 11; ["get_behind 226 m, nose 45, up 90, 247 from her", "home"]; volleys 2
+w1  67.0 near her, 57 m from her, up -3, 22 m/s, shots 11; ["get_behind 205 m, nose 32, up 90, 243 from her", "home"]; volleys 2
+w1  67.5 near her, 74 m from her, up -4, 21 m/s, shots 11; ["get_behind 181 m, nose 35, up 90, 236 from her", "home"]; volleys 2
+w1  68.0 near her, 90 m from her, up -5, 20 m/s, shots 11; ["get_behind 158 m, nose 50, up 90, 228 from her", "home"]; volleys 2
+w1  68.5 near her, 103 m from her, up -6, 19 m/s, shots 11; ["get_behind 137 m, nose 69, up 91, 219 from her", "home"]; volleys 2
+w1  69.0 near her, 114 m from her, up -6, 18 m/s, shots 11; ["get_behind 121 m, nose 88, up 92, 210 from her", "home"]; volleys 2
+w1  69.5 near her, 123 m from her, up -7, 17 m/s, shots 11; ["get_behind 112 m, nose 99, up 93, 204 from her", "home"]; volleys 2
+w1  70.0 near her, 130 m from her, up -8, 16 m/s, shots 11; ["get_behind 111 m, nose 103, up 94, 206 from her", "home"]; volleys 2
+w1  70.5 near her, 135 m from her, up -8, 16 m/s, shots 11; ["get_behind 119 m, nose 107, up 95, 218 from her", "home"]; volleys 2
+w1  71.0 near her, 139 m from her, up -9, 17 m/s, shots 11; ["get_behind 133 m, nose 113, up 97, 240 from her", "home"]; volleys 2
+w1  71.5 near her, 143 m from her, up -10, 18 m/s, shots 11; ["dive 152 m, nose 121, up 98, 268 from her", "home"]; volleys 2
+w1  72.0 near her, 145 m from her, up -10, 19 m/s, shots 11; ["dive 173 m, nose 128, up 100, 296 from her", "home"]; volleys 2
+w1  72.5 near her, 147 m from her, up -11, 20 m/s, shots 11; ["dive 194 m, nose 130, up 102, 321 from her", "home"]; volleys 2
+w1  73.0 near her, 149 m from her, up -12, 21 m/s, shots 11; ["dive 210 m, nose 130, up 103, 338 from her", "home"]; volleys 2
+w1  73.5 near her, 150 m from her, up -13, 22 m/s, shots 11; ["dive 218 m, nose 129, up 105, 346 from her", "home"]; volleys 2
+w1  74.0 near her, 150 m from her, up -14, 23 m/s, shots 11; ["dive 218 m, nose 128, up 105, 345 from her", "home"]; volleys 2
+w1  74.5 near her, 150 m from her, up -15, 24 m/s, shots 11; ["dive 211 m, nose 128, up 103, 337 from her", "home"]; volleys 2
+w1  75.0 near her, 150 m from her, up -16, 25 m/s, shots 11; ["dive 200 m, nose 130, up 99, 327 from her", "home"]; volleys 2
+w1  75.5 near her, 149 m from her, up -17, 26 m/s, shots 11; ["dive 189 m, nose 131, up 95, 316 from her", "home"]; volleys 2
+w1  76.0 near her, 148 m from her, up -16, 26 m/s, shots 12; ["dive 176 m, nose 126, up 90, 303 from her", "home"]; volleys 2
+w1  76.5 near her, 145 m from her, up -16, 26 m/s, shots 12; ["dive 163 m, nose 131, up 85, 288 from her", "home"]; volleys 2
+w1  77.0 near her, 138 m from her, up -15, 26 m/s, shots 12; ["dive 149 m, nose 128, up 79, 267 from her", "home"]; volleys 2
+w1  77.5 near her, 127 m from her, up -15, 26 m/s, shots 12; ["dive 134 m, nose 126, up 73, 242 from her", "home"]; volleys 2
+w1  78.0 near her, 116 m from her, up -14, 26 m/s, shots 12; ["dive 118 m, nose 126, up 66, 215 from her", "home"]; volleys 2
+w1  78.5 near her, 104 m from her, up -13, 26 m/s, shots 12; ["gain 101 m, nose 116, up 59, 187 from her", "home"]; volleys 2
+w1  79.0 near her, 94 m from her, up -13, 26 m/s, shots 12; ["gain 88 m, nose 116, up 60, 160 from her", "home"]; volleys 2
+w1  79.5 near her, 84 m from her, up -13, 26 m/s, shots 12; ["gain 83 m, nose 106, up 68, 139 from her", "home"]; volleys 2
+w1  80.0 near her, 75 m from her, up -13, 26 m/s, shots 12; ["gain 83 m, nose 98, up 76, 122 from her", "home"]; volleys 2
+w1  80.5 near her, 67 m from her, up -13, 26 m/s, shots 12; ["gain 86 m, nose 101, up 85, 110 from her", "home"]; volleys 2
+w1  81.0 near her, 60 m from her, up -12, 26 m/s, shots 12; ["gain 94 m, nose 96, up 92, 103 from her", "home"]; volleys 2
+w1  81.5 near her, 55 m from her, up -12, 26 m/s, shots 12; ["front 107 m, nose 108, up 101, 104 from her", "home"]; volleys 2
+w1  82.0 near her, 53 m from her, up -13, 26 m/s, shots 12; ["front 125 m, nose 113, up 108, 114 from her", "home"]; volleys 2
+w1  82.5 near her, 53 m from her, up -12, 26 m/s, shots 12; ["front 146 m, nose 122, up 110, 132 from her", "home"]; volleys 2
+w1  83.0 near her, 53 m from her, up -12, 26 m/s, shots 12; ["front 166 m, nose 127, up 107, 152 from her", "home"]; volleys 2
+w1  83.5 near her, 52 m from her, up -11, 26 m/s, shots 12; ["front 186 m, nose 142, up 98, 174 from her", "home"]; volleys 2
+w1  84.0 near her, 51 m from her, up -11, 26 m/s, shots 12; ["front 211 m, nose 141, up 89, 200 from her", "home"]; volleys 2
+w1  84.5 near her, 50 m from her, up -11, 26 m/s, shots 12; ["front 241 m, nose 153, up 82, 230 from her", "home"]; volleys 2
+w1  85.0 near her, 48 m from her, up -10, 26 m/s, shots 12; ["front 273 m, nose 151, up 74, 263 from her", "home"]; volleys 2
+w1  85.5 near her, 47 m from her, up -10, 26 m/s, shots 12; ["front 309 m, nose 156, up 68, 297 from her", "home"]; volleys 2
+w1  86.0 near her, 44 m from her, up -9, 26 m/s, shots 12; ["front 344 m, nose 155, up 63, 330 from her", "home"]; volleys 2
+w1  86.5 near her, 43 m from her, up -10, 26 m/s, shots 12; ["front 374 m, nose 151, up 61, 358 from her", "home"]; volleys 2
+w1  87.0 near her, 40 m from her, up -9, 26 m/s, shots 12; ["front 397 m, nose 150, up 59, 379 from her", "home"]; volleys 2
+w1  87.5 near her, 38 m from her, up -9, 26 m/s, shots 12; ["front 411 m, nose 143, up 58, 390 from her", "home"]; volleys 2
+w1  88.0 near her, 35 m from her, up -8, 26 m/s, shots 12; ["front 416 m, nose 143, up 57, 393 from her", "home"]; volleys 2
+w1  88.5 near her, 32 m from her, up -8, 26 m/s, shots 12; ["front 411 m, nose 137, up 55, 388 from her", "home"]; volleys 2
+w1  89.0 near her, 29 m from her, up -8, 26 m/s, shots 12; ["front 400 m, nose 135, up 53, 378 from her", "home"]; volleys 2
+w1  89.5 near her, 25 m from her, up -7, 26 m/s, shots 12; ["front 386 m, nose 133, up 50, 365 from her", "home"]; volleys 2
+w1  90.0 near her, 21 m from her, up -7, 26 m/s, shots 12; ["front 370 m, nose 127, up 47, 351 from her", "home"]; volleys 2
+w1  90.5 near her, 17 m from her, up -7, 26 m/s, shots 12; ["front 353 m, nose 120, up 44, 337 from her", "home"]; volleys 2
+w1  91.0 near her, 14 m from her, up -8, 26 m/s, shots 12; ["front 332 m, nose 100, up 42, 322 from her", "home"]; volleys 2
+w1  91.5 near her, 21 m from her, up -8, 24 m/s, shots 12; ["front 305 m, nose 72, up 40, 306 from her", "home"]; volleys 2
+w1  92.0 near her, 39 m from her, up -9, 23 m/s, shots 12; ["front 272 m, nose 45, up 38, 289 from her", "home"]; volleys 2
+w1  92.5 near her, 57 m from her, up -10, 22 m/s, shots 12; ["front 236 m, nose 21, up 36, 269 from her", "home"]; volleys 2
+w1  93.0 at him, 73 m from her, up -9, 21 m/s, shots 12; ["warn 200 m, nose 5, up 33, 248 from her", "home"]; volleys 2
+w1  93.5 at him, 86 m from her, up -6, 21 m/s, shots 10; ["warn 166 m, nose 11, up 29, 226 from her", "home"]; volleys 2
+w1  94.0 at him, 99 m from her, up -5, 20 m/s, shots 8; ["warn 133 m, nose 12, up 25, 205 from her", "home"]; volleys 2
+w1  94.5 at him, 112 m from her, up -3, 20 m/s, shots 8; ["warn 102 m, nose 13, up 21, 185 from her", "home"]; volleys 2
+w1  95.0 at him, 123 m from her, up -2, 20 m/s, shots 8; ["warn 74 m, nose 16, up 17, 165 from her", "home"]; volleys 2
+w1  95.5 at him, 133 m from her, up -3, 19 m/s, shots 8; ["warn 53 m, nose 31, up 16, 147 from her", "home"]; volleys 2
+w1  96.0 at him, 139 m from her, up -5, 19 m/s, shots 8; ["warn 43 m, nose 35, up 17, 129 from her", "home"]; volleys 2
+w1  96.5 at him, 142 m from her, up -7, 19 m/s, shots 8; ["warn 45 m, nose 34, up 17, 112 from her", "home"]; volleys 2
+w1  97.0 at him, 143 m from her, up -9, 19 m/s, shots 8; ["warn 54 m, nose 30, up 17, 96 from her", "home"]; volleys 2
+w1  97.5 at him, 143 m from her, up -11, 20 m/s, shots 8; ["warn 66 m, nose 27, up 17, 80 from her", "home"]; volleys 2
+w1  98.0 at him, 142 m from her, up -12, 20 m/s, shots 8; ["warn 78 m, nose 8, up 17, 66 from her", "home"]; volleys 2
+w1  98.5 at him, 141 m from her, up -11, 20 m/s, shots 5; ["warn 90 m, nose 2, up 14, 52 from her", "home"]; volleys 2
+w2   0.5 near her, 146 m from her, up -25, 25 m/s, shots 11; ["gain 410 m, nose 75, up 88, 341 from her", "gain 365 m, nose 98, up 88, 356 from her"]; volleys 0
+w2   1.0 near her, 134 m from her, up -25, 26 m/s, shots 11; ["gain 402 m, nose 82, up 95, 349 from her", "gain 375 m, nose 105, up 95, 378 from her"]; volleys 0
+w2   1.5 near her, 121 m from her, up -24, 26 m/s, shots 11; ["gain 396 m, nose 88, up 100, 358 from her", "gain 388 m, nose 111, up 100, 399 from her"]; volleys 0
+w2   2.0 near her, 107 m from her, up -24, 26 m/s, shots 11; ["gain 393 m, nose 97, up 106, 369 from her", "gain 404 m, nose 120, up 106, 421 from her"]; volleys 0
+w2   2.5 near her, 94 m from her, up -23, 26 m/s, shots 12; ["get_behind 393 m, nose 109, up 111, 380 from her", "get_behind 421 m, nose 130, up 111, 442 from her"]; volleys 0
+w2   3.0 near her, 82 m from her, up -23, 26 m/s, shots 12; ["get_behind 389 m, nose 117, up 115, 383 from her", "get_behind 434 m, nose 138, up 115, 457 from her"]; volleys 0
+w2   3.5 near her, 72 m from her, up -23, 26 m/s, shots 12; ["get_behind 383 m, nose 128, up 117, 380 from her", "get_behind 439 m, nose 150, up 118, 462 from her"]; volleys 0
+w2   4.0 near her, 62 m from her, up -22, 26 m/s, shots 12; ["get_behind 376 m, nose 134, up 115, 376 from her", "get_behind 438 m, nose 155, up 118, 459 from her"]; volleys 0
+w2   4.5 near her, 55 m from her, up -23, 25 m/s, shots 12; ["get_behind 372 m, nose 156, up 115, 370 from her", "get_behind 435 m, nose 168, up 119, 453 from her"]; volleys 0
+w2   5.0 near her, 52 m from her, up -24, 26 m/s, shots 12; ["get_behind 368 m, nose 163, up 115, 363 from her", "get_behind 434 m, nose 162, up 120, 447 from her"]; volleys 0
+w2   5.5 near her, 50 m from her, up -23, 26 m/s, shots 12; ["get_behind 363 m, nose 157, up 114, 356 from her", "get_behind 431 m, nose 156, up 118, 441 from her"]; volleys 0
+w2   6.0 near her, 48 m from her, up -24, 26 m/s, shots 12; ["get_behind 357 m, nose 156, up 113, 347 from her", "get_behind 427 m, nose 157, up 118, 433 from her"]; volleys 0
+w2   6.5 near her, 45 m from her, up -23, 26 m/s, shots 12; ["get_behind 350 m, nose 159, up 112, 338 from her", "get_behind 423 m, nose 162, up 116, 425 from her"]; volleys 0
+w2   7.0 near her, 43 m from her, up -23, 26 m/s, shots 12; ["dive 342 m, nose 152, up 111, 328 from her", "get_behind 417 m, nose 157, up 115, 416 from her"]; volleys 0
+w2   7.5 near her, 41 m from her, up -22, 26 m/s, shots 12; ["dive 333 m, nose 158, up 107, 317 from her", "get_behind 411 m, nose 167, up 114, 407 from her"]; volleys 0
+w2   8.0 near her, 38 m from her, up -22, 26 m/s, shots 12; ["dive 322 m, nose 150, up 101, 305 from her", "get_behind 405 m, nose 157, up 113, 397 from her"]; volleys 0
+w2   8.5 near her, 35 m from her, up -22, 26 m/s, shots 12; ["dive 309 m, nose 155, up 96, 291 from her", "get_behind 397 m, nose 165, up 112, 386 from her"]; volleys 0
+w2   9.0 near her, 32 m from her, up -21, 26 m/s, shots 12; ["dive 296 m, nose 149, up 89, 277 from her", "get_behind 389 m, nose 158, up 111, 376 from her"]; volleys 0
+w2   9.5 at him, 29 m from her, up -21, 26 m/s, shots 12; ["warn 281 m, nose 145, up 84, 262 from her", "get_behind 380 m, nose 154, up 111, 364 from her"]; volleys 0
+w2  10.0 at him, 24 m from her, up -20, 24 m/s, shots 12; ["warn 263 m, nose 118, up 78, 247 from her", "get_behind 369 m, nose 126, up 109, 352 from her"]; volleys 0
+w2  10.5 at him, 21 m from her, up -19, 22 m/s, shots 12; ["warn 241 m, nose 92, up 71, 232 from her", "get_behind 351 m, nose 98, up 107, 340 from her"]; volleys 0
+w2  11.0 at him, 27 m from her, up -17, 20 m/s, shots 12; ["warn 214 m, nose 70, up 64, 217 from her", "get_behind 327 m, nose 74, up 104, 328 from her"]; volleys 0
+w2  11.5 at him, 40 m from her, up -16, 18 m/s, shots 12; ["warn 184 m, nose 54, up 58, 202 from her", "get_behind 299 m, nose 55, up 103, 315 from her"]; volleys 0
+w2  12.0 at him, 57 m from her, up -16, 17 m/s, shots 12; ["warn 154 m, nose 42, up 53, 188 from her", "get_behind 269 m, nose 41, up 102, 302 from her"]; volleys 0
+w2  12.5 at him, 74 m from her, up -16, 16 m/s, shots 12; ["warn 124 m, nose 37, up 50, 174 from her", "get_behind 239 m, nose 35, up 102, 288 from her"]; volleys 0
+w2  13.0 at him, 91 m from her, up -17, 16 m/s, shots 12; ["warn 96 m, nose 40, up 46, 160 from her", "get_behind 209 m, nose 38, up 103, 274 from her"]; volleys 0
+w2  13.5 at him, 107 m from her, up -19, 15 m/s, shots 12; ["warn 71 m, nose 49, up 44, 147 from her", "get_behind 181 m, nose 49, up 104, 260 from her"]; volleys 0
+w2  14.0 at him, 122 m from her, up -20, 15 m/s, shots 12; ["warn 53 m, nose 65, up 42, 133 from her", "get_behind 156 m, nose 64, up 105, 246 from her"]; volleys 0
+w2  14.5 at him, 136 m from her, up -22, 15 m/s, shots 12; ["warn 48 m, nose 82, up 40, 120 from her", "get_behind 135 m, nose 81, up 107, 232 from her"]; volleys 0
+w2  15.0 at him, 148 m from her, up -23, 15 m/s, shots 12; ["warn 57 m, nose 88, up 38, 107 from her", "get_behind 121 m, nose 95, up 108, 217 from her"]; volleys 0
+w2  15.5 at him, 159 m from her, up -25, 15 m/s, shots 12; ["volley 74 m, nose 82, up 37, 94 from her", "get_behind 114 m, nose 102, up 110, 204 from her"]; volleys 0
+w2  16.0 at him, 168 m from her, up -27, 15 m/s, shots 12; ["volley 92 m, nose 72, up 36, 82 from her", "get_behind 114 m, nose 99, up 113, 194 from her"]; volleys 0
+w2  16.5 at him, 173 m from her, up -28, 15 m/s, shots 12; ["pass 109 m, nose 58, up 36, 68 from her", "get_behind 116 m, nose 94, up 115, 182 from her"]; volleys 1
+w2  17.0 at him, 174 m from her, up -30, 15 m/s, shots 12; ["pass 126 m, nose 45, up 38, 53 from her", "get_behind 122 m, nose 89, up 118, 166 from her"]; volleys 1
+w2  17.5 at him, 170 m from her, up -31, 15 m/s, shots 12; ["pass 140 m, nose 34, up 42, 37 from her", "get_behind 128 m, nose 84, up 120, 153 from her"]; volleys 1
+w2  18.0 at him, 166 m from her, up -32, 16 m/s, shots 12; ["pass 151 m, nose 30, up 45, 23 from her", "get_behind 135 m, nose 82, up 121, 150 from her"]; volleys 1
+w2  18.5 at him, 161 m from her, up -34, 17 m/s, shots 12; ["pass 158 m, nose 31, up 47, 15 from her", "get_behind 144 m, nose 86, up 122, 155 from her"]; volleys 1
+w2  19.0 near her, 156 m from her, up -36, 19 m/s, shots 12; ["leave 161 m, nose 30, up 50, 15 from her", "get_behind 157 m, nose 89, up 123, 165 from her"]; volleys 1
+w2  19.5 near her, 150 m from her, up -37, 20 m/s, shots 12; ["leave 162 m, nose 27, up 55, 21 from her", "get_behind 172 m, nose 91, up 124, 180 from her"]; volleys 1
+w2  20.0 near her, 145 m from her, up -37, 21 m/s, shots 12; ["leave 164 m, nose 28, up 59, 28 from her", "get_behind 190 m, nose 96, up 124, 197 from her"]; volleys 1
+w2  20.5 near her, 141 m from her, up -38, 22 m/s, shots 12; ["leave 167 m, nose 30, up 64, 35 from her", "get_behind 210 m, nose 100, up 124, 215 from her"]; volleys 1
+w2  21.0 near her, 136 m from her, up -39, 22 m/s, shots 12; ["leave 169 m, nose 31, up 68, 42 from her", "get_behind 226 m, nose 102, up 124, 228 from her"]; volleys 1
+w2  21.5 near her, 131 m from her, up -40, 23 m/s, shots 12; ["leave 171 m, nose 32, up 72, 48 from her", "get_behind 238 m, nose 103, up 124, 234 from her"]; volleys 1
+w2  22.0 near her, 127 m from her, up -41, 24 m/s, shots 12; ["leave 174 m, nose 34, up 76, 54 from her", "get_behind 242 m, nose 103, up 125, 233 from her"]; volleys 1
+w2  22.5 near her, 123 m from her, up -42, 25 m/s, shots 12; ["leave 176 m, nose 35, up 81, 60 from her", "get_behind 239 m, nose 103, up 126, 227 from her"]; volleys 1
+w2  23.0 near her, 118 m from her, up -43, 26 m/s, shots 12; ["leave 177 m, nose 37, up 85, 65 from her", "get_behind 229 m, nose 105, up 128, 217 from her"]; volleys 1
+w2  23.5 near her, 114 m from her, up -42, 26 m/s, shots 12; ["leave 179 m, nose 30, up 87, 70 from her", "get_behind 216 m, nose 102, up 128, 207 from her"]; volleys 1
+w2  24.0 near her, 110 m from her, up -42, 26 m/s, shots 12; ["leave 180 m, nose 36, up 90, 75 from her", "get_behind 203 m, nose 111, up 129, 203 from her"]; volleys 1
+w2  24.5 near her, 106 m from her, up -41, 26 m/s, shots 12; ["gain 181 m, nose 36, up 92, 79 from her", "get_behind 196 m, nose 118, up 128, 208 from her"]; volleys 1
+w2  25.0 near her, 103 m from her, up -42, 26 m/s, shots 12; ["gain 183 m, nose 37, up 97, 85 from her", "get_behind 201 m, nose 126, up 127, 225 from her"]; volleys 1
+w2  25.5 near her, 100 m from her, up -41, 26 m/s, shots 12; ["gain 185 m, nose 44, up 102, 90 from her", "get_behind 218 m, nose 139, up 126, 250 from her"]; volleys 1
+w2  26.0 near her, 97 m from her, up -41, 26 m/s, shots 12; ["gain 189 m, nose 38, up 107, 96 from her", "get_behind 243 m, nose 137, up 126, 280 from her"]; volleys 1
+w2  26.5 near her, 94 m from her, up -41, 26 m/s, shots 12; ["gain 192 m, nose 48, up 112, 102 from her", "dive 272 m, nose 151, up 126, 309 from her"]; volleys 1
+w2  27.0 near her, 92 m from her, up -40, 26 m/s, shots 12; ["gain 196 m, nose 42, up 116, 109 from her", "dive 297 m, nose 145, up 126, 332 from her"]; volleys 1
+w2  27.5 near her, 90 m from her, up -40, 26 m/s, shots 12; ["gain 201 m, nose 48, up 122, 116 from her", "dive 317 m, nose 150, up 127, 348 from her"]; volleys 1
+w2  28.0 near her, 88 m from her, up -39, 26 m/s, shots 12; ["get_behind 206 m, nose 47, up 126, 123 from her", "dive 328 m, nose 148, up 127, 355 from her"]; volleys 1
+w2  28.5 near her, 86 m from her, up -39, 26 m/s, shots 12; ["get_behind 212 m, nose 48, up 130, 129 from her", "dive 330 m, nose 146, up 126, 353 from her"]; volleys 1
+w2  29.0 near her, 84 m from her, up -38, 26 m/s, shots 12; ["get_behind 215 m, nose 56, up 132, 134 from her", "dive 325 m, nose 150, up 122, 346 from her"]; volleys 1
+w2  29.5 near her, 83 m from her, up -38, 26 m/s, shots 12; ["get_behind 215 m, nose 56, up 134, 134 from her", "dive 317 m, nose 145, up 118, 336 from her"]; volleys 1
+w2  30.0 near her, 81 m from her, up -38, 26 m/s, shots 12; ["get_behind 208 m, nose 70, up 134, 132 from her", "dive 307 m, nose 153, up 113, 326 from her"]; volleys 1
+w2  30.5 near her, 79 m from her, up -38, 26 m/s, shots 12; ["get_behind 197 m, nose 68, up 133, 126 from her", "dive 296 m, nose 143, up 108, 314 from her"]; volleys 1
+w2  31.0 near her, 77 m from her, up -38, 26 m/s, shots 12; ["get_behind 186 m, nose 76, up 133, 123 from her", "dive 285 m, nose 144, up 103, 301 from her"]; volleys 1
+w2  31.5 near her, 71 m from her, up -37, 26 m/s, shots 12; ["get_behind 180 m, nose 88, up 131, 130 from her", "dive 271 m, nose 147, up 98, 287 from her"]; volleys 1
+w2  32.0 near her, 64 m from her, up -37, 26 m/s, shots 12; ["get_behind 188 m, nose 110, up 130, 147 from her", "dive 258 m, nose 159, up 94, 269 from her"]; volleys 1
+w2  32.5 near her, 57 m from her, up -38, 26 m/s, shots 12; ["get_behind 206 m, nose 127, up 129, 168 from her", "dive 245 m, nose 160, up 89, 248 from her"]; volleys 1
+w2  33.0 near her, 51 m from her, up -36, 26 m/s, shots 12; ["get_behind 226 m, nose 130, up 127, 187 from her", "dive 230 m, nose 158, up 83, 225 from her"]; volleys 1
+w2  33.5 near her, 45 m from her, up -35, 26 m/s, shots 12; ["get_behind 241 m, nose 122, up 125, 202 from her", "dive 215 m, nose 154, up 77, 200 from her"]; volleys 1
+w2  34.0 near her, 42 m from her, up -35, 26 m/s, shots 12; ["get_behind 248 m, nose 113, up 124, 212 from her", "gain 201 m, nose 157, up 75, 176 from her"]; volleys 1
+w2  34.5 near her, 43 m from her, up -36, 25 m/s, shots 12; ["get_behind 249 m, nose 86, up 124, 220 from her", "gain 191 m, nose 134, up 82, 156 from her"]; volleys 1
+w2  35.0 near her, 50 m from her, up -37, 24 m/s, shots 12; ["get_behind 239 m, nose 59, up 124, 227 from her", "gain 180 m, nose 110, up 92, 140 from her"]; volleys 1
+w2  35.5 near her, 62 m from her, up -38, 23 m/s, shots 12; ["get_behind 220 m, nose 42, up 124, 228 from her", "gain 167 m, nose 90, up 101, 127 from her"]; volleys 1
+w2  36.0 near her, 75 m from her, up -39, 22 m/s, shots 12; ["get_behind 197 m, nose 45, up 124, 223 from her", "gain 155 m, nose 77, up 111, 117 from her"]; volleys 1
+w2  36.5 near her, 89 m from her, up -40, 21 m/s, shots 12; ["get_behind 176 m, nose 61, up 124, 215 from her", "gain 145 m, nose 73, up 120, 112 from her"]; volleys 1
+w2  37.0 near her, 101 m from her, up -41, 20 m/s, shots 12; ["get_behind 162 m, nose 77, up 126, 209 from her", "get_behind 141 m, nose 77, up 129, 112 from her"]; volleys 1
+w2  37.5 near her, 110 m from her, up -41, 19 m/s, shots 12; ["get_behind 158 m, nose 89, up 127, 211 from her", "get_behind 141 m, nose 85, up 136, 119 from her"]; volleys 1
+w2  38.0 near her, 118 m from her, up -42, 18 m/s, shots 12; ["get_behind 162 m, nose 99, up 128, 223 from her", "get_behind 142 m, nose 93, up 141, 135 from her"]; volleys 1
+w2  38.5 near her, 123 m from her, up -43, 18 m/s, shots 12; ["get_behind 175 m, nose 110, up 130, 245 from her", "get_behind 146 m, nose 103, up 143, 157 from her"]; volleys 1
+w2  39.0 near her, 128 m from her, up -44, 18 m/s, shots 12; ["get_behind 192 m, nose 120, up 131, 272 from her", "get_behind 151 m, nose 112, up 143, 182 from her"]; volleys 1
+w2  39.5 near her, 131 m from her, up -44, 19 m/s, shots 12; ["get_behind 211 m, nose 130, up 133, 299 from her", "get_behind 156 m, nose 120, up 140, 205 from her"]; volleys 1
+w2  40.0 near her, 133 m from her, up -45, 20 m/s, shots 12; ["get_behind 227 m, nose 138, up 134, 322 from her", "get_behind 160 m, nose 127, up 134, 225 from her"]; volleys 1
+w2  40.5 near her, 135 m from her, up -46, 21 m/s, shots 12; ["get_behind 239 m, nose 144, up 136, 336 from her", "get_behind 162 m, nose 131, up 128, 239 from her"]; volleys 1
+w2  41.0 near her, 137 m from her, up -47, 22 m/s, shots 12; ["get_behind 245 m, nose 148, up 137, 341 from her", "get_behind 163 m, nose 132, up 124, 246 from her"]; volleys 1
+w2  41.5 near her, 138 m from her, up -47, 23 m/s, shots 12; ["get_behind 245 m, nose 149, up 138, 339 from her", "get_behind 161 m, nose 130, up 122, 246 from her"]; volleys 1
+w2  42.0 near her, 138 m from her, up -48, 24 m/s, shots 12; ["get_behind 241 m, nose 149, up 138, 333 from her", "get_behind 156 m, nose 128, up 121, 240 from her"]; volleys 1
+w2  42.5 near her, 139 m from her, up -49, 25 m/s, shots 12; ["get_behind 236 m, nose 148, up 138, 326 from her", "get_behind 150 m, nose 126, up 121, 230 from her"]; volleys 1
+w2  43.0 near her, 138 m from her, up -50, 26 m/s, shots 12; ["get_behind 231 m, nose 147, up 139, 317 from her", "get_behind 147 m, nose 125, up 123, 221 from her"]; volleys 1
+w2  43.5 near her, 137 m from her, up -50, 26 m/s, shots 12; ["get_behind 225 m, nose 136, up 138, 308 from her", "get_behind 150 m, nose 117, up 126, 219 from her"]; volleys 1
+w2  44.0 near her, 136 m from her, up -50, 26 m/s, shots 12; ["get_behind 219 m, nose 140, up 137, 299 from her", "get_behind 161 m, nose 125, up 131, 225 from her"]; volleys 1
+w2  44.5 near her, 135 m from her, up -49, 26 m/s, shots 12; ["get_behind 211 m, nose 136, up 136, 288 from her", "get_behind 169 m, nose 122, up 135, 227 from her"]; volleys 1
+w2  45.0 near her, 134 m from her, up -50, 26 m/s, shots 12; ["get_behind 204 m, nose 136, up 135, 277 from her", "get_behind 172 m, nose 122, up 138, 223 from her"]; volleys 1
+w2  45.5 near her, 133 m from her, up -49, 26 m/s, shots 12; ["get_behind 197 m, nose 135, up 134, 266 from her", "get_behind 169 m, nose 121, up 137, 216 from her"]; volleys 1
+w2  46.0 near her, 131 m from her, up -49, 26 m/s, shots 12; ["get_behind 189 m, nose 128, up 134, 254 from her", "get_behind 165 m, nose 115, up 137, 213 from her"]; volleys 1
+w2  46.5 near her, 128 m from her, up -48, 26 m/s, shots 12; ["get_behind 184 m, nose 133, up 133, 242 from her", "front 162 m, nose 123, up 137, 210 from her"]; volleys 1
+w2  47.0 near her, 122 m from her, up -48, 26 m/s, shots 12; ["get_behind 185 m, nose 123, up 133, 233 from her", "front 160 m, nose 113, up 138, 204 from her"]; volleys 1
+w2  47.5 near her, 112 m from her, up -47, 26 m/s, shots 12; ["get_behind 193 m, nose 132, up 132, 229 from her", "front 162 m, nose 124, up 138, 203 from her"]; volleys 1
+w2  48.0 near her, 101 m from her, up -46, 26 m/s, shots 12; ["get_behind 198 m, nose 128, up 132, 223 from her", "front 170 m, nose 120, up 138, 209 from her"]; volleys 1
+w2  48.5 near her, 90 m from her, up -46, 26 m/s, shots 12; ["get_behind 205 m, nose 130, up 132, 219 from her", "front 183 m, nose 124, up 135, 220 from her"]; volleys 1
+w2  49.0 near her, 80 m from her, up -45, 26 m/s, shots 12; ["get_behind 213 m, nose 136, up 131, 216 from her", "front 199 m, nose 130, up 128, 233 from her"]; volleys 1
+w2  49.5 near her, 72 m from her, up -45, 26 m/s, shots 12; ["get_behind 221 m, nose 132, up 130, 217 from her", "front 218 m, nose 125, up 121, 249 from her"]; volleys 1
+w2  50.0 near her, 66 m from her, up -45, 25 m/s, shots 12; ["get_behind 231 m, nose 148, up 131, 220 from her", "front 239 m, nose 117, up 114, 267 from her"]; volleys 1
+w2  50.5 near her, 64 m from her, up -46, 26 m/s, shots 12; ["get_behind 242 m, nose 150, up 131, 224 from her", "front 262 m, nose 111, up 109, 288 from her"]; volleys 1
+w2  51.0 near her, 62 m from her, up -46, 26 m/s, shots 12; ["get_behind 252 m, nose 141, up 131, 228 from her", "front 285 m, nose 109, up 103, 311 from her"]; volleys 1
+w2  51.5 near her, 60 m from her, up -46, 26 m/s, shots 12; ["get_behind 258 m, nose 143, up 131, 229 from her", "front 312 m, nose 113, up 98, 336 from her"]; volleys 1
+w2  52.0 near her, 58 m from her, up -45, 26 m/s, shots 12; ["get_behind 257 m, nose 141, up 130, 225 from her", "front 340 m, nose 117, up 92, 363 from her"]; volleys 1
+w2  52.5 near her, 56 m from her, up -45, 26 m/s, shots 12; ["get_behind 251 m, nose 135, up 130, 216 from her", "front 371 m, nose 119, up 88, 390 from her"]; volleys 1
+w2  53.0 near her, 54 m from her, up -44, 26 m/s, shots 12; ["get_behind 241 m, nose 138, up 130, 205 from her", "front 399 m, nose 123, up 84, 416 from her"]; volleys 1
+w2  53.5 near her, 52 m from her, up -44, 26 m/s, shots 12; ["get_behind 232 m, nose 129, up 130, 196 from her", "front 423 m, nose 123, up 82, 436 from her"]; volleys 1
+w2  54.0 near her, 50 m from her, up -44, 26 m/s, shots 12; ["get_behind 228 m, nose 139, up 130, 193 from her", "front 438 m, nose 128, up 81, 447 from her"]; volleys 1
+w2  54.5 near her, 47 m from her, up -43, 26 m/s, shots 12; ["get_behind 234 m, nose 136, up 131, 200 from her", "front 445 m, nose 131, up 81, 448 from her"]; volleys 1
+w2  55.0 near her, 46 m from her, up -44, 26 m/s, shots 12; ["get_behind 251 m, nose 135, up 132, 219 from her", "front 444 m, nose 142, up 81, 440 from her"]; volleys 1
+w2  55.5 near her, 46 m from her, up -44, 25 m/s, shots 12; ["get_behind 274 m, nose 123, up 133, 245 from her", "front 438 m, nose 167, up 80, 423 from her"]; volleys 1
+w2  56.0 near her, 49 m from her, up -45, 24 m/s, shots 12; ["dive 297 m, nose 98, up 135, 275 from her", "front 428 m, nose 160, up 79, 402 from her"]; volleys 1
+w2  56.5 near her, 58 m from her, up -46, 23 m/s, shots 12; ["dive 313 m, nose 72, up 137, 304 from her", "front 414 m, nose 132, up 79, 380 from her"]; volleys 1
+w2  57.0 near her, 71 m from her, up -47, 22 m/s, shots 12; ["dive 318 m, nose 47, up 139, 327 from her", "front 396 m, nose 106, up 78, 358 from her"]; volleys 1
+w2  57.5 near her, 85 m from her, up -48, 21 m/s, shots 12; ["dive 313 m, nose 32, up 141, 344 from her", "front 378 m, nose 84, up 77, 338 from her"]; volleys 1
+w2  58.0 near her, 100 m from her, up -48, 20 m/s, shots 12; ["dive 299 m, nose 38, up 142, 352 from her", "front 365 m, nose 64, up 78, 325 from her"]; volleys 1
+w2  58.5 near her, 113 m from her, up -49, 19 m/s, shots 12; ["dive 281 m, nose 58, up 142, 351 from her", "front 361 m, nose 47, up 78, 322 from her"]; volleys 1
+w2  59.0 near her, 125 m from her, up -50, 18 m/s, shots 12; ["dive 261 m, nose 80, up 140, 344 from her", "front 367 m, nose 30, up 79, 329 from her"]; volleys 1
+w2  59.5 near her, 134 m from her, up -50, 17 m/s, shots 12; ["dive 242 m, nose 99, up 136, 335 from her", "front 378 m, nose 17, up 79, 346 from her"]; volleys 1
+w2  60.0 near her, 142 m from her, up -51, 17 m/s, shots 12; ["dive 225 m, nose 117, up 132, 325 from her", "front 391 m, nose 21, up 78, 367 from her"]; volleys 1
+w2  60.5 near her, 148 m from her, up -52, 16 m/s, shots 12; ["dive 209 m, nose 130, up 128, 313 from her", "front 404 m, nose 36, up 77, 390 from her"]; volleys 1
+w2  61.0 near her, 152 m from her, up -52, 16 m/s, shots 12; ["dive 194 m, nose 137, up 124, 300 from her", "front 420 m, nose 48, up 76, 413 from her"]; volleys 1
+w2  61.5 near her, 156 m from her, up -53, 17 m/s, shots 12; ["dive 179 m, nose 139, up 119, 287 from her", "front 438 m, nose 55, up 75, 438 from her"]; volleys 1
+w2  62.0 near her, 160 m from her, up -54, 18 m/s, shots 12; ["dive 164 m, nose 138, up 115, 272 from her", "front 456 m, nose 61, up 75, 463 from her"]; volleys 1
+w2  62.5 at him, 162 m from her, up -54, 19 m/s, shots 12; ["warn 150 m, nose 137, up 110, 257 from her", "front 476 m, nose 71, up 74, 488 from her"]; volleys 1
+w2  63.0 at him, 164 m from her, up -55, 18 m/s, shots 12; ["warn 136 m, nose 130, up 106, 242 from her", "front 500 m, nose 93, up 74, 514 from her"]; volleys 1
+w2  63.5 at him, 165 m from her, up -56, 17 m/s, shots 12; ["warn 123 m, nose 119, up 102, 225 from her", "front 527 m, nose 115, up 74, 535 from her"]; volleys 1
+w2  64.0 at him, 164 m from her, up -57, 17 m/s, shots 12; ["warn 110 m, nose 110, up 99, 206 from her", "front 558 m, nose 136, up 74, 554 from her"]; volleys 1
+w2  64.5 at him, 164 m from her, up -57, 17 m/s, shots 12; ["warn 99 m, nose 106, up 95, 184 from her", "front 591 m, nose 153, up 75, 571 from her"]; volleys 1
+w2  65.0 at him, 163 m from her, up -58, 17 m/s, shots 12; ["warn 93 m, nose 110, up 91, 160 from her", "front 624 m, nose 137, up 75, 587 from her"]; volleys 1
+w2  65.5 at him, 161 m from her, up -58, 16 m/s, shots 12; ["warn 92 m, nose 103, up 87, 136 from her", "front 655 m, nose 119, up 76, 604 from her"]; volleys 1
+w2  66.0 at him, 158 m from her, up -60, 16 m/s, shots 12; ["warn 96 m, nose 90, up 83, 111 from her", "front 685 m, nose 101, up 76, 620 from her"]; volleys 1
+w2  66.5 at him, 156 m from her, up -61, 16 m/s, shots 12; ["warn 102 m, nose 74, up 79, 87 from her", "front 712 m, nose 84, up 77, 636 from her"]; volleys 1

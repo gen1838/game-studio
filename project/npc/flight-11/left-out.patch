@@ -1,0 +1,282 @@
+--- a/kitewake/pilots/fergus.gd
++++ b/kitewake/pilots/fergus.gd
+@@ -2,8 +2,12 @@
+ extends Rival
+ ## Fergus, flight 11. The same fight as Rival, but cloud is his home.
+ ## - First half: he hides in the nearest cloud, state HIDE. His cracked bell in there answers yours and rings by
+-##   itself, always as a false one. Go to it and he is on your tail at once. Keep away and he has to come out:
+-##   state COMES_OUT, in plain sight for a while before he whistles.
++##   itself, always as a false one. What you do then decides:
++##   - Ring near the edge of his cloud and higher than he is: he takes it for his own trick working and comes out in
++##     front of you, open: state LURED, then an opening. The quick way.
++##   - Ring there lower than he is: he comes too, but to shoot: COMES_OUT, in plain sight before he whistles.
++##   - Go into his cloud: he is on your tail at once, whistles, shoots, and is gone. That never opens him.
++##   - Neither: after `lure_patience` he comes out to shoot, also when you have been in his cloud meanwhile.
+ ## - After an attack he flees into the nearest cloud, but not before the opening you earned is over.
+ ## - From half his hull on he is silent and comes to your bell: the habit COMES_TO_BELL of Rival.
+ ## He hears you in cloud as well as he sees you outside. The flight gives him its clouds through `warm_air`.
+@@ -11,6 +15,7 @@
+ 
+ const HIDE := &"hide"
+ const COMES_OUT := &"comes_out"
++const LURED := &"lured"
+ 
+ ## The cloud he uses: an entry of the flight's "air", or empty.
+ var cloud: Dictionary = {}
+@@ -19,6 +24,11 @@
+ 
+ var _next_stroke := INF
+ var _came_out_at := -INF
++## Since when he has been hiding. Strikes inside his cloud do not begin it anew.
++var _hidden_since := 0.0
++## He strikes from his cloud: no opening.
++var _ambush := false
++var _lured := false
+ 
+ 
+ func _init() -> void:
+@@ -48,6 +58,8 @@
+ 		place = kite.position
+ 	_next_stroke = INF
+ 	_came_out_at = -INF
++	_ambush = false
++	_lured = false
+ 	super(kite, model)
+ 
+ 
+@@ -76,6 +88,7 @@
+ 	match state:
+ 		HIDE: return _hide()
+ 		COMES_OUT: return _come_out()
++		LURED: return _come_to_your_nose()
+ 	return super(delta)
+ 
+ 
+@@ -86,6 +99,10 @@
+ 			_may_wait = false
+ 			_next_stroke = _time + 1.0
+ 			_go(HIDE, "back to his bell")
++			if not _ambush:
++				_hidden_since = _time
++			_ambush = false
++			_lured = false
+ 			return _hide()
+ 	return super()
+ 
+@@ -94,15 +111,58 @@
+ 	if _time >= _next_stroke:
+ 		_next_stroke = _time + number(&"lure_every")
+ 		Events.bell_answered.emit(_kite, bell_at, true)
+-	if _you.distance_to(bell_at) < number(&"lure_near"):
++	var hidden := _time - _hidden_since
++	if hidden > number(&"lure_patience") or hidden > number(&"lure_alone") and _distance > Rules.num("later.bell_reach"):
++		_comes_to_shoot("you would not come")
++	elif _is_inside(_you):
++		_ambush = true
+ 		_go(GET_BEHIND, "you went to his bell")
+ 		_rested_at = _time
+-	elif _since > number(&"lure_patience") or _since > number(&"lure_alone") and _distance > Rules.num("later.bell_reach"):
+-		_came_out_at = _time
+-		_go(COMES_OUT, "you would not come")
+ 	return _circle(bell_at, bell_at.y, number(&"hide_radius"))
+ 
+ 
++func _comes_to_shoot(why: String) -> void:
++	_came_out_at = _time
++	_go(COMES_OUT, why)
++
++
++func _is_inside(at: Vector3) -> bool:
++	return LaneMap.amount(cloud, at) > 0.3 if not cloud.is_empty() else at.distance_to(bell_at) < number(&"lure_near")
++
++
++## Metres on the level from the edge of his cloud, below 0 over or under it.
++func _off_the_edge(at: Vector3) -> float:
++	var off := at - bell_at
++	off.y = 0.0
++	return off.length() - (maxf(cloud["size"][0], cloud["size"][2]) * 0.5 if cloud.has("size") else number(&"lure_near"))
++
++
++## Out to a place before your nose, and there he sees that it was you.
++func _come_to_your_nose() -> Vector3:
++	var place_there := _you + _flat(_your_nose) * number(&"lured_before") + Vector3.DOWN * 5.0
++	_run(1.0 / Engine.physics_ticks_per_second)
++	var clear := Air.sample(_at).cloud < 0.1 and Air.sample(_you).cloud < 0.1
++	if clear and (_distance < number(&"lured_near") and _off_nose < number(&"opening_view_angle") or _since > number(&"lured_most")):
++		_judged = true
++		_clean = true
++		_no_dive = true
++		_lured = true
++		_may_wait = true
++		hits = 0
++		head_on = false
++		_seen_open = 0.0
++		_go(LEAVE, "nobody there but you")
++		_open_up(number(&"opening_max"))
++	var wish := (place_there - _at).normalized()
++	return _pitched(wish, clampf(_pitch_of(wish), -25.0, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0))
++
++
++## Whoever goes into his cloud gets no opening for it.
++func _open_up(most: float) -> void:
++	if not _ambush:
++		super(most)
++
++
+ func _come_out() -> Vector3:
+ 	if _since > number(&"seen_first"):
+ 		_go(GET_BEHIND, "you have seen him")
+@@ -124,6 +184,10 @@
+ ## If you have earned an opening he flies straight on until it is over, like everybody. If not, home at once.
+ func _leave(delta: float) -> Vector3:
+ 	var wish := super(delta)
++	if open and _lured and state == LEAVE:
++		# The way you fly, slowly, until he has understood.
++		_spread = 1.0 if _speed > number(&"lured_speed") else 0.0
++		return _pitched(_flat(_your_nose), 0.0)
+ 	if open or state != LEAVE:
+ 		return wish
+ 	_go_home()
+@@ -140,6 +204,12 @@
+ 	super(kite, at)
+ 	if _kite == null or state != HIDE or kite != target or at.distance_to(bell_at) > Rules.num("later.bell_reach"):
+ 		return
++	if _off_the_edge(at) < number(&"ring_near") and not _is_inside(at):
++		if at.y > _at.y + number(&"ring_above"):
++			_go(LURED, "you rang above him")
++		else:
++			_comes_to_shoot("you rang below him")
++		return
+ 	_next_stroke = minf(_next_stroke, _time + 2.0 * at.distance_to(bell_at) / Rules.num("later.bell_sound_speed"))
+ 
+ 
+--- a/kitewake/pilots/habits.json
++++ b/kitewake/pilots/habits.json
+@@ -120,10 +120,16 @@
+     "near": { "value": 40, "unit": "m from a point of his path, then the next", "reason": "Guess" }
+   },
+   "fergus": {
+-    "lure_near": { "value": 130, "unit": "m from his cracked bell: there he strikes first", "reason": "Guess" },
++    "lure_near": { "value": 130, "unit": "m from his cracked bell: there he strikes first, if the flight has no cloud", "reason": "Guess" },
+     "lure_every": { "value": 6, "unit": "s between two strokes of the bell nobody asked for", "reason": "Guess" },
+-    "lure_patience": { "value": 12, "unit": "s in hiding while you keep away, then he comes out", "reason": "Longer, and a fight has 60 s of silence" },
+-    "lure_alone": { "value": 5, "unit": "s in hiding when you are too far to hear his bell", "reason": "npc simulation: else whoever flies straight away has 76 s of peace" },
++    "lure_patience": { "value": 25, "unit": "s in hiding while nobody lures him, then he comes out to shoot", "reason": "Designer: waiting must not be as good as ringing" },
++    "lure_alone": { "value": 8, "unit": "s in hiding when you are too far to hear his bell", "reason": "Was 5. At 20, whoever flies straight away had 89 s of peace" },
++    "ring_near": { "value": 120, "unit": "m from the edge of his cloud, on the level: a ring brings him out", "reason": "Guess. Further away only his cracked bell answers" },
++    "ring_above": { "value": 15, "unit": "m above him: then he comes out open, else to shoot", "reason": "Guess. He circles at the height of the cloud's middle" },
++    "lured_before": { "value": 70, "unit": "m before your nose, there he comes", "reason": "Guess" },
++    "lured_near": { "value": 120, "unit": "m from you and in front of you: he is open", "reason": "Guess" },
++    "lured_most": { "value": 12, "unit": "s on his way, then he is open wherever he is, but not in cloud", "reason": "Designer: open within about 15 s" },
++    "lured_speed": { "value": 26, "unit": "m/s while he wonders who rang", "reason": "Guess. As slowly as others when they are open" },
+     "seen_first": { "value": 3.5, "unit": "s from leaving his cloud to his whistle, at least", "reason": "Story: at least three seconds, for a line" },
+     "hide_radius": { "value": 45, "unit": "m, circling in his cloud", "reason": "Guess" }
+   },
+--- a/kitewake/tests/test_pilots_fergus.gd
++++ b/kitewake/tests/test_pilots_fergus.gd
+@@ -56,6 +56,7 @@
+ 
+ func test_lure(t: Check) -> void:
+ 	# Goes to the bell: struck soon. Keeps away: he comes out, in sight for a while before the whistle.
++	# Neither rings.
+ 	for goes: bool in [true, false]:
+ 		var duel := _duel("beginner", Duel.WAIT, true, 1)
+ 		var him: Fergus = duel.rival
+@@ -97,8 +98,10 @@
+ 	while duel.time < 30.0 and him.state != Fergus.HIDE:
+ 		duel.tick()
+ 	him._next_stroke = duel.time + 100.0
+-	var far := duel.you.position.distance_to(him.bell_at)
+-	him._on_bell_rung(duel.you, duel.you.position)
++	# From further than `ring_near`: near his cloud a ring brings him out.
++	var from := him.bell_at + Vector3(0.0, 0.0, 350.0)
++	var far := from.distance_to(him.bell_at)
++	him._on_bell_rung(duel.you, from)
+ 	t.near(him._next_stroke - him._time, 2.0 * far / Rules.num("later.bell_sound_speed"), 0.05, "seconds until the answer")
+ 	_stop(duel)
+ 
+@@ -133,6 +136,84 @@
+ 	t.ok(open_in_cloud * 10 < open_for, "open for %.0f s, of which %.1f in cloud" % [open_for * Duel.DT, open_in_cloud * Duel.DT])
+ 
+ 
++## What somebody does while he hides. "high" and "low" ring beside his cloud, above or below him; "in" goes to his bell;
++## "waits" circles at a distance; "away" flies on. As soon as he shows himself, all fight in the same way.
++class Way:
++	extends Duel.Person
++	var way := "high"
++	var _rang := 0.0
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		var asked := super(kite, delta)
++		var him: Fergus = rival
++		if not him.bell_at.is_finite() or him.state in Rival.ATTACKING or him.state in [Rival.LEAVE, Fergus.LURED, Fergus.COMES_OUT, Rival.DIVE, Rival.FRONT] or him.state != Fergus.HIDE and way != "in":
++			return asked
++		var off := (kite.position - him.bell_at) * Vector3(1, 0, 1)
++		var beside := him.bell_at + (off.normalized() if off.length() > 1.0 else Vector3.RIGHT) * 175.0
++		var wish := Vector3.ZERO
++		match way:
++			"high", "low":
++				beside.y = him.bell_at.y + (35.0 if way == "high" else -35.0)
++				wish = Steering.toward(kite, beside) if off.length() > 215.0 else Steering.circle(kite, him.bell_at, 175.0)
++				wish.y = clampf((beside.y - kite.position.y) * 0.5, -10.0, 8.0 if float(kite.get(&"speed")) > 22.0 else 0.0)
++				if _time > _rang + 3.0 and off.length() < 225.0 and absf(kite.position.y - beside.y) < 15.0:
++					_rang = _time
++					him._on_bell_rung(kite, kite.position)
++			"in":
++				wish = Steering.toward(kite, him.bell_at)
++			"waits":
++				wish = Steering.circle(kite, him.bell_at, 300.0)
++				wish.y = clampf((him.bell_at.y - kite.position.y) * 0.3, -8.0, 5.0)
++			"away":
++				wish = Vector3(0.0, clampf((180.0 - kite.position.y) * 0.3, -8.0, 5.0), 0.0)
++		return Steering.ask(kite, wish)
++
++
++## The designer's limits for flight 11: seconds until half his hull is gone. Ringing above him is the quick way, under 60;
++## each of the others takes at least 20 more. KITEWAKE_DUELS fights a line, 10 without it. New tries after a fall.
++func test_luring_is_the_quick_way(t: Check) -> void:
++	var fights := int(OS.get_environment("KITEWAKE_DUELS")) if OS.has_environment("KITEWAKE_DUELS") else 10
++	var trace := OS.has_environment("KITEWAKE_TRACE")
++	for who: String in ["clumsy", "beginner", "expert"]:
++		var middle := {}
++		for way: String in ["high", "low", "in", "waits", "away"]:
++			var times: Array[int] = []
++			var falls := 0
++			var first: Array[int] = []
++			var silent := 0
++			for k in fights:
++				var duel := _duel(who, Duel.WAIT, true, k + 1)
++				var him: Fergus = duel.rival
++				var person := Way.new()
++				for field: String in ["skill", "plan", "slips", "dives", "chance", "rival"]:
++					person.set(field, duel.person.get(field))
++				person.way = way
++				duel.person = person
++				duel.you.pilot = person
++				var opened := INF
++				while duel.time < 300.0 and duel.him.hull > him.number(&"hull") * 0.5 + 0.01:
++					duel.tick()
++					if him.open:
++						opened = minf(opened, duel.time)
++					if duel.you.hull <= 0.0:
++						falls += 1
++						duel.you.hull = Rules.num("player_kite.hull")
++					if trace and k == 0 and roundi(duel.time * 60.0) % 60 == 0:
++						print("NOTE %s %s %3.0f %s%s hull %.0f; you y %.0f %.0f m/s shots %.0f, %.0f m from the bell; he %.0f m, up %.0f, off nose %.0f" % [who, way, duel.time, him.state, " OPEN" if him.open else "", duel.him.hull, duel.you.position.y, duel.you.speed, duel.you.shots, duel.you.position.distance_to(him.bell_at), him._distance, duel.him.position.y - duel.you.position.y, him._off_nose])
++				times.append(roundi(duel.time))
++				first.append(roundi(minf(opened, 999.0)))
++				silent += duel.trouble.size()
++				_stop(duel)
++			times.sort()
++			first.sort()
++			middle[way] = (times[(times.size() - 1) / 2] + times[times.size() / 2]) / 2.0
++			print("LURE %-8s %-5s half his hull after %.1f s %s, first open after %d s, falls %d" % [who, way, middle[way], times, first[first.size() / 2], falls])
++			t.equal(silent, 0, "no shot without a whistle")
++		t.ok(middle["high"] < 60.0, "%s: luring takes %.0f s" % [who, middle["high"]])
++		for way: String in ["low", "in", "waits", "away"]:
++			t.ok(middle[way] >= middle["high"] + 20.0, "%s: %s takes %.0f s, luring %.0f" % [who, way, middle[way], middle["high"]])
++
++
+ ## Half hull: silent, and he comes when you ring.
+ func test_second_half(t: Check) -> void:
+ 	var duel := _duel("beginner", Duel.WAIT, true, 2)

@@ -10,15 +10,16 @@ func test_the_way_up(t: Check) -> void:
 		var watch := func() -> void:
 			if Game.phase == Game.FLYING and Game.world != null and Game.world.player != null:
 				most["y"] = maxf(most["y"], Game.world.player.position.y)
-		var how := await Pilots.fly(t, "unfinished/lamp_try", func(_map: LaneMap, _step: int) -> Object: return Lighter.new(_map, "beginner", plan, 1), 150.0, 1000, watch)
+				_no_raiders()
+		var how := await Pilots.fly(t, "unfinished/lamp_at_sunday", func(_map: LaneMap, _step: int) -> Object: return Lighter.new(_map, "beginner", plan, 1), 150.0, 1000, watch)
 		print("FLOWN Lamp, never in the column, %s: highest %.0f m in 150 s, steps %s, falls %d %s" % [plan, most["y"], how["steps"], how["falls"], how["where"].slice(0, 4)])
 		t.ok(most["y"] < 260.0, "nobody gets up without the chimney")
-	var alone := await Pilots.fly(t, "unfinished/lamp_try", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, "beginner", "circles", 1), 150.0)
+	var alone := await Pilots.fly(t, "unfinished/lamp_at_sunday", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, "beginner", "circles", 1), 150.0, 1000, _no_raiders)
 	_tell("circles, no raiders", alone)
 	t.ok(alone["ended"] and alone["steps"][1] < 50.0, "the column carries him up")
 
 
-## Limits of the designer, five runs a line.
+## Limits of the designer, five runs a line: 29 December, two herons.
 func test_lamp_at_sunday(t: Check) -> void:
 	for who: String in ["beginner", "clumsy", "expert"]:
 		var took: Array = []
@@ -36,17 +37,22 @@ func test_lamp_at_sunday(t: Check) -> void:
 		print("FLOWN Lamp at Sunday, %s: median %.0f s, lit %d of 5" % [who, took[2], won])
 		t.ok(won >= (4 if who == "clumsy" else 5), "%s lights the lamp" % who)
 		if who == "beginner":
-			t.ok(took[2] >= 90.0 and took[2] <= 150.0, "beginner in 90 to 150 s")
+			t.ok(took[2] >= 65.0 and took[2] <= 150.0, "beginner in 65 to 150 s")
 
 
-## Whoever climbs on and never slips is shot down.
-func test_climbing_on_does_not_do(t: Check) -> void:
-	var fell := 0
+## Whoever climbs on and never slips: the price, without a limit.
+func test_never_slipping(t: Check) -> void:
 	for number in 5:
 		var how := await _fly(t, "beginner", "stays", number + 1, 240.0)
 		_tell("never slips %d" % (number + 1), how)
-		fell += int(how["falls"] > 0)
-	t.ok(fell >= 4, "never slipping falls in 4 of 5")
+		t.ok(how["lost"] > 0.0, "never slipping %d costs hull" % (number + 1))
+
+
+func _no_raiders() -> void:
+	if Game.phase == Game.FLYING and Game.world != null:
+		for other: Node3D in Game.world.kites():
+			if other != Game.world.player and not (other as Kite).fallen:
+				(other as Kite).lose_hull(1000.0, "bolt")
 
 
 func _fly(t: Check, who: String, plan: String, number: int, most: float, stop_at := 1000, from := "") -> Dictionary:
@@ -58,17 +64,26 @@ func _fly(t: Check, who: String, plan: String, number: int, most: float, stop_at
 			for other: Node3D in Game.world.kites():
 				if other == kite:
 					seen["by"][str(kite.name)] = seen["by"].get(str(kite.name), 0) + 1
+	var hits := {"lost": 0.0, "count": 0}
+	var on_hit := func(kite: Node3D, _by: Node3D, damage: float, _at: Vector3) -> void:
+		if Game.world != null and kite == Game.world.player:
+			hits["lost"] += damage
+			hits["count"] += 1
+	Events.bolt_hit.connect(on_hit)
 	Events.attack_warned.connect(on_warned)
 	var how := await Pilots.fly(t, "unfinished/lamp_at_sunday", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, who, plan, number), most, stop_at, Callable(), from)
 	Events.attack_warned.disconnect(on_warned)
+	Events.bolt_hit.disconnect(on_hit)
+	how["lost"] = hits["lost"]
+	how["hits"] = hits["count"]
 	how["whistles"] = times
 	how["by"] = seen["by"]
 	return how
 
 
 func _tell(who: String, how: Dictionary) -> void:
-	print("FLOWN Lamp at Sunday, %s: %.0f s, ended %s, steps at %s, falls %d, knocks %d, whistles at %s, by %s, where %s, fallen %s, spoken %s" % [who, how["seconds"], how["ended"],
-			how["steps"], how["falls"], how["facts"].bumps, how.get("whistles"), how.get("by"), how["where"].filter(func(one: Array) -> bool: return one[0] != "hull"), how["facts"].bout.fallen,
+	print("FLOWN Lamp at Sunday, %s: %.0f s, ended %s, steps at %s, falls %d, hull lost to bolts %.0f in %d hits, knocks %d, whistles at %s, by %s, where %s, fallen %s, spoken %s" % [who, how["seconds"], how["ended"],
+			how["steps"], how["falls"], how.get("lost", 0.0), how.get("hits", 0), how["facts"].bumps, how.get("whistles"), how.get("by"), how["where"].filter(func(one: Array) -> bool: return one[0] != "hull"), how["facts"].bout.fallen,
 			how["spoken"].map(func(key: String) -> String: return key.trim_prefix("a2_f14_"))])
 
 

@@ -28,6 +28,8 @@ static func make(m: IslandMaker, p: Dictionary) -> bool:
 		"stalls": _stalls(m, p)
 		"fields": _fields(m, p)
 		"rubble": _rubble(m, p)
+		"lane": _lane(m, p)
+		"edge_path": _edge_path(m, p)
 		"rim_wall": _rim_wall(m, p)
 		"farmsteads": _farmsteads(m, p)
 		"wall_greens": _wall_greens(m, p)
@@ -351,7 +353,8 @@ static func _washing_masts(m: IslandMaker, p: Dictionary) -> void:
 ## {"at": middle of the bay, "from", "to": angles, "rows": [{"r": m to the wall or, without one, to the back of the
 ## houses, "y": height, "wall": stands against rock, "out": looks away from the bay, "lane": m of a lane with washing
 ## over it}], "kinds": pieces in turn, "steam", "keep": [[x0, z0, x1, z1], ...] where nothing stands,
-## "tubes": [{"through": [[x, y, z], ...], "r": m}] ways of kites that stay free}
+## "tubes": [{"through": [[x, y, z], ...], "r": m}] ways of kites that stay free, "earth": colour of the worn ground at
+## doors, "leave": [[x, z], ...] places where no house stands}
 static func _town(m: IslandMaker, p: Dictionary) -> void:
 	var kit := m._kit
 	var middle := RockShape.v2(p["at"])
@@ -396,14 +399,26 @@ static func _town(m: IslandMaker, p: Dictionary) -> void:
 				together = kit.r.randi_range(3, 6)
 				continue
 			at.y = minf(at.y, m.rock.ground(front.x, front.z, y + 4.0) + 0.25)
+			var stands := _at_its_door(m, kind, kit.at(at, atan2(way.x, way.z) + (PI * 0.5 if turned else 0.0), scale).scaled_local(Vector3(1.0, tall, 1.0)))
+			var steams := kit.r.randf() < float(p.get("steam", 0.35))
+			if not _has_yard(m, kind, stands): # half a house further on there may be room
+				angle -= half * 1.5
+				continue
+			at = stands.origin
 			kit.houses.append(at)
-			m.piece(kind, kit.at(at, atan2(way.x, way.z) + (PI * 0.5 if turned else 0.0), scale).scaled_local(Vector3(1.0, tall, 1.0)), kit.r.randf() < float(p.get("steam", 0.35)))
+			var dice: int = kit.r.state # what one house is given moves no other
+			if not p.get("leave", []).any(func(one: Array) -> bool: return Vector2(at.x, at.z).distance_to(RockShape.v2(one)) < 1.5):
+				m.piece(kind, stands, steams)
+				_doorstep(m, kind, stands, p.get("earth", ""))
+			kit.r.state = dice
 			since_line += broad
 			if since_line > float(p.get("lines", 15.0)) and row.has("lane"):
 				since_line = 0.0
 				var a := at + way * (deep * 0.5) + Vector3.UP * 5.2
 				var b := at + way * (deep * 0.5 + float(row["lane"])) + Vector3.UP * 5.0
 				kit.washing(a, b, ["#f3ead0", "#c9554a", "#6f8fb0", "#e9d9b0"].map(func(c: String) -> Color: return Color.html(c)), 1.25)
+				_post_down(m, a)
+				_post_down(m, b)
 			together -= 1
 			if together <= 0: # an alley
 				together = kit.r.randi_range(3, 6)
@@ -481,62 +496,41 @@ static func _harbour_crane(m: IslandMaker, p: Dictionary) -> void:
 
 ## Boxes, bales, barrels and sacks as high as a man can lift them. {"at": [[x, z, yaw, m long, layers], ...]}
 static func _cargo_stacks(m: IslandMaker, p: Dictionary) -> void:
+	const LONG := 2.45
+	const HIGH := 1.6
 	var kit := m._kit
 	for one: Array in p["at"]:
 		var y := m._drawn_ground(Vector3(one[0], m.rock.ground(one[0], one[1], float(p.get("from", 160.0))), one[1]))
 		var x := kit.at(Vector3(one[0], y, one[1]), one[2])
-		var many := int(float(one[3]) / 1.7)
-		for layer in int(one[4]):
-			for i in many - layer:
-				for row in 2:
-					if layer > 0 and kit.r.randf() < 0.16:
-						continue
-					var on := Vector3((i - (many - layer - 1) * 0.5) * 1.7, layer * 1.42 - 0.1, (row - 0.5) * 1.75)
-					var what := kit.r.randf()
-					if what < 0.62:
-						kit.box(x * kit.at(on, kit.r.randf_range(-0.09, 0.09)), Vector3(1.55, 1.42, 1.6), kit.vary(SkyKit.WOODL, 0.16))
-					elif what < 0.8:
-						kit.rod(x * on, x * (on + Vector3.UP * 1.42), 0.72, 0.68, kit.vary(Color(0.52, 0.36, 0.24), 0.1), 9)
-					else:
-						kit.box(x * kit.at(on), Vector3(1.6, 1.36, 1.65), kit.vary(Color(0.86, 0.72, 0.42), 0.08), 0.86)
+		var many := int(one[3])
+		var dice := RandomNumberGenerator.new()
+		dice.seed = hash([one[0], one[1]])
 		if p.has("trodden"):
-			m._patch(x, float(one[3]) * 0.5 + 1.6, 3.6, Color.html(p["trodden"]), 0.12, 18)
-		if float(one[3]) > 6.0: # a cloth over one end
-			var cloth := Color.html(["#c9554a", "#6f8fb0", "#d9b24e"][kit.r.randi() % 3])
-			kit.box(x * kit.at(Vector3(float(one[3]) * 0.3, float(one[4]) * 1.42 - 1.0, 0)), Vector3(3.2, 0.95, 3.9), cloth, 0.82)
-		m.out.solids.append([x * kit.at(Vector3(0, float(one[4]) * 0.71, 0)), Vector3(float(one[3]), float(one[4]) * 1.42, 3.4)])
+			_worn(m, x, many * LONG * 0.5 + 1.8, 3.4, Color.html(p["trodden"]))
+			m.tilled.append([x.affine_inverse(), Vector3(many * LONG * 0.5 + 0.8, 3.0, 2.3), x.origin])
+		for layer in 2:
+			for i in many:
+				for row in 2:
+					var kind := "halfloaf_cargo_b" if layer == 1 and dice.randf() < 0.45 else "halfloaf_cargo_a"
+					var on := Vector3((i - (many - 1) * 0.5) * LONG, layer * HIGH, (row - 0.5) * 1.72)
+					m.piece(kind, x * kit.at(on, (PI if dice.randf() < 0.5 else 0.0) + dice.randf_range(-0.04, 0.04)))
+		m.out.solids.append([x * kit.at(Vector3(0, HIGH, 0)), Vector3(many * LONG, HIGH * 2.0, 3.4)])
 		kit.houses.append(x.origin)
 
 
 ## Market stalls under striped cloth, and hand carts, all lower than 3 m. {"at": [[x, z, yaw], ...], "carts": the same}
 static func _stalls(m: IslandMaker, p: Dictionary) -> void:
-	var kit := m._kit
 	var i := 0
-	for one: Array in p["at"]:
-		var y := m._drawn_ground(Vector3(one[0], m.rock.ground(one[0], one[1], 20.0), one[1]))
-		var x := kit.at(Vector3(one[0], y, one[1]), one[2])
-		var cloth := Color.html(["#c9554a", "#d9b24e", "#6f8fb0", "#7f9a62"][i % 4])
-		for q: Vector2 in [Vector2(-1.5, -0.9), Vector2(1.5, -0.9), Vector2(1.5, 0.9), Vector2(-1.5, 0.9)]:
-			kit.beam(x * Vector3(q.x, -0.2, q.y), x * Vector3(q.x, 2.05 if q.y > 0.0 else 2.6, q.y), 0.11, SkyKit.WOOD)
-		for k in 6: # stripes
-			var a := -1.8 + k * 0.6
-			var tone := cloth if k % 2 == 0 else Color(0.95, 0.91, 0.80)
-			kit.s.quad(x * Vector3(a, 2.68, -1.15), x * Vector3(a + 0.6, 2.68, -1.15), x * Vector3(a + 0.6, 2.0, 1.35), x * Vector3(a, 2.0, 1.35), tone)
-			kit.s.quad(x * Vector3(a, 2.0, 1.35), x * Vector3(a + 0.6, 2.0, 1.35), x * Vector3(a + 0.6, 1.72, 1.4), x * Vector3(a, 1.72, 1.4), tone.darkened(0.08))
-		kit.box(x * kit.at(Vector3(0, 0.0, 0.5)), Vector3(3.0, 0.95, 0.9), kit.vary(SkyKit.WOODL, 0.1))
-		for k in 5:
-			kit.ball(x * Vector3(-1.2 + k * 0.6, 1.08, 0.5), Vector3(0.27, 0.2, 0.3), [Color(0.83, 0.62, 0.30), Color(0.72, 0.34, 0.22), Color(0.88, 0.80, 0.58)][(k + i) % 3], 6)
-		kit.houses.append(x.origin)
-		i += 1
-	for one: Array in p.get("carts", []):
-		var y := m._drawn_ground(Vector3(one[0], m.rock.ground(one[0], one[1], 20.0), one[1]))
-		var x := kit.at(Vector3(one[0], y, one[1]), one[2])
-		kit.box(x * kit.at(Vector3(0, 0.62, 0)), Vector3(1.5, 0.5, 2.3), kit.vary(SkyKit.WOODL, 0.1), 1.12)
-		for q: float in [-1.0, 1.0]:
-			kit.rod(x * Vector3(q * 0.82, 0.55, 0), x * Vector3(q * 0.94, 0.55, 0), 0.58, 0.58, SkyKit.WOOD, 10)
-			kit.beam(x * Vector3(q * 0.5, 0.8, 1.1), x * Vector3(q * 0.42, 0.15, 2.6), 0.1, SkyKit.WOOD)
-		for k in 4:
-			kit.ball(x * Vector3((k % 2 - 0.5) * 0.7, 1.25, -0.55 + (k / 2) * 0.95), Vector3(0.42, 0.34, 0.5), kit.vary(Color(0.83, 0.74, 0.56), 0.06), 7, 0.06)
+	for place: String in ["at", "carts"]:
+		for one: Array in p.get(place, []):
+			var y := m._drawn_ground(Vector3(one[0], m.rock.ground(one[0], one[1], 20.0), one[1]))
+			var x := m._kit.at(Vector3(one[0], y, one[1]), one[2])
+			if place == "at":
+				m.piece("halfloaf_stall_" + ["a", "b", "c"][i % 3], x)
+				m._kit.houses.append(x.origin)
+			else:
+				m.piece("halfloaf_cart" if i % 2 == 0 else "halfloaf_cart_empty", x)
+			i += 1
 
 
 ## Creepers over the rock behind the houses. {"at": middle of the bay, "from", "to": angles, "walls": [[r, y at its top], ...],
@@ -689,7 +683,10 @@ static func _farmsteads(m: IslandMaker, p: Dictionary) -> void:
 		if absf(at.y) > 2.0 or kit.near_house(at, 7.0) or m._near_deck(at, 8.0):
 			push_warning("farmsteads: no room at %s" % at)
 			continue
-		m.piece(house[2], kit.at(at, atan2(-off.x, -off.y)), true)
+		var stands := _at_its_door(m, house[2], kit.at(at, atan2(-off.x, -off.y)))
+		at = stands.origin
+		m.piece(house[2], stands, true)
+		_doorstep(m, house[2], stands, p.get("earth", ""))
 		var a := on + off * 3.0 + way * float(size[0]) * 0.5
 		var b := a + way * 8.0
 		var c := b + off * 10.0
@@ -716,5 +713,274 @@ static func _rubble(m: IslandMaker, p: Dictionary) -> void:
 			at.y = m._drawn_ground(Vector3(at.x, m.rock.ground(at.x, at.z, foot.y + 3.0), at.z)) - size * 0.3
 			if kit.near_house(at, 5.0) or kit.near_step(at, 0.4) or absf(at.y - foot.y) > 7.0:
 				continue
-			var lies := Transform3D(Basis.from_euler(Vector3(kit.r.randf_range(-0.35, 0.35), kit.r.randf() * TAU, kit.r.randf_range(-0.35, 0.35))), at)
-			kit.box(lies, Vector3(size * kit.r.randf_range(1.0, 1.6), size, size * kit.r.randf_range(0.8, 1.2)), kit.vary(stone, 0.12), 0.8, size * 0.1)
+			var lies := Transform3D(Basis.from_euler(Vector3(kit.r.randf_range(-0.7, 0.7), kit.r.randf() * TAU, kit.r.randf_range(-0.7, 0.7))), at)
+			kit.box(lies, Vector3(size * kit.r.randf_range(1.0, 1.6), size, size * kit.r.randf_range(0.8, 1.2)), kit.vary(stone, 0.16), kit.r.randf_range(0.5, 0.8), size * 0.2)
+
+
+## The ground as it is drawn, under a point near it.
+static func _under(m: IslandMaker, at: Vector3) -> float:
+	return m._drawn_ground(Vector3(at.x, m.rock.ground(at.x, at.z, at.y + 3.0), at.z))
+
+
+## A house so high that one can walk in: the stone before its door lies a low step over the ground there, as drawn.
+## Its walls go deep enough for a slope behind. "door" in pieces.json: [[x, z of that stone's front, half its width, yaw], ...]
+static func _at_its_door(m: IslandMaker, kind: String, x: Transform3D) -> Transform3D:
+	var door := _door(kind)
+	if door.is_empty():
+		return x
+	var high := -INF
+	for side: float in [-0.8, 0.0, 0.8]:
+		for out_by: float in [0.1, 0.5]:
+			high = maxf(high, _under(m, _before(x, door, side * float(door[2]), out_by)))
+	if absf(high - x.origin.y) > 3.5:
+		push_warning("%s at %s: the ground at its door is %.1f m away" % [kind, x.origin.round(), high - x.origin.y])
+		return x
+	x.origin.y = high + 0.16 - 0.05 * x.basis.get_scale().y
+	return x
+
+
+## Whether one can walk out of the door: no edge of a terrace, nothing steeper than its steps, no ramp of a street over it.
+static func _has_yard(m: IslandMaker, kind: String, x: Transform3D) -> bool:
+	var door := _door(kind)
+	if door.is_empty():
+		return true
+	for side: float in [-0.9, 0.0, 0.9]:
+		for i in 13:
+			var out_by := 0.3 + 0.2 * i
+			var on := _before(x, door, side * float(door[2]), out_by)
+			var falls := on.y - _under(m, on)
+			if falls > 0.2 + 0.45 * out_by or falls < (-0.12 if out_by < 0.6 else -0.35):
+				return false
+	var out_there := _before(x, door, 0.0, 1.0)
+	return not m.ramps.any(func(one: Vector3) -> bool: return one.distance_to(out_there) < 2.6)
+
+
+static func _door(kind: String) -> Array:
+	var doors: Array = SkyPieces.about(kind).get("door", [])
+	return [] if doors.is_empty() else doors[0]
+
+
+## A place before a door: metres to its side and out from its stone.
+static func _before(x: Transform3D, door: Array, side: float, out_by: float) -> Vector3:
+	return x * (Vector3(door[0], 0.05, door[1]) + Basis(Vector3.UP, door[3]) * Vector3(side, 0.0, out_by))
+
+
+## What feet leave before a door: worn earth, a few flagstones, and steps where the ground falls away.
+static func _doorstep(m: IslandMaker, kind: String, x: Transform3D, earth: String) -> void:
+	var door := _door(kind)
+	if door.is_empty() or earth == "":
+		return
+	var kit := m._kit
+	var dice := RandomNumberGenerator.new() # its own, so that nothing else on the island moves
+	dice.seed = hash(x.origin.round())
+	var half: float = door[2]
+	var turn := (x.basis.orthonormalized() * Basis(Vector3.UP, door[3])).orthonormalized()
+	var sill := _before(x, door, 0.0, 0.0).y
+	const RISE := 0.17
+	const TREAD := 0.34
+	var out_by := 0.0 # where the last step ends
+	for i in 8: # all the way out: the ground may fall again after a level piece
+		var from := TREAD * i
+		var low := INF
+		for side: float in [-0.8, 0.0, 0.8]:
+			for ahead: float in [0.1, 0.3, 0.5]:
+				low = minf(low, _under(m, _before(x, door, side * half, from + ahead)))
+		if sill - low < 0.08:
+			sill = low
+			continue
+		sill = maxf(sill - RISE, low + 0.03)
+		var on := _before(x, door, 0.0, from + TREAD * 0.5)
+		on.y = low - 0.3
+		kit.box(Transform3D(turn, on), Vector3(half * 2.0 + 0.5, sill - on.y, TREAD + 0.04), Color(0.72, 0.69, 0.62).darkened(dice.randf() * 0.08))
+		out_by = from + TREAD
+	var middle := _before(x, door, 0.0, out_by + 0.75)
+	_worn(m, Transform3D(turn, middle), half + 0.7, 1.35, Color.html(earth))
+	m.tilled.append([Transform3D(turn, middle).affine_inverse(), Vector3(half + 0.5, 3.0, 1.2), middle])
+	for i in 3:
+		var on := _before(x, door, dice.randf_range(-0.45, 0.45) * half + (0.2 if i % 2 == 0 else -0.2), out_by + 0.36 + i * 0.62)
+		_slab(m, on, dice.randf_range(0.27, 0.38), dice)
+
+
+## A flat stone in the ground, with an uneven edge.
+static func _slab(m: IslandMaker, at: Vector3, size: float, dice: RandomNumberGenerator) -> void:
+	const CORNERS := 6
+	var bag := m._kit.s
+	var colour := Color(0.74, 0.71, 0.64).darkened(dice.randf() * 0.12)
+	var y := _under(m, at) + 0.12
+	var ring: Array[Vector3] = []
+	for i in CORNERS:
+		var way := Vector2.from_angle(TAU * (i + dice.randf_range(-0.2, 0.2)) / CORNERS) * size * dice.randf_range(0.85, 1.15)
+		ring.append(Vector3(at.x + way.x * 1.2, y, at.z + way.y))
+	for i in CORNERS:
+		var a := ring[i]
+		var b := ring[(i + 1) % CORNERS]
+		bag.tri(Vector3(at.x, y, at.z), a, b, colour)
+		bag.quad(a, a + Vector3(0.0, -0.2, 0.0), b + Vector3(0.0, -0.2, 0.0), b, colour.darkened(0.2))
+
+
+## A triangle whose corners have colours of their own, seen from above.
+static func _blend(m: IslandMaker, at: Array[Vector3], colours: Array[Color]) -> void:
+	var bag := m._kit.s
+	var way := (at[2] - at[0]).cross(at[1] - at[0])
+	if way.length_squared() < 1e-8:
+		return
+	if way.y < 0.0:
+		at = [at[0], at[2], at[1]]
+		colours = [colours[0], colours[2], colours[1]]
+		way = -way
+	bag.v.append_array(at)
+	bag.n.append_array([way.normalized(), way.normalized(), way.normalized()])
+	bag.c.append_array(colours)
+
+
+## Bare earth that fades into the meadow.
+static func _worn(m: IslandMaker, x: Transform3D, wide: float, long: float, earth: Color) -> void:
+	const RAYS := 12
+	var grass := Color.html(m._style["colours"]["grass_a"])
+	var middle := Vector3(x.origin.x, _under(m, x.origin) + 0.1, x.origin.z)
+	var rings: Array[Array] = [[], []]
+	for i in RAYS:
+		var way := Vector2.from_angle(TAU * i / RAYS)
+		var far := 1.0 + 0.3 * RockShape.n1.get_noise_2d(way.x * 40.0 + middle.x * 7.0, way.y * 40.0 + middle.z * 7.0)
+		for j in 2:
+			var share := far * (0.72 if j == 0 else 1.15)
+			var on := x * Vector3(way.x * wide * share, 0.0, way.y * long * share)
+			on.y = _under(m, on) + (0.09 if j == 0 else 0.02)
+			if absf(on.y - middle.y) > 0.9: # no earth hangs over an edge
+				on = middle.lerp(on, 0.3)
+				on.y = _under(m, on) + 0.03
+			rings[j].append(on)
+	for i in RAYS:
+		var k := (i + 1) % RAYS
+		_blend(m, [middle, rings[0][i], rings[0][k]] as Array[Vector3], [earth, earth, earth] as Array[Color])
+		_blend(m, [rings[0][i], rings[1][i], rings[1][k]] as Array[Vector3], [earth, grass, grass] as Array[Color])
+		_blend(m, [rings[0][i], rings[1][k], rings[0][k]] as Array[Vector3], [earth, grass, earth] as Array[Color])
+
+
+## The posts of a washing line are 5 m long (SkyKit.washing). Where the ground lies lower, they go on down to it.
+static func _post_down(m: IslandMaker, top: Vector3) -> void:
+	var ground := _under(m, top - Vector3.UP * 5.0) - 0.4
+	if ground < top.y - 4.95:
+		m._kit.beam(Vector3(top.x, ground, top.z), top - Vector3.UP * 4.9, 0.16, SkyKit.WOODL)
+
+
+## Where a street meets a low ledge its earth lies as a ramp before it, no steeper than one can push a cart.
+static func _ramped(m: IslandMaker, rows: Array[Array]) -> void:
+	const MOST := 0.7 # m from one row to the next, which are 1.8 m apart
+	var last := rows.size() - 1
+	for k in range(1, 5):
+		var ground := rows.map(func(row: Array) -> float: return row[k].y)
+		for order: Array in [range(1, last + 1), range(last - 1, -1, -1)]:
+			for i: int in order:
+				var from: int = i - 1 if order[0] == 1 else i + 1
+				if absf(ground[from] - ground[i]) < 3.5:
+					rows[i][k].y = maxf(rows[i][k].y, rows[from][k].y - MOST)
+	for row: Array in rows: # and level enough from side to side
+		var high: float = maxf(maxf(row[1].y, row[2].y), maxf(row[3].y, row[4].y))
+		for k in range(1, 5):
+			if high - row[k].y < 3.5:
+				row[k].y = maxf(row[k].y, high - 0.5)
+			if row[k].y > m._drawn_ground(row[k]) + 0.3:
+				m.ramps.append(row[k])
+
+
+## A street of trodden earth between houses. Unlike "street" it has no drawn line at its sides: the earth thins out
+## into the grass. {"colour", "wide": m, "through": [[x, z], ...]}. Earth has to stay greyer than wood, or the new
+## look paints it as boards (SkySoftKit.kind_of).
+static func _lane(m: IslandMaker, p: Dictionary) -> void:
+	var through: Array = p["through"]
+	var curve := Curve2D.new()
+	for i in through.size():
+		var pull := (RockShape.v2(through[mini(i + 1, through.size() - 1)]) - RockShape.v2(through[maxi(i - 1, 0)])) / 6.0 if i > 0 and i < through.size() - 1 else Vector2.ZERO
+		curve.add_point(RockShape.v2(through[i]), -pull, pull)
+	var earth := Color.html(p["colour"])
+	var grass := Color.html(m._style["colours"]["grass_a"])
+	var half: float = p.get("wide", 3.6) * 0.5
+	var count := ceili(curve.get_baked_length() / 1.8)
+	var rows: Array[Array] = []
+	var tones: Array[Array] = []
+	for i in count + 1:
+		var along := curve.get_baked_length() * i / count
+		var on := curve.sample_baked(along, true)
+		var way := (curve.sample_baked(along + 0.5, true) - curve.sample_baked(along - 0.5, true)).normalized()
+		var side := Vector2(-way.y, way.x)
+		var left := half * (1.0 + 0.35 * RockShape.n1.get_noise_2d(on.x * 5.0, on.y * 5.0))
+		var right := half * (1.0 + 0.35 * RockShape.n1.get_noise_2d(on.x * 5.0 + 90.0, on.y * 5.0))
+		var fade := 0.7 + 0.5 * absf(RockShape.n1.get_noise_2d(on.x * 23.0, on.y * 23.0 + 40.0))
+		var row: Array[Vector3] = []
+		var tone: Array[Color] = []
+		for off: float in [-left - fade, -left, -left * 0.45, right * 0.45, right, right + fade]:
+			var here := Vector3(on.x + side.x * off, 0.0, on.y + side.y * off)
+			here.y = m.rock.ground(here.x, here.z, 20.0) if i == 0 else (rows[i - 1][2] as Vector3).y
+			var rim := off < -left or off > right
+			here.y = m._drawn_ground(here)
+			for beside: float in [-0.9, 0.9]: # the edge of a ledge may lie between two rows
+				var near := m._drawn_ground(here + Vector3(way.x, 0.0, way.y) * beside)
+				if not rim and near > here.y + 0.5 and near < here.y + 3.5:
+					here.y = near
+			here.y += 0.02 if rim else 0.12
+			row.append(here)
+			var trodden := earth.lightened(0.10) if absf(off) < minf(left, right) * 0.5 else earth
+			tone.append(grass if rim else trodden.darkened(0.06 * RockShape.n1.get_noise_2d(here.x * 11.0, here.z * 11.0) + 0.03))
+		rows.append(row)
+		tones.append(tone)
+		var middle := (row[2] + row[3]) * 0.5
+		m._walks.append(middle)
+		if i % 2 == 0:
+			m._kit.steps_at.append(middle)
+		if i % 3 == 1: # no tufts grow on it
+			var floor_ := Transform3D(Basis(Vector3.UP, atan2(way.x, way.y)), middle)
+			m.tilled.append([floor_.affine_inverse(), Vector3(half * 0.95, 3.0, 2.8), middle])
+	_ramped(m, rows)
+	for i in count:
+		for k in 5:
+			_blend(m, [rows[i][k], rows[i + 1][k], rows[i + 1][k + 1]] as Array[Vector3], [tones[i][k], tones[i + 1][k], tones[i + 1][k + 1]] as Array[Color])
+			_blend(m, [rows[i][k], rows[i + 1][k + 1], rows[i][k + 1]] as Array[Vector3], [tones[i][k], tones[i + 1][k + 1], tones[i][k + 1]] as Array[Color])
+	for end: Array in [rows[0], rows[-1]]: # it ends round, or runs into the earth it leads to
+		_worn(m, Transform3D(Basis.IDENTITY, (end[2] + end[3]) * 0.5), half * 1.3, half * 1.3, earth)
+
+
+## A trodden path along the edge of a round bay, with a rail before the drop. No kite stops at it.
+## {"at": middle of the bay, "r": about where its edge is, "parts": [[from, to], ...] angles, "colour", "wide"}
+static func _edge_path(m: IslandMaker, p: Dictionary) -> void:
+	const GAP := 3.2
+	var kit := m._kit
+	var middle := RockShape.v2(p["at"])
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 71
+	for part: Array in p["parts"]:
+		var count := int((part[1] - part[0]) * float(p["r"]) / GAP)
+		var edge: Array[Vector3] = []
+		for i in count + 1:
+			var on := Vector2.from_angle(lerpf(part[0], part[1], float(i) / count))
+			var found := Vector3.INF
+			for step in 36: # from the open air inwards, to the first ground of the town's own height
+				var flat := middle + on * (float(p["r"]) - 6.0 + step * 0.5)
+				var ground := m._drawn_ground(Vector3(flat.x, 0.0, flat.y))
+				var behind := middle + on * (float(p["r"]) - 5.2 + step * 0.5)
+				if ground < -0.01 and ground > -4.0 and absf(m._drawn_ground(Vector3(behind.x, 0.0, behind.y)) - ground) < 0.5:
+					found = Vector3(flat.x, ground, flat.y)
+					break
+			edge.append(found)
+		var through := []
+		var last := Vector3.INF
+		for i in count + 1:
+			if edge[i] == Vector3.INF:
+				last = Vector3.INF
+				continue
+			var away := (Vector2(edge[i].x, edge[i].z) - middle).normalized()
+			if i % 3 == 0:
+				through.append([edge[i].x + away.x * 3.0, edge[i].z + away.y * 3.0])
+			var foot := _under(m, edge[i] + Vector3(away.x, 0.0, away.y) * 0.9)
+			var post := Vector3(edge[i].x + away.x * 0.9, foot, edge[i].z + away.y * 0.9)
+			if m._near_deck(post, 2.0) or kit.near_step(post, -0.5):
+				last = Vector3.INF
+				continue
+			var top := post + Vector3(dice.randf_range(-0.05, 0.05), dice.randf_range(1.0, 1.15), dice.randf_range(-0.05, 0.05))
+			kit.beam(post - Vector3.UP * 0.4, top, 0.16, SkyKit.WOODL)
+			if last != Vector3.INF and last.distance_to(top) < GAP * 1.8:
+				kit.beam(last - Vector3.UP * 0.12, top - Vector3.UP * 0.12, 0.1, SkyKit.WOODL)
+				kit.beam(last - Vector3.UP * 0.58, top - Vector3.UP * 0.58, 0.08, SkyKit.WOODL)
+			last = top
+		if through.size() > 2:
+			_lane(m, {"through": through, "wide": p["wide"], "colour": p["colour"]})

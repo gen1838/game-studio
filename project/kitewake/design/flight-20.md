@@ -1,49 +1,47 @@
 # Flight 20: Everyone Wants Metal
 
-By `designer`, 2026-12-29. Rules **decided** by designer, **not flown yet**. Values: `kitewake/rules/numbers.json`, groups `fight` and `raider`.
+By `designer`, 2026-12-29, third version. **On trial, not proven.** First run, simulated, defender without delay or error: 35 of 47 attacks stopped, all three fights brought home. Down to 83 m below Ilka he stopped 30 of 30, lower than that 5 of 17. He sank about 20 m with each dive and did not climb back; the next run changes only that. The flight file, the texts and `numbers.json` follow only when npc's trial has passed.
 
-## Why it changes
+## Why it changes again
 
-Simulated defenders lost Ilka in all 20 fights, 19 of them in the first wave (npc). One traced beginner shows why. He waited 170 m behind her at 22 m/s, too slow to turn. The raider passed him 9 s after his dive began; the beginner's first shot came 2 s later, and one bolt hit. The old rule asked for two, and the raider would have come back.
+In the first versions the raiders came from behind Ilka and above her. A simulated defender without delay or error stopped at most 13 of 36 attacks, however long the whistle was. After his aim was repaired he hit every bolt in a trial of its own, but still stopped only 8 of 48 and 10 of 45 (npc). In most attacks he never had a shot: he had to turn round, lost his speed, and could not lift his nose to the raider above him. A miss left him too far behind her for the next attack. More seconds do not cure that. The direction was wrong.
 
 ## Rules
 
-1. **Shoot the raider.** That is the only way to stop a volley. Flying in between is no rule, and no text may suggest it.
-2. **One hit from his dive until he has passed her, and he flies home for good.** Before his first bolt, no volley comes. After it, the volley counts, but he still goes.
-3. Outside an attack he weaves and has 40 hull, as before.
-4. **Whistle 5 s, from 235 m; 10 s of pause after each volley.** With "Time to dodge: longer", the distance grows as well, up to 330 m.
-5. **Ilka falls at the fourth volley of a wave,** a quarter of her hull each. Full again after each wave.
-6. **Three waves: 2, 2 and 3 raiders,** one attacking at a time, 25 s between waves. Each wave is a checkpoint.
-7. **Length:** 35 to 70 s a wave, 3 to 4 minutes with the gaps. Ilka keeps circling the rim until the second wave is over; only then does she turn into her column.
+1. **Raiders come from ahead of Ilka and about 40 m below her.** Whoever flies with her sees them coming, has height to spend, and gains speed by diving at them. Nobody has to turn round.
+2. **They are slow:** 36 m/s at most, heavy with other people's scrap.
+3. **Whistle and pennant 4 s before the first bolt,** from about 310 m. He shoots from about 80 m, then passes below her.
+4. **Every raider comes once.** One hit before his first bolt, and he flies home without shooting. Hit or not, he does not come back.
+5. **Three waves of four raiders,** one attack at a time, 12 to 15 s from one whistle to the next, 25 s between waves. Each wave is a checkpoint.
+6. **Ilka falls at the third volley of a wave,** a third of her hull each. Full again after each wave.
+7. **Length:** about 50 to 60 s a wave, 3 to 4 minutes with the gaps, for good and bad players alike.
+8. Flying in between is no rule, and no text may suggest it.
 
 ## A good defender
 
-**Stay near her, hear the whistle, turn round, shoot at him as he comes.** Nothing else may be needed. My first recipe was to wait 200 m behind her and be passed. A defender without delay or error stopped 3 of 48 attacks with it (npc): Ilka is slower than he can comfortably fly, so he always drifts up to her. Braking or circling to fall back would have been a hidden demand.
-
-Seconds count from the whistle and are reckoned, not flown.
-
 | When | He does |
 |---|---|
-| Between attacks | Within 80 m of Ilka, a little above her, 28 m/s, in easy bends round her. Saves his shots |
-| 0 s, whistle, raider 235 m from her | Turns towards him the shorter way, after his own delay |
-| About 3 to 3.5 s | The raider is in front, 60 to 100 m away. He flies straight and does not weave |
-| Until 5 s | Shoots as soon as the nose is on him, and goes on until they have passed each other |
-| A hit | Lets him go. Back to her |
-| No hit | Turns after him and shoots until he has passed her. A late hit still sends him home |
+| Between attacks | Flies with Ilka, 80 m ahead of her to 80 m behind, 20 to 50 m above, in easy bends. Too far ahead, he makes one circle: she comes to him |
+| Whistle | Points his nose down at the raider, who is already in front of him |
+| Until the first bolt | Shoots as soon as he can hit, about 3 s in all |
+| Afterwards | Flies straight with her, nose up, at 20 to 22 m/s, until he is 35 m above her again. The next one is already in sight ahead |
 
-Check first with a pilot without delay or error. If he stops fewer than 9 of 10 attacks, the rules are wrong, not the people.
+## Trial and limits
 
-## Limits, 20 flights a line
+First the defender without delay or error, from three places: 80 m ahead of her, beside her, 80 m behind. **He must stop 9 of 10 attacks.** Then people, in the end 20 flights a line:
 
 | | Home without losing a wave | Home within 6 minutes, restarts included |
 |---|---|---|
 | Clumsy | 8 | 17 |
 | Beginner | 14 | 20 |
 | Expert | 19 | 20 |
-| Nobody there | 0, lost within 120 s | 0 |
+| Nobody there | 0, lost in the first wave | 0 |
 
-- Beginner: median 3 to 4.5 minutes from the first dive to the end of the last wave.
-- **Too hard:** `metal_warning` 6 from 265 m, then `guarded_volleys` 5. **Too easy** (clumsy 16 or more without losing a wave): `guarded_volleys` 3. One change at a time.
-- **Second turn:** in the third wave, compare staying near her with climbing ahead. If staying is neither 20 s slower nor lost more often, the wave stays, but no longer counts as a second turn.
+By reckoning, stopping 70 of 100 attacks brings her home at the first try 77 times of 100; 55 of 100, 44 times.
 
-A person must still say whether the whistle and the mirror make them turn round.
+**Height is the lesson here:** each dive costs about 20 m, and holding "up" for the 12 to 15 s between two attacks should win it back (npc's reckoning). If simulated people sink all the same, warm air beside her way between the waves helps them; the raiders stay as they are.
+
+## What falls away if the trial passes
+
+- **The second turn.** In warm air she circles, and nothing is "ahead" of her. The third wave comes on her straight way home instead of at the top of her column. Lines 220, 230 and hint 2 are then unused, and "Right behind you!" (110) must become "in front".
+- The values `metal_drive_off`, `metal_from`, `metal_warning`, `guarded_volleys` and the wave sizes in `numbers.json` change to the ones above.
