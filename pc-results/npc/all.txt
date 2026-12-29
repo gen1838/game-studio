@@ -1,0 +1,52 @@
+﻿last mouse or keyboard use 0 s ago, so 8 of 32 threads
+
+=== npc part bank-waits-beginner: exit 0, 417 s
+TABLE waits beginner: won 5/20, median of winners 144 s [107,141,144,185,222], falls 4
+all ran
+
+=== npc part bank-waits-expert: exit 0, 418 s
+TABLE waits expert: won 5/20, median of winners 179 s [110,131,179,213,238], falls 13
+all ran
+
+=== npc part bank-open-beginner: exit 0, 365 s
+TABLE open beginner: won 13/20, median of winners 170 s [62,98,117,122,140,140,170,173,176,214,224,228,230], falls 28
+all ran
+
+=== npc part bank-open-clumsy: exit 0, 388 s
+TABLE open clumsy: won 6/20, median of winners 123 s [93,93,101,145,168,174], falls 23
+all ran
+
+=== npc part bank-both-clumsy: exit 0, 184 s
+TABLE both clumsy: won 20/20, median of winners 56.5 s [38,41,42,43,45,46,47,47,48,50,63,66,68,69,74,82,90,96,190,198], falls 0
+all ran
+
+=== npc part bank-open-expert: exit 0, 211 s
+TABLE open expert: won 20/20, median of winners 92 s [41,42,45,53,54,77,77,78,83,85,99,99,101,108,110,115,115,116,120,152], falls 10
+all ran
+
+=== npc part bank-both-beginner: exit 0, 214 s
+TABLE both beginner: won 20/20, median of winners 77 s [45,46,47,49,63,65,65,65,68,69,85,90,103,104,109,115,123,125,173,186], falls 0
+all ran
+
+=== npc part bank-both-expert: exit 0, 232 s
+TABLE both expert: won 20/20, median of winners 104.5 s [50,59,60,61,64,64,68,69,70,99,110,115,119,126,134,138,144,151,170,200], falls 0
+all ran
+
+=== npc part bank-slips-beginner: exit 0, 283 s
+TABLE slips beginner: won 14/20, median of winners 84.5 s [32,48,67,77,81,82,82,87,100,106,115,129,173,176], falls 1
+all ran
+
+=== npc part bank-slips-clumsy: exit 0, 345 s
+TABLE slips clumsy: won 12/20, median of winners 112.5 s [79,99,99,105,107,109,116,147,148,183,187,221], falls 3
+all ran
+
+=== npc part bank-slips-expert: exit 0, 230 s
+TABLE slips expert: won 16/20, median of winners 85.5 s [38,40,49,49,49,55,61,83,88,118,163,171,179,190,211,231], falls 0
+all ran
+
+=== npc part test_pilots: exit 0, 620 s
+kite-4b56ec4cf215, the working tree, ready after 1.5 s
+slowest: test_pilots_maud.gd:test_duels 118.3 s, test_pilots_first_volley.gd:test_never_hits 94.8 s, test_pilots_fergus.gd:test_fights 75.6 s, test_pilots_raiders.gd:test_fights 69.0 s, test_pilots_twelve.gd:test_a_long_line 64.9 s
+all 83 passed in 620 s
+
+npc at 9bc3dbe: 17 parts, 0 with a failure in this run

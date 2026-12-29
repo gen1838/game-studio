@@ -1,0 +1,9 @@
+program kite-4b56ec4cf215, 2026-12-29T18:09:22.341Z
+TWELVE 12 climbing by 2 degrees: with you at the end 12, first lost after inf s, all lost after inf s, widest gap 21 m, nearest two 17.8 m, gaps at the end [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], last one 187 m behind
+TWELVE 12 weaving: with you at the end 12, first lost after inf s, all lost after inf s, widest gap 42 m, nearest two 8.2 m, gaps at the end [10, 16, 18, 11, 18, 12, 14, 17, 10, 17, 13, 13], last one 160 m behind
+TWELVE 12 in a wide turn: with you at the end 12, first lost after inf s, all lost after inf s, widest gap 27 m, nearest two 10.6 m, gaps at the end [8, 23, 8, 23, 8, 24, 8, 24, 8, 24, 8, 24], last one 105 m behind
+TWELVE 12 in a tight turn: with you at the end 4, first lost after 9 s, all lost after inf s, widest gap 153 m, nearest two 2.6 m, gaps at the end [20, 49, 78, 85, 89, 118, 64, 91, 129, 90, 0, 8], last one 34 m behind
+TWELVE 12 level: with you at the end 8, first lost after 29 s, all lost after inf s, widest gap 203 m, nearest two 13.6 m, gaps at the end [62, 99, 136, 174, 203, 18, 16, 16, 16, 16, 16, 16], last one 319 m behind
+TWELVE cost, 0 followers: 1.60 ms from tick to tick; ms for all kites together { "think": 0.0, "wake": 0.0, "air": 0.01, "look": 0.08, "all": 0.15 }
+TWELVE cost, 6 followers: 4.48 ms from tick to tick; ms for all kites together { "think": 0.23, "wake": 0.46, "air": 0.04, "look": 0.57, "all": 2.12 }
+TWELVE cost, 12 followers: 7.02 ms from tick to tick; ms for all kites together { "think": 0.57, "wake": 1.42, "air": 0.1, "look": 1.29, "all": 4.97 }
