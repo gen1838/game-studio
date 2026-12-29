@@ -1,0 +1,10 @@
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+SHADER ERROR: Redefinition of 'day'.
+          at: (null) (res://look/soft/soft.gdshaderinc:98)
+ERROR: Shader compilation failed.
+   at: set_code (drivers/gles3/storage/material_storage.cpp:3134)
+SAY tufts 2800
+SAY view 1 draws 88 triangles 791290
+SAY view 2 draws 103 triangles 1136574
+   at: cleanup (core/object/object.cpp:2609)
+exit 0

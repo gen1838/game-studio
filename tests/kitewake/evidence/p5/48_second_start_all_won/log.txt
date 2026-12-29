@@ -1,0 +1,84 @@
+   0.02 LOADING COVER gone, wall 1.3 s
+   0.02 BUILD kite-ed9416344001 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Choose a flight   <@Button@25>
+   0.05 TEXT+ Settings   <@Button@26>
+   0.05 TEXT+ Leave the game   <@Button@27>
+   0.05 TEXT+ Choose   <@Label@29>
+   1.02 PICTURE title  wall 2 s
+   1.02 buttons: ["Fly", "Fly on", "Choose a flight", "Practise flying", "Settings", "Leave the game"]
+   1.25 TEXT+ The Letter  (flown)   <@Button@97>
+   1.25 TEXT+ Pasco's Stairs  (flown)   <@Button@98>
+   1.25 TEXT+ First Whistle  (flown)   <@Button@99>
+   1.25 TEXT+ Five in a Day     <@Button@100>
+   1.25 TEXT+ Back   <@Button@101>
+   1.25 TEXT- Fly on
+   1.25 TEXT- Practise flying
+   1.25 TEXT- Settings
+   1.25 TEXT- Leave the game
+   1.25 TEXT- Choose
+   1.92 PICTURE list  wall 2 s
+   1.95 TEXT+ Fly on   <@Button@23>
+   1.95 TEXT+ Practise flying   <@Button@24>
+   1.95 TEXT+ Settings   <@Button@26>
+   1.95 TEXT+ Leave the game   <@Button@27>
+   1.95 TEXT+ Choose   <@Label@29>
+   2.00 TEXT- The Letter  (flown)
+   2.00 TEXT- Pasco's Stairs  (flown)
+   2.00 TEXT- First Whistle  (flown)
+   2.00 TEXT- Five in a Day  
+   2.00 TEXT- Back
+   2.57 PICTURE back  wall 2 s
+   2.77 EVENT phase_changed title harbour
+   2.80 TEXT+ Harbour   <@Control@105>
+   2.80 TEXT+ Next   <@Label@107>
+   2.80 TEXT+ Five in a Day   <@Control@108>
+   2.80 TEXT+ One gap, five laps, noon to dusk.   <@Label@109>
+   2.80 TEXT+ The lane book   <@Button@112>
+   2.80 TEXT+ Title screen   <@Button@116>
+   2.80 TEXT- Leave the game
+   2.80 TEXT- Choose
+   3.87 PICTURE fly_on  wall 2 s
+  63.87 flying false: 
+  65.88 PICTURE in_flight  wall 4 s
+  67.32 STILL HERE after the window was closed
+  67.32 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0,
+				"flight": "the_letter",
+				"seconds": 137.0
+			},
+			{
+				"falls": 0,
+				"flight": "pascos_stairs",
+				"seconds": 88.0
+			},
+			{
+				"falls": 0,
+				"flight": "first_whistle",
+				"seconds": 77.0
+			}
+		],
+		"the_letter_first_down": "player"
+	},
+	"flights": {
+		"first_whistle": {
+			"best_seconds": 77.1166666666667,
+			"won": true
+		},
+		"pascos_stairs": {
+			"best_seconds": 88.0333333333333,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 136.916666666667,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+  67.32 END errors=0

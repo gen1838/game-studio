@@ -1,0 +1,26 @@
+FLOWN Two Bells, compares 1: 420 s, ended false, steps at [8.9, 23.1, 42.4, 215.6, 249.9], wrong 0, falls 1, knocks 7, stalls 0, where [["cloud_sea", (1617, -20, 1614), 195.1], ["hull", (1646, 312, 1815), 206.3], ["hull", (1160, 258, 1288), 244.3], ["hull", (1275, 186, 1207), 282.7], ["hull", (1158, 149, 964), 298.9], ["hull", (1253, 141, 1157), 316.1], ["hull", (1243, 145, 1430), 330.6], ["hull", (1192, 108, 1376), 358.2]], spoken ["100", "110", "180", "190", "120", "170", "150", "any_astray_1", "any_lost_1", "any_astray_2", "any_astray_2", "any_astray_2", "any_astray_2"]
+FLOWN Two Bells, compares 2: 420 s, ended false, steps at [8.9, 23.9, 43.2, 216.3, 250.6], wrong 0, falls 2, knocks 7, stalls 0, where [["hull", (2005, 315, 2374), 17.7], ["cloud_sea", (1593, -20, 1628), 195.7], ["hull", (1646, 312, 1815), 206.9], ["hull", (1160, 258, 1288), 245.0], ["hull", (1136, 215, 1396), 277.7], ["hull", (1149, 217, 1368), 279.1], ["hull", (1275, 186, 1203), 293.6], ["hull", (1076, 143, 937), 315.3], ["hull", (1021, 141, 935), 319.0], ["rock", (1021, 141, 935), 319.0], ["hull", (1275, 187, 1206), 349.3], ["hull", (1153, 150, 961), 365.3]], spoken ["100", "110", "180", "190", "120", "170", "150", "any_astray_1", "any_lost_1", "any_astray_2", "170", "any_astray_2", "any_astray_2"]
+FLOWN Two Bells, compares 3: 420 s, ended false, steps at [8.9, 24.4, 43.5, 65.1, 99.2], wrong 0, falls 2, knocks 2, stalls 0, where [["hull", (2006, 315, 2375), 17.6], ["hull", (1160, 258, 1288), 93.5], ["hull", (1251, 250, 1199), 104.4], ["hull", (1153, 150, 961), 146.9], ["hull", (1237, 145, 1061), 158.3], ["hull", (1243, 145, 1430), 178.2], ["cloud_sea", (1239, -20, 1412), 247.1], ["hull", (1275, 187, 1206), 277.4], ["hull", (1153, 150, 961), 293.4], ["hull", (1237, 145, 1061), 304.9], ["hull", (1244, 145, 1433), 324.9], ["hull", (1197, 113, 1372), 351.5], ["cloud_sea", (1179, -20, 1418), 414.3]], spoken ["100", "110", "180", "190", "150", "any_astray_1", "any_lost_1", "any_astray_2", "any_astray_2", "any_astray_2", "170", "any_astray_2", "any_astray_2", "any_astray_2"]
+FAIL test_flights_two_bells.gd:test_two_bells
+     compares 1 lands
+     compares 1: a2_f10_200 is said
+     compares 1: a2_f10_210 is said
+     compares 2 lands
+     compares 2: a2_f10_200 is said
+     compares 2: a2_f10_210 is said
+     compares 3 lands
+     compares 3: a2_f10_200 is said
+     compares 3: a2_f10_210 is said
+FLOWN Two Bells, the far pairs, compares 4: 33 s, ended false, steps at [15.0, 33.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, compares 5: 33 s, ended false, steps at [14.9, 33.5], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, compares 6: 33 s, ended false, steps at [15.0, 33.2], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, goes 4: 36 s, ended false, steps at [17.4, 35.8], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, goes 5: 41 s, ended false, steps at [17.5, 40.5], wrong 0, falls 0, knocks 1, stalls 0, where [["hull", (1651, 313, 1831), 26.6]], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, goes 6: 45 s, ended false, steps at [17.0, 44.5], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, far pairs: { "compares": [33.1, 33.2, 33.5], "goes": [35.8, 40.5, 44.5] }
+FAIL test_flights_two_bells.gd:test_going_at_once_costs_time
+     going at once costs 20 s
+CHECKS passed=0 failed=2
+
+played 131.983
+finished 0

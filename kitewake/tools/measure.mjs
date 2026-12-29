@@ -4,6 +4,8 @@
 // steer. Uses the release program with the test pack, so scripts are as fast as in the player's game.
 // Shaders are compiled afresh, as on a player's first day, also past the graphics driver's own store. --again uses
 // what is stored; only the second of two runs with --again shows a later day, because the first has to store it.
+// --day <number>: a first day with the names from tests/days/<number>.json (tools/shaders.mjs --day), so that the game
+// saves what it saves on a player's first day. Each number only once on a computer.
 // Results: slow.csv (a line for each picture over 16.7 ms) and summary.txt, in the folder it names at the end.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,6 +17,7 @@ const ws = workspace(option(args, '--own'));
 const size = option(args, '--size') ?? '1920x1080';
 const flights = (option(args, '--flights') ?? 'the_letter,pascos_stairs,first_whistle').split(',');
 const seconds = Number(option(args, '--seconds') ?? 600);
+const day = Number(option(args, '--day') ?? 0);
 const from = Number(option(args, '--from') ?? 0);
 const [full, again, bare] = [flag('--full'), flag('--again'), flag('--bare')];
 if (args.length || !/^\d+x\d+$/.test(size) || !(seconds > 0)) fail('Usage: node kitewake/tools/measure.mjs [--full] [--size 1920x1080] [--flights a,b] [--seconds 600] [--again] [--own <folder>]');
@@ -32,7 +35,7 @@ copyFileSync(built.pack, join(folder, 'Kitewake.pck'));
 if (ws.own) letGo();
 for (const name of ['slow.csv', 'summary.txt']) rmSync(join(folder, name), { force: true });
 const wish = join(folder, 'measure.json');
-writeFileSync(wish, JSON.stringify({ flights, out: folder.replaceAll('\\', '/'), full, seconds, from, bare, first_day: !again }));
+writeFileSync(wish, JSON.stringify({ flights, out: folder.replaceAll('\\', '/'), full, seconds, from, bare, first_day: !again, day }));
 console.log(`${built.id}: flying ${flights.join(', ')}. Please leave the computer alone until this ends, at most ${Math.ceil(flights.length * seconds / 60) + 5} minutes.`);
 const run = await runGame(ws, exe, ['--', `--measure=${wish.replaceAll('\\', '/')}`], { window: true, size, fps: 0, sound: true, home, timeout: (flights.length * seconds + 300) * 1000 });
 letGo();

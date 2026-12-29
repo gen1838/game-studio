@@ -1,0 +1,81 @@
+   0.02 LOADING COVER gone, wall 1.0 s
+   0.02 BUILD kite-ed9416344001 size (1280, 720)
+   0.05 TEXT+ Fly   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Settings   <@Button@25>
+   0.05 TEXT+ Leave the game   <@Button@26>
+   0.05 TEXT+ Choose   <@Label@28>
+   1.15 TEXT+ The Letter   <@Control@86>
+   1.20 PIC 0 preparing true layer shown true cover size (1280.0, 720.0) bar 0.0 wall 2.04
+   1.30 EVENT kite_added player
+   1.30 EVENT kite_added barnaby
+   1.30 EVENT phase_changed title flying
+   1.30 EVENT flight_started the_letter 1
+   1.30 PIC 1 preparing true layer shown true cover size (1280.0, 720.0) bar 0.0 wall 5.35
+   1.35 TEXT- Fly
+   1.35 TEXT- Practise flying
+   1.35 TEXT- Settings
+   1.35 TEXT- Leave the game
+   1.35 TEXT- Choose
+   1.40 PIC 2 preparing true layer shown true cover size (1280.0, 720.0) bar 0.0 wall 5.78
+   1.50 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   1.50 PIC 3 preparing true layer shown true cover size (1280.0, 720.0) bar 0.03225806451613 wall 6.27
+   1.60 PIC 4 preparing true layer shown true cover size (1280.0, 720.0) bar 0.06451612903226 wall 6.69
+   1.70 PIC 5 preparing true layer shown true cover size (1280.0, 720.0) bar 0.09677419354839 wall 7.15
+   1.80 PIC 6 preparing true layer shown true cover size (1280.0, 720.0) bar 0.12903225806452 wall 7.70
+   1.90 PIC 7 preparing true layer shown true cover size (1280.0, 720.0) bar 0.16129032258065 wall 8.07
+   2.00 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   2.00 PIC 8 preparing true layer shown true cover size (1280.0, 720.0) bar 0.19354838709677 wall 8.62
+   2.10 PIC 9 preparing true layer shown true cover size (1280.0, 720.0) bar 0.2258064516129 wall 9.05
+   2.20 PIC 10 preparing true layer shown true cover size (1280.0, 720.0) bar 0.25806451612903 wall 9.36
+   2.30 PIC 11 preparing true layer shown true cover size (1280.0, 720.0) bar 0.29032258064516 wall 9.68
+   2.40 PIC 12 preparing true layer shown true cover size (1280.0, 720.0) bar 0.32258064516129 wall 10.07
+   2.50 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   2.50 PIC 13 preparing true layer shown true cover size (1280.0, 720.0) bar 0.35483870967742 wall 10.52
+   2.60 PIC 14 preparing true layer shown true cover size (1280.0, 720.0) bar 0.38709677419355 wall 10.95
+   2.70 PIC 15 preparing true layer shown true cover size (1280.0, 720.0) bar 0.41935483870968 wall 11.34
+   2.80 PIC 16 preparing true layer shown true cover size (1280.0, 720.0) bar 0.45161290322581 wall 11.78
+   2.90 PIC 17 preparing true layer shown true cover size (1280.0, 720.0) bar 0.48387096774194 wall 12.22
+   3.00 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   3.00 PIC 18 preparing true layer shown true cover size (1280.0, 720.0) bar 0.51612903225806 wall 12.72
+   3.10 PIC 19 preparing true layer shown true cover size (1280.0, 720.0) bar 0.54838709677419 wall 13.36
+   3.20 PIC 20 preparing true layer shown true cover size (1280.0, 720.0) bar 0.58064516129032 wall 13.89
+   3.30 PIC 21 preparing true layer shown true cover size (1280.0, 720.0) bar 0.61290322580645 wall 14.41
+   3.40 PIC 22 preparing true layer shown true cover size (1280.0, 720.0) bar 0.64516129032258 wall 14.87
+   3.50 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   3.50 PIC 23 preparing true layer shown true cover size (1280.0, 720.0) bar 0.67741935483871 wall 15.29
+   3.60 PIC 24 preparing true layer shown true cover size (1280.0, 720.0) bar 0.70967741935484 wall 15.72
+   3.70 PIC 25 preparing true layer shown true cover size (1280.0, 720.0) bar 0.74193548387097 wall 16.15
+   3.80 PIC 26 preparing true layer shown true cover size (1280.0, 720.0) bar 0.7741935483871 wall 16.57
+   3.90 PIC 27 preparing true layer shown true cover size (1280.0, 720.0) bar 0.80645161290323 wall 17.08
+   4.00 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   4.00 PIC 28 preparing true layer shown true cover size (1280.0, 720.0) bar 0.83870967741935 wall 17.54
+   4.10 PIC 29 preparing true layer shown true cover size (1280.0, 720.0) bar 0.87096774193548 wall 17.99
+   4.20 PIC 30 preparing true layer shown true cover size (1280.0, 720.0) bar 0.90322580645161 wall 18.41
+   4.30 PIC 31 preparing true layer shown true cover size (1280.0, 720.0) bar 0.93548387096774 wall 18.84
+   4.40 PIC 32 preparing true layer shown true cover size (1280.0, 720.0) bar 0.96774193548387 wall 19.26
+   4.50 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   4.50 PIC 33 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 22.15
+   4.50 EVENT goal_changed a1_f1_goal_dive
+   4.55 TEXT+ Dive for speed   <@Control@14>
+   4.55 TEXT- The Letter
+   4.60 PIC 34 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 25.13
+   4.65 TEXT- Dive for speed
+   4.70 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+   4.70 PIC 35 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 28.23
+   4.80 PIC 36 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 31.53
+   4.90 PIC 37 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 34.60
+   5.00 STATE flying pos=(0,170,3633) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3513) v=34 hull=100.00 []
+   5.00 PIC 38 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 37.82
+   5.00 EVENT line_spoken barnaby a1_f1_005
+   5.10 PIC 39 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 40.59
+   5.20 AIR barnaby: Warm up first! I want no excuses.
+   5.20 PIC 40 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 43.60
+   5.30 PIC 41 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 46.60
+   5.40 PIC 42 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 49.65
+   5.50 STATE flying pos=(0,170,3616) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3496) v=34 hull=100.00 []
+   5.50 PIC 43 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 52.76
+   5.60 PIC 44 preparing false layer shown false cover size (1280.0, 720.0) bar 0.96774193548387 wall 55.77
+   5.60 SAVE FILE 
+   5.60 END errors=0
+   6.00 STATE flying pos=(0,170,3599) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3479) v=34 hull=100.00 []

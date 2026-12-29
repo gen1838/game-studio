@@ -1,0 +1,1 @@
+export V=v18 KITEWAKE_FIGHTS=20 KITEWAKE_TRACE=1; ./bank.sh x7 "rocks expert" 7; ./bank.sh x14 "rocks expert" 14

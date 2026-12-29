@@ -1,0 +1,221 @@
+; Kitewake. Owner: architect. Written by hand; tools/ copies it, so do not let the editor rewrite it.
+; The test driver is added to test copies by tools/lib.mjs and is never named here.
+config_version=5
+
+[application]
+
+config/name="Kitewake"
+config/version="0.1.0"
+run/main_scene="res://core/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Kitewake"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.62, 0.78, 0.92, 1)
+
+[autoload]
+
+Rules="*res://core/rules.gd"
+Events="*res://core/events.gd"
+Game="*res://core/game.gd"
+LookSwitch="*res://look/soft/soft_look.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/unused_signal=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=0
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+steer_left={
+"deadzone": 0.12,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":-1.0), Object(InputEventKey,"device":-1,"physical_keycode":4194319)]
+}
+steer_right={
+"deadzone": 0.12,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":1.0), Object(InputEventKey,"device":-1,"physical_keycode":4194321)]
+}
+steer_up={
+"deadzone": 0.12,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":-1.0), Object(InputEventKey,"device":-1,"physical_keycode":4194320)]
+}
+steer_down={
+"deadzone": 0.12,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":1.0), Object(InputEventKey,"device":-1,"physical_keycode":4194322)]
+}
+spread={
+"deadzone": 0.1,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":4,"axis_value":1.0), Object(InputEventKey,"device":-1,"physical_keycode":32)]
+}
+slip={
+"deadzone": 0.5,
+"events": [Object(InputEventJoypadButton,"device":-1,"button_index":0,"pressed":true), Object(InputEventKey,"device":-1,"physical_keycode":4194325)]
+}
+slip_left={
+"deadzone": 0.3,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":-1.0), Object(InputEventKey,"device":-1,"physical_keycode":65)]
+}
+slip_right={
+"deadzone": 0.3,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":1.0), Object(InputEventKey,"device":-1,"physical_keycode":68)]
+}
+slip_up={
+"deadzone": 0.3,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":-1.0), Object(InputEventKey,"device":-1,"physical_keycode":87)]
+}
+slip_down={
+"deadzone": 0.3,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":1.0), Object(InputEventKey,"device":-1,"physical_keycode":83)]
+}
+fire={
+"deadzone": 0.4,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":5,"axis_value":1.0), Object(InputEventMouseButton,"device":-1,"button_index":1,"pressed":true)]
+}
+bell={
+"deadzone": 0.5,
+"events": [Object(InputEventJoypadButton,"device":-1,"button_index":3,"pressed":true), Object(InputEventKey,"device":-1,"physical_keycode":81)]
+}
+line={
+"deadzone": 0.5,
+"events": [Object(InputEventJoypadButton,"device":-1,"button_index":2,"pressed":true), Object(InputEventKey,"device":-1,"physical_keycode":69)]
+}
+pause={
+"deadzone": 0.5,
+"events": [Object(InputEventJoypadButton,"device":-1,"button_index":6,"pressed":true), Object(InputEventKey,"device":-1,"physical_keycode":4194305)]
+}
+restart={
+"deadzone": 0.5,
+"events": [Object(InputEventJoypadButton,"device":-1,"button_index":4,"pressed":true), Object(InputEventKey,"device":-1,"physical_keycode":82)]
+}
+
+[layer_names]
+
+3d_physics/layer_1="land"
+3d_physics/layer_2="kites"
+3d_physics/layer_3="bolts"
+3d_physics/layer_4="places"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=4
+common/physics_jitter_fix=0.0
+common/physics_interpolation=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+anti_aliasing/quality/msaa_3d=1
+environment/defaults/default_clear_color=Color(0.62, 0.78, 0.92, 1)
+
+[shader_globals]
+
+; The values all shaders share (sky/shaders/world.gdshaderinc), as on a clear morning. They are declared here so
+; that they exist in every scene, also without the usual sky. sky/light.gd changes them and makes the two pictures.
+sun_dir={
+"type": "vec3",
+"value": Vector3(0.6455, 0.6157, -0.452)
+}
+haze_col={
+"type": "color",
+"value": Color(0.7373, 0.8392, 0.9176, 1)
+}
+haze_sun={
+"type": "color",
+"value": Color(1, 0.8902, 0.6902, 1)
+}
+haze_k={
+"type": "vec4",
+"value": Vector4(220, 0.00034, 70, 0.9)
+}
+shape_k={
+"type": "vec2",
+"value": Vector2(1, 0)
+}
+kite_at={
+"type": "vec4",
+"value": Vector4(0, -99999, 0, 0)
+}
+kite_size={
+"type": "float",
+"value": 1.0
+}
+kite_2={
+"type": "vec4",
+"value": Vector4(0, -99999, 0, 0)
+}
+kite_stands={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
+cloud_y={
+"type": "float",
+"value": 0.0
+}
+kw_time={
+"type": "float",
+"value": 0.0
+}
+cloud_lit={
+"type": "color",
+"value": Color(1, 0.9529, 0.8706, 1)
+}
+cloud_mid={
+"type": "color",
+"value": Color(0.6392, 0.7412, 0.902, 1)
+}
+cloud_low={
+"type": "color",
+"value": Color(0.3725, 0.5176, 0.7765, 1)
+}
+bounce={
+"type": "color",
+"value": Color(0.1882, 0.2039, 0.2353, 1)
+}
+nz={
+"type": "sampler2D",
+"value": ""
+}
+bl={
+"type": "sampler2D",
+"value": ""
+}
+; look/soft/soft.gdshaderinc: light of the sun, the sky and the ground, and the wind (direction, speed, strength).
+soft_cloud={
+"type": "float",
+"value": 0.0
+}
+soft_inside={
+"type": "float",
+"value": 0.0
+}
+soft_strokes={
+"type": "sampler2D",
+"value": "res://look/soft/strokes.png"
+}
+soft_sun={
+"type": "vec3",
+"value": Vector3(1.88, 1.72, 1.46)
+}
+soft_sky={
+"type": "vec3",
+"value": Vector3(0.42, 0.55, 0.78)
+}
+soft_ground={
+"type": "vec3",
+"value": Vector3(0.46, 0.4, 0.32)
+}
+soft_wind={
+"type": "vec4",
+"value": Vector4(0.970143, 0.242536, 6, 1)
+}

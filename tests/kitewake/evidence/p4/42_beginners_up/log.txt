@@ -1,0 +1,254 @@
+   0.02 LOADING COVER gone, wall 1.4 s
+   0.02 BUILD kite-6b823e88cc20 size (1280, 720)
+   0.05 TEXT+ Fly   <@Button@23>
+   0.05 TEXT+ Practise flying   <@Button@24>
+   0.05 TEXT+ Settings   <@Button@25>
+   0.05 TEXT+ Leave the game   <@Button@26>
+   0.05 TEXT+ Choose   <@Label@28>
+   0.62 LOADING COVER up, wall 1.6 s
+   0.63 EVENT kite_added player
+   0.63 EVENT kite_added barnaby
+   0.63 EVENT phase_changed title flying
+   0.63 EVENT flight_started the_letter 1
+   0.65 TEXT+ The Letter   <@Control@86>
+   0.70 TEXT- Fly
+   0.70 TEXT- Practise flying
+   0.70 TEXT- Settings
+   0.70 TEXT- Leave the game
+   0.70 TEXT- Choose
+   1.00 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   1.17 flying true
+   1.17 EVENT goal_changed a1_f1_goal_dive
+   1.18 LOADING COVER gone, wall 31.5 s
+   1.20 TEXT- The Letter
+   1.20 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+   1.67 EVENT line_spoken barnaby a1_f1_005
+   1.70 AIR barnaby: Warm up first! I want no excuses.
+   2.00 STATE flying pos=(0,175,3623) v=31.3 hull=100.00 flags=[] | barnaby (-32,176,3502) v=34 hull=100.00 []
+   3.00 STATE flying pos=(0,191,3599) v=26.6 hull=100.00 flags=[] | barnaby (-32,176,3468) v=34 hull=100.00 []
+   3.17 AT (0,192,3595) h 192 way (inf,inf,inf) lesson 'dive' step learn_dive
+   4.00 STATE flying pos=(0,200,3576) v=23.8 hull=100.00 flags=[] | barnaby (-32,176,3434) v=34 hull=100.00 []
+   5.00 STATE flying pos=(0,207,3554) v=22.1 hull=100.00 flags=[] | barnaby (-32,175,3400) v=34 hull=100.00 []
+   5.10 AIR (gone)
+   5.17 AT (0,208,3550) h 208 way (inf,inf,inf) lesson 'dive' step learn_dive
+   5.23 EVENT line_spoken barnaby a1_f1_006
+   5.30 AIR barnaby: Nose down! Watch me drop!
+   6.00 STATE flying pos=(0,212,3533) v=21.2 hull=100.00 flags=[] | barnaby (-32,155,3371) v=38 hull=100.00 []
+   7.00 STATE flying pos=(0,216,3512) v=20.7 hull=100.00 flags=[] | barnaby (-32,130,3339) v=43 hull=100.00 []
+   7.17 AT (0,217,3509) h 217 way (inf,inf,inf) lesson 'dive' step learn_dive
+   8.00 STATE flying pos=(0,219,3492) v=20.4 hull=100.00 flags=[] | barnaby (-32,108,3301) v=44 hull=100.00 []
+   8.10 AIR (gone)
+   9.00 STATE flying pos=(0,223,3472) v=20.2 hull=100.00 flags=[] | barnaby (-34,117,3260) v=39 hull=100.00 []
+   9.17 AT (0,223,3469) h 223 way (inf,inf,inf) lesson 'dive' step learn_dive
+  10.00 STATE flying pos=(0,226,3452) v=20.1 hull=100.00 flags=[] | barnaby (-35,130,3225) v=36 hull=100.00 []
+  11.00 STATE flying pos=(0,229,3432) v=20.1 hull=100.00 flags=[] | barnaby (-36,140,3193) v=33 hull=100.00 []
+  11.17 AT (0,229,3429) h 229 way (inf,inf,inf) lesson 'dive' step learn_dive
+  12.00 STATE flying pos=(0,232,3413) v=20.0 hull=100.00 flags=[] | barnaby (-37,147,3162) v=31 hull=100.00 []
+  13.00 STATE flying pos=(0,235,3393) v=20.0 hull=100.00 flags=[] | barnaby (-38,152,3133) v=29 hull=100.00 []
+  13.17 AT (0,235,3389) h 235 way (inf,inf,inf) lesson 'dive' step learn_dive
+  14.00 STATE flying pos=(0,238,3373) v=20.0 hull=100.00 flags=[] | barnaby (-39,157,3105) v=28 hull=100.00 []
+  15.00 STATE flying pos=(0,241,3353) v=20.0 hull=100.00 flags=[] | barnaby (-40,161,3077) v=28 hull=100.00 []
+  15.17 AT (0,241,3350) h 241 way (inf,inf,inf) lesson 'dive' step learn_dive
+  16.00 STATE flying pos=(0,244,3333) v=20.0 hull=100.00 flags=[] | barnaby (-41,164,3049) v=27 hull=100.00 []
+  17.00 STATE flying pos=(0,247,3314) v=20.0 hull=100.00 flags=[] | barnaby (-42,171,3022) v=27 hull=100.00 []
+  17.17 AT (0,247,3310) h 247 way (inf,inf,inf) lesson 'dive' step learn_dive
+  18.00 STATE flying pos=(0,250,3294) v=20.0 hull=100.00 flags=[] | barnaby (-43,181,2996) v=27 hull=100.00 []
+  19.00 STATE flying pos=(0,253,3274) v=20.0 hull=100.00 flags=[] | barnaby (-42,192,2969) v=27 hull=100.00 []
+  19.17 AT (0,253,3271) h 253 way (inf,inf,inf) lesson 'dive' step learn_dive
+  20.00 STATE flying pos=(0,256,3254) v=20.0 hull=100.00 flags=[] | barnaby (-41,202,2943) v=26 hull=100.00 []
+  21.00 STATE flying pos=(0,258,3235) v=20.0 hull=100.00 flags=[] | barnaby (-30,212,2920) v=25 hull=100.00 []
+  21.17 AT (0,259,3231) h 259 way (inf,inf,inf) lesson 'dive' step learn_dive
+  22.00 STATE flying pos=(0,261,3215) v=20.0 hull=100.00 flags=[] | barnaby (-9,222,2907) v=25 hull=100.00 []
+  23.00 STATE flying pos=(0,264,3195) v=20.0 hull=100.00 flags=[] | barnaby (15,231,2909) v=24 hull=100.00 []
+  23.17 AT (0,265,3192) h 265 way (inf,inf,inf) lesson 'dive' step learn_dive
+  24.00 STATE flying pos=(0,267,3175) v=20.0 hull=100.00 flags=[] | barnaby (35,240,2922) v=24 hull=100.00 []
+  25.00 STATE flying pos=(0,270,3156) v=20.0 hull=100.00 flags=[] | barnaby (44,248,2944) v=24 hull=100.00 []
+  25.17 AT (0,271,3152) h 271 way (inf,inf,inf) lesson 'dive' step learn_dive
+  26.00 STATE flying pos=(0,273,3136) v=20.0 hull=100.00 flags=[] | barnaby (41,257,2967) v=24 hull=100.00 []
+  27.00 STATE flying pos=(0,276,3116) v=20.0 hull=100.00 flags=[] | barnaby (27,265,2986) v=24 hull=100.00 []
+  27.17 AT (0,277,3113) h 277 way (inf,inf,inf) lesson 'dive' step learn_dive
+  28.00 STATE flying pos=(0,279,3096) v=20.0 hull=100.00 flags=[] | barnaby (5,274,2994) v=24 hull=100.00 []
+  29.00 STATE flying pos=(0,282,3077) v=20.0 hull=100.00 flags=[] | barnaby (-18,282,2991) v=24 hull=100.00 []
+  29.17 AT (0,282,3073) h 282 way (inf,inf,inf) lesson 'dive' step learn_dive
+  30.00 STATE flying pos=(0,285,3057) v=20.0 hull=100.00 flags=[] | barnaby (-36,290,2976) v=24 hull=100.00 []
+  30.70 SIGN rise
+  31.00 STATE flying pos=(0,291,3037) v=20.0 hull=100.00 flags=[] | barnaby (-45,299,2955) v=24 hull=100.00 []
+  31.17 AT (0,293,3034) h 293 way (inf,inf,inf) lesson 'dive' step learn_dive
+  32.00 STATE flying pos=(0,302,3017) v=20.0 hull=100.00 flags=[] | barnaby (-41,307,2932) v=24 hull=100.00 []
+  33.00 STATE flying pos=(0,313,2998) v=20.0 hull=100.00 flags=[] | barnaby (-26,315,2914) v=24 hull=100.00 []
+  33.17 AT (0,314,2994) h 314 way (inf,inf,inf) lesson 'dive' step learn_dive
+  34.00 STATE flying pos=(0,322,2978) v=20.0 hull=100.00 flags=[] | barnaby (-4,322,2905) v=24 hull=100.00 []
+  34.90 SIGN (gone)
+  35.00 STATE flying pos=(0,327,2958) v=20.0 hull=100.00 flags=[] | barnaby (19,325,2909) v=24 hull=100.00 []
+  35.17 AT (0,328,2955) h 328 way (inf,inf,inf) lesson 'dive' step learn_dive
+  36.00 STATE flying pos=(0,330,2938) v=20.0 hull=100.00 flags=[] | barnaby (36,327,2924) v=24 hull=100.00 []
+  37.00 STATE flying pos=(0,333,2918) v=20.0 hull=100.00 flags=[] | barnaby (45,328,2946) v=24 hull=100.00 []
+  37.17 AT (0,334,2915) h 334 way (inf,inf,inf) lesson 'dive' step learn_dive
+  38.00 STATE flying pos=(0,336,2899) v=20.0 hull=100.00 flags=[] | barnaby (41,329,2969) v=24 hull=100.00 []
+  39.00 STATE flying pos=(0,339,2879) v=20.0 hull=100.00 flags=[] | barnaby (26,329,2987) v=24 hull=100.00 []
+  39.17 AT (0,340,2876) h 340 way (inf,inf,inf) lesson 'dive' step learn_dive
+  40.00 STATE flying pos=(0,342,2859) v=20.0 hull=100.00 flags=[] | barnaby (4,329,2995) v=24 hull=100.00 []
+  41.00 STATE flying pos=(0,345,2839) v=20.0 hull=100.00 flags=[] | barnaby (-19,330,2991) v=24 hull=100.00 []
+  41.17 AT (0,346,2836) h 346 way (inf,inf,inf) lesson 'dive' step learn_dive
+  41.18 PICTURE up_40  wall 62 s
+  42.00 STATE flying pos=(0,348,2820) v=20.0 hull=100.00 flags=[] | barnaby (-37,330,2976) v=24 hull=100.00 []
+  43.00 STATE flying pos=(0,351,2800) v=20.0 hull=100.00 flags=[] | barnaby (-45,330,2954) v=24 hull=100.00 []
+  43.17 AT (0,352,2797) h 352 way (inf,inf,inf) lesson 'dive' step learn_dive
+  44.00 STATE flying pos=(0,354,2780) v=20.0 hull=100.00 flags=[] | barnaby (-40,331,2931) v=24 hull=100.00 []
+  45.00 STATE flying pos=(0,357,2760) v=20.0 hull=100.00 flags=[] | barnaby (-25,331,2913) v=24 hull=100.00 []
+  45.17 AT (0,357,2757) h 357 way (0,165,2950) lesson 'dive' step learn_dive
+  45.73 EVENT line_spoken tam any_astray_1
+  45.80 AIR tam: Wrong way. Turn round.
+  46.00 STATE flying pos=(0,360,2741) v=20.0 hull=100.00 flags=[] | barnaby (-3,331,2905) v=24 hull=100.00 []
+  46.10 LESSON High enough. Now dive! | Point the nose down. Falling makes you fast.
+  47.00 STATE flying pos=(0,363,2721) v=20.0 hull=100.00 flags=[] | barnaby (19,332,2910) v=24 hull=100.00 []
+  47.17 AT (0,363,2718) h 363 way (0,165,2950) lesson 'dive' step learn_dive
+  48.00 STATE flying pos=(0,366,2701) v=20.0 hull=100.00 flags=[] | barnaby (37,332,2925) v=24 hull=100.00 []
+  48.40 AIR (gone)
+  49.00 STATE flying pos=(0,369,2681) v=20.0 hull=100.00 flags=[] | barnaby (45,332,2947) v=24 hull=100.00 []
+  49.17 AT (0,369,2678) h 369 way (0,165,2950) lesson 'dive' step learn_dive
+  50.00 STATE flying pos=(0,372,2662) v=20.0 hull=100.00 flags=[] | barnaby (40,333,2970) v=24 hull=100.00 []
+  51.00 STATE flying pos=(0,375,2642) v=20.0 hull=100.00 flags=[] | barnaby (25,333,2987) v=24 hull=100.00 []
+  51.17 AT (0,375,2639) h 375 way (0,165,2950) lesson 'dive' step learn_dive
+  52.00 STATE flying pos=(0,377,2622) v=20.0 hull=100.00 flags=[] | barnaby (3,333,2995) v=24 hull=100.00 []
+  53.00 STATE flying pos=(0,380,2602) v=20.0 hull=100.00 flags=[] | barnaby (-20,334,2990) v=24 hull=100.00 []
+  53.17 AT (0,381,2599) h 381 way (0,165,2950) lesson 'dive' step learn_dive
+  54.00 STATE flying pos=(0,383,2583) v=20.0 hull=100.00 flags=[] | barnaby (-37,334,2975) v=24 hull=100.00 []
+  55.00 STATE flying pos=(0,386,2563) v=20.0 hull=100.00 flags=[] | barnaby (-45,334,2953) v=24 hull=100.00 []
+  55.17 AT (0,387,2560) h 387 way (0,165,2950) lesson 'dive' step learn_dive
+  56.00 STATE flying pos=(0,389,2543) v=20.0 hull=100.00 flags=[] | barnaby (-40,335,2930) v=24 hull=100.00 []
+  57.00 STATE flying pos=(0,392,2523) v=20.0 hull=100.00 flags=[] | barnaby (-25,335,2913) v=24 hull=100.00 []
+  57.17 AT (0,393,2520) h 393 way (0,165,2950) lesson 'dive' step learn_dive
+  58.00 STATE flying pos=(0,395,2504) v=20.0 hull=100.00 flags=[] | barnaby (-2,335,2905) v=24 hull=100.00 []
+  59.00 STATE flying pos=(0,398,2484) v=20.0 hull=100.00 flags=[] | barnaby (20,336,2910) v=24 hull=100.00 []
+  59.17 AT (0,398,2480) h 398 way (0,165,2950) lesson 'dive' step learn_dive
+  60.00 STATE flying pos=(0,401,2464) v=20.0 hull=100.00 flags=[] | barnaby (38,336,2926) v=24 hull=100.00 []
+  60.72 EVENT line_spoken tam any_lost_1
+  60.80 AIR tam: Not lost. Thorough.
+  61.00 STATE flying pos=(0,404,2444) v=20.0 hull=100.00 flags=[] | barnaby (45,336,2948) v=24 hull=100.00 []
+  61.17 AT (0,404,2441) h 404 way (0,165,2950) lesson 'dive' step learn_dive
+  62.00 STATE flying pos=(0,407,2424) v=20.0 hull=100.00 flags=[] | barnaby (40,336,2970) v=24 hull=100.00 []
+  63.00 STATE flying pos=(0,410,2405) v=20.0 hull=100.00 flags=[] | barnaby (24,337,2988) v=24 hull=100.00 []
+  63.17 AT (0,410,2401) h 410 way (0,165,2950) lesson 'dive' step learn_dive
+  63.20 AIR (gone)
+  64.00 STATE flying pos=(0,413,2385) v=20.0 hull=100.00 flags=[] | barnaby (2,337,2995) v=24 hull=100.00 []
+  64.80 EVENT goal_changed a1_f1_goal_dive
+  64.80 EVENT line_spoken barnaby a1_f1_195
+  64.90 AIR barnaby: Too high! I fetched you. Now copy me.
+  64.90 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+  65.00 STATE flying pos=(0,170,3643) v=33.6 hull=100.00 flags=[] | barnaby (-32,176,3523) v=34 hull=100.00 []
+  65.17 AT (0,172,3638) h 172 way (inf,inf,inf) lesson 'dive' step learn_dive
+  66.00 STATE flying pos=(0,185,3617) v=27.9 hull=100.00 flags=[] | barnaby (-32,176,3489) v=34 hull=100.00 []
+  67.00 STATE flying pos=(0,196,3593) v=24.5 hull=100.00 flags=[] | barnaby (-32,176,3455) v=34 hull=100.00 []
+  67.17 AT (0,198,3590) h 198 way (inf,inf,inf) lesson 'dive' step learn_dive
+  68.00 STATE flying pos=(0,204,3571) v=22.6 hull=100.00 flags=[] | barnaby (-32,176,3421) v=34 hull=100.00 []
+  68.50 AIR (gone)
+  69.00 STATE flying pos=(0,209,3550) v=21.5 hull=100.00 flags=[] | barnaby (-32,169,3389) v=34 hull=100.00 []
+  69.17 AT (0,210,3546) h 210 way (inf,inf,inf) lesson 'dive' step learn_dive
+  70.00 STATE flying pos=(0,214,3529) v=20.8 hull=100.00 flags=[] | barnaby (-32,146,3360) v=40 hull=100.00 []
+  71.00 STATE flying pos=(0,217,3509) v=20.5 hull=100.00 flags=[] | barnaby (-32,120,3326) v=45 hull=100.00 []
+  71.17 AT (0,218,3505) h 218 way (inf,inf,inf) lesson 'dive' step learn_dive
+  72.00 STATE flying pos=(0,221,3489) v=20.3 hull=100.00 flags=[] | barnaby (-33,108,3285) v=42 hull=100.00 []
+  73.00 STATE flying pos=(0,224,3469) v=20.1 hull=100.00 flags=[] | barnaby (-34,122,3247) v=38 hull=100.00 []
+  73.17 AT (0,224,3465) h 224 way (inf,inf,inf) lesson 'dive' step learn_dive
+  74.00 STATE flying pos=(0,227,3449) v=20.1 hull=100.00 flags=[] | barnaby (-35,134,3213) v=34 hull=100.00 []
+  75.00 STATE flying pos=(0,230,3429) v=20.0 hull=100.00 flags=[] | barnaby (-37,143,3182) v=32 hull=100.00 []
+  75.17 AT (0,230,3426) h 230 way (inf,inf,inf) lesson 'dive' step learn_dive
+  76.00 STATE flying pos=(0,233,3409) v=20.0 hull=100.00 flags=[] | barnaby (-38,149,3151) v=30 hull=100.00 []
+  77.00 STATE flying pos=(0,236,3390) v=20.0 hull=100.00 flags=[] | barnaby (-39,154,3122) v=29 hull=100.00 []
+  77.17 AT (0,236,3386) h 236 way (inf,inf,inf) lesson 'dive' step learn_dive
+  78.00 STATE flying pos=(0,239,3370) v=20.0 hull=100.00 flags=[] | barnaby (-40,158,3094) v=28 hull=100.00 []
+  79.00 STATE flying pos=(0,242,3350) v=20.0 hull=100.00 flags=[] | barnaby (-41,162,3067) v=28 hull=100.00 []
+  79.17 AT (0,242,3347) h 242 way (inf,inf,inf) lesson 'dive' step learn_dive
+  80.00 STATE flying pos=(0,245,3330) v=20.0 hull=100.00 flags=[] | barnaby (-42,165,3040) v=27 hull=100.00 []
+  81.00 STATE flying pos=(0,248,3310) v=20.0 hull=100.00 flags=[] | barnaby (-43,175,3013) v=27 hull=100.00 []
+  81.17 AT (0,248,3307) h 248 way (inf,inf,inf) lesson 'dive' step learn_dive
+  82.00 STATE flying pos=(0,251,3291) v=20.0 hull=100.00 flags=[] | barnaby (-44,185,2986) v=27 hull=100.00 []
+  83.00 STATE flying pos=(0,254,3271) v=20.0 hull=100.00 flags=[] | barnaby (-41,196,2960) v=26 hull=100.00 []
+  83.17 AT (0,254,3268) h 254 way (inf,inf,inf) lesson 'dive' step learn_dive
+  84.00 STATE flying pos=(0,256,3251) v=20.0 hull=100.00 flags=[] | barnaby (-38,206,2934) v=26 hull=100.00 []
+  85.00 STATE flying pos=(0,259,3231) v=20.0 hull=100.00 flags=[] | barnaby (-23,216,2914) v=25 hull=100.00 []
+  85.17 AT (0,260,3228) h 260 way (inf,inf,inf) lesson 'dive' step learn_dive
+  86.00 STATE flying pos=(0,262,3212) v=20.0 hull=100.00 flags=[] | barnaby (-0,225,2906) v=25 hull=100.00 []
+  87.00 STATE flying pos=(0,265,3192) v=20.0 hull=100.00 flags=[] | barnaby (23,234,2912) v=24 hull=100.00 []
+  87.17 AT (0,266,3189) h 266 way (inf,inf,inf) lesson 'dive' step learn_dive
+  88.00 STATE flying pos=(0,268,3172) v=20.0 hull=100.00 flags=[] | barnaby (39,243,2930) v=24 hull=100.00 []
+  89.00 STATE flying pos=(0,271,3152) v=20.0 hull=100.00 flags=[] | barnaby (45,251,2953) v=24 hull=100.00 []
+  89.17 AT (0,272,3149) h 272 way (inf,inf,inf) lesson 'dive' step learn_dive
+  90.00 STATE flying pos=(0,274,3133) v=20.0 hull=100.00 flags=[] | barnaby (37,260,2975) v=24 hull=100.00 []
+  91.00 STATE flying pos=(0,277,3113) v=20.0 hull=100.00 flags=[] | barnaby (19,268,2990) v=24 hull=100.00 []
+  91.17 AT (0,278,3110) h 278 way (inf,inf,inf) lesson 'dive' step learn_dive
+  91.20 PICTURE up_90  wall 91 s
+  92.00 STATE flying pos=(0,280,3093) v=20.0 hull=100.00 flags=[] | barnaby (-3,277,2995) v=24 hull=100.00 []
+  93.00 STATE flying pos=(0,283,3073) v=20.0 hull=100.00 flags=[] | barnaby (-25,285,2987) v=24 hull=100.00 []
+  93.17 AT (0,283,3070) h 283 way (inf,inf,inf) lesson 'dive' step learn_dive
+  94.00 STATE flying pos=(0,286,3054) v=20.0 hull=100.00 flags=[] | barnaby (-41,293,2969) v=24 hull=100.00 []
+  94.50 SIGN rise
+  95.00 STATE flying pos=(0,293,3034) v=20.0 hull=100.00 flags=[] | barnaby (-45,302,2946) v=24 hull=100.00 []
+  95.17 AT (0,295,3031) h 295 way (inf,inf,inf) lesson 'dive' step learn_dive
+  96.00 STATE flying pos=(0,304,3014) v=20.0 hull=100.00 flags=[] | barnaby (-37,310,2924) v=24 hull=100.00 []
+  97.00 STATE flying pos=(0,315,2994) v=20.0 hull=100.00 flags=[] | barnaby (-19,318,2909) v=24 hull=100.00 []
+  97.17 AT (0,317,2991) h 317 way (inf,inf,inf) lesson 'dive' step learn_dive
+  98.00 STATE flying pos=(0,324,2975) v=20.0 hull=100.00 flags=[] | barnaby (4,324,2905) v=24 hull=100.00 []
+  98.70 SIGN (gone)
+  99.00 STATE flying pos=(0,328,2955) v=20.0 hull=100.00 flags=[] | barnaby (26,326,2914) v=24 hull=100.00 []
+  99.17 AT (0,329,2951) h 329 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 100.00 STATE flying pos=(0,331,2935) v=20.0 hull=100.00 flags=[] | barnaby (41,327,2932) v=24 hull=100.00 []
+ 101.00 STATE flying pos=(0,334,2915) v=20.0 hull=100.00 flags=[] | barnaby (45,328,2954) v=24 hull=100.00 []
+ 101.17 AT (0,335,2912) h 335 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 102.00 STATE flying pos=(0,337,2895) v=20.0 hull=100.00 flags=[] | barnaby (36,329,2976) v=24 hull=100.00 []
+ 103.00 STATE flying pos=(0,340,2876) v=20.0 hull=100.00 flags=[] | barnaby (18,329,2991) v=24 hull=100.00 []
+ 103.17 AT (0,340,2872) h 340 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 104.00 STATE flying pos=(0,343,2856) v=20.0 hull=100.00 flags=[] | barnaby (-5,330,2995) v=24 hull=100.00 []
+ 105.00 STATE flying pos=(0,346,2836) v=20.0 hull=100.00 flags=[] | barnaby (-26,330,2986) v=24 hull=100.00 []
+ 105.17 AT (0,346,2833) h 346 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 106.00 STATE flying pos=(0,349,2816) v=20.0 hull=100.00 flags=[] | barnaby (-41,330,2968) v=24 hull=100.00 []
+ 107.00 STATE flying pos=(0,352,2797) v=20.0 hull=100.00 flags=[] | barnaby (-44,330,2945) v=24 hull=100.00 []
+ 107.17 AT (0,352,2793) h 352 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 108.00 STATE flying pos=(0,355,2777) v=20.0 hull=100.00 flags=[] | barnaby (-36,331,2923) v=24 hull=100.00 []
+ 109.00 STATE flying pos=(0,357,2757) v=20.0 hull=100.00 flags=[] | barnaby (-18,331,2909) v=24 hull=100.00 []
+ 109.17 AT (0,358,2754) h 358 way (0,165,2950) lesson 'dive' step learn_dive
+ 109.57 EVENT line_spoken tam any_astray_2
+ 109.60 AIR tam: It's behind me. Turn round, Tam.
+ 109.90 LESSON High enough. Now dive! | Point the nose down. Falling makes you fast.
+ 110.00 STATE flying pos=(0,360,2737) v=20.0 hull=100.00 flags=[] | barnaby (5,331,2906) v=24 hull=100.00 []
+ 111.00 STATE flying pos=(0,363,2718) v=20.0 hull=100.00 flags=[] | barnaby (27,332,2914) v=24 hull=100.00 []
+ 111.17 AT (0,364,2714) h 364 way (0,165,2950) lesson 'dive' step learn_dive
+ 112.00 STATE flying pos=(0,366,2698) v=20.0 hull=100.00 flags=[] | barnaby (41,332,2932) v=24 hull=100.00 []
+ 112.90 AIR (gone)
+ 113.00 STATE flying pos=(0,369,2678) v=20.0 hull=100.00 flags=[] | barnaby (44,332,2955) v=24 hull=100.00 []
+ 113.17 AT (0,370,2675) h 370 way (0,165,2950) lesson 'dive' step learn_dive
+ 114.00 STATE flying pos=(0,372,2658) v=20.0 hull=100.00 flags=[] | barnaby (36,333,2977) v=24 hull=100.00 []
+ 115.00 STATE flying pos=(0,375,2639) v=20.0 hull=100.00 flags=[] | barnaby (17,333,2991) v=24 hull=100.00 []
+ 115.17 AT (0,376,2635) h 376 way (0,165,2950) lesson 'dive' step learn_dive
+ 116.00 STATE flying pos=(0,378,2619) v=20.0 hull=100.00 flags=[] | barnaby (-6,333,2994) v=24 hull=100.00 []
+ 117.00 STATE flying pos=(0,381,2599) v=20.0 hull=100.00 flags=[] | barnaby (-27,334,2986) v=24 hull=100.00 []
+ 117.17 AT (0,381,2596) h 381 way (0,165,2950) lesson 'dive' step learn_dive
+ 118.00 STATE flying pos=(0,384,2579) v=20.0 hull=100.00 flags=[] | barnaby (-41,334,2967) v=24 hull=100.00 []
+ 119.00 STATE flying pos=(0,387,2560) v=20.0 hull=100.00 flags=[] | barnaby (-44,334,2944) v=24 hull=100.00 []
+ 119.17 AT (0,387,2556) h 387 way (0,165,2950) lesson 'dive' step learn_dive
+ 120.00 STATE flying pos=(0,390,2540) v=20.0 hull=100.00 flags=[] | barnaby (-35,335,2923) v=24 hull=100.00 []
+ 121.00 STATE flying pos=(0,393,2520) v=20.0 hull=100.00 flags=[] | barnaby (-17,335,2909) v=24 hull=100.00 []
+ 121.17 AT (0,393,2517) h 393 way (0,165,2950) lesson 'dive' step learn_dive
+ 122.00 STATE flying pos=(0,396,2500) v=20.0 hull=100.00 flags=[] | barnaby (6,335,2906) v=24 hull=100.00 []
+ 123.00 STATE flying pos=(0,399,2481) v=20.0 hull=100.00 flags=[] | barnaby (28,336,2915) v=24 hull=100.00 []
+ 123.17 AT (0,399,2477) h 399 way (0,165,2950) lesson 'dive' step learn_dive
+ 124.00 STATE flying pos=(0,402,2461) v=20.0 hull=100.00 flags=[] | barnaby (42,336,2933) v=24 hull=100.00 []
+ 125.00 STATE flying pos=(0,404,2441) v=20.0 hull=100.00 flags=[] | barnaby (44,336,2956) v=24 hull=100.00 []
+ 125.17 AT (0,405,2438) h 405 way (0,165,2950) lesson 'dive' step learn_dive
+ 126.00 STATE flying pos=(0,407,2421) v=20.0 hull=100.00 flags=[] | barnaby (35,337,2978) v=24 hull=100.00 []
+ 127.00 STATE flying pos=(0,410,2401) v=20.0 hull=100.00 flags=[] | barnaby (16,337,2992) v=24 hull=100.00 []
+ 127.17 AT (0,411,2398) h 411 way (0,165,2950) lesson 'dive' step learn_dive
+ 128.00 STATE flying pos=(0,413,2382) v=20.0 hull=100.00 flags=[] | barnaby (-7,337,2994) v=24 hull=100.00 []
+ 128.60 EVENT goal_changed a1_f1_goal_dive
+ 128.60 EVENT line_spoken barnaby a1_f1_195
+ 128.70 AIR barnaby: Too high! I fetched you. Now copy me.
+ 128.70 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+ 129.00 STATE flying pos=(0,172,3637) v=32.4 hull=100.00 flags=[] | barnaby (-32,176,3516) v=34 hull=100.00 []
+ 129.17 AT (0,175,3632) h 175 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 130.00 STATE flying pos=(0,188,3612) v=27.1 hull=100.00 flags=[] | barnaby (-32,176,3482) v=34 hull=100.00 []
+ 131.00 STATE flying pos=(0,198,3589) v=24.1 hull=100.00 flags=[] | barnaby (-32,176,3448) v=34 hull=100.00 []
+ 131.17 AT (0,200,3585) h 200 way (inf,inf,inf) lesson 'dive' step learn_dive
+ 131.22 PICTURE up_130  wall 102 s
+ 131.22 SAVE FILE 
+ 131.22 END errors=0

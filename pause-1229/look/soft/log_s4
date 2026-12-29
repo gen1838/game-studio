@@ -1,0 +1,5 @@
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+SAY view 1 draws 85 triangles 824286
+SAY view 4 draws 22 triangles 273501
+   at: cleanup (core/object/object.cpp:2609)
+exit 0

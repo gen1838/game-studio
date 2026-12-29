@@ -1,0 +1,18 @@
+FLOWN First Whistle beginner, climbs: 94 s, steps at [63.1, 90.5], falls 0, attacks since 3, knocks 2, stalls 0, where [["hull", (195, 152, 2015), 57.6], ["hull", (188, 148, 2061), 69.0]], spoken ["a1_f3_100", "a1_f3_110", "a1_f3_130", "a1_f3_120", "a1_f3_140", "a1_f3_180", "a1_f3_200", "a1_f3_190", "a1_f3_230", "a1_f3_130", "a1_f3_240", "a1_f3_210"]
+FLOWN Out of the Sun beginner: 61 s, steps at [33.2, 57.6], falls 0, attacks since 2, knocks 0, stalls 0, where [], spoken ["a2_f6_100", "a2_f6_110", "a2_f6_120", "a2_f6_200", "a2_f6_210", "a2_f6_150", "a2_f6_170"]
+FLOWN Five in a Day, beginner, from lap 5: 188 s, steps at [39.8, 148.5, 185.7], falls 0, spoken ["a1_f4_160", "Round Shrug\'s kilns, then home.", "a1_f4_180", "a1_f4_170", "a1_f4_190", "a1_f4_200", "a1_f4_210", "a1_f4_220", "a1_f4_240"]
+FLOWN Kind Regards, they go for her, straight 1: 53 s, ended true, steps at [51.4], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "120", "y_1", "280"]
+FLOWN Kind Regards, they go for her, slow 1: 74 s, ended true, steps at [71.5], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "y_1", "120", "280", "y_2"]
+FLOWN Kind Regards, they go for her, helps 1: 72 s, ended true, steps at [70.0], falls 0 [], her hull 0.44, fallen ["raider_c"], struck { "raider_c": 4 }, spoken ["270", "100", "110", "120", "280", "290", "y_1", "t_1"]
+FLOWN Kind Regards, they go for her, shows 1: 120 s, ended false, steps at [], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "280", "120", "y_1"]
+FLOWN Kind Regards, only up: 150 s, ended false, steps at [10.9], falls 2 [["bolt", (818, 337, 2658), 69.6], ["bolt", (803, 331, 2664), 130.2]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FLOWN Nine to Me to the raider: steps at [53.1, 59.7, 76.2, 88.0], falls 0, warned [["barnaby", 74.3]], hits on Barnaby 2, his hull 0.84, he is at (593, 255, 696), at most 436 m away, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060"]
+NOTE raider: 60 fly_by 426 m, he (562, 253, 284); 60 gain 425 m, he (562, 253, 285); 61 get_behind 392 m, he (587, 252, 299); 66 dive 156 m, he (757, 250, 405); 74 warn 119 m, he (859, 250, 651); 75 volley 97 m, he (862, 250, 681)
+FLOWN Nine to Me, by ear 1: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.7, 111.5, 151.3, 155.3, 161.5], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+FLOWN Nine to Me, by ear 2: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.7, 111.3, 152.0, 156.0, 162.2], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_130", "a2_f7_110", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+FLOWN Nine to Me, falling in wide: 166 s, back in wide, ended true, falls 1, steps at [53.0, 64.0, 78.0, 90.0, 103.0, 114.0, 154.0, 158.0, 165.0]
+FLOWN Nine to Me, falling in lead: 184 s, back in search, ended true, falls 1, steps at [53.0, 60.0, 76.0, 88.0, 101.0, 111.0, 133.0, 172.0, 176.0, 182.0]
+CHECKS passed=9 failed=0
+
+played 132.491
+finished 0

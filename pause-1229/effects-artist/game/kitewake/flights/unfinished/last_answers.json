@@ -1,0 +1,43 @@
+{
+  "order": 22.5,
+  "title": "The Last Answers",
+  "about": "Take three letters home, on a sunny morning.",
+  "story": "a2_f22b",
+  "next": "the_crack",
+  "only_with": {"post_sent": ["nell", "bea", "ada"]},
+  "harbour": "doorstep",
+  "sea_level": 80,
+  "time_of_day": 9,
+  "crossbow": false,
+  "islands": ["doorstep", "doorstep_low", "washing_rock", "dark_rock"],
+  "changes": {"doorstep": {"decks": {
+    "harbour": {"at": [0, 150, 0], "yaw": 0, "length": 60, "width": 30},
+    "nell": {"at": [-199, 181, 60], "yaw": 130, "length": 35, "width": 16},
+    "bea": {"at": [-94, 210, -14], "yaw": 340, "length": 35, "width": 16},
+    "ada": {"at": [-120, 241, 37], "yaw": 45, "length": 35, "width": 16}
+  }}},
+  "start": {"position": [150, 275, 420], "yaw": 330, "pitch": 0, "speed": 32},
+
+  "air": [
+    {"id": "hive_air", "kind": "warm", "at": [60, -230], "top": 330},
+    {"id": "dark_air", "kind": "warm", "at": [-430, -70], "top": 340}
+  ],
+
+  "steps": [
+    {"id": "doors", "piece": "doors", "island": "doorstep", "doors": ["nell", "bea", "ada"], "sent": true, "answered": true,
+      "talk": {"nell": 13, "bea": 9, "ada": 10}, "goal": "a2_f22b_goal", "hint": "a2_f22b_hint", "button": "spread"}
+  ],
+  "linger": 1.5,
+
+  "lines": [
+    {"say": "a2_f22b_100", "when": {"door": "bea"}},
+    {"say": "a2_f22b_110", "when": {"after": "a2_f22b_100", "door": "bea"}},
+    {"say": "a2_f22b_120", "when": {"door": "ada"}},
+    {"say": "a2_f22b_130", "when": {"after": "a2_f22b_120", "wait": 4, "door": "ada"}},
+    {"say": "a2_f22b_140", "when": {"door": "nell"}},
+    {"say": "a2_f22b_150", "when": {"after": "a2_f22b_140", "wait": 4, "door": "nell"}},
+    {"say": "a2_f22b_160", "when": {"after": "a2_f22b_150"}},
+    {"say": "any_restart_1", "when": {"back": 3, "falls": 1}},
+    {"say": "any_restart_2", "when": {"back": 3, "falls": 2}, "repeat": 15}
+  ]
+}

@@ -1,0 +1,31 @@
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+SAY house_tall.glb boiler Node3D
+SAY house_tall.glb far_house_tall MeshInstance3D
+SAY  material kinds
+SAY house_tall.glb house_tall MeshInstance3D
+SAY  material kinds
+SAY house_tall.glb pipe Node3D
+SAY hive.glb far_hive MeshInstance3D
+SAY  material wood
+SAY hive.glb hive MeshInstance3D
+SAY  material wood
+SAY barrel.glb barrel MeshInstance3D
+SAY  material wood
+SAY  material metal
+SAY barrel.glb far_barrel MeshInstance3D
+SAY  material wood
+SAY heather.glb far_heather MeshInstance3D
+SAY  material plant
+SAY heather.glb heather MeshInstance3D
+SAY  material plant
+SAY bush.glb bush MeshInstance3D
+SAY  material plant
+SAY bush.glb far_bush MeshInstance3D
+SAY  material plant
+SAY heather.glb far_heather MeshInstance3D
+SAY  material plant
+SAY heather.glb heather MeshInstance3D
+SAY  material plant
+SAY woodpile.glb far_woodpile MeshInstance3D
+SAY  material wood
+exit 0

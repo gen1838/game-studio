@@ -1,6 +1,6 @@
-# Clean TV anime: rules for models
+# Rules for models
 
-By `art`. Open `new-designs/tam-final-gemini.png` and `house-final-gemini.png` first. The game adds ink and shade.
+By `art`. Open `new-designs/tam-final-gemini.png` and `house-final-gemini.png` first. The game adds light, shade and brush strokes. **Since D47 the world has no lines; light, colour and `kind`: `project/art/kitewake/look-guide.md`, which wins where the two differ.** Lines below are for pilots only (D46: thin, coloured).
 
 ## Colour
 
@@ -23,8 +23,8 @@ By `art`. Open `new-designs/tam-final-gemini.png` and `house-final-gemini.png` f
 
 ## Edges and lines
 
-- **Outline:** automatic, 2 pixels at 1080p, at most 20 cm on houses. Shade is automatic too: white turns cool grey, skin and wood warm.
-- **Inner line:** automatic, half as wide, on **sharp** edges bent over 20 degrees and where two vertex colours meet. For quilting, make the two sides differ by 4 of 255.
+- **Outline, pilots only:** automatic and thin. Shade is automatic too: white turns cool grey, skin and wood warm.
+- **Inner line, pilots only:** automatic, on **sharp** edges bent over 20 degrees and where two vertex colours meet. For quilting, make the two sides differ by 4 of 255.
 - **No line here:** alpha 0 at both ends. Otherwise 1.
 - **Hard:** planks, stone, doors, buckles, hems. **Soft:** cloth, skin, hair locks, thatch.
 - **Every part closed, normals outward.** Cloth 1.5 cm thick, planks 4 cm.
@@ -43,7 +43,7 @@ Ink, shade, highlights, grain, cracks, straws, stitches, anything under 1 cm on 
 |Hero house|6,000 to 8,000|600|
 |Repeated house|1,000|200|
 
-Ink not counted. **Far:** object `far_...`, same file, used beyond 150 m without ink. Keep big colours and silhouette.
+**Far:** object `far_...`, same file, used beyond 55 m, so it must hold up there. Keep big colours and silhouette.
 
 ## File
 

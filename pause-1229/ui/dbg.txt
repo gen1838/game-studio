@@ -1,0 +1,23 @@
+LIST from test_ui_sheet.gd:test_a_letter_stays 1 CHECKS passed=1 failed=0
+
+LIST from test_ui_menus.gd:test_the_bell_has_its_words 2 CHECKS passed=2 failed=0
+
+LIST from test_ui_menus.gd:test_choice_by_keys 5 CHECKS passed=5 failed=0
+
+LIST from test_ui_menus.gd:test_title_and_pause_by_pad 13 CHECKS passed=12 failed=1
+DBG a1_f1_goal_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 102 }]
+DBG a1_f1_hint_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 111 }]
+FAIL test_ui_sheet.gd:test_a_letter_stays
+LIST from test_ui_gentle.gd:test_no_offer 21 CHECKS passed=20 failed=1
+DBG a1_f1_goal_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 102 }]
+DBG a1_f1_hint_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 111 }]
+FAIL test_ui_sheet.gd:test_a_letter_stays
+LIST from test_ui_flight.gd:test_moving_air_has_a_sign 31 CHECKS passed=30 failed=1
+DBG a1_f1_goal_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 102 }]
+DBG a1_f1_hint_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 111 }]
+FAIL test_ui_sheet.gd:test_a_letter_stays
+LIST from test_ui_cover.gd:test_the_cover_names_the_flight 63 CHECKS passed=62 failed=1
+DBG a1_f1_goal_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 102 }]
+DBG a1_f1_hint_dive flight first_flight phase flying tick 0 stack [{ "source": "res://core/words.gd", "function": "line", "line": 23 }, { "source": "res://core/words.gd", "function": "text", "line": 16 }, { "source": "res://ui/lesson.gd", "function": "_draw", "line": 111 }]
+FAIL test_ui_sheet.gd:test_a_letter_stays
+done

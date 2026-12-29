@@ -1,0 +1,17 @@
+kite-3720a7a1e50e, the working tree, ready after 18.6 s
+FAIL test_ui_flight.gd:test_no_slip_is_asked_of_a_heavy_kite
+     learning, load 'heavy': the slip button: wanted false, found true
+     learning, load 'heavy': the word: wanted Whistle!, found Slip!
+     learning, load 'heavy': the slip button: wanted false, found true
+     learning, load 'heavy': the word: wanted Whistle!, found Slip!
+     learning, loaded again: the slip button: wanted false, found true
+     learning, loaded again: the word: wanted Whistle!, found Slip!
+     always, load 'heavy': the slip button: wanted false, found true
+     always, load 'heavy': the word: wanted Whistle!, found Slip!
+     always, load 'heavy': the slip button: wanted false, found true
+     always, load 'heavy': the word: wanted Whistle!, found Slip!
+     always, loaded again: the slip button: wanted false, found true
+     always, loaded again: the word: wanted Whistle!, found Slip!
+slowest: test_ui_flight.gd:test_no_slip_is_asked_of_a_heavy_kite 2.5 s
+1 FAILED, 0 passed in 23 s
+done

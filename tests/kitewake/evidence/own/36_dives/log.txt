@@ -1,0 +1,230 @@
+   0.02 LOADING COVER gone, wall 2.6 s
+   0.02 BUILD kite-50b6855b6995 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@22>
+   0.05 TEXT+ Practise flying   <@Button@23>
+   0.05 TEXT+ Choose a flight   <@Button@24>
+   0.05 TEXT+ Settings   <@Button@25>
+   0.05 TEXT+ Leave the game   <@Button@26>
+   0.05 TEXT+ Choose   <@Label@28>
+   0.75 TEXT+ The Letter  (flown)   <@Button@96>
+   0.75 TEXT+ Pasco's Stairs  (flown)   <@Button@97>
+   0.75 TEXT+ First Whistle     <@Button@98>
+   0.75 TEXT+ Back   <@Button@99>
+   0.75 TEXT- Fly on
+   0.75 TEXT- Practise flying
+   0.75 TEXT- Settings
+   0.75 TEXT- Leave the game
+   0.75 TEXT- Choose
+   1.40 LOADING COVER up, wall 2.7 s
+   1.42 EVENT kite_added player
+   1.42 EVENT kite_added barnaby
+   1.42 EVENT phase_changed title flying
+   1.42 EVENT flight_started the_letter 1
+   1.45 TEXT- Choose a flight
+   1.45 TEXT- The Letter  (flown)
+   1.45 TEXT- Pasco's Stairs  (flown)
+   1.45 TEXT- First Whistle  
+   1.45 TEXT- Back
+   1.50 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   1.95 EVENT goal_changed a1_f1_goal_dive
+   1.97 LOADING COVER gone, wall 24.9 s
+   2.00 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+   2.00 STATE flying pos=(0,170,3648) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3528) v=34 hull=100.00 []
+   2.45 EVENT line_spoken barnaby a1_f1_005
+   2.50 AIR barnaby: Warm up first! I want no excuses.
+   2.50 STATE flying pos=(0,170,3631) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3511) v=34 hull=100.00 []
+   3.00 STATE flying pos=(0,170,3614) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3494) v=34 hull=100.00 []
+   3.50 STATE flying pos=(0,170,3597) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3477) v=34 hull=100.00 []
+   4.00 STATE flying pos=(0,170,3580) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3460) v=34 hull=100.00 []
+   4.25 DIVE 0 after 0.7 s: real pitch 0, speed 34, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 363.0) of (1280.0, 720.0)
+   4.50 STATE flying pos=(0,170,3563) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3443) v=34 hull=100.00 []
+   4.92 DIVE 0 after 1.3 s: real pitch 0, speed 34, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 363.0) of (1280.0, 720.0)
+   5.00 STATE flying pos=(0,170,3546) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3426) v=34 hull=100.00 []
+   5.12 PICTURE dive0_1  wall 30 s
+   5.50 STATE flying pos=(0,170,3529) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3409) v=34 hull=100.00 []
+   5.60 DIVE 0 after 2.0 s: real pitch 0, speed 34, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 363.0) of (1280.0, 720.0)
+   5.80 AIR (gone)
+   6.00 STATE flying pos=(0,170,3512) v=34.0 hull=100.00 flags=[] | barnaby (-32,172,3393) v=34 hull=100.00 []
+   6.02 EVENT line_spoken barnaby a1_f1_006
+   6.10 AIR barnaby: Nose down! Watch me drop!
+   6.27 DIVE 0 after 2.6 s: real pitch 0, speed 34, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 363.0) of (1280.0, 720.0)
+   6.50 STATE flying pos=(0,170,3495) v=34.0 hull=100.00 flags=[] | barnaby (-32,161,3379) v=36 hull=100.00 []
+   6.63 PICTURE dive0_2  wall 35 s
+   6.95 DIVE 0 after 3.3 s: real pitch 0, speed 34, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 363.0) of (1280.0, 720.0)
+   7.00 STATE flying pos=(0,170,3478) v=34.0 hull=100.00 flags=[] | barnaby (-32,149,3364) v=39 hull=100.00 []
+   7.50 STATE flying pos=(0,170,3461) v=34.0 hull=100.00 flags=[] | barnaby (-32,137,3348) v=42 hull=100.00 []
+   7.62 DIVE 0 after 4.0 s: real pitch 0, speed 34, height 170, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 363.0) of (1280.0, 720.0)
+   8.00 STATE flying pos=(0,170,3444) v=34.0 hull=100.00 flags=[] | barnaby (-32,124,3332) v=44 hull=100.00 []
+   8.50 STATE flying pos=(0,170,3427) v=34.0 hull=100.00 flags=[] | barnaby (-32,111,3313) v=45 hull=100.00 []
+   8.90 AIR (gone)
+   9.00 STATE flying pos=(0,170,3410) v=34.0 hull=100.00 flags=[] | barnaby (-33,108,3291) v=43 hull=100.00 []
+   9.50 STATE flying pos=(0,170,3393) v=34.0 hull=100.00 flags=[] | barnaby (-33,113,3271) v=41 hull=100.00 []
+  10.00 STATE flying pos=(0,169,3376) v=34.2 hull=100.00 flags=[] | barnaby (-34,120,3253) v=38 hull=100.00 []
+  10.25 DIVE -10 after 0.7 s: real pitch -10, speed 35, height 168, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 412.0) of (1280.0, 720.0)
+  10.50 STATE flying pos=(0,166,3359) v=34.9 hull=100.00 flags=[] | barnaby (-35,126,3235) v=37 hull=100.00 []
+  10.92 DIVE -10 after 1.3 s: real pitch -10, speed 36, height 164, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 401.0) of (1280.0, 720.0)
+  11.00 STATE flying pos=(0,163,3342) v=35.7 hull=100.00 flags=[] | barnaby (-35,132,3218) v=35 hull=100.00 []
+  11.12 PICTURE dive10_1  wall 42 s
+  11.50 STATE flying pos=(0,160,3324) v=36.4 hull=100.00 flags=[] | barnaby (-36,137,3202) v=33 hull=100.00 []
+  11.60 DIVE -10 after 2.0 s: real pitch -10, speed 37, height 159, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 401.0) of (1280.0, 720.0)
+  12.00 STATE flying pos=(0,157,3306) v=37.1 hull=100.00 flags=[] | barnaby (-36,141,3186) v=32 hull=100.00 []
+  12.27 DIVE -10 after 2.6 s: real pitch -10, speed 37, height 155, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 400.0) of (1280.0, 720.0)
+  12.50 STATE flying pos=(0,153,3288) v=37.7 hull=100.00 flags=[] | barnaby (-37,145,3171) v=31 hull=100.00 []
+  12.63 PICTURE dive10_2  wall 45 s
+  12.95 DIVE -10 after 3.3 s: real pitch -10, speed 38, height 151, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 400.0) of (1280.0, 720.0)
+  13.00 STATE flying pos=(0,150,3269) v=38.3 hull=100.00 flags=[] | barnaby (-38,148,3156) v=30 hull=100.00 []
+  13.50 STATE flying pos=(0,147,3250) v=38.8 hull=100.00 flags=[] | barnaby (-38,151,3141) v=30 hull=100.00 []
+  13.62 DIVE -10 after 4.0 s: real pitch -10, speed 39, height 146, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 401.0) of (1280.0, 720.0)
+  14.00 STATE flying pos=(0,143,3231) v=39.3 hull=100.00 flags=[] | barnaby (-39,154,3127) v=29 hull=100.00 []
+  14.50 STATE flying pos=(0,140,3211) v=39.8 hull=100.00 flags=[] | barnaby (-39,156,3113) v=28 hull=100.00 []
+  15.00 STATE flying pos=(0,137,3191) v=40.2 hull=100.00 flags=[] | barnaby (-40,156,3099) v=27 hull=100.00 []
+  15.50 STATE flying pos=(0,133,3172) v=40.6 hull=100.00 flags=[] | barnaby (-40,156,3086) v=25 hull=100.00 []
+  16.00 STATE flying pos=(0,129,3152) v=41.0 hull=100.00 flags=[] | barnaby (-41,156,3074) v=21 hull=100.00 []
+  16.25 DIVE -20 after 0.7 s: real pitch -19, speed 42, height 125, Tam 99% inside, wing 0% inside, spot 300 m ahead at (640.0, 447.0) of (1280.0, 720.0)
+  16.50 STATE flying pos=(0,122,3132) v=42.1 hull=100.00 flags=[] | barnaby (-41,155,3064) v=19 hull=100.00 []
+  16.92 DIVE -20 after 1.3 s: real pitch -20, speed 43, height 116, Tam 99% inside, wing 0% inside, spot 300 m ahead at (640.0, 437.0) of (1280.0, 720.0)
+  17.00 STATE flying pos=(0,114,3112) v=43.2 hull=100.00 flags=[] | barnaby (-41,155,3055) v=19 hull=100.00 []
+  17.12 PICTURE dive20_1  wall 50 s
+  17.50 LESSON Dive for speed | Done
+  17.50 STATE flying pos=(0,107,3092) v=44.1 hull=100.00 flags=[] | barnaby (-42,154,3045) v=19 hull=100.00 []
+  17.60 DIVE -20 after 2.0 s: real pitch -20, speed 44, height 105, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 436.0) of (1280.0, 720.0)
+  18.00 STATE flying pos=(0,99,3071) v=45.0 hull=100.00 flags=[] | barnaby (-42,154,3036) v=19 hull=100.00 []
+  18.27 DIVE -20 after 2.6 s: real pitch -20, speed 45, height 95, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 435.0) of (1280.0, 720.0)
+  18.50 STATE flying pos=(0,92,3049) v=45.8 hull=100.00 flags=[] | barnaby (-42,156,3026) v=19 hull=100.00 []
+  18.63 PICTURE dive20_2  wall 54 s
+  18.65 EVENT gate_passed player 0
+  18.65 EVENT goal_changed a1_f1_goal_climb
+  18.65 EVENT line_spoken barnaby a1_f1_060
+  18.70 AIR barnaby: Down is free. Up costs extra!
+  18.70 LESSON Pull up and gain height | Hold the nose up. Speed turns into height.
+  18.80 SIGN rise
+  18.95 DIVE -20 after 3.3 s: real pitch -10, speed 46, height 87, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 343.0) of (1280.0, 720.0)
+  19.00 STATE flying pos=(0,87,3028) v=46.6 hull=100.00 flags=[] | barnaby (-43,159,3017) v=20 hull=100.00 []
+  19.50 STATE flying pos=(0,83,3006) v=47.2 hull=100.00 flags=[] | barnaby (-43,163,3007) v=20 hull=100.00 []
+  19.62 DIVE -20 after 4.0 s: real pitch -10, speed 47, height 82, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 346.0) of (1280.0, 720.0)
+  20.00 STATE flying pos=(0,79,2983) v=47.9 hull=100.00 flags=[] | barnaby (-43,168,2996) v=21 hull=100.00 []
+  20.50 STATE flying pos=(0,74,2961) v=48.4 hull=100.00 flags=[] | barnaby (-44,172,2986) v=19 hull=100.00 []
+  21.00 STATE flying pos=(0,70,2938) v=49.0 hull=100.00 flags=[] | barnaby (-43,176,2977) v=19 hull=100.00 []
+  21.50 STATE flying pos=(0,66,2915) v=49.4 hull=100.00 flags=[] | barnaby (-42,179,2967) v=19 hull=100.00 []
+  21.80 AIR (gone)
+  21.95 EVENT line_spoken barnaby a1_f1_007
+  22.00 AIR barnaby: Now up! Spend all that speed!
+  22.00 STATE flying pos=(0,60,2892) v=49.9 hull=100.00 flags=[] | barnaby (-41,182,2958) v=19 hull=100.00 []
+  22.25 DIVE -30 after 0.7 s: real pitch -20, speed 50, height 56, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 395.0) of (1280.0, 720.0)
+  22.50 STATE flying pos=(0,52,2869) v=50.9 hull=100.00 flags=[] | barnaby (-41,185,2949) v=19 hull=100.00 []
+  22.92 DIVE -30 after 1.3 s: real pitch -28, speed 52, height 44, Tam 99% inside, wing 0% inside, spot 300 m ahead at (640.0, 451.0) of (1280.0, 720.0)
+  23.00 STATE flying pos=(0,42,2847) v=51.9 hull=100.00 flags=[] | barnaby (-39,188,2939) v=19 hull=100.00 []
+  23.12 PICTURE dive30_1  wall 62 s
+  23.20 SIGN (gone)
+  23.50 STATE flying pos=(0,29,2824) v=52.9 hull=100.00 flags=[] | barnaby (-36,192,2930) v=19 hull=100.00 []
+  23.60 DIVE -30 after 2.0 s: real pitch -30, speed 53, height 26, Tam 100% inside, wing 100% inside, spot 300 m ahead at (640.0, 467.0) of (1280.0, 720.0)
+  24.00 STATE flying pos=(0,15,2801) v=53.7 hull=100.00 flags=[] | barnaby (-31,195,2922) v=19 hull=100.00 []
+  24.27 DIVE -30 after 2.6 s: real pitch -30, speed 54, height 8, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 466.0) of (1280.0, 720.0)
+  24.50 STATE flying pos=(0,2,2778) v=54.5 hull=100.00 flags=[] | barnaby (-25,198,2916) v=19 hull=100.00 []
+  24.63 PICTURE dive30_2  wall 67 s
+  24.65 EVENT cloud_entered player
+  24.95 DIVE -30 after 3.3 s: real pitch -30, speed 55, height -10, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 465.0) of (1280.0, 720.0)
+  25.00 STATE flying pos=(0,-12,2754) v=55.2 hull=100.00 flags=["cloud"] | barnaby (-17,201,2910) v=19 hull=100.00 []
+  25.10 AIR (gone)
+  25.50 STATE flying pos=(0,-26,2730) v=55.8 hull=100.00 flags=["cloud"] | barnaby (-8,204,2907) v=19 hull=100.00 []
+  25.62 DIVE -30 after 4.0 s: real pitch -30, speed 56, height -29, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 466.0) of (1280.0, 720.0)
+  26.00 STATE flying pos=(0,-40,2706) v=56.4 hull=100.00 flags=["cloud"] | barnaby (1,208,2906) v=19 hull=100.00 []
+  26.50 STATE flying pos=(0,-54,2681) v=56.9 hull=100.00 flags=["cloud"] | barnaby (11,211,2907) v=19 hull=100.00 []
+  26.72 EVENT kite_fell player cloud_sea
+  26.73 EVENT phase_changed flying down
+  26.73 EVENT bell_rung player (0,-61,2669)
+  26.80 LESSON (gone)
+  27.00 STATE down pos=(0,-68,2657) v=54.5 hull=100.00 flags=["cloud", "fallen"] | barnaby (20,214,2911) v=19 hull=100.00 []
+  27.50 STATE down pos=(5,-79,2634) v=49.7 hull=100.00 flags=["cloud", "fallen"] | barnaby (28,217,2916) v=19 hull=100.00 []
+  27.60 EVENT kite_added player
+  27.60 EVENT kite_added barnaby
+  27.60 EVENT phase_changed down flying
+  27.60 EVENT flight_started the_letter 1
+  27.62 EVENT goal_changed a1_f1_goal_climb
+  27.70 LESSON Pull up and gain height | Hold the nose up. Speed turns into height.
+  28.00 STATE flying pos=(0,100,3433) v=43.5 hull=100.00 flags=[] | barnaby (-26,104,3333) v=43 hull=100.00 []
+  28.50 STATE flying pos=(0,100,3412) v=42.8 hull=100.00 flags=[] | barnaby (-26,106,3312) v=42 hull=100.00 []
+  29.00 STATE flying pos=(0,100,3390) v=42.2 hull=100.00 flags=[] | barnaby (-26,115,3294) v=38 hull=100.00 []
+  29.50 STATE flying pos=(0,99,3370) v=41.3 hull=100.00 flags=[] | barnaby (-26,124,3279) v=35 hull=100.00 []
+  29.88 DIVE -60 after 0.7 s: real pitch -31, speed 41, height 94, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 540.0) of (1280.0, 720.0)
+  30.00 STATE flying pos=(0,91,3351) v=40.9 hull=100.00 flags=[] | barnaby (-26,133,3264) v=33 hull=100.00 []
+  30.50 STATE flying pos=(0,75,3338) v=42.9 hull=100.00 flags=[] | barnaby (-26,142,3251) v=30 hull=100.00 []
+  30.55 DIVE -60 after 1.3 s: real pitch -59, speed 43, height 74, Tam 94% inside, wing 0% inside, spot 300 m ahead at (640.0, 561.0) of (1280.0, 720.0)
+  30.75 PICTURE dive60_1  wall 72 s
+  31.00 STATE flying pos=(0,56,3326) v=46.3 hull=100.00 flags=[] | barnaby (-26,149,3239) v=28 hull=100.00 []
+  31.23 DIVE -60 after 2.0 s: real pitch -60, speed 48, height 47, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 486.0) of (1280.0, 720.0)
+  31.50 STATE flying pos=(0,35,3314) v=49.5 hull=100.00 flags=[] | barnaby (-26,156,3227) v=26 hull=100.00 []
+  31.90 DIVE -60 after 2.6 s: real pitch -60, speed 52, height 18, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 480.0) of (1280.0, 720.0)
+  32.00 STATE flying pos=(0,13,3302) v=52.4 hull=100.00 flags=[] | barnaby (-26,161,3215) v=23 hull=100.00 []
+  32.27 PICTURE dive60_2  wall 75 s
+  32.33 EVENT cloud_entered player
+  32.50 STATE flying pos=(0,-10,3288) v=55.0 hull=100.00 flags=["cloud"] | barnaby (-26,162,3205) v=19 hull=100.00 []
+  32.58 DIVE -60 after 3.3 s: real pitch -60, speed 55, height -14, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 478.0) of (1280.0, 720.0)
+  33.00 STATE flying pos=(0,-34,3274) v=57.4 hull=100.00 flags=["cloud"] | barnaby (-27,161,3196) v=19 hull=100.00 []
+  33.25 DIVE -60 after 4.0 s: real pitch -60, speed 58, height -47, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 477.0) of (1280.0, 720.0)
+  33.50 STATE flying pos=(0,-60,3260) v=59.5 hull=100.00 flags=["cloud"] | barnaby (-28,160,3186) v=19 hull=100.00 []
+  33.50 EVENT kite_fell player cloud_sea
+  33.52 EVENT phase_changed flying down
+  33.52 EVENT bell_rung player (0,-61,3259)
+  33.55 TEXT+ Pull up and gain height   <@Control@12>
+  33.55 EVENT kite_added player
+  33.55 EVENT kite_added barnaby
+  33.55 EVENT phase_changed down flying
+  33.55 EVENT flight_started the_letter 1
+  33.57 EVENT goal_changed a1_f1_goal_climb
+  33.60 TEXT- Pull up and gain height
+  34.00 STATE flying pos=(0,100,3431) v=43.4 hull=100.00 flags=[] | barnaby (-26,104,3331) v=43 hull=100.00 []
+  34.50 STATE flying pos=(0,100,3410) v=42.7 hull=100.00 flags=[] | barnaby (-26,106,3310) v=41 hull=100.00 []
+  35.00 STATE flying pos=(0,100,3388) v=42.1 hull=100.00 flags=[] | barnaby (-26,116,3293) v=38 hull=100.00 []
+  35.50 STATE flying pos=(0,99,3368) v=41.2 hull=100.00 flags=[] | barnaby (-26,125,3277) v=35 hull=100.00 []
+  35.83 DIVE -80 after 0.7 s: real pitch -31, speed 41, height 94, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 540.0) of (1280.0, 720.0)
+  36.00 STATE flying pos=(0,90,3349) v=40.9 hull=100.00 flags=[] | barnaby (-26,134,3263) v=32 hull=100.00 []
+  36.50 STATE flying pos=(0,73,3337) v=42.9 hull=100.00 flags=[] | barnaby (-26,143,3250) v=30 hull=100.00 []
+  36.50 DIVE -80 after 1.3 s: real pitch -64, speed 43, height 73, Tam 96% inside, wing 0% inside, spot 300 m ahead at (640.0, 572.0) of (1280.0, 720.0)
+  36.70 PICTURE dive80_1  wall 79 s
+  37.00 STATE flying pos=(0,53,3328) v=46.5 hull=100.00 flags=[] | barnaby (-26,150,3238) v=28 hull=100.00 []
+  37.18 DIVE -80 after 2.0 s: real pitch -67, speed 48, height 45, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 477.0) of (1280.0, 720.0)
+  37.50 STATE flying pos=(0,31,3319) v=50.0 hull=100.00 flags=[] | barnaby (-26,156,3226) v=26 hull=100.00 []
+  37.85 DIVE -80 after 2.6 s: real pitch -68, speed 52, height 14, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 469.0) of (1280.0, 720.0)
+  38.00 STATE flying pos=(0,7,3309) v=53.1 hull=100.00 flags=[] | barnaby (-26,161,3214) v=23 hull=100.00 []
+  38.18 EVENT cloud_entered player
+  38.22 PICTURE dive80_2  wall 80 s
+  38.50 STATE flying pos=(0,-19,3299) v=55.9 hull=100.00 flags=["cloud"] | barnaby (-26,162,3204) v=19 hull=100.00 []
+  38.53 DIVE -80 after 3.3 s: real pitch -69, speed 56, height -20, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 466.0) of (1280.0, 720.0)
+  39.00 STATE flying pos=(0,-45,3289) v=58.5 hull=100.00 flags=["cloud"] | barnaby (-27,161,3195) v=19 hull=100.00 []
+  39.20 DIVE -80 after 4.0 s: real pitch -69, speed 59, height -56, Tam 100% inside, wing 0% inside, spot 300 m ahead at (640.0, 464.0) of (1280.0, 720.0)
+  39.25 EVENT kite_fell player cloud_sea
+  39.27 EVENT phase_changed flying down
+  39.27 EVENT bell_rung player (0,-61,3283)
+  39.28 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0.0,
+				"flight": "the_letter",
+				"seconds": 144.0
+			},
+			{
+				"falls": 0,
+				"flight": "pascos_stairs",
+				"seconds": 99.0
+			}
+		],
+		"the_letter_first_down": "barnaby"
+	},
+	"flights": {
+		"pascos_stairs": {
+			"best_seconds": 99.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 143.55,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+  39.28 END errors=0
+  39.30 TEXT+ Pull up and gain height   <@Control@12>
+  39.30 LESSON (gone)

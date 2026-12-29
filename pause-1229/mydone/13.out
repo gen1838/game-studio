@@ -1,0 +1,22 @@
+NOTE   0 get_behind part 1 hull 180; you y 120 34 m/s hull 100 shots 12; she 171 m, up 45, 30 m/s, off nose 159, off tail 21
+NOTE   1 get_behind part 1 hull 180; you y 122 33 m/s hull 100 shots 12; she 177 m, up 43, 31 m/s, off nose 158, off tail 22
+NOTE   2 get_behind part 1 hull 180; you y 126 32 m/s hull 100 shots 12; she 186 m, up 40, 32 m/s, off nose 162, off tail 18
+NOTE   3 get_behind part 1 hull 180; you y 129 32 m/s hull 100 shots 12; she 183 m, up 37, 35 m/s, off nose 163, off tail 17
+NOTE   4 get_behind part 1 hull 180; you y 132 31 m/s hull 100 shots 12; she 177 m, up 33, 39 m/s, off nose 163, off tail 17
+NOTE   5 get_behind part 1 hull 180; you y 134 31 m/s hull 100 shots 12; she 168 m, up 31, 41 m/s, off nose 167, off tail 13
+NOTE   6 get_behind part 1 hull 180; you y 135 31 m/s hull 100 shots 12; she 158 m, up 30, 42 m/s, off nose 167, off tail 13
+NOTE   7 get_behind part 1 hull 180; you y 136 31 m/s hull 100 shots 12; she 151 m, up 31, 40 m/s, off nose 166, off tail 14
+MAUD right clumsy: won 0 of 6, median of winners -1 s [], falls 6, longest quiet 502 s, shortest part 0 s
+MAUD right beginner: won 0 of 6, median of winners -1 s [], falls 0, longest quiet 554 s, shortest part 0 s
+MAUD right expert: won 0 of 6, median of winners -1 s [], falls 0, longest quiet 590 s, shortest part 0 s
+MAUD up beginner: won 0 of 6, median of winners -1 s [], falls 2, longest quiet 580 s, shortest part -1 s
+MAUD low beginner: won 0 of 6, median of winners -1 s [], falls 3, longest quiet 32 s, shortest part 0 s
+MAUD laps beginner: won 0 of 6, median of winners -1 s [], falls 0, longest quiet 29 s, shortest part -1 s
+TIME 50741 test_pilots_maud.gd:test_duels ok
+MAUD right clumsy: won 0 of 6, median of winners -1 s [], falls 6, longest quiet 502 s, shortest part 0 s
+MAUD right beginner: won 0 of 6, median of winners -1 s [], falls 0, longest quiet 554 s, shortest part 0 s
+MAUD right expert: won 0 of 6, median of winners -1 s [], falls 0, longest quiet 590 s, shortest part 0 s
+MAUD up beginner: won 0 of 6, median of winners -1 s [], falls 2, longest quiet 580 s, shortest part -1 s
+MAUD low beginner: won 0 of 6, median of winners -1 s [], falls 3, longest quiet 32 s, shortest part 0 s
+MAUD laps beginner: won 0 of 6, median of winners -1 s [], falls 0, longest quiet 29 s, shortest part -1 s
+TIME 50741 test_pilots_maud.gd:test_duels ok

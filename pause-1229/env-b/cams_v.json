@@ -1,0 +1,3 @@
+{"soft": true, "cams": [
+ {"name": "hl_far_green", "island": "halfloaf", "from": [420, 60, 100], "to": [40, 0, 10], "fov": 40},
+ {"name": "hl_town_green", "island": "halfloaf", "from": [250, 50, 40], "to": [40, 12, 15]}]}

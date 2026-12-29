@@ -1,0 +1,61 @@
+{
+  "order": 28,
+  "title": "Spring",
+  "about": "{jory} flies in front.",
+  "story": "a3_f28",
+  "sea_level": 0,
+  "time_of_day": 9,
+  "crossbow": false,
+  "islands": ["sunday", "arch", "shrug", "doorstep", "doorstep_low", "washing_rock", "sun_rock_north"],
+  "race_to": "doorstep.harbour",
+  "start": {"position": [92, 262, 3420], "yaw": 0, "pitch": 0, "speed": 32},
+
+  "air": [
+    {"id": "first_warm", "kind": "warm", "at": [60, 2640], "top": 360},
+    {"id": "north_warm", "kind": "warm", "at": [40, 800], "top": 360}
+  ],
+  "places": {
+    "by_sunday": [-120, 290, 1980],
+    "by_shrug": [40, 262, 1000],
+    "before_dive": [30, 325, 690]
+  },
+
+  "kites": [
+    {"id": "jory", "pilot": "racer", "patience": 900, "start": {"position": [80, 263, 3402], "yaw": 0, "speed": 32},
+      "path": [{"fly": [70, 250, 2760]}, {"circle": "first_warm", "to": 335, "name": "top"}, {"fly": [-120, 290, 1980], "name": "sunday"}, {"fly": [-20, 285, 1500]}, {"fly": [40, 262, 1000], "name": "shrug"}, {"circle": "north_warm", "to": 330, "name": "high"}, {"fly": [20, 290, 520]}, {"land": "doorstep.harbour", "side": -8}]}
+  ],
+
+  "steps": [
+    {"id": "out", "piece": "race", "against": "jory", "place": "by_sunday", "within": 260, "goal": "a3_f28_goal", "hint": "a3_f28_hint"},
+    {"id": "past", "piece": "race", "against": "jory", "place": "by_shrug", "within": 200,
+      "checkpoint": {"position": [-60, 292, 2170], "yaw": 340, "speed": 32, "kites": {"jory": {"position": [-90, 294, 2130], "yaw": 340, "speed": 32, "index": 2}}}},
+    {"id": "calm", "piece": "race", "against": "jory", "place": "before_dive", "within": 170,
+      "checkpoint": {"position": [20, 268, 1130], "yaw": 5, "speed": 32, "kites": {"jory": {"position": [30, 270, 1090], "yaw": 5, "speed": 32, "index": 4}}}},
+    {"id": "dive", "piece": "land", "on": "doorstep.harbour", "goal": "a1_f1_goal_2",
+      "checkpoint": {"position": [35, 322, 740], "yaw": 355, "speed": 32, "kites": {"jory": {"position": [28, 324, 700], "yaw": 355, "speed": 32, "index": 6}}}},
+    {"id": "both", "piece": "until", "when": [{"after": "a3_f28_270"}, {"since": 45}]}
+  ],
+  "harbour": "doorstep",
+  "linger": 2,
+
+  "lines": [
+    {"say": "a3_f28_230", "when": {"back": 3}, "repeat": 10},
+    {"say": "a3_f28_100", "when": {"at": 1.5}},
+    {"say": "a3_f28_110", "when": {"near": "first_warm", "within": 520}},
+    {"say": "a3_f28_120", "when": {"after": "a3_f28_110"}},
+    {"say": "a3_f28_130", "when": {"after": "a3_f28_120", "near": "first_warm", "within": 330}},
+    {"say": "a3_f28_140", "when": {"near": "by_sunday", "within": 260, "flag": {"bell_at": "doorstep"}}},
+    {"say": "a3_f28_150", "when": {"after": "a3_f28_140"}},
+    {"say": "a3_f28_160", "when": {"near": "by_sunday", "within": 260, "flag": {"bell_at": "sunday"}}},
+    {"say": "a3_f28_170", "when": {"after": "a3_f28_160"}},
+    {"say": "a3_f28_180", "when": {"near": "by_shrug", "within": 330}},
+    {"say": "a3_f28_190", "when": {"after": "a3_f28_180"}},
+    {"say": "a3_f28_200", "when": {"step": "calm", "after": "a3_f28_190", "wait": 3}},
+    {"say": "a3_f28_210", "when": {"after": "a3_f28_200"}},
+    {"say": "a3_f28_220", "when": {"kite": "jory", "far": 160}, "repeat": 20, "most": 2},
+    {"say": "a3_f28_240", "when": {"step": "dive"}},
+    {"say": "a3_f28_250", "when": {"after": "a3_f28_240"}},
+    {"say": "a3_f28_260", "when": {"landed": "jory", "after": "a3_f28_250"}},
+    {"say": "a3_f28_270", "when": {"after": "a3_f28_260"}}
+  ]
+}

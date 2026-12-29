@@ -1,0 +1,4 @@
+flights/runner.gd, in _physics_process, directly after "facts.update(delta)":
+	facts.player.set(&"weight", StringName(flight["load"]["weight"]) if flight.has("load") else (&"light" if facts.loads.values().any(func(load: Dictionary) -> bool: return load["hooked"]) else &""))
+
+In the same save, tests/test_flights_regards.gd, class Laden: remove "_heavy" and the lines that take heavy_pull_lost off _pull, or the bell weighs twice.

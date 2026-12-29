@@ -1,0 +1,139 @@
+   0.02 LOADING COVER gone, wall 0.5 s
+   0.02 BUILD kite-50b6855b6995 size (1280, 720)
+   0.05 TEXT+ Fly on   <@Button@22>
+   0.05 TEXT+ Practise flying   <@Button@23>
+   0.05 TEXT+ Choose a flight   <@Button@24>
+   0.05 TEXT+ Settings   <@Button@25>
+   0.05 TEXT+ Leave the game   <@Button@26>
+   0.05 TEXT+ Choose   <@Label@28>
+   0.92 PICTURE title_800x600  wall 1 s
+   1.33 PICTURE title_1024x768  wall 1 s
+   1.75 PICTURE title_1900x700  wall 1 s
+   2.17 PICTURE title_640x360  wall 1 s
+   2.58 PICTURE title_720x1000  wall 1 s
+   2.98 EVENT phase_changed title harbour
+   3.00 TEXT+ Harbour   <@Control@89>
+   3.00 TEXT+ Next   <@Label@91>
+   3.00 TEXT+ First Whistle   <@Control@92>
+   3.00 TEXT+ Fight Barnaby for the lane book.   <@Label@93>
+   3.00 TEXT+ The lane book   <@Button@96>
+   3.00 TEXT+ Title screen   <@Button@100>
+   3.05 TEXT- Leave the game
+   3.05 TEXT- Choose
+   3.65 TEXT+ Skip the talk   <@Button@104>
+   3.65 TEXT+ Back   <@Button@105>
+   3.65 TEXT- Harbour
+   3.65 TEXT- First Whistle
+   3.65 TEXT- Fight Barnaby for the lane book.
+   3.65 TEXT- Fly on
+   3.65 TEXT- The lane book
+   3.65 TEXT- Choose a flight
+   3.65 TEXT- Practise flying
+   3.65 TEXT- Settings
+   3.65 TEXT- Title screen
+   3.70 TALK barnaby: Mother says you can have the lane book for two pies. She had to shout it over the wheels.
+   6.62 PICTURE talk_800x600  wall 1 s
+   7.03 PICTURE talk_1024x768  wall 1 s
+   7.45 PICTURE talk_1900x700  wall 2 s
+   7.87 PICTURE talk_640x360  wall 2 s
+   8.28 PICTURE talk_720x1000  wall 2 s
+   8.80 LOADING COVER up, wall 1.7 s
+   8.80 TEXT+ Harbour   <@Control@89>
+   8.80 TEXT+ First Whistle   <@Control@92>
+   8.80 TEXT+ Fight Barnaby for the lane book.   <@Label@93>
+   8.80 TEXT+ Fly on   <@Button@94>
+   8.80 TEXT+ The lane book   <@Button@96>
+   8.80 TEXT+ Choose a flight   <@Button@97>
+   8.80 TEXT+ Practise flying   <@Button@98>
+   8.80 TEXT+ Settings   <@Button@99>
+   8.80 TEXT+ Title screen   <@Button@100>
+   8.82 EVENT kite_added player
+   8.82 EVENT kite_added barnaby
+   8.82 EVENT phase_changed harbour flying
+   8.82 EVENT flight_started first_whistle 1
+   8.85 TEXT- Harbour
+   8.85 TEXT- Next
+   8.85 TEXT- First Whistle
+   8.85 TEXT- Fight Barnaby for the lane book.
+   8.85 TEXT- Fly on
+   8.85 TEXT- The lane book
+   8.85 TEXT- Choose a flight
+   8.85 TEXT- Practise flying
+   8.85 TEXT- Settings
+   8.85 TEXT- Title screen
+   8.85 TEXT- Skip the talk
+   8.85 TEXT- Back
+   9.00 STATE flying pos=(40,250,1580) v=34.0 hull=100.00 flags=[] | barnaby (75,285,1490) v=34 hull=100.00 []
+   9.35 EVENT goal_changed a1_f3_goal
+   9.35 EVENT hull_changed barnaby 150.00
+   9.37 LOADING COVER gone, wall 14.5 s
+   9.40 TEXT+ Beat Barnaby   <@Control@12>
+   9.50 STATE flying pos=(40,250,1575) v=34.0 hull=100.00 flags=[] | barnaby (75,285,1485) v=34 hull=150.00 []
+  10.00 STATE flying pos=(40,250,1558) v=34.0 hull=100.00 flags=[] | barnaby (69,284,1469) v=36 hull=150.00 []
+  10.50 STATE flying pos=(40,250,1541) v=34.0 hull=100.00 flags=[] | barnaby (62,283,1452) v=38 hull=150.00 []
+  10.85 EVENT line_spoken barnaby a1_f3_100
+  10.90 AIR barnaby: First one's wide. I'm a gentleman.
+  11.00 STATE flying pos=(40,250,1524) v=34.0 hull=100.00 flags=[] | barnaby (56,282,1433) v=39 hull=150.00 []
+  11.50 STATE flying pos=(40,250,1507) v=34.0 hull=100.00 flags=[] | barnaby (51,282,1414) v=41 hull=150.00 []
+  11.97 PICTURE flight_800x600  wall 17 s
+  12.00 STATE flying pos=(40,250,1490) v=34.0 hull=100.00 flags=[] | barnaby (48,281,1393) v=43 hull=150.00 []
+  12.38 PICTURE flight_1024x768  wall 19 s
+  12.50 STATE flying pos=(40,250,1473) v=34.0 hull=100.00 flags=[] | barnaby (45,281,1372) v=44 hull=150.00 []
+  12.80 PICTURE flight_1900x700  wall 22 s
+  13.00 STATE flying pos=(40,250,1456) v=34.0 hull=100.00 flags=[] | barnaby (43,280,1350) v=45 hull=150.00 []
+  13.22 PICTURE flight_640x360  wall 24 s
+  13.50 STATE flying pos=(40,250,1439) v=34.0 hull=100.00 flags=[] | barnaby (42,280,1327) v=46 hull=150.00 []
+  13.63 PICTURE flight_720x1000  wall 26 s
+  13.95 EVENT phase_changed flying paused
+  14.00 TEXT+ Paused   <@Control@545>
+  14.00 TEXT+ Fly on   <@Button@547>
+  14.00 TEXT+ Start this flight again   <@Button@548>
+  14.00 TEXT+ Settings   <@Button@549>
+  14.00 TEXT+ Stop and go to the harbour   <@Button@551>
+  14.00 TEXT+ Controls   <@Control@556>
+  14.00 TEXT+ Steer   <@Label@559>
+  14.00 TEXT+ Spread wings   <@Label@561>
+  14.00 TEXT+ Slip aside   <@Label@563>
+  14.00 TEXT+ Ring the bell   <@Label@565>
+  14.00 TEXT+ Hold to start again   <@Label@567>
+  14.00 STATE paused pos=(40,250,1424) v=34.0 hull=100.00 flags=[] | barnaby (41,285,1307) v=45 hull=150.00 []
+  14.50 STATE paused pos=(40,250,1424) v=34.0 hull=100.00 flags=[] | barnaby (41,285,1307) v=45 hull=150.00 []
+  14.78 PICTURE pause_800x600  wall 28 s
+  15.00 STATE paused pos=(40,250,1424) v=34.0 hull=100.00 flags=[] | barnaby (41,285,1307) v=45 hull=150.00 []
+  15.20 PICTURE pause_1024x768  wall 31 s
+  15.50 STATE paused pos=(40,250,1424) v=34.0 hull=100.00 flags=[] | barnaby (41,285,1307) v=45 hull=150.00 []
+  15.62 PICTURE pause_1900x700  wall 35 s
+  16.00 STATE paused pos=(40,250,1424) v=34.0 hull=100.00 flags=[] | barnaby (41,285,1307) v=45 hull=150.00 []
+  16.03 PICTURE pause_640x360  wall 37 s
+  16.45 PICTURE pause_720x1000  wall 40 s
+  16.50 STATE paused pos=(40,250,1424) v=34.0 hull=100.00 flags=[] | barnaby (41,285,1307) v=45 hull=150.00 []
+  16.75 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 0.0,
+				"flight": "the_letter",
+				"seconds": 144.0
+			},
+			{
+				"falls": 0,
+				"flight": "pascos_stairs",
+				"seconds": 99.0
+			}
+		],
+		"the_letter_first_down": "barnaby"
+	},
+	"flights": {
+		"pascos_stairs": {
+			"best_seconds": 99.4,
+			"won": true
+		},
+		"the_letter": {
+			"best_seconds": 143.55,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+  16.75 END errors=0

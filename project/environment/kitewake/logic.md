@@ -31,6 +31,7 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Harbour here because** the hill breaks the wind.
 - **Danger:** the crest is windiest. Cloud takes the lower street in 24.
 - **Built with** its own stone and lime, straw from Halfloaf (p), short beams.
+- **Wax house, lower street:** the one large fire. Combs are melted here and wax is cast for wings. A low house with a store for comb and wood; the chimney is far taller than the house, because the lane's calm air behind the hill gives no draught and wax smoke must not settle on the drying cloth (p). In 24 the cloud covers the street and only this chimney stands out.
 - **You see:** hives beside heather, flags pointing out over the deck, a dead hoist, a patched copper wheel with one round, hive-blue plate (n).
 - **Why the hill looks as it does (p):**
   - Ledges and undercuts: hard beds stand out, soft ones are worn back.

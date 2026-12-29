@@ -1,0 +1,19 @@
+kite-e55f9e7d9a4b, the working tree, ready after 0.8 s
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+PICTURE first_flight, 3: 0.0% black
+PICTURE the_letter, 1: 0.0% black
+PICTURE the_letter, 2: 0.0% black
+PICTURE the_letter, 3: 0.0% black
+PICTURE the_letter again, 1: 0.0% black
+PICTURE the_letter again, 2: 0.0% black
+PICTURE first_flight, 1: 0.0% black
+PICTURE first_flight, 2: 0.0% black
+BROKEN tests/test_flight_model.gd:139, folder tests/, owner gameplay: Parse Error: Expected closing ")" after call arguments.
+Somebody may be saving right now. With --own <your folders> you see only your own changes and the last commit.
+FAIL test_core.gd:test_every_file_loads
+     res://tests/test_flight_model.gd does not compile
+     Parse Error: Expected closing ")" after call arguments. (res://tests/test_core.gd:22 in _load_all)
+     Failed to load script "res://tests/test_flight_model.gd" with error "Parse error". (res://tests/test_core.gd:22 in _load_all)
+FAIL test_flight_model.gd does not load: Parse Error: Expected closing ")" after call arguments. (res://tests/run.gd:16 in run) | Failed to load script "res://tests/test_flight_model.gd" with error "Parse error". (res://tests/run.gd:16 in run)
+done

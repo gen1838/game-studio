@@ -1,0 +1,34 @@
+/tmp/claude-0/s/599889995537/scratchpad/vesna/build.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.use_nodes=True;t=m.node_tree;b=next(n for n in t.nodes if n.type=='BSDF_PRINCIPLED');b.inputs['Roughness'].default_value=1.;b.inputs['Metallic'].default_value=0.
+ERROR Draco is not available because library could not be found at /tmp/claude-0/s/599889995537/scratchpad/blender/v/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /tmp/claude-0/s/599889995537/scratchpad/blender/v/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+06:53:03 | INFO: Starting glTF 2.0 export
+06:53:03 | INFO: Extracting primitive: head
+06:53:03 | INFO: Primitives created: 2
+06:53:03 | INFO: Extracting primitive: pilot
+06:53:03 | INFO: Primitives created: 1
+06:53:03 | INFO: Extracting primitive: pot
+06:53:03 | INFO: Primitives created: 1
+06:53:03 | INFO: Finished glTF 2.0 export in 0.05147862434387207 s
+
+out/vesna_still.glb 920 kB {'head': 12154, 'pilot': 15590, 'pot': 1480} 29224
+06:53:03 | INFO: Starting glTF 2.0 export
+06:53:03 | INFO: Extracting primitive: head
+06:53:03 | INFO: Primitives created: 2
+06:53:03 | INFO: Extracting primitive: pilot
+06:53:03 | INFO: Primitives created: 1
+06:53:03 | INFO: Extracting primitive: pot
+06:53:03 | INFO: Primitives created: 1
+06:53:03 | INFO: Finished glTF 2.0 export in 0.044061899185180664 s
+
+out/vesna_turn.glb 920 kB {'head': 12154, 'pilot': 15590, 'pot': 1480} 29224
+06:53:03 | INFO: Starting glTF 2.0 export
+06:53:03 | INFO: Extracting primitive: head
+06:53:03 | INFO: Primitives created: 2
+06:53:03 | INFO: Extracting primitive: pilot
+06:53:03 | INFO: Primitives created: 1
+06:53:03 | INFO: Extracting primitive: pot
+06:53:03 | INFO: Primitives created: 1
+06:53:03 | INFO: Finished glTF 2.0 export in 0.039051055908203125 s
+
+out/vesna_caught.glb 920 kB {'head': 12154, 'pilot': 15590, 'pot': 1480} 29224

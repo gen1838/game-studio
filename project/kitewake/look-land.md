@@ -1,14 +1,13 @@
-# Clean TV anime: rock, soil and grass
+# Rock, soil and grass
 
-By `art`, for `environment`. Model picture: `new-designs/house-final-gemini.png`. Everything else: `look-anime.md`.
+By `art`, for `environment`. Model picture: `new-designs/house-final-gemini.png`. Light, colour and shapes since D47: `project/art/kitewake/look-guide.md`, which wins where the two differ.
 
-The shader draws the blocks, their planes, ink, soil and the grass edge on the baked meshes you have. No new triangles are needed for the first version.
+The shader paints the beds of rock with their joints as soft shade, soil and the grass edge. No outline.
 
 ## Put it on
 
 1. **Rock, near and far mesh:** use `res://look/land.gdshader` in place of `sky/shaders/rock.gdshader`. Same settings, same vertex colours.
-2. **Outline:** a second `MeshInstance3D` with `near_rock` and `res://look/land_ink.gdshader`. Give it `rock_b`, no shadow, layer 2, `visibility_range_end` 750.
-3. **Colours** in `islands/<name>.json`. The approved picture gives Doorstep:
+2. **Colours** in `islands/<name>.json`. The approved picture gives Doorstep:
 
 |rock_a|rock_b|grass_a|grass_b|
 |---|---|---|---|
@@ -30,24 +29,23 @@ Other islands keep their own hue. Keep `rock_b` about a fifth darker than `rock_
 
 - Push each block out or in by up to 1.2 m with `LandBlocks.rand(number).z`.
 - Cut a groove 0.5 m deep where the edge is nearer than 0.8 m.
-- Do this in place of `rough()`, not on top of it: small bumps give small nervous ink lines.
+- Do this in place of `rough()`, not on top of it.
 - Leave decks, stairs and named ways alone.
 
 ## Grass lip and tufts, yours to place
 
 - **Lip:** a strip along the rim, 1.2 m out and 0.8 to 1.6 m down, lower edge cut into ragged blades 0.6 to 1.2 m wide. Closed, 0.3 m thick, `AnimeLook.painted` with `grass_a`, normals copied upwards so that it takes the light of the grass.
-- **Tufts:** the shader draws small ones up to 150 m from the eye. Add real ones only beside paths, doors and decks: five blades, at most 10 triangles, 0.6 to 1 m high, `grass_b`.
-- Hanging plants: two flat greens and ink, like any model.
+- **Tufts:** real grass within 60 m, `sky/grass.gd`. The shader draws none.
+- Hanging plants: like any model.
 
 ## Budget for one island
 
 |Part|Near|Beyond 750 m|
 |---|---|---|
 |Rock|70,000|13,000|
-|Outline|the same again|none|
 |Lip and tufts|6,000|none|
 
-Extra draws: one for the outline, one for the lip, one for the tufts. The limit of 800,000 triangles and 150 draws in a picture stays.
+Extra draws: one for the lip, one for the tufts. The limit of 800,000 triangles and 200 draws in a picture stays.
 
 ## Do not
 

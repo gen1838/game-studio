@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/vesna; B=../blender/v/bin/python; bash sync.sh; python3 cross.py 5 | tail -6 | cut -c1-400; python3 holes.py vesna | cut -c1-300; python3 hairclothes.py | tail -2
+python3 vesna.py parts || exit 1; $B build.py out --still >out/log 2>&1 || tail -5 out/log; $B build.py out --far 2>&1 | grep -E "kB|grips|rror:|line |pose"; python3 ../look/skin.py out/vesna_pilot.glb | grep tilt | cut -c1-60

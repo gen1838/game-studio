@@ -80,8 +80,16 @@ func run(file: String, t: Check) -> void:
 		load("res://core/preparing.gd").set(&"on", false)
 		summary.append("without the cover: nothing is prepared")
 	if asked.get("first_day", false):
-		var number := 1000 + int(Time.get_unix_time_from_system()) % 1000000
-		summary.append("first day: %d shaders changed by the number %d, so nothing compiled before can be used again" % [_as_on_the_first_day("res://", number), number])
+		var number: int = asked.get("day", 0)
+		if number == 0:
+			number = 1000 + int(Time.get_unix_time_from_system()) % 1000000
+		summary.append("first day: %d shaders changed by the number %d, so nothing compiled before can be used again" % [as_on_the_first_day("res://", number), number])
+		# The changed shaders have other names, so the game's own list does not fit them.
+		var list := "res://tests/days/%d.json" % number
+		if FileAccess.file_exists(list) and ResourceLoader.exists("res://core/lean_shaders.gd"):
+			summary.append("  empty cache files laid out for them: %d" % load("res://core/lean_shaders.gd").call(&"lay_out", list))
+		else:
+			summary.append("  no list of names for this number: the engine compiles all variants, slower than in the player's game")
 	for flight: String in asked["flights"]:
 		_times.clear()
 		_starts.clear()
@@ -195,12 +203,12 @@ func _count(whole: float, scripts: float, draw: float, wait: float) -> void:
 
 ## Makes this run count as a first day: the graphics driver, too, keeps what it has compiled, by the shader's text.
 ## Each shader of the game gets a sum that never changes the picture, with a number of its own for this run.
-func _as_on_the_first_day(folder: String, number: int) -> int:
+func as_on_the_first_day(folder: String, number: int) -> int:
 	var changed := 0
 	for entry in ResourceLoader.list_directory(folder):
 		var path := folder.path_join(entry)
 		if entry.ends_with("/"):
-			changed += _as_on_the_first_day(path.trim_suffix("/"), number)
+			changed += as_on_the_first_day(path.trim_suffix("/"), number)
 		elif entry.get_extension() == "gdshader":
 			var shader: Shader = load(path)
 			var into := "COLOR" if shader.get_mode() == Shader.MODE_SKY else "ALBEDO"

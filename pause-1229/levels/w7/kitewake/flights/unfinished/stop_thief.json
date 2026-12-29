@@ -1,0 +1,670 @@
+{
+ "order": 9,
+ "title": "Stop, Thief",
+ "about": "{fergus} has the post. Get it back.",
+ "story": "a2_f9",
+ "next": "two_bells",
+ "sea_level": 40,
+ "time_of_day": 15,
+ "crossbow": false,
+ "islands": [
+  "halfloaf"
+ ],
+ "new_islands": {
+  "halfloaf": {
+   "centre": [
+    1000,
+    150,
+    2600
+   ],
+   "radius": 200,
+   "depth": 140,
+   "hills": [
+    {
+     "at": [
+      950,
+      150,
+      2650
+     ],
+     "foot": 110,
+     "top": 60,
+     "height": 45
+    },
+    {
+     "at": [
+      1000,
+      150,
+      2462
+     ],
+     "foot": 46,
+     "top": 24,
+     "height": 20
+    }
+   ],
+   "bite": {
+    "at": [
+     1232,
+     2600
+    ],
+    "radius": 120,
+    "note": "Cut by the environment role: a round bay, open to +X, away from the wind."
+   },
+   "decks": {
+    "harbour": {
+     "at": [
+      1122,
+      152,
+      2600
+     ],
+     "yaw": 180,
+     "length": 60,
+     "width": 30
+    },
+    "liv": {
+     "at": [
+      1000,
+      171,
+      2408
+     ],
+     "yaw": 270,
+     "length": 40,
+     "width": 24
+    },
+    "pim": {
+     "at": [
+      1000,
+      170,
+      2812
+     ],
+     "yaw": 270,
+     "length": 40,
+     "width": 24
+    }
+   },
+   "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."
+  }
+ },
+ "places": {
+  "washing_a": [
+   1000,
+   176,
+   2558
+  ],
+  "washing_b": [
+   920,
+   176,
+   2550
+  ]
+ },
+ "start": {
+  "position": [
+   1290,
+   214,
+   2850
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "speed": 34
+ },
+ "air": [
+  {
+   "id": "thief_cloud",
+   "kind": "cloud",
+   "at": [
+    1720,
+    205,
+    3120
+   ],
+   "size": [
+    320,
+    150,
+    320
+   ]
+  }
+ ],
+ "bells": [
+  {
+   "id": "cracked",
+   "place": [
+    1720,
+    205,
+    3120
+   ],
+   "false": true
+  }
+ ],
+ "kites": [
+  {
+   "id": "fergus",
+   "pilot": "racer",
+   "start": {
+    "position": [
+     1295,
+     214,
+     2750
+    ],
+    "yaw": 0,
+    "speed": 34
+   },
+   "path": [
+    {
+     "fly": [
+      1300,
+      214,
+      2540
+     ],
+     "within": 30
+    },
+    {
+     "fly": [
+      1310,
+      214,
+      2380
+     ],
+     "within": 30
+    },
+    {
+     "fly": [
+      1420,
+      214,
+      2300
+     ],
+     "within": 30
+    },
+    {
+     "fly": [
+      1520,
+      214,
+      2420
+     ],
+     "within": 30
+    },
+    {
+     "fly": [
+      1480,
+      214,
+      2680
+     ],
+     "within": 30
+    },
+    {
+     "fly": [
+      1340,
+      214,
+      2760
+     ],
+     "within": 30
+    }
+   ],
+   "loop": true,
+   "waits": 170,
+   "patience": 9999,
+   "ahead": -10
+  }
+ ],
+ "steps": [
+  {
+   "id": "first",
+   "piece": "chase",
+   "thief": "fergus",
+   "letters": [
+    {
+     "id": "letter_1",
+     "drift": [
+      0.5,
+      -0.8,
+      0
+     ]
+    }
+   ],
+   "goal": "a2_f9_goal",
+   "hint": "a2_f9_hint",
+   "button": "line",
+   "ready": [
+    {
+     "after": "a2_f9_030",
+     "since": 1
+    },
+    {
+     "since": 25
+    }
+   ]
+  },
+  {
+   "id": "roofs",
+   "piece": "chase",
+   "thief": "fergus",
+   "sinks": 24,
+   "letters": [
+    {
+     "id": "letter_2",
+     "drift": [
+      0.5,
+      -1.0,
+      0
+     ]
+    }
+   ],
+   "others": {
+    "fergus": {
+     "path": [
+      {
+       "fly": [
+        1240,
+        200,
+        2600
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1150,
+        195,
+        2450
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1040,
+        178,
+        2572
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        960,
+        178,
+        2545
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        850,
+        185,
+        2560
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        770,
+        200,
+        2680
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        860,
+        200,
+        2800
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1000,
+        195,
+        2790
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1130,
+        200,
+        2740
+       ],
+       "within": 30
+      }
+     ],
+     "loop": true,
+     "waits": 170,
+     "patience": 9999,
+     "ahead": -10
+    }
+   },
+   "checkpoint": {
+    "position": [
+     1330,
+     212,
+     2780
+    ],
+    "yaw": 330,
+    "speed": 34,
+    "kites": {
+     "fergus": {
+      "position": [
+       1275,
+       206,
+       2690
+      ],
+      "yaw": 330,
+      "pitch": 0,
+      "speed": 34
+     }
+    }
+   },
+   "follows": 6,
+   "close": 90
+  },
+  {
+   "id": "two",
+   "piece": "chase",
+   "thief": "fergus",
+   "letters": [
+    {
+     "id": "letter_3",
+     "aside": -28,
+     "drift": [
+      0.5,
+      -2.0,
+      0
+     ]
+    },
+    {
+     "id": "letter_4",
+     "aside": 28,
+     "drift": [
+      0.5,
+      -2.0,
+      0
+     ]
+    }
+   ],
+   "others": {
+    "fergus": {
+     "path": [
+      {
+       "fly": [
+        1150,
+        212,
+        2900
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1130,
+        212,
+        3080
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1280,
+        212,
+        3180
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1430,
+        212,
+        3080
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1400,
+        212,
+        2920
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1270,
+        212,
+        2850
+       ],
+       "within": 30
+      }
+     ],
+     "loop": true,
+     "waits": 170,
+     "patience": 9999,
+     "ahead": -10
+    }
+   },
+   "checkpoint": {
+    "position": [
+     1290,
+     212,
+     2740
+    ],
+    "yaw": 200,
+    "speed": 34,
+    "kites": {
+     "fergus": {
+      "position": [
+       1255,
+       212,
+       2830
+      ],
+      "yaw": 200,
+      "pitch": 0,
+      "speed": 34
+     }
+    }
+   },
+   "follows": 6,
+   "close": 90
+  },
+  {
+   "id": "away",
+   "piece": "until",
+   "when": [
+    {
+     "after": "a2_f9_130",
+     "since": 7
+    },
+    {
+     "since": 14
+    }
+   ],
+   "rings": "cracked",
+   "others": {
+    "fergus": {
+     "path": [
+      {
+       "fly": [
+        1560,
+        212,
+        3060
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1720,
+        205,
+        3120
+       ],
+       "within": 30
+      },
+      {
+       "fly": [
+        1720,
+        205,
+        3500
+       ],
+       "within": 30
+      }
+     ],
+     "patience": 0
+    }
+   }
+  },
+  {
+   "id": "slippers",
+   "piece": "post",
+   "on": "halfloaf.pim",
+   "to": "hob",
+   "leads": 250,
+   "goal": "any_post_goal",
+   "hint": "any_post_hint",
+   "button": "spread",
+   "others": {
+    "fergus": {
+     "leaves": true
+    }
+   },
+   "checkpoint": {
+    "position": [
+     1400,
+     215,
+     2900
+    ],
+    "yaw": 285,
+    "speed": 32
+   }
+  },
+  {
+   "id": "home",
+   "piece": "land",
+   "on": "halfloaf.harbour",
+   "leads": 250,
+   "checkpoint": {
+    "position": [
+     1150,
+     200,
+     2900
+    ],
+    "yaw": 60,
+    "speed": 32
+   }
+  }
+ ],
+ "linger": 2,
+ "lines": [
+  {
+   "say": "a2_f9_110",
+   "when": {
+    "falls": 1,
+    "back": 3
+   }
+  },
+  {
+   "say": "a2_f9_120",
+   "when": {
+    "falls": 2,
+    "back": 3
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f9_010",
+   "when": {
+    "at": 2
+   }
+  },
+  {
+   "say": "a2_f9_020",
+   "when": {
+    "after": "a2_f9_010",
+    "wait": 2
+   }
+  },
+  {
+   "say": "a2_f9_030",
+   "when": {
+    "after": "a2_f9_020"
+   }
+  },
+  {
+   "say": "a2_f9_040",
+   "when": {
+    "step": "first",
+    "let_go": 3
+   }
+  },
+  {
+   "say": "a2_f9_050",
+   "when": {
+    "done": "first"
+   }
+  },
+  {
+   "say": "a2_f9_060",
+   "when": {
+    "step": "roofs",
+    "let_go": 3
+   }
+  },
+  {
+   "say": "a2_f9_070",
+   "when": {
+    "step": "two",
+    "let_go": 3
+   }
+  },
+  {
+   "say": "a2_f9_080",
+   "when": {
+    "sent_on": 2
+   },
+   "repeat": 8,
+   "most": 2
+  },
+  {
+   "say": "a2_f9_090",
+   "when": [
+    {
+     "step": "first",
+     "kite": "fergus",
+     "far": 165
+    },
+    {
+     "step": "roofs",
+     "kite": "fergus",
+     "far": 165
+    },
+    {
+     "step": "two",
+     "kite": "fergus",
+     "far": 165
+    }
+   ],
+   "repeat": 25,
+   "most": 2
+  },
+  {
+   "say": "a2_f9_100",
+   "when": [
+    {
+     "near": "washing_a",
+     "within": 14
+    },
+    {
+     "near": "washing_b",
+     "within": 14
+    }
+   ]
+  },
+  {
+   "say": "a2_f9_130",
+   "when": {
+    "done": "two"
+   }
+  },
+  {
+   "say": "a2_f9_140",
+   "when": {
+    "posted": "hob"
+   }
+  },
+  {
+   "say": "a2_f9_150",
+   "when": {
+    "after": "a2_f9_140"
+   }
+  }
+ ]
+}

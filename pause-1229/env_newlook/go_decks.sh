@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/env_newlook/kitewake; node sky/make/bake.mjs doorstep 2>&1 | grep "BAKED\|rror"; export SHOT_LIST=env_newlook/shots_decks.json; bash /tmp/claude-0/s/599889995537/scratchpad/env_newlook/shoot.sh /tmp/claude-0/s/599889995537/scratchpad/env_newlook/kitewake decks; echo ALLDONE

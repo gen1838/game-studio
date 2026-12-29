@@ -1,0 +1,11 @@
+import { needEngine, runGame, testProgram, takeTurn, workspace, explain } from '/tmp/claude-0/s/599889995537/scratchpad/levels/w7/kitewake/tools/lib.mjs';
+await needEngine();
+const ws = workspace(process.argv[3] ?? 'kitewake/flights,kitewake/flight,kitewake/rules,kitewake/sky,kitewake/story,kitewake/pilots');
+const letGo = await takeTurn(ws);
+const t = await testProgram(ws); letGo();
+const s = Date.now();
+const r = await runGame(ws, t.exe, ['--', `--check=${process.argv[2]}`], { timeout: 900000, window: !!process.env.KITEWAKE_PICTURES, size: "1280x720" });
+const lines = r.text.split('\n');
+console.log(lines.filter((l) => /^(FAIL|CHECKS|FLOWN|TABLE|NOTE| {5}\S|SCRIPT|ERROR|USER|Stopped)/.test(l) || /at:/.test(l)).slice(0, 90).join('\n'));
+console.log(explain(r.text, ws));
+console.log('played', (Date.now() - s) / 1000);

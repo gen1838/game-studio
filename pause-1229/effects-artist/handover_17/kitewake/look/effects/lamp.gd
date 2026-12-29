@@ -1,0 +1,136 @@
+class_name LampLook
+extends MeshInstance3D
+## The light of one patrol's lamp, drawn where the rule sees you and nowhere else: how far it goes is asked from
+## Patrol.reach_along, so cloud and rock stop the picture as they stop his eyes. While he notices you (`sees`), a ring
+## closes on you; closed means caught. One draw call, none while he does not look.
+## Whoever looks in a mirror instead has no cone, but the same ring, also when he hears you.
+##
+##   var light := LampLook.new()
+##   light.follow(kite, patrol, player, delta)   every frame
+
+const SHADER := preload("res://look/effects/lamp.gdshader")
+const RIM := 24
+const MIDDLE := 12
+const RAYS := RIM + MIDDLE + 1
+## So many rays are asked each time, the others keep their answer: all of them five times a second.
+const EACH := 3
+const EVERY := 0.018
+## Metres from you at which the ring begins to close.
+const RING := 7.5
+
+static var _mesh: ArrayMesh = null
+
+var _paint := EffectShapes.paint(SHADER)
+var _far := PackedFloat32Array()
+var _next := 0
+var _wait := 0.0
+var _on := 0.0
+var _half := 1.0
+
+
+func _ready() -> void:
+	top_level = true
+	if _mesh == null:
+		_mesh = _cone()
+	mesh = _mesh
+	_paint.render_priority = 1
+	material_override = _paint
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	custom_aabb = AABB(Vector3.ONE * -9000.0, Vector3.ONE * 18000.0)
+	visible = false
+
+
+func follow(kite: Node3D, patrol: Patrol, player: Node3D, delta: float) -> void:
+	_on = move_toward(_on, 1.0 if patrol.looking_now and patrol.lamp else 0.0, delta * 5.0)
+	var ring_only := not patrol.lamp and patrol.sees > 0.02 and is_instance_valid(player)
+	visible = _on > 0.0 or ring_only
+	if not visible:
+		_far.clear()
+		return
+	global_transform = Transform3D.IDENTITY
+	var at := kite.get_global_transform_interpolated().origin
+	_paint.set_shader_parameter(&"lamp_on", _on)
+	if _on <= 0.0:
+		_far.clear()
+		# Its axis is the way from him to you, wherever he looks: seen from behind you it is always round.
+		_close_ring((player.get_global_transform_interpolated().origin - at).normalized(), patrol.sees, player)
+		return
+	var to := patrol.lamp_way.normalized()
+	var right := to.cross(Vector3.UP if absf(to.y) < 0.95 else Vector3.RIGHT).normalized()
+	var up := right.cross(to)
+	var half := deg_to_rad(patrol.lamp_angle)
+	_half = half
+	_wait -= delta
+	var asked := EACH if _wait <= 0.0 else 0
+	if _far.is_empty():
+		_far.resize(RAYS)
+		asked = RAYS
+	if asked > 0:
+		_wait = EVERY
+	for i in asked:
+		_far[_next] = patrol.reach_along(_ray(_next, to, right, up, half))
+		_next = (_next + 1) % RAYS
+	_paint.set_shader_parameter(&"lamp_at", at)
+	_paint.set_shader_parameter(&"lamp_to", to)
+	_paint.set_shader_parameter(&"lamp_right", right)
+	_paint.set_shader_parameter(&"lamp_up", up)
+	_paint.set_shader_parameter(&"lamp_half", half)
+	_paint.set_shader_parameter(&"far_light", _far)
+	_paint.set_shader_parameter(&"noticed", patrol.sees)
+	_paint.set_shader_parameter(&"lamp_reach", patrol.lamp_reach)
+	_paint.set_shader_parameter(&"lamp_calm", 1.0 if Options.on("reduce_motion") else 0.0)
+	_close_ring(to, patrol.sees, player)
+
+
+## Round you, wide at first: you see it from the first moment and can judge how much time is left.
+func _close_ring(to: Vector3, sees: float, player: Node3D) -> void:
+	var wide := 0.0
+	if sees > 0.02 and is_instance_valid(player):
+		var you := player.get_global_transform_interpolated().origin
+		wide = lerpf(RING, 3.0, sees)
+		_paint.set_shader_parameter(&"ring_at", you)
+		_paint.set_shader_parameter(&"ring_to", to)
+	_paint.set_shader_parameter(&"ring_wide", wide)
+
+
+static func _ray(number: int, to: Vector3, right: Vector3, up: Vector3, half: float) -> Vector3:
+	if number >= RIM + MIDDLE:
+		return to
+	var outer := number < RIM
+	var turn := TAU * (number / float(RIM) if outer else (number - RIM) / float(MIDDLE))
+	# A hair inside the edge, where the rule still sees.
+	var a := half * (0.995 if outer else 0.5)
+	return to * cos(a) + (right * cos(turn) + up * sin(turn)) * sin(a)
+
+
+static func _cone() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var round_ := RIM * 3
+	for i in round_:
+		var a := i / float(round_)
+		var b := (i + 1) / float(round_)
+		for cut: Array in [[0.0, 0.0, 0.25], [0.0, 0.25, 1.0], [1.0, 0.0, 0.5], [1.0, 0.5, 1.0], [2.0, -1.0, 1.0]]:
+			for corner: Vector2 in [Vector2(cut[1], a), Vector2(cut[2], a), Vector2(cut[1], b), Vector2(cut[2], a), Vector2(cut[2], b), Vector2(cut[1], b)]:
+				st.set_uv(corner)
+				st.set_uv2(Vector2(cut[0], 0.0))
+				st.add_vertex(Vector3.ZERO)
+	return st.commit()
+
+
+## Metres the drawn light goes at this turn round the axis and this angle from it, both in radians; 0 beside it.
+## The same reckoning as in the shader.
+func drawn_to(turn: float, angle: float) -> float:
+	var out_ := angle / _half if _far.size() == RAYS else 2.0
+	if out_ > 1.0:
+		return 0.0
+	var edge := _between(0, RIM, turn)
+	var middle := _between(RIM, MIDDLE, turn)
+	return lerpf(_far[RAYS - 1], middle, out_ * 2.0) if out_ < 0.5 else lerpf(middle, edge, out_ * 2.0 - 1.0)
+
+
+func _between(first: int, count: int, turn: float) -> float:
+	var place := fposmod(turn / TAU, 1.0) * count
+	var i := int(place) % count
+	return lerpf(_far[first + i], _far[first + (i + 1) % count], fposmod(place, 1.0))

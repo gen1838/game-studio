@@ -1,0 +1,1 @@
+cd /home/user/game-studio/project/props/kitewake/new-look; PROPS_OUT=$PWD/models PYTHONDONTWRITEBYTECODE=1 /tmp/claude-0/s/599889995537/scratchpad/blender/v/bin/python plants.py 2>&1 | grep "triangles\|Error\|line "

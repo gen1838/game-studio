@@ -18,7 +18,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **14** | Climb while two take turns | They stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
 | **15** | Cross sinking air | The wind turns, and the sheltered side with it. The scarf shows it | From which side do you come in? | Carry | First band passed | 3 |
 | **16** | Keep raiders in Vesna's sights | They attack her. A busy raider is open | Fly on, or turn a kite that cannot slip? | Carry, fight | Second raider down | 3 |
-| **17** | Stay out of her mirror | She circles a rock to see who follows | Turn with her behind it, or drop into cloud and risk losing her? | Follow | Before the rock | 3 |
+| **17** | Stay out of her mirror | She circles a rock to see who follows | Turn with her behind it, or drop into cloud and lose sight of her? | Follow | Before the rock | 3 |
 | **19** | Ride a steady beat | Every load quickens it | Two sacks in one heavy trip, or two trips? | Carry | First load down | 3 |
 | **20** | Drive raiders off Ilka | Waves 3 and 4 wait at the top of her column | Stay, or climb ahead and clear it? | Fight | Second wave over | 2 |
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |

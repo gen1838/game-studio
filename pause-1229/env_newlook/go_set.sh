@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/env_newlook/set; [ -z "$1" ] && node sky/make/bake.mjs 2>&1 | grep "BAKED\|rror"; export SHOT_LIST=env_newlook/shots_all.json; bash /tmp/claude-0/s/599889995537/scratchpad/env_newlook/shoot_set.sh /tmp/claude-0/s/599889995537/scratchpad/env_newlook/set set; echo ALLDONE

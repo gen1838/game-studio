@@ -1,0 +1,153 @@
+extends RefCounted
+## Flight 10, Two Bells: from the start to the landing by several ears, and the second turn.
+
+const Pilots := preload("res://tests/flights_pilots.gd")
+const Goose := preload("res://tests/test_flights_goose.gd")
+const NEEDED := ["a2_f10_100", "a2_f10_180", "a2_f10_190", "a2_f10_200", "a2_f10_210"]
+
+
+func test_two_bells(t: Check) -> void:
+	for number in 3:
+		var how := await _fly(t, "compares", number + 1)
+		_tell("compares %d" % (number + 1), how)
+		t.ok(how["ended"], "compares %d lands" % (number + 1))
+		for key: String in NEEDED:
+			t.ok(key in how["spoken"], "compares %d: %s is said" % [number + 1, key])
+
+
+## The second turn: whoever goes at once, as at the near pairs, needs 20 s longer.
+func test_going_at_once_costs_time(t: Check) -> void:
+	var took: Dictionary = {"compares": [], "goes": []}
+	for who: String in took:
+		for number in 3:
+			var how := await _fly(t, who, number + 4, 200.0, 2, "pair_3")
+			_tell("the far pairs, %s %d" % [who, number + 4], how)
+			took[who].append(how["steps"][1] if how["steps"].size() > 1 else 200.0)
+		took[who].sort()
+	print("FLOWN Two Bells, far pairs: %s" % took)
+	t.ok(took["goes"][1] > took["compares"][1] + 20.0, "going at once costs 20 s")
+
+
+func _fly(t: Check, who: String, number: int, most := 420.0, stop_at := 1000, from := "", watch := Callable()) -> Dictionary:
+	return await Pilots.fly(t, "unfinished/two_bells", func(_map: LaneMap, _step: int) -> Object: return Ears.new(who, number), most, stop_at, watch, from)
+
+
+func _tell(who: String, how: Dictionary) -> void:
+	print("FLOWN Two Bells, %s: %.0f s, ended %s, steps at %s, wrong %d, falls %d, knocks %d, stalls %d, where %s, spoken %s" % [who, how["seconds"], how["ended"],
+			how["steps"].map(func(at: float) -> float: return snappedf(at, 0.1)), how["facts"].wrong_bells, how["falls"], how["facts"].bumps, how["facts"].stalls, how["where"],
+			how["spoken"].map(func(key: String) -> String: return key.trim_prefix("a2_f10_"))])
+
+
+func hands() -> Object:
+	return Ears.new("compares", 1)
+
+
+## Rings every 3 s in cloud and hears where from, up to 6 degrees wrong. "compares": if both sound whole, he rings again
+## and takes the one that stayed. "goes": takes the nearer one at once.
+class Ears:
+	extends Goose.Catcher
+	var _who := ""
+	var _heard: Dictionary = {}
+	var _in_step := ""
+	var _to := Vector3.INF
+	var _ring_in := 1.0
+	var _turning := 0.0
+	var _side := 0.0
+	var _down: Pilots.ByEar = null
+
+	func _init(who: String, number: int) -> void:
+		super(number * 17)
+		_who = who
+		Events.bell_answered.connect(_on_answer)
+
+	func _on_answer(bell: Node3D, at: Vector3, cracked: bool) -> void:
+		if bell is Kite or not is_instance_valid(Game.world) or Game.world.runner == null:
+			return
+		var id := str(bell.name)
+		var from := at - Game.world.player.position
+		var one: Dictionary = _heard.get(id, {"moved": 0.0, "times": 0, "cracked": false})
+		if one["times"] > 0:
+			one["moved"] = maxf(one["moved"], at.distance_to(one["at"]) + _chance.randf_range(-20.0, 20.0))
+		one["at"] = at
+		one["seems"] = Game.world.player.position + from.rotated(Vector3.UP, deg_to_rad(_chance.randf_range(-6.0, 6.0)))
+		one["times"] += 1
+		one["cracked"] = one["cracked"] or cracked
+		_heard[id] = one
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		var piece: FlightPiece = Game.world.runner.get(&"piece")
+		if piece == null or "landed" in kite.call(&"flags"):
+			return super(kite, delta)
+		var wish := Vector3.ZERO
+		_ring_in -= delta
+		var rings := false
+		if piece.step["piece"] == "choose":
+			if _in_step != facts.step:
+				_in_step = facts.step
+				_heard.clear()
+				_to = Vector3.INF
+				_ring_in = minf(_ring_in, 0.5)
+			if facts.seconds - facts.wrong_at < 0.1:
+				for id: String in _heard:
+					_heard[id]["cracked"] = _heard[id]["cracked"] or id.begins_with("bell_cracked")
+			_decide(kite)
+			wish = Steering.toward(kite, _to) if _to.is_finite() else _wait_here(kite)
+			if _to.is_finite() and _to.distance_to(kite.position) > 60.0:
+				wish.y = clampf(wish.y, -6.0, 3.0)
+			if _ring_in <= 0.0 and not facts.bells.waiting():
+				rings = true
+				_ring_in = 3.0
+		else:
+			var sees := facts.step == "home"
+			if sees:
+				# Down into the bowl and round, as in flight 5.
+				if _down == null:
+					_down = Pilots.ByEar.new(facts.map, "ladle.harbour", 1)
+				_down._way = maxi(_down._way, 1)
+				return _down.think(kite, delta)
+			wish = _land(kite, facts.decks[piece.step["on"]])
+		var asked := Steering.ask(kite, wish)
+		if not _final:
+			asked = _eyes(kite, asked, delta)
+		asked.bell = rings
+		return asked
+
+	## Slowly and level towards what he has heard, until he knows.
+	func _wait_here(kite: Node3D) -> Vector3:
+		if _heard.is_empty():
+			return Vector3(0.0, 0.0, 0.3 if float(kite.get(&"speed")) > 26.0 else 0.0)
+		var middle := Vector3.ZERO
+		for one: Dictionary in _heard.values():
+			middle += one["seems"] / _heard.size()
+		var wish := Steering.toward(kite, middle)
+		wish.y = clampf(wish.y, -4.0, 3.0)
+		wish.z = 0.5 if float(kite.get(&"speed")) > 26.0 else 0.0
+		return wish
+
+	func _decide(kite: Node3D) -> void:
+		if _heard.size() < 2:
+			return
+		var whole := _heard.values().filter(func(one: Dictionary) -> bool: return not one["cracked"])
+		if whole.size() == 2 and _who == "compares":
+			if whole[0]["times"] < 2 or whole[1]["times"] < 2:
+				return
+			whole = [whole[0] if whole[0]["moved"] < whole[1]["moved"] else whole[1]]
+		if whole.is_empty():
+			return
+		whole.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].distance_to(kite.position) < b["at"].distance_to(kite.position))
+		_to = whole[0]["seems"] if whole[0]["seems"].distance_to(kite.position) > 90.0 else whole[0]["at"]
+
+	func _eyes(kite: Node3D, asked: KiteInput, delta: float) -> KiteInput:
+		_turning -= delta
+		var ahead := Steering.heading(kite)
+		if _turning <= 0.0 and _blocked(kite, ahead):
+			_turning = 0.7
+			_side = -1.0 if _blocked(kite, ahead.rotated(Vector3.UP, -0.7)) else 1.0
+		if _turning > 0.0:
+			asked.steer = Vector2(_side, maxf(asked.steer.y, 0.5))
+		return asked
+
+	func _blocked(kite: Node3D, way: Vector3) -> bool:
+		var ray := PhysicsRayQueryParameters3D.create(kite.position, kite.position + way * 60.0, 1)
+		return not kite.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()

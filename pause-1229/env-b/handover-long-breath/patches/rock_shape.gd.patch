@@ -1,0 +1,49 @@
+diff --git a/kitewake/sky/rock_shape.gd b/kitewake/sky/rock_shape.gd
+index 0c1de17..4e2e2d7 100644
+--- a/kitewake/sky/rock_shape.gd
++++ b/kitewake/sky/rock_shape.gd
+@@ -1,7 +1,7 @@
+ class_name RockShape
+ extends RefCounted
+ ## Reads a list of simple shapes and answers one question: how far is this point from the rock?
+-## Kinds: hill, shelf, root, ball, chain, slab, slot, half, needle. Each may "add" (default), "cut" or "keep".
++## Kinds: hill, shelf, root, ball, chain, slab, slot, half, needle, column (a leaning or fallen pillar from "at" to "to"), pillars (pillars.gd), pit (an upright round cut with beds). Each may "add" (default), "cut" or "keep".
+ static var n1: FastNoiseLite = _noise(0.018, 3, 2)
+ static var n2: FastNoiseLite = _noise(0.035, 9, 3)
+ static func _noise(f: float, sd: int, oc: int) -> FastNoiseLite:
+@@ -18,12 +18,15 @@ class Prim:
+ 	var kind: String; var mode: String; var k: float; var at: Vector3; var amp: float; var bed: float
+ 	var r: float; var r1: float; var h: float; var pw: float; var wob: float; var off: Vector2; var st: Vector2
+ 	var rad: Vector3; var pts: Array[Vector3] = []; var rs: PackedFloat32Array; var lv: PackedFloat32Array
+-	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array
++	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array; var pillars: SkyPillars; var ledges: Array; var off3: Vector3
+ 	func _init(d: Dictionary) -> void:
+ 		kind = d.kind; mode = d.get("mode", "add"); k = d.get("soft", 2.0); at = RockShape.v3(d.get("at")); amp = d.get("rough", 0.0); bed = d.get("bed", 10.0)
+ 		r = d.get("r", 0.0); r1 = d.get("r1", 0.0); h = d.get("h", 0.0); pw = d.get("pow", 0.75); wob = d.get("wobble", 0.0); off = RockShape.v2(d.get("drift")); st = RockShape.v2(d.get("stretch"), Vector2.ONE)
+ 		rad = RockShape.v3(d.get("size")); wild = d.get("wild", 0.0); wa = d.get("wild_side", 0.0); bulge = RockShape.v3(d.get("bulge")); calm = d.get("calm_above", 1e9); sides = d.get("sides", 10.0); yaw = deg_to_rad(d.get("yaw", 0.0))
+ 		if d.has("cliffs"): cliffs = SkyMountain.new(d["cliffs"])
++		if kind == "pillars": pillars = SkyPillars.new(d)
++		if kind == "column": off3 = RockShape.v3(d["to"]) - at
++		ledges = d.get("ledges", []) # of a pit: [height, radius below it]
+ 		blocks = d.get("blocks", []) # [band, m a block moves, m a soft bed lies back, m a joint is open]
+ 		for p in d.get("points", []): pts.append(RockShape.v3(p))
+ 		rs = PackedFloat32Array(d.get("radii", [])); lv = PackedFloat32Array(d.get("levels", []))
+@@ -79,6 +82,18 @@ class Prim:
+ 				var e := RockShape.n1.get_noise_2d(p0.x, p0.z) * wob
+ 				return RockShape.smax(maxf(absf(p.x) - rad.x - e, absf(p.z) - rad.z - e), absf(p.y) - rad.y, 4.0)
+ 			"slot": return maxf(maxf(absf(p.y) - rad.y, absf(p.x) - rad.x), RockShape.n1.get_noise_1d(p.x + at.y) * wob - p.z)
++			"pit":
++				var q := Vector2(p.x, p.z); var l := q.length(); var u := q / maxf(l, 0.01)
++				var R := r
++				for one: Array in ledges: R = lerpf(R, one[1], smoothstep(one[0] + 0.3, one[0] - 0.3, p.y))
++				R += RockShape.n1.get_noise_2d(u.x * 70.0, u.y * 70.0) * wob
++				return maxf((l - R + _stone(p0, l - R, 1.0)) * 0.85, absf(p.y) - h)
++			"pillars": return pillars.dist(p)
++			"column": # six sides, slanting ends
++				var way := off3.normalized(); var side := way.cross(Vector3.UP).normalized() if absf(way.y) < 0.99 else Vector3.RIGHT; var q := Vector2(p.dot(side), p.dot(way.cross(side)))
++				var out_by := absf(q.x)
++				for i in 2: out_by = maxf(out_by, absf(q.dot(Vector2.from_angle((i + 1) * PI / 3.0 + 0.12 * i))))
++				return maxf(out_by - r, absf(p.dot(way) - off3.length() * 0.5 + q.x * 0.35) - off3.length() * 0.5)
+ 			"half": return p.z + RockShape.n1.get_noise_2d(p.x, p.y * 2.0) * wob
+ 			"needle":
+ 				var t := clampf(p.y / h, 0, 1); var q := Vector2(p.x, p.z) - Vector2(off.x * t * t, off.y * sin(t * 4.0)); var a := atan2(q.y, q.x)

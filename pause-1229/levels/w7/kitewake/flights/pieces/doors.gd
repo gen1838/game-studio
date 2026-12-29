@@ -1,0 +1,86 @@
+extends FlightPiece
+## Land at several small decks, in any order, without a clock.
+## {"piece": "doors", "doors": ["nell", "bea"], "island": "doorstep", "last": "pasco", "talk": {"nell": 14}}
+## `last`: this one counts only when all others are done. `talk`: seconds to stand there before the flight goes on
+## or the door counts as heard out, else TALK. Whoever flies off earlier has been there too.
+## "sent": true offers only doors whose letter went out (flags.post_sent) and those under "always".
+## "answered": true writes the doors into flags.post_answered when the flight is won.
+## Lines ask {"door": "nell"}: he stands there now, or {"visited": "nell"}: he has been there.
+## A fall costs nobody a door: each one is a checkpoint, in the air behind its deck.
+
+const TALK := 6.0
+
+var _doors: Array[String] = []
+var _at := ""
+var _stood := 0.0
+
+
+func begin() -> void:
+	var sent: Array = Game.progress.get("flags", {}).get("post_sent", [])
+	for id: String in step["doors"]:
+		if not step.get("sent", false) or id in sent or id in step.get("always", []):
+			_doors.append(id)
+
+
+func tick(delta: float) -> StringName:
+	facts.door = _standing()
+	if facts.door != "":
+		if _at != facts.door:
+			_at = facts.door
+			_stood = 0.0
+		_stood += delta
+		if _at not in facts.visited:
+			_visit(_at)
+	elif _at != "":
+		_at = ""
+	var heard: bool = _at == "" or _stood >= float(step.get("talk", {}).get(_at, TALK))
+	return DONE if _open().is_empty() and heard else &""
+
+
+## The open door he flies towards, else the nearest: with several to choose from, none is the wrong way.
+func target() -> Vector3:
+	var best := player().position
+	var least := INF
+	for id: String in _open():
+		var to: Vector3 = _deck(id)["at"] - player().position
+		var off := rad_to_deg(Vector2(to.x, to.z).angle_to(Vector2(Steering.heading(player()).x, Steering.heading(player()).z)))
+		var cost := absf(off) if absf(off) < 75.0 else 100.0 + to.length()
+		if cost < least:
+			least = cost
+			best = _deck(id)["at"]
+	return best
+
+
+func leads() -> bool:
+	return not _open().is_empty()
+
+
+func _open() -> Array[String]:
+	var left: Array[String] = _doors.filter(func(id: String) -> bool: return id not in facts.visited)
+	if left.size() > 1:
+		left.erase(step.get("last", ""))
+	return left
+
+
+func _standing() -> String:
+	if not "landed" in player().call(&"flags"):
+		return ""
+	for id: String in _doors:
+		var deck := _deck(id)
+		var from: Vector3 = player().position - deck["at"]
+		if absf(from.y) < 6.0 and Vector2(from.x, from.z).length() < deck["length"] and (id in facts.visited or id in _open()):
+			return id
+	return ""
+
+
+func _visit(id: String) -> void:
+	facts.visited.append(id)
+	if step.get("answered", false):
+		facts.posted["post_answered"] = facts.posted.get("post_answered", []) + [id]
+	var deck := _deck(id)
+	var at: Vector3 = deck["at"] + deck["way"] * 70.0 + Vector3.UP * 22.0
+	checkpoint = {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(deck["way"].x, -deck["way"].z)), "speed": 28}
+
+
+func _deck(id: String) -> Dictionary:
+	return facts.map.deck("%s.%s" % [step["island"], id])

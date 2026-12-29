@@ -1,0 +1,61 @@
+{
+  "order": 18.5,
+  "title": "Show {jory} Round",
+  "about": "Once round the island, gently.",
+  "story": "a2_f18b",
+  "next": "furnace_breath",
+  "sea_level": 80,
+  "time_of_day": 18,
+  "crossbow": false,
+  "islands": ["doorstep", "doorstep_low", "washing_rock", "dark_rock"],
+  "race_to": "doorstep.harbour",
+  "start": {"position": [330, 232, 520], "yaw": 5, "pitch": 0, "speed": 29},
+
+  "places": {
+    "east": [320, 236, 60],
+    "north": [-10, 238, -330],
+    "west": [-400, 236, -130],
+    "south": [-260, 230, 450]
+  },
+
+  "kites": [
+    {"id": "jory", "pilot": "follower", "start": {"position": [340, 231, 540], "yaw": 5, "speed": 29}}
+  ],
+
+  "steps": [
+    {"id": "out", "piece": "lead", "kite": "jory", "place": "east", "within": 130, "states": ["with", "fading"], "points_back": true, "goal": "a2_f18b_goal", "hint": "a2_f18b_hint"},
+    {"id": "over", "piece": "lead", "kite": "jory", "place": "north", "within": 130, "states": ["with", "fading"], "points_back": true,
+      "checkpoint": {"position": [320, 238, 30], "yaw": 330, "speed": 29, "kites": {"jory": {"position": [332, 237, 46], "yaw": 330, "speed": 29}}}},
+    {"id": "crack", "piece": "lead", "kite": "jory", "place": "west", "within": 130, "states": ["with", "fading"], "points_back": true,
+      "checkpoint": {"position": [0, 240, -335], "yaw": 290, "speed": 29, "kites": {"jory": {"position": [18, 239, -328], "yaw": 290, "speed": 29}}}},
+    {"id": "back", "piece": "lead", "kite": "jory", "place": "south", "within": 130, "states": ["with", "fading"], "points_back": true, "after": "a2_f18b_230",
+      "checkpoint": {"position": [-410, 238, -110], "yaw": 190, "speed": 29, "kites": {"jory": {"position": [-405, 237, -128], "yaw": 190, "speed": 29}}}},
+    {"id": "deck", "piece": "land", "on": "doorstep.harbour", "goal": "a1_f1_goal_2",
+      "others": {"jory": {"pilot": "racer", "patience": 900, "path": [{"land": "doorstep.harbour", "side": -8}]}},
+      "checkpoint": {"position": [-245, 232, 465], "yaw": 62, "speed": 29, "kites": {"jory": {"position": [-262, 231, 474], "yaw": 62, "speed": 29}}}},
+    {"id": "both", "piece": "until", "when": [{"after": "a2_f18b_260"}, {"since": 45}]}
+  ],
+  "harbour": "doorstep",
+  "linger": 1,
+
+  "lines": [
+    {"say": "a2_f18b_270", "when": {"back": 3}, "repeat": 10},
+    {"say": "a2_f18b_100", "when": {"at": 1.5}},
+    {"say": "a2_f18b_110", "when": {"after": "a2_f18b_100"}},
+    {"say": "a2_f18b_120", "when": {"after": "a2_f18b_110"}},
+    {"say": "a2_f18b_130", "when": {"after": "a2_f18b_120"}},
+    {"say": "a2_f18b_140", "when": {"after": "a2_f18b_130", "wait": 1.5, "kite": "jory", "state": "with"}},
+    {"say": "a2_f18b_150", "when": {"done": "out", "after": "a2_f18b_140", "kite": "jory", "state": "with"}},
+    {"say": "a2_f18b_160", "when": {"after": "a2_f18b_150", "wait": 6, "kite": "jory", "state": "with"}},
+    {"say": "a2_f18b_170", "when": [{"kite": "jory", "state": "fading"}, {"kite": "jory", "state": "lost"}], "repeat": 14, "most": 2},
+    {"say": "a2_f18b_180", "when": {"after": "a2_f18b_170", "kite": "jory", "state": "with"}},
+    {"say": "a2_f18b_190", "when": {"step": "back"}},
+    {"say": "a2_f18b_200", "when": {"after": "a2_f18b_190"}},
+    {"say": "a2_f18b_210", "when": {"after": "a2_f18b_200"}},
+    {"say": "a2_f18b_220", "when": {"after": "a2_f18b_210"}},
+    {"say": "a2_f18b_230", "when": {"after": "a2_f18b_220"}},
+    {"say": "a2_f18b_240", "when": {"after": "a2_f18b_230", "wait": 1.5, "step": "deck"}},
+    {"say": "a2_f18b_250", "when": {"landed": "jory"}},
+    {"say": "a2_f18b_260", "when": {"after": "a2_f18b_250"}}
+  ]
+}

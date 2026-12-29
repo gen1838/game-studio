@@ -1,0 +1,11 @@
+FLOWN Kind Regards, falling in calm, back in calm: 172 s, ended true, steps at [17.2, 40.4, 60.5, 103.1, 170.1], falls 1 [["rock", (-381, 215, 2869), 2.0]], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "250", "100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, falling in first, back in first: 178 s, ended true, steps at [10.9, 37.0, 57.7, 94.1, 175.7], falls 1 [["rock", (-110, 227, 2793), 12.9]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "250", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, falling in between, back in between: 191 s, ended true, steps at [10.9, 33.2, 51.5, 123.0, 189.2], falls 1 [["rock", (-29, 209, 2872), 35.2]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "250", "210", "220", "230", "240", "180", "270", "280", "y_1", "t_1"]
+FLOWN Kind Regards, falling in second, back in second: 168 s, ended true, steps at [10.9, 33.2, 53.6, 94.2, 166.4], falls 1 [["rock", (395, 223, 2755), 55.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290", "y_1"]
+FLOWN Kind Regards, falling in home, back in home: 255 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 252.8], falls 2 [["bolt", (379, 230, 2963), 139.5], ["rock", (27, 259, 2918), 180.2]], her hull 0.44, fallen ["raider_b", "raider_c"], struck { "raider_c": 4 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "260", "270", "280", "290", "y_1", "t_1"]
+FLOWN Nine to Me, falling in wide: 166 s, back in wide, ended true, falls 1, steps at [53.0, 64.0, 78.0, 90.0, 103.0, 114.0, 154.0, 158.0, 165.0]
+FLOWN Nine to Me, falling in lead: 184 s, back in search, ended true, falls 1, steps at [53.0, 60.0, 76.0, 88.0, 101.0, 111.0, 133.0, 172.0, 176.0, 182.0]
+CHECKS passed=5 failed=0
+
+played 126.406
+finished 0

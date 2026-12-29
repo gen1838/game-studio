@@ -1,0 +1,1 @@
+export KITEWAKE_TRACE=1; ./maud.sh t "right beginner" 1; unset KITEWAKE_TRACE;  ./maud.sh a "right clumsy,right beginner,right expert,up beginner,low beginner,laps beginner" 6

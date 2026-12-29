@@ -1,0 +1,3 @@
+--own needs git: git ls-tree -r -z HEAD
+fatal: not a git repository (or any of the parent directories): .git
+

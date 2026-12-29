@@ -1,0 +1,638 @@
+   0.02 LOADING COVER gone, wall 2.1 s
+   0.02 BUILD kite-50b6855b6995 size (1280, 720)
+   0.05 TEXT+ Fly   <@Button@22>
+   0.05 TEXT+ Practise flying   <@Button@23>
+   0.05 TEXT+ Settings   <@Button@24>
+   0.05 TEXT+ Leave the game   <@Button@25>
+   0.05 TEXT+ Choose   <@Label@27>
+   0.62 LOADING COVER up, wall 2.2 s
+   0.63 EVENT kite_added player
+   0.63 EVENT kite_added barnaby
+   0.63 EVENT phase_changed title flying
+   0.63 EVENT flight_started the_letter 1
+   0.70 TEXT- Fly
+   0.70 TEXT- Practise flying
+   0.70 TEXT- Settings
+   0.70 TEXT- Leave the game
+   0.70 TEXT- Choose
+   1.00 STATE flying pos=(0,170,3650) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3530) v=34 hull=100.00 []
+   1.17 flying true
+   1.17 EVENT goal_changed a1_f1_goal_dive
+   1.18 LOADING COVER gone, wall 34.0 s
+   1.18 DOING dive
+   1.20 LESSON Dive for speed | Point the nose down. Falling makes you fast.
+   1.67 EVENT line_spoken barnaby a1_f1_005
+   1.70 AIR barnaby: Warm up first! I want no excuses.
+   2.00 STATE flying pos=(0,170,3622) v=34.0 hull=100.00 flags=[] | barnaby (-32,176,3502) v=34 hull=100.00 []
+   3.00 STATE flying pos=(0,162,3589) v=35.1 hull=100.00 flags=[] | barnaby (-32,176,3468) v=34 hull=100.00 []
+   3.17 AT (0,159,3584) h 159 way (inf,inf,inf) lesson 'dive' step learn_dive
+   4.00 STATE flying pos=(0,143,3557) v=39.6 hull=100.00 flags=[] | barnaby (-32,176,3434) v=34 hull=100.00 []
+   5.00 STATE flying pos=(0,122,3521) v=43.4 hull=100.00 flags=[] | barnaby (-32,175,3400) v=34 hull=100.00 []
+   5.10 AIR (gone)
+   5.17 AT (0,119,3515) h 119 way (inf,inf,inf) lesson 'dive' step learn_dive
+   5.18 DOING done
+   5.20 LESSON Dive for speed | Done
+   5.23 EVENT line_spoken barnaby a1_f1_006
+   5.30 AIR barnaby: Nose down! Watch me drop!
+   6.00 STATE flying pos=(0,109,3480) v=43.5 hull=100.00 flags=[] | barnaby (-32,155,3371) v=38 hull=100.00 []
+   6.37 EVENT gate_passed player 0
+   6.37 EVENT goal_changed a1_f1_goal_climb
+   6.37 EVENT line_spoken barnaby a1_f1_060
+   6.38 DOING climb
+   6.40 LESSON Pull up and gain height | Hold the nose up. Speed turns into height.
+   7.00 STATE flying pos=(0,109,3437) v=42.2 hull=100.00 flags=[] | barnaby (-32,136,3337) v=40 hull=100.00 []
+   7.17 AT (0,109,3430) h 109 way (inf,inf,inf) lesson 'climb' step learn_climb
+   8.00 STATE flying pos=(0,113,3397) v=38.7 hull=100.00 flags=[] | barnaby (-32,148,3303) v=34 hull=100.00 []
+   8.10 AIR (gone)
+   8.30 AIR barnaby: Down is free. Up costs extra!
+   9.00 STATE flying pos=(0,131,3365) v=33.5 hull=100.00 flags=[] | barnaby (-32,165,3276) v=29 hull=100.00 []
+   9.17 AT (0,134,3360) h 134 way (inf,inf,inf) lesson 'climb' step learn_climb
+  10.00 STATE flying pos=(0,147,3338) v=29.0 hull=100.00 flags=[] | barnaby (-32,177,3252) v=25 hull=100.00 []
+  10.17 DOING done
+  10.20 LESSON Pull up and gain height | Done
+  11.00 STATE flying pos=(0,155,3313) v=25.7 hull=100.00 flags=[] | barnaby (-32,185,3229) v=23 hull=100.00 []
+  11.17 AT (0,155,3309) h 155 way (inf,inf,inf) lesson 'done' step learn_climb
+  11.35 EVENT gate_passed player 1
+  11.35 EVENT goal_changed a1_f1_goal_seeds
+  11.37 DOING circle
+  11.40 AIR (gone)
+  11.40 LESSON Circle where the golden seeds rise | Keep turning among the seeds. The air lifts you.
+  11.53 EVENT line_spoken barnaby a1_f1_007
+  11.60 AIR barnaby: Now up! Spend all that speed!
+  12.00 STATE flying pos=(0,155,3287) v=26.5 hull=100.00 flags=[] | barnaby (-32,185,3208) v=19 hull=100.00 []
+  13.00 STATE flying pos=(0,156,3260) v=26.8 hull=100.00 flags=[] | barnaby (-33,184,3189) v=19 hull=100.00 []
+  13.17 AT (0,156,3256) h 156 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  14.00 STATE flying pos=(0,158,3233) v=27.1 hull=100.00 flags=[] | barnaby (-34,182,3170) v=19 hull=100.00 []
+  14.70 AIR (gone)
+  14.82 EVENT line_spoken barnaby a1_f1_008
+  14.90 AIR barnaby: Up for free! Circle in the seeds!
+  15.00 STATE flying pos=(0,159,3206) v=27.4 hull=100.00 flags=[] | barnaby (-35,181,3151) v=19 hull=100.00 []
+  15.17 AT (0,159,3202) h 159 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  16.00 STATE flying pos=(0,161,3179) v=27.6 hull=100.00 flags=[] | barnaby (-36,179,3132) v=19 hull=100.00 []
+  17.00 STATE flying pos=(0,162,3151) v=27.9 hull=100.00 flags=[] | barnaby (-37,177,3113) v=20 hull=100.00 []
+  17.17 AT (0,162,3146) h 162 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  18.00 STATE flying pos=(0,163,3123) v=28.0 hull=100.00 flags=[] | barnaby (-38,176,3092) v=22 hull=100.00 []
+  18.20 AIR (gone)
+  19.00 STATE flying pos=(0,165,3095) v=28.2 hull=100.00 flags=[] | barnaby (-39,175,3069) v=23 hull=100.00 []
+  19.17 AT (0,165,3090) h 165 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  20.00 STATE flying pos=(0,166,3067) v=28.4 hull=100.00 flags=[] | barnaby (-40,176,3045) v=24 hull=100.00 []
+  21.00 SIGN rise
+  21.00 STATE flying pos=(-8,169,3041) v=27.5 hull=100.00 flags=[] | barnaby (-42,181,3021) v=25 hull=100.00 []
+  21.17 AT (-11,170,3037) h 170 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  22.00 STATE flying pos=(-24,178,3018) v=27.9 hull=100.00 flags=[] | barnaby (-43,191,2996) v=25 hull=100.00 []
+  23.00 STATE flying pos=(-37,187,2993) v=28.1 hull=100.00 flags=[] | barnaby (-42,201,2970) v=26 hull=100.00 []
+  23.17 AT (-39,188,2989) h 188 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  24.00 STATE flying pos=(-44,196,2966) v=28.3 hull=100.00 flags=[] | barnaby (-41,210,2945) v=26 hull=100.00 []
+  25.00 STATE flying pos=(-42,205,2938) v=28.3 hull=100.00 flags=[] | barnaby (-31,219,2921) v=25 hull=100.00 []
+  25.17 AT (-40,206,2933) h 206 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  26.00 STATE flying pos=(-27,214,2915) v=27.7 hull=100.00 flags=[] | barnaby (-11,228,2908) v=25 hull=100.00 []
+  27.00 STATE flying pos=(-2,222,2905) v=27.1 hull=100.00 flags=[] | barnaby (13,237,2908) v=24 hull=100.00 []
+  27.17 AT (3,224,2905) h 224 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  28.00 STATE flying pos=(24,231,2912) v=26.7 hull=100.00 flags=[] | barnaby (33,245,2921) v=24 hull=100.00 []
+  29.00 STATE flying pos=(41,240,2932) v=26.2 hull=100.00 flags=[] | barnaby (44,254,2942) v=24 hull=100.00 []
+  29.17 AT (42,242,2936) h 242 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  30.00 STATE flying pos=(44,249,2957) v=25.8 hull=100.00 flags=[] | barnaby (42,262,2965) v=24 hull=100.00 []
+  31.00 STATE flying pos=(33,258,2980) v=25.5 hull=100.00 flags=[] | barnaby (28,271,2984) v=24 hull=100.00 []
+  31.17 AT (30,260,2983) h 260 way (inf,inf,inf) lesson 'circle' step learn_seeds
+  31.80 LESSON Circle where the golden seeds rise | Done
+  31.80 DOING done
+  32.00 STATE flying pos=(12,267,2993) v=25.0 hull=100.00 flags=[] | barnaby (7,279,2994) v=24 hull=100.00 []
+  32.98 EVENT gate_passed player 2
+  32.98 EVENT goal_changed a1_f1_goal
+  32.98 EVENT line_spoken barnaby a1_f1_010
+  33.00 STATE flying pos=(-10,275,2987) v=22.3 hull=100.00 flags=[] | barnaby (-16,288,2992) v=24 hull=100.00 []
+  33.05 TEXT+ Race Barnaby to Doorstep   <@Control@12>
+  33.10 AIR barnaby: First to Doorstep wins!
+  33.10 LESSON (gone)
+  33.17 AT (-12,276,2984) h 276 way (inf,inf,inf) lesson '' step dive
+  34.00 STATE flying pos=(-17,281,2968) v=21.7 hull=100.00 flags=[] | barnaby (-31,294,2976) v=22 hull=100.00 []
+  35.00 STATE flying pos=(-17,287,2945) v=24.0 hull=100.00 flags=[] | barnaby (-34,299,2953) v=24 hull=100.00 []
+  35.17 AT (-17,288,2941) h 288 way (inf,inf,inf) lesson '' step dive
+  35.70 AIR (gone)
+  35.88 EVENT line_spoken tam a1_f1_020
+  36.00 AIR tam: What does the winner get?
+  36.00 STATE flying pos=(-15,292,2920) v=26.0 hull=100.00 flags=[] | barnaby (-35,304,2928) v=26 hull=100.00 []
+  37.00 STATE flying pos=(-12,297,2894) v=27.9 hull=100.00 flags=[] | barnaby (-36,308,2901) v=29 hull=100.00 []
+  37.17 AT (-12,298,2889) h 298 way (inf,inf,inf) lesson '' step dive
+  38.00 STATE flying pos=(-9,302,2865) v=29.7 hull=100.00 flags=[] | barnaby (-38,312,2872) v=30 hull=100.00 []
+  38.70 AIR (gone)
+  38.80 SIGN (gone)
+  38.92 EVENT line_spoken barnaby a1_f1_030
+  39.00 AIR barnaby: To be me, usually.
+  39.00 STATE flying pos=(-5,300,2835) v=31.4 hull=100.00 flags=[] | barnaby (-39,309,2841) v=32 hull=100.00 []
+  39.05 TEXT- Race Barnaby to Doorstep
+  39.17 AT (-4,300,2830) h 300 way (inf,inf,inf) lesson '' step dive
+  39.50 EVENT goal_changed [steer] Dive for speed. Golden seeds lift you fastest.
+  39.55 TEXT+ Dive for speed. Golden seeds lift you fastest.   <@Control@12>
+  40.00 STATE flying pos=(-1,296,2804) v=32.9 hull=100.00 flags=[] | barnaby (-40,304,2808) v=34 hull=100.00 []
+  41.00 STATE flying pos=(3,292,2771) v=34.2 hull=100.00 flags=[] | barnaby (-42,299,2774) v=35 hull=100.00 []
+  41.17 AT (4,291,2765) h 291 way (inf,inf,inf) lesson '' step dive
+  41.30 AIR (gone)
+  41.48 EVENT line_spoken tam a1_f1_040
+  41.60 AIR tam: Nobody's lit that island in years.
+  42.00 STATE flying pos=(7,287,2736) v=35.4 hull=100.00 flags=[] | barnaby (-43,293,2738) v=37 hull=100.00 []
+  43.00 STATE flying pos=(12,283,2701) v=36.4 hull=100.00 flags=[] | barnaby (-45,288,2701) v=38 hull=100.00 []
+  43.17 AT (12,282,2695) h 282 way (inf,inf,inf) lesson '' step dive
+  44.00 STATE flying pos=(16,278,2665) v=37.3 hull=100.00 flags=[] | barnaby (-47,282,2664) v=39 hull=100.00 []
+  44.90 AIR (gone)
+  45.00 STATE flying pos=(21,273,2628) v=38.1 hull=100.00 flags=[] | barnaby (-48,276,2625) v=39 hull=100.00 []
+  45.12 EVENT line_spoken barnaby a1_f1_050
+  45.17 AT (22,272,2621) h 272 way (inf,inf,inf) lesson '' step dive
+  45.20 AIR barnaby: My aunt says don't look at it.
+  45.30 TEXT- Dive for speed. Golden seeds lift you fastest.
+  46.00 STATE flying pos=(26,268,2590) v=38.8 hull=100.00 flags=[] | barnaby (-50,270,2586) v=40 hull=100.00 []
+  47.00 STATE flying pos=(30,263,2551) v=39.3 hull=100.00 flags=[] | barnaby (-52,263,2546) v=41 hull=100.00 []
+  47.17 AT (31,262,2545) h 262 way (inf,inf,inf) lesson '' step dive
+  48.00 STATE flying pos=(35,258,2512) v=39.8 hull=100.00 flags=[] | barnaby (-53,257,2506) v=41 hull=100.00 []
+  48.30 AIR (gone)
+  49.00 STATE flying pos=(40,252,2473) v=40.3 hull=100.00 flags=[] | barnaby (-55,251,2465) v=42 hull=100.00 []
+  49.17 AT (41,252,2466) h 252 way (inf,inf,inf) lesson '' step dive
+  50.00 STATE flying pos=(45,247,2433) v=40.6 hull=100.00 flags=[] | barnaby (-57,244,2423) v=42 hull=100.00 []
+  51.00 STATE flying pos=(50,242,2393) v=40.9 hull=100.00 flags=[] | barnaby (-59,238,2382) v=42 hull=100.00 []
+  51.17 AT (51,241,2386) h 241 way (inf,inf,inf) lesson '' step dive
+  52.00 STATE flying pos=(55,237,2353) v=41.2 hull=100.00 flags=[] | barnaby (-61,231,2340) v=43 hull=100.00 []
+  53.00 STATE flying pos=(60,231,2312) v=41.4 hull=100.00 flags=[] | barnaby (-63,225,2297) v=43 hull=100.00 []
+  53.17 AT (61,230,2305) h 230 way (inf,inf,inf) lesson '' step dive
+  54.00 STATE flying pos=(66,226,2271) v=41.6 hull=100.00 flags=[] | barnaby (-64,218,2255) v=43 hull=100.00 []
+  55.00 STATE flying pos=(71,220,2230) v=41.8 hull=100.00 flags=[] | barnaby (-66,211,2212) v=43 hull=100.00 []
+  55.17 AT (72,219,2223) h 219 way (inf,inf,inf) lesson '' step dive
+  56.00 STATE flying pos=(76,215,2189) v=41.9 hull=100.00 flags=[] | barnaby (-68,205,2170) v=43 hull=100.00 []
+  57.00 STATE flying pos=(81,209,2148) v=42.1 hull=100.00 flags=[] | barnaby (-70,198,2127) v=44 hull=100.00 []
+  57.17 AT (82,209,2141) h 209 way (inf,inf,inf) lesson '' step dive
+  58.00 STATE flying pos=(86,204,2106) v=42.2 hull=100.00 flags=[] | barnaby (-72,191,2084) v=44 hull=100.00 []
+  59.00 STATE flying pos=(92,199,2065) v=42.3 hull=100.00 flags=[] | barnaby (-72,188,2041) v=43 hull=100.00 []
+  59.17 AT (93,198,2058) h 198 way (inf,inf,inf) lesson '' step dive
+  59.87 EVENT hull_changed player 86.79
+  60.00 STATE flying pos=(96,197,2026) v=22.0 hull=86.79 flags=[] | barnaby (-68,190,1999) v=41 hull=100.00 []
+  61.00 STATE flying pos=(82,201,2044) v=19.4 hull=86.79 flags=[] | barnaby (-63,191,1959) v=39 hull=100.00 []
+  61.17 AT (79,201,2045) h 201 way (inf,inf,inf) lesson '' step dive
+  62.00 STATE flying pos=(64,198,2047) v=18.7 hull=86.79 flags=[] | barnaby (-59,192,1923) v=34 hull=100.00 []
+  63.00 STATE flying pos=(50,195,2037) v=17.7 hull=86.79 flags=[] | barnaby (-55,195,1892) v=29 hull=100.00 []
+  63.17 AT (48,195,2035) h 195 way (inf,inf,inf) lesson '' step dive
+  64.00 STATE flying pos=(46,193,2021) v=16.8 hull=86.79 flags=[] | barnaby (-52,206,1868) v=25 hull=100.00 []
+  65.00 STATE flying pos=(53,190,2007) v=15.9 hull=86.79 flags=[] | barnaby (-50,214,1846) v=23 hull=100.00 []
+  65.17 AT (55,190,2005) h 190 way (inf,inf,inf) lesson '' step dive
+  65.20 EVENT hull_changed player 73.25
+  66.00 STATE flying pos=(60,197,1990) v=19.8 hull=73.25 flags=[] | barnaby (-47,220,1824) v=22 hull=100.00 []
+  66.88 EVENT hull_changed player 57.41
+  67.00 STATE flying pos=(73,197,1977) v=21.7 hull=57.41 flags=[] | barnaby (-45,224,1804) v=21 hull=100.00 []
+  67.17 AT (74,199,1974) h 199 way (inf,inf,inf) lesson '' step dive
+  68.00 STATE flying pos=(82,202,1959) v=19.3 hull=57.41 flags=[] | barnaby (-42,228,1784) v=21 hull=100.00 []
+  69.00 STATE flying pos=(99,198,1953) v=18.9 hull=57.41 flags=[] | barnaby (-40,232,1764) v=20 hull=100.00 []
+  69.17 AT (102,197,1953) h 197 way (inf,inf,inf) lesson '' step dive
+  70.00 STATE flying pos=(115,195,1960) v=18.1 hull=57.41 flags=[] | barnaby (-38,235,1744) v=20 hull=100.00 []
+  70.52 EVENT hull_changed player 36.92
+  71.00 STATE flying pos=(130,197,1964) v=21.2 hull=36.92 flags=[] | barnaby (-35,238,1724) v=20 hull=100.00 []
+  71.17 AT (134,198,1964) h 198 way (inf,inf,inf) lesson '' step dive
+  72.00 STATE flying pos=(149,197,1968) v=19.1 hull=36.92 flags=[] | barnaby (-33,241,1704) v=20 hull=100.00 []
+  73.00 STATE flying pos=(158,195,1984) v=18.1 hull=36.92 flags=[] | barnaby (-31,244,1685) v=20 hull=100.00 []
+  73.17 AT (159,194,1987) h 194 way (0,150,0) lesson '' step dive
+  73.58 EVENT line_spoken tam any_astray_1
+  73.70 AIR tam: Wrong way. Turn round.
+  74.00 STATE flying pos=(155,192,2001) v=17.2 hull=36.92 flags=[] | barnaby (-28,247,1665) v=20 hull=100.00 []
+  75.00 STATE flying pos=(142,190,2011) v=16.3 hull=36.92 flags=[] | barnaby (-26,250,1645) v=20 hull=100.00 []
+  75.17 AT (140,190,2011) h 190 way (0,150,0) lesson '' step dive
+  75.33 EVENT hull_changed player 19.45
+  76.00 STATE flying pos=(152,192,2015) v=21.3 hull=19.45 flags=[] | barnaby (-24,253,1626) v=20 hull=100.00 []
+  76.20 AIR (gone)
+  77.00 STATE flying pos=(170,191,2007) v=19.8 hull=19.45 flags=[] | barnaby (-21,256,1606) v=20 hull=100.00 []
+  77.17 AT (172,190,2005) h 190 way (inf,inf,inf) lesson '' step dive
+  78.00 STATE flying pos=(176,188,1989) v=18.8 hull=19.45 flags=[] | barnaby (-19,259,1586) v=20 hull=100.00 []
+  79.00 STATE flying pos=(168,186,1974) v=17.8 hull=19.45 flags=[] | barnaby (-17,262,1567) v=20 hull=100.00 []
+  79.17 AT (166,185,1972) h 185 way (inf,inf,inf) lesson '' step dive
+  80.00 STATE flying pos=(152,183,1967) v=17.0 hull=19.45 flags=[] | barnaby (-14,264,1547) v=20 hull=100.00 []
+  80.92 EVENT hull_changed player 0.00
+  80.92 EVENT kite_fell player rock
+  80.93 EVENT phase_changed flying down
+  80.93 EVENT bell_rung player (137,181,1971)
+  80.95 GO ended early: down to (100,190,2000)
+  80.97 PICTURE rock  wall 99 s
+  81.00 STATE down pos=(136,182,1970) v=21.1 hull=0.00 flags=["fallen"] | barnaby (-12,267,1528) v=20 hull=100.00 []
+  82.00 STATE down pos=(131,191,1956) v=17.3 hull=0.00 flags=["fallen"] | barnaby (-10,270,1508) v=20 hull=100.00 []
+  82.95 EVENT bell_rung player (133,188,1941)
+  83.00 STATE down pos=(133,187,1940) v=17.2 hull=0.00 flags=["fallen"] | barnaby (-7,273,1488) v=20 hull=100.00 []
+  83.43 EVENT kite_added player
+  83.43 EVENT kite_added barnaby
+  83.43 EVENT phase_changed down flying
+  83.43 EVENT flight_started the_letter 1
+  83.45 EVENT goal_changed a1_f1_goal
+  83.50 TEXT+ Race Barnaby to Doorstep   <@Control@12>
+  83.98 PICTURE rock_after  wall 104 s
+  84.00 STATE flying pos=(0,190,2831) v=34.0 hull=100.00 flags=[] | barnaby (23,194,2786) v=34 hull=100.00 []
+  85.00 STATE flying pos=(0,190,2797) v=34.0 hull=100.00 flags=[] | barnaby (19,193,2752) v=34 hull=100.00 []
+  85.17 AT (0,190,2792) h 190 way (inf,inf,inf) lesson '' step dive
+  86.00 STATE flying pos=(0,190,2763) v=34.0 hull=100.00 flags=[] | barnaby (15,193,2719) v=34 hull=100.00 []
+  87.00 STATE flying pos=(0,190,2729) v=34.0 hull=100.00 flags=[] | barnaby (10,192,2684) v=34 hull=100.00 []
+  87.17 AT (0,190,2724) h 190 way (inf,inf,inf) lesson '' step dive
+  88.00 STATE flying pos=(0,190,2695) v=34.0 hull=100.00 flags=[] | barnaby (6,191,2650) v=35 hull=100.00 []
+  89.00 STATE flying pos=(0,190,2661) v=34.0 hull=100.00 flags=[] | barnaby (2,191,2616) v=35 hull=100.00 []
+  89.17 AT (0,190,2656) h 190 way (inf,inf,inf) lesson '' step dive
+  89.50 TEXT- Race Barnaby to Doorstep
+  89.95 EVENT goal_changed [steer] Dive for speed. Golden seeds lift you fastest.
+  89.98 NOW misses the deck, far too fast
+  90.00 TEXT+ Dive for speed. Golden seeds lift you fastest.   <@Control@12>
+  90.00 STATE flying pos=(0,190,2627) v=34.0 hull=100.00 flags=[] | barnaby (-3,190,2581) v=35 hull=100.00 []
+  91.00 STATE flying pos=(0,190,2593) v=34.1 hull=100.00 flags=[] | barnaby (-7,190,2547) v=35 hull=100.00 []
+  91.17 AT (0,190,2588) h 190 way (inf,inf,inf) lesson '' step dive
+  92.00 STATE flying pos=(0,189,2559) v=34.2 hull=100.00 flags=[] | barnaby (-11,189,2513) v=35 hull=100.00 []
+  93.00 STATE flying pos=(0,189,2525) v=34.3 hull=100.00 flags=[] | barnaby (-16,188,2478) v=35 hull=100.00 []
+  93.17 AT (0,189,2519) h 189 way (inf,inf,inf) lesson '' step dive
+  94.00 STATE flying pos=(0,189,2490) v=34.4 hull=100.00 flags=[] | barnaby (-20,188,2444) v=35 hull=100.00 []
+  95.00 STATE flying pos=(0,188,2456) v=34.4 hull=100.00 flags=[] | barnaby (-24,187,2409) v=35 hull=100.00 []
+  95.17 AT (0,188,2450) h 188 way (inf,inf,inf) lesson '' step dive
+  96.00 STATE flying pos=(0,188,2422) v=34.5 hull=100.00 flags=[] | barnaby (-29,186,2375) v=35 hull=100.00 []
+  97.00 STATE flying pos=(0,187,2387) v=34.5 hull=100.00 flags=[] | barnaby (-33,186,2341) v=35 hull=100.00 []
+  97.17 AT (0,187,2381) h 187 way (inf,inf,inf) lesson '' step dive
+  98.00 STATE flying pos=(0,187,2353) v=34.6 hull=100.00 flags=[] | barnaby (-37,185,2306) v=35 hull=100.00 []
+  99.00 STATE flying pos=(0,187,2318) v=34.6 hull=100.00 flags=[] | barnaby (-42,185,2272) v=35 hull=100.00 []
+  99.17 AT (0,187,2312) h 187 way (inf,inf,inf) lesson '' step dive
+ 100.00 STATE flying pos=(0,186,2283) v=34.6 hull=100.00 flags=[] | barnaby (-46,184,2238) v=35 hull=100.00 []
+ 101.00 STATE flying pos=(0,186,2249) v=34.7 hull=100.00 flags=[] | barnaby (-51,183,2203) v=35 hull=100.00 []
+ 101.17 AT (0,186,2243) h 186 way (inf,inf,inf) lesson '' step dive
+ 102.00 STATE flying pos=(0,185,2214) v=34.7 hull=100.00 flags=[] | barnaby (-55,183,2169) v=35 hull=100.00 []
+ 103.00 STATE flying pos=(0,185,2179) v=34.7 hull=100.00 flags=[] | barnaby (-59,182,2134) v=35 hull=100.00 []
+ 103.17 AT (0,185,2174) h 185 way (inf,inf,inf) lesson '' step dive
+ 104.00 STATE flying pos=(0,185,2145) v=34.7 hull=100.00 flags=[] | barnaby (-64,182,2099) v=35 hull=100.00 []
+ 105.00 STATE flying pos=(0,184,2110) v=34.8 hull=100.00 flags=[] | barnaby (-68,181,2065) v=35 hull=100.00 []
+ 105.17 AT (0,184,2104) h 184 way (inf,inf,inf) lesson '' step dive
+ 106.00 STATE flying pos=(0,184,2075) v=34.8 hull=100.00 flags=[] | barnaby (-66,176,2030) v=36 hull=100.00 []
+ 107.00 STATE flying pos=(0,183,2040) v=34.8 hull=100.00 flags=[] | barnaby (-61,170,1994) v=37 hull=100.00 []
+ 107.17 AT (0,183,2035) h 183 way (inf,inf,inf) lesson '' step dive
+ 108.00 STATE flying pos=(0,183,2006) v=34.8 hull=100.00 flags=[] | barnaby (-56,164,1957) v=38 hull=100.00 []
+ 108.43 EVENT hull_changed barnaby 82.15
+ 109.00 STATE flying pos=(0,183,1971) v=34.8 hull=100.00 flags=[] | barnaby (-69,160,1936) v=25 hull=82.15 []
+ 109.03 EVENT hull_changed player 94.00
+ 109.17 AT (3,183,1967) h 183 way (inf,inf,inf) lesson '' step dive
+ 110.00 STATE flying pos=(16,183,1944) v=29.9 hull=94.00 flags=[] | barnaby (-79,156,1915) v=24 hull=82.15 []
+ 110.25 TEXT- Dive for speed. Golden seeds lift you fastest.
+ 111.00 STATE flying pos=(16,182,1914) v=30.4 hull=94.00 flags=[] | barnaby (-75,152,1890) v=27 hull=82.15 []
+ 111.17 AT (16,182,1909) h 182 way (inf,inf,inf) lesson '' step dive
+ 112.00 STATE flying pos=(14,182,1883) v=30.9 hull=94.00 flags=[] | barnaby (-69,148,1863) v=29 hull=82.15 []
+ 113.00 STATE flying pos=(12,182,1852) v=31.4 hull=94.00 flags=[] | barnaby (-63,143,1834) v=31 hull=82.15 []
+ 113.17 AT (12,182,1847) h 182 way (inf,inf,inf) lesson '' step dive
+ 114.00 STATE flying pos=(10,181,1821) v=31.8 hull=94.00 flags=[] | barnaby (-56,138,1803) v=33 hull=82.15 []
+ 115.00 STATE flying pos=(7,181,1789) v=32.1 hull=94.00 flags=[] | barnaby (-49,133,1771) v=34 hull=82.15 []
+ 115.17 AT (7,181,1784) h 181 way (inf,inf,inf) lesson '' step dive
+ 116.00 STATE flying pos=(5,181,1757) v=32.5 hull=94.00 flags=[] | barnaby (-42,127,1737) v=36 hull=82.15 []
+ 117.00 STATE flying pos=(2,181,1724) v=32.6 hull=94.00 flags=[] | barnaby (-35,121,1702) v=37 hull=82.15 []
+ 117.17 AT (2,181,1719) h 181 way (inf,inf,inf) lesson '' step dive
+ 118.00 STATE flying pos=(2,183,1692) v=32.1 hull=94.00 flags=[] | barnaby (-27,115,1665) v=38 hull=82.15 []
+ 119.00 STATE flying pos=(3,185,1660) v=31.7 hull=94.00 flags=[] | barnaby (-19,109,1628) v=39 hull=82.15 []
+ 119.17 AT (3,186,1655) h 186 way (inf,inf,inf) lesson '' step dive
+ 120.00 STATE flying pos=(5,187,1629) v=31.3 hull=94.00 flags=[] | barnaby (-14,115,1592) v=36 hull=82.15 []
+ 121.00 STATE flying pos=(6,190,1598) v=30.9 hull=94.00 flags=[] | barnaby (-10,122,1558) v=34 hull=82.15 []
+ 121.17 AT (6,190,1593) h 190 way (inf,inf,inf) lesson '' step dive
+ 122.00 STATE flying pos=(8,192,1567) v=30.6 hull=94.00 flags=[] | barnaby (-6,129,1526) v=32 hull=82.15 []
+ 123.00 STATE flying pos=(9,194,1537) v=30.3 hull=94.00 flags=[] | barnaby (-3,136,1495) v=30 hull=82.15 []
+ 123.17 AT (9,194,1532) h 194 way (inf,inf,inf) lesson '' step dive
+ 124.00 STATE flying pos=(10,196,1507) v=30.1 hull=94.00 flags=[] | barnaby (-0,142,1467) v=29 hull=82.15 []
+ 125.00 STATE flying pos=(12,198,1477) v=29.9 hull=94.00 flags=[] | barnaby (3,148,1440) v=27 hull=82.15 []
+ 125.17 AT (12,199,1472) h 199 way (inf,inf,inf) lesson '' step dive
+ 126.00 STATE flying pos=(13,201,1447) v=29.7 hull=94.00 flags=[] | barnaby (5,154,1413) v=26 hull=82.15 []
+ 127.00 STATE flying pos=(15,203,1418) v=29.5 hull=94.00 flags=[] | barnaby (8,159,1389) v=25 hull=82.15 []
+ 127.15 EVENT line_spoken tam a1_f1_080
+ 127.17 AT (15,203,1413) h 203 way (inf,inf,inf) lesson '' step dive
+ 127.20 AIR tam: Seeds going up. So's the air.
+ 128.00 STATE flying pos=(16,205,1389) v=29.4 hull=94.00 flags=[] | barnaby (11,164,1365) v=24 hull=82.15 []
+ 129.00 STATE flying pos=(18,207,1359) v=29.2 hull=94.00 flags=[] | barnaby (13,168,1341) v=24 hull=82.15 []
+ 129.17 AT (18,207,1355) h 207 way (inf,inf,inf) lesson '' step dive
+ 129.38 EVENT gate_passed player 3
+ 130.00 STATE flying pos=(19,209,1330) v=29.1 hull=94.00 flags=[] | barnaby (16,172,1319) v=23 hull=82.15 []
+ 130.30 AIR (gone)
+ 131.00 STATE flying pos=(20,211,1301) v=29.0 hull=94.00 flags=[] | barnaby (18,176,1296) v=23 hull=82.15 []
+ 131.17 AT (21,211,1297) h 211 way (inf,inf,inf) lesson '' step over
+ 132.00 STATE flying pos=(22,213,1273) v=28.9 hull=94.00 flags=[] | barnaby (20,179,1274) v=22 hull=82.15 []
+ 133.00 STATE flying pos=(23,215,1244) v=28.8 hull=94.00 flags=[] | barnaby (23,182,1252) v=22 hull=82.15 []
+ 133.17 AT (23,216,1239) h 216 way (inf,inf,inf) lesson '' step over
+ 134.00 STATE flying pos=(25,217,1215) v=28.7 hull=94.00 flags=[] | barnaby (25,186,1230) v=22 hull=82.15 []
+ 134.68 EVENT line_spoken tam a1_f1_090
+ 134.80 AIR tam: Stay in it. Round and round.
+ 135.00 SIGN rise
+ 135.00 STATE flying pos=(26,221,1187) v=28.6 hull=94.00 flags=[] | barnaby (27,189,1209) v=22 hull=82.15 []
+ 135.17 AT (26,222,1182) h 222 way (inf,inf,inf) lesson '' step over
+ 136.00 STATE flying pos=(27,231,1158) v=28.7 hull=94.00 flags=[] | barnaby (30,194,1187) v=22 hull=82.15 []
+ 137.00 STATE flying pos=(29,239,1129) v=29.0 hull=94.00 flags=[] | barnaby (32,205,1165) v=22 hull=82.15 []
+ 137.17 AT (29,241,1124) h 241 way (inf,inf,inf) lesson '' step over
+ 137.70 AIR (gone)
+ 138.00 STATE flying pos=(30,247,1100) v=29.6 hull=94.00 flags=[] | barnaby (34,216,1144) v=22 hull=82.15 []
+ 138.90 SIGN (gone)
+ 139.00 STATE flying pos=(32,250,1070) v=30.5 hull=94.00 flags=[] | barnaby (35,225,1122) v=23 hull=82.15 []
+ 139.17 AT (32,249,1065) h 249 way (inf,inf,inf) lesson '' step over
+ 140.00 STATE flying pos=(33,248,1039) v=31.5 hull=94.00 flags=[] | barnaby (36,233,1099) v=24 hull=82.15 []
+ 141.00 STATE flying pos=(35,246,1007) v=32.3 hull=94.00 flags=[] | barnaby (37,236,1074) v=25 hull=82.15 []
+ 141.17 AT (35,246,1002) h 246 way (inf,inf,inf) lesson '' step over
+ 142.00 STATE flying pos=(36,244,975) v=33.0 hull=94.00 flags=[] | barnaby (37,234,1048) v=27 hull=82.15 []
+ 143.00 STATE flying pos=(38,242,942) v=33.6 hull=94.00 flags=[] | barnaby (38,231,1020) v=29 hull=82.15 []
+ 143.17 AT (38,242,936) h 242 way (inf,inf,inf) lesson '' step over
+ 143.73 EVENT line_spoken tam a1_f1_110
+ 143.80 AIR tam: You're going the long way!
+ 144.00 STATE flying pos=(39,240,908) v=34.3 hull=94.00 flags=[] | barnaby (40,229,991) v=29 hull=82.15 []
+ 145.00 STATE flying pos=(37,238,873) v=34.9 hull=94.00 flags=[] | barnaby (51,229,964) v=30 hull=82.15 []
+ 145.17 AT (37,237,867) h 237 way (inf,inf,inf) lesson '' step over
+ 146.00 STATE flying pos=(35,235,838) v=35.4 hull=94.00 flags=[] | barnaby (64,230,937) v=30 hull=82.15 []
+ 146.70 AIR (gone)
+ 146.83 EVENT line_spoken barnaby a1_f1_120
+ 146.90 AIR barnaby: I'm enjoying the view!
+ 147.00 STATE flying pos=(33,233,803) v=35.8 hull=94.00 flags=[] | barnaby (78,230,910) v=31 hull=82.15 []
+ 147.17 AT (32,233,797) h 233 way (inf,inf,inf) lesson '' step over
+ 148.00 STATE flying pos=(30,230,767) v=36.2 hull=94.00 flags=[] | barnaby (91,230,882) v=31 hull=82.15 []
+ 148.93 EVENT cloud_entered player
+ 149.00 STATE flying pos=(28,228,731) v=36.6 hull=94.00 flags=["cloud"] | barnaby (105,230,854) v=31 hull=82.15 []
+ 149.17 AT (27,228,725) h 228 way (inf,inf,inf) lesson '' step over
+ 149.50 AIR (gone)
+ 149.67 EVENT line_spoken tam a1_f1_130
+ 149.70 AIR tam: Straight on. It ends.
+ 150.00 STATE flying pos=(25,225,694) v=36.9 hull=94.00 flags=["cloud"] | barnaby (119,230,826) v=32 hull=82.15 []
+ 151.00 STATE flying pos=(23,223,657) v=37.2 hull=94.00 flags=["cloud"] | barnaby (133,230,797) v=32 hull=82.15 []
+ 151.17 AT (22,222,651) h 222 way (inf,inf,inf) lesson '' step over
+ 152.00 STATE flying pos=(20,220,620) v=37.4 hull=94.00 flags=["cloud"] | barnaby (147,230,769) v=32 hull=82.15 []
+ 152.30 AIR (gone)
+ 153.00 STATE flying pos=(18,218,583) v=37.6 hull=94.00 flags=["cloud"] | barnaby (161,230,740) v=32 hull=82.15 []
+ 153.17 AT (17,217,577) h 217 way (inf,inf,inf) lesson '' step over
+ 154.00 STATE flying pos=(15,215,545) v=37.8 hull=94.00 flags=["cloud"] | barnaby (175,230,711) v=33 hull=82.15 []
+ 155.00 STATE flying pos=(12,212,508) v=37.9 hull=94.00 flags=["cloud"] | barnaby (189,230,681) v=32 hull=82.15 []
+ 155.17 AT (12,212,501) h 212 way (inf,inf,inf) lesson '' step over
+ 156.00 STATE flying pos=(10,210,470) v=38.1 hull=94.00 flags=["cloud"] | barnaby (189,229,649) v=32 hull=82.15 []
+ 156.48 EVENT cloud_left player
+ 157.00 STATE flying pos=(7,207,432) v=38.2 hull=94.00 flags=[] | barnaby (187,229,617) v=33 hull=82.15 []
+ 157.15 EVENT gate_passed player 4
+ 157.15 EVENT goal_changed a1_f1_goal_2
+ 157.15 EVENT line_spoken tam a1_f1_140
+ 157.17 AT (7,207,426) h 207 way (inf,inf,inf) lesson '' step land
+ 157.20 TEXT+ Land on the deck   <@Control@12>
+ 157.20 AIR tam: Home. Spread wings. Look graceful.
+ 158.00 STATE flying pos=(5,204,394) v=38.3 hull=94.00 flags=[] | barnaby (185,228,584) v=33 hull=82.15 []
+ 159.00 STATE flying pos=(2,202,356) v=38.4 hull=94.00 flags=[] | barnaby (183,228,551) v=33 hull=82.15 []
+ 159.17 AT (2,201,349) h 201 way (inf,inf,inf) lesson '' step land
+ 160.00 STATE flying pos=(1,196,317) v=39.1 hull=94.00 flags=[] | barnaby (181,227,518) v=33 hull=82.15 []
+ 160.60 AIR (gone)
+ 161.00 STATE flying pos=(0,191,278) v=39.7 hull=94.00 flags=[] | barnaby (178,227,484) v=34 hull=82.15 []
+ 161.17 AT (-0,190,272) h 190 way (inf,inf,inf) lesson '' step land
+ 162.00 STATE flying pos=(-0,186,239) v=40.2 hull=94.00 flags=[] | barnaby (169,225,453) v=32 hull=82.15 []
+ 163.00 STATE flying pos=(-0,180,199) v=40.6 hull=94.00 flags=[] | barnaby (144,223,433) v=33 hull=82.15 []
+ 163.17 AT (-0,179,192) h 179 way (inf,inf,inf) lesson '' step land
+ 163.20 TEXT- Land on the deck
+ 163.67 EVENT goal_changed [spread] Spread your wings to slow down.
+ 163.70 TEXT+ Spread your wings to slow down.   <@Control@12>
+ 164.00 STATE flying pos=(-0,175,158) v=41.0 hull=94.00 flags=[] | barnaby (117,221,414) v=34 hull=82.15 []
+ 165.00 STATE flying pos=(-0,169,117) v=41.3 hull=94.00 flags=[] | barnaby (89,219,394) v=34 hull=82.15 []
+ 165.17 AT (-0,168,111) h 168 way (inf,inf,inf) lesson '' step land
+ 165.58 EVENT line_spoken pasco a1_f1_150
+ 165.70 AIR pasco: Too fast, love! Wings out!
+ 166.00 STATE flying pos=(-0,163,76) v=41.6 hull=94.00 flags=[] | barnaby (61,217,374) v=35 hull=82.15 []
+ 167.00 STATE flying pos=(-0,158,35) v=41.8 hull=94.00 flags=[] | barnaby (32,215,353) v=35 hull=82.15 []
+ 167.17 AT (-0,157,28) h 157 way (inf,inf,inf) lesson '' step land
+ 167.63 PICTURE fast_deck  wall 138 s
+ 168.00 STATE flying pos=(0,152,-6) v=42.0 hull=94.00 flags=[] | barnaby (4,213,333) v=36 hull=82.15 []
+ 168.50 AIR (gone)
+ 168.98 EVENT line_spoken pasco a1_f1_160
+ 169.00 STATE flying pos=(0,151,-43) v=36.5 hull=94.00 flags=[] | barnaby (-16,208,305) v=34 hull=82.15 []
+ 169.10 AIR pasco: Round again, love. Deck's not moving.
+ 169.17 AT (0,150,-49) h 150 way (inf,inf,inf) lesson '' step land
+ 170.00 STATE flying pos=(0,147,-80) v=37.3 hull=94.00 flags=[] | barnaby (-8,202,273) v=35 hull=82.15 []
+ 171.00 STATE flying pos=(0,142,-117) v=38.0 hull=94.00 flags=[] | barnaby (-1,196,238) v=37 hull=82.15 []
+ 171.17 AT (0,141,-123) h 141 way (inf,inf,inf) lesson '' step land
+ 172.00 STATE flying pos=(0,137,-155) v=38.6 hull=94.00 flags=[] | barnaby (4,189,202) v=38 hull=82.15 []
+ 172.60 AIR (gone)
+ 172.85 EVENT line_spoken pasco a1_f1_190
+ 172.90 AIR pasco: Turn round, love! We're over here!
+ 173.00 STATE flying pos=(1,133,-194) v=39.2 hull=94.00 flags=[] | barnaby (6,183,166) v=33 hull=82.15 []
+ 173.17 AT (1,132,-200) h 132 way (0,150,0) lesson '' step land
+ 174.00 STATE flying pos=(1,128,-233) v=39.6 hull=94.00 flags=[] | barnaby (7,177,137) v=28 hull=82.15 []
+ 175.00 STATE flying pos=(1,123,-272) v=40.0 hull=94.00 flags=[] | barnaby (7,172,110) v=28 hull=82.15 []
+ 175.17 AT (1,122,-279) h 122 way (0,150,0) lesson '' step land
+ 176.00 STATE flying pos=(1,118,-312) v=40.3 hull=94.00 flags=[] | barnaby (7,166,83) v=26 hull=82.15 []
+ 176.30 AIR (gone)
+ 176.48 EVENT line_spoken tam any_astray_2
+ 176.60 AIR tam: It's behind me. Turn round, Tam.
+ 177.00 STATE flying pos=(1,113,-352) v=40.6 hull=94.00 flags=[] | barnaby (8,162,61) v=21 hull=82.15 []
+ 177.17 AT (1,112,-359) h 112 way (0,150,0) lesson '' step land
+ 178.00 STATE flying pos=(1,108,-393) v=40.9 hull=94.00 flags=[] | barnaby (8,158,40) v=21 hull=82.15 []
+ 179.00 STATE flying pos=(1,103,-433) v=41.1 hull=94.00 flags=[] | barnaby (8,154,20) v=21 hull=82.15 []
+ 179.17 AT (1,102,-440) h 102 way (0,150,0) lesson '' step land
+ 179.48 EVENT landed barnaby 20.71
+ 179.50 EVENT line_spoken barnaby a1_f1_180
+ 179.65 PICTURE fast_deck_after  wall 145 s
+ 179.67 EVENT phase_changed flying paused
+ 179.70 TEXT+ Paused   <@Control@569>
+ 179.70 TEXT+ Fly on   <@Button@571>
+ 179.70 TEXT+ Start this flight again   <@Button@572>
+ 179.70 TEXT+ Settings   <@Button@573>
+ 179.70 TEXT+ Stop and go to the harbour   <@Button@575>
+ 179.70 TEXT+ Land on the deck   <@Label@578>
+ 179.70 TEXT+ Controls   <@Control@580>
+ 179.70 TEXT+ Steer   <@Label@583>
+ 179.70 TEXT+ Spread wings   <@Label@585>
+ 179.70 TEXT+ Slip aside   <@Label@587>
+ 179.70 TEXT+ Ring the bell   <@Label@589>
+ 179.70 TEXT+ Hold to start again   <@Label@591>
+ 180.00 STATE paused pos=(1,99,-461) v=41.2 hull=94.00 flags=[] | barnaby (8,151,7) v=19 hull=82.15 ["landed"]
+ 180.10 PICTURE pause  wall 147 s
+ 180.12 EVENT phase_changed paused flying
+ 180.15 TEXT- Paused
+ 180.15 TEXT- Fly on
+ 180.15 TEXT- Start this flight again
+ 180.15 TEXT- Settings
+ 180.15 TEXT- Stop and go to the harbour
+ 180.15 TEXT- Land on the deck
+ 180.15 TEXT- Controls
+ 180.15 TEXT- Steer
+ 180.15 TEXT- Spread wings
+ 180.15 TEXT- Slip aside
+ 180.15 TEXT- Ring the bell
+ 180.15 TEXT- Hold to start again
+ 180.30 AIR (gone)
+ 180.50 AIR barnaby: After you. Oh, no. After me!
+ 181.00 STATE flying pos=(5,97,-496) v=39.5 hull=94.00 flags=[] | barnaby (8,151,-6) v=10 hull=82.15 ["landed"]
+ 181.17 AT (8,98,-502) h 98 way (0,150,0) lesson '' step land
+ 182.00 STATE flying pos=(32,101,-518) v=34.3 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 183.00 STATE flying pos=(58,104,-502) v=29.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 183.17 AT (59,104,-498) h 104 way (inf,inf,inf) lesson '' step land
+ 183.50 AIR (gone)
+ 184.00 STATE flying pos=(60,106,-474) v=29.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 185.00 STATE flying pos=(60,109,-445) v=28.7 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 185.17 AT (60,109,-440) h 109 way (inf,inf,inf) lesson '' step land
+ 186.00 STATE flying pos=(59,112,-416) v=28.4 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 187.00 STATE flying pos=(57,114,-388) v=28.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 187.17 AT (57,115,-384) h 115 way (inf,inf,inf) lesson '' step land
+ 188.00 STATE flying pos=(56,117,-360) v=28.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 189.00 STATE flying pos=(55,119,-333) v=27.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 189.17 AT (55,120,-328) h 120 way (inf,inf,inf) lesson '' step land
+ 190.00 STATE flying pos=(54,122,-305) v=27.6 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 191.00 STATE flying pos=(53,124,-278) v=27.5 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 191.17 AT (52,125,-273) h 125 way (inf,inf,inf) lesson '' step land
+ 192.00 STATE flying pos=(51,127,-250) v=27.4 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 193.00 STATE flying pos=(50,130,-223) v=27.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 193.17 AT (50,130,-219) h 130 way (inf,inf,inf) lesson '' step land
+ 194.00 STATE flying pos=(49,132,-196) v=27.1 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 195.00 STATE flying pos=(48,135,-169) v=27.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 195.17 AT (48,135,-165) h 135 way (inf,inf,inf) lesson '' step land
+ 196.00 STATE flying pos=(47,137,-142) v=26.9 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 197.00 STATE flying pos=(46,139,-116) v=26.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 197.17 AT (46,140,-111) h 140 way (inf,inf,inf) lesson '' step land
+ 198.00 STATE flying pos=(45,142,-89) v=26.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 199.00 STATE flying pos=(43,144,-62) v=26.7 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 199.17 AT (43,145,-58) h 145 way (inf,inf,inf) lesson '' step land
+ 200.00 STATE flying pos=(42,147,-36) v=26.6 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 201.00 STATE flying pos=(41,149,-9) v=26.6 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 201.17 AT (41,150,-5) h 150 way (inf,inf,inf) lesson '' step land
+ 202.00 STATE flying pos=(40,152,17) v=26.5 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 203.00 STATE flying pos=(39,154,43) v=26.5 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 203.17 AT (39,155,48) h 155 way (inf,inf,inf) lesson '' step land
+ 204.00 STATE flying pos=(38,157,70) v=26.5 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 205.00 STATE flying pos=(37,159,96) v=26.4 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 205.17 AT (36,160,101) h 160 way (0,150,0) lesson '' step land
+ 206.00 STATE flying pos=(35,162,122) v=26.4 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 206.02 EVENT line_spoken pasco a1_f1_190
+ 206.10 AIR pasco: Turn round, love! We're over here!
+ 207.00 STATE flying pos=(34,164,149) v=26.4 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 207.17 AT (34,164,153) h 164 way (0,150,0) lesson '' step land
+ 208.00 STATE flying pos=(33,166,175) v=26.3 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 209.00 STATE flying pos=(32,169,201) v=26.3 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 209.17 AT (32,169,205) h 169 way (0,150,0) lesson '' step land
+ 209.50 AIR (gone)
+ 210.00 STATE flying pos=(31,171,227) v=26.3 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 211.00 STATE flying pos=(30,174,253) v=26.3 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 211.17 AT (30,174,258) h 174 way (0,150,0) lesson '' step land
+ 212.00 STATE flying pos=(29,176,279) v=26.3 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 213.00 STATE flying pos=(28,179,306) v=26.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 213.17 AT (27,179,310) h 179 way (0,150,0) lesson '' step land
+ 214.00 STATE flying pos=(26,181,332) v=26.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 215.00 STATE flying pos=(25,183,358) v=26.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 215.17 AT (25,184,362) h 184 way (0,150,0) lesson '' step land
+ 216.00 STATE flying pos=(24,186,384) v=26.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 217.00 STATE flying pos=(23,188,410) v=26.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 217.17 AT (23,189,414) h 189 way (0,150,0) lesson '' step land
+ 218.00 STATE flying pos=(22,191,436) v=26.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 218.90 EVENT cloud_entered player
+ 219.00 STATE flying pos=(21,193,462) v=26.2 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 219.17 AT (21,193,466) h 193 way (0,150,0) lesson '' step land
+ 220.00 STATE flying pos=(20,195,488) v=26.2 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 220.42 EVENT line_spoken tam any_astray_2
+ 220.50 AIR tam: It's behind me. Turn round, Tam.
+ 221.00 STATE flying pos=(18,198,514) v=26.2 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 221.17 AT (18,198,518) h 198 way (0,150,0) lesson '' step land
+ 222.00 STATE flying pos=(17,200,540) v=26.1 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 223.00 STATE flying pos=(16,203,566) v=26.1 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 223.17 AT (16,203,570) h 203 way (0,150,0) lesson '' step land
+ 223.70 AIR (gone)
+ 223.90 EVENT line_spoken tam any_lost_1
+ 224.00 AIR tam: Not lost. Thorough.
+ 224.00 STATE flying pos=(15,205,592) v=26.1 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 225.00 STATE flying pos=(14,207,618) v=26.1 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 225.17 AT (14,208,622) h 208 way (0,150,0) lesson '' step land
+ 226.00 STATE flying pos=(13,210,644) v=26.1 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 226.40 AIR (gone)
+ 227.00 STATE flying pos=(11,212,670) v=26.0 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 227.17 AT (10,212,674) h 212 way (0,150,0) lesson '' step land
+ 228.00 STATE flying pos=(-3,210,689) v=23.9 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 229.00 STATE flying pos=(-25,209,686) v=22.0 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 229.17 AT (-28,209,684) h 209 way (inf,inf,inf) lesson '' step land
+ 230.00 STATE flying pos=(-35,207,668) v=21.3 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 231.00 STATE flying pos=(-36,204,646) v=23.5 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 231.17 AT (-36,204,642) h 204 way (inf,inf,inf) lesson '' step land
+ 232.00 STATE flying pos=(-34,202,622) v=25.1 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 233.00 STATE flying pos=(-32,201,596) v=26.6 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 233.17 AT (-31,201,591) h 201 way (inf,inf,inf) lesson '' step land
+ 234.00 STATE flying pos=(-29,199,569) v=28.0 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 235.00 STATE flying pos=(-25,198,540) v=29.2 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 235.17 AT (-25,197,536) h 197 way (inf,inf,inf) lesson '' step land
+ 236.00 STATE flying pos=(-22,196,511) v=30.3 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 237.00 STATE flying pos=(-18,194,480) v=31.3 hull=94.00 flags=["cloud"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 237.17 AT (-18,194,475) h 194 way (inf,inf,inf) lesson '' step land
+ 237.73 EVENT cloud_left player
+ 238.00 STATE flying pos=(-14,192,449) v=32.2 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 239.00 STATE flying pos=(-11,190,417) v=32.9 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 239.17 AT (-10,190,411) h 190 way (inf,inf,inf) lesson '' step land
+ 240.00 STATE flying pos=(-7,188,384) v=33.6 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 241.00 STATE flying pos=(-3,186,351) v=29.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 241.17 AT (-3,185,347) h 185 way (inf,inf,inf) lesson '' step land
+ 241.80 TEXT- Spread your wings to slow down.
+ 242.00 STATE flying pos=(-2,183,324) v=27.9 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 243.00 STATE flying pos=(-1,181,296) v=27.9 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 243.17 AT (-1,180,291) h 180 way (inf,inf,inf) lesson '' step land
+ 244.00 STATE flying pos=(-1,178,268) v=27.9 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 245.00 STATE flying pos=(-1,175,240) v=27.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 245.17 AT (-1,175,236) h 175 way (inf,inf,inf) lesson '' step land
+ 246.00 STATE flying pos=(-1,173,213) v=27.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 247.00 STATE flying pos=(-0,170,185) v=27.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 247.17 AT (-0,170,180) h 170 way (inf,inf,inf) lesson '' step land
+ 248.00 STATE flying pos=(-0,168,157) v=27.8 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 249.00 STATE flying pos=(-0,165,131) v=22.5 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 249.17 AT (-0,164,127) h 164 way (inf,inf,inf) lesson '' step land
+ 250.00 STATE flying pos=(0,162,110) v=21.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 251.00 STATE flying pos=(0,160,89) v=21.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 251.17 AT (0,160,86) h 160 way (inf,inf,inf) lesson '' step land
+ 252.00 STATE flying pos=(0,158,68) v=21.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 253.00 STATE flying pos=(0,155,48) v=21.0 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 253.17 AT (0,155,44) h 155 way (inf,inf,inf) lesson '' step land
+ 254.00 STATE flying pos=(0,152,27) v=20.9 hull=94.00 flags=[] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 254.13 EVENT landed player 21.03
+ 254.15 DOWN on deck
+ 254.15 EVENT gate_passed player 5
+ 254.15 EVENT line_spoken barnaby a1_f1_183
+ 254.20 AIR barnaby: The deck, Tam. It's the flat bit.
+ 255.00 STATE flying pos=(0,152,10) v=12.5 hull=94.00 flags=["landed"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 255.17 AT (0,152,8) h 152 way (inf,inf,inf) lesson '' step -
+ 256.00 STATE flying pos=(-0,152,2) v=2.5 hull=94.00 flags=["landed"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 257.00 STATE flying pos=(-0,152,2) v=0.0 hull=94.00 flags=["landed"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 257.17 AT (-0,152,2) h 152 way (inf,inf,inf) lesson '' step -
+ 257.50 AIR (gone)
+ 258.00 STATE flying pos=(-0,152,2) v=0.0 hull=94.00 flags=["landed"] | barnaby (8,151,-12) v=0 hull=82.15 ["landed"]
+ 258.30 EVENT game_saved 
+ 258.30 EVENT flight_ended the_letter true
+ 258.30 EVENT phase_changed flying harbour
+ 258.32 harbour true
+ 258.35 TEXT+ Skip the talk   <@Button@610>
+ 258.35 TEXT+ Back   <@Button@611>
+ 258.35 TEXT+ Next   <@Button@612>
+ 258.40 TALK jory: From Halfloaf before breakfast! Nobody's ever done that!
+ 259.32 TALK START jory: From Halfloaf before breakfast! Nobody's ever done that!
+ 262.00 TALK tam: Somebody has. Just now. Signed, sealed, early.
+ 264.70 TALK barnaby: Still seven to me, overall.
+ 267.40 TALK pasco: Lovely landing. There's porridge. The bees are well.
+ 270.20 TALK tam: Never mind the bees. That's the lane warden's seal. Read it out!
+ 272.90 TALK pasco: Out loud?
+ 275.60 TALK tam: I broke a record for it.
+ 278.40 TALK maud: To the Harbour Keeper, Doorstep. /  / The air lane from Doorstep to Long Breath will close on the first day of winter. Your bell will be collected and put to use. /  / A lane is kept if its book holds five signed crossings before that day. /  / I am sorry. I counted twice. /  / Maud Sunday, Lane Warden /  / Please turn over.
+ 281.10 TALK jory: What does it mean, close?
+ 283.80 TALK pasco: No post. No lamp. No bell. Then the pipes fur up, and there's nobody at all.
+ 286.60 TALK barnaby: You should've let me carry it. It wouldn't be here till Tuesday.
+ 289.30 TALK pasco: There is a bit more, on the...
+ 292.00 TALK tam: Five crossings. I can do five crossings.
+ 294.80 TALK pasco: I'm sure you can, love. It's only that it says...
+ 297.50 TALK tam: I can do five in a day!
+ 300.20 TALK pasco: Porridge, then.
+ 302.95 TEXT+ Harbour   <@Control@595>
+ 302.95 TEXT+ Pasco's Stairs   <@Control@598>
+ 302.95 TEXT+ Carry the honey boxes up to the top hives.   <@Label@599>
+ 302.95 TEXT+ Fly on   <@Button@600>
+ 302.95 TEXT+ The lane book   <@Button@602>
+ 302.95 TEXT+ Choose a flight   <@Button@603>
+ 302.95 TEXT+ Practise flying   <@Button@604>
+ 302.95 TEXT+ Settings   <@Button@605>
+ 302.95 TEXT+ Title screen   <@Button@606>
+ 302.95 TEXT- Skip the talk
+ 302.95 TEXT- Back
+ 303.05 FLAGS { "the_letter_first_down": "barnaby", "flown": [{ "flight": "the_letter", "seconds": 257.0, "falls": 1 }] }
+ 303.05 SAVE FILE {
+	"flags": {
+		"flown": [
+			{
+				"falls": 1,
+				"flight": "the_letter",
+				"seconds": 257.0
+			}
+		],
+		"the_letter_first_down": "barnaby"
+	},
+	"flights": {
+		"the_letter": {
+			"best_seconds": 174.416666666667,
+			"won": true
+		}
+	},
+	"settings": {},
+	"version": 1
+}
+ 303.05 END errors=0

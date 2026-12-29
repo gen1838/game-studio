@@ -1,0 +1,1 @@
+W=/tmp/claude-0/s/599889995537/scratchpad; cd $W; rm -f vrun.done; ./turn.sh bash vmake.sh >vrun.log 2>&1; ./shoot.sh l3.txt >>vrun.log; SIZE=1000x1000 ./turn.sh sf/go.sh l4.txt --look=0 2>&1 | grep -E "ERROR|SCRIPT" >>vrun.log; echo ok >vrun.done

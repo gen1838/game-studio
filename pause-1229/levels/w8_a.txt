@@ -1,0 +1,14 @@
+FAIL test_flights_pieces.gd:test_the_fallen_stay_down
+     two rivals, one down: only the other is back, fall true: wanted ["raider_d"], found ["raider_d", "raider_c"]
+     two rivals, one down: only the other is back, fall false: wanted ["raider_d"], found ["raider_d", "raider_c"]
+FLOWN Kind Regards, shown to her, then helping 1: 252 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 250.4], falls 1 [["bolt", (379, 230, 2963), 139.5]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290", "y_1"]
+FLOWN Kind Regards, shown to her, then helping 2: 206 s, ended true, steps at [10.9, 33.4, 53.7, 122.6, 203.9], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "y_1", "280", "t_1", "y_2"]
+FLOWN Kind Regards, falling in calm, back in calm: 172 s, ended true, steps at [17.2, 40.4, 60.5, 103.1, 170.1], falls 1 [["rock", (-381, 215, 2869), 2.0]], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "250", "100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, falling in first, back in first: 178 s, ended true, steps at [10.9, 37.0, 57.7, 94.1, 175.7], falls 1 [["rock", (-110, 227, 2793), 12.9]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "250", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, falling in between, back in between: 191 s, ended true, steps at [10.9, 33.2, 51.5, 123.0, 189.2], falls 1 [["rock", (-29, 209, 2872), 35.2]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "250", "210", "220", "230", "240", "180", "270", "280", "y_1", "t_1"]
+FLOWN Kind Regards, falling in second, back in second: 168 s, ended true, steps at [10.9, 33.2, 53.6, 94.2, 166.4], falls 1 [["rock", (395, 223, 2755), 55.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290", "y_1"]
+FLOWN Kind Regards, falling in home, back in home: 255 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 252.8], falls 2 [["bolt", (379, 230, 2963), 139.5], ["rock", (27, 259, 2918), 180.2]], her hull 0.44, fallen ["raider_b", "raider_c"], struck { "raider_c": 4 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "260", "270", "280", "290", "y_1", "t_1"]
+CHECKS passed=3 failed=1
+
+played 239.479
+finished 0

@@ -1,0 +1,1 @@
+V=v26 OWN=pilots KW_MS=600000 CUT=400 ./v.sh test_pilots_twelve.gd: 640 80 > keep/twelve.txt 2>&1; grep -a "TWELVE\|FAIL\|ERROR\|TIME" keep/twelve.txt; head -5 keep/twelve.txt

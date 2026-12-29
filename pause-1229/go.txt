@@ -1,0 +1,26 @@
+BAKED ladle: rock 117882 and 21962 triangles, things 32816, cloth 960, 465 built things, 68 boxes, 85.3 s
+BAKED sun_rock_first: rock 9312 and 1792 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED sun_rock_north: rock 9444 and 1804 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED sun_rock_east: rock 9320 and 1796 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED sun_rock_west: rock 9432 and 1812 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED sun_rock_north_west: rock 9340 and 1804 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED sun_rock_south: rock 9384 and 1800 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED sunday: rock 59988 and 11000 triangles, things 46634, cloth 13230, 379 built things, 69 boxes, 2.1 s
+BAKED sun_rock_warm_up: rock 9384 and 1800 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED goat_island: rock 69924 and 12964 triangles, things 30632, cloth 25545, 266 built things, 29 boxes, 15.7 s
+BAKED halfloaf: rock 120180 and 23204 triangles, things 30600, cloth 336, 431 built things, 6 boxes, 1.8 s
+BAKED sun_rock_halfloaf: rock 29588 and 5808 triangles, things 5112, cloth 336, 71 built things, 0 boxes, 0.1 s
+SCRIPT ERROR: Parse Error: Could not find type "WeatherLook" in the current scope.
+SCRIPT ERROR: Parse Error: Identifier "WeatherLook" not declared in the current scope.
+SCRIPT ERROR: Parse Error: Identifier "WeatherLook" not declared in the current scope.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+ERROR: Failed to load script "res://sky/bake.gd" with error "Compilation failed".
+goat in flight []
+MIRROR shrug_kilns 148 draws 689426 triangles
+MIRROR sunday_top 53 draws 176864 triangles
+MIRROR sunday 185 draws 590644 triangles
+MIRROR sunday_row 65 draws 418306 triangles
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+ALLDONE

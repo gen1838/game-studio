@@ -8,7 +8,7 @@ BODY=np.load(os.path.join(B.HERE,'vbody.npy'))
 def ellip(V): return nrm((V-[0,.004,.140])/np.array([.120,.110,.170])**2)
 def softn(V): return nrm((V-[0,.004,.165])/np.array([.115,.112,.122])**2)
 def skull():
-    h=B.FACE;V,F=h.build();k_=0*V[:,2];V=V.copy();V[:,:2]*=(1-.11*k_)[:,None];V[:,2]-=.005*k_;n=h.nring;m=(len(V)-1)//n;row=np.minimum(np.arange(len(V))//n,m);k0=5;E=ellip(V);N=nrm(E*.74+h.N*.26);u=nrm(V*[1,1,0]);N[row<k0]=nrm(np.where((row[row<k0]==k0-1)[:,None],h.N[row<k0]*.4+[0,-.2,-1.],u[row<k0]));N[row==k0]=nrm(E[row==k0]*.6+h.N[row==k0]*.4)
+    h=B.FACE;V,F=h.build();k_=0*V[:,2];V=V.copy();V[:,:2]*=(1-.11*k_)[:,None];V[:,2]-=.005*k_;n=h.nring;m=(len(V)-1)//n;row=np.minimum(np.arange(len(V))//n,m);k0=5;fr=(V[:,1]<-.03)*np.exp(-(V[:,0]/.024)**2);V+=B.VIEW*(fr*I(row,[3,4,5,6,7,8],[0,.0060,.0085,.0040,.0012,0]))[:,None];E=ellip(V);N=nrm(E*.74+h.N*.26);u=nrm(V*[1,1,0]);N[row<k0]=nrm(np.where((row[row<k0]==k0-1)[:,None],h.N[row<k0]*.4+[0,-.2,-1.],u[row<k0]));N[row==k0]=nrm(E[row==k0]*.6+h.N[row==k0]*.4)
     P0=V.copy();r0=h.rL
     for r in range(r0+1,r0+6): q=V[r*n:(r+1)*n];f=np.arange(n);f=f[(f<h.nc)|(f>n-h.nc)];P0[r*n+f,1]=h.Y(q[f,0],q[f,2])
     ang=np.abs(np.degrees(np.arctan2(P0[:,0],-P0[:,1])));isf=lambda f:len(f)==4 and all(k0<=row[i]<m and V[i][2]<.250 and ang[i]<64 for i in f);ff=[f for f in F if isf(f)];fo=[f for f in F if not isf(f)]
@@ -179,5 +179,13 @@ def bell():
         for i in range(nn): w=2*np.pi*i/nn;d=e*np.cos(w)+g*np.sin(w);v+=[c+d*r+(d*np.cos(b)+a*np.sin(b))*th for b in np.arange(5)*2*np.pi/5]
         f=[(i*5+j,i*5+(j+1)%5,((i+1)%nn)*5+(j+1)%5,((i+1)%nn)*5+j) for i in range(nn) for j in range(5)];v=np.array(v);return dict(name='bell',V=v,F=turnout(v,f),C=[GOLD]*len(f),NV=None)
     o.append(ring(P+[0,0,-10*k],24*k*.9,5.0*k,(.75,-.55,0)));o.append(ring(P+[0,0,-39*k],8*k,3.4*k,(.4,.9,0),8));c=P+[0,0,-(1022-890)*k];a=np.linspace(0,np.pi,6)[1:-1];v=[c+np.array([np.sin(p)*np.cos(w),np.sin(p)*np.sin(w),np.cos(p)])*13*k for p in a for w in np.arange(8)*np.pi/4]+[c+[0,0,13*k],c-[0,0,13*k]];f=[(i*8+j,i*8+(j+1)%8,(i+1)*8+(j+1)%8,(i+1)*8+j) for i in range(3) for j in range(8)]+[((j+1)%8,j,32) for j in range(8)]+[(24+j,24+(j+1)%8,33) for j in range(8)];v=np.array(v);o.append(dict(name='bell',V=v,F=turnout(v,f),C=[GOLDB]*len(f),NV=None));return o
+def nose():
+    q=FP.spline(FP.NOSE,3);k=np.linspace(0,1,len(q));w=I(k,[0,.12,.35,.52,.60,.66,.80,.90,1.],[.4,2.2,4.0,3.0,2.2,4.0,6.6,4.0,.5]);L,R=q-np.c_[w/2,0*w],q+np.c_[w/2,0*w];h=B.FACE
+    def at(q,y): O=B.ray(q);return O+B.VIEW*((y-O[:,1])/B.VIEW[1])[:,None]
+    def on(q):
+        P=at(q,np.full(len(q),-.10))
+        for _ in range(40): P=at(q,P[:,1]*.5+.5*h.Y(P[:,0],P[:,2]))
+        return P[:,1]
+    y=np.minimum(on(L),on(R))-.0006;V=np.vstack([at(L,y),at(R,y)]);n=len(q);F=[(i,n+i,n+i+1,i+1) for i in range(n-1)];F=[f if np.cross(V[f[1]]-V[f[0]],V[f[2]]-V[f[0]])@B.VIEW<0 else f[::-1] for f in F];return dict(name='noseline',V=V,F=F,C=['#62302a']*len(F),NV=softn(V))
 def head():
-    m=comb();b=bun();w=[wisp(*q) for q in WISPS];o=[skull(),*ears(),m,b,*w,*bell()];o.append(decals(SH,[m,b],LIGHT,'glint',.0012));o.append(decals(LN,[m,b],INK,'lines',.0017,taper=(.15,.8,1.,.8,.1)));o.append(rear(m));g=bunrear(b);return o+([g] if g else [])
+    m=comb();b=bun();w=[wisp(*q) for q in WISPS];o=[skull(),*ears(),m,b,*w,*bell()];o.append(decals(SH,[m,b],LIGHT,'glint',.0012));o.append(decals(LN,[m,b],INK,'lines',.0017,taper=(.15,.8,1.,.8,.1)));o.append(rear(m));g=bunrear(b);o.append(nose());return o+([g] if g else [])

@@ -1,0 +1,12 @@
+diff --git a/kitewake/sky/island.gd b/kitewake/sky/island.gd
+index 4853a2f..2ff3d28 100644
+--- a/kitewake/sky/island.gd
++++ b/kitewake/sky/island.gd
+@@ -90,6 +90,7 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
+ 		paint.set_shader_parameter(called, Color.html(colours[called]))
+ 	paint.set_shader_parameter("band", style.get("band", 0.05))
+ 	paint.set_shader_parameter("columns", style.get("columns", 0.0))
++	paint.set_shader_parameter("snow", style.get("snow", 0.0))
+ 	var soft := _soft(id, place)
+ 	_either(_add(baked.near_rock, paint, 0.0, FAR), soft.near_rock if soft != null else null)
+ 	var far := _add(baked.far_rock, paint, FAR, 0.0)

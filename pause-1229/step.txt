@@ -1,0 +1,20 @@
+BAKED soft washing_rock: rock 18328 and 0 triangles, things 4880, cloth 408, 9393 tufts in 123 fields, 0.5 s
+BAKED soft dark_rock: rock 34490 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.5 s
+BAKED soft shrug: rock 146569 and 0 triangles, things 55790, cloth 960, 503146 tufts in 6598 fields, 82.9 s
+BAKED soft arch: rock 29540 and 0 triangles, things 942, cloth 0, 1905 tufts in 32 fields, 0.9 s
+BAKED soft ladle: rock 167014 and 0 triangles, things 32408, cloth 960, 678827 tufts in 9706 fields, 50.4 s
+BAKED soft sun_rock_first: rock 9312 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.2 s
+BAKED soft sun_rock_north: rock 9444 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.1 s
+BAKED soft sun_rock_east: rock 9320 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.1 s
+BAKED soft sun_rock_west: rock 9432 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.2 s
+BAKED soft sun_rock_north_west: rock 9340 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.1 s
+BAKED soft sun_rock_south: rock 9384 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.1 s
+BAKED soft sunday: rock 103995 and 0 triangles, things 28078, cloth 13230, 111848 tufts in 1463 fields, 15.4 s
+BAKED soft sun_rock_warm_up: rock 9384 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.2 s
+BAKED soft goat_island: rock 119140 and 0 triangles, things 33700, cloth 25545, 84290 tufts in 1199 fields, 50.9 s
+BAKED soft halfloaf: rock 120180 and 0 triangles, things 32360, cloth 336, 391352 tufts in 4516 fields, 10.7 s
+BAKED soft sun_rock_halfloaf: rock 29588 and 0 triangles, things 5112, cloth 336, 13393 tufts in 175 fields, 0.7 s
+kite-0fbd4287684d, the working tree, ready after 27.2 s
+slowest: test_sky_world.gd:test_drawn_heaviest_places 195.1 s, test_sky_world.gd:test_drawn_mirror 126.4 s, test_core_preparing.gd:test_no_new_way_of_drawing_in_flight 115.4 s, test_core_preparing.gd:test_drawn_preparing 85.2 s, test_sky_world.gd:test_triangles_all_round 21.1 s
+all 24 passed in 347 s
+ALLDONE

@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GAME, WAITING = os.path.join(HERE, "../../../../kitewake/props"), os.path.join(HERE, "../waiting")
 MORE = 1.33
 TIGHT = {"belt_house": 1.0, "shrug_yard": 1.12, "goat_yard": 1.12, "ladle": 1.15}                      # few places left in the view
-CLOTH, LEATHER, WOOD, STONE, LEAF, STRAW, PLASTER, METAL, THIN, CLAY, GLOW = 0, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13
+CLOTH, LEATHER, WOOD, STONE, LEAF, STRAW, PLASTER, METAL, THIN, CLAY, GLOW, RUBBLE, BLOCKS = 0, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15
 LIFT = {WOOD: 1.12, STONE: 1.03, METAL: 1.12, CLAY: 1.05, LEAF: 1.14, CLOTH: 1.05, LEATHER: 1.12, STRAW: 1.04}      # how much brighter today's colour gets
 # Today's colour: the new one, and of what. A colour between these goes with its nearest neighbour and keeps its step in brightness.
 NEW = {
@@ -48,6 +48,10 @@ ISLAND = {
     "goat": ({WOOD: "#7d6349 #8c7053 #6d5640", METAL: "#5b5d61 #7fa0a8", CLOTH: "#b39a6c #9a8259 #ebdfbd #ddcea6 #c4b288 #c4b48e #b8a67f #beae88", STRAW: "#a98659 #8a6b46"}, {}),
 }
 ISLAND["potter_wheel"] = ISLAND["pots"]
+# Great bell and its hammer: iron engine, brass fittings; no copper. The crate and the goose.
+ISLAND["great"] = ({}, {})
+ISLAND["crate"] = ({}, {})
+LAID = {"clock": RUBBLE, "far_clock": RUBBLE, "furnace": BLOCKS, "far_furnace": BLOCKS}      # large stone bodies laid in courses by the shader (so_courses), as the houses beside them
 rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 known = {}
 
@@ -177,8 +181,11 @@ def remake(o, name, spare):
                 bodies[i].free(); bodies[i] = new
             else:
                 new.free()
-    points, tris, paints, normals, kinds = [], [], [], [], []
+    points, tris, paints, normals, kinds, alongs = [], [], [], [], [], []
     for bm in bodies:
+        low, high = (Vector([f(v.co[i] for v in bm.verts) for i in range(3)]) for f in (min, max))
+        centre, reach = (low + high) / 2, max((high - low).length / 2, 1e-6)
+        laid = LAID.get(o.name) if high.z - low.z > 1.6 and max(high.x - low.x, high.y - low.y) > 2.4 else None
         tag = bm.faces.layers.int["tag"]
         bm.normal_update(); bm.verts.index_update()
         start = len(points)
@@ -186,13 +193,21 @@ def remake(o, name, spare):
         for f in bm.faces:
             c, kind = colour(f[tag])
             limit = math.cos(math.radians(74 if kind in (CLOTH, LEAF, CLAY) else 55))      # sacks, fruit and pots are soft all round
-            tris.append([v.index + start for v in f.verts]); paints.append(c); kinds.append(kind)
+            tris.append([v.index + start for v in f.verts]); paints.append(c)
+            courses = laid if kind == STONE and abs(f.normal.z) < .6 else None
+            kinds.append(courses or kind)
+            side = abs(f.normal.x) > abs(f.normal.y)
+            alongs += [v.co.y + 3.7 if side else v.co.x if courses else 0 for v in f.verts] if courses else [0, 0, 0]
             for v in f.verts:                                            # large faces keep their own light, the rounding carries the change
                 n = Vector()
                 for g in v.link_faces:
                     if g.normal.dot(f.normal) > limit:
                         n += g.normal * g.calc_area()
-                normals.append(tuple((n if n.length > 1e-9 else f.normal).normalized()))
+                n = (n if n.length > 1e-9 else f.normal).normalized()
+                if kind == METAL:                                        # beaten, a little domed: a flat plate too gets one soft light and a darker edge
+                    out = (v.co - centre) / reach
+                    n = (n + (out - n * out.dot(n)) * .40).normalized()
+                normals.append(tuple(n))
         bm.free()
     new = bpy.data.meshes.new(mesh.name)
     new.from_pydata(points, [], tris)
@@ -203,7 +218,7 @@ def remake(o, name, spare):
         n.inputs["Base Color"].default_value, n.inputs["Roughness"].default_value = (1, 1, 1, 1), 1.0
         return m
     new.materials.append(material("kinds"))
-    new.uv_layers.new(name="UVMap").data.foreach_set("uv", [x for k in kinds for _ in range(3) for x in (float(k), 1.0)])
+    new.uv_layers.new(name="UVMap").data.foreach_set("uv", [x for i, k in enumerate(kinds) for j in range(3) for x in (float(k), 1.0 - alongs[i * 3 + j])])
     lay = new.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
     lay.data.foreach_set("color_srgb", [x for c in paints for _ in range(3) for x in (*c, 1.0)])
     new.color_attributes.active_color = lay

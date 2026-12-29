@@ -1,0 +1,17 @@
+FLOWN The Goose, by careful hands 1: 137 s, steps at [27.4, 62.8, 75.2, 135.3], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "a2_f8_180", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, by careful hands 2: 138 s, steps at [27.4, 66.4, 79.1, 136.3], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_110", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "a2_f8_180", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, by careful hands 3: 135 s, steps at [27.4, 63.0, 75.3, 132.6], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "a2_f8_180", "a2_f8_180", "any_astray_2"]
+FLOWN Kind Regards, LOOK straight 1: 260 s, ended false, steps at [10.9], falls 3 [["bolt", (967, 356, 2755), 88.6], ["bolt", (1142, 342, 2818), 166.2], ["bolt", (1142, 342, 2818), 243.7]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FLOWN Kind Regards, LOOK helps 1: 150 s, ended true, steps at [10.9, 33.4, 54.0, 75.7, 148.1], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck { "raider_a": 4, "raider_b": 8 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "270", "y_1", "280", "t_1"]
+FLOWN Kind Regards, LOOK straight 2: 260 s, ended false, steps at [10.9], falls 3 [["bolt", (967, 356, 2755), 88.6], ["bolt", (1142, 342, 2818), 166.2], ["bolt", (1142, 342, 2818), 243.7]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FLOWN Kind Regards, LOOK helps 2: 235 s, ended true, steps at [10.9, 65.2, 78.9, 165.6, 233.4], falls 1 [["bolt", (256, 361, 2393), 126.7]], her hull 1.00, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "210", "220", "230", "240", "250", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, LOOK straight 3: 260 s, ended false, steps at [10.9], falls 3 [["bolt", (967, 356, 2755), 88.6], ["bolt", (1142, 342, 2818), 166.2], ["bolt", (1142, 342, 2818), 243.7]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FLOWN Kind Regards, LOOK helps 3: 158 s, ended true, steps at [10.9, 33.5, 54.0, 79.5, 156.1], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck { "raider_a": 4, "raider_b": 4 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "270", "y_1", "t_1", "280"]
+FLOWN Kind Regards, LOOK straight 4: 260 s, ended false, steps at [10.9], falls 3 [["bolt", (967, 356, 2755), 88.6], ["bolt", (1142, 342, 2818), 166.2], ["bolt", (1142, 342, 2818), 243.7]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FLOWN Kind Regards, LOOK helps 4: 194 s, ended true, steps at [10.9, 33.7, 54.1, 115.3, 191.7], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck { "raider_a": 2, "raider_b": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "y_1", "t_1", "y_2", "280"]
+FAIL test_flights_tmp16.gd:test_look
+     checked nothing
+CHECKS passed=1 failed=1
+
+played 162.482
+finished 0

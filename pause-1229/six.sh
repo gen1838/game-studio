@@ -1,0 +1,1 @@
+W=/tmp/claude-0/s/599889995537/scratchpad; cd $W; ./turn.sh bash vmake.sh >vrun.log 2>&1; SIZE=1400x1400 ./turn.sh sf/go.sh l6.txt 2>&1 | grep -E "ERROR|SCRIPT|SAY sun|SAY v"; cp sf/out/n_*.png sf/keep/; echo done >six.done

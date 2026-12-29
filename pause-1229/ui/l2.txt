@@ -1,0 +1,4 @@
+kite-879d83aa2725, the working tree, ready after 17.9 s
+slowest: test_ui_flight.gd:test_the_steady_climb_is_no_fault 8.8 s, test_ui_gentle.gd:test_offer_after_two_losses 2.2 s, test_ui_flight.gd:test_nothing_covers_anything 2.0 s, test_ui_flight.gd:test_the_plates_thin_out 1.9 s, test_ui_flight.gd:test_no_shots_without_a_crossbow 1.9 s
+all 87 passed in 50 s
+done

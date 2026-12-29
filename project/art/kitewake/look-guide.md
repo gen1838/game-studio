@@ -27,19 +27,19 @@ Large first: fields 15 to 30 m and patches 4 to 8 m come from the shader, so tha
 ## Air by distance
 Clear to 200 m. Then haze: about 15 % at 500 m, 35 % at 1 km, 65 % at 2 km, never over 92 %. It is blue-green `#b9dbe2`, towards the sun `#ffe9c2`. Near: full contrast. Middle: calmer. Far: big shapes only, houses still with a light and a shadow side.
 
-## Shaders, all in `kitewake/look/soft/`
-| File | For | Inputs |
+## Shaders (since D47 the only look; no switch, no F2)
+| File in `kitewake/` | For | Inputs |
 |---|---|---|
-| `soft_land.gdshader` | ground and rock | as `land.gdshader` today: COLOR r baked shade, g worn edge, b limewash, a grass allowed; the same settings |
-| `soft_piece.gdshader` | houses, props, steps | as `anime.gdshader` today: COLOR, `tint`, `picture`, `glow`, movement; new `kind` |
-| `soft_plant.gdshader` | grass, flowers, bushes, leaves | COLOR; UV.y 0 at the foot, 1 at the tip (how far wind moves it); UV.x 0 grass takes the meadow's colour where it stands, 1 keeps its own |
-| `toon.gdshader` | people, kites, animals, things to use | as `kite.gdshader` today |
-| `soft_paint`, `soft_cloth`, `soft_sky`, `soft_sea`, `soft_steam` | what the old shaders of these names draw | the same |
-| `soft.gdshaderinc`, `soft_post.gdshader`, `soft_look.gd` | shared parts, screen, switch | art only |
+| `look/land.gdshader` | ground and rock | COLOR r baked shade, g worn edge, b limewash, a grass allowed; `snow` 0 to 1 |
+| `look/anime.gdshader` | houses, props, steps | COLOR, `tint`, `picture`, `glow`, movement, `kind`; `AnimeLook.painted` puts it on |
+| `sky/shaders/grass.gdshader` | grass, flowers, bushes, leaves | COLOR; UV.y 0 at the foot, 1 at the tip (how far wind moves it); UV.x 0 grass takes the meadow's colour where it stands, 1 keeps its own |
+| `look/kite.gdshader`, `kite_ink`, `kite_line` | people and kites | only through `KiteModel` |
+| `sky/shaders/paint`, `cloth`, `sky`, `sea` | joined things, cloth, sky, sea of cloud | as before |
+| `look/soft/soft.gdshaderinc`, `soft_post`, `soft_look.gd` | shared parts, screen | art only |
 
-**`kind`** (integer): 0 cloth, 4 wood, 5 stone, 6 leaf, 7 straw, 8 plaster, 9 metal, 10 thin cloth that lets sun through. Models: name the material `wall`, `roof_straw`, `roof_blue`, `wood`, `stone`, `metal`, `cloth`; the switch sets the number. Meshes built in code with one material: `kind` = -1 and the number in UV.x. Without either I guess from the colour, which fails for some.
+**`kind`** (integer): 0 cloth, 4 wood, 5 stone, 6 leaf, 7 straw, 8 plaster, 9 metal, 10 thin cloth that lets sun through, 12 clay (coloured plaster, tiles: keeps its own colour), 13 glow (embers, lit windows: no shade). Models: name the material `wall`, `roof_straw`, `roof_blue`, `wood`, `stone`, `metal`, `cloth`, and give the entry in `sky/pieces.json` `"kinds": true`. Meshes built in code with one material: `kind` = -1 and the number in UV.x. Without either I guess from the colour, which fails for some.
 
-**Switch.** `soft_look.gd` exchanges shaders by itself. Nodes for the new look only: group `look_new`; for the old only: group `look_old`. Do not add ink to new things.
+**No lines** on anything in the world. Only people have thin ones, and they come by themselves.
 
 ## Shapes
 - **Environment.** Rock: large rounded masses, all beds, ledges and cracks stay readable, with shadow gaps under them; only the edge itself is round (0.15 to 0.35 m), the faces between stay flat. Steps: rounded front edge of 4 to 6 cm, uneven heights, grass at their sides. Grass: tufts of 5 to 7 curved blades, 20 to 50 cm, in drifts that nearly close within 15 m, all normals up; only within 60 m, in 2 draws. Meadow edges fall softly over the rim. Sea of cloud: large banks with tops at different heights, some free islands of cloud.

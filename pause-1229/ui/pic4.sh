@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/599889995537/scratchpad/ui; cd $S; rm -f $2.txt.done; OVER=$S/letterset SHOW=$1 LONG=900000 /tmp/claude-0/s/599889995537/scratchpad/turn.sh node go4.mjs $3 > $2.txt 2>&1; echo done > $2.txt.done

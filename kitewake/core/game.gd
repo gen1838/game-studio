@@ -44,6 +44,7 @@ var _was_deep := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_physics_priority = -100
+	LeanShaders.lay_out()
 	add_child(_preparing)
 	var ahead := Ahead.new()
 	ahead.name = "Ahead"

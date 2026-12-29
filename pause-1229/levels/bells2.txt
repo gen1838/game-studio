@@ -1,0 +1,22 @@
+SCRIPT ERROR: Invalid access to property or key 'ladle' on a base object of type 'Dictionary[String, Dictionary]'.
+          at: FlightBells.place (res://flights/bells.gd:47)
+FLOWN Two Bells, compares 1: 118 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 74.5, 115.6], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 88.1], ["hull", (879, 165, 1111), 93.0], ["hull", (874, 166, 1122), 93.6], ["hull", (873, 166, 1118), 94.3]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+SCRIPT ERROR: Invalid access to property or key 'ladle' on a base object of type 'Dictionary[String, Dictionary]'.
+          at: FlightBells.place (res://flights/bells.gd:47)
+FLOWN Two Bells, compares 2: 117 s, ended true, steps at [8.5, 20.9, 34.5, 51.1, 74.3, 115.5], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 87.9], ["hull", (879, 165, 1111), 92.8], ["hull", (874, 166, 1122), 93.5], ["hull", (873, 166, 1118), 94.1]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+SCRIPT ERROR: Invalid access to property or key 'ladle' on a base object of type 'Dictionary[String, Dictionary]'.
+          at: FlightBells.place (res://flights/bells.gd:47)
+FLOWN Two Bells, compares 3: 114 s, ended true, steps at [8.5, 20.9, 34.7, 48.3, 71.0, 112.1], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 84.6], ["hull", (879, 165, 1111), 89.5], ["hull", (874, 166, 1122), 90.2], ["hull", (873, 166, 1118), 90.8]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FAIL test_flights_two_bells.gd:test_two_bells
+     Invalid access to property or key 'ladle' on a base object of type 'Dictionary[String, Dictionary]'. (res://flights/bells.gd:47 in place)
+FLOWN Two Bells, the far pairs, compares 4: 26 s, ended false, steps at [12.6, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, compares 5: 26 s, ended false, steps at [12.5, 25.8], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, compares 6: 26 s, ended false, steps at [12.5, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, goes 4: 48 s, ended false, steps at [24.6, 47.8], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+FLOWN Two Bells, the far pairs, goes 5: 197 s, ended false, steps at [25.2, 196.5], wrong 2, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1523, -20, 2132), 173.2]], spoken ["170", "180", "190", "120", "170", "130", "160"]
+FLOWN Two Bells, the far pairs, goes 6: 50 s, ended false, steps at [23.0, 49.6], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+FLOWN Two Bells, far pairs: { "compares": [25.8, 26.1, 26.1], "goes": [47.8, 49.6, 196.5] }
+CHECKS passed=1 failed=1
+
+played 98.717
+finished 0

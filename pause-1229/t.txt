@@ -1,0 +1,9 @@
+kite-dea6c694e7d6, the last commit with your flights, look, look/effects, pilots, project.godot, props, sky, story, tests/test_core_preparing.gd, tests/test_sky_world.gd, ui/mirror.gd, ready after 17.0 s
+FAIL test_core_preparing.gd:test_no_new_way_of_drawing_in_flight
+     the_letter: "anime.gdshader, one, corners 80000101f/3, shadow 3, land" is first there in flight: Sky/sunday/Near/Joined7 after 61 s
+     the_letter: "paint.gdshader, one, corners 80000101f/3, shadow 3, land" is first there in flight: Sky/sunday/Near/Joined16 after 61 s
+     first_whistle: "anime.gdshader, one, corners 80000101f/3, shadow 3, land" is first there in flight: Sky/sunday/Near/Joined after 55 s
+     first_whistle: "paint.gdshader, one, corners 80000101f/3, shadow 3, land" is first there in flight: Sky/sunday/Near/Joined3 after 55 s
+slowest: test_flights_regards.gd:test_a_fall_in_every_step 61.2 s, test_flights_bank.gd:test_trying 48.0 s, test_flights_race.gd:test_only_up 29.6 s, test_flights_race.gd:test_slow_newcomers 21.6 s, test_flights_regards.gd:test_kind_regards 20.7 s
+1 FAILED, 104 passed in 419 s
+TDONE
