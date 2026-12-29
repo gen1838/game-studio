@@ -1,0 +1,6 @@
+kite-ca266b516f1b, the working tree, ready after 1.6 s
+FAIL test_flights_tune.gd:test_tune_out_of_time
+     tune, diver: ends
+     diver: "too quick": wanted true, found false
+slowest: test_flights_tune.gd:test_tune_out_of_time 54.1 s, test_flights_tune.gd:test_tune 36.6 s
+1 FAILED, 1 passed in 95 s

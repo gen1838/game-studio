@@ -1,0 +1,5 @@
+kite-166f74d502cd, the working tree, ready after 1.6 s
+FAIL test_flights_three.gd:test_one_pass_is_not_enough
+     exactly one has landed: wanted 1, found 2
+slowest: test_flights_three.gd:test_one_pass_is_not_enough 26.5 s
+1 FAILED, 0 passed in 30 s

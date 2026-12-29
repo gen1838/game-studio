@@ -1,0 +1,11 @@
+kite-166f74d502cd, the working tree, ready after 1.5 s
+FAIL test_flights_calm.gd:test_seven_beginner
+     seven doors, beginner: ends
+     seven doors, beginner: been everywhere: wanted 7, found 5
+     beginner: a3_post_ada comes
+     beginner: a3_f24_380 comes
+     seven doors, beginner: ends
+     seven doors, beginner: been everywhere: wanted 7, found 6
+     beginner: a3_f24_380 comes
+slowest: test_flights_calm.gd:test_seven_beginner 281.1 s
+1 FAILED, 0 passed in 285 s

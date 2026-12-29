@@ -1,0 +1,9 @@
+kite-166f74d502cd, the working tree, ready after 1.6 s
+FAIL test_flights_fergus.gd:test_without_ears
+     waiting to see the deck costs 20 s: 20 against 24
+     waiting to see the deck costs 20 s: 20 against 24
+     waiting to see the deck costs 20 s: 20 against 24
+     waiting to see the deck costs 20 s: 20 against 24
+     waiting to see the deck costs 20 s: 20 against 24
+slowest: test_flights_fergus.gd:test_without_ears 34.1 s
+1 FAILED, 0 passed in 38 s

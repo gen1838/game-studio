@@ -1,0 +1,8 @@
+kite-166f74d502cd, the working tree, ready after 1.6 s
+FAIL test_flights_calm.gd:test_answers did not finish
+     FLOWN Answers, clumsy 1:160 s, ended true, steps at [158.4], falls 0 [], spoken ["140", "150", "160", "100", "110", "120", "130"]
+     DECKS Answers, clumsy 1: missed 2 times; down nell -6 along -0 beside at 20.7 m/s; stops nell 15 along -1 beside; down bea -7 along 1 beside at 20.7 m/s; stops bea 15 along 2 beside; down ada -8 along 1 beside at 20.7 m/s; stops ada 13 along 0 beside
+     
+     Stopped after 300 s.
+slowest: 
+1 FAILED, 0 passed in 302 s

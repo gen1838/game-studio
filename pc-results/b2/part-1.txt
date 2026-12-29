@@ -1,0 +1,13 @@
+kite-ca266b516f1b, the working tree, ready after 31.0 s
+FAIL test_flights_tune.gd:test_tune did not finish
+     FLOWN Tune, clumsy 1:111 s, ended true, steps at [24.3, 93.6, 107.6], falls 0 [], spoken ["100", "130", "140"]
+     FLOWN Tune, clumsy 2:106 s, ended true, steps at [23.3, 89.4, 103.4], falls 0 [], spoken ["100", "130", "140"]
+     
+     Stopped after 300 s.
+FAIL test_flights_tune.gd:test_tune_out_of_time did not finish
+     FLOWN Tune, clumsy 1:111 s, ended true, steps at [24.3, 93.6, 107.6], falls 0 [], spoken ["100", "130", "140"]
+     FLOWN Tune, clumsy 2:106 s, ended true, steps at [23.3, 89.4, 103.4], falls 0 [], spoken ["100", "130", "140"]
+     
+     Stopped after 300 s.
+slowest: test_flights_jory.gd:test_jory 140.1 s, test_flights_jory.gd:test_hurry 10.5 s, test_flights_tune.gd:test_nobody_flies 7.1 s, test_flights_jory.gd:test_nobody_flies 4.7 s
+2 FAILED, 4 passed in 332 s
