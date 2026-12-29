@@ -1,0 +1,5 @@
+kite-38ad145c6363, the working tree, ready after 1.6 s
+FAIL test_flights_furnace.gd:test_beat_and_fall
+     and the flight can be won
+slowest: test_flights_furnace.gd:test_beat_and_fall 101.7 s
+1 FAILED, 0 passed in 106 s

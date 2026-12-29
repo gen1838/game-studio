@@ -1,0 +1,5 @@
+kite-38ad145c6363, the working tree, ready after 1.6 s
+FAIL test_flights_furnace.gd:test_furnace_beginner
+     beginner: home 0 of 1
+slowest: test_flights_furnace.gd:test_furnace_beginner 99.5 s
+1 FAILED, 0 passed in 104 s
