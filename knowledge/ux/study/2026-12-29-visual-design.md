@@ -13,7 +13,7 @@ I took one plate from the old fight and changed one thing at a time, over calm c
 | Gradients and soft shadows | **Half true.** Without either one it was still a web button. They are symptoms |
 | Same shadow everywhere | **True.** It says all parts float at one height above a picture |
 | Stickers, light from nowhere | **True, the strongest.** Approved paintings have an ink line and two hard-edged tones; the mockups have blur |
-| Office typeface | **Partly.** Plain type can look expensive. The fault was one voice for title, warning and small text |
+| Office typeface | **Mostly false.** The owner's guide to sky worlds uses two office faces, Georgia and Calibri, and looks precious. Its voices differ: large serif titles, italic leads, small spaced capitals, much space, thin rules, one small sign. Ours had one voice |
 | Icons without one hand | **True.** Outline, painting, flat shape and black X in one corner |
 | Default sizes | **True.** Each box was its text plus a margin |
 | Everything equally clean | **True.** On the approved kite, detail sits at the joints and the cloth stays quiet |
