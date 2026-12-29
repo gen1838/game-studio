@@ -1,0 +1,7 @@
+Sky: long_breath is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: sun_rock_long_breath is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Three, one pass, then lands: 120 s, ended false, steps at [], falls 0 [], put back 0, sten's lowest 236; gran lost at 22 s, he (118, 236, 3878), she (108, 251, 3798); sten lost at 25 s, he (118, 222, 3953), she (108, 238, 3867); 1 down at 29 s; spoken ["190", "100", "200", "110", "210", "120", "270", "220", "130", "230", "150", "150", "150"]
+TIME 23941 test_flights_three.gd:test_one_pass_is_not_enough ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 26 s, code 0, no 300 s limit

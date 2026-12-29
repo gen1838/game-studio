@@ -1,0 +1,48 @@
+﻿last mouse or keyboard use 5 s ago, so 8 of 32 threads
+
+=== b4 part seven_expert: exit 0, 270 s
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Seven, expert 1:514 s, ended true, steps at [512.4], falls 0 [], spoken ["180", "100", "110", "120", "130", "395", "310", "140", "150", "160", "170", "bea", "190", "200", "210", "220", "230", "240", "hob", "250", "260", "270", "280", "nell", "290", "300", "310", "320", "sten", "330", "340", "350", "360", "370", "ada", "380"]
+FLOWN Seven, expert 2:492 s, ended true, steps at [489.6], falls 0 [], spoken ["330", "340", "350", "360", "370", "395", "ada", "290", "300", "310", "320", "sten", "180", "250", "260", "270", "280", "nell", "190", "200", "210", "220", "230", "240", "hob", "140", "150", "160", "170", "bea", "100", "110", "120", "130", "310", "380"]
+TIME 250124 test_flights_calm.gd:test_seven_expert ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 253 s, code 0, no 300 s limit
+
+=== b4 part seven_clumsy: exit 0, 272 s
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Seven, clumsy 1:519 s, ended true, steps at [517.4], falls 0 [], spoken ["180", "100", "110", "120", "130", "395", "310", "140", "150", "160", "170", "bea", "190", "200", "210", "220", "230", "240", "hob", "250", "260", "270", "280", "nell", "290", "300", "310", "320", "sten", "330", "340", "350", "360", "370", "ada", "380"]
+FLOWN Seven, clumsy 2:483 s, ended true, steps at [481.0], falls 0 [], spoken ["330", "340", "350", "360", "370", "395", "ada", "290", "300", "310", "320", "sten", "180", "250", "260", "270", "280", "nell", "190", "200", "210", "220", "230", "240", "hob", "140", "150", "160", "170", "bea", "100", "110", "120", "130", "310", "380"]
+TIME 251711 test_flights_calm.gd:test_seven_clumsy ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 254 s, code 0, no 300 s limit
+
+=== b4 part one_pass: exit 0, 28 s
+Sky: long_breath is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: sun_rock_long_breath is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Three, one pass, then lands: 120 s, ended false, steps at [], falls 0 [], put back 0, sten's lowest 236; gran lost at 22 s, he (118, 236, 3878), she (108, 251, 3798); sten lost at 25 s, he (118, 222, 3953), she (108, 238, 3867); 1 down at 29 s; spoken ["190", "100", "200", "110", "210", "120", "270", "220", "130", "230", "150", "150", "150"]
+TIME 23941 test_flights_three.gd:test_one_pass_is_not_enough ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 26 s, code 0, no 300 s limit
+
+=== b4 part never_rings: exit 0, 28 s
+Sky: sunday is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: warm_rock_a is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Fergus, never rings 0: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 1: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 2: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 3: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 4: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+TIME 24085 test_flights_fergus.gd:test_never_rings ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 27 s, code 0, no 300 s limit
+
+=== b4 part data: exit 0, 19 s
+kite-ba962062cd65, the working tree, ready after 1.7 s
+slowest: test_flights_data.gd:test_starts_and_checkpoints_are_safe 15.0 s, test_flights_data.gd:test_every_flight 0.1 s, test_flights_data.gd:test_the_cloud_takes_what_the_story_says 0.0 s
+all 3 passed in 19 s
+
+b4 at e51677f: 5 parts, 0 with a failure in this run

@@ -1,0 +1,7 @@
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Seven, clumsy 1:519 s, ended true, steps at [517.4], falls 0 [], spoken ["180", "100", "110", "120", "130", "395", "310", "140", "150", "160", "170", "bea", "190", "200", "210", "220", "230", "240", "hob", "250", "260", "270", "280", "nell", "290", "300", "310", "320", "sten", "330", "340", "350", "360", "370", "ada", "380"]
+FLOWN Seven, clumsy 2:483 s, ended true, steps at [481.0], falls 0 [], spoken ["330", "340", "350", "360", "370", "395", "ada", "290", "300", "310", "320", "sten", "180", "250", "260", "270", "280", "nell", "190", "200", "210", "220", "230", "240", "hob", "140", "150", "160", "170", "bea", "100", "110", "120", "130", "310", "380"]
+TIME 251711 test_flights_calm.gd:test_seven_clumsy ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 254 s, code 0, no 300 s limit

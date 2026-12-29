@@ -1,0 +1,11 @@
+Sky: sunday is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: warm_rock_a is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Fergus, never rings 0: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 1: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 2: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 3: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+FLOWN Fergus, never rings 4: 20 s, ended true, steps at [14.4], falls 0 [], missed 0, spoken ["200", "240", "100", "110", "120", "230"]
+TIME 24085 test_flights_fergus.gd:test_never_rings ok
+CHECKS passed=1 failed=0
+
+all 1 passed in 27 s, code 0, no 300 s limit
