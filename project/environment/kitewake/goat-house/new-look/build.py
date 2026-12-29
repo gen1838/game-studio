@@ -44,15 +44,20 @@ def fieldstones(t,o,w,hh,six): # stones as they were found: rows and widths unev
     r=t.h.r; odd=0
     for N,u0,u1,lo,top,R,at,backed in sides(t,o,1.):
         n=max(1,round((top-lo)/hh)); H=np.cumsum([0]+[r.uniform(.8,1.25) for _ in range(n)]); H=lo+(top-lo)*H/H[-1]
-        for z0,z1 in zip(H,H[1:]):
+        W=[(0,0,0)]+[(r.uniform(.030,.045) if six else .02,r.uniform(2.6,4.2),r.uniform(0,6)) for _ in H[1:-1]]+[(0,0,0)]; wave=lambda k,u:H[k]+W[k][0]*(math.sin(W[k][1]*u+W[k][2])+.5*math.sin(2.3*W[k][1]*u)) # the courses rise and fall
+        for row,(z0,z1) in enumerate(zip(H,H[1:])):
             for a,e in t.spans(u0,u1,z0,z1,R):
                 on=[u for u in np.arange(a+.01,e,.02) if backed(u,(z0+z1)/2)] # only where there is wall behind: the door stands in a recess
                 if not on or on[-1]-on[0]<.12: continue
-                a,e=(a if on[0]<a+.03 else on[0]),(e if on[-1]>e-.04 else on[-1]); m=max(1,round((e-a)/w)); C=np.cumsum([0]+[r.uniform(.72,1.35) for _ in range(m)]); C=a+(e-a)*C/C[-1]
-                for x0,x1 in zip(C,C[1:]):
+                a,e=(a if on[0]<a+.03 else on[0]),(e if on[-1]>e-.04 else on[-1]); m=max(1,round((e-a)/w)); C=np.cumsum([0]+[r.uniform(.55,1.5) for _ in range(m)]); C=a+(e-a)*C/C[-1]
+                lean=[0]+[r.uniform(-.045,.045) for _ in C[1:-1]]+[0]
+                for x0,x1,l0,l1 in zip(C,C[1:],lean,lean[1:]):
                     if x1-x0<.08: continue
                     j=lambda s:r.uniform(0,s); g=.004; X0,X1=x0+g-(.05 if x0==u0 else 0),x1-g+(.05 if x1==u1 else 0); c=min(.35*(X1-X0),.10); Z0,Z1=z0+g,z1-g
-                    P=[(X0+j(.015),Z0+j(.03)),(X0+j(c)+.02,Z0),(X1-j(.015),Z0+j(.03)),(X1-j(.015),Z1-j(.035)),(X1-j(c)-.03,Z1),(X0+j(.02),Z1-j(.03))] if six else [(X0+j(.03),Z0+j(.025)),(X1-j(.03),Z0+j(.025)),(X1-j(.03),Z1-j(.03)),(X0+j(.03),Z1-j(.03))]
+                    lo_,hi_=(lambda u:wave(row,u)+g),(lambda u:wave(row+1,u)-g); d=lambda:min(.32*(X1-X0),r.uniform(.05,.12))
+                    if six: # two opposite corners broken off, now these, now those
+                        p,q=d(),d(); P=[(X0-l0,lo_(X0)+p*.8),(X0-l0+p,lo_(X0+p)),(X1-l1,lo_(X1)),(X1+l1,hi_(X1)-q*.8),(X1+l1-q,hi_(X1-q)),(X0+l0,hi_(X0))] if r.uniform()<.5 else [(X0-l0,lo_(X0)),(X1-l1-p,lo_(X1-p)),(X1-l1,lo_(X1)+p*.8),(X1+l1,hi_(X1)),(X0+l0+q,hi_(X0+q)),(X0+l0,hi_(X0)-q*.8)]
+                    else: P=[(X0-l0,lo_(X0)+j(.03)),(X1-l1,lo_(X1)+j(.03)),(X1+l1,hi_(X1)-j(.03)),(X0+l0,hi_(X0)-j(.03))]
                     M=np.mean(P,0); f=.055; q=.05*r.uniform(.9,1.25); I=[tuple(np.array(p)+(M-p)*min(.45,f/max(.05,np.hypot(*(M-p))))) for p in P]; k=len(P); G=[at(*p,.002) for p in P]; T=[at(*p,q) for p in I]; grey=odd<2 and six and X1-X0>.42 and r.uniform()<.10; odd+=grey; tone=RED if not grey else ('#a59a90',CLAY); w_=r.uniform(-.03,.03)
                     skin(t,N,[tuple(T)]+[(G[i],G[(i+1)%k],T[(i+1)%k],T[i]) for i in range(k)],(hx(rgb(tone[0])*r.uniform(.86,1.10)*V(1+w_,1,1-w_)),CLAY))
 def make(name,i):
@@ -71,9 +76,10 @@ def make(name,i):
             if s['name']!='wall': continue
             a,b=s['v'].min(0),s['v'].max(0); z0=max(a[2],1.0) if big else a[2]
             for O,U,N,l in ((V((a[0]+b[0])/2,a[1],0),V(1,0,0),V(0,-1,0),(b[0]-a[0])/2),(V((a[0]+b[0])/2,b[1],0),V(1,0,0),V(0,1,0),(b[0]-a[0])/2),(V(a[0],(a[1]+b[1])/2,0),V(0,1,0),V(-1,0,0),(b[1]-a[1])/2),(V(b[0],(a[1]+b[1])/2,0),V(0,1,0),V(1,0,0),(b[1]-a[1])/2)):
-                for y in (.25,.5,.75):
+                for y in ((.33,.67) if name=='goat_tall' else (.25,.5,.75)):
                     z=z0+(b[2]-z0)*y; bm=bmesh.new(); F=bm.faces.new([bm.verts.new(O+U*u+N*.05+V(0,0,z+e)) for u,e in ((-l,-.02),(l,-.02),(l,.02),(-l,.02))]); bm.normal_update()
                     if V(*F.normal)@N<0: F.normal_flip()
-                    r.h.add(bm,('#6d5f4e',CLAY),False); return t.h,r.h,o
+                    r.h.add(bm,('#6d5f4e',CLAY),False)
+        return t.h,r.h,o
     return f
 export(HERE,{n:make(n,i) for i,n in enumerate(goat.BUILD)},sys.argv[1:])
