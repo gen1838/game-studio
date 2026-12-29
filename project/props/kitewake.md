@@ -1,6 +1,6 @@
 # Kitewake: props
 
-By `props`, 2026-12-26. Models: `kitewake/props/`.
+By `props`, 2026-12-29. Models: `kitewake/props/`.
 
 ## Built
 
@@ -32,14 +32,14 @@ Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/l
 
 `kitewake/waiting/` goes in with its `pieces-entries`.
 
+**New look (D47):** `kitewake/new-look/`: `round.py` remakes the models above, `plants.py` grows plants. [Doorstep](kitewake/new-look/doorstep.png), [islands](kitewake/new-look/islands.png).
+
 ## How to move them
 
 - Tally: `TallyWorks.turns(count)` in `tally_works.gd`.
 - Great bell: `GreatHammer.places(seconds)`.
 - Goose: `GoosePoses.be(model, &"angry")`.
 - Furnace: `FurnaceGlow.new()` beside `FireLook`.
-
-**Lesson candidate:** Test loads against finished islands, not flat drawings.
 
 ## Falls short
 
@@ -49,5 +49,5 @@ Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/l
 | Halfloaf: no loose grain on sacks; no tub by the mill | props | with the islands |
 | Shrug's kiln: needs drawing | props | after the choice |
 | Goose's wings hard to read beyond 40 m | props, levels | with flight 8 |
-| Not yet seen on all islands | environment | with the islands |
+| New look: tally, great bell, crates still old; not seen on the islands | props, environment | next |
 | Speed on the owner's PC | qa | 1 Jan |

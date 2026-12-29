@@ -1,0 +1,10 @@
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+const U='/tmp/claude-0/s/599889995537/scratchpad/ui', W=U+'/newlook/kitewake';
+const [show,out,size]=process.argv.slice(2);
+copyFileSync(U+'/'+show,W+'/tests/show.gd');
+const p=W+'/project.godot'; let s=readFileSync(p,'utf8'); if(!s.includes('Show=')) writeFileSync(p,s.replace('[debug]','Show="*res://tests/show.gd"\n\n[debug]'));
+const { testProgram, runGame, workspace } = await import(W+'/tools/lib.mjs');
+mkdirSync(out,{recursive:true});
+const { exe, id } = await testProgram(workspace());
+const r=await runGame(workspace(),exe,['--',`--show=${out}`],{window:true,size,timeout:900000});
+console.log(r.errors.slice(0,15).join('\n')); console.log(r.text.split('\n').filter(l=>/SNAP|SEE/.test(l)).join('\n')); console.log(id,r.code,'done');

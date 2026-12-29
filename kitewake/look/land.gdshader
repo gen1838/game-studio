@@ -49,7 +49,7 @@ void fragment() {
 		float far = length(wp - CAMERA_POSITION_WORLD);
 		float dot_ = 2.0 * far / (VIEWPORT_SIZE.y * abs(PROJECTION_MATRIX[1][1]));
 
-		// Rock: the blocks of the old look stay as soft beds of stone, with their joints as shade and not as lines.
+		// Rock: the blocks lie as soft beds of stone, with their joints as shade and not as lines.
 		vec2 size = lb_size(band, columns);
 		vec3 edge;
 		vec3 middle;

@@ -7,7 +7,7 @@ global uniform vec4 haze_col : source_color;
 global uniform vec4 haze_sun : source_color;
 global uniform vec4 haze_k; // start m, density per m, low haze height m, maximum
 global uniform vec2 shape_k; // inside cloud: how much thinner the haze is for land, and how far inside (0 to 1)
-global uniform float soft_inside; // painted look: 1 inside a cloud, 0 outside and in the old look
+global uniform float soft_inside; // 1 inside a cloud, 0 outside
 global uniform vec4 kite_at; // the player's kite: x, y, z, and the angle of its wing; far below everything when there is none
 global uniform vec4 kite_2; // the same for the nearest other kite
 global uniform vec2 kite_stands; // 1 where that kite stands on a deck: the player's, the other

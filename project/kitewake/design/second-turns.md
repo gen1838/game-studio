@@ -18,13 +18,13 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **14** | Climb while two take turns | They stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
 | **15** | Cross sinking air | The wind turns, and the sheltered side with it. The scarf shows it | From which side do you come in? | Carry | First band passed | 3 |
 | **16** | Keep raiders in Vesna's sights | They attack her. A busy raider is open | Fly on, or turn a kite that cannot slip? | Carry, fight | Second raider down | 3 |
-| **17** | Stay out of her mirror | She circles a rock to see who follows | Turn with her behind it, or drop into cloud and risk losing her? | Follow | Before the rock | 3 |
+| **17, left out** | Stay out of her mirror | Failed its test: waiting in the open beat both answers. Was: she circles a rock to see who follows | Turn with her behind it, or drop into cloud and lose sight of her? | Follow | Before the rock | 3 |
 | **19** | Ride a steady beat | Every load quickens it | Two sacks in one heavy trip, or two trips? | Carry | First load down | 3 |
 | **20** | Drive raiders off Ilka | Waves 3 and 4 wait at the top of her column | Stay, or climb ahead and clear it? | Fight | Second wave over | 2 |
 | **21** | Keep level by eye | A cloud. Barnaby enters only while you ring; his answers tell his distance | Round it through gusts, or through it by ear? | Ring, carry | Before the cloud | 3 |
 | **25** | Weave, look back | The deck takes one kite for each low pass | How tight to circle, and when to climb, before Sten's kite sinks too low? | Lead, land | Long Breath in sight | 3 |
 
-**42 minutes at most:** 22 in flights 2 to 14, 20 after. **Timed so far, flight 2** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. Flight 6 also took about half (26 to 49 s, single runs). If the others shrink like that, the sum is about 21, of which 19 lie in flights 8 to 25. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
+**39 minutes at most, without 17:** 22 in flights 2 to 14, 17 after. **Timed so far, flight 2** (levels, simulated pilots): 23 to 28 s. Doubled for a person, that is under a minute, where I had guessed two, and it replaced a way home that existed already. Flight 6 also took about half (26 to 49 s, single runs). If the others shrink like that, the sum is about 21, of which 19 lie in flights 8 to 25. Do not stretch a turn to reach its number. The 20 s test holds there: 23 s lost without braking.
 
 **Left alone:** 4 and 18 already change halfway; the bowl's walls do it in 5; in 9 the thief cannot be lost, so a choice would be empty.
 

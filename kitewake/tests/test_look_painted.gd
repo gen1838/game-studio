@@ -11,6 +11,7 @@ func test_every_hour_has_its_light(t: Check) -> void:
 
 
 func test_the_world_has_no_lines(t: Check) -> void:
+	WorldSky.always_visible = true # without a window the sky makes only what can be hit
 	Game.load_progress("")
 	Game.start_flight("the_letter", 1)
 	await t.ticks(2)
@@ -29,6 +30,7 @@ func test_the_world_has_no_lines(t: Check) -> void:
 			t.equal(node.layers, SkyLight.LAND_LAYER, "%s: the player's wing shades the pilot" % node.name)
 	t.ok(lined > 0, "the player keeps her lines")
 	Game.to_harbour()
+	WorldSky.always_visible = false
 
 
 ## On 28 December 2026 sea and island came out of a cloud within one frame: two shaders had a step just above "no cloud".

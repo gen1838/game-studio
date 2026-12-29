@@ -29,8 +29,8 @@ void fragment() {
 		float face = clamp(dot(n, v), 0.0, 1.0);
 		col += haze_sun.rgb * pow(1.0 - face, 2.0) * pow(max(dot(-v, sun_dir), 0.0), 3.0) * 0.5; // glowing edge against the sun
 		ALBEDO = an_keep(col);
-		// Torn, soft outline: no hard ball edges
-		ALPHA = smoothstep(0.04, soft, face + (t - 0.5) * 0.7 + (f - 0.5) * 0.5) * opacity * there;
+		// A soft, uneven outline, but a narrow one: what is half clear hides the heap behind it, and the sky shows as a crack.
+		ALPHA = smoothstep(0.08, 0.08 + soft * 0.3, face + (t - 0.5) * 0.3 + (f - 0.5) * 0.25) * opacity * there;
 		// A heap has no skin: close by it dissolves and the haze takes over, or it would hide the player's kite.
 		ALPHA *= smoothstep(28.0, 75.0, length(CAMERA_POSITION_WORLD - wp));
 		ALBEDO = mix(ALBEDO, h.rgb, h.a);

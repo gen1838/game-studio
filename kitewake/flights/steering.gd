@@ -45,7 +45,7 @@ static func circle(kite: Node3D, middle: Vector3, radius: float, skill := 1.0) -
 	var turn := flat.angle_to(off.normalized().rotated(-side * lead)) / deg_to_rad(FULL)
 	var speed: float = kite.get(&"speed")
 	if away < radius * 1.3:
-		turn += side * speed / (radius * turn_rate(speed)) * skill
+		turn += side * speed / (radius * _turn_rate(kite, speed)) * skill
 	# Slow is tight and cheap: about 23 m/s, held with the nose.
 	return Vector3(turn, _safe_nose(kite, clampf((speed - 23.0) * 1.5, -5.0, 20.0)), 0.0)
 
@@ -85,7 +85,13 @@ static func gate(deck: Dictionary) -> Vector3:
 	return deck["at"] - deck["way"] * 330.0 + Vector3.UP * 62.0
 
 
-## The kite's fastest turn at a speed, from the same rules the kite uses. Radians a second.
+## The kite's fastest turn at a speed, in radians a second. Its own model knows what a load does to it.
+static func _turn_rate(kite: Node3D, speed: float) -> float:
+	var model: FlightModel = kite.get(&"model") as FlightModel
+	return model.turn_rate(speed) if model != null else turn_rate(speed)
+
+
+## The same without a load, for a kite that has no model.
 static func turn_rate(speed: float) -> float:
 	var best := Rules.num("flight.best_turn_speed")
 	var rate := deg_to_rad(Rules.num("flight.best_turn_rate"))

@@ -2,7 +2,7 @@
 // Rules: project/art/kitewake/look-guide.md. Needs sky/shaders/world.gdshaderinc and look/anime.gdshaderinc before it.
 // Define SOFT_TOON before it for people, kites and animals. By art.
 global uniform vec3 soft_sun;    // light of the sun, of the sky from above, and thrown back by the ground. Set by
-global uniform vec3 soft_sky;    // sky/light.gd for the hour, from the table in soft_look.gd
+global uniform vec3 soft_sky;    // sky/light.gd for the hour, from its table HOURS
 global uniform vec3 soft_ground;
 global uniform vec4 soft_wind;   // direction x and z, metres a second, strength (a third with "Less motion")
 

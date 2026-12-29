@@ -1,4 +1,3 @@
-// The painted look: look/effects/weather.gdshader with soft swathes in place of the drawn scraps. Snow and rain are the same.
 // What fills the air round the camera: snow, rain, and inside a cloud its scraps. A box that goes with the camera, while
 // everything in it stands or drifts in the real air: so it also shows how fast you fly.
 shader_type spatial;
@@ -17,7 +16,6 @@ const vec3 FLAKE_LIT = vec3(0.98, 0.99, 1.0);
 const vec3 FLAKE_SHADE = vec3(0.70, 0.79, 0.91);
 const vec3 RAIN_LIT = vec3(0.90, 0.95, 1.0);
 const vec3 RAIN_SHADE = vec3(0.50, 0.61, 0.76);
-const vec3 AIR_EDGE = vec3(0.34, 0.44, 0.62);
 
 varying vec3 wp;
 varying vec2 at_;     // on the card, -1 to 1 where the shape is
@@ -109,18 +107,16 @@ void fragment() {
 		float inside = (sqrt(clamp(1.0 - at_.x * at_.x, 0.0, 1.0)) - abs(at_.y)) / pixel;
 		vec3 body = at_.y > 0.0 ? RAIN_LIT : RAIN_SHADE;
 		ALBEDO = mix(an_screen(body * mix(vec3(1.0), an_day(), 0.6), AN_WHITE), h.rgb, h.a * 0.6);
-		ALPHA = clamp(inside + 0.5, 0.0, 1.0) * strong * 0.85;
+		ALPHA = clamp(inside / 1.6 + 0.5, 0.0, 1.0) * strong * 0.8;
 	} else {
 		// A tuft: five soft lobes of uneven size, each flake turned its own way and slowly tumbling. The lobes of the
 		// shadow lie a little higher, so a narrow shade stays along the lower edge.
 		float own = seed_of * 97.0 + kw_time * (fract(seed_of * 13.7) - 0.5) * 2.4 * (1.0 - calm);
 		float inside = tuft(at_, own) / pixel;
 		float lit = tuft(at_ - vec2(0.12, 0.30), own) / pixel;
-		vec3 body = mix(FLAKE_SHADE, FLAKE_LIT, clamp(lit + 0.5, 0.0, 1.0));
-		float ink = 0.8 * line;
-		body = mix(body, AIR_EDGE, 0.55 * (1.0 - smoothstep(ink - 0.5, ink + 0.5, inside)));
+		vec3 body = mix(FLAKE_SHADE, FLAKE_LIT, smoothstep(-0.2, 0.25, lit * pixel));
 		ALBEDO = mix(an_screen(body * mix(vec3(1.0), an_day(), 0.6), AN_WHITE), h.rgb, h.a * 0.6);
-		ALPHA = clamp(inside + 0.5, 0.0, 1.0) * strong;
+		ALPHA = clamp(inside / max(0.18 / pixel, 1.6) + 0.45, 0.0, 1.0) * strong;
 	}
 	if (ALPHA < 0.02) {
 		discard;

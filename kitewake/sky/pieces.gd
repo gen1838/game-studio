@@ -10,9 +10,9 @@ const LIST := "res://sky/pieces.json"
 const SINGLE := 6
 ## Metres between the middles of the groups that are joined for near and far.
 const CELL := 40.0
-## The ink of plants ends here, as they are many. Then sky/shaders/paint.gdshader darkens their own colour instead.
+## Plants show their near model up to here, as they are many.
 const PLANT_INK := 65.0
-## What is smaller than a man shows its near model and its ink up to here, and a rim stone its ink.
+## What is smaller than a man shows its near model up to here.
 const SMALL := 2.2
 const SMALL_REACH := 100.0
 const THINGS_FAR := 1300.0
@@ -23,7 +23,7 @@ static var _list: Dictionary = {}
 static var _models: Dictionary[String, Array] = {}
 ## What is in a picture -> the first one read with it. See _share_pictures().
 static var _shared: Dictionary[String, Texture2D] = {}
-## Models made ready for one island's colours: [mesh, ink].
+## Models made ready for one island's colours: {"mesh"}.
 static var _looks: Dictionary[String, Dictionary] = {}
 ## The paints of join_far(), for a sun without shadows.
 static var _summed: Dictionary[String, ShaderMaterial] = {}
@@ -58,7 +58,7 @@ static func has_model(called: String) -> bool:
 
 
 ## Plants, rim stones and everything else that keeps still and names no model file in pieces.json look the same from near and far. The bake pours them
-## into the island's own mesh, so that they cost no draw of their own, and only their ink, if any, is shown here.
+## into the island's own mesh, so that they cost no draw of their own.
 static func grown(called: String) -> bool:
 	return not about(called).is_empty() and not about(called).has("file") and not _moves(called)
 
@@ -67,7 +67,7 @@ static func _moves(called: String) -> bool:
 	return MOVING.any(func(move: String) -> bool: return float(about(called).get(move, 0.0)) != 0.0)
 
 
-## Metres up to which a thing shows its near model and its ink.
+## Metres up to which a thing shows its near model.
 static func _reach(called: String) -> float:
 	var size: Array = about(called).get("size", [SMALL])
 	if about(called).has("reach"):
@@ -126,8 +126,7 @@ static func show(called: String, places: Array, skin: Dictionary, alive: bool, s
 	return shown
 
 
-## An island's single things that stand still, joined: one draw for all of them and two for their ink, in place of
-## three or more for each. Things that have a far model are joined with their neighbours, once near and once far.
+## An island's single things that stand still, joined: one draw for all of them. Things that have a far model are joined with their neighbours, once near and once far.
 ## Returns the names it took; the caller shows the rest with show().
 static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D) -> Array[String]:
 	var taken: Array[String] = []
@@ -309,7 +308,7 @@ static func _spread(places: Array) -> float:
 	return group.size.length() * 0.5
 
 
-## A part of a model in the anime look: its mesh and, for a near one, its ink as [name, mesh, material]. Made once.
+## A part of a model with its paint, made once: {"mesh"}.
 static func _look(key: String, part: Dictionary, skin: Dictionary, moves: Dictionary, until := SkyNearFar.FAR) -> Dictionary:
 	if not _looks.has(key):
 		if part["far"] and skin.has("roof_far"): # near roofs have dark ink between their tiles, far ones its colour instead
@@ -356,7 +355,7 @@ static func _on_screen(arrays: Array, tint: Color, alpha: float) -> PackedColorA
 	return colours
 
 
-## The paint of what says itself, in UV.x, what it is made of. look/soft/soft_look.gd uses the same one.
+## The paint of what says itself, in UV.x, what it is made of.
 static func kinds() -> ShaderMaterial:
 	var paint := SkyLight.paint("paint", "says its kind")
 	paint.set_shader_parameter(&"kind", -1)
