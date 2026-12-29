@@ -1,0 +1,334 @@
+﻿last mouse or keyboard use 8 s ago, so 8 of 32 threads
+
+=== a1 part 1-regards-kind_regards: exit 0, 88 s
+== test_flights_regards.gd:test_kind_regards, 60 s, code 0
+FLOWN Kind Regards, shown to her, then helping 1: 252 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 250.4], falls 1 [["bolt", (379, 230, 2963), 139.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290", "y_1"]
+FLOWN Kind Regards, shown to her, then helping 2: 206 s, ended true, steps at [10.9, 33.4, 53.7, 122.6, 203.9], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "y_1", "280", "t_1", "y_2"]
+TIME 57126 test_flights_regards.gd:test_kind_regards ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 1-regards-they_go_for_her: exit 0, 53 s
+== test_flights_regards.gd:test_they_go_for_her, 51 s, code 0
+FLOWN Kind Regards, they go for her, straight 1: 53 s, ended true, steps at [51.4], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "120", "y_1", "280"]
+FLOWN Kind Regards, they go for her, slow 1: 74 s, ended true, steps at [71.5], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "y_1", "120", "280", "y_2"]
+FLOWN Kind Regards, they go for her, helps 1: 72 s, ended true, steps at [70.0], falls 0 [], her hull 0.44, fallen ["raider_c"], struck { "raider_c": 4 }, spoken ["270", "100", "110", "120", "280", "290", "y_1", "t_1"]
+FLOWN Kind Regards, they go for her, shows 1: 120 s, ended false, steps at [], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "280", "120", "y_1"]
+TIME 48460 test_flights_regards.gd:test_they_go_for_her ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 1-regards-a_fall_in_every_step: exit 0, 157 s
+== test_flights_regards.gd:test_a_fall_in_every_step, 129 s, code 0
+FLOWN Kind Regards, falling in calm, back in calm: 172 s, ended true, steps at [17.2, 40.4, 60.5, 103.1, 170.2], falls 1 [["rock", (-381, 215, 2869), 2.0]], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "250", "100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, falling in first, back in first: 178 s, ended true, steps at [10.9, 37.0, 57.7, 94.1, 175.7], falls 1 [["rock", (-110, 227, 2793), 12.9]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "250", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280", "y_1"]
+FLOWN Kind Regards, falling in between, back in between: 191 s, ended true, steps at [10.9, 33.2, 51.5, 123.0, 189.2], falls 1 [["rock", (-29, 209, 2872), 35.2]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "250", "210", "220", "230", "240", "180", "270", "280", "y_1", "t_1"]
+FLOWN Kind Regards, falling in second, back in second: 168 s, ended true, steps at [10.9, 33.2, 53.6, 94.2, 166.4], falls 1 [["rock", (395, 223, 2755), 55.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290", "y_1"]
+FLOWN Kind Regards, falling in home, back in home: 255 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 252.8], falls 2 [["bolt", (379, 230, 2963), 139.5], ["rock", (27, 259, 2918), 180.2]], her hull 0.44, fallen ["raider_b", "raider_c"], struck { "raider_c": 4 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "260", "270", "280", "290", "y_1", "t_1"]
+TIME 126032 test_flights_regards.gd:test_a_fall_in_every_step ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 1-regards-only_flying_on: exit 0, 36 s
+== test_flights_regards.gd:test_only_flying_on, 34 s, code 0
+FLOWN Kind Regards, only flying on: 240 s, ended false, steps at [10.9, 29.1, 47.6], falls 1 [["bolt", (965, 314, 2754), 159.8]], her hull 1.00, fallen ["raider_a"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250"]
+TIME 31288 test_flights_regards.gd:test_only_flying_on ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 1-regards-only_up: exit 0, 24 s
+== test_flights_regards.gd:test_only_up, 22 s, code 0
+FLOWN Kind Regards, only up: 150 s, ended false, steps at [10.9], falls 2 [["bolt", (818, 337, 2658), 69.6], ["bolt", (803, 331, 2664), 130.2]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+TIME 19626 test_flights_regards.gd:test_only_up ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 2-thief-stop_thief: exit 1, 104 s
+== test_flights_thief.gd:test_stop_thief, 102 s, code 1
+FLOWN Stop, Thief, careful 1: 142 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 97.7, 139.9], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, careful 2: 172 s, ended true, steps at [31.9, 46.3, 71.3, 78.3, 128.2, 170.2], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, beginner 1: 219 s, ended true, steps at [30.6, 58.5, 111.6, 118.7, 174.0, 216.8], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "080", "130", "any_astray_2", "any_astray_2"]
+FLOWN Stop, Thief, beginner 2: 144 s, ended true, steps at [14.5, 23.8, 47.0, 54.0, 99.5, 141.5], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, clumsy 1: 145 s, ended true, steps at [33.1, 50.9, 72.9, 80.0, 101.4, 142.6], falls 0, knocks 1, stalls 1, where [["hull", (1098, 171, 2558), 77.4]], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, clumsy 2: 173 s, ended true, steps at [30.0, 45.1, 77.9, 84.9, 127.8, 170.5], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "090", "any_astray_1", "050", "060", "070", "any_astray_2", "090", "130", "any_astray_2"]
+FAIL test_flights_thief.gd:test_stop_thief
+     careful 1: a2_f9_140 is said
+     careful 1: a2_f9_150 is said
+     careful 2: a2_f9_140 is said
+     careful 2: a2_f9_150 is said
+     beginner 1: a2_f9_140 is said
+     beginner 1: a2_f9_150 is said
+     beginner 2: a2_f9_140 is said
+     beginner 2: a2_f9_150 is said
+     clumsy 1: a2_f9_140 is said
+     clumsy 1: a2_f9_150 is said
+     clumsy 2: a2_f9_140 is said
+     clumsy 2: a2_f9_150 is said
+TIME 99595 test_flights_thief.gd:test_stop_thief FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 2-thief-a_fall_in_every_step: exit 1, 102 s
+== test_flights_thief.gd:test_a_fall_in_every_step, 100 s, code 1
+FLOWN Stop, Thief, falling in first, back in first: 209 s, ended true, steps at [41.0, 59.5, 114.8, 121.8, 164.7, 207.4], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1297, -29, 2715), 4.0]], spoken ["010", "110", "010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "080", "130", "any_astray_2", "any_astray_2"]
+FLOWN Stop, Thief, falling in roofs, back in roofs: 271 s, ended true, steps at [14.4, 30.3, 95.1, 102.2, 226.8, 268.7], falls 2, knocks 0, stalls 1, where [["cloud_sea", (1385, -30, 2396), 18.4], ["cloud_sea", (1373, -20, 2828), 193.4]], spoken ["010", "020", "030", "040", "050", "110", "050", "060", "070", "090", "any_astray_1", "080", "any_astray_2", "090", "130", "any_astray_2", "any_astray_2", "120", "any_astray_2"]
+FLOWN Stop, Thief, falling in two, back in two: 216 s, ended true, steps at [14.4, 22.8, 119.5, 126.5, 171.5, 214.2], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1274, -29, 2552), 26.8]], spoken ["010", "020", "030", "040", "050", "060", "090", "110", "070", "any_astray_1", "090", "080", "any_astray_2", "080", "130", "any_astray_2"]
+FLOWN Stop, Thief, falling in slippers, back in slippers: 135 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 91.3, 133.2], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1339, -30, 2821), 57.9]], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "110", "any_astray_2"]
+FLOWN Stop, Thief, falling in home, back in home: 144 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 97.7, 141.6], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1191, -29, 2766), 101.7]], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "110"]
+FAIL test_flights_thief.gd:test_a_fall_in_every_step
+     and the letter is delivered
+     falls once in roofs
+     and the letter is delivered
+     and the letter is delivered
+     and the letter is delivered
+     and the letter is delivered
+TIME 98056 test_flights_thief.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 2-thief-never_braking: exit 0, 18 s
+== test_flights_thief.gd:test_never_braking, 16 s, code 0
+FLOWN Stop, Thief, never braking: 120 s, ended false, steps at [], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "any_astray_1", "any_lost_1", "any_astray_2", "080", "any_astray_2"]
+TIME 13666 test_flights_thief.gd:test_never_braking ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 2-thief-a_dawdler_loses_nobody: exit 0, 21 s
+== test_flights_thief.gd:test_a_dawdler_loses_nobody, 19 s, code 0
+FLOWN Stop, Thief, dawdling: 151 s, ended true, steps at [18.6, 28.7, 52.7, 59.7, 106.7, 148.8], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "any_astray_2", "any_astray_2"]
+TIME 16097 test_flights_thief.gd:test_a_dawdler_loses_nobody ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 3-two_bells-two_bells: exit 0, 96 s
+== test_flights_two_bells.gd:test_two_bells, 93 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Two Bells, compares 1: 118 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 74.5, 115.6], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 88.1], ["hull", (879, 165, 1111), 93.0], ["hull", (874, 166, 1122), 93.6], ["hull", (873, 166, 1118), 94.3]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, compares 2: 117 s, ended true, steps at [8.5, 20.9, 34.5, 51.1, 74.3, 115.5], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 87.9], ["hull", (879, 165, 1111), 92.8], ["hull", (874, 166, 1122), 93.5], ["hull", (873, 166, 1118), 94.1]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, compares 3: 114 s, ended true, steps at [8.5, 20.9, 34.7, 48.3, 71.0, 112.1], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 84.6], ["hull", (879, 165, 1111), 89.5], ["hull", (874, 166, 1122), 90.2], ["hull", (873, 166, 1118), 90.8]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+TIME 90451 test_flights_two_bells.gd:test_two_bells ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 3-two_bells-a_fall_in_every_step: exit 1, 164 s
+== test_flights_two_bells.gd:test_a_fall_in_every_step, 162 s, code 1
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Two Bells, falling in pair_1, back in pair_1: 123 s, ended true, steps at [14.0, 26.3, 40.1, 56.8, 80.1, 121.2], wrong 0, falls 1, knocks 4, stalls 0, where [["cloud_sea", (2240, -30, 2659), 3.0], ["hull", (924, 157, 1151), 93.6], ["hull", (879, 165, 1111), 98.5], ["hull", (874, 166, 1122), 99.2], ["hull", (873, 166, 1118), 99.8]], spoken ["100", "170", "100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, falling in pair_2, back in pair_2: 122 s, ended true, steps at [8.5, 25.2, 39.1, 55.7, 78.9, 120.0], wrong 0, falls 1, knocks 4, stalls 0, where [["cloud_sea", (2131, -30, 2422), 11.5], ["hull", (924, 157, 1151), 92.5], ["hull", (879, 165, 1111), 97.4], ["hull", (874, 166, 1122), 98.1], ["hull", (873, 166, 1118), 98.7]], spoken ["100", "110", "170", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, falling in pair_3, back in pair_3: 280 s, ended true, steps at [8.5, 20.8, 38.9, 203.9, 227.3, 277.6], wrong 0, falls 3, knocks 0, stalls 0, where [["cloud_sea", (1789, -29, 2298), 23.8], ["cloud_sea", (1724, -20, 1925), 185.4], ["hull", (924, 157, 1151), 240.8], ["hull", (880, 165, 1110), 245.7], ["hull", (876, 166, 1121), 246.4], ["hull", (870, 167, 1123), 247.0], ["hull", (879, 167, 1111), 247.8], ["hull", (901, 172, 1069), 251.0], ["rock", (901, 172, 1069), 251.0]], spoken ["100", "110", "180", "170", "180", "190", "150", "200", "210", "any_astray_1", "170"]
+FLOWN Two Bells, falling in pair_4, back in pair_4: 132 s, ended true, steps at [8.5, 20.8, 34.6, 56.1, 79.5, 129.8], wrong 0, falls 2, knocks 0, stalls 0, where [["cloud_sea", (1742, -29, 1913), 37.6], ["hull", (924, 157, 1151), 93.1], ["hull", (880, 165, 1110), 97.9], ["hull", (876, 166, 1121), 98.6], ["hull", (870, 167, 1123), 99.2], ["hull", (879, 167, 1111), 100.0], ["hull", (901, 172, 1069), 103.2], ["rock", (901, 172, 1069), 103.2]], spoken ["100", "110", "180", "190", "170", "150", "200", "210", "any_astray_1", "170"]
+FLOWN Two Bells, falling in arne, back in arne: 120 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 77.3, 118.4], wrong 0, falls 1, knocks 4, stalls 0, where [["cloud_sea", (1423, -29, 1736), 54.2], ["hull", (924, 157, 1151), 90.9], ["hull", (879, 165, 1111), 95.8], ["hull", (874, 166, 1122), 96.5], ["hull", (873, 166, 1118), 97.1]], spoken ["100", "110", "180", "190", "150", "170", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, falling in home, back in home: 106 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 74.5, 104.1], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1075, -30, 1289), 77.5]], spoken ["100", "110", "180", "190", "150", "200", "210", "170", "210", "any_astray_1"]
+FAIL test_flights_two_bells.gd:test_a_fall_in_every_step
+     falls once in pair_3
+     falls once in pair_4
+TIME 159565 test_flights_two_bells.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 3-two_bells-weaker_ears: exit 0, 153 s
+== test_flights_two_bells.gd:test_weaker_ears, 150 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Two Bells, beginner 1: 121 s, ended true, steps at [8.5, 26.2, 41.1, 54.9, 77.6, 118.7], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 91.2], ["hull", (879, 165, 1111), 96.1], ["hull", (874, 166, 1122), 96.8], ["hull", (873, 166, 1118), 97.4]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, beginner 2: 121 s, ended true, steps at [8.5, 26.2, 41.1, 55.3, 78.2, 119.3], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 91.8], ["hull", (879, 165, 1111), 96.7], ["hull", (874, 166, 1122), 97.4], ["hull", (873, 166, 1118), 98.0]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, clumsy 1: 285 s, ended true, steps at [8.5, 22.4, 39.1, 209.5, 232.5, 282.9], wrong 0, falls 2, knocks 0, stalls 0, where [["cloud_sea", (1515, -20, 2257), 194.2], ["hull", (924, 157, 1151), 246.1], ["hull", (880, 165, 1110), 251.0], ["hull", (876, 166, 1121), 251.7], ["hull", (870, 167, 1123), 252.3], ["hull", (879, 167, 1111), 253.1], ["hull", (901, 172, 1068), 256.3], ["rock", (901, 172, 1068), 256.3]], spoken ["100", "110", "180", "190", "170", "150", "200", "210", "any_astray_1", "170"]
+FLOWN Two Bells, clumsy 2: 134 s, ended true, steps at [8.6, 21.1, 40.2, 57.9, 81.7, 132.0], wrong 0, falls 1, knocks 0, stalls 0, where [["hull", (924, 157, 1151), 95.3], ["hull", (880, 165, 1110), 100.1], ["hull", (876, 166, 1121), 100.8], ["hull", (870, 167, 1123), 101.4], ["hull", (880, 167, 1111), 102.2], ["hull", (901, 172, 1069), 105.4], ["rock", (901, 172, 1069), 105.4]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1", "170"]
+TIME 146744 test_flights_two_bells.gd:test_weaker_ears ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 3-two_bells-going_at_once_costs_time: exit 0, 123 s
+== test_flights_two_bells.gd:test_going_at_once_costs_time, 121 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Two Bells, the far pairs, compares 4: 26 s, ended false, steps at [12.6, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, compares 5: 26 s, ended false, steps at [12.5, 25.8], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, compares 6: 26 s, ended false, steps at [12.5, 26.1], wrong 0, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "150"]
+FLOWN Two Bells, the far pairs, goes 4: 48 s, ended false, steps at [24.6, 47.8], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+FLOWN Two Bells, the far pairs, goes 5: 197 s, ended false, steps at [25.2, 196.5], wrong 2, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1523, -20, 2132), 173.2]], spoken ["170", "180", "190", "120", "170", "130", "160"]
+FLOWN Two Bells, the far pairs, goes 6: 50 s, ended false, steps at [23.0, 49.6], wrong 2, falls 0, knocks 0, stalls 0, where [], spoken ["170", "180", "190", "120", "130", "160"]
+FLOWN Two Bells, far pairs: { "compares": [25.8, 26.1, 26.1], "goes": [47.8, 49.6, 196.5] }
+TIME 118257 test_flights_two_bells.gd:test_going_at_once_costs_time ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 4-answers-no_letters_sent: exit 0, 149 s
+== test_flights_answers.gd:test_no_letters_sent, 147 s, code 0
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, only gran: 76 s, ended true, steps at [45.5, 73.7], missed decks 1, falls 0, knocks 0, stalls 0, where [], visited ["gran"], spoken ["100", "110", "120"]
+TIME 145077 test_flights_answers.gd:test_no_letters_sent ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 5-nobody_saw-nobody_saw: exit 1, 135 s
+== test_flights_nobody_saw.gd:test_nobody_saw, 133 s, code 1
+FLOWN Nobody Saw, careful: 127 s, ended true, steps at [6.4, 15.7, 36.2, 53.9, 86.5, 98.1, 108.5, 113.9, 120.9], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "130", "210", "220", "140", "160", "140", "160", "190", "200"]
+FLOWN Nobody Saw, beginner: 113 s, ended true, steps at [6.4, 15.7, 36.2, 47.7, 75.4, 88.9, 103.9, 106.4], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "210", "130", "130", "190", "200"]
+FLOWN Nobody Saw, clumsy: 132 s, ended true, steps at [6.4, 15.7, 36.2, 54.0, 86.7, 98.3, 108.0, 123.0, 125.4], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "130", "210", "140", "220", "190", "200"]
+FAIL test_flights_nobody_saw.gd:test_nobody_saw
+     beginner: 220 is said
+     beginner: 160 is said
+     clumsy: 160 is said
+TIME 130035 test_flights_nobody_saw.gd:test_nobody_saw FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 5-nobody_saw-rushing_is_seen: exit 1, 52 s
+== test_flights_nobody_saw.gd:test_rushing_is_seen, 49 s, code 1
+FLOWN Nobody Saw, rushes: 111 s, ended true, steps at [6.4, 15.7, 24.9, 33.7, 68.9, 86.8, 101.8, 104.3], falls 0, knocks 0, where [], spoken ["100", "110", "120", "210", "130", "220", "130", "190", "200"]
+FLOWN Nobody Saw, nears: 8 s, ended false, steps at [7.7], falls 0, knocks 0, where [], spoken ["210", "100", "110"]
+FAIL test_flights_nobody_saw.gd:test_rushing_is_seen
+     rushes does not come through unseen
+TIME 45487 test_flights_nobody_saw.gd:test_rushing_is_seen FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 4-answers-answers_home: exit 1, 481 s
+== test_flights_answers.gd:test_answers_home, 478 s, code 1
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 600 s, ended false, steps at [146.9], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 186, 6), 101.1]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 600 s, ended false, steps at [153.8], missed decks 3, falls 0, knocks 1, stalls 0, where [["hull", (-148, 234, 37), 13.1]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 600 s, ended false, steps at [152.3], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 187, 3), 103.2]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 600 s, ended false, steps at [164.6], missed decks 3, falls 0, knocks 1, stalls 0, where [["hull", (-180, 232, 31), 14.2]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 600 s, ended false, steps at [174.8], missed decks 2, falls 0, knocks 2, stalls 0, where [["hull", (-88, 186, 7), 119.5], ["hull", (-134, 182, 63), 125.3]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 600 s, ended false, steps at [181.0], missed decks 3, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FAIL test_flights_answers.gd:test_answers_home
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+TIME 474883 test_flights_answers.gd:test_answers_home FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 6-wrong_note-wrong_note: exit 0, 200 s
+== test_flights_wrong_note.gd:test_wrong_note, 197 s, code 0
+FLOWN Wrong Note, clumsy 1: 600 s, ended false, steps at [], falls 1, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "190"]
+FLOWN Wrong Note, clumsy 2: 254 s, ended true, steps at [174.0, 249.7], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 1: 262 s, ended true, steps at [233.6, 258.2], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 2: 187 s, ended true, steps at [122.8, 182.7], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 1: 140 s, ended true, steps at [80.1, 135.9], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 2: 117 s, ended true, steps at [81.9, 113.0], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+TIME 193320 test_flights_wrong_note.gd:test_wrong_note ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 6-wrong_note-his_bell_is_a_trap: exit 1, 111 s
+== test_flights_wrong_note.gd:test_his_bell_is_a_trap, 109 s, code 1
+FLOWN Wrong Note, only the trap, beginner refuses 1: 234 s, ended false, steps at [233.6], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 2: 123 s, ended false, steps at [122.8], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 3: 81 s, ended false, steps at [81.1], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 4: 281 s, ended false, steps at [280.8], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 1: 28 s, ended false, steps at [27.5], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 2: 26 s, ended false, steps at [26.1], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 3: 144 s, ended false, steps at [143.6], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the trap, beginner goes 4: 122 s, ended false, steps at [121.7], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, the trap: { "refuses": [81.1, 122.8, 233.6, 280.8], "goes": [26.1, 27.5, 121.7, 143.6] }
+FAIL test_flights_wrong_note.gd:test_his_bell_is_a_trap
+     going to the bell is worse
+TIME 106888 test_flights_wrong_note.gd:test_his_bell_is_a_trap FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 7-lamp-lamp_at_sunday: exit 1, 34 s
+== test_flights_lamp.gd:test_lamp_at_sunday, 32 s, code 1
+FLOWN Lamp at Sunday, clumsy, rings 1: 39 s, ended true, steps at [7.9, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, clumsy, rings 2: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, beginner, rings 1: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, beginner, rings 2: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, expert, rings 1: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, expert, rings 2: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FAIL test_flights_lamp.gd:test_lamp_at_sunday
+     clumsy: 110 is said
+     clumsy: 110 is said
+     beginner: 110 is said
+     beginner: 110 is said
+     expert: 110 is said
+     expert: 110 is said
+TIME 29523 test_flights_lamp.gd:test_lamp_at_sunday FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 7-lamp-ringing_draws_them_off: exit 1, 28 s
+== test_flights_lamp.gd:test_ringing_draws_them_off, 26 s, code 1
+FLOWN Lamp at Sunday, only the second half, rings 1: 32 s, ended false, steps at [31.7], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, rings 2: 32 s, ended false, steps at [31.7], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, rings 3: 32 s, ended false, steps at [31.5], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, rings 4: 31 s, ended false, steps at [31.4], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, climbs 1: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, only the second half, climbs 2: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, only the second half, climbs 3: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, only the second half, climbs 4: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, second half: { "rings": [31.4, 31.5, 31.7, 31.7], "climbs": [7.9, 7.9, 7.9, 7.9] }
+FAIL test_flights_lamp.gd:test_ringing_draws_them_off
+     climbing on costs 20 s more
+TIME 23763 test_flights_lamp.gd:test_ringing_draws_them_off FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+=== a1 part 7-toll-the_toll: exit 0, 66 s
+== test_flights_toll.gd:test_the_toll, 64 s, code 0
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, north then south: 84 s, ended true, steps at [25.9, 45.4, 71.2, 78.6], falls 0, knocks 1, stalls 0, where [["hull", (-562, 175, 2994), 72.8]], posted { "post_sent": ["bea"] }, spoken ["110", "200", "any_astray_1", "150", "100", "220", "230", "180", "190"]
+FLOWN The Toll, straight then south: 78 s, ended true, steps at [18.0, 37.6, 64.8, 72.1], falls 0, knocks 1, stalls 0, where [["hull", (-562, 175, 2994), 66.4]], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "any_astray_1", "220", "230", "180", "190"]
+FLOWN The Toll, straight then straight: 60 s, ended true, steps at [18.0, 29.9, 47.0, 54.3], falls 0, knocks 1, stalls 0, where [["hull", (-562, 175, 2994), 48.6]], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "220", "230", "180", "190"]
+TIME 61680 test_flights_toll.gd:test_the_toll ok
+CHECKS passed=1 failed=0
+
+all passed
+
+=== a1 part 7-toll-the_same_side_again_costs_time: exit 1, 75 s
+== test_flights_toll.gd:test_the_same_side_again_costs_time, 73 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, only the second, south 1: 40 s, ended false, steps at [17.3, 40.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "150", "any_astray_1", "220"]
+FLOWN The Toll, only the second, south 2: 44 s, ended false, steps at [17.8, 44.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "150", "any_astray_1", "100", "220"]
+FLOWN The Toll, only the second, south 3: 40 s, ended false, steps at [17.2, 40.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "150", "any_astray_1", "220"]
+FLOWN The Toll, only the second, north 1: 37 s, ended false, steps at [22.0, 36.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 2: 36 s, ended false, steps at [21.4, 36.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 3: 37 s, ended false, steps at [22.1, 36.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, straight 1: 25 s, ended false, steps at [9.4, 25.5], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "150", "220"]
+FLOWN The Toll, only the second, straight 2: 25 s, ended false, steps at [9.3, 25.4], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "150", "220"]
+FLOWN The Toll, only the second, straight 3: 25 s, ended false, steps at [9.5, 25.5], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "150", "220"]
+FLOWN The Toll, second turn, seconds until Runa's deck: { "south": [40.1, 40.2, 44.2], "north": [36.2, 36.7, 36.8], "straight": [25.4, 25.5, 25.5] }
+FAIL test_flights_toll.gd:test_the_same_side_again_costs_time
+     the same side again costs 20 s
+TIME 70660 test_flights_toll.gd:test_the_same_side_again_costs_time FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED
+
+a1 at d9d7bf2: 23 parts, 10 with a failure in this run

@@ -1,0 +1,19 @@
+== test_flights_toll.gd:test_the_same_side_again_costs_time, 73 s, code 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, only the second, south 1: 40 s, ended false, steps at [17.3, 40.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "150", "any_astray_1", "220"]
+FLOWN The Toll, only the second, south 2: 44 s, ended false, steps at [17.8, 44.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "150", "any_astray_1", "100", "220"]
+FLOWN The Toll, only the second, south 3: 40 s, ended false, steps at [17.2, 40.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "150", "any_astray_1", "220"]
+FLOWN The Toll, only the second, north 1: 37 s, ended false, steps at [22.0, 36.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 2: 36 s, ended false, steps at [21.4, 36.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 3: 37 s, ended false, steps at [22.1, 36.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, straight 1: 25 s, ended false, steps at [9.4, 25.5], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "150", "220"]
+FLOWN The Toll, only the second, straight 2: 25 s, ended false, steps at [9.3, 25.4], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "150", "220"]
+FLOWN The Toll, only the second, straight 3: 25 s, ended false, steps at [9.5, 25.5], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["200", "110", "100", "150", "220"]
+FLOWN The Toll, second turn, seconds until Runa's deck: { "south": [40.1, 40.2, 44.2], "north": [36.2, 36.7, 36.8], "straight": [25.4, 25.5, 25.5] }
+FAIL test_flights_toll.gd:test_the_same_side_again_costs_time
+     the same side again costs 20 s
+TIME 70660 test_flights_toll.gd:test_the_same_side_again_costs_time FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

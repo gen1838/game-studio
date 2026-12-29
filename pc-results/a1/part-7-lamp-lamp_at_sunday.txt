@@ -1,0 +1,18 @@
+== test_flights_lamp.gd:test_lamp_at_sunday, 32 s, code 1
+FLOWN Lamp at Sunday, clumsy, rings 1: 39 s, ended true, steps at [7.9, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, clumsy, rings 2: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, beginner, rings 1: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, beginner, rings 2: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, expert, rings 1: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FLOWN Lamp at Sunday, expert, rings 2: 39 s, ended true, steps at [7.8, 28.9, 36.0], falls 0, knocks 0, where [], fallen [], spoken ["100", "120", "190", "200", "180"]
+FAIL test_flights_lamp.gd:test_lamp_at_sunday
+     clumsy: 110 is said
+     clumsy: 110 is said
+     beginner: 110 is said
+     beginner: 110 is said
+     expert: 110 is said
+     expert: 110 is said
+TIME 29523 test_flights_lamp.gd:test_lamp_at_sunday FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

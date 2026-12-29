@@ -1,0 +1,17 @@
+== test_flights_thief.gd:test_a_fall_in_every_step, 100 s, code 1
+FLOWN Stop, Thief, falling in first, back in first: 209 s, ended true, steps at [41.0, 59.5, 114.8, 121.8, 164.7, 207.4], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1297, -29, 2715), 4.0]], spoken ["010", "110", "010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "080", "130", "any_astray_2", "any_astray_2"]
+FLOWN Stop, Thief, falling in roofs, back in roofs: 271 s, ended true, steps at [14.4, 30.3, 95.1, 102.2, 226.8, 268.7], falls 2, knocks 0, stalls 1, where [["cloud_sea", (1385, -30, 2396), 18.4], ["cloud_sea", (1373, -20, 2828), 193.4]], spoken ["010", "020", "030", "040", "050", "110", "050", "060", "070", "090", "any_astray_1", "080", "any_astray_2", "090", "130", "any_astray_2", "any_astray_2", "120", "any_astray_2"]
+FLOWN Stop, Thief, falling in two, back in two: 216 s, ended true, steps at [14.4, 22.8, 119.5, 126.5, 171.5, 214.2], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1274, -29, 2552), 26.8]], spoken ["010", "020", "030", "040", "050", "060", "090", "110", "070", "any_astray_1", "090", "080", "any_astray_2", "080", "130", "any_astray_2"]
+FLOWN Stop, Thief, falling in slippers, back in slippers: 135 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 91.3, 133.2], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1339, -30, 2821), 57.9]], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "110", "any_astray_2"]
+FLOWN Stop, Thief, falling in home, back in home: 144 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 97.7, 141.6], falls 1, knocks 0, stalls 1, where [["cloud_sea", (1191, -29, 2766), 101.7]], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "110"]
+FAIL test_flights_thief.gd:test_a_fall_in_every_step
+     and the letter is delivered
+     falls once in roofs
+     and the letter is delivered
+     and the letter is delivered
+     and the letter is delivered
+     and the letter is delivered
+TIME 98056 test_flights_thief.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

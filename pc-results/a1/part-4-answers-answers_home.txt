@@ -1,0 +1,25 @@
+== test_flights_answers.gd:test_answers_home, 478 s, code 1
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 600 s, ended false, steps at [146.9], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 186, 6), 101.1]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 600 s, ended false, steps at [153.8], missed decks 3, falls 0, knocks 1, stalls 0, where [["hull", (-148, 234, 37), 13.1]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 600 s, ended false, steps at [152.3], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 187, 3), 103.2]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 600 s, ended false, steps at [164.6], missed decks 3, falls 0, knocks 1, stalls 0, where [["hull", (-180, 232, 31), 14.2]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 600 s, ended false, steps at [174.8], missed decks 2, falls 0, knocks 2, stalls 0, where [["hull", (-88, 186, 7), 119.5], ["hull", (-134, 182, 63), 125.3]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 600 s, ended false, steps at [181.0], missed decks 3, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FAIL test_flights_answers.gd:test_answers_home
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+TIME 474883 test_flights_answers.gd:test_answers_home FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

@@ -1,0 +1,16 @@
+== test_flights_lamp.gd:test_ringing_draws_them_off, 26 s, code 1
+FLOWN Lamp at Sunday, only the second half, rings 1: 32 s, ended false, steps at [31.7], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, rings 2: 32 s, ended false, steps at [31.7], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, rings 3: 32 s, ended false, steps at [31.5], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, rings 4: 31 s, ended false, steps at [31.4], falls 0, knocks 0, where [], fallen [], spoken ["100", "190", "120", "200", "110"]
+FLOWN Lamp at Sunday, only the second half, climbs 1: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, only the second half, climbs 2: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, only the second half, climbs 3: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, only the second half, climbs 4: 8 s, ended false, steps at [7.9], falls 0, knocks 0, where [], fallen [], spoken ["100", "190"]
+FLOWN Lamp at Sunday, second half: { "rings": [31.4, 31.5, 31.7, 31.7], "climbs": [7.9, 7.9, 7.9, 7.9] }
+FAIL test_flights_lamp.gd:test_ringing_draws_them_off
+     climbing on costs 20 s more
+TIME 23763 test_flights_lamp.gd:test_ringing_draws_them_off FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

@@ -1,0 +1,16 @@
+== test_flights_two_bells.gd:test_a_fall_in_every_step, 162 s, code 1
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Two Bells, falling in pair_1, back in pair_1: 123 s, ended true, steps at [14.0, 26.3, 40.1, 56.8, 80.1, 121.2], wrong 0, falls 1, knocks 4, stalls 0, where [["cloud_sea", (2240, -30, 2659), 3.0], ["hull", (924, 157, 1151), 93.6], ["hull", (879, 165, 1111), 98.5], ["hull", (874, 166, 1122), 99.2], ["hull", (873, 166, 1118), 99.8]], spoken ["100", "170", "100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, falling in pair_2, back in pair_2: 122 s, ended true, steps at [8.5, 25.2, 39.1, 55.7, 78.9, 120.0], wrong 0, falls 1, knocks 4, stalls 0, where [["cloud_sea", (2131, -30, 2422), 11.5], ["hull", (924, 157, 1151), 92.5], ["hull", (879, 165, 1111), 97.4], ["hull", (874, 166, 1122), 98.1], ["hull", (873, 166, 1118), 98.7]], spoken ["100", "110", "170", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, falling in pair_3, back in pair_3: 280 s, ended true, steps at [8.5, 20.8, 38.9, 203.9, 227.3, 277.6], wrong 0, falls 3, knocks 0, stalls 0, where [["cloud_sea", (1789, -29, 2298), 23.8], ["cloud_sea", (1724, -20, 1925), 185.4], ["hull", (924, 157, 1151), 240.8], ["hull", (880, 165, 1110), 245.7], ["hull", (876, 166, 1121), 246.4], ["hull", (870, 167, 1123), 247.0], ["hull", (879, 167, 1111), 247.8], ["hull", (901, 172, 1069), 251.0], ["rock", (901, 172, 1069), 251.0]], spoken ["100", "110", "180", "170", "180", "190", "150", "200", "210", "any_astray_1", "170"]
+FLOWN Two Bells, falling in pair_4, back in pair_4: 132 s, ended true, steps at [8.5, 20.8, 34.6, 56.1, 79.5, 129.8], wrong 0, falls 2, knocks 0, stalls 0, where [["cloud_sea", (1742, -29, 1913), 37.6], ["hull", (924, 157, 1151), 93.1], ["hull", (880, 165, 1110), 97.9], ["hull", (876, 166, 1121), 98.6], ["hull", (870, 167, 1123), 99.2], ["hull", (879, 167, 1111), 100.0], ["hull", (901, 172, 1069), 103.2], ["rock", (901, 172, 1069), 103.2]], spoken ["100", "110", "180", "190", "170", "150", "200", "210", "any_astray_1", "170"]
+FLOWN Two Bells, falling in arne, back in arne: 120 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 77.3, 118.4], wrong 0, falls 1, knocks 4, stalls 0, where [["cloud_sea", (1423, -29, 1736), 54.2], ["hull", (924, 157, 1151), 90.9], ["hull", (879, 165, 1111), 95.8], ["hull", (874, 166, 1122), 96.5], ["hull", (873, 166, 1118), 97.1]], spoken ["100", "110", "180", "190", "150", "170", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, falling in home, back in home: 106 s, ended true, steps at [8.5, 20.8, 34.6, 51.2, 74.5, 104.1], wrong 0, falls 1, knocks 0, stalls 0, where [["cloud_sea", (1075, -30, 1289), 77.5]], spoken ["100", "110", "180", "190", "150", "200", "210", "170", "210", "any_astray_1"]
+FAIL test_flights_two_bells.gd:test_a_fall_in_every_step
+     falls once in pair_3
+     falls once in pair_4
+TIME 159565 test_flights_two_bells.gd:test_a_fall_in_every_step FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

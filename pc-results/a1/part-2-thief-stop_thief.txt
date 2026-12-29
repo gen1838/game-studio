@@ -1,0 +1,24 @@
+== test_flights_thief.gd:test_stop_thief, 102 s, code 1
+FLOWN Stop, Thief, careful 1: 142 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 97.7, 139.9], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, careful 2: 172 s, ended true, steps at [31.9, 46.3, 71.3, 78.3, 128.2, 170.2], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, beginner 1: 219 s, ended true, steps at [30.6, 58.5, 111.6, 118.7, 174.0, 216.8], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "080", "130", "any_astray_2", "any_astray_2"]
+FLOWN Stop, Thief, beginner 2: 144 s, ended true, steps at [14.5, 23.8, 47.0, 54.0, 99.5, 141.5], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, clumsy 1: 145 s, ended true, steps at [33.1, 50.9, 72.9, 80.0, 101.4, 142.6], falls 0, knocks 1, stalls 1, where [["hull", (1098, 171, 2558), 77.4]], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "130", "any_astray_2"]
+FLOWN Stop, Thief, clumsy 2: 173 s, ended true, steps at [30.0, 45.1, 77.9, 84.9, 127.8, 170.5], falls 0, knocks 0, stalls 1, where [], spoken ["010", "020", "030", "040", "090", "any_astray_1", "050", "060", "070", "any_astray_2", "090", "130", "any_astray_2"]
+FAIL test_flights_thief.gd:test_stop_thief
+     careful 1: a2_f9_140 is said
+     careful 1: a2_f9_150 is said
+     careful 2: a2_f9_140 is said
+     careful 2: a2_f9_150 is said
+     beginner 1: a2_f9_140 is said
+     beginner 1: a2_f9_150 is said
+     beginner 2: a2_f9_140 is said
+     beginner 2: a2_f9_150 is said
+     clumsy 1: a2_f9_140 is said
+     clumsy 1: a2_f9_150 is said
+     clumsy 2: a2_f9_140 is said
+     clumsy 2: a2_f9_150 is said
+TIME 99595 test_flights_thief.gd:test_stop_thief FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

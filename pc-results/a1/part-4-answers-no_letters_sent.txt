@@ -1,0 +1,7 @@
+== test_flights_answers.gd:test_no_letters_sent, 147 s, code 0
+Sky: doorstep is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, only gran: 76 s, ended true, steps at [45.5, 73.7], missed decks 1, falls 0, knocks 0, stalls 0, where [], visited ["gran"], spoken ["100", "110", "120"]
+TIME 145077 test_flights_answers.gd:test_no_letters_sent ok
+CHECKS passed=1 failed=0
+
+all passed

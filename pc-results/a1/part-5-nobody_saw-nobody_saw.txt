@@ -1,0 +1,12 @@
+== test_flights_nobody_saw.gd:test_nobody_saw, 133 s, code 1
+FLOWN Nobody Saw, careful: 127 s, ended true, steps at [6.4, 15.7, 36.2, 53.9, 86.5, 98.1, 108.5, 113.9, 120.9], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "130", "210", "220", "140", "160", "140", "160", "190", "200"]
+FLOWN Nobody Saw, beginner: 113 s, ended true, steps at [6.4, 15.7, 36.2, 47.7, 75.4, 88.9, 103.9, 106.4], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "210", "130", "130", "190", "200"]
+FLOWN Nobody Saw, clumsy: 132 s, ended true, steps at [6.4, 15.7, 36.2, 54.0, 86.7, 98.3, 108.0, 123.0, 125.4], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "130", "210", "140", "220", "190", "200"]
+FAIL test_flights_nobody_saw.gd:test_nobody_saw
+     beginner: 220 is said
+     beginner: 160 is said
+     clumsy: 160 is said
+TIME 130035 test_flights_nobody_saw.gd:test_nobody_saw FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

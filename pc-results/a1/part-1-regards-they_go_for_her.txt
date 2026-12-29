@@ -1,0 +1,9 @@
+== test_flights_regards.gd:test_they_go_for_her, 51 s, code 0
+FLOWN Kind Regards, they go for her, straight 1: 53 s, ended true, steps at [51.4], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "120", "y_1", "280"]
+FLOWN Kind Regards, they go for her, slow 1: 74 s, ended true, steps at [71.5], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "y_1", "120", "280", "y_2"]
+FLOWN Kind Regards, they go for her, helps 1: 72 s, ended true, steps at [70.0], falls 0 [], her hull 0.44, fallen ["raider_c"], struck { "raider_c": 4 }, spoken ["270", "100", "110", "120", "280", "290", "y_1", "t_1"]
+FLOWN Kind Regards, they go for her, shows 1: 120 s, ended false, steps at [], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "280", "120", "y_1"]
+TIME 48460 test_flights_regards.gd:test_they_go_for_her ok
+CHECKS passed=1 failed=0
+
+all passed

@@ -1,0 +1,7 @@
+== test_flights_regards.gd:test_kind_regards, 60 s, code 0
+FLOWN Kind Regards, shown to her, then helping 1: 252 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 250.4], falls 1 [["bolt", (379, 230, 2963), 139.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290", "y_1"]
+FLOWN Kind Regards, shown to her, then helping 2: 206 s, ended true, steps at [10.9, 33.4, 53.7, 122.6, 203.9], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "y_1", "280", "t_1", "y_2"]
+TIME 57126 test_flights_regards.gd:test_kind_regards ok
+CHECKS passed=1 failed=0
+
+all passed

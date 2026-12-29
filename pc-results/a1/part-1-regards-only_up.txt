@@ -1,0 +1,6 @@
+== test_flights_regards.gd:test_only_up, 22 s, code 0
+FLOWN Kind Regards, only up: 150 s, ended false, steps at [10.9], falls 2 [["bolt", (818, 337, 2658), 69.6], ["bolt", (803, 331, 2664), 130.2]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+TIME 19626 test_flights_regards.gd:test_only_up ok
+CHECKS passed=1 failed=0
+
+all passed

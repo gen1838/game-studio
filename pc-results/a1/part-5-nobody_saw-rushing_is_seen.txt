@@ -1,0 +1,9 @@
+== test_flights_nobody_saw.gd:test_rushing_is_seen, 49 s, code 1
+FLOWN Nobody Saw, rushes: 111 s, ended true, steps at [6.4, 15.7, 24.9, 33.7, 68.9, 86.8, 101.8, 104.3], falls 0, knocks 0, where [], spoken ["100", "110", "120", "210", "130", "220", "130", "190", "200"]
+FLOWN Nobody Saw, nears: 8 s, ended false, steps at [7.7], falls 0, knocks 0, where [], spoken ["210", "100", "110"]
+FAIL test_flights_nobody_saw.gd:test_rushing_is_seen
+     rushes does not come through unseen
+TIME 45487 test_flights_nobody_saw.gd:test_rushing_is_seen FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

@@ -1,0 +1,16 @@
+== test_flights_wrong_note.gd:test_his_bell_is_a_trap, 109 s, code 1
+FLOWN Wrong Note, only the trap, beginner refuses 1: 234 s, ended false, steps at [233.6], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 2: 123 s, ended false, steps at [122.8], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 3: 81 s, ended false, steps at [81.1], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 4: 281 s, ended false, steps at [280.8], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 1: 28 s, ended false, steps at [27.5], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 2: 26 s, ended false, steps at [26.1], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 3: 144 s, ended false, steps at [143.6], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the trap, beginner goes 4: 122 s, ended false, steps at [121.7], falls 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, the trap: { "refuses": [81.1, 122.8, 233.6, 280.8], "goes": [26.1, 27.5, 121.7, 143.6] }
+FAIL test_flights_wrong_note.gd:test_his_bell_is_a_trap
+     going to the bell is worse
+TIME 106888 test_flights_wrong_note.gd:test_his_bell_is_a_trap FAIL
+CHECKS passed=0 failed=1
+
+1 NOT PASSED

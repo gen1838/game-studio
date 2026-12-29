@@ -1,0 +1,11 @@
+== test_flights_two_bells.gd:test_weaker_ears, 150 s, code 0
+Sky: ladle is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: reef is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Two Bells, beginner 1: 121 s, ended true, steps at [8.5, 26.2, 41.1, 54.9, 77.6, 118.7], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 91.2], ["hull", (879, 165, 1111), 96.1], ["hull", (874, 166, 1122), 96.8], ["hull", (873, 166, 1118), 97.4]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, beginner 2: 121 s, ended true, steps at [8.5, 26.2, 41.1, 55.3, 78.2, 119.3], wrong 0, falls 0, knocks 4, stalls 0, where [["hull", (924, 157, 1151), 91.8], ["hull", (879, 165, 1111), 96.7], ["hull", (874, 166, 1122), 97.4], ["hull", (873, 166, 1118), 98.0]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1"]
+FLOWN Two Bells, clumsy 1: 285 s, ended true, steps at [8.5, 22.4, 39.1, 209.5, 232.5, 282.9], wrong 0, falls 2, knocks 0, stalls 0, where [["cloud_sea", (1515, -20, 2257), 194.2], ["hull", (924, 157, 1151), 246.1], ["hull", (880, 165, 1110), 251.0], ["hull", (876, 166, 1121), 251.7], ["hull", (870, 167, 1123), 252.3], ["hull", (879, 167, 1111), 253.1], ["hull", (901, 172, 1068), 256.3], ["rock", (901, 172, 1068), 256.3]], spoken ["100", "110", "180", "190", "170", "150", "200", "210", "any_astray_1", "170"]
+FLOWN Two Bells, clumsy 2: 134 s, ended true, steps at [8.6, 21.1, 40.2, 57.9, 81.7, 132.0], wrong 0, falls 1, knocks 0, stalls 0, where [["hull", (924, 157, 1151), 95.3], ["hull", (880, 165, 1110), 100.1], ["hull", (876, 166, 1121), 100.8], ["hull", (870, 167, 1123), 101.4], ["hull", (880, 167, 1111), 102.2], ["hull", (901, 172, 1069), 105.4], ["rock", (901, 172, 1069), 105.4]], spoken ["100", "110", "180", "190", "150", "200", "210", "any_astray_1", "170"]
+TIME 146744 test_flights_two_bells.gd:test_weaker_ears ok
+CHECKS passed=1 failed=0
+
+all passed

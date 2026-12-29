@@ -1,0 +1,6 @@
+== test_flights_thief.gd:test_never_braking, 16 s, code 0
+FLOWN Stop, Thief, never braking: 120 s, ended false, steps at [], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "any_astray_1", "any_lost_1", "any_astray_2", "080", "any_astray_2"]
+TIME 13666 test_flights_thief.gd:test_never_braking ok
+CHECKS passed=1 failed=0
+
+all passed

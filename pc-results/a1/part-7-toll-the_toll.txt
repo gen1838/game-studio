@@ -1,0 +1,10 @@
+== test_flights_toll.gd:test_the_toll, 64 s, code 0
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, north then south: 84 s, ended true, steps at [25.9, 45.4, 71.2, 78.6], falls 0, knocks 1, stalls 0, where [["hull", (-562, 175, 2994), 72.8]], posted { "post_sent": ["bea"] }, spoken ["110", "200", "any_astray_1", "150", "100", "220", "230", "180", "190"]
+FLOWN The Toll, straight then south: 78 s, ended true, steps at [18.0, 37.6, 64.8, 72.1], falls 0, knocks 1, stalls 0, where [["hull", (-562, 175, 2994), 66.4]], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "any_astray_1", "220", "230", "180", "190"]
+FLOWN The Toll, straight then straight: 60 s, ended true, steps at [18.0, 29.9, 47.0, 54.3], falls 0, knocks 1, stalls 0, where [["hull", (-562, 175, 2994), 48.6]], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "220", "230", "180", "190"]
+TIME 61680 test_flights_toll.gd:test_the_toll ok
+CHECKS passed=1 failed=0
+
+all passed

@@ -1,0 +1,11 @@
+== test_flights_wrong_note.gd:test_wrong_note, 197 s, code 0
+FLOWN Wrong Note, clumsy 1: 600 s, ended false, steps at [], falls 1, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "190"]
+FLOWN Wrong Note, clumsy 2: 254 s, ended true, steps at [174.0, 249.7], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 1: 262 s, ended true, steps at [233.6, 258.2], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 2: 187 s, ended true, steps at [122.8, 182.7], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 1: 140 s, ended true, steps at [80.1, 135.9], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 2: 117 s, ended true, steps at [81.9, 113.0], falls 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+TIME 193320 test_flights_wrong_note.gd:test_wrong_note ok
+CHECKS passed=1 failed=0
+
+all passed
