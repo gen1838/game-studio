@@ -5,7 +5,7 @@
 //   With --own a,b: the last commit plus these folders from the working tree, in .tools/own/<a+b>/.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chmodSync, copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, statfsSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -113,10 +113,11 @@ export function gather(ws) {
     // Somebody may delete a file while we read.
     try { files.set(path, readFileSync(join(project, path))); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
-  // Git on Windows may change line ends. The build ID must not change with them.
-  return new Map([...files].sort(([a], [b]) => (a < b ? -1 : 1))
-    .map(([path, bytes]) => [path, isText(path) ? Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n')) : bytes]));
+  return new Map([...files].sort(([a], [b]) => (a < b ? -1 : 1)).map(([path, bytes]) => [path, sameEnds(path, bytes)]));
 }
+// Git on Windows may change line ends. The build ID must not change with them, nor the names under
+// which the engine stores its shaders, which it makes from their text.
+export const sameEnds = (path, bytes) => (isText(path) ? Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n')) : bytes);
 
 // ---- Taking turns, and running programs
 
@@ -204,6 +205,38 @@ export function homeless(home = join(tools, 'home')) {
   return { ...process.env, XDG_DATA_HOME: home, XDG_CONFIG_HOME: home, XDG_CACHE_HOME: home, APPDATA: home, LOCALAPPDATA: home };
 }
 
+// ---- Room on the disk
+
+const UNUSED = 2 * 3600_000; // ms after its last use until a packed program goes
+const ROOM = 1.5 * 1024 ** 3;
+const used = new Set();
+process.on('exit', () => { for (const mark of used) rmSync(mark, { force: true }); });
+// Says in the folder of a packed program that this process needs it.
+export function use(folder) {
+  mkdirSync(folder, { recursive: true });
+  const mark = join(folder, `used-by-${process.pid}`);
+  writeFileSync(mark, '');
+  used.add(mark);
+}
+const inUse = (folder) => readdirSync(folder).some((name) => name.startsWith('used-by-') && alive(Number(name.slice('used-by-'.length))));
+// Removes the packed programs in these folders that nobody has used for two hours and no run needs now.
+export function sweep(folders, now = Date.now()) {
+  for (const runs of folders.filter(existsSync)) for (const name of readdirSync(runs)) {
+    const path = join(runs, name);
+    // Another tool may be removing it, too, and Windows keeps the files of a running program.
+    try { if (now - statSync(path).mtimeMs > UNUSED && !inUse(path)) rmSync(path, { recursive: true, force: true }); } catch { /* next time */ }
+  }
+}
+export const tooFull = (free) => (free < ROOM
+  ? `Stopped, nothing was run: only ${(free / 1024 ** 3).toFixed(1)} GB are free on the disk of ${tools}, and Kitewake's tools need 1.5 GB. Make room, then start again.` : '');
+function makeRoom() {
+  const own = join(tools, 'own');
+  sweep([tools, ...(existsSync(own) ? readdirSync(own).map((name) => join(own, name)) : [])].map((base) => join(base, 'run')));
+  const { bavail, bsize } = statfsSync(tools);
+  const problem = tooFull(bavail * bsize);
+  if (problem) fail(problem);
+}
+
 // ---- Building
 
 const hash = (...parts) => parts.reduce((h, part) => h.update(part).update('\0'), createHash('sha256')).digest('hex');
@@ -211,6 +244,7 @@ const hash = (...parts) => parts.reduce((h, part) => h.update(part).update('\0')
 // Writes the files to <base>/stage/<kind>. kind: "test" (with driver and checks) or "release".
 // The build ID covers the game's own files only, so a test build and a release of one game share it.
 export function stage(ws, kind, sources = gather(ws)) {
+  makeRoom();
   const { template } = engine();
   const folder = join(ws.base, 'stage', kind);
   const files = new Map([...sources].filter(([path]) => kind === 'test' || !onlyForTests(path)));
@@ -289,6 +323,7 @@ export async function testProgram(ws, sources) {
   const folder = join(runs, staged.all);
   const pack = join(folder, 'Kitewake.pck');
   const faulty = join(folder, 'had-errors');
+  use(folder);
   if (!existsSync(pack) || existsSync(faulty)) {
     const fresh = join(folder, 'new.pck');
     rmSync(faulty, { force: true });
@@ -299,7 +334,7 @@ export async function testProgram(ws, sources) {
   utimesSync(folder, new Date(), new Date());
   const old = readdirSync(runs).map((name) => join(runs, name)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs).slice(4);
   // Windows keeps the files of a program that still runs. They go next time.
-  for (const path of old) try { rmSync(path, { recursive: true, force: true }); } catch { /* next time */ }
+  for (const path of old) try { if (!inUse(path)) rmSync(path, { recursive: true, force: true }); } catch { /* next time */ }
   return { ...staged, folder, stage: staged.folder, pack, exe: join(folder, program('Kitewake')) };
 }
 // A link instead of a copy where the disk allows it: the program is 77 MB.
