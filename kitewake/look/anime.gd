@@ -17,20 +17,25 @@ const KINDS := {"wall": 8, "roof_straw": 7, "thatch": 7, "wood": 4, "stone": 5, 
 static func painted(mesh: Mesh, skin: Dictionary = {}) -> Mesh:
 	var copy := mesh.duplicate() as Mesh
 	for i in copy.get_surface_count():
-		var old := copy.surface_get_material(i) as BaseMaterial3D
-		var paint := ShaderMaterial.new()
-		paint.shader = preload("res://look/anime.gdshader")
-		if old != null:
-			paint.set_shader_parameter(&"tint", skin.get(old.resource_name, old.albedo_color))
-			if old.albedo_texture != null:
-				paint.set_shader_parameter(&"picture", old.albedo_texture)
-			for start in KINDS:
-				if old.resource_name.begins_with(start):
-					paint.set_shader_parameter(&"kind", KINDS[start])
-			if old.emission_enabled or old.resource_name == "lamp":
-				paint.set_shader_parameter(&"glow", 0.95)
-		copy.surface_set_material(i, paint)
+		copy.surface_set_material(i, paint(copy.surface_get_material(i) as BaseMaterial3D, skin))
 	return copy
+
+
+## The anime material for one material of a model, for whoever needs no copy of the mesh: a copy goes through the
+## graphics card's memory and back, which is slow.
+static func paint(old: BaseMaterial3D, skin: Dictionary = {}) -> ShaderMaterial:
+	var made := ShaderMaterial.new()
+	made.shader = preload("res://look/anime.gdshader")
+	if old != null:
+		made.set_shader_parameter(&"tint", skin.get(old.resource_name, old.albedo_color))
+		if old.albedo_texture != null:
+			made.set_shader_parameter(&"picture", old.albedo_texture)
+		for start in KINDS:
+			if old.resource_name.begins_with(start):
+				made.set_shader_parameter(&"kind", KINDS[start])
+		if old.emission_enabled or old.resource_name == "lamp":
+			made.set_shader_parameter(&"glow", 0.95)
+	return made
 
 
 ## Outlined a thing in the old ink look. The world has no lines now (D45): does nothing, and goes once

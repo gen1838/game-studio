@@ -27,6 +27,9 @@ static var _shared: Dictionary[String, Texture2D] = {}
 static var _looks: Dictionary[String, Dictionary] = {}
 ## The paints of join_far(), for a sun without shadows.
 static var _summed: Dictionary[String, ShaderMaterial] = {}
+## The corners of meshes, by mesh and surface. A mesh lives in the graphics card's memory, and reading it back from there
+## is slow on a real card, so it is done once and not for every place where the thing stands.
+static var _corners: Dictionary[String, Array] = {}
 
 
 static func about(called: String) -> Dictionary:
@@ -40,6 +43,7 @@ static func use_list(list: Dictionary) -> void:
 	_list = list
 	_models.clear()
 	_looks.clear()
+	_corners.clear()
 
 
 static func names() -> Array:
@@ -138,10 +142,11 @@ static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D
 		taken.append(called)
 		var model := _model(called)
 		var two := model.any(func(part: Dictionary) -> bool: return part["far"])
+		var plain := stand_in(called, skin, alive).surface_get_arrays(0) if model.is_empty() and not grown(called) else []
 		for place: Transform3D in pieces[called]:
 			var here := "%s" % (place.origin / CELL).round() if two else ""
-			if model.is_empty() and not grown(called):
-				_pour(_group(groups, here, "plain", SkyLight.paint("paint", "models")), stand_in(called, skin, alive).surface_get_arrays(0), place, Color.WHITE)
+			if not plain.is_empty():
+				_pour(_group(groups, here, "plain", SkyLight.paint("paint", "models")), plain, place, Color.WHITE)
 			for i in model.size():
 				if grown(called) and model[i]["far"]:
 					continue
@@ -229,6 +234,14 @@ static func _group(groups: Dictionary[String, Dictionary], where: String, kind: 
 	return groups[which]
 
 
+## The list is the caller's own, what is in it is not: put another array there and do not change the one you find.
+static func _arrays_of(mesh: Mesh, surface: int) -> Array:
+	var key := "%d %d" % [mesh.get_instance_id(), surface]
+	if not _corners.has(key):
+		_corners[key] = mesh.surface_get_arrays(surface)
+	return _corners[key].duplicate()
+
+
 static func _pour(all: Dictionary, arrays: Array, at: Transform3D, tint: Color) -> void:
 	if not all.has("at"):
 		all.merge({"at": PackedVector3Array(), "normal": PackedVector3Array(), "color": PackedColorArray(), "uv": PackedVector2Array(), "index": PackedInt32Array()})
@@ -239,12 +252,13 @@ static func _pour(all: Dictionary, arrays: Array, at: Transform3D, tint: Color) 
 	for on in points:
 		room = room.expand(on)
 	all.get_or_add("corners", []).append_array(SkyBrow.corners(at, room))
-	var turn := at.basis.orthonormalized()
-	for way: Vector3 in arrays[Mesh.ARRAY_NORMAL]:
-		all["normal"].append(turn * way)
+	all["normal"].append_array(Transform3D(at.basis.orthonormalized(), Vector3.ZERO) * (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array))
 	var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
-	for i in points.size():
-		all["color"].append(colours[i] * tint if not colours.is_empty() else tint)
+	if tint == Color.WHITE and not colours.is_empty():
+		all["color"].append_array(colours)
+	else:
+		for i in points.size():
+			all["color"].append(colours[i] * tint if not colours.is_empty() else tint)
 	var spread: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
 	if spread.is_empty():
 		spread.resize(points.size())
@@ -313,39 +327,39 @@ static func _look(key: String, part: Dictionary, skin: Dictionary, moves: Dictio
 	if not _looks.has(key):
 		if part["far"] and skin.has("roof_far"): # near roofs have dark ink between their tiles, far ones its colour instead
 			skin = skin.merged({"roof": skin["roof_far"]}, true)
-		var painted := AnimeLook.painted(part["mesh"], skin)
-		if part.has("kinds"):
-			for i in painted.get_surface_count():
-				painted.surface_get_material(i).set_meta(&"kinds", true)
-		var mesh := _fewer(painted)
+		var paints: Array[ShaderMaterial] = []
+		for i in (part["mesh"] as Mesh).get_surface_count():
+			paints.append(AnimeLook.paint(part["mesh"].surface_get_material(i) as BaseMaterial3D, skin))
+			if part.has("kinds"):
+				paints[i].set_meta(&"kinds", true)
+		var mesh := _fewer(part["mesh"], paints)
 		for i in mesh.get_surface_count():
 			if not moves.values().all(func(move: float) -> bool: return move == 0.0): # what stands still shares its paint
 				mesh.surface_set_material(i, mesh.surface_get_material(i).duplicate())
 				for move: String in moves:
 					(mesh.surface_get_material(i) as ShaderMaterial).set_shader_parameter(move, moves[move])
-		for i in painted.get_surface_count():
-			for move: String in moves:
-				(painted.surface_get_material(i) as ShaderMaterial).set_shader_parameter(move, moves[move])
 		_looks[key] = {"mesh": mesh}
 	return _looks[key]
 
 
 ## The same mesh with one surface for all its materials that differ in colour only: the colour goes into the corners.
 ## A surface in the sun is drawn twice, once for the light and once for the shadow, so each one saved counts double.
-static func _fewer(mesh: Mesh) -> Mesh:
+static func _fewer(mesh: Mesh, paints: Array[ShaderMaterial]) -> Mesh:
 	var groups: Dictionary[String, Dictionary] = {}
 	for surface in mesh.get_surface_count():
-		_pour_surface(groups, "", mesh, surface, Transform3D.IDENTITY)
+		_pour_surface(groups, "", mesh, surface, Transform3D.IDENTITY, Color.WHITE, paints[surface])
 	var less := ArrayMesh.new()
 	for which in groups:
-		less.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays(groups[which]))
+		var arrays := _arrays(groups[which])
+		less.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		_corners["%d %d" % [less.get_instance_id(), less.get_surface_count() - 1]] = arrays
 		less.surface_set_material(less.get_surface_count() - 1, groups[which]["paint"])
 	return less
 
 
 ## Corner colours as a model's file has them, as the screen shows them.
 static func _on_screen(arrays: Array, tint: Color, alpha: float) -> PackedColorArray:
-	var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+	var colours: PackedColorArray = (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).duplicate() if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
 	if colours.is_empty():
 		colours.resize(arrays[Mesh.ARRAY_VERTEX].size())
 		colours.fill(Color.WHITE)
@@ -362,18 +376,18 @@ static func kinds() -> ShaderMaterial:
 	return paint
 
 
-static func _pour_surface(groups: Dictionary[String, Dictionary], where: String, mesh: Mesh, surface: int, at: Transform3D, tone := Color.WHITE) -> void:
-	var paint := mesh.surface_get_material(surface) as ShaderMaterial
+static func _pour_surface(groups: Dictionary[String, Dictionary], where: String, mesh: Mesh, surface: int, at: Transform3D, tone := Color.WHITE, other: ShaderMaterial = null) -> void:
+	var paint := other if other != null else mesh.surface_get_material(surface) as ShaderMaterial
 	if paint == kinds():
-		_pour(_group(groups, where, "kinds", paint), mesh.surface_get_arrays(surface), at, tone)
+		_pour(_group(groups, where, "kinds", paint), _arrays_of(mesh, surface), at, tone)
 		return
 	if paint.shader == SkyLight.paint("paint", "models").shader: # _fewer has been here: its colours are the screen's
-		_pour(_group(groups, where, "plain", paint), mesh.surface_get_arrays(surface), at, tone)
+		_pour(_group(groups, where, "plain", paint), _arrays_of(mesh, surface), at, tone)
 		return
 	var tint: Variant = paint.get_shader_parameter("tint")
 	var glows: bool = paint.get_shader_parameter("glow") != null
 	if paint.has_meta(&"kinds") and not glows and paint.get_shader_parameter("picture") == null: # one draw for whatever they are made of
-		var arrays := mesh.surface_get_arrays(surface)
+		var arrays := _arrays_of(mesh, surface)
 		arrays[Mesh.ARRAY_COLOR] = _on_screen(arrays, Color.WHITE, 1.0) # their corners hold the whole colour
 		var kind: Variant = paint.get_shader_parameter("kind")
 		if kind != null and int(kind) >= 0:
@@ -384,7 +398,7 @@ static func _pour_surface(groups: Dictionary[String, Dictionary], where: String,
 		_pour(_group(groups, where, "kinds", kinds()), arrays, at, tone)
 		return
 	if paint.get_shader_parameter("picture") == null: # sky/shaders/paint.gdshader draws the same tones, and lamps too
-		var arrays := mesh.surface_get_arrays(surface)
+		var arrays := _arrays_of(mesh, surface)
 		arrays[Mesh.ARRAY_COLOR] = _on_screen(arrays, tint if tint is Color else Color.WHITE, 0.3 if glows else 1.0)
 		var plain := SkyLight.paint("paint", "models")
 		plain.set_shader_parameter("glow", 0.95)
@@ -394,7 +408,7 @@ static func _pour_surface(groups: Dictionary[String, Dictionary], where: String,
 	if not groups.has(where + "|" + kind):
 		paint = paint.duplicate()
 		paint.set_shader_parameter("tint", Color.WHITE)
-	_pour(_group(groups, where, kind, paint), mesh.surface_get_arrays(surface), at, ((tint as Color).srgb_to_linear() if tint is Color else Color.WHITE) * tone)
+	_pour(_group(groups, where, kind, paint), _arrays_of(mesh, surface), at, ((tint as Color).srgb_to_linear() if tint is Color else Color.WHITE) * tone)
 
 
 ## A plain shape of the right size, until the owner has chosen a style and the model is there.

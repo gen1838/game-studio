@@ -80,8 +80,19 @@ func run(file: String, t: Check) -> void:
 		load("res://core/preparing.gd").set(&"on", false)
 		summary.append("without the cover: nothing is prepared")
 	if asked.get("first_day", false):
-		var number := 1000 + int(Time.get_unix_time_from_system()) % 1000000
-		summary.append("first day: %d shaders changed by the number %d, so nothing compiled before can be used again" % [_as_on_the_first_day("res://", number), number])
+		var number: int = asked.get("day", 0)
+		if number == 0:
+			number = 1000 + int(Time.get_unix_time_from_system()) % 1000000
+		summary.append("first day: %d shaders changed by the number %d, so nothing compiled before can be used again" % [as_on_the_first_day("res://", number), number])
+		# The changed shaders have other names, so the game's own list does not fit them.
+		var list := "res://tests/days/%d.json" % number
+		if FileAccess.file_exists(list) and ResourceLoader.exists("res://core/lean_shaders.gd"):
+			summary.append("  empty cache files laid out for them: %d" % load("res://core/lean_shaders.gd").call(&"lay_out", list))
+		else:
+			summary.append("  no list of names for this number: the engine compiles all variants, slower than in the player's game")
+	if asked.get("parts", false):
+		summary.append_array(await _parts(asked["flights"][0]))
+		_write(out, summary) # already now: the flights may take too long
 	for flight: String in asked["flights"]:
 		_times.clear()
 		_starts.clear()
@@ -97,12 +108,83 @@ func run(file: String, t: Check) -> void:
 		for i in 30:
 			await get_tree().process_frame
 	_file.close()
-	var text := "\n".join(summary)
-	var note := FileAccess.open(out.path_join("summary.txt"), FileAccess.WRITE)
-	note.store_string(text + "\n")
-	note.close()
+	_write(out, summary)
 	for line: String in summary:
 		print("MEASURE %s" % line)
+
+
+func _write(out: String, summary: PackedStringArray) -> void:
+	var note := FileAccess.open(out.path_join("summary.txt"), FileAccess.WRITE)
+	note.store_string("\n".join(summary) + "\n")
+	note.close()
+
+
+## What the start of a flight is made of, one part after the other and without the cover. After this the first flight is
+## no first flight any more, so its start says nothing. By their paths, because this folder has to fit earlier commits.
+func _parts(flight: String) -> PackedStringArray:
+	var said := PackedStringArray(["parts of a start, in ms (the start of %s below is a second one)" % flight])
+	var pieces: GDScript = load("res://sky/pieces.gd")
+	var from := Time.get_ticks_usec()
+	var biggest: Mesh = null
+	for called: String in pieces.call(&"names"):
+		for part: Dictionary in pieces.call(&"_model", called):
+			var mesh: Mesh = part["mesh"]
+			if biggest == null or mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size() > biggest.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size():
+				biggest = mesh
+	said.append("  all models of the list: %.0f" % _since(from))
+	from = Time.get_ticks_usec()
+	for i in 20:
+		biggest.surface_get_arrays(0)
+	said.append("  one mesh of %d corners back from the graphics card: %.2f" % [biggest.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size(), _since(from) / 20.0])
+	from = Time.get_ticks_usec()
+	for file in ResourceLoader.list_directory("res://sky/baked"):
+		load("res://sky/baked/" + file)
+	said.append("  all finished islands from the disk: %.0f" % _since(from))
+	var cover: bool = load("res://core/preparing.gd").get(&"on")
+	load("res://core/preparing.gd").set(&"on", false)
+	for i in 2:
+		from = Time.get_ticks_usec()
+		Game.start_flight(flight, 1)
+		said.append("  building %s, time %d: %.0f" % [flight, i + 1, _since(from)])
+		Game.to_harbour()
+	for i in 2:
+		said.append(await _end_parts(flight, i + 1))
+	load("res://core/preparing.gd").set(&"on", cover)
+	return said
+
+
+## The end of a won flight, piece by piece, as Game.finish_flight() does it, but without its file.
+func _end_parts(flight: String, time: int) -> String:
+	Game.start_flight(flight, 1)
+	for i in 10:
+		await RenderingServer.frame_post_draw
+	var said := PackedStringArray()
+	var from := Time.get_ticks_usec()
+	Game.progress["flights"][flight] = {"won": true, "best_seconds": 1.0}
+	Events.flight_ended.emit(flight, true)
+	said.append("flight_ended %.1f" % _since(from))
+	from = Time.get_ticks_usec()
+	Game.world.clear()
+	said.append("clearing the world %.1f" % _since(from))
+	Game.phase = Game.HARBOUR
+	for link: Dictionary in Events.phase_changed.get_connections():
+		from = Time.get_ticks_usec()
+		(link["callable"] as Callable).call(Game.FLYING, Game.HARBOUR)
+		if _since(from) >= 0.5:
+			var whose: Object = (link["callable"] as Callable).get_object()
+			said.append("%s %.1f" % [(whose.get_script() as Script).resource_path.get_file() if whose != null and whose.get_script() != null else "?", _since(from)])
+	from = Time.get_ticks_usec()
+	await RenderingServer.frame_pre_draw
+	said.append("rest until drawing, where the old world is let go %.1f" % _since(from))
+	for i in 3:
+		from = Time.get_ticks_usec()
+		await RenderingServer.frame_post_draw
+		said.append("picture %.1f" % _since(from))
+	return "  end of %s, time %d: %s" % [flight, time, ", ".join(said)]
+
+
+func _since(from: int) -> float:
+	return (Time.get_ticks_usec() - from) / 1000.0
 
 
 ## Waits at the title until core/ahead.gd has read everything. Nobody may see that in the title's picture.
@@ -195,12 +277,12 @@ func _count(whole: float, scripts: float, draw: float, wait: float) -> void:
 
 ## Makes this run count as a first day: the graphics driver, too, keeps what it has compiled, by the shader's text.
 ## Each shader of the game gets a sum that never changes the picture, with a number of its own for this run.
-func _as_on_the_first_day(folder: String, number: int) -> int:
+func as_on_the_first_day(folder: String, number: int) -> int:
 	var changed := 0
 	for entry in ResourceLoader.list_directory(folder):
 		var path := folder.path_join(entry)
 		if entry.ends_with("/"):
-			changed += _as_on_the_first_day(path.trim_suffix("/"), number)
+			changed += as_on_the_first_day(path.trim_suffix("/"), number)
 		elif entry.get_extension() == "gdshader":
 			var shader: Shader = load(path)
 			var into := "COLOR" if shader.get_mode() == Shader.MODE_SKY else "ALBEDO"

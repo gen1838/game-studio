@@ -37,9 +37,12 @@ func _init() -> void:
 	visible = false
 
 
-## Every way in which this node is drawn, and whether it is there now makes no difference.
+## Every way in which this node is drawn, and whether it is there now makes no difference. None with `layers` 0:
+## no camera ever sees that, as the ink outlines in the new look.
 static func ways(node: GeometryInstance3D) -> PackedStringArray:
 	var found := PackedStringArray()
+	if node.layers == 0:
+		return found
 	var many := node as MultiMeshInstance3D
 	var mesh := _mesh(node)
 	if mesh == null:
@@ -148,8 +151,9 @@ func begin(world: World) -> void:
 	for i in wanted.size():
 		if run != _run or not is_instance_valid(world.camera):
 			break
-		if is_instance_valid(wanted[i]):
-			drawing = ways(wanted[i])[0]
+		var now: PackedStringArray = ways(wanted[i]) if is_instance_valid(wanted[i]) else PackedStringArray()
+		if not now.is_empty():
+			drawing = now[0]
 			var stand_ins: Array[Node] = []
 			for camera in _cameras(world):
 				stand_ins.append(_copy(wanted[i]))
