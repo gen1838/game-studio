@@ -11,24 +11,25 @@ Simulated defenders lost Ilka in all 20 fights, 19 of them in the first wave (np
 1. **Shoot the raider.** That is the only way to stop a volley. Flying in between is no rule, and no text may suggest it.
 2. **One hit from his dive until he has passed her, and he flies home for good.** Before his first bolt, no volley comes. After it, the volley counts, but he still goes.
 3. Outside an attack he weaves and has 40 hull, as before.
-4. **Whistle 3.5 s, from 190 m; 10 s of pause after each volley.** With "Time to dodge: longer", the distance grows as well.
+4. **Whistle 5 s, from 235 m; 10 s of pause after each volley.** With "Time to dodge: longer", the distance grows as well, up to 330 m.
 5. **Ilka falls at the fourth volley of a wave,** a quarter of her hull each. Full again after each wave.
 6. **Three waves: 2, 2 and 3 raiders,** one attacking at a time, 25 s between waves. Each wave is a checkpoint.
 7. **Length:** 35 to 70 s a wave, 3 to 4 minutes with the gaps. Ilka keeps circling the rim until the second wave is over; only then does she turn into her column.
 
 ## A good defender
 
-Seconds count from the start of a dive. They are reckoned from one trace: go by the event, not the clock.
+**Stay near her, hear the whistle, turn round, shoot at him as he comes.** Nothing else may be needed. My first recipe was to wait 200 m behind her and be passed. A defender without delay or error stopped 3 of 48 attacks with it (npc): Ilka is slower than he can comfortably fly, so he always drifts up to her. Braking or circling to fall back would have been a hidden demand.
+
+Seconds count from the whistle and are reckoned, not flown.
 
 | When | He does |
 |---|---|
-| Between attacks | 200 m behind Ilka, 50 m above her, 28 to 30 m/s, in S-bends of at most 45 degrees either side. Saves his shots |
-| 0 s, a raider dives | Nose on Ilka. Flies straight, 15 m beside the line from raider to Ilka. Looks in the mirror |
-| About 4 to 6 s, whistle | Nose slightly down, 32 m/s or more. Does not turn round |
-| About 1 s later, he passes | He appears within 20 degrees of the nose. Aim ahead of him at once |
-| Up to 2.5 s more | Bursts of three. First bolt within 0.5 s of his passing (expert), 1 (beginner), 1.5 (clumsy) |
-| A hit | Let him go. Back to the place behind her |
-| No hit | Keep shooting until he has passed her, then climb back during the pause |
+| Between attacks | Within 80 m of Ilka, a little above her, 28 m/s, in easy bends round her. Saves his shots |
+| 0 s, whistle, raider 235 m from her | Turns towards him the shorter way, after his own delay |
+| About 3 to 3.5 s | The raider is in front, 60 to 100 m away. He flies straight and does not weave |
+| Until 5 s | Shoots as soon as the nose is on him, and goes on until they have passed each other |
+| A hit | Lets him go. Back to her |
+| No hit | Turns after him and shoots until he has passed her. A late hit still sends him home |
 
 Check first with a pilot without delay or error. If he stops fewer than 9 of 10 attacks, the rules are wrong, not the people.
 
@@ -42,7 +43,7 @@ Check first with a pilot without delay or error. If he stops fewer than 9 of 10 
 | Nobody there | 0, lost within 120 s | 0 |
 
 - Beginner: median 3 to 4.5 minutes from the first dive to the end of the last wave.
-- **Too hard:** `guarded_volleys` 5, then `metal_warning` 4 from 205 m. **Too easy** (clumsy 16 or more without losing a wave): `guarded_volleys` 3. One change at a time.
-- **Second turn:** in the third wave, compare staying behind her with climbing ahead. If staying is neither 20 s slower nor lost more often, the wave stays, but no longer counts as a second turn.
+- **Too hard:** `metal_warning` 6 from 265 m, then `guarded_volleys` 5. **Too easy** (clumsy 16 or more without losing a wave): `guarded_volleys` 3. One change at a time.
+- **Second turn:** in the third wave, compare staying near her with climbing ahead. If staying is neither 20 s slower nor lost more often, the wave stays, but no longer counts as a second turn.
 
-A person must still say whether the raider can be seen coming in the mirror.
+A person must still say whether the whistle and the mirror make them turn round.

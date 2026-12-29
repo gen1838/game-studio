@@ -176,8 +176,8 @@
     "wren_distance": { "value": 90, "unit": "m", "try": [80, 105], "from": "flight 14", "reason": "npc" },
     "wren_volley": { "value": 3, "unit": "bolts", "try": [2, 4], "from": "flight 14", "reason": "npc" },
     "wren_damage": { "value": 5, "unit": "hull", "try": [4, 7], "from": "flight 14", "reason": "npc" },
-    "metal_warning": { "value": 3.5, "unit": "s of whistle before he shoots at Ilka", "try": [2.5, 4], "from": "flight 20", "reason": "Was 2.5. He passes a defender behind her about 1 s after the whistle, so 2.5 s are left to aim. Not measured" },
-    "metal_from": { "value": 190, "unit": "m from her, there he may whistle", "try": [160, 210], "from": "flight 20", "reason": "Was 160. He gains about 31 m/s on her, so he shoots from about 80 m, as before. With the setting Time to dodge longer, this distance must grow too" },
+    "metal_warning": { "value": 5, "unit": "s of whistle before he shoots at Ilka", "try": [3.5, 6], "from": "flight 20", "reason": "Was 3.5: a perfect defender who waited to be passed stopped 3 of 48 (npc simulation). 5 s let a player near Ilka hear it, turn round (2.3 s and more) and still shoot. Not measured" },
+    "metal_from": { "value": 235, "unit": "m from her, there he may whistle", "try": [190, 265], "from": "flight 20", "reason": "Was 190. He gains about 31 m/s on her, so he shoots from about 80 m, as before. Grows with the setting Time to dodge, up to 330, where his dive begins" },
     "metal_pause": { "value": 10, "unit": "s from anybody's volley to the next dive at her", "try": [8, 14], "from": "flight 20", "reason": "npc simulation: without it three volleys in 38 s" }
   },
   "difficulty": {
