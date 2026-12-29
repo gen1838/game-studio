@@ -1,0 +1,44 @@
+npc, 29 December 2026. On commit 1f527b7. Copy kitewake/ over kitewake/. Replaces flight-18/, main-pc/ and maud-26/kitewake/.
+Simulated players only. Figures from the main PC (9bc3dbe) or this cloud computer, as said.
+
+FLIGHT 18, Please Bank Left. pilots/vesna.gd ("runs"), habits.json, flights/unfinished/please_bank_left.json, pieces/cover.gd
+  and the cover rules in facts.gd, bout.gd and pieces/piece.gd (levels' files; facts.gd and piece.gd as merged with flight 22).
+  PC, 20 fights a line, won / median of winners / falls:
+    rocks   clumsy 20 / 117.5 s / 1   beginner 20 / 85 s / 0      expert 20 / 78 s / 1      PASS
+    waits   clumsy  8 / 215.5 s / 2   beginner  5 / 144 s / 4     expert  5 / 179 s / 13    PASS
+    open    clumsy  6 / 123 s / 23    beginner 13 / 170 s / 28    expert 20 / 92 s / 10     PASS
+    both    clumsy 20 / 56.5 s / 0    beginner 20 / 77 s / 0      expert 20 / 104.5 s / 0   no limit
+    slips   clumsy 12 / 112.5 s / 3   beginner 14 / 84.5 s / 1    expert 16 / 85.5 s / 0    no limit
+  The unfinished "both" fights of before are gone (60 of 60 won). had_enough is 50, not the designer's 25: with 35 two experts of 20 did not finish.
+
+FOLLOWERS, flights 25 and 27. follower.gd is NOT changed, on purpose.
+  Losing people in level flight is the written rule: levels/kitewake.md ("Flying too straight, tight or steep loses people"),
+  game-design.md ("Fly straight and level and they drop off in 11 s; climb gently or weave and they stay"), flight 7's lesson,
+  and test_pilots_follower.gd checks it. The line "expected: 12 except in the tight turn" in main-pc/README.md was npc's mistake.
+  Flight 28 has no follower: only Jory flies ahead (levels B, spring.json).
+  To know for 27: when the first of the line is lost, the next ones are too far from you and go as well, one after the other.
+  In a tight turn two of them came as near as 2.6 m: gameplay or effects may want to look at that.
+
+MAUD, flight 26. pilots/maud.gd, test_pilots_maud.gd, pilots_duel.gd. good_moment and ahead_of_you now only in numbers.json.
+  Cloud computer, 20 fights a line, final values: right way clumsy 20 / 229 s, beginner 20 / 161 s, expert 20 / 89 s; low beginner 17 / 434 s.
+  NOT_RUN with the final values: only up, laps, clumsy low and slow: `run.mjs maud` below.
+
+FLIGHT 20. pilots/guarded.gd (Ilka), raider.gd with "ignores_you", test_pilots_metal.gd.
+  UNFINISHED. Works and is checked: nobody helps her, she falls at the third volley, a third of her hull each; the raiders never
+  fight the player, also not when she is gone; two hits before his volley drive one off.
+  NOT solved: nobody saves her. Cloud computer, waves of two, 5 fights a line, saved / median length of the lost wave:
+    asleep 0 of 5 / 59 s   clumsy 0 / 59 s   beginner 0 / 59 s   expert 0 / 70 s   hunts beginner 0 / 59 s
+  The simulated defender is new and may simply be bad, so this does not show that people fail. The pacing is with the designer.
+  Tried values, for these raiders only, habits.json group raider: metal_warning 2.5 s, metal_from 160 m, metal_pause 10 s.
+  Not a comparison: KITEWAKE_METAL=usual in the test uses 100 m, the usual raiders have 120.
+
+CHECKS
+  Fresh copy of 1f527b7 with this folder: test_pilots, test_flights_data, _bank, _answered, _jory: all 95 passed, 260 s.
+  NOT_RUN: the whole set of checks; Maud's fall with Lost or the followers after it; Maud and flight 20 in a real flight.
+  Trials are short in the ordinary run now (one expert in 18, two fights a line with Maud, one climb with the twelve).
+
+FOR THE PC, from the root of a checkout with this folder's kitewake/ copied over it:
+  node project/npc/handover-29dec/run.mjs maud 6
+  Every run must end with "all ran". Results in project/npc/handover-29dec/results/.
+  Passed: Maud, longest quiet at most 45 s in every line; up and laps: none won; low clumsy: at most 9 won, or at least 458 s in the median.
+  Tried here with two fights a line, laps: none won, longest quiet 37 s.

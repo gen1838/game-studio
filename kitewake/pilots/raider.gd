@@ -5,6 +5,8 @@ extends Rival
 ## - wren: little hull, three light bolts from near by.
 ## - heron: shoots circles. When his pennant goes up he has seen how you turn, and aims from about 200 m at where
 ##   that turn will take you. Whoever goes on evenly flies into it, whoever slips or turns another way does not.
+## {"target": "ilka", "ignores_you": true}: after her metal in flight 20, with `fight.metal_raider_hull`. He never fights you,
+## also when she is gone, and is open to you while he attacks her.
 ## Several of them take turns, see `_my_turn` in rival.gd.
 ## Numbers: group `raider` in rules/numbers.json, named after the bird, then pilots/habits.json, then `first_rival`.
 
@@ -16,7 +18,11 @@ const PLACES := {
 			&"attack_distance_max": "wren_distance", &"attack_distance_min": "wren_nearest"},
 }
 
+## After metal he whistles earlier and from further away, or nobody could come between.
+const METAL := {&"hull": "fight.metal_raider_hull", &"warning_time": "raider.metal_warning", &"attack_distance_max": "raider.metal_from", &"metal_pause": "raider.metal_pause"}
+
 var bird := "gannet"
+var ignores_you := false
 
 
 func _init() -> void:
@@ -29,13 +35,27 @@ func setup(entry: Dictionary) -> void:
 	if not PLACES.has(bird):
 		push_error("Raider: there is no bird called \"%s\"" % bird)
 		bird = "gannet"
+	ignores_you = bool(entry.get("ignores_you", false))
+	if ignores_you and str(entry.get("target", "")).is_empty():
+		push_error("Raider: \"ignores_you\" needs a \"target\"")
 	_known.clear()
 	super(entry)
 
 
 func _places_of(key: StringName) -> Array[String]:
+	if ignores_you and METAL.has(key):
+		return [METAL[key]]
 	var own: Dictionary = PLACES[bird]
 	return ["raider." + own[key]] if own.has(key) else super(key)
+
+
+## One attack on her, then a pause for all of them: time to come back to her.
+func _my_turn() -> bool:
+	if ignores_you:
+		for other: Rival in _company():
+			if other.target == target and other.state != FALL and other.rested() < number(&"metal_pause"):
+				return false
+	return super()
 
 
 ## The heron has no patience for your tail. In all else impatience works as it does for everybody.

@@ -1,0 +1,4 @@
+Fights with Maud, for the main PC. From the root of this checkout:
+  node project/npc/handover-29dec/run.mjs maud 6
+Every run must end with "all ran". Results: project/npc/handover-29dec/results/. Limits: NOTES.txt beside it, last lines.
+Usual rules: at most half the processor, below normal priority, only in Documents\Kitewake\helper.
