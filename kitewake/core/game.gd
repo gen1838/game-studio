@@ -86,6 +86,9 @@ func start_flight(flight_name: String, with_seed: int = 1) -> void:
 	world.build(flight_name)
 	_enter(FLYING)
 	Events.flight_started.emit(flight, seed_value)
+	# The look may change layers and materials of what now stands there. At once and before the flight is prepared,
+	# or ways of drawing would be prepared that are not used, and those that are used would be missing.
+	get_tree().call_group(&"look_switch", &"refresh")
 	_preparing.begin(world)
 
 
