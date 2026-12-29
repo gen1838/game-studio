@@ -90,6 +90,8 @@ func build(flight_name: String) -> void:
 		runner.process_physics_priority = -50
 		_add_extra(runner, "Runner")
 	_out_of_mirror()
+	# Before the flight is prepared, or its cover would prepare what the look then draws in another way.
+	get_tree().call_group(&"look_switch", &"refresh")
 
 
 ## The mirror hangs just behind the player's own kite, whose wing would hide part of what follows.

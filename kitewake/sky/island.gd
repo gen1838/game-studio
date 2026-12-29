@@ -90,15 +90,31 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		paint.set_shader_parameter(called, Color.html(colours[called]))
 	paint.set_shader_parameter("band", style.get("band", 0.05))
 	paint.set_shader_parameter("columns", style.get("columns", 0.0))
-	_add(baked.near_rock, paint, 0.0, FAR)
-	_add(baked.far_rock, paint, FAR, 0.0).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var soft := _soft(id, place)
+	_either(_add(baked.near_rock, paint, 0.0, FAR), soft.near_rock if soft != null else null)
+	var far := _add(baked.far_rock, paint, FAR, 0.0)
+	_either(far, soft.far_rock if soft != null else null)
+	far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_show_in_mirror(id, paint)
 	if baked.things != null:
-		_add(baked.things, SkyLight.paint("paint"), 0.0, THINGS_FAR)
+		_either(_add(baked.things, SkyLight.paint("paint"), 0.0, THINGS_FAR), soft.things if soft != null else null)
 	if baked.plants != null:
-		brow.add(_add(baked.plants, SkyLight.paint("paint"), 0.0, PLANTS_FAR), SkyBrow.corners_of(baked.plants))
+		var plants := _add(baked.plants, SkyLight.paint("paint"), 0.0, PLANTS_FAR)
+		brow.add(plants, SkyBrow.corners_of(baked.plants))
+		if soft != null: # a node of its own for the switch, as SkyBrow shows and hides the plants themselves
+			var clumps := _look_node(&"look_old")
+			for node in get_children():
+				if node is MeshInstance3D and (node as MeshInstance3D).mesh == baked.plants:
+					node.reparent(clumps, false)
 	if baked.cloth != null:
-		_add(baked.cloth, SkyLight.paint("cloth"), 0.0, THINGS_FAR)
+		_either(_add(baked.cloth, SkyLight.paint("cloth"), 0.0, THINGS_FAR), soft.cloth if soft != null else null)
+	if soft != null:
+		var grass := SkyGrass.new()
+		grass.name = "Grass"
+		grass.setup(soft, SkyLight.paint("grass", id), PLANTS_FAR)
+		grass.add_to_group(&"look_new")
+		grass.visible = false
+		add_child(grass)
 	var skin := {"wall": Color.html(colours["wall"]), "roof": Color.html(colours["roof"]), "trim": Color.html(colours["trim"])}
 	if colours.has("roof_far"):
 		skin["roof_far"] = Color.html(colours["roof_far"])
@@ -110,19 +126,21 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 	for gone: String in place.get("without", []): # a flight's "changes" may take something away
 		pieces.erase(gone)
 	SkyPieces.join_far(pieces, skin, self, true)
-	var swap := SkyIslandFar.new()
-	for node: Node in [swap, swap.near, swap.far]:
-		add_child(node)
-	SkyPieces.join_far(pieces, skin, swap.far, false)
-	var joined := SkyPieces.join(pieces, skin, alive, swap.near)
-	for node: Node in swap.near.get_children():
-		brow.add(node as GeometryInstance3D, node.get_meta(&"corners"))
-	for called: String in pieces:
-		if called in joined:
-			continue
-		for node in SkyPieces.show(called, pieces[called], skin, alive, steam):
-			node.layers = SkyLight.LAND_LAYER
-			(swap.near if SkyPieces.keeps_still(called) else self).add_child(node, true)
+	var today := self as Node3D
+	if soft != null:
+		today = _look_node(&"look_old")
+	_show_pieces(pieces, skin, alive, steam, today, brow)
+	for called: String in pieces: # what moves is the same node in both looks
+		if not SkyPieces.keeps_still(called) and not SkyPieces.grown(called):
+			for node in SkyPieces.show(called, pieces[called], skin, alive, steam):
+				node.layers = SkyLight.LAND_LAYER
+				add_child(node, true)
+	if soft != null:
+		for grown: String in pieces.keys().filter(SkyPieces.grown):
+			pieces.erase(grown)
+		SkyPieces.fresh = true
+		_show_pieces(pieces, skin, alive, steam, _look_node(&"look_new"), brow)
+		SkyPieces.fresh = false
 	if baked.brow.is_empty(): # shaped in a hurry
 		brow.free()
 	else:
@@ -137,6 +155,52 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 		fire.transform = at * Transform3D(Basis(Vector3.UP, PI * 0.5), HEARTH)
 		SkyLight.keep_out_of_mirror(fire)
 		add_child(fire)
+
+
+## All that keeps still, under `into`.
+func _show_pieces(pieces: Dictionary, skin: Dictionary, alive: bool, steam: float, into: Node3D, brow: SkyBrow) -> void:
+	var swap := SkyIslandFar.new()
+	for node: Node in [swap, swap.near, swap.far]:
+		into.add_child(node)
+	SkyPieces.join_far(pieces, skin, swap.far, false)
+	var joined := SkyPieces.join(pieces, skin, alive, swap.near)
+	for node: Node in swap.near.get_children():
+		brow.add(node as GeometryInstance3D, node.get_meta(&"corners"))
+	for called: String in pieces:
+		if called not in joined and (SkyPieces.keeps_still(called) or SkyPieces.grown(called)):
+			for node in SkyPieces.show(called, pieces[called], skin, alive, steam):
+				node.layers = SkyLight.LAND_LAYER
+				(swap.near if SkyPieces.keeps_still(called) else into).add_child(node, true)
+
+
+## What only one of the two looks has goes under a node like this one.
+func _look_node(group: StringName) -> Node3D:
+	var node := Node3D.new()
+	node.visible = group == &"look_old"
+	node.add_to_group(group)
+	add_child(node)
+	return node
+
+
+## What this island has besides for the new look, or null.
+func _soft(id: String, place: Dictionary) -> SoftIsland:
+	var path := "res://sky/baked/soft_%s.res" % id
+	if place.has("state") or not ResourceLoader.exists(path):
+		return null
+	var found := load(path) as SoftIsland
+	return found if found != null and found.key == IslandMaker.soft_key(baked) else null
+
+
+## `old` in today's look and the same place with `mesh` in the new one, hidden until the look is switched.
+func _either(old: MeshInstance3D, mesh: ArrayMesh) -> void:
+	if mesh == null:
+		return
+	var fresh := _add(mesh, old.material_override, old.visibility_range_begin, old.visibility_range_end)
+	if old.visibility_range_begin > 0.0:
+		fresh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fresh.visible = false
+	fresh.add_to_group(&"look_new")
+	old.add_to_group(&"look_old")
 
 
 ## The mirror's small picture shows the rock with a fifth of the triangles from any distance, in the same light but

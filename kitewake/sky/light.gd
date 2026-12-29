@@ -26,11 +26,15 @@ const MAIN_ONLY := 8
 const SHADOW_FAR := 620.0
 const NO_KITE := Vector4(0.0, -99999.0, 0.0, 0.0)
 
+## The table in use. look/soft/soft_look.gd puts another one here; its rows also have "su", "sk" and "gr", the light of
+## sun, sky and ground for look/soft/soft.gdshaderinc.
+static var hours: Array[Dictionary] = HOURS
 static var _paints: Dictionary[String, ShaderMaterial] = {}
 static var _pictures: Array[ImageTexture] = []
 
 var sea_level := 0.0
 var _hour := {}
+var _asked: Array = [9.0, 0.0]
 var _land_sun := DirectionalLight3D.new()
 var _sun := DirectionalLight3D.new()
 var _look := Environment.new()
@@ -135,6 +139,7 @@ func dress() -> void:
 	_ready_globals()
 	_dome.shader = load("res://sky/shaders/sky.gdshader")
 	_dome.set_shader_parameter("nz", _pictures[0])
+	_dome.set_shader_parameter("bl", _pictures[1]) # for look/soft/soft_sky.gdshader
 	var dome := Sky.new()
 	dome.sky_material = _dome
 	_look.background_mode = Environment.BG_SKY
@@ -159,12 +164,13 @@ func dress() -> void:
 
 ## 0 to 24.
 func set_hour(hour: float, weather := 0.0) -> void:
+	_asked = [hour, weather]
 	hour = fposmod(hour, 24.0)
 	var next := 0
-	while next < HOURS.size() and HOURS[next]["h"] <= hour:
+	while next < hours.size() and hours[next]["h"] <= hour:
 		next += 1
-	var a := HOURS[(next - 1 + HOURS.size()) % HOURS.size()]
-	var b := HOURS[next % HOURS.size()]
+	var a := hours[(next - 1 + hours.size()) % hours.size()]
+	var b := hours[next % hours.size()]
 	var share := smoothstep(0.0, 1.0, fposmod(hour - a["h"], 24.0) / fposmod(b["h"] - a["h"], 24.0))
 	_hour = {}
 	for field: String in a:
@@ -191,11 +197,23 @@ func set_hour(hour: float, weather := 0.0) -> void:
 	_tell_all(&"sun_dir", _sun.basis.z.normalized())
 	for field: String in COLOURS:
 		_tell_all(COLOURS[field], _hour[field])
+	if _hour.has("su"):
+		var grey := func(light: Array, share: float) -> Vector3:
+			var own := Vector3(light[0], light[1], light[2])
+			return own.lerp(Vector3.ONE * own.dot(Vector3(0.3, 0.6, 0.1)) * share, weather * 0.85)
+		tell(&"soft_sun", grey.call(_hour["su"], 0.35))
+		tell(&"soft_sky", grey.call(_hour["sk"], 0.95))
+		tell(&"soft_ground", grey.call(_hour["gr"], 0.8))
 	_look.ambient_light_color = _hour["amb"]
 	_look.ambient_light_energy = _hour["ae"]
 	_dome.set_shader_parameter("cover", weather)
 	_dome.set_shader_parameter("streak", _hour["lit"])
 	set_inside_cloud(0.0, 25.0, 10.0)
+
+
+## The same hour once more, after another table has been put into `hours`.
+func again() -> void:
+	set_hour(_asked[0], _asked[1])
 
 
 func set_sea(level: float) -> void:

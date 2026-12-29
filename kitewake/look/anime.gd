@@ -15,6 +15,8 @@ const LINE := 0.06
 ## Bent more than 20 degrees, an edge gets a line. So do two colours further apart than this, as roots of light.
 const BENT := 0.94
 const APART := 0.0075
+## For look/soft/soft_piece.gdshader: what a material's name says it is made of. The old look has no use for it.
+const KINDS := {"wall": 8, "roof_straw": 7, "thatch": 7, "wood": 4, "stone": 5, "metal": 9, "cloth": 0, "plant": 6, "kinds": -1}
 
 
 ## A copy of `mesh` with the anime material. `skin`: colours for materials by name, such as wall, roof and trim.
@@ -28,6 +30,9 @@ static func painted(mesh: Mesh, skin: Dictionary = {}) -> Mesh:
 			paint.set_shader_parameter(&"tint", skin.get(old.resource_name, old.albedo_color))
 			if old.albedo_texture != null:
 				paint.set_shader_parameter(&"picture", old.albedo_texture)
+			for start in KINDS:
+				if old.resource_name.begins_with(start):
+					paint.set_shader_parameter(&"kind", KINDS[start])
 			if old.emission_enabled or old.resource_name == "lamp":
 				paint.set_shader_parameter(&"glow", 0.95)
 		copy.surface_set_material(i, paint)

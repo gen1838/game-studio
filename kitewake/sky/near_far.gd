@@ -13,6 +13,9 @@ var places: Array[Transform3D] = []
 var tones: PackedColorArray = []
 ## Up to here a thing shows its near model and its ink.
 var until := FAR
+## The same for all things at once, for a look whose near models end sooner. Set by look/soft/soft_look.gd.
+static var most := INF
+var _most := INF
 var _eye := Vector3.INF
 var _near: PackedInt32Array = []
 var _sorted := false
@@ -28,13 +31,14 @@ func _process(_delta: float) -> void:
 ## Shows what someone at this place in the world sees.
 func sort_for(at: Vector3) -> void:
 	var eye := (get_parent() as Node3D).global_transform.affine_inverse() * at
-	if _sorted and eye.distance_to(_eye) < STEP:
+	if _sorted and eye.distance_to(_eye) < STEP and _most == most:
 		return
 	_eye = eye
+	_most = most
 	var near: PackedInt32Array = []
 	var far: PackedInt32Array = []
 	for i in places.size():
-		if places[i].origin.distance_to(eye) < until:
+		if places[i].origin.distance_to(eye) < minf(until, most):
 			near.append(i)
 		else:
 			far.append(i)
