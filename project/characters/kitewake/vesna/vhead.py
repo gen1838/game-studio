@@ -8,7 +8,7 @@ BODY=np.load(os.path.join(B.HERE,'vbody.npy'))
 def ellip(V): return nrm((V-[0,.004,.140])/np.array([.120,.110,.170])**2)
 def softn(V): return nrm((V-[0,.004,.165])/np.array([.115,.112,.122])**2)
 def skull():
-    h=B.FACE;V,F=h.build();k_=0*V[:,2];V=V.copy();V[:,:2]*=(1-.11*k_)[:,None];V[:,2]-=.005*k_;n=h.nring;m=(len(V)-1)//n;row=np.minimum(np.arange(len(V))//n,m);k0=5;E=ellip(V);N=nrm(E*.74+h.N*.26);u=nrm(V*[1,1,0]);N[row<k0]=nrm(np.where((row[row<k0]==k0-1)[:,None],h.N[row<k0]*.4+[0,-.2,-1.],u[row<k0]));N[row==k0]=nrm(E[row==k0]*.6+h.N[row==k0]*.4)
+    h=B.FACE;V,F=h.build();k_=0*V[:,2];V=V.copy();V[:,:2]*=(1-.11*k_)[:,None];V[:,2]-=.005*k_;n=h.nring;m=(len(V)-1)//n;row=np.minimum(np.arange(len(V))//n,m);k0=5;fr=(V[:,1]<-.03)*np.exp(-(V[:,0]/.024)**2);V+=B.VIEW*(fr*I(row,[3,4,5,6,7,8,9,10,11,12,13],[0,.0060,.0078,.0008,-.0036,-.0036,-.0006,.0036,.0028,.0008,0]))[:,None];E=ellip(V);N=nrm(E*.74+h.N*.26);u=nrm(V*[1,1,0]);N[row<k0]=nrm(np.where((row[row<k0]==k0-1)[:,None],h.N[row<k0]*.4+[0,-.2,-1.],u[row<k0]));N[row==k0]=nrm(E[row==k0]*.6+h.N[row==k0]*.4)
     P0=V.copy();r0=h.rL
     for r in range(r0+1,r0+6): q=V[r*n:(r+1)*n];f=np.arange(n);f=f[(f<h.nc)|(f>n-h.nc)];P0[r*n+f,1]=h.Y(q[f,0],q[f,2])
     ang=np.abs(np.degrees(np.arctan2(P0[:,0],-P0[:,1])));isf=lambda f:len(f)==4 and all(k0<=row[i]<m and V[i][2]<.250 and ang[i]<64 for i in f);ff=[f for f in F if isf(f)];fo=[f for f in F if not isf(f)]
@@ -46,6 +46,10 @@ skin=lambda g:(lambda P:B.inhead(P,g))
 # the hair line as drawn: her left side, from the point in the middle to the ear; her right side as far as it is seen clearly
 NEARL=[(354,472),(372,461),(388,450),(379,467),(404,452),(425,441),(411,458),(440,449),(470,446),(500,449),(537,454),(560,458),(578,465),(556,467),(585,474),(606,487),(628,498),(600,496),(632,510),(645,523),(619,517),(650,535),(658,550),(634,537),(660,562),(668,570),(643,568),(664,590),(672,604),(658,597),(684,630),(697,650),(680,640),(703,668),(709,688),(712,720),(709,755),(701,795),(713,770),(724,748)]
 FARL=[(340,466),(322,468),(303,451),(291,463),(274,451),(258,463),(241,454),(222,461),(206,472),(194,487),(183,508)]
+def calmer(L,k):
+    """the drawn points of the hair line, their teeth made k times as long: without dark ink round them they would read as a saw"""
+    L=np.array(L,float);n=len(L);S=np.array([np.average(L[max(0,i-3):i+4],axis=0,weights=np.exp(-((np.arange(max(0,i-3),min(n,i+4))-i)/1.8)**2)) for i in range(n)]);S[[0,-1]]=L[[0,-1]];return S+(L-S)*k
+NEARL=calmer(NEARL,.38);FARL=calmer(FARL,.45)
 REST=[(89,.129),(96,.134),(104,.133),(110,.124),(114,.110),(118,.094),(123,.079),(131,.068),(142,.061),(154,.057),(167,.055),(180,.058)]      # degrees from the front, height: round the ear and across the nape
 def onskin(th,z,g=.0012):
     d=np.stack([np.sin(np.radians(th)),-np.cos(np.radians(th)),0*np.asarray(th,float)],-1);z=np.asarray(z,float);lo,hi=np.zeros(len(d)),np.zeros(len(d))+.2;A=np.stack([0*z,0*z+.004,z],-1)
@@ -166,7 +170,7 @@ def bunrear(b):
     return dict(name='glint',V=np.array(V),F=F,C=C,NV=None) if V else None
 def ears():
     h=B.FACE;o=[]
-    for s in(1,-1): v,f,t=HF.ear(h,s);r_=np.arange(len(v))//14;v=v.copy();v[:,0]+=s*I(r_,[4,8],[0,.0085]);o.append(dict(name='ear',V=v,F=turnout(v,f),C=[SKIN if i==len(f)-1 or i//14<5 else '#c78a64' if i//14<6 else EARD if i//14<8 else '#8f523c' for i in range(len(f))],NV=None))
+    for s in(1,-1): v,f,t=HF.ear(h,s);r_=np.arange(len(v))//14;v=v.copy();v[:,0]+=s*I(r_,[4,8],[0,.0015]);o.append(dict(name='ear',V=v,F=turnout(v,f),C=[SKIN if i==len(f)-1 or i//14<5 else '#c78a64' if i//14<6 else EARD if i//14<8 else '#8f523c' for i in range(len(f))],NV=None))
     return o
 def bell():
     """the brass bell on her left ear, as drawn"""
@@ -179,5 +183,13 @@ def bell():
         for i in range(nn): w=2*np.pi*i/nn;d=e*np.cos(w)+g*np.sin(w);v+=[c+d*r+(d*np.cos(b)+a*np.sin(b))*th for b in np.arange(5)*2*np.pi/5]
         f=[(i*5+j,i*5+(j+1)%5,((i+1)%nn)*5+(j+1)%5,((i+1)%nn)*5+j) for i in range(nn) for j in range(5)];v=np.array(v);return dict(name='bell',V=v,F=turnout(v,f),C=[GOLD]*len(f),NV=None)
     o.append(ring(P+[0,0,-10*k],24*k*.9,5.0*k,(.75,-.55,0)));o.append(ring(P+[0,0,-39*k],8*k,3.4*k,(.4,.9,0),8));c=P+[0,0,-(1022-890)*k];a=np.linspace(0,np.pi,6)[1:-1];v=[c+np.array([np.sin(p)*np.cos(w),np.sin(p)*np.sin(w),np.cos(p)])*13*k for p in a for w in np.arange(8)*np.pi/4]+[c+[0,0,13*k],c-[0,0,13*k]];f=[(i*8+j,i*8+(j+1)%8,(i+1)*8+(j+1)%8,(i+1)*8+j) for i in range(3) for j in range(8)]+[((j+1)%8,j,32) for j in range(8)]+[(24+j,24+(j+1)%8,33) for j in range(8)];v=np.array(v);o.append(dict(name='bell',V=v,F=turnout(v,f),C=[GOLDB]*len(f),NV=None));return o
+def nose():
+    q=FP.spline(FP.NOSE,3);k=np.linspace(0,1,len(q));w=I(k,[0,.12,.35,.52,.60,.66,.80,.90,1.],[.4,2.2,4.0,3.0,2.2,4.0,6.6,4.0,.5]);L,R=q-np.c_[w/2,0*w],q+np.c_[w/2,0*w];h=B.FACE
+    def at(q,y): O=B.ray(q);return O+B.VIEW*((y-O[:,1])/B.VIEW[1])[:,None]
+    def on(q):
+        P=at(q,np.full(len(q),-.10))
+        for _ in range(40): P=at(q,P[:,1]*.5+.5*h.Y(P[:,0],P[:,2]))
+        return P[:,1]
+    y=np.minimum(on(L),on(R))-.0006;V=np.vstack([at(L,y),at(R,y)]);n=len(q);F=[(i,n+i,n+i+1,i+1) for i in range(n-1)];F=[f if np.cross(V[f[1]]-V[f[0]],V[f[2]]-V[f[0]])@B.VIEW<0 else f[::-1] for f in F];return dict(name='noseline',V=V,F=F,C=['#62302a']*len(F),NV=softn(V))
 def head():
-    m=comb();b=bun();w=[wisp(*q) for q in WISPS];o=[skull(),*ears(),m,b,*w,*bell()];o.append(decals(SH,[m,b],LIGHT,'glint',.0012));o.append(decals(LN,[m,b],INK,'lines',.0017,taper=(.15,.8,1.,.8,.1)));o.append(rear(m));g=bunrear(b);return o+([g] if g else [])
+    m=comb();b=bun();w=[wisp(*q) for q in WISPS];o=[skull(),*ears(),m,b,*w,*bell()];o.append(decals(SH,[m,b],LIGHT,'glint',.0012));o.append(decals(LN,[m,b],INK,'lines',.0017,taper=(.15,.8,1.,.8,.1)));o.append(rear(m));g=bunrear(b);o.append(nose());return o+([g] if g else [])
