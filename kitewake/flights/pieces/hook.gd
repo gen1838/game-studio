@@ -2,7 +2,7 @@ extends FlightPiece
 ## Catch drifting crates with the line, in any order: come close, slow and straight, and throw.
 ## {"piece": "hook", "crates": [{"id": "left", "at": [x, y, z], "drift": [x, y, z]}]}. `drift` in m/s. Optional:
 ##   "lost_below": height at which it is lost in the cloud, and the flight goes back to its last checkpoint
-##   "shy": it jerks away from a kite that comes near faster than so many m/s
+##   "shy": it jerks away from a kite that comes near faster than so many m/s, and is upset for a while
 ## Close is `carry.hook_reach`, slow is `carry.hook_speed_max`. The line flies for a moment, so a throw a
 ## little early still catches.
 
@@ -18,6 +18,12 @@ const SHY_NEAR := 45.0
 const JUMP := 35.0
 const JUMP_SPEED := 40.0
 const JUMP_REST := 1.2
+## So long after a fast kite it stays upset and lets nobody near, not even who has slowed down by now. Otherwise
+## the turning after its jumps brakes the kite, and coming fast costs nothing.
+const UPSET := 15.0
+## m/s over "shy" that upset it. Less than that only makes it jump: late hands may come again at once.
+const UPSET_OVER := 3.0
+const UPSET_NEAR := 25.0
 ## So far from its way it never jumps, or it could be chased into a rock.
 const LEASH := 70.0
 ## Seconds before it is lost in which somebody warns.
@@ -27,6 +33,7 @@ var _line_for := 0.0
 var _jump: Dictionary[String, Vector3] = {}
 var _rest: Dictionary[String, float] = {}
 var _way: Dictionary[String, Vector3] = {}
+var _upset: Dictionary[String, float] = {}
 
 
 func begin() -> void:
@@ -72,8 +79,14 @@ func _drift(crate: Dictionary, load: Dictionary, delta: float) -> void:
 	var drift := LaneMap.point(crate.get("drift", [0, 0, 0]))
 	_way[id] += drift * delta
 	_rest[id] = _rest.get(id, 0.0) - delta
-	if crate.has("shy") and _rest[id] <= 0.0 and _speed() > float(crate["shy"]) and load["at"].distance_to(player().position) < SHY_NEAR:
-		_startle(id, load)
+	_upset[id] = _upset.get(id, 0.0) - delta
+	load["upset"] = _upset[id] > 0.0
+	if crate.has("shy") and _rest[id] <= 0.0:
+		var fast := _speed() > float(crate["shy"])
+		if load["at"].distance_to(player().position) < (SHY_NEAR if fast else UPSET_NEAR) and (fast or load["upset"]):
+			_startle(id, load)
+			if _speed() > float(crate["shy"]) + UPSET_OVER:
+				_upset[id] = UPSET
 	var off: Vector3 = load["at"] - _way[id]
 	off = off.move_toward(_jump.get(id, Vector3.ZERO), JUMP_SPEED * delta)
 	load["at"] = _way[id] + off

@@ -1,7 +1,7 @@
 class_name RockShape
 extends RefCounted
 ## Reads a list of simple shapes and answers one question: how far is this point from the rock?
-## Kinds: hill, shelf, root, ball, chain, slab, slot, half, needle. Each may "add" (default), "cut" or "keep".
+## Kinds: hill, shelf, root, ball, chain, slab, slot, half, needle, column (a leaning or fallen pillar from "at" to "to"), pillars (pillars.gd), pit (an upright round cut with beds). Each may "add" (default), "cut" or "keep".
 static var n1: FastNoiseLite = _noise(0.018, 3, 2)
 static var n2: FastNoiseLite = _noise(0.035, 9, 3)
 static func _noise(f: float, sd: int, oc: int) -> FastNoiseLite:
@@ -18,12 +18,16 @@ class Prim:
 	var kind: String; var mode: String; var k: float; var at: Vector3; var amp: float; var bed: float
 	var r: float; var r1: float; var h: float; var pw: float; var wob: float; var off: Vector2; var st: Vector2
 	var rad: Vector3; var pts: Array[Vector3] = []; var rs: PackedFloat32Array; var lv: PackedFloat32Array
-	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array
+	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array; var pillars: SkyPillars; var ledges: Array; var off3: Vector3; var runs: Dictionary
 	func _init(d: Dictionary) -> void:
 		kind = d.kind; mode = d.get("mode", "add"); k = d.get("soft", 2.0); at = RockShape.v3(d.get("at")); amp = d.get("rough", 0.0); bed = d.get("bed", 10.0)
 		r = d.get("r", 0.0); r1 = d.get("r1", 0.0); h = d.get("h", 0.0); pw = d.get("pow", 0.75); wob = d.get("wobble", 0.0); off = RockShape.v2(d.get("drift")); st = RockShape.v2(d.get("stretch"), Vector2.ONE)
 		rad = RockShape.v3(d.get("size")); wild = d.get("wild", 0.0); wa = d.get("wild_side", 0.0); bulge = RockShape.v3(d.get("bulge")); calm = d.get("calm_above", 1e9); sides = d.get("sides", 10.0); yaw = deg_to_rad(d.get("yaw", 0.0))
 		if d.has("cliffs"): cliffs = SkyMountain.new(d["cliffs"])
+		if kind == "pillars": pillars = SkyPillars.new(d)
+		if kind == "column": off3 = RockShape.v3(d["to"]) - at
+		runs = d.get("runs_out", {}) # of a hill: {"angle", "half": [per terrace], "soft"}: there each terrace fades into a slope at its own angle
+		ledges = d.get("ledges", []) # of a pit: [height, radius below it]
 		blocks = d.get("blocks", []) # [band, m a block moves, m a soft bed lies back, m a joint is open]
 		for p in d.get("points", []): pts.append(RockShape.v3(p))
 		rs = PackedFloat32Array(d.get("radii", [])); lv = PackedFloat32Array(d.get("levels", []))
@@ -53,6 +57,12 @@ class Prim:
 				var sm := smooth_r(p.y) * (1.0 + wob * w); var R := sm
 				if lv.size() > 0:
 					var m := smoothstep(0.05, 0.25, RockShape.n1.get_noise_2d(u.x * 80.0 + 200.0, u.y * 80.0 + p.y * 0.8) + wild * (0.5 - 0.75 * maxf(u.dot(Vector2(cos(wa), sin(wa))), 0.0)))
+					if not runs.is_empty():
+						var aside := absf(angle_difference(u.angle(), runs["angle"]))
+						var i := lv.size() - 1
+						while i > 0 and p.y < lv[i]: i -= 1
+						var ends: float = runs["half"][i % (runs["half"] as Array).size()] + 0.5 * RockShape.n1.get_noise_2d(u.x * 80.0, u.y * 80.0 + i * 50.0)
+						m = lerpf(m, smoothstep(runs["soft"] * 0.5, runs["soft"] * -0.5, aside - ends), smoothstep(1.9, 1.5, aside))
 					R = lerpf(step_r(p.y) * (1.0 + wob * 0.45 * w), sm + 1.5, m)
 				if p.y < 0.0: return maxf((l - r) * 0.8, -p.y - 2.0)
 				if not blocks.is_empty(): return RockShape.smax((l - R - _stone(p0, l - R, 1.0)) * 0.8, p.y - h + 2.0, 0.6)
@@ -74,11 +84,23 @@ class Prim:
 				for i in pts.size() - 1:
 					var a := pts[i]; var b := pts[i + 1]; var ab := b - a; var t := clampf((p - a).dot(ab) / ab.length_squared(), 0, 1)
 					d = RockShape.smin(d, (p - a - ab * t).length() - lerpf(rs[i], rs[i + 1], t), 5.0)
-				return d
+				return d + _stone(p0, d, 1.0) * (1.0 if mode == "cut" else -1.0) # its walls stand in the same beds and joints as the rock outside
 			"slab":
 				var e := RockShape.n1.get_noise_2d(p0.x, p0.z) * wob
 				return RockShape.smax(maxf(absf(p.x) - rad.x - e, absf(p.z) - rad.z - e), absf(p.y) - rad.y, 4.0)
 			"slot": return maxf(maxf(absf(p.y) - rad.y, absf(p.x) - rad.x), RockShape.n1.get_noise_1d(p.x + at.y) * wob - p.z)
+			"pit":
+				var q := Vector2(p.x, p.z); var l := q.length(); var u := q / maxf(l, 0.01)
+				var R := r
+				for one: Array in ledges: R = lerpf(R, one[1], smoothstep(one[0] + 0.3, one[0] - 0.3, p.y))
+				R += RockShape.n1.get_noise_2d(u.x * 70.0, u.y * 70.0) * wob
+				return maxf((l - R + _stone(p0, l - R, 1.0)) * 0.85, absf(p.y) - h)
+			"pillars": return pillars.dist(p)
+			"column": # six sides, slanting ends
+				var way := off3.normalized(); var side := way.cross(Vector3.UP).normalized() if absf(way.y) < 0.99 else Vector3.RIGHT; var q := Vector2(p.dot(side), p.dot(way.cross(side)))
+				var out_by := absf(q.x)
+				for i in 2: out_by = maxf(out_by, absf(q.dot(Vector2.from_angle((i + 1) * PI / 3.0 + 0.12 * i))))
+				return maxf(out_by - r, absf(p.dot(way) - off3.length() * 0.5 + q.x * 0.35) - off3.length() * 0.5)
 			"half": return p.z + RockShape.n1.get_noise_2d(p.x, p.y * 2.0) * wob
 			"needle":
 				var t := clampf(p.y / h, 0, 1); var q := Vector2(p.x, p.z) - Vector2(off.x * t * t, off.y * sin(t * 4.0)); var a := atan2(q.y, q.x)
@@ -91,12 +113,14 @@ var prims: Array[Prim] = []
 var lime: Array = []
 var grass_above := -3.0
 var grass_bare := 0.0
+## Walls people have painted behind their houses: {"at": [x, z], "r": [m, m], "angles": [from, to], "y": [from, to], "much"}
+var painted: Array = []
 var spots: Array = [] # [x, y, z, radius, "bare" or "lime" or "wet"]
 ## Up to this height the side away from the sun stays dark with damp.
 var damp := 0.0
 func _init(d: Dictionary) -> void:
 	for q in d.shape: prims.append(Prim.new(q))
-	lime = d.get("limewash", []); grass_above = d.get("grass_above", -3.0); spots = d.get("spots", []); damp = d.get("damp", 0.0)
+	lime = d.get("limewash", []); grass_above = d.get("grass_above", -3.0); spots = d.get("spots", []); painted = d.get("painted", []); damp = d.get("damp", 0.0)
 func prim(kind: String) -> Prim:
 	for q in prims:
 		if q.kind == kind: return q
@@ -135,6 +159,15 @@ func tint(p: Vector3, n: Vector3) -> Vector3:
 		if q.cliffs and p.y > q.at.y + 1.0:
 			var from := Vector2(p.x, p.z) - q.axis(p.y - q.at.y)
 			if (q.cliffs.windy(from.angle()) > 0.5 and n.y < 0.95) or q.cliffs.bare(from.angle()) > 0.3: grass = 0.12
+	for one: Dictionary in painted:
+		var off := Vector2(p.x, p.z) - v2(one["at"])
+		var ends := 0.03 * n1.get_noise_1d(p.y * 9.0)
+		var y := p.y
+		if one.has("uneven"): # an old water line: it wanders a little, and in places it is gone
+			y += one["uneven"] * n1.get_noise_2d(off.angle() * 70.0, one["y"][0])
+			if n1.get_noise_2d(off.angle() * 45.0 + 300.0, one["y"][0]) < -0.12: continue
+		if n.y < 0.55 and y > one["y"][0] and y < one["y"][1] and off.length() > one["r"][0] and off.length() < one["r"][1] and fposmod(off.angle(), TAU) > one["angles"][0] + ends and fposmod(off.angle(), TAU) < one["angles"][1] + ends:
+			l = maxf(l, one["much"]) if one["much"] > PLAIN else DAMP # 0: moss, where the lee keeps it damp
 	for one: Array in spots:
 		if p.distance_to(v3(one)) < one[3]:
 			match one[4]:

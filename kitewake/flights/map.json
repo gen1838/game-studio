@@ -72,6 +72,27 @@
     "sun_rock_west": {"centre": [-280, 60, 1240], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under west_air in flight 3."},
     "sun_rock_north_west": {"centre": [-280, 60, 760], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under north_west_air in flight 3."},
     "sun_rock_south": {"centre": [120, 60, 1600], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under south_air in flight 3, 56 m clear of the arch."},
+    "halfloaf": {
+      "centre": [1000, 150, 2600],
+      "radius": 200,
+      "depth": 140,
+      "hills": [{"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45}, {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}, {"at": [1000, 150, 2770], "foot": 31, "top": 20, "height": 19}],
+      "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."},
+      "decks": {"harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30}, "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}, "pim": {"at": [1000, 170, 2812], "yaw": 270, "length": 40, "width": 24}},
+      "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side, Pim's on its own rock on the south rim, high enough to start from. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."
+    },
+    "halfloaf_tower": {
+      "centre": [1070, 150, 2530],
+      "rocks": [{"at": [1070, 148.6, 2530], "size": [17, 3, 17]}],
+      "note": "The bell tower on its paved ground: only in flights from 16 on. Not in 8 and 9, whose ways lead over its place."
+    },
+    "sun_rock_halfloaf": {
+      "centre": [1480, 100, 2600],
+      "radius": 40,
+      "depth": 80,
+      "gone_at": 120,
+      "note": "Low, bare and sunlit, in front of the bite. Under crate_air in flight 8."
+    },
     "sunday": {
       "centre": [70, 165, 2000], "radius": 130, "depth": 140, "colour": "dark",
       "hills": [{"at": [100, 165, 2000], "foot": 60, "top": 15, "height": 50}],

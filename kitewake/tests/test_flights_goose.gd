@@ -3,6 +3,7 @@ extends RefCounted
 ## goose's crate with the first answer repeated, and a crate that is left to sink.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
+const FLIGHT := "unfinished/the_goose"
 
 
 func test_the_goose(t: Check) -> void:
@@ -13,6 +14,22 @@ func test_the_goose(t: Check) -> void:
 		t.ok("sten" in Game.progress["flags"].get("post_sent", []), "the letter was delivered")
 		for key: String in ["a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "a2_f8_230", "a2_f8_240"]:
 			t.ok(key in how["spoken"], "%s is said" % key)
+
+
+## Weaker players, over the island as it stands: later eyes, wider aim, a faster approach. They may fall, but not be stuck.
+func test_weaker_hands(t: Check) -> void:
+	for who: String in ["beginner", "clumsy"]:
+		for number in 2:
+			var way: Array = []
+			var watch := func() -> void:
+				if Game.phase == Game.FLYING and Game.world != null and Game.world.runner != null:
+					var facts: FlightFacts = Game.world.runner.get(&"facts")
+					if facts.step == "home" and Engine.get_physics_frames() % 240 == 0:
+						way.append("%s %.0f" % [Vector3i(facts.player.position), facts.player.get(&"speed")])
+			var how := await Pilots.fly(t, FLIGHT, func(_map: LaneMap, _step: int) -> Object: return Rough.new(who, number + 1), 420.0, 1000, watch)
+			_tell("%s %d" % [who, number + 1], how)
+			print("NOTE %s %d on the way home, every 4 s: %s" % [who, number + 1, " | ".join(way.slice(0, 45))])
+			t.ok(how["ended"], "%s %d ends the flight" % [who, number + 1])
 
 
 func test_flying_past_the_letter(t: Check) -> void:
@@ -27,16 +44,38 @@ func test_flying_past_the_letter(t: Check) -> void:
 func test_coming_fast_does_not_do_for_the_goose(t: Check) -> void:
 	var took: Array = []
 	for pace: float in [22.0, 28.0]:
-		for number in 3:
-			var how := await _fly(t, func() -> Catcher: return Catcher.new(number + 1, pace), 240.0, 1, "goose")
+		for number in 5:
+			var trace: Array = []
+			var last := {"t": -1.0}
+			var watch := func() -> void:
+				if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null:
+					return
+				var facts: FlightFacts = Game.world.runner.get(&"facts")
+				if facts.step != "goose" or facts.seconds - last["t"] < 0.5 or not facts.loads.has("crate_goose"):
+					return
+				last["t"] = facts.seconds
+				trace.append("%.1f:%.0f/%.0f%s" % [facts.seconds, facts.player.get(&"speed"), facts.loads["crate_goose"]["at"].distance_to(facts.player.position), "!" if facts.seconds - facts.flinched_at < 0.5 else ""])
+			var how := await Pilots.fly(t, "unfinished/the_goose", func(_map: LaneMap, _step: int) -> Object: return Catcher.new(number + 1, pace), 240.0, 1, watch, "goose")
+			print("NOTE goose, pace %d, %d, weight '%s', second:speed/metres: %s" % [pace, number + 1, how["facts"].player.get(&"weight") if is_instance_valid(how["facts"].player) else "?", " ".join(trace.slice(0, 70))])
+			t.ok(pace < 24.0 or "a2_f8_220" in how["spoken"], "Tam says why she cannot be caught now")
 			took.append(how["steps"][0] if not how["steps"].is_empty() else 240.0)
-	print("FLOWN The Goose, only the goose: slowly %s, fast %s" % [took.slice(0, 3), took.slice(3)])
-	var slow: Array = took.slice(0, 3)
-	var fast: Array = took.slice(3)
+	print("FLOWN The Goose, only the goose: slowly %s, fast %s" % [took.slice(0, 5), took.slice(5)])
+	var slow: Array = took.slice(0, 5)
+	var fast: Array = took.slice(5)
 	slow.sort()
 	fast.sort()
-	t.ok(slow[2] < 120.0, "slow hands catch it")
-	t.ok(fast[1] > slow[1] + 20.0, "fast hands need 20 s longer: %.0f against %.0f" % [fast[1], slow[1]])
+	t.ok(slow[4] < 120.0, "slow hands catch it")
+	t.ok(fast[2] > slow[2] + 20.0, "fast hands need 20 s longer: %.0f against %.0f" % [fast[2], slow[2]])
+
+
+## Tam says that she is slowing down only when she was fast: the one honk right after the catch is no reproach.
+func test_slowing_down_needs_speed(t: Check) -> void:
+	for fast: bool in [false, true]:
+		var how := await _fly(t, func() -> Object: return Homing.new(fast), 90.0, 1, "home")
+		var spoken: Array = how["spoken"]
+		print("FLOWN The Goose, home %s: spoken %s" % ["fast, then slowly" if fast else "slowly", spoken])
+		t.equal("a2_f8_190" in spoken, fast, "slowing down is said only after speed")
+		t.ok(spoken.count("a2_f8_180") >= 2 if fast else spoken.count("a2_f8_180") <= 1, "she honks for speed, and once after the catch")
 
 
 ## The other answer to the goose: from below, nose up, and the climb takes the speed. Never brakes.
@@ -187,6 +226,44 @@ class Catcher:
 		return Steering.land(kite, deck) if _final else Steering.toward(kite, Steering.gate(deck))
 
 
+## A catcher who sees where he is only every so often, aims wider and brakes later.
+class Rough:
+	extends Catcher
+	var _late := 0.0
+	var _old: Array[KiteInput] = []
+	var _past_gate := false
+
+	func _init(who: String, number: int) -> void:
+		super(number * 13 + who.length(), {"beginner": 24.0, "clumsy": 26.0}[who])
+		_late = {"beginner": 0.3, "clumsy": 0.5}[who]
+
+	func _guess() -> void:
+		super()
+		_off *= 1.5
+
+	## Once near the turning point he goes for the deck. With late eyes he would circle an unseen point until he sinks.
+	func _land(kite: Node3D, deck: Dictionary) -> Vector3:
+		var before: float = (deck["at"] - kite.position).dot(deck["way"])
+		var gate := Steering.gate(deck)
+		if Vector2(gate.x - kite.position.x, gate.z - kite.position.z).length() < 110.0:
+			_past_gate = true
+		elif before < 0.0:
+			_past_gate = false
+		if _past_gate and not _final and not Steering.lined_up(kite, deck):
+			return Steering.toward(kite, deck["at"] - deck["way"] * maxf(before - 80.0, 60.0) + Vector3.UP * 45.0)
+		return super(kite, deck)
+
+	## What he does now is his answer to what was so a moment ago.
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		if facts.seconds - facts.flinched_at < 1.0: # the hint has told him: slowly
+			_pace = 22.0
+		_old.append(super(kite, delta))
+		while _old.size() > int(_late * 60.0) + 1:
+			_old.pop_front()
+		return _old[0]
+
+
 ## Circles beside the crates, stays up and does nothing.
 class Idler:
 	extends RefCounted
@@ -243,3 +320,25 @@ class Up:
 			asked.spread = false
 		asked.steer = Vector2(asked.steer.x, 1.0).limit_length(1.0)
 		return asked
+
+
+## On the way home with the goose. Fast: after six seconds dives for four and then brakes.
+class Homing:
+	extends RefCounted
+	var _fast := false
+	var _time := 0.0
+
+	func _init(fast: bool) -> void:
+		_fast = fast
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		_time += delta
+		var facts: FlightFacts = Game.world.runner.get(&"facts")
+		if not facts.loads.has("crate_goose"):
+			facts.loads["crate_goose"] = {"at": kite.position, "hooked": true, "sinking": false}
+		var wish := Vector3.ZERO
+		if _fast and _time > 6.0 and _time < 10.0:
+			wish.y = -30.0
+		elif float(kite.get(&"speed")) > 24.0:
+			wish.z = 0.7
+		return Steering.ask(kite, wish)

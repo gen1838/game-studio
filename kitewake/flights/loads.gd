@@ -31,10 +31,15 @@ func _physics_process(delta: float) -> void:
 	if facts == null or not is_instance_valid(facts.player):
 		return
 	var place := 0
+	for id: String in _shown.keys():
+		if not facts.loads.has(id):
+			_shown[id].queue_free()
+			_shown.erase(id)
+			_off.erase(id)
 	for id: String in facts.loads:
 		var load: Dictionary = facts.loads[id]
 		if not _shown.has(id):
-			_shown[id] = _model(id)
+			_shown[id] = _model(load.get("model", id))
 			_shown[id].scale = Vector3.ONE * float(load.get("scale", 1.0))
 			if load.has("hang"):
 				# Tied on from the start: effects draws the rope to here.
@@ -44,7 +49,11 @@ func _physics_process(delta: float) -> void:
 			_shown[id].add_to_group(&"crates")
 			_shown[id].position = load["at"]
 			_fold(_shown[id], load["hooked"])
-		if load["hooked"]:
+		if load.get("stowed", false) and load["hooked"]:
+			# A letter goes into the satchel as soon as it is on the line.
+			_shown[id].visible = false
+			_shown[id].remove_from_group(&"crates")
+		elif load["hooked"]:
 			# It hangs straight down whatever the wings do, and swings round after the kite a little late.
 			var ahead := Steering.heading(facts.player)
 			var yaw := atan2(-ahead.x, -ahead.z)
@@ -72,7 +81,7 @@ func _ready() -> void:
 func _feel(goose: Node3D, load: Dictionary) -> void:
 	var to: Vector3 = facts.player.position - goose.position
 	var pose := &"calm"
-	if facts.seconds - maxf(facts.flinched_at, _honked_at) < WINGS:
+	if facts.seconds - maxf(facts.flinched_at, _honked_at) < WINGS or not load["hooked"] and load.get("upset", false):
 		pose = &"wings"
 	elif load["hooked"] and float(facts.player.get(&"speed")) > CALM_SPEED or not load["hooked"] and to.length() < ANGRY:
 		pose = &"angry"
@@ -94,16 +103,15 @@ static func _fold(model: Node3D, folded: bool) -> void:
 
 
 static func _model(id: String) -> Node3D:
-	for path: String in ["res://props/%s.glb" % id, "res://props/crate.glb"]:
+	for path: String in ["res://props/%s.glb" % id, "" if id == "letter" else "res://props/crate.glb"]:
 		if ResourceLoader.exists(path):
 			var model: Node3D = (load(path) as PackedScene).instantiate()
 			for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 				part.mesh = AnimeLook.painted(part.mesh, {})
 				part.layers = SkyLight.LAND_LAYER
-				AnimeLook.dress(part)
 			return model
 	var box := MeshInstance3D.new()
 	var shape := BoxMesh.new()
-	shape.size = Vector3(1.3, 1.3, 1.3)
+	shape.size = Vector3(1.6, 0.06, 1.1) if id == "letter" else Vector3(1.3, 1.3, 1.3)
 	box.mesh = shape
 	return box

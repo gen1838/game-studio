@@ -1,0 +1,161 @@
+{
+ "order": 10.5,
+ "title": "Answers Home",
+ "about": "Three small decks, in any order.",
+ "story": "a2_f10b",
+ "next": "wrong_note",
+ "sea_level": 40,
+ "time_of_day": 17.5,
+ "surprise": false,
+ "crossbow": false,
+ "islands": [
+  "doorstep",
+  "doorstep_low",
+  "washing_rock",
+  "dark_rock"
+ ],
+ "changes": {
+  "doorstep": {
+   "decks": {
+    "harbour": {
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "yaw": 0,
+     "length": 60,
+     "width": 30
+    },
+    "gran": {
+     "at": [
+      -102,
+      150,
+      120
+     ],
+     "yaw": 70,
+     "length": 40,
+     "width": 16
+    },
+    "sten": {
+     "at": [
+      -226,
+      151,
+      80
+     ],
+     "yaw": 140,
+     "length": 40,
+     "width": 16
+    },
+    "hob": {
+     "at": [
+      -102,
+      179,
+      70
+     ],
+     "yaw": 45,
+     "length": 40,
+     "width": 16
+    }
+   }
+  }
+ },
+ "start": {
+  "position": [
+   230,
+   235,
+   300
+  ],
+  "yaw": 320,
+  "pitch": 0,
+  "speed": 34
+ },
+ "steps": [
+  {
+   "id": "doors",
+   "piece": "doors",
+   "island": "doorstep",
+   "doors": [
+    "gran",
+    "sten",
+    "hob"
+   ],
+   "sent": true,
+   "always": [
+    "gran"
+   ],
+   "answered": true,
+   "talk": {
+    "gran": 12,
+    "sten": 10,
+    "hob": 6
+   },
+   "goal": "a2_f10b_goal",
+   "hint": "a2_f10b_hint",
+   "button": "spread"
+  },
+  {
+   "id": "home",
+   "piece": "land",
+   "on": "doorstep.harbour"
+  }
+ ],
+ "linger": 2,
+ "lines": [
+  {
+   "say": "a2_f10b_100",
+   "when": {
+    "door": "gran"
+   }
+  },
+  {
+   "say": "a2_f10b_110",
+   "when": {
+    "after": "a2_f10b_100"
+   }
+  },
+  {
+   "say": "a2_f10b_120",
+   "when": {
+    "after": "a2_f10b_110"
+   }
+  },
+  {
+   "say": "a2_f10b_130",
+   "when": {
+    "door": "sten"
+   }
+  },
+  {
+   "say": "a2_f10b_140",
+   "when": {
+    "after": "a2_f10b_130"
+   }
+  },
+  {
+   "say": "a2_f10b_150",
+   "when": {
+    "after": "a2_f10b_140"
+   }
+  },
+  {
+   "say": "a2_f10b_160",
+   "when": {
+    "door": "hob"
+   }
+  }
+ ],
+ "air": [
+  {
+   "id": "street_air",
+   "kind": "warm",
+   "at": [
+    30,
+    200
+   ],
+   "top": 330,
+   "seeds": 240,
+   "shows": "seeds blown off the lower street, 130 m past Gran's deck: the way up to the other doors"
+  }
+ ]
+}

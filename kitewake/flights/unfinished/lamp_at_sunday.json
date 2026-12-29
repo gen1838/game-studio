@@ -1,0 +1,308 @@
+{
+ "order": 14,
+ "title": "Lamp at Sunday",
+ "about": "Climb to {sunday}'s lamp and light it.",
+ "story": "a2_f14",
+ "next": "the_toll",
+ "sea_level": 40,
+ "time_of_day": 23,
+ "surprise": false,
+ "islands": [
+  "sunday",
+  "shrug",
+  "arch"
+ ],
+ "harbour": "sunday",
+ "places": {
+  "lamp": [
+   100,
+   260,
+   2000
+  ]
+ },
+ "start": {
+  "position": [
+   -150,
+   192,
+   2110
+  ],
+  "yaw": 70,
+  "pitch": 0,
+  "speed": 34
+ },
+ "air": [
+  {
+   "id": "bakery_air",
+   "kind": "warm",
+   "at": [
+    10,
+    2060
+   ],
+   "radius": 65,
+   "top": 300,
+   "seeds": 240,
+   "lift": 5.5,
+   "note": "Fergus burns his chairs in the old bakery: the only warm air at Sunday at night."
+  }
+ ],
+ "kites": [
+  {
+   "id": "raider_a",
+   "pilot": "raider",
+   "bird": "gannet",
+   "start": {
+    "position": [
+     -150,
+     320,
+     1820
+    ],
+    "yaw": 120,
+    "speed": 34
+   }
+  },
+  {
+   "id": "raider_b",
+   "pilot": "raider",
+   "bird": "wren",
+   "start": {
+    "position": [
+     260,
+     335,
+     2230
+    ],
+    "yaw": 300,
+    "speed": 34
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "low",
+   "piece": "climb",
+   "to": 205,
+   "place": "bakery_air",
+   "goal": "a2_f14_goal",
+   "hint": "a2_f14_hint"
+  },
+  {
+   "id": "high",
+   "piece": "goto",
+   "place": "lamp",
+   "within": 35,
+   "hint": "a2_f14_hint_2",
+   "button": "bell",
+   "hint_when": [
+    {
+     "after": "a2_f14_190"
+    },
+    {
+     "since": 8
+    }
+   ],
+   "others": {
+    "raider_a": {
+     "habit": "guards",
+     "place": [
+      10,
+      240,
+      2060
+     ]
+    },
+    "raider_b": {
+     "habit": "guards",
+     "place": [
+      10,
+      255,
+      2060
+     ]
+    }
+   },
+   "checkpoint": {
+    "position": [
+     -90,
+     210,
+     2060
+    ],
+    "yaw": 90,
+    "speed": 32,
+    "kites": {
+     "raider_a": {
+      "position": [
+       60,
+       250,
+       2110
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "speed": 32
+     },
+     "raider_b": {
+      "position": [
+       -40,
+       250,
+       2010
+      ],
+      "yaw": 180,
+      "pitch": 0,
+      "speed": 32
+     }
+    }
+   }
+  },
+  {
+   "id": "lit",
+   "piece": "until",
+   "when": [
+    {
+     "after": "a2_f14_180"
+    },
+    {
+     "since": 12
+    }
+   ],
+   "music": "",
+   "others": {
+    "raider_a": {
+     "path": [
+      {
+       "fly": [
+        -500,
+        360,
+        1500
+       ]
+      },
+      {
+       "fly": [
+        -1000,
+        380,
+        700
+       ]
+      }
+     ],
+     "patience": 0
+    },
+    "raider_b": {
+     "path": [
+      {
+       "fly": [
+        600,
+        360,
+        1500
+       ]
+      },
+      {
+       "fly": [
+        1200,
+        380,
+        700
+       ]
+      }
+     ],
+     "patience": 0
+    }
+   }
+  }
+ ],
+ "linger": 3,
+ "lines": [
+  {
+   "say": "a2_f14_160",
+   "when": {
+    "falls": 1,
+    "back": 3
+   }
+  },
+  {
+   "say": "a2_f14_170",
+   "when": {
+    "falls": 2,
+    "back": 3
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f14_100",
+   "when": {
+    "at": 1.5
+   }
+  },
+  {
+   "say": "a2_f14_110",
+   "when": {
+    "attacks_over": 1
+   }
+  },
+  {
+   "say": "a2_f14_120",
+   "when": {
+    "in": "bakery_air",
+    "after": "a2_f14_100"
+   }
+  },
+  {
+   "say": "a2_f14_130",
+   "when": [
+    {
+     "dodge": "stayed"
+    },
+    {
+     "dodge": "late"
+    },
+    {
+     "dodge": "early"
+    }
+   ]
+  },
+  {
+   "say": "a2_f14_140",
+   "when": [
+    {
+     "fallen": "raider_a"
+    },
+    {
+     "fallen": "raider_b"
+    }
+   ]
+  },
+  {
+   "say": "a2_f14_150",
+   "when": [
+    {
+     "step": "low",
+     "no_lift": 40,
+     "quiet": true
+    },
+    {
+     "step": "high",
+     "no_lift": 40,
+     "quiet": true
+    }
+   ],
+   "repeat": 40,
+   "most": 2
+  },
+  {
+   "say": "a2_f14_190",
+   "when": {
+    "step": "high",
+    "since": 1.5
+   }
+  },
+  {
+   "say": "a2_f14_200",
+   "when": {
+    "step": "high",
+    "since": 12,
+    "no_ring": 10,
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f14_180",
+   "when": {
+    "step": "lit",
+    "since": 5
+   }
+  }
+ ]
+}

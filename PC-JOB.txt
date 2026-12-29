@@ -1,0 +1,22 @@
+Flights 16, 9, 10, 10b, 11, 13 (and 14, 15 if there is time). Numbers only, no window, no pictures.
+
+Copy files/ over a checkout of main 7006792. Nothing in it is meant for main yet.
+Then, from the repository's folder, one after the other, longest first. Save the whole output of each.
+
+"node kitewake/tools/test.mjs --only ..." says only pass or fail and hides the seconds. I need the seconds, so please use:
+
+1. node project/levels/numbers.mjs test_flights_regards.gd:test_a_fall_in_every_step,test_flights_regards.gd:test_kind_regards,test_flights_regards.gd:test_they_go_for_her,test_flights_regards.gd:test_only_flying_on,test_flights_regards.gd:test_only_up
+2. node project/levels/numbers.mjs test_flights_thief.gd:test_stop_thief,test_flights_thief.gd:test_a_fall_in_every_step,test_flights_thief.gd:test_never_braking,test_flights_thief.gd:test_a_dawdler_loses_nobody
+3. node project/levels/numbers.mjs test_flights_two_bells.gd:test_two_bells,test_flights_two_bells.gd:test_a_fall_in_every_step,test_flights_two_bells.gd:test_weaker_ears,test_flights_two_bells.gd:test_going_at_once_costs_time
+4. node project/levels/numbers.mjs test_flights_answers.gd:test_answers_home,test_flights_answers.gd:test_no_letters_sent
+5. node project/levels/numbers.mjs test_flights_nobody_saw.gd:test_nobody_saw,test_flights_nobody_saw.gd:test_rushing_is_seen
+6. node project/levels/numbers.mjs test_flights_wrong_note.gd:test_wrong_note,test_flights_wrong_note.gd:test_his_bell_is_a_trap
+7. node project/levels/numbers.mjs test_flights_lamp.gd:test_lamp_at_sunday,test_flights_lamp.gd:test_ringing_draws_them_off,test_flights_toll.gd:test_the_toll,test_flights_toll.gd:test_the_same_side_again_costs_time
+
+1 is flight 16, 2 is 9, 3 is 10, 4 is 10b, 5 is 13, 6 is 11, 7 is 14 and 15.
+Only the times of 1 are measured (about 2 minutes on the cloud machine). The order of the others is my estimate.
+
+Passed: the last line says "all passed" and the exit code is 0.
+Not passed: any line FAIL, or a check without a line "TIME ... ok" (it broke off or ran out of 20 minutes).
+Also worth nothing: any line beginning "Sky:" that says a place is not up to date. Then the island was a rough stand-in.
+A pass here means only that the scripted pilots came through. I still read the seconds, falls and knocks before I hand a flight over.
