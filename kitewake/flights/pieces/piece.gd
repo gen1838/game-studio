@@ -17,6 +17,7 @@ const ALL := {
 	"land": {"script": "res://flights/pieces/land.gd", "needs": ["on"]},
 	"carry": {"script": "res://flights/pieces/carry.gd", "needs": ["place"]},
 	"fight": {"script": "res://flights/pieces/fight.gd", "needs": ["against"]},
+	"cover": {"script": "res://flights/pieces/cover.gd", "needs": ["against", "rocks"]},
 	"until": {"script": "res://flights/pieces/until.gd", "needs": ["when"]},
 	"ring": {"script": "res://flights/pieces/ring.gd", "needs": ["bell"]},
 	"search": {"script": "res://flights/pieces/search.gd", "needs": ["kite"]},

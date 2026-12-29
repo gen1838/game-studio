@@ -1,0 +1,198 @@
+diff --git a/kitewake/flights/runner.gd b/kitewake/flights/runner.gd
+index 056ada4..5cc9912 100644
+--- a/kitewake/flights/runner.gd
++++ b/kitewake/flights/runner.gd
+@@ -123,6 +123,7 @@ func _physics_process(delta: float) -> void:
+ 		_begin()
+ 	_spent += delta
+ 	facts.update(delta)
++	facts.player.set(&"weight", StringName(flight["load"]["weight"]) if flight.has("load") else (&"light" if facts.loads.values().any(func(load: Dictionary) -> bool: return load["hooked"] and not load.get("stowed", false)) else &""))
+ 	_watch_race()
+ 	_leave_lesson()
+ 	_tell_sun()
+@@ -426,6 +427,12 @@ func _restore(kept: Dictionary) -> void:
+ 	for i: int in kept["step"]:
+ 		_change_others(flight["steps"][i].get("others", {}))
+ 	for id: String in kept["kites"]:
++		# Who had fallen by then stays down. Brought back, he would fight on without a hull, and nobody could stop him.
++		if kept["kites"][id]["hull"] <= 0.0:
++			_send_away(id)
++			if id not in facts.bout.fallen:
++				facts.bout.fallen.append(id)
++			continue
+ 		_world.put(facts.kites[id], kept["kites"][id])
+ 		if kept["kites"][id]["index"] != null:
+ 			facts.pilots[id].set(&"index", kept["kites"][id]["index"])
+@@ -551,8 +558,11 @@ func _islands() -> Array[Dictionary]:
+ # Other kites
+ 
+ ## A kite with "from" joins when that step begins. `step_or_name`: the step, or who is needed.
++## By step: nobody who has fallen. By name: whoever is asked for.
+ func _bring_kites(step_or_name: String) -> void:
+ 	for kite: Dictionary in flight.get("kites", []):
++		if kite["id"] in facts.bout.fallen and step_or_name != kite["id"]:
++			continue
+ 		if step_or_name in [kite.get("from", ""), kite["id"]] and not facts.kites.has(kite["id"]):
+ 			_add_kite(kite)
+ 
+@@ -566,9 +576,7 @@ func _change_others(others: Dictionary) -> void:
+ 		if not is_instance_valid(kite):
+ 			continue
+ 		if data.get("leaves", false):
+-			facts.kites.erase(id)
+-			facts.pilots.erase(id)
+-			_world.remove_kite(kite)
++			_send_away(id)
+ 			continue
+ 		var pilot := _make_pilot(data)
+ 		if pilot != null:
+@@ -578,6 +586,14 @@ func _change_others(others: Dictionary) -> void:
+ 				kite.add_child(pilot)
+ 
+ 
++func _send_away(id: String) -> void:
++	var kite: Variant = facts.kites.get(id)
++	facts.kites.erase(id)
++	facts.pilots.erase(id)
++	if is_instance_valid(kite):
++		_world.remove_kite(kite)
++
++
+ func _add_kite(data: Dictionary) -> void:
+ 	var pilot := _make_pilot(data)
+ 	if pilot != null:
+diff --git a/kitewake/flights/steering.gd b/kitewake/flights/steering.gd
+index d81d14b..ff015b5 100644
+--- a/kitewake/flights/steering.gd
++++ b/kitewake/flights/steering.gd
+@@ -45,7 +45,7 @@ static func circle(kite: Node3D, middle: Vector3, radius: float, skill := 1.0) -
+ 	var turn := flat.angle_to(off.normalized().rotated(-side * lead)) / deg_to_rad(FULL)
+ 	var speed: float = kite.get(&"speed")
+ 	if away < radius * 1.3:
+-		turn += side * speed / (radius * turn_rate(speed)) * skill
++		turn += side * speed / (radius * _turn_rate(kite, speed)) * skill
+ 	# Slow is tight and cheap: about 23 m/s, held with the nose.
+ 	return Vector3(turn, _safe_nose(kite, clampf((speed - 23.0) * 1.5, -5.0, 20.0)), 0.0)
+ 
+@@ -85,7 +85,13 @@ static func gate(deck: Dictionary) -> Vector3:
+ 	return deck["at"] - deck["way"] * 330.0 + Vector3.UP * 62.0
+ 
+ 
+-## The kite's fastest turn at a speed, from the same rules the kite uses. Radians a second.
++## The kite's fastest turn at a speed, in radians a second. Its own model knows what a load does to it.
++static func _turn_rate(kite: Node3D, speed: float) -> float:
++	var model: FlightModel = kite.get(&"model") as FlightModel
++	return model.turn_rate(speed) if model != null else turn_rate(speed)
++
++
++## The same without a load, for a kite that has no model.
+ static func turn_rate(speed: float) -> float:
+ 	var best := Rules.num("flight.best_turn_speed")
+ 	var rate := deg_to_rad(Rules.num("flight.best_turn_rate"))
+diff --git a/kitewake/tests/test_flights_pieces.gd b/kitewake/tests/test_flights_pieces.gd
+index ee908bc..d50f1a3 100644
+--- a/kitewake/tests/test_flights_pieces.gd
++++ b/kitewake/tests/test_flights_pieces.gd
+@@ -166,6 +166,52 @@ func test_checkpoints(t: Check) -> void:
+ 	Game.to_harbour()
+ 
+ 
++## A rival who was shot down stays down, whatever happens to the player afterwards: after a fall, and put back without one.
++func test_the_fallen_stay_down(t: Check) -> void:
++	for falls: bool in [true, false]:
++		Pilots.start("unfinished/kind_regards")
++		await t.ticks(5)
++		# One rival: his fall ends the step, and the next one keeps a checkpoint.
++		Game.world.runner.call(&"skip_to", "first")
++		await t.ticks(5)
++		await _shoot_down(t, "raider_a")
++		t.equal((Game.world.runner.get(&"facts") as FlightFacts).step, "between", "on to the next step")
++		await _back(t, falls)
++		t.equal(_raiders(), [] as Array[String], "one rival, down: stays down, fall %s" % falls)
++		# Two rivals, one of them down.
++		Game.world.runner.call(&"skip_to", "home")
++		await t.ticks(5)
++		await _shoot_down(t, "raider_c")
++		Game.world.runner.call(&"_keep", {"position": [330, 235, 2740], "yaw": 80, "speed": 30})
++		await _back(t, falls)
++		t.equal(_raiders(), ["raider_d"] as Array[String], "two rivals, one down: only the other is back, fall %s" % falls)
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		t.ok(facts.bout.hull("raider_d") > 0.0 and facts.bout.hull("raider_c") == 0.0, "with a hull of his own")
++		Game.to_harbour()
++
++
++func _shoot_down(t: Check, id: String) -> void:
++	(Game.world.runner.get(&"facts").kites[id] as Kite).lose_hull(1000.0, "bolt")
++	await t.ticks(5)
++
++
++func _back(t: Check, falls: bool) -> void:
++	if falls:
++		(Game.world.player as Kite).lose_hull(1000.0, "rock")
++		await t.ticks(int(Rules.num("sky.restart_time") * 60.0) + 30)
++	else:
++		Game.world.runner.call(&"back_to_checkpoint")
++		await t.ticks(30)
++
++
++func _raiders() -> Array[String]:
++	var there: Array[String] = []
++	for id: String in Game.world.runner.get(&"facts").kites:
++		if id.begins_with("raider"):
++			there.append(id)
++	return there
++
++
+ ## Flying away for ever brings you back.
+ func test_nobody_gets_lost(t: Check) -> void:
+ 	Pilots.start("pascos_stairs")
+diff --git a/kitewake/tests/test_flights_regards.gd b/kitewake/tests/test_flights_regards.gd
+index 999d5ae..f191876 100644
+--- a/kitewake/tests/test_flights_regards.gd
++++ b/kitewake/tests/test_flights_regards.gd
+@@ -39,7 +39,7 @@ func test_only_up(t: Check) -> void:
+ 
+ func test_a_fall_in_every_step(t: Check) -> void:
+ 	for at: String in ["calm", "first", "between", "second", "home"]:
+-		var seen := {"for": 0.0, "fell": false, "back": ""}
++		var seen := {"for": 0.0, "fell": false, "back": "", "ghosts": []}
+ 		var watch := func() -> void:
+ 			if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null:
+ 				return
+@@ -51,9 +51,11 @@ func test_a_fall_in_every_step(t: Check) -> void:
+ 					(Game.world.player as Kite).lose_hull(1000.0, "rock")
+ 			elif seen["fell"] and seen["back"] == "" and not (Game.world.player as Kite).fallen:
+ 				seen["back"] = facts.step
++				seen["ghosts"] = facts.kites.keys().filter(func(id: String) -> bool: return facts.bout.hull(id) <= 0.0)
+ 		var how := await _fly(t, "helps", 1, 600.0, "", watch)
+ 		_tell("falling in %s, back in %s" % [at, seen["back"]], how)
+ 		t.ok(seen["fell"] and seen["back"] != "", "falls in %s" % at)
++		t.equal(seen["ghosts"], [], "nobody who had fallen is back")
+ 		t.ok(how["ended"], "after a fall in %s the flight can still be won" % at)
+ 
+ 
+@@ -72,13 +74,12 @@ func _tell(who: String, how: Dictionary) -> void:
+ 			how["where"].filter(func(one: Array) -> bool: return one[0] != "hull"), facts.bout.hull("vesna"), facts.bout.fallen, facts.bout.struck, how["spoken"].map(func(key: String) -> String: return key.right(3))])
+ 
+ 
+-## With the weight of the bell, which the kite itself does not know yet, and never slipping.
++## The kite itself knows the weight of the bell. He never slips.
+ ## "straight" only flies on, "slow" circles once before that. "shows" turns towards whoever attacks, so that he comes before Vesna's nose. "helps" does the same and also shoots.
+ class Laden:
+ 	extends RefCounted
+ 	var _who := ""
+ 	var _chance := RandomNumberGenerator.new()
+-	var _heavy := false
+ 	var _final := false
+ 	var _off := Vector3.ZERO
+ 	var _new_off := 0.0
+@@ -88,9 +89,6 @@ class Laden:
+ 		_chance.seed = number * 77
+ 
+ 	func think(kite: Node3D, delta: float) -> KiteInput:
+-		if not _heavy:
+-			_heavy = true
+-			(kite.get(&"model") as FlightModel)._pull -= Rules.num("carry.heavy_pull_lost")
+ 		var facts: FlightFacts = Game.world.runner.get(&"facts")
+ 		_new_off -= delta
+ 		if _new_off <= 0.0:

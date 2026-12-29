@@ -1,0 +1,287 @@
+diff --git a/kitewake/flights/facts.gd b/kitewake/flights/facts.gd
+index ecf4314..86b4227 100644
+--- a/kitewake/flights/facts.gd
++++ b/kitewake/flights/facts.gd
+@@ -36,6 +36,12 @@ extends RefCounted
+ ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
+ ##   sunny: a rival's name: he has to look into the sun to see the player
+ ##   stalled: the player stalled in the last so many seconds
++## While following somebody: glinted: his mirror gave its sign in the last so many seconds
++##   kite / noticed: at least this share, 0 to 1, of being caught      close_call: nearly caught, so many seconds ago at most
++##   flag: {"name": value} as the save file has it, such as the answer to a question between flights. In a list it must be among them
++## With "tune": note: the last one came "early", "late" or "right", just now
++## With "doors": door: he stands at that one now      visited: he has been there
++##   door_heard: a second "after", for the talk at a door that must be over before its letter is read
+ ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
+ ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
+ ##   posted: the letter from that door was delivered
+@@ -82,6 +88,14 @@ var loads: Dictionary = {}
+ ## Letters delivered, by the list in the save file: {"post_sent": ["sten"]}.
+ var posted: Dictionary = {}
+ var flinched_at := -INF
++## Following somebody: his mirror's last sign, and when the player was last nearly caught.
++## With "tune": how the last note came, "early", "late" or "right". With "doors": where he stands, and where he has been.
++var note := ""
++var note_at := -INF
++var door := ""
++var visited: Array[String] = []
++var glinted_at := -INF
++var close_call_at := -INF
+ var threw := ""
+ var threw_at := -INF
+ ## Seconds spent in another kite's wake.
+@@ -172,19 +186,23 @@ func over_warm_air() -> bool:
+ ## Everything a restart from a checkpoint must know.
+ func remember() -> Dictionary:
+ 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
+-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
++			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
+ 
+ 
+ func recall(kept: Dictionary) -> void:
+ 	for field: String in kept:
+ 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
++	# The clock goes back: what happened after that moment has not happened.
++	note_at = -INF
++	glinted_at = -INF
++	close_call_at = -INF
+ 
+ 
+ ## Fields a condition may have, for the check that finds slips of the pen.
+ static func known() -> Array[String]:
+ 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+ 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
++			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "glinted", "noticed", "close_call", "note", "door", "visited", "door_heard", "flag", "threw", "posted", "astray", "moved", "crept", "slower_than"]
+ 
+ 
+ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+@@ -320,6 +338,24 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+ 			return posted.values().any(func(doors: Array) -> bool: return value in doors)
+ 		"flinched":
+ 			return seconds - flinched_at <= value
++		"note":
++			return note == value and seconds - note_at <= 1.0
++		"door_heard":
++			return said.has(value) and seconds >= said[value]
++		"flag":
++			return value.keys().all(func(id: String) -> bool:
++				var kept: Variant = Game.progress["flags"].get(id, "")
++				return value[id] in kept if kept is Array else str(kept) == str(value[id]))
++		"door":
++			return door == value
++		"visited":
++			return value in visited
++		"glinted":
++			return seconds - glinted_at <= value
++		"noticed":
++			return pilots.get(when["kite"]) is Patrol and pilots[when["kite"]].sees >= value
++		"close_call":
++			return seconds - close_call_at <= value
+ 		"threw":
+ 			return threw == value and seconds - threw_at <= 1.0
+ 		"wait", "within", "kite":
+diff --git a/kitewake/flights/pieces/lead.gd b/kitewake/flights/pieces/lead.gd
+index 2e19f1e..add41af 100644
+--- a/kitewake/flights/pieces/lead.gd
++++ b/kitewake/flights/pieces/lead.gd
+@@ -1,9 +1,24 @@
+ extends FlightPiece
+ ## Bring somebody to a place. {"piece": "lead", "kite": "barnaby", "place": "sunlight", "within": 120}.
+-## Arriving alone does not count: his pilot (pilots/follower.gd) must say that he is "with" you.
++## Arriving alone does not count: his pilot (pilots/follower.gd) must say that he is "with" you, or be in one of "states".
++## "points_back": true: when he is lost the arrow leads to him. "after": a line that must be said before it is done.
+ 
+ 
+ func tick(_delta: float) -> StringName:
+-	if away() > float(step.get("within", 100.0)):
++	if away_from_place() > float(step.get("within", 100.0)) or step.has("after") and not facts.is_true({"after": step["after"]}):
+ 		return &""
+-	return DONE if facts.is_true({"kite": step["kite"], "state": "with"}) else &""
++	return DONE if step.get("states", ["with"]).any(func(state: String) -> bool: return facts.is_true({"kite": step["kite"], "state": state})) else &""
++
++
++func target() -> Vector3:
++	if step.get("points_back", false) and facts.is_true({"kite": step["kite"], "state": "lost"}):
++		return facts.kites[step["kite"]].position
++	return facts.map.place(step["place"])
++
++
++func leads() -> bool:
++	return step.get("points_back", false) or super()
++
++
++func away_from_place() -> float:
++	return player().position.distance_to(facts.map.place(step["place"]))
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index 8793efb..6a87c08 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -23,10 +23,13 @@ const ALL := {
+ 	"lead": {"script": "res://flights/pieces/lead.gd", "needs": ["kite", "place"]},
+ 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
+ 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
+-	# Later: flying in somebody's wake, for the last flight.
+-	"follow": {"script": "", "needs": []},
++	"follow": {"script": "res://flights/pieces/follow.gd", "needs": ["kite", "place"]},
++	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
++	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
+ }
+ 
++## A piece may set a place to begin again in the middle of its step. The runner takes it and empties this.
++var checkpoint: Dictionary = {}
+ var step: Dictionary = {}
+ var facts: FlightFacts = null
+ 
+diff --git a/kitewake/flights/runner.gd b/kitewake/flights/runner.gd
+index 056ada4..f3f672a 100644
+--- a/kitewake/flights/runner.gd
++++ b/kitewake/flights/runner.gd
+@@ -134,7 +134,11 @@ func _physics_process(delta: float) -> void:
+ 		if _learnt <= 0.0:
+ 			_step_done()
+ 	elif piece != null:
+-		match piece.tick(delta):
++		var how := piece.tick(delta)
++		if not piece.checkpoint.is_empty():
++			_keep(piece.checkpoint)
++			piece.checkpoint = {}
++		match how:
+ 			FlightPiece.DONE when not lesson.is_empty():
+ 				_learnt = LEARNT
+ 			FlightPiece.DONE:
+@@ -583,6 +587,9 @@ func _add_kite(data: Dictionary) -> void:
+ 	if pilot != null:
+ 		facts.pilots[data["id"]] = pilot
+ 		facts.kites[data["id"]] = _world.add_kite(StringName(data["id"]), pilot, data.get("start", {}))
++		# A small lamp under the kite, drawn by effects, whoever flies it.
++		if data.get("light", false):
++			facts.kites[data["id"]].set_meta(&"light", true)
+ 
+ 
+ func _make_pilot(data: Dictionary) -> Object:
+diff --git a/kitewake/pilots/patrol.gd b/kitewake/pilots/patrol.gd
+index b7da38b..dbab28e 100644
+--- a/kitewake/pilots/patrol.gd
++++ b/kitewake/pilots/patrol.gd
+@@ -6,10 +6,12 @@ extends RefCounted
+ ## - Where he looks: `looks` "around" (the lamp goes round and round), "ahead" (it sweeps from side to side, and
+ ##   behind him you are safe) or "back".
+ ## - Without a lamp he looks back in a mirror, only `follow.mirror_look` seconds in every `follow.mirror_every`.
+-##   One second before, the signal `mirror_glints`.
++##   `follow.mirror_warning` seconds before, the signal `mirror_glints`.
+ ## - Cloud hides you, and rock.
+ ## - Ring your bell within reach and the lamp turns to where it rang, for a while.
+-## - The lamp never jumps: `follow.lamp_turn` degrees a second.
++## - The lamp never jumps: `follow.lamp_turn` degrees a second, or "lamp_turn" in his entry. With "lamp_wait": 4.5 it
++##   shines straight ahead for so many seconds first.
++## - The mirror sees less wide than a lamp: `follow.mirror_angle`.
+ ## Numbers: rules/numbers.json, group `follow`, and pilots/habits.json, group `patrol`.
+ 
+ signal state_changed(from: StringName, to: StringName, why: String)
+@@ -34,6 +36,10 @@ var looking_now := true
+ var lamp_way := Vector3.FORWARD
+ var lamp_angle := Rules.num("follow.sight_angle")
+ var lamp_reach := Rules.num("follow.sight_reach")
++## Degrees a second.
++var lamp_turn := Rules.num("follow.lamp_turn")
++## Seconds in which the lamp shines straight ahead before it begins to sweep.
++var lamp_wait := 0.0
+ ## Points [x, y, z] in metres in the world, one after the other. After the last the first again, unless `loop` is
+ ## false: then he flies straight on. May be changed at any time.
+ var path: Array = []:
+@@ -72,6 +78,8 @@ func setup(entry: Dictionary) -> void:
+ 		push_error("Patrol: nobody can look \"%s\"" % looks)
+ 		looks = "ahead"
+ 	lamp = bool(entry.get("lamp", lamp))
++	lamp_turn = float(entry.get("lamp_turn", lamp_turn))
++	lamp_wait = float(entry.get("lamp_wait", lamp_wait))
+ 	loop = bool(entry.get("loop", loop))
+ 	speed = float(entry.get("speed", speed))
+ 	kind_to_you = bool(entry.get("kind", kind_to_you))
+@@ -149,9 +157,13 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
+ func _turn_lamp(delta: float) -> void:
+ 	var ahead := _flat(-_kite.basis.z)
+ 	var wide := _number(&"sweep") * 0.5
++	lamp_angle = Rules.num("follow.sight_angle" if lamp else "follow.mirror_angle")
+ 	if not lamp:
+ 		_use_mirror(ahead)
+ 		return
++	if _time < lamp_wait and _time >= _listens_until:
++		lamp_way = ahead
++		return
+ 	var wanted := _side * wide
+ 	if _time < _listens_until:
+ 		wanted = rad_to_deg(ahead.signed_angle_to(_flat(_heard_at - _kite.position), Vector3.DOWN))
+@@ -163,7 +175,7 @@ func _turn_lamp(delta: float) -> void:
+ 	# On the light side he does not sweep on while he is wondering who you are.
+ 	if _lit and not kind_to_you and _time >= _listens_until:
+ 		off = 0.0
+-	_turned = wrapf(_turned + clampf(off, -1.0, 1.0) * minf(absf(off), Rules.num("follow.lamp_turn") * delta), -180.0, 180.0)
++	_turned = wrapf(_turned + clampf(off, -1.0, 1.0) * minf(absf(off), lamp_turn * delta), -180.0, 180.0)
+ 	if absf(off) < 1.0 and not _lit:
+ 		_side = -_side
+ 	lamp_way = ahead.rotated(Vector3.DOWN, deg_to_rad(_turned))
+@@ -180,7 +192,8 @@ func _use_mirror(ahead: Vector3) -> void:
+ 	var before := fmod(maxf(_time - 1.0 / 60.0, 0.0), every)
+ 	var now := fmod(_time, every)
+ 	var begins := every - Rules.num("follow.mirror_look")
+-	if before < begins - 1.0 and now >= begins - 1.0:
++	var warns := begins - Rules.num("follow.mirror_warning")
++	if before < warns and now >= warns:
+ 		mirror_glints.emit()
+ 	looking_now = now >= begins
+ 	lamp_way = ahead if looks == "ahead" else -ahead
+diff --git a/kitewake/rules/numbers.json b/kitewake/rules/numbers.json
+index 6245de5..b7dec56 100644
+--- a/kitewake/rules/numbers.json
++++ b/kitewake/rules/numbers.json
+@@ -225,8 +225,10 @@
+     "seen_time": { "value": 2, "unit": "s in sight until you are caught", "try": [1.5, 3], "from": "flight 13", "reason": "Crossing the lamp 100 m away takes 2.1 s in level flight, 1.4 in a dive: spend height to get past" },
+     "forget_time": { "value": 3, "unit": "s until it is forgotten", "try": [2, 5], "from": "flight 13", "reason": "The lamp whitens and a bell ticks faster while you are seen" },
+     "lamp_turn": { "value": 15, "unit": "degrees/s", "try": [10, 25], "from": "flight 13", "reason": "Sweeps 90 degrees in 6 s, slowly enough to plan" },
+-    "mirror_look": { "value": 2, "unit": "s", "try": [1.5, 3], "from": "flight 17", "reason": "Vesna looks back only now and then" },
+-    "mirror_every": { "value": 8, "unit": "s", "try": [6, 12], "from": "flight 17", "reason": "Her mirror glints 1 s before each look" }
++    "mirror_look": { "value": 2.8, "unit": "s", "try": [2.4, 3.2], "from": "flight 17", "reason": "Vesna looks back only now and then. Longer than seen_time, or nobody straight behind her would ever be caught (it was 2). From the glint on, mirror_warning + seen_time to get aside" },
++    "mirror_angle": { "value": 15, "unit": "degrees either side", "try": [12, 20], "from": "flight 17", "reason": "designer, a test value: at 20, whoever moved in time was caught at 15 to 20 degrees off. 27 m aside at 100 m. Lamps keep sight_angle" },
++    "mirror_warning": { "value": 2, "unit": "s from the glint to the look", "try": [1, 2.5], "from": "flight 17", "reason": "It was 1: a scripted expert who reacts in 0.2 s, 130 m behind her, was caught 55 times in 400 s" },
++    "mirror_every": { "value": 8, "unit": "s", "try": [6, 12], "from": "flight 17", "reason": "Her mirror glints mirror_warning before each look" }
+   },
+   "fight": {
+     "in_the_air": { "value": 3, "unit": "rivals, at most", "try": [2, 3], "from": "flight 14", "reason": "npc" },
+diff --git a/kitewake/tests/flights_pilots.gd b/kitewake/tests/flights_pilots.gd
+index 5aa31a2..4a71736 100644
+--- a/kitewake/tests/flights_pilots.gd
++++ b/kitewake/tests/flights_pilots.gd
+@@ -52,6 +52,18 @@ static func fly(t: Check, flight: String, pilot: Callable, most := 600.0, stop_a
+ 	return how
+ 
+ 
++## Prints how a flight went. The tool shows only failures: with KITEWAKE_FLOWN=<file> every line is also added there.
++static func tell(text: String) -> void:
++	print(text)
++	var path := OS.get_environment("KITEWAKE_FLOWN")
++	if path.is_empty():
++		return
++	var file := FileAccess.open(path, FileAccess.READ_WRITE if FileAccess.file_exists(path) else FileAccess.WRITE)
++	if file != null:
++		file.seek_end()
++		file.store_line(text)
++
++
+ ## Starts a flight in the sky the player gets: sky/sky.tscn, or the plain one where that is missing.
+ static func start(flight: String) -> void:
+ 	Game.load_progress("")
+diff --git a/kitewake/tests/test_pilots_patrol.gd b/kitewake/tests/test_pilots_patrol.gd
+index 1966853..316ed04 100644
+--- a/kitewake/tests/test_pilots_patrol.gd
++++ b/kitewake/tests/test_pilots_patrol.gd
+@@ -161,7 +161,7 @@ func test_mirror(t: Check) -> void:
+ 			begins = clock[0]
+ 		looked += int(him.looking_now)
+ 	t.equal(glints.size(), 2, "one glint for each look")
+-	t.near(begins - glints[0], 1.0, 0.15, "seconds from the glint to the look")
++	t.near(begins - glints[0], Rules.num("follow.mirror_warning"), 0.15, "seconds from the glint to the look")
+ 	t.near(looked / 60.0, 2.0 * Rules.num("follow.mirror_look"), 0.2, "seconds of looking in two turns")
+ 	Game.to_title()
+ 

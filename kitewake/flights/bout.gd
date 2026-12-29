@@ -23,6 +23,8 @@ var under_way := false
 var answer := NOTHING
 var answered_at := -INF
 var stalled_at := -INF
+var hurt_at := -INF
+var dodged_at := -INF
 ## The player's hits on each rival, and what is left of their hulls, 0 to 1.
 var struck: Dictionary[String, int] = {}
 var hulls: Dictionary[String, float] = {}
@@ -62,6 +64,10 @@ func stalled_within(seconds: float) -> bool:
 	return _seconds - stalled_at <= seconds
 
 
+func hurt_within(seconds: float) -> bool:
+	return _seconds - hurt_at <= seconds
+
+
 func hull(id: String) -> float:
 	return 0.0 if id in fallen else hulls.get(id, 1.0)
 
@@ -92,6 +98,7 @@ func _on_dodged(target: Node3D, _by: Node3D) -> void:
 	if target == player:
 		answer = CLEAN
 		answered_at = _seconds
+		dodged_at = _seconds
 
 
 func _on_slipped(kite: Node3D, _direction: Vector2) -> void:
@@ -107,6 +114,7 @@ func _on_stalled(kite: Node3D) -> void:
 func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3) -> void:
 	if kite == player:
 		_hits += 1
+		hurt_at = _seconds
 		by_bolt = true
 		return
 	by_friend.erase(str(kite.name))

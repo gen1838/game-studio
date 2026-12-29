@@ -382,6 +382,7 @@
   "a2_f8_190": {"who": "tam", "text": "All right! I'm slowing down!", "where": "air", "note": "When: after 180, if the player really is slowing. skip, once"},
   "a2_f8_200": {"who": "vesna", "text": "The goose saw that, I'm afraid.", "where": "air", "note": "When: player fell and the flight restarts. repeat"},
   "a2_f8_210": {"who": "tam", "text": "It flinched. Crates don't flinch.", "where": "air", "note": "When: the goose's crate first jerks away because the player came too fast. must, once"},
+  "a2_f8_220": {"who": "tam", "text": "It is upset. Let it fold its wings.", "where": "air", "note": "When: right after 210, while the crate is still upset. It tells the player to wait, then come again slowly. She admits what Vesna said in 050. must, once"},
   "a2_f8_230": {"who": "liv", "text": "Father wrote? With a pen?", "where": "air", "note": "When: landed on Liv's small deck, before the crates. She is Sten's daughter. In flights 8, 9, 10, 15 and 19 the lines at the letter's deck play only if the player lands there. 'liv' and the others have no portraits. must, once"},
   "a2_f8_240": {"who": "tam", "text": "And a stamp. It must be serious.", "where": "air", "note": "When: after 230. must, once"},
 

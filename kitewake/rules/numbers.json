@@ -210,9 +210,11 @@
     "heavy_pull_lost": { "value": 0.8, "unit": "m/s2 of steady_pull", "try": [0.6, 1], "from": "flight 12", "reason": "Fergus, or a bell. Level speed 27 m/s. Holding up climbs 1.4 m/s at 18 (project/sims/kitewake-nose.mjs). In weak warm air 5.5" },
     "heavy_turn": { "value": 0.8, "unit": "times turn rate", "try": [0.7, 0.9], "from": "flight 12", "reason": "Turn wide: a full turn at 30 m/s has a radius of 27 m instead of 21.5. Only turns to the side; the nose rises as fast as without a load. full_turn_cost counts for the turn really made (0.8 of the stick), or holding up would sink from half a turn on (gameplay, measured)" },
     "heavy_slip": { "value": 0, "unit": "yes or no", "try": [0, 1], "from": "flight 16", "reason": "No slipping under a heavy load, which is why Vesna guards you" },
-    "share_side": { "value": 25, "unit": "m between two kites under one bell", "try": [18, 35], "from": "flight 21", "reason": "Guess, made when a kite was 6.8 m wide. Now 4.6: decide when flight 21 is built" },
-    "share_slack": { "value": 8, "unit": "m too high, low, near or far", "try": [5, 12], "from": "flight 21", "reason": "Barnaby also moves towards you by half" },
-    "share_strain": { "value": 4, "unit": "s outside the slack before the line slips", "try": [3, 6], "from": "flight 21", "reason": "The line creaks and turns red at half. Then restart at the last island" }
+    "share_side": { "value": 14, "unit": "m between two kites under one bell", "try": [12, 16], "from": "flight 21", "reason": "Starting value. Was 25: Barnaby was in the picture 4% of the time (gameplay, simulated). Kites are 4.6 m wide" },
+    "share_line": { "value": 7, "unit": "m the bell hangs below the two kites, instead of line_length", "try": [6, 9], "from": "flight 21", "reason": "Each rope is about 10 m, because it also reaches sideways. With 12 the bell hangs below the picture" },
+    "share_slack": { "value": 4, "unit": "m of height between the two kites", "try": [3, 5], "from": "flight 21", "reason": "Starting value. Was 8 and hardly ever reached. Ahead or behind alone never loses the bell, because no kite can hurry; the line pulls the two together" },
+    "share_far": { "value": 22, "unit": "m apart, in any direction", "try": [20, 25], "from": "flight 21", "reason": "Starting value (gameplay, simulated)" },
+    "share_strain": { "value": 4, "unit": "s beyond share_slack or share_far before the line slips", "try": [3, 6], "from": "flight 21", "reason": "The line creaks and turns red at half. Then restart at the last island" }
   },
   "follow": {
     "distance": { "value": [60, 200], "unit": "m from the one you follow", "try": "50 to 250", "from": "flight 13", "reason": "Nearer than 60 you are heard" },
@@ -220,13 +222,15 @@
     "lost_time": { "value": 10, "unit": "s beyond lost_distance", "try": [6, 15], "from": "flight 13", "reason": "Then back to the last hiding place" },
     "patrol_speed": { "value": 26, "unit": "m/s", "try": [22, 30], "from": "flight 13", "reason": "Slower than you: time to wait and choose" },
     "vesna_speed": { "value": 30, "unit": "m/s", "try": [27, 32], "from": "flight 17", "reason": "You can keep up without diving" },
-    "sight_angle": { "value": 20, "unit": "degrees either side", "try": [15, 30], "from": "flight 13", "reason": "One rule, two uses: a lamp shining forward (13), a mirror looking back (17). In her mirror's case be 36 m aside at 100 m" },
+    "sight_angle": { "value": 20, "unit": "degrees either side", "try": [15, 30], "from": "flight 13", "reason": "A lamp shining forward (13): be 36 m aside at 100 m. Vesna's mirror (17) has mirror_angle" },
     "sight_reach": { "value": 250, "unit": "m", "try": [180, 300], "from": "flight 13", "reason": "Cloud and rock block it" },
     "seen_time": { "value": 2, "unit": "s in sight until you are caught", "try": [1.5, 3], "from": "flight 13", "reason": "Crossing the lamp 100 m away takes 2.1 s in level flight, 1.4 in a dive: spend height to get past" },
     "forget_time": { "value": 3, "unit": "s until it is forgotten", "try": [2, 5], "from": "flight 13", "reason": "The lamp whitens and a bell ticks faster while you are seen" },
     "lamp_turn": { "value": 15, "unit": "degrees/s", "try": [10, 25], "from": "flight 13", "reason": "Sweeps 90 degrees in 6 s, slowly enough to plan" },
-    "mirror_look": { "value": 2, "unit": "s", "try": [1.5, 3], "from": "flight 17", "reason": "Vesna looks back only now and then" },
-    "mirror_every": { "value": 8, "unit": "s", "try": [6, 12], "from": "flight 17", "reason": "Her mirror glints 1 s before each look" }
+    "mirror_angle": { "value": 15, "unit": "degrees either side, instead of sight_angle", "try": [12, 20], "from": "flight 17", "reason": "Be 27 m aside at 100 m. With 20, simulated beginners who moved in time were caught 15 to 20 degrees aside" },
+    "mirror_look": { "value": 2.8, "unit": "s", "try": [2.5, 3.5], "from": "flight 17", "reason": "Longer than seen_time, or it catches nobody" },
+    "mirror_warning": { "value": 2, "unit": "s from the glint to the look", "try": [1, 2.5], "from": "flight 17", "reason": "Time to move aside. 1 s also got expert and beginner home, one run each: 2 is the kinder choice, not a proven need" },
+    "mirror_every": { "value": 8, "unit": "s", "try": [6, 12], "from": "flight 17", "reason": "Vesna looks back only now and then" }
   },
   "fight": {
     "in_the_air": { "value": 3, "unit": "rivals, at most", "try": [2, 3], "from": "flight 14", "reason": "npc" },

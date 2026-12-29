@@ -13,7 +13,7 @@ By the studio lead, 29 December 2026, after the owner's link to a video by CG Vo
 
 | Tool | Licence | For | Limits measured or read here |
 |---|---|---|---|
-| [TreeGen Studio](https://github.com/SamG-Coder/ProcThreeTree) 2.31 | MIT, plants made with it included | Props: trunks and branches of trees, ivy on walls, far pictures of trees | Scots pine 144,416 triangles as it comes; at the lowest step tried (0.01) 4,226 to 6,442. Our tree has 592, the far one 48. Its Godot add-on is tested in Forward+; we use Compatibility. A name it does not know silently gives an English oak |
+| [TreeGen Studio](https://github.com/SamG-Coder/ProcThreeTree) 2.31 | MIT, plants made with it included | Props: trunks and branches of trees, ivy on walls, far pictures of trees | Scots pine 144,416 triangles as it comes; at the lowest step tried (0.01) 4,226 to 6,442. Our tree has 592, the far one 48. Its Godot add-on is tested in Forward+; we use Compatibility. A name it does not know silently gives an English oak. Tried 29 December for hawthorn, pine and oak, not used: trunks and branches better than ours, but the crowns set on them looked like loaves and were not better; the old trees stay |
 | [glTF-Transform](https://github.com/donmccurdy/glTF-Transform) with [meshoptimizer](https://github.com/zeux/meshoptimizer) | MIT | Props, houses, art: simpler far shapes, joining, cleaning GLB files | Not tried yet. Check vertex colours and seams afterwards |
 
 ## Only when there is a gap
