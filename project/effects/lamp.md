@@ -10,14 +10,14 @@ Pictures: `lamp.png` (ink version), `mirror.png` (flight 17 in the new look).
 
 | You see | It means |
 |---|---|
-| A pale, cold cone with a firm white and deep blue edge | Outside the edge you are not seen |
+| A pale, cold cone with a firm white and deep blue edge | Outside it you are not seen |
 | It stops at cloud and rock | Behind that you are safe |
 | Dashes at the far end | The light ends here in clear air |
 | Broad rays round one point | You are in it, and that point is the patrol |
 | A ring round you that closes | You are being noticed; closed means caught |
 | No cone | He is not looking |
 
-- White, never gold, and it never climbs. Gold is lift alone.
+- White, never gold, never climbing. Gold is lift alone.
 - Less motion: the rays stand still, the ring stays.
 
 ## Mirror and small lamp
@@ -27,19 +27,19 @@ Pictures: `lamp.png` (ink version), `mirror.png` (flight 17 in the new look).
 
 ## True to the rule
 
-The light asks the patrol how far it goes (`Patrol.reach_along`), 37 rays in turn, three a frame. The outline follows the clouds about .2 s late.
+The light asks the patrol how far it goes (`Patrol.reach_along`), 37 rays in turn: all in 0.3 s while he looks, in 0.6 s between looks or from 350 m on. Whether you are seen the patrol asks for itself.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| Rule and picture at 400 random places in and round the cone, with all rays asked in the usual turn, seven a frame | 393 agree; the 7 others lie at most 36 m apart |
-| Mirror, 15 degrees, 400 random places at each of 4 spots, three rays a frame, patrol standing still | PASS: at least 380 agree at each; gone 0.13 s after her look |
+| Mirror, 4 spots, 400 places each, standing still | PASS: at least 380 agree; gone 0.13 s after her look |
+| In flight past cloud and rock: places seen, but not in the beam | PASS: 0.1 %, for 0.2 s at most, 0.4 s from 600 m; before 0.03 %, 0.1 s |
+| Ring for the whole 2 s of warning | PASS: 118 of 120 frames |
 | Flight 17, 18 s seen and 18 s hiding, and the lamp at the rock | PASS by eye |
-| Small lamp at 70 and 250 m, 19:00, before sky, cloud, rock and pale cloud | PASS by eye, 960 by 540 |
-| Ink version: night, day, inside, beside, into a cloud, at rock | PASS by eye |
-| Cost of the rays on the shared machine | FAIL on 25 December: about 1.7 ms a frame |
-| Less motion in the new look | NOT_RUN |
+| Small lamp at 70 and 250 m, 19:00, before sky, cloud and rock | PASS by eye |
+| Rays, old and new in one run, shared machine | PASS: 0.32 ms a frame, before 0.45; first frame of a look 0.35, before 6.8; between looks 0.16, before 0 |
+| Less motion in the new look | PASS by eye |
 | Frame time on a player's computer | NOT_RUN |
 
 One draw and 720 triangles for each patrol that looks, none otherwise.

@@ -36,7 +36,8 @@ One glint for each signal, none from the other side | PASS
 Both at the game's camera on clear sky | PASS by eye; the first version failed: thin, hidden, the glint too small
 Less motion | PASS by eye
 New ways of drawing in flight | PASS for these, in a private check
-In cloud or at night | NOT_RUN
+New look, without ink (29 December), picture `fire-line-painted.png`: thrown and caught, 8:00 and 21:00 | PASS by eye, private copy
+In cloud | NOT_RUN
 Flight 8: thrown and caught three times, two crates and the goose held at once | PASS by eye
 Flight 16: the tied bell at 1, 3 and 30 s | PASS by eye; the first version failed: a hook stood out above the yoke
 Vesna in flight 17 | NOT_RUN

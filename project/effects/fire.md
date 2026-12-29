@@ -35,6 +35,7 @@ One draw, 152 triangles, nothing beyond 900 m. Frame time on a player's computer
 | Check | Result |
 |---|---|
 | All states, side view, 143 m, less motion, in the furnace on a bench | PASS by eye |
+| New look, without ink (29 December), picture `fire-line-painted.png`: burning at 9 and 45 m, dying; 8:00 and 21:00 | PASS by eye, private copy; embers and the furnace NOT_RUN |
 | In the game, on Ladle, at evening light | NOT_RUN: the furnace is not on the island yet |
 | Breath in step with the finished bellows | NOT_RUN |
 
