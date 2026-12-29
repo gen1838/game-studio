@@ -341,8 +341,10 @@ func _listen() -> void:
 	Events.gate_passed.connect(func(kite: Node3D, _index: int) -> void:
 		if _is_player(kite):
 			_play("gate"))
-	Events.line_spoken.connect(func(_who: String, _text: String) -> void:
-		if Game.phase == Game.FLYING:
+	# The text is a key of story/lines.json, or the words themselves. A letter is read: the ui plays its paper.
+	Events.line_spoken.connect(func(_who: String, text: String) -> void:
+		var letter := Words.has(text) and str(Words.line(text).get("where", "")) == "letter"
+		if Game.phase == Game.FLYING and not letter:
 			_play("horn"))
 	get_viewport().gui_focus_changed.connect(func(_control: Control) -> void: _play("ui_move"))
 	get_tree().node_added.connect(func(node: Node) -> void:

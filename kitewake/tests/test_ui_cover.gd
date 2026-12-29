@@ -20,7 +20,7 @@ func test_the_cover_names_the_flight(check: Check) -> void:
 				var where := "%s, text %s, %s" % [screen_size, text_size, flight["name"]]
 				var box: Rect2 = cover.box()
 				t.equal(cover.words, UiFlights.words(flight, "title"), "%s: its name" % where)
-				t.equal(cover.above, "Flight %d" % flight["order"], "%s: its number" % where)
+				t.equal(cover.above, "Flight %d" % flight["order"] if fmod(flight["order"], 1.0) == 0.0 else "", "%s: its number" % where)
 				t.ok(Rect2(Vector2.ZERO, cover.size).encloses(box), "%s: the card is in the picture" % where)
 				t.ok(UiLook.letters_width(cover.words, cover._letter(box.size.x)) <= box.size.x - UiCover.PAD * 2.0, "%s: the name fits" % where)
 	UiCover.flight = UiFlights.PRACTICE

@@ -26,6 +26,13 @@ func _ready() -> void:
 	visible = false
 
 
+## A step belongs to its flight: the next one must not begin with the old card.
+func clear() -> void:
+	now = {}
+	_share = 0.0
+	visible = false
+
+
 ## `at`: its lower left corner. `most`: its greatest width.
 func place(at: Vector2, most: float, delta: float) -> void:
 	now = read()

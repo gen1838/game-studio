@@ -63,9 +63,10 @@ func _list_flights(list: VBoxContainer) -> void:
 	rows.add_theme_constant_override(&"separation", 10)
 	inset.add_child(rows)
 	var next := UiFlights.next()
-	for flight: Dictionary in UiFlights.all():
+	var offered := UiFlights.all()
+	for flight: Dictionary in offered:
 		var done := UiFlights.won(flight)
-		if not done and flight["name"] != next["name"]:
+		if not done and flight["name"] != next["name"] and not UiFlights.is_late(flight, offered):
 			continue
 		var made := button("%s  %s" % [UiFlights.words(flight, "title"), "" if not done else "(%s)" % UiText.of("flown").to_lower()], func() -> void: flight_chosen.emit(flight))
 		rows.add_child(made)

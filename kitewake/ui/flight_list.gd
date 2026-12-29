@@ -6,6 +6,8 @@ extends RefCounted
 ## every harbour or letter line in front of its first air line, and talk after it every one behind.
 ## "before" and "after" (lists of keys) replace that.
 ## "choice": a scene after this flight that ends in a question; see `question`.
+## "only_with": {"post_sent": ["nell", "bea"]}: offered only once one of these names stands in that list of the
+## saved flags. Until then the story goes on without it.
 ## "harbour": the island where it ends, an id of map.json; only needed if the last step names no harbour.
 
 const FOLDER := "res://flights"
@@ -13,7 +15,12 @@ const FOLDER := "res://flights"
 const PRACTICE := "first_flight"
 
 
+## Every flight that is offered.
 static func all() -> Array[Dictionary]:
+	return _read().filter(is_offered)
+
+
+static func _read() -> Array[Dictionary]:
 	var found: Array[Dictionary] = []
 	if DirAccess.dir_exists_absolute(FOLDER):
 		for file: String in DirAccess.get_files_at(FOLDER):
@@ -28,6 +35,18 @@ static func all() -> Array[Dictionary]:
 	return found
 
 
+## False while nothing in the player's story asks for this flight. One that has been won stays.
+static func is_offered(flight: Dictionary) -> bool:
+	var wanted: Variant = flight.get("only_with")
+	if not wanted is Dictionary or won(flight):
+		return true
+	for flag: String in wanted:
+		var there: Variant = Game.progress.get("flags", {}).get(flag)
+		if there is Array and there.any(func(one: Variant) -> bool: return one in wanted[flag]):
+			return true
+	return false
+
+
 static func has_practice() -> bool:
 	return FileAccess.file_exists("%s/%s.json" % [FOLDER, PRACTICE])
 
@@ -36,17 +55,22 @@ static func won(flight: Dictionary) -> bool:
 	return Game.progress.get("flights", {}).get(flight["name"], {}).get("won", false)
 
 
-## The first flight that is not won yet, or the last one.
-static func next() -> Dictionary:
-	var flights := all()
-	for flight: Dictionary in flights:
-		if not won(flight):
+## The first flight that is not won yet, or the last one. The story never goes back for one that was offered late.
+static func next(among := all()) -> Dictionary:
+	for flight: Dictionary in among:
+		if not won(flight) and not is_late(flight, among):
 			return flight
-	return flights[-1]
+	return among[-1]
 
 
+## Offered only after the story had gone past it: whoever replays an old flight may send a letter then.
+static func is_late(flight: Dictionary, among := all()) -> bool:
+	return flight.has("only_with") and not won(flight) and among.any(func(other: Dictionary) -> bool: return other["order"] > flight["order"] and won(other))
+
+
+## By its name, whether it is offered or not.
 static func called(name: String) -> Dictionary:
-	for flight: Dictionary in all():
+	for flight: Dictionary in _read():
 		if flight["name"] == name:
 			return flight
 	return {}

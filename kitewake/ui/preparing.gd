@@ -42,7 +42,8 @@ func show_part(to: float) -> void:
 		# Once the world stands, Game itself knows best, whoever began the flight.
 		var data := UiFlights.called(Game.flight if Game.phase == Game.FLYING or flight.is_empty() else flight)
 		words = UiFlights.words(data, "title") if not data.is_empty() else UiText.of("practice")
-		above = UiText.of("flight") % int(data["order"]) if data.has("order") else ""
+		# One between two others (22.5) has no number: "Flight 22" is the one before it.
+		above = UiText.of("flight") % int(data["order"]) if data.has("order") and is_equal_approx(data["order"], roundf(data["order"])) else ""
 		# In the harbour its wooden deck stays where it is, also when the world is built behind the cover.
 		var deck := Game.phase == Game.HARBOUR if Game.phase in [Game.TITLE, Game.HARBOUR] else _scenery.deck
 		if _scenery.deck != deck:

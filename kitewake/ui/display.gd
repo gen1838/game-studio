@@ -15,6 +15,10 @@ const TOP := 12.0
 const MIDDLE := 180.0
 ## The card of the warm-up a little farther, because in a circle, and with open wings, a wing tip hangs down beside it.
 const STEP_FROM := 224.0
+## A letter beside her while she stands: beyond the wing tips, or on a less wide screen above them. Shares of the height.
+const SHEET_FROM := 0.35
+const SHEET_FOOT := 0.55
+const SHEET_LEAST := 340.0
 ## The goal is narrower than speech, because the wing tip comes near it, and more so on a less wide screen.
 const GOAL_LEAST := 300.0
 const GOAL_MOST := 370.0
@@ -32,10 +36,11 @@ var prompt := UiPrompt.new()
 var air_line := UiAirLine.new()
 var lesson := UiLesson.new()
 var air_sign := UiAirSign.new()
+var sheet := UiSheet.new()
 var plates: Array[UiPlate] = [UiPlate.new(), UiPlate.new()]
 
 ## Everything that has a place of its own on the screen right now: "speed", "kite", "goal", "talk", "mirror",
-## "warning", "banner", "lesson", "sign", and the names. Nothing may cover anything else; tests/test_ui_flight.gd checks it.
+## "warning", "banner", "lesson", "sign", "letter", and the names. Nothing may cover anything else; tests/test_ui_flight.gd checks it.
 var parts: Dictionary[String, Rect2] = {}
 
 ## Tam and her wings on the screen, in this picture.
@@ -63,7 +68,7 @@ func _ready() -> void:
 	# A restart comes before anybody else's part of the tick, right after Game.
 	process_physics_priority = -90
 	plates[1].right = true
-	for part: Control in [plates[0], plates[1], mirror, prompt, air_line, lesson, air_sign]:
+	for part: Control in [plates[0], plates[1], mirror, prompt, air_line, lesson, air_sign, sheet]:
 		add_child(part)
 	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: clear())
 	Events.kite_fell.connect(func(kite: Node3D, reason: String) -> void: _fell_by = reason if _is_player(kite) else _fell_by)
@@ -109,6 +114,8 @@ func clear() -> void:
 	prompt.clear()
 	prompt.goal = ""
 	air_line.clear()
+	lesson.clear()
+	sheet.clear()
 
 
 ## Distance of the plates from the left and right edge. On very wide screens they come in towards the eye.
@@ -175,6 +182,14 @@ func _process(delta: float) -> void:
 	lesson.place(Vector2(size.x * 0.5 + STEP_FROM, size.y - UiLook.MARGIN - (_kite_plate().y + 10.0 if _shows_kite(Game.world.player) else 0.0)), size.x * 0.5 - edge() - STEP_FROM, delta)
 	if mirror.in_danger() or Game.phase == Game.DOWN:
 		lesson.visible = false
+	# Where the step stands, up to the top. The ring of "start again" keeps its place below.
+	var beside := size.x * 0.5 - edge() - size.y * SHEET_FROM
+	var sheet_foot := size.y - UiLook.MARGIN - plate.y - 24.0 - _again_tall()
+	if beside < SHEET_LEAST:
+		beside = size.x * 0.5 - edge() - STEP_FROM
+		sheet_foot = minf(sheet_foot, size.y * SHEET_FOOT)
+	sheet.place(Vector2(size.x - edge() - beside, TOP), beside, sheet_foot, mirror.in_danger() or Game.phase == Game.DOWN)
+	lesson.visible = lesson.visible and not sheet.visible
 	prompt.place(Vector2(edge(), foot - _lifted), most, true)
 	var watched := _watched(delta)
 	_see_through(air_line, watched, 1.0, delta)
@@ -240,6 +255,10 @@ func _see_through(words: Control, watched: Array[Vector2], usual: float, delta: 
 	words.modulate.a = to if usual <= 0.0 or new and to < usual else move_toward(words.modulate.a, to, delta * (10.0 if to < words.modulate.a else 5.0))
 
 
+func _again_tall() -> float:
+	return 64.0 * lerpf(1.0, UiLook.text_scale, 0.5)
+
+
 func _collect_parts(plate: Vector2) -> void:
 	var kite := Game.world.player
 	parts.clear()
@@ -247,7 +266,7 @@ func _collect_parts(plate: Vector2) -> void:
 	if _shows_kite(kite):
 		parts["kite"] = Rect2(size - Vector2(edge(), UiLook.MARGIN) - _kite_plate(), _kite_plate())
 	if _again > 0.0:
-		var tall := 64.0 * lerpf(1.0, UiLook.text_scale, 0.5)
+		var tall := _again_tall()
 		var wide := tall + 22.0 + UiLook.font().get_string_size(UiText.of("restart_hold"), HORIZONTAL_ALIGNMENT_LEFT, -1, UiLook.size(UiLook.BODY)).x
 		var top := lesson.position.y if lesson.visible else size.y - UiLook.MARGIN - plate.y
 		parts["again"] = Rect2(Vector2(size.x - edge() - wide, top - 12.0 - tall), Vector2(wide, tall))
@@ -255,6 +274,8 @@ func _collect_parts(plate: Vector2) -> void:
 		parts["goal"] = prompt.get_rect()
 	if lesson.visible:
 		parts["lesson"] = lesson.get_rect()
+	if sheet.visible:
+		parts["letter"] = sheet.get_rect()
 	if air_sign.visible:
 		parts["sign"] = air_sign.get_rect()
 	if air_line.visible:
