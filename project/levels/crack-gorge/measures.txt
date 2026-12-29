@@ -1,0 +1,45 @@
+The Crack as The Gorge (D56). Approved shape: the-gorge.jpg. Flown shape: layout.json, grey-rock.obj/.bin.
+World metres, y up, Doorstep's harbour at (0, 148, 0). Seconds: safe line. "Free" is measured from the line to the rock.
+
+THE FREE SPACE is free-space.npz: a grid, 2.5 m, with metres to the nearest rock (above 0: free). check_free.py tests rock against it.
+
+SAFE LINE (lines.json, "way": a point every 3 m)
+ place       time   point                  free: left  right  up    down
+ line up     2.4 s  (-309, 243, -27)       open sky
+ mouth       3.8 s  (-260, 217, -39)       33    34    open  15
+ squeeze     4.4 s  (-234, 202, -46)       24    35    open  16
+ deep        5.0 s  (-204, 190, -49)       23    38    open  14
+ left bend   5.8 s  (-171, 178, -63)       27    25    open  15
+ hall        6.9 s  (-150, 169, -95)       25    open to the gap  open  13
+ last bend   7.8 s  (-133, 166, -114)      bay   21    open  14
+ exit        9.2 s  (-105, 164, -109)      22    19    open  13
+ sun         10.6 s (-81, 168, -90)        20    29    open  16
+BOLD LINE (lines.json, "bold"): leaves the safe line at the left bend and goes through the gap at (-122, 170, -80).
+ In the gap: 11 m free to each side, 14 up, 11 down. Never less than 10 m beside the line. The first 5 m of that are untouchable.
+
+MUST STAY WITHIN 1 M: position and direction of these walls, because pilots hit them and the bounce decides the seconds.
+ Bay, far wall: runs along x from -140 to -92 at z -159, height 157 to 178 at least. Upright, facing south, no steps or ledges.
+ Bay, east wall: x -92, z -159 to -128. Bay, west wall: x -140, z -159 to -119.
+ The bay is open above and in the sun. It must look like open space, not like a way out: no hole, no light at its end.
+ The pillar beside the gap: x -128 to -115, z -96 to -91 (middle about (-121, -94)), from the floor to the lintel at y 183.
+MUST STAY WITHIN 3 M: all other walls and the floor facing the free space.
+MOUTH, mountain side: a side room, middle (-213, 217, -23), 56 long, 62 high, 26 deep. It catches clumsy pilots. Do not fill it.
+BRIDGES (rock or timber): (-226, 228, -48), 11 wide, 10 high, and (-170, 205, -64), the same. Undersides not lower than y 223 and 200.
+ The lintel of the gap: underside y 183, middle (-121, 189, -80).
+
+SIGHT LINES, always free
+ 1. From the line-up on, (-335, 259, -21) to the gap (-122, 176, -80): light and sky through the gap.
+ 2. From the squeeze on, (-230, 203, -47), through the gap to the flags at (-101, 159, -119), (-66, 159, -102), (-55, 159, -95).
+ 3. From the last bend, (-141, 169, -112), to all nine flags on the wall: (-101, -119), (-89, -115), (-77, -109), (-66, -102),
+    (-55, -95), (-46, -86), (-38, -76), (-30, -65), (-24, -54), each a cloth 4 m high round y 159.
+
+THE WAY OUT: a strip 24 m wide, middle (-48, -68), 104 m long, heading 123 degrees (towards +X +Z): nothing solid above y 152 in it.
+ No house, no fence, no tree. Low walls, washing without collision and grass are fine. Tested: with it, no beginner and no pilot who misses the brake
+ touches a house any more. Beside the strip houses are welcome; people sit on their roofs.
+
+FREE FOR THE ROCK: everything on the far side of these walls: thickness, outside, crown, colour, breaks, plants without collision.
+ Relief on the walls up to 1 m towards the free space. No pocket or ledge
+ that is deeper than 2 m and wider than 5 m: a kite is 4.6 m wide and would hang in it.
+ Overhangs only 60 m or more above the line, and none over the bay, the last bend or the exit: the sun must reach them.
+ The grey tops are only my choice. The grey slab beside the mouth and the smooth box of the bay are not meant to be seen like that.
+ Decks: the grey rock is clear of the ways of Nell, Sten, Bea, Ada, Pasco and Hob as you gave them to me.
