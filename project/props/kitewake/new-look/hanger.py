@@ -38,16 +38,21 @@ def hanger():
 def pennant():
     """Long and swallow-tailed: blue, a cream band, blue."""
     m, long_, n = Model(), 6.0, 12
-    p, f, c = [], [], []
-    for k in range(n + 1):
-        x = long_ * k / n
-        h = .95 - .50 * k / n
-        for z in (h, 0, -h):
-            p.append((x - (.42 if k == n and z == 0 else 0), 0, z))
+    p, f, c = [], [], []                                             # two sides, 3 cm apart: a single sheet gets striped by its own shadow
+    for y in (-.015, .015):
+        for k in range(n + 1):
+            x, h = long_ * k / n, .95 - .50 * k / n
+            p += [(x - (.42 if k == n and z == 0 else 0), y, z) for z in (h, 0, -h)]
+    b = 3 * (n + 1)
     for k in range(n):
+        tone = CREAM if k in (3, 4, 8) else BLUE
         for r in (0, 1):
             a = k * 3 + r
-            f.append((a, a + 1, a + 4, a + 3)); c.append(CREAM if k in (3, 4, 8) else BLUE)
+            f += [(a, a + 1, a + 4, a + 3), (b + a + 3, b + a + 4, b + a + 1, b + a)]; c += [tone] * 2
+        a = k * 3
+        f += [(a + 3, b + a + 3, b + a, a), (a + 2, b + a + 2, b + a + 5, a + 5)]; c += [tone] * 2
+    e = 3 * n
+    f += [(0, b, b + 1, 1), (1, b + 1, b + 2, 2), (e + 1, b + e + 1, b + e, e), (e + 2, b + e + 2, b + e + 1, e + 1)]; c += [BLUE] * 4
     m.part(p, f, c)
     m.rod((0, 0, -1.0), (0, 0, 1.0), .035, 5, OAK[2])
     return m
