@@ -1,6 +1,6 @@
 # What we take from "Lands Above the Clouds"
 
-By `narrative`, 2026-12-29, with proposals from environment A and B, characters, designer and levels B. All proposed, nothing built or tried. Hours are the estimates of whoever proposed it, or mine (*).
+By `narrative`, 2026-12-29, with proposals from environment A and B, characters, designer and levels B. **Approved on 2026-12-29:** "Now" (by the owner) and "Small details" (passed on by the lead). "Later" is still proposed. Hours are the estimates of whoever proposed it, or mine (*).
 
 Source: the owner's guide in `project/reference/`. We take ideas, never names, shapes or sentences. What it says about other works was not checked.
 
@@ -23,7 +23,7 @@ Source: the owner's guide in `project/reference/`. We take ideas, never names, s
 
 Found by levels B: in 28 Sunday looked dead even when Fergus calls "The kettle's on!", and in 17 Mind the Goat looked open although Tam had taken its bell.
 
-### Now
+### Now (approved)
 
 | Idea | From the guide | What it becomes here | Where | Who | Hours |
 |---|---|---|---|---|---|
@@ -40,9 +40,7 @@ Found by levels B: in 28 Sunday looked dead even when Fergus calls "The kettle's
 - **4:** if the wider gap makes the landing too easy, the cloud stays as it is and the sound alone does it.
 - **5:** no detour. A dive through the arch would also spend "Big dive! Brake at the end!" too early.
 
-If only one: **2.** It changes how the first half of the game looks when you think back.
-
-### Small details, inside work already due
+### Small details, inside work already due (approved)
 
 | Detail | Who | Hours |
 |---|---|---|
@@ -52,7 +50,7 @@ If only one: **2.** It changes how the first half of the game looks when you thi
 | **Fergus:** on two letters in his bag one letter of the name is corrected in his red | characters | 0.25* |
 | **Nell's door:** a peg for harness, line and goggles, and a lower one, empty. At her door only: Jory's trouble is that he has no kite | props, with 2 | 0.5* |
 
-### Later
+### Later (proposed)
 
 | Idea | From the guide | What it becomes here | Where | Who | Hours |
 |---|---|---|---|---|---|

@@ -19,6 +19,8 @@ By `narrative`, revised 2026-12-25. **Decided by the owner:** flying and fightin
 - **Bells bring you home.** Inside cloud you fly by ear. Harbours have large bells; every pilot carries a small one.
 - **Bell metal is scarce.** A new bell means melting an old one. An empty bell frame marks a closed lane: no kites, no washing, gardens gone wild.
 - **You shoot the cloth, never the pilot.** Whistle first, or nobody will fetch you when you fall. The winner fetches the loser, however annoying.
+- **Quilts speak.** Hung over your own wall they say "we're coming". Hung out on another island they say "come". Everybody knows it, so nobody explains it.
+- **Doorstep has been ready since May.** After the meeting of 2 May some households packed a few boxes and stood them by the door under a cloth: Gran, Nell and Sten; Bea and Ulf half as many. None at Hob's, who slept through it, none at Ada's, who said no, and none at Pasco's, who still has to tell Tam. She flies past them from flight 1 on and never asks. Nor does anyone mention them.
 
 **The quarrel:** a few big safe lanes, or many small ones?
 
@@ -171,14 +173,16 @@ The lane runs Doorstep, Shrug, Sunday, Long Breath.
 - **2:** the third warm column over dark, sunlit rock.
 - **Letters out (8, 9, 10, 15, 19):** the lines at that deck play only if you land there. If you fly past, nobody mentions it.
 - **10b and 22b:** Doorstep, no enemy, no clock, doors in any order. Talk plays while you stand. Gran is always there; the others only if their letter went out. If none did, leave 22b out.
-- **12:** a tree through the school roof; the first warm column on the left.
+- **1 to 24:** the packed boxes stand by four doors on Doorstep, dull enough to overlook.
+- **12:** a tree through the school roof; the first warm column on the left. Sunday's clock is the first thing out of the white. At touchdown wind and music stop, about three seconds of ticking, then "Nobody, this is Tam." At no other landing.
 - **13:** a patrol of four. Vesna flies the last lamp. It crosses you without an alarm.
 - **14:** warm air from the bakery chimney. Afterwards one far lamp circles once and leaves.
 - **18b, new, two minutes:** evening, round Doorstep to its deck. No enemy, no clock. Jory rides beside your wing and drops back if you hurry. The Crack in plain view. Nothing covers "What about the end?"
 - **21, new scene, no flying:** Halfloaf harbour. One stroke of the great bell lights all the cloud. Maud stands under it.
 - **23:** Jory's bell knocks on rock; he never answers.
-- **24:** talk plays while you stand at a door, then the letter, if one is pinned up. Pasco's door is last.
-- **25:** a kite that has landed is not a kite that is lost: Jory must not call it.
+- **24:** talk plays while you stand at a door, then the letter, if one is pinned up. Pasco's door is last. Behind her, each household that said "go" hangs out its quilts, but only where she has asked. Ada's and Pasco's walls stay bare. No red, no gold.
+- **25:** on the way in, Long Breath is full of quilts on rails and gables, far more than its people need. Nobody mentions them. A kite that has landed is not a kite that is lost: Jory must not call it.
 - **26, 27:** the great bell sounds at least once in each.
 - **After 27:** the choice, two buttons, its own scene. Sunday looks different in 28.
+- **28:** Jory passes Sunday on the same side as in flight 1, so that you know the island again. He leads round the arch, not through it. Nobody mentions it.
 - **Cloud:** it climbs after 23, as levels have it. The design paper says before.
