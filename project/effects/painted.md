@@ -23,29 +23,29 @@ Column of 60 m radius and 240 seeds, 8:00, 960 by 540, blurred like a glance. Su
 
 | | Before | Now |
 |---|---|---|
-| Sky, 90 m | 184 | 221 |
-| Sky, 300 m | 115 | 205 |
-| Cloud, 300 m | 257 | 502 |
-| Rock, 300 m | 239 | 596 |
+| Sky, 90 m | 184 | 208 |
+| Sky, 300 m | 115 | 208 |
+| Cloud, 300 m | 257 | 479 |
+| Rock, 300 m | 239 | 566 |
 
 - Much of the gain at 300 m is the large faint veil.
-- **By lightness alone it is weaker:** cloud 123, now 26; sky 59, now 15; rock 104, now 79. The dark lines did that before.
-- Three kinds of colour blindness, simulated with a stronger veil: stronger than before in all 12 cases.
-- 17:00 and 22:30 were filmed with that earlier veil: PASS by eye.
+- **By lightness alone:** cloud 123, now 61; sky 59, now 35; rock 104, now 113. The strokes got a deep brown-gold shaded side for this (first version: 26, 15, 79). A darker one looked like wood.
+- Three kinds of colour blindness, simulated with an earlier version: stronger than before in all 12 cases.
+- 17:00 and 22:30: PASS by eye.
 
 ## Checks
 
 | Check | Result |
 |---|---|
 | Effects checks, private copy with art's look of 28 December | 11 of 11 PASS |
-| First Whistle, flown for 60 s, hit to fall in rows of pictures | PASS by eye |
+| First Whistle, 60 s, hit to fall in rows of pictures | PASS by eye |
 | The Letter, first 26 s | PASS by eye |
 | Snow and rain, still pictures while flying | PASS by eye |
 | Finding test with a person who has not seen it | NOT_RUN |
-| Total colour blindness | NOT_RUN; by the figures above expect it to be weaker |
+| Total colour blindness | NOT_RUN; by the figures above weaker than before |
 | Less motion in the new look | NOT_RUN |
 | Frame time on a player's computer | NOT_RUN |
 
 ## Still with the old ink
 
-Falling leaves (next), the line and its crates, fire, the patrol's lamp. Flights 1 to 3 have none of them.
+The line and its crates, fire, the patrol's lamp. Flights 1 to 3 have none of them.
