@@ -1,9 +1,11 @@
 class_name SkyNearFar
 extends Node
-## Shows each thing of a group either as its near model with ink or as its far one, whichever its own distance asks
+## Shows each thing of a group either as its near model or as its far one, whichever its own distance asks
 ## for. Everything stays one draw call for each material. Child of one of the nodes it looks after.
 
 const FAR := 150.0
+## No near model is shown beyond this: its shapes and those of the far one differ little from here on.
+const MOST := 55.0
 ## Metres the camera moves before the group is sorted again.
 const STEP := 6.0
 
@@ -11,7 +13,7 @@ const STEP := 6.0
 var parts: Array[Array] = []
 var places: Array[Transform3D] = []
 var tones: PackedColorArray = []
-## Up to here a thing shows its near model and its ink.
+## Up to here a thing shows its near model.
 var until := FAR
 var _eye := Vector3.INF
 var _near: PackedInt32Array = []
@@ -34,7 +36,7 @@ func sort_for(at: Vector3) -> void:
 	var near: PackedInt32Array = []
 	var far: PackedInt32Array = []
 	for i in places.size():
-		if places[i].origin.distance_to(eye) < until:
+		if places[i].origin.distance_to(eye) < minf(until, MOST):
 			near.append(i)
 		else:
 			far.append(i)

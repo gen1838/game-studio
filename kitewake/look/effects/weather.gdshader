@@ -16,7 +16,6 @@ const vec3 FLAKE_LIT = vec3(0.98, 0.99, 1.0);
 const vec3 FLAKE_SHADE = vec3(0.70, 0.79, 0.91);
 const vec3 RAIN_LIT = vec3(0.90, 0.95, 1.0);
 const vec3 RAIN_SHADE = vec3(0.50, 0.61, 0.76);
-const vec3 AIR_EDGE = vec3(0.34, 0.44, 0.62);
 
 varying vec3 wp;
 varying vec2 at_;     // on the card, -1 to 1 where the shape is
@@ -72,8 +71,8 @@ void vertex() {
 			strong *= smoothstep(4.0, 7.0, far);
 		} else {
 			// Never between the camera and the player.
-			half_ = vec2(mix(4.0, 9.0, own.w), mix(1.5, 3.0, fract(own.w * 3.7)));
-			strong *= smoothstep(14.0, 24.0, far);
+			half_ = vec2(mix(10.0, 21.0, own.w), mix(5.0, 9.0, fract(own.w * 3.7)));
+			strong *= smoothstep(16.0, 38.0, far);
 		}
 	}
 	vec2 room = 1.0 + 1.5 * covers / half_;
@@ -93,37 +92,31 @@ void vertex() {
 void fragment() {
 	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
 	if (kind == 2) {
-		// Round heads above, drawn out to thin ends: a scrap torn off by the wind. Its colours are those of the cloud it is
-		// in, one step lighter and one darker.
+		// A swathe without an edge: thick in the middle, torn by noise, light above and a little darker below.
 		float long_ = floor(seed_of) / 10.0;
 		float own = fract(seed_of);
-		float x = at_.x / long_;
-		float hull = 1.0 - x * x;
-		float heads = 0.36 * abs(sin(at_.x * 1.9 + own * 20.0)) + 0.22 * abs(sin(at_.x * 3.7 + own * 50.0));
-		float top = hull * (0.35 + heads) - at_.y;
-		float below = at_.y + hull * (0.16 + 0.10 * sin(at_.x * 1.3 + own * 30.0));
-		float inside = min(top, below);
-		float soft = max(length(vec2(dFdx(inside), dFdy(inside))), 1e-5);
-		float edge = clamp(inside / soft + 0.5, 0.0, 1.0);
-		float lit = clamp((at_.y - hull * (0.05 + 0.55 * heads)) / soft + 0.5, 0.0, 1.0);
-		ALBEDO = h.rgb * mix(vec3(0.83, 0.86, 0.91), vec3(1.13, 1.11, 1.09), lit);
-		ALPHA = edge * strong * 0.65 * (1.0 - h.a * 0.4); // a rock behind it must stay a dark shape
+		vec2 q = vec2(at_.x / long_, at_.y);
+		vec2 u = at_ * 0.055 + vec2(own * 7.0, own * 3.0);
+		float torn = texture(nz, u).r * 0.6 + texture(nz, u * 2.7 + 0.3).r * 0.4;
+		float body = 1.0 - dot(q, q) + (torn - 0.5) * 1.5;
+		float thick = smoothstep(0.05, 0.95, body) * smoothstep(1.0, 0.6, length(q));
+		float lit = clamp(0.5 + q.y * 0.5 + (torn - 0.5) * 1.6, 0.0, 1.0);
+		ALBEDO = h.rgb * mix(vec3(0.86, 0.89, 0.93), vec3(1.10, 1.09, 1.07), smoothstep(0.1, 0.9, lit));
+		ALPHA = thick * strong * 0.62 * (1.0 - h.a * 0.4); // a rock behind it must stay a dark shape
 	} else if (kind == 1) {
 		float inside = (sqrt(clamp(1.0 - at_.x * at_.x, 0.0, 1.0)) - abs(at_.y)) / pixel;
 		vec3 body = at_.y > 0.0 ? RAIN_LIT : RAIN_SHADE;
 		ALBEDO = mix(an_screen(body * mix(vec3(1.0), an_day(), 0.6), AN_WHITE), h.rgb, h.a * 0.6);
-		ALPHA = clamp(inside + 0.5, 0.0, 1.0) * strong * 0.85;
+		ALPHA = clamp(inside / 1.6 + 0.5, 0.0, 1.0) * strong * 0.8;
 	} else {
 		// A tuft: five soft lobes of uneven size, each flake turned its own way and slowly tumbling. The lobes of the
 		// shadow lie a little higher, so a narrow shade stays along the lower edge.
 		float own = seed_of * 97.0 + kw_time * (fract(seed_of * 13.7) - 0.5) * 2.4 * (1.0 - calm);
 		float inside = tuft(at_, own) / pixel;
 		float lit = tuft(at_ - vec2(0.12, 0.30), own) / pixel;
-		vec3 body = mix(FLAKE_SHADE, FLAKE_LIT, clamp(lit + 0.5, 0.0, 1.0));
-		float ink = 0.8 * line;
-		body = mix(body, AIR_EDGE, 0.55 * (1.0 - smoothstep(ink - 0.5, ink + 0.5, inside)));
+		vec3 body = mix(FLAKE_SHADE, FLAKE_LIT, smoothstep(-0.2, 0.25, lit * pixel));
 		ALBEDO = mix(an_screen(body * mix(vec3(1.0), an_day(), 0.6), AN_WHITE), h.rgb, h.a * 0.6);
-		ALPHA = clamp(inside + 0.5, 0.0, 1.0) * strong;
+		ALPHA = clamp(inside / max(0.18 / pixel, 1.6) + 0.45, 0.0, 1.0) * strong;
 	}
 	if (ALPHA < 0.02) {
 		discard;

@@ -10,7 +10,8 @@ const SIZE := 2.0 / 3.0
 const MAX_LINKS := 47
 ## Legs of pilots who lie in flight, so that they can stand on a deck. By file, in its own metres: for the leg at -x and
 ## the one at +x, as the file is turned in flight, [knee y, knee z, ankle y, ankle z, turn of the knee, of the ankle].
-const LEGS := {"tam_pilot": [[-0.12, -0.35, 0.07, -0.68, 0.77, 0.88], [-0.11, -0.36, 0.02, -0.71, 0.59, 0.89]]}
+const LEGS := {"tam_pilot": [[-0.12, -0.35, 0.07, -0.68, 0.77, 0.88], [-0.11, -0.36, 0.02, -0.71, 0.59, 0.89]],
+	"barnaby_pilot": [[-0.10, -0.39, 0.07, -0.71, 0.80, 0.985], [-0.11, -0.40, 0.01, -0.74, 0.68, 0.95]]}
 ## A deck is this far below a kite's middle: RADIUS in flight/kite.gd.
 const DECK := 1.5
 ## Parts that belong to the pilot and not to the kite.
@@ -21,7 +22,9 @@ const LINK_TAIL := 0.14
 ## Thickness of ink on a pilot and on the head, as a share of the kite's.
 const FINE := 0.6
 const FINE_HEAD := 0.45
-## The same for thin ropes, or they look like poles.
+## A rival's medals and laces, shorter than this in metres, get no outline of their own: nobody sees it. Hair needs it.
+const SMALL := 0.08
+## The same as FINE for thin ropes, or they look like poles.
 const FINE_ROPE := 0.35
 
 ## Parts that hang and stream: {"first", "count", "at", "bone", "length", "direction", "heavy", "wave", "bias"}.
@@ -61,27 +64,31 @@ var _turn := Transform3D.IDENTITY
 var _aboard: Variant = null
 var _root: Node3D
 var _grip := Vector3.INF
+var _tint := Color.WHITE
+var _slim := false
 
 static var _made: Dictionary = {}
 
 
 ## `pilot_path`: a file with a pilot of its own, who then takes the place of the one in the kite's file.
-## `far`: with that pilot's `far_` parts, who then has no ink.
-static func of(path: String, pilot_path := "", far := false) -> KiteMesh:
-	var key := path + pilot_path + ("far" if far else "")
+## `far`: with that pilot's `far_` parts. `tint`: over the kite's own colours, not the pilot's.
+static func of(path: String, pilot_path := "", far := false, tint := Color.WHITE) -> KiteMesh:
+	var key := path + pilot_path + ("far" if far else "") + tint.to_html()
 	if not _made.has(key):
 		var root := (load(path) as PackedScene).instantiate() as Node3D
 		var pilot: Node3D = (load(pilot_path) as PackedScene).instantiate() if pilot_path != "" else null
-		_made[key] = KiteMesh.new(root, pilot, far, pilot_path.get_file().get_basename())
+		_made[key] = KiteMesh.new(root, pilot, far, pilot_path.get_file().get_basename(), tint)
 		root.free()
 		if pilot != null:
 			pilot.free()
 	return _made[key]
 
 
-func _init(root: Node3D, pilot: Node3D = null, far := false, pilot_name := "") -> void:
+func _init(root: Node3D, pilot: Node3D = null, far := false, pilot_name := "", tint := Color.WHITE) -> void:
 	_root = root
+	_tint = tint
 	_legs = LEGS.get(pilot_name, [])
+	_slim = pilot != null and pilot_name != "tam_pilot"
 	var parts := _parts_of(root)
 	_turn = Transform3D(Basis.from_scale(Vector3.ONE * SIZE), Vector3.ZERO)
 	_find_places(parts, pilot == null)
@@ -89,6 +96,7 @@ func _init(root: Node3D, pilot: Node3D = null, far := false, pilot_name := "") -
 	for part in parts:
 		if pilot == null or not PERSON.any(func(name: String) -> bool: return _is(part, name)):
 			_add(part, groups)
+	_tint = Color.WHITE
 	if pilot != null:
 		_seat(pilot, groups, far)
 	_finish(groups)
@@ -136,7 +144,7 @@ func _seat(pilot: Node3D, groups: Dictionary, far: bool) -> void:
 		turns[i * 2] = leg[4]
 		turns[i * 2 + 1] = leg[5]
 	for part in parts:
-		_add(part, groups, _is(part, "bell"), not far)
+		_add(part, groups, _is(part, "bell"))
 	if _sole < INF:
 		stands = -DECK - _sole
 
@@ -243,14 +251,14 @@ func _add(part: MeshInstance3D, groups: Dictionary, worn := false, inked := true
 			var tone := plain
 			if not colors.is_empty():
 				tone = Color(colors[i].linear_to_srgb() * plain, colors[i].a)
-			tones.append(tone)
+			tones.append(tone * _tint)
 		for i in own_index:
 			index.append(start + i)
 		if uvs.is_empty():
 			uvs.resize(own.size())
 		pieces.append({"start": start, "count": own.size(), "uv": uvs, "index": own_index, "texture": material.albedo_texture if material != null else null})
 	# Before _ties, which turns the normals of scarves and tails into the chain's own directions.
-	var ink := AnimeLook.trace(points, normals, tones, index) if inked else {}
+	var ink := AnimeLook.trace(points, normals, tones, index, SMALL if _slim and _is(part, "pilot") else 0.0) if inked else {}
 	var ties := _ties(part, points, normals, worn, given)
 	for piece in pieces:
 		var start: int = piece["start"]

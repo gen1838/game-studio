@@ -1,28 +1,46 @@
+// Houses, props, steps in the painted look. By art.
 shader_type spatial;
-render_mode cull_disabled, specular_disabled, fog_disabled;
-#include "world.gdshaderinc"
-// Imported models use this, so that they share the haze and light of the world.
-uniform sampler2D picture : source_color, filter_linear_mipmap_anisotropic, hint_default_white;
+render_mode cull_disabled, ambient_light_disabled, fog_disabled;
+#include "res://sky/shaders/world.gdshaderinc"
+#include "res://look/anime.gdshaderinc"
+#include "res://look/anime_motion.gdshaderinc"
+#include "res://look/soft/soft.gdshaderinc"
+
+uniform sampler2D picture : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float glow = 0.0;
-uniform float spin = 0.0; // turns a second round the Z axis, for wheels
-uniform float breath = 0.0; // how much its height swells, in and out in 5 seconds
-uniform float ticks = 0.0; // a clock moves in so many steps a turn
+uniform bool summed = false; // true under a sun without shadows, as in the mirror
+uniform int kind = -2;       // see look-guide.md. -1: in UV.x of the mesh. -2: guessed from the colour
+
 varying vec3 wp;
 varying vec3 wn;
+varying vec3 given;
+varying vec3 whole;
+varying float clear;
+
 void vertex() {
-	VERTEX.y *= 1.0 + breath * sin(kw_time * 1.2566);
-	float turn = kw_time * spin; if (ticks > 0.0) turn = floor(turn * ticks) / ticks;
-	turn *= TAU; mat2 around = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn)));
-	VERTEX.xy = around * VERTEX.xy; NORMAL.xy = around * NORMAL.xy;
-	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	an_move(VERTEX, NORMAL, false);
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
+
 void fragment() {
-	vec3 col = texture(picture, UV).rgb * tint.rgb * COLOR.rgb;
-	ALBEDO = col;
-	EMISSION = col * (bounce.rgb * mix(0.35, 0.9, clamp(0.5 - wn.y * 0.6, 0.0, 1.0)) + glow);
+	vec3 own = texture(picture, UV).rgb * tint.rgb * an_color(COLOR.rgb);
+	int what = kind == -2 ? so_guess(own) : kind == -1 ? int(UV.x + 0.5) : kind;
+	float glows = what == S_GLOW ? 1.0 : glow;
+	Soft m = so_made(own, what, wp, 2.5, so_faced(wn, CAMERA_POSITION_WORLD - wp), 1.0, VIEW_MATRIX);
+	SOFT_PUT(m)
+	given = an_screen(mix(so_tone(m.amb), own, glows), SO_WHITE);
+	ALBEDO = vec3(0.0);
+	EMISSION = given;
 	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
 	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
 	KW_LAND(h)
+	whole = EMISSION;
+	clear = (1.0 - glows) * (1.0 - h.a) * kw_under(wp, normalize(wn).y);
 }
-void light() { DIFFUSE_LIGHT += smoothstep(-0.05, 0.6, dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI; }
+
+void light() {
+	SPECULAR_LIGHT += so_light(SOFT_GET, LIGHT, VIEW, ATTENUATION, given, whole, clear, summed);
+}

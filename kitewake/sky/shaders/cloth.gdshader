@@ -1,17 +1,17 @@
-// Washing, flags and hanging leaves: paint.gdshader for thin things, which the sun also lights from behind.
+// Washing, flags and hanging leaves in the painted look. By art.
 shader_type spatial;
 render_mode cull_disabled, ambient_light_disabled, fog_disabled;
-#include "world.gdshaderinc"
+#include "res://sky/shaders/world.gdshaderinc"
 #include "res://look/anime.gdshaderinc"
-#include "res://look/anime_move.gdshaderinc"
+#include "res://look/soft/soft.gdshaderinc"
 
 uniform float flutter = 1.0;
+uniform bool summed = false;
 
 varying vec3 wp;
 varying vec3 wn;
-varying vec3 gap; // what the lit tone has more than the dark one
-varying vec3 dark;
 varying vec3 given;
+varying vec3 whole;
 varying float clear;
 
 void vertex() {
@@ -21,20 +21,19 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 shade = an_shade(COLOR.rgb);
-	dark = COLOR.rgb * shade * an_day();
-	gap = COLOR.rgb * (1.0 - shade);
-	given = an_screen(dark, AN_WHITE);
+	Soft m = so_made(COLOR.rgb, S_SAIL, wp, 4.0, so_faced(wn, CAMERA_POSITION_WORLD - wp), 1.0, VIEW_MATRIX);
+	SOFT_PUT(m)
+	given = an_screen(so_tone(m.amb), SO_WHITE);
 	ALBEDO = vec3(0.0);
 	EMISSION = given;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 	vec4 h = kw_land(wp, CAMERA_POSITION_WORLD);
 	KW_LAND(h)
+	whole = EMISSION;
 	clear = (1.0 - h.a) * kw_under(wp, normalize(wn).y);
 }
 
-void light() { // see look/anime.gdshader
-	vec3 lit = dark + gap * an_sun(LIGHT_COLOR);
-	SPECULAR_LIGHT += an_square((an_screen(lit, AN_WHITE) - given) * clear) * an_lit(abs(dot(NORMAL, LIGHT)), ATTENUATION);
+void light() {
+	SPECULAR_LIGHT += so_light(SOFT_GET, LIGHT, VIEW, ATTENUATION, given, whole, clear, summed);
 }

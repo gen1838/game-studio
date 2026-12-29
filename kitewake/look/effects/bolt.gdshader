@@ -1,4 +1,4 @@
-// A bolt in the look's ink, drawn as one card from its head to the end of its tail: a drop with a light heart.
+// A bolt with a thin line of its own deep colour, dark red or for yours amber, drawn as one card from its head to the end of its tail: a drop with a light heart.
 // Theirs is big, with a dark ring in it, and grows with distance: you must see it coming. Yours is a slim dart.
 // Flying at you the tail is short and the round head is all you need.
 // INSTANCE_CUSTOM: 1 theirs or 0 yours, how strong it still is.
@@ -12,7 +12,6 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled, depth_draw_
 uniform vec4 danger : source_color = vec4(0.89, 0.07, 0.13, 1.0);
 uniform vec4 friendly : source_color = vec4(1.0, 0.74, 0.12, 1.0);
 uniform vec4 heart : source_color = vec4(1.0, 0.985, 0.92, 1.0);
-uniform vec4 ink : source_color = vec4(0.13, 0.11, 0.13, 1.0);
 
 varying flat float theirs;
 varying flat vec3 sizes;    // in pixels of a picture 1080 high: radius of the head, of the tail's end, their distance
@@ -61,12 +60,12 @@ void fragment() {
 	if (inside < -0.45) {
 		discard;
 	}
-	float line = clamp(sizes.x * 0.28, 1.2, 2.4);
+	float line = clamp(sizes.x * 0.22, 1.0, 1.9);
 	float out_there = length(q) / sizes.x;
 	vec3 c = mix(friendly.rgb, danger.rgb, theirs);
 	float soft = 0.8 / sizes.x;
 	c = mix(heart.rgb, c, smoothstep(0.42 - soft, 0.42 + soft, out_there));
-	c = mix(ink.rgb, c, smoothstep(line - 0.5, line + 0.5, inside));
+	c = mix(mix(vec3(0.62, 0.33, 0.04), vec3(0.42, 0.02, 0.07), theirs), c, smoothstep(line - 0.5, line + 0.5, inside));
 	ALBEDO = an_screen(c, AN_WHITE);
 	ALPHA = clamp(inside + 0.5, 0.0, 1.0);
 }

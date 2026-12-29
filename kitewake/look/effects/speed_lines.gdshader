@@ -1,4 +1,4 @@
-// Speed: white strokes at the rim of the picture, so the goal stays clear. They stand still in the air and rush past.
+// Speed: soft white strokes with a blue side at the rim of the picture, so the goal stays clear. They stand still in the air and rush past.
 // With "Less motion" nothing rushes: a few strokes stay in the corners and only grow longer with the speed.
 shader_type spatial;
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
@@ -12,7 +12,7 @@ uniform float fast = 0.0;                  // 0 to 1
 uniform float calm = 0.0;                  // 1: "Less motion"
 
 const vec3 WHITE = vec3(0.97, 0.98, 1.0);
-const vec3 INK = vec3(0.30, 0.42, 0.58);
+const vec3 LOW = vec3(0.40, 0.60, 0.83);
 const float FEW = 0.22; // the share of the strokes that is there with less motion
 
 varying float along;
@@ -58,7 +58,7 @@ void vertex() {
 	vec3 p = mix(a, b, UV.x);
 	float pixel = max(distance(p, eye), 0.1) * 2.0 / (VIEWPORT_SIZE.y * zoom);
 	// Speed adds strokes and length. A stroke is never so thin that only its dark edge would be left.
-	wide = mix(2.4, 3.2, strong) * line;
+	wide = mix(3.0, 4.2, strong) * line;
 	ink = 1.0 * line;
 	vec3 across = normalize(cross(b - a, eye - p) + vec3(1e-5));
 	p += across * UV.y * (wide + 1.0) * pixel;
@@ -72,12 +72,11 @@ void vertex() {
 void fragment() {
 	// Pointed at both ends, or only towards the middle where it comes in from outside the picture.
 	float inside = wide * min(1.0, 2.2 * mix(1.0 - abs(along * 2.0 - 1.0), along, calm)) - abs(side);
-	if (inside < -0.45) {
+	if (inside < -0.9) {
 		discard;
 	}
-	float held = ink * edge_held(along, side, seed_of);
-	vec3 body = mix(WHITE, INK, (1.0 - smoothstep(held - 0.5, held + 0.5, inside)) * smoothstep(0.0, 0.4, held));
+	vec3 body = mix(WHITE, LOW, smoothstep(-0.15, 0.6, side / wide));
 	ALBEDO = an_screen(body * mix(vec3(1.0), an_day(), 0.5), AN_WHITE);
 	// The end it comes from is lost in the air; with less motion the end towards the middle.
-	ALPHA = clamp(inside + 0.5, 0.0, 1.0) * 0.85 * smoothstep(0.0, 0.5, along);
+	ALPHA = clamp(inside / 1.6 + 0.45, 0.0, 1.0) * 0.92 * smoothstep(0.0, 0.5, along);
 }

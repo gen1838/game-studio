@@ -1,10 +1,13 @@
 // Shared by every material: one haze, one light curve, one cloud colour.
 #include "res://look/keep.gdshaderinc"
+#include "res://look/soft/soft_inside.gdshaderinc"
+global uniform sampler2D nz : repeat_enable, filter_linear_mipmap_anisotropic;
 global uniform vec3 sun_dir;
 global uniform vec4 haze_col : source_color;
 global uniform vec4 haze_sun : source_color;
 global uniform vec4 haze_k; // start m, density per m, low haze height m, maximum
 global uniform vec2 shape_k; // inside cloud: how much thinner the haze is for land, and how far inside (0 to 1)
+global uniform float soft_inside; // 1 inside a cloud, 0 outside
 global uniform vec4 kite_at; // the player's kite: x, y, z, and the angle of its wing; far below everything when there is none
 global uniform vec4 kite_2; // the same for the nearest other kite
 global uniform vec2 kite_stands; // 1 where that kite stands on a deck: the player's, the other
@@ -15,7 +18,6 @@ global uniform vec4 cloud_lit : source_color;
 global uniform vec4 cloud_mid : source_color;
 global uniform vec4 cloud_low : source_color;
 global uniform vec4 bounce : source_color;
-global uniform sampler2D nz : repeat_enable, filter_linear_mipmap_anisotropic;
 global uniform sampler2D bl : repeat_enable, filter_linear_mipmap_anisotropic;
 
 vec4 kw_raw_haze(vec3 wp, vec3 cam) {
@@ -25,7 +27,7 @@ vec4 kw_raw_haze(vec3 wp, vec3 cam) {
 	float low = exp(-max(wp.y - cloud_y, 0.0) / haze_k.z);
 	float a = 1.0 - exp(-max(L - haze_k.x, 0.0) * haze_k.y * (1.0 + 1.5 * low));
 	float s = pow(max(dot(v, sun_dir), 0.0), 5.0);
-	return vec4(mix(haze_col.rgb, haze_sun.rgb, s), min(a, haze_k.w));
+	return vec4(mix(haze_col.rgb, haze_sun.rgb, s) * so_billow(nz, v, soft_inside), min(a, haze_k.w));
 }
 vec4 kw_haze(vec3 wp, vec3 cam) { // ready for the screen
 	vec4 h = kw_raw_haze(wp, cam);
@@ -39,9 +41,11 @@ vec4 kw_land(vec3 wp, vec3 cam) {
 	float L = max(length(wp - cam) - haze_k.x, 0.0);
 	float gone = min(1.0 - exp(-L * haze_k.y * shape_k.x), haze_k.w);
 	float dark = h.a * shape_k.y;
-	float a = 1.0 - (1.0 - mix(h.a, dark, shape_k.y)) * (1.0 - mix(h.a, gone, shape_k.y));
+	// From plain haze to that shape without a step: at 0 it is what the line above returns.
+	float a = mix(h.a, 1.0 - (1.0 - dark) * (1.0 - gone), shape_k.y);
 	vec3 shape = h.rgb * vec3(0.42, 0.46, 0.55);
-	return vec4(an_keep(mix(h.rgb, (shape * dark * (1.0 - gone) + h.rgb * gone) / max(a, 0.001), shape_k.y)), a);
+	vec3 whole = mix(h.rgb * h.a, shape * dark * (1.0 - gone) + h.rgb * gone, shape_k.y);
+	return vec4(an_keep(whole / max(a, 0.001)), a);
 }
 float kw_tri(vec3 p, vec3 n, float s) {
 	vec3 w = pow(abs(n), vec3(4.0));

@@ -1,6 +1,8 @@
+// The sea of cloud in the painted look: banks with a light and a shadow side, blue hollows between them.
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
-#include "world.gdshaderinc"
+#include "res://sky/shaders/world.gdshaderinc"
+global uniform float soft_cloud; // how much cloud there is at the camera, from its first wisp on
 uniform float height = 70.0; // metres from trough to top
 varying vec3 wp;
 float puff(vec2 u) { float d = texture(bl, u).r; return sqrt(max(1.0 - d * d * 1.25, 0.0)); }
@@ -21,6 +23,7 @@ void vertex() {
 }
 void fragment() {
 	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
+	h.a *= mix(mix(0.62, 1.0, smoothstep(1500.0, 7000.0, length(wp - CAMERA_POSITION_WORLD))), 1.0, smoothstep(0.0, 0.35, soft_cloud)); // the banks stay to be seen
 	if (h.a > 0.99) { // nothing but haze to see, as inside a cloud: no more work
 		ALBEDO = h.rgb;
 	} else {
@@ -35,9 +38,13 @@ void fragment() {
 		vec3 n = normalize(vec3(-(hx - h0) / e, 0.7, -(hz - h0) / e));
 		float l = dot(n, normalize(sun_dir * vec3(1.0, 0.6, 1.0))) * 0.5 + 0.5;
 		float hh = smoothstep(0.15, 1.5, h0 / height);
-		float t = hh * 0.52 + l * 0.6 + (fine - 0.72) * 0.34 * near + wisp * 0.3 - 0.12;
-		vec3 col = mix(cloud_low.rgb, cloud_mid.rgb, smoothstep(0.28, 0.62, t));
-		col = mix(col, cloud_lit.rgb, smoothstep(0.62, 1.08, t));
+		// A second, wider look at the slope makes whole banks light or dark, not just their small heaps.
+		float w = 90.0;
+		vec3 bank = normalize(vec3(-(sea(wp.xz + vec2(w, 0.0)) - sea(wp.xz - vec2(w, 0.0))) / (2.0 * w), 0.30, -(sea(wp.xz + vec2(0.0, w)) - sea(wp.xz - vec2(0.0, w))) / (2.0 * w)));
+		float side = dot(bank, normalize(sun_dir * vec3(1.0, 0.35, 1.0))) * 0.5 + 0.5;
+		float t = hh * 0.60 + l * 0.46 + (side - 0.5) * 1.5 + (fine - 0.72) * 0.18 * near + wisp * 0.12 - 0.06;
+		vec3 col = mix(cloud_low.rgb, cloud_mid.rgb, smoothstep(0.16, 0.56, t));
+		col = mix(col, cloud_lit.rgb, smoothstep(0.56, 1.12, t));
 		ALBEDO = an_keep(col);
 		ALBEDO = mix(ALBEDO, h.rgb, h.a);
 	}

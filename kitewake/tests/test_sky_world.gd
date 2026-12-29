@@ -77,7 +77,7 @@ func test_models_replace_stand_ins(t: Check) -> void:
 ## Single things are joined. Their colours must stay those they have in a row of their own.
 func test_joined_things_keep_their_colours(t: Check) -> void:
 	var skin := {"wall": Color.html("#f5edd9"), "roof": Color.html("#c9803c"), "trim": Color.html("#4a6f8c")}
-	for called: String in ["hoist_house", "belt_house", "house_small"]:
+	for called: String in ["hoist_house", "belt_house", "barrel"]:
 		var alone := SkyPieces.show(called, [Transform3D.IDENTITY], skin, true)
 		var into := Node3D.new()
 		SkyPieces.join({called: [Transform3D.IDENTITY]}, skin, true, into)
