@@ -1,0 +1,4 @@
+{"order": 23, "title": "The Crack", "about": "Dive through the Crack.", "story": "a2_f23", "sea_level": 80, "time_of_day": 10, "crossbow": false,
+ "islands": ["doorstep", "doorstep_low"],
+ "start": {"position": [-398, 281, -72], "yaw": 90, "pitch": 0, "speed": 34},
+ "steps": [{"id": "dive", "piece": "until", "when": {"since": 60}, "goal": "a2_f23_goal"}], "lines": [], "harbour": "doorstep"}
