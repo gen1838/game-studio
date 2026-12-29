@@ -1,0 +1,14 @@
+Second test job of levels B for the main PC, 29 December 2026
+=============================================================
+
+Branch: plain main (92cb912 or later) plus ONLY what lies under kitewake/ in this folder (list: files.txt). NOT on top of the first job.
+These are flights 18b and 22 exactly as they are handed over, no longer in flights/unfinished/.
+Settings, saving and sending back as in the first job's JOB.txt: KITEWAKE_LONG=1, a row file of its own for each part.
+
+Part 1  test_flights_jory,test_flights_tune
+Part 2  test_flights_data,test_flights_pieces,test_flights_regards,test_flights_goose,test_flights_rescue
+
+Passed: the last line says "all N passed" and the exit code is 0. No failure is expected or known here.
+New and never run: the "diver" in test_tune_out_of_time. He climbs high before the first bell and dives through it, and must hear
+"Too quick" (a2_f22_110). If only that fails, flight 22 itself is still in order: send me his rows (FLOWN and NOTES).
+A failure in part 2 counts against these files only if the same test passes on plain main. Please run a failed test there once.

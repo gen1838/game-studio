@@ -23,6 +23,7 @@ const ALL := {
 	"lead": {"script": "res://flights/pieces/lead.gd", "needs": ["kite", "place"]},
 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
+	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
 	# Later: flying in somebody's wake, for the last flight.
 	"follow": {"script": "", "needs": []},
 }

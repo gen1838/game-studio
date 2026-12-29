@@ -52,6 +52,18 @@ static func fly(t: Check, flight: String, pilot: Callable, most := 600.0, stop_a
 	return how
 
 
+## Prints how a flight went. The tool shows only failures: with KITEWAKE_FLOWN=<file> every line is also added there.
+static func tell(text: String) -> void:
+	print(text)
+	var path := OS.get_environment("KITEWAKE_FLOWN")
+	if path.is_empty():
+		return
+	var file := FileAccess.open(path, FileAccess.READ_WRITE if FileAccess.file_exists(path) else FileAccess.WRITE)
+	if file != null:
+		file.seek_end()
+		file.store_line(text)
+
+
 ## Starts a flight in the sky the player gets: sky/sky.tscn, or the plain one where that is missing.
 static func start(flight: String) -> void:
 	Game.load_progress("")

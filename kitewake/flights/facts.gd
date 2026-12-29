@@ -36,6 +36,7 @@ extends RefCounted
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
+## With "tune": note: the last one came "early", "late" or "right", just now
 ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
 ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
 ##   posted: the letter from that door was delivered
@@ -82,6 +83,9 @@ var loads: Dictionary = {}
 ## Letters delivered, by the list in the save file: {"post_sent": ["sten"]}.
 var posted: Dictionary = {}
 var flinched_at := -INF
+## With "tune": how the last note came, "early", "late" or "right".
+var note := ""
+var note_at := -INF
 var threw := ""
 var threw_at := -INF
 ## Seconds spent in another kite's wake.
@@ -178,13 +182,15 @@ func remember() -> Dictionary:
 func recall(kept: Dictionary) -> void:
 	for field: String in kept:
 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
+	# The clock goes back: what happened after that moment has not happened.
+	note_at = -INF
 
 
 ## Fields a condition may have, for the check that finds slips of the pen.
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "threw", "posted", "astray", "moved", "crept", "slower_than"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -320,6 +326,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return posted.values().any(func(doors: Array) -> bool: return value in doors)
 		"flinched":
 			return seconds - flinched_at <= value
+		"note":
+			return note == value and seconds - note_at <= 1.0
 		"threw":
 			return threw == value and seconds - threw_at <= 1.0
 		"wait", "within", "kite":
