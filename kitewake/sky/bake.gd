@@ -54,6 +54,19 @@ func _init() -> void:
 			built += made.pieces[called].size()
 		print("BAKED %s%s: rock %d and %d triangles, things %d, cloth %d, %d built things, %d boxes, %.1f s%s" % [id, " " + str(place["state"]) if place.has("state") else "", _count(made.near_rock), _count(made.far_rock),
 				_count(made.things), _count(made.cloth), built, made.solids.size(), (Time.get_ticks_msec() - start) / 1000.0, "" if saved == OK else ", NOT SAVED"])
+	for id: String in ["doorstep", "doorstep_low"]: # what they have besides for the new look
+		var path := "res://sky/baked/soft_%s.res" % id
+		var whole: BakedIsland = load(IslandMaker.file(id, islands[id]))
+		var old: SoftIsland = load(path) if ResourceLoader.exists(path) else null
+		if whole == null or old != null and old.key == IslandMaker.soft_key(whole) or not only.is_empty() and id not in only:
+			continue
+		var start := Time.get_ticks_msec()
+		var made := IslandMaker.new().make_soft(id, islands[id], whole)
+		ResourceSaver.save(made, out.path_join(path.get_file()), ResourceSaver.FLAG_COMPRESS)
+		var tufts := 0
+		for field in made.grass:
+			tufts += made.grass[field].size() / SkyGrass.NUMBERS
+		print("BAKED soft %s: rock %d and %d triangles, things %d, cloth %d, %d tufts in %d fields, %.1f s" % [id, _count(made.near_rock), _count(made.far_rock), _count(made.things), _count(made.cloth), tufts, made.grass.size(), (Time.get_ticks_msec() - start) / 1000.0])
 	for shape in SkyCloud.SHAPES.size():
 		for one: Array in [[SkyCloud.FILE, 72.0], [SkyCloud.FILE_FAR, 42.0], [SkyCloud.FILE_MIRROR, 22.0]]:
 			var path: String = one[0] % shape

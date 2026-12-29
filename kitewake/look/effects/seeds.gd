@@ -1,8 +1,8 @@
 class_name SeedsLook
 extends MeshInstance3D
 ## Rising seeds: warm air climbs here and takes a kite along. The most important sign in the game, and one look for all of
-## it: upright gold seeds, each under its own small sail, and long gold strokes that climb between them and are read from far
-## away. They climb as fast as the air. Moved by the sky's game time: the same second gives the same picture.
+## it: upright gold seeds, each under its own small sail, long gold strokes that climb between them, and from far away one
+## faint golden veil that makes a single shape of them. They climb as fast as the air. Moved by the sky's game time: the same second gives the same picture.
 ##
 ##   add_child(SeedsLook.column(foot, radius, height, lift, count))
 ##
@@ -64,6 +64,11 @@ func _build(seeds: int, strokes: int, values: Dictionary) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_custom_format(0, SurfaceTool.CUSTOM_RGBA_FLOAT)
+	if strokes > 0: # the veil, behind the others
+		_place(st, 0, 1, 2.0)
+		for corner: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 1), Vector2(1, 0), Vector2(1, 1), Vector2(-1, 1)]:
+			st.set_uv(corner)
+			st.add_vertex(Vector3.ZERO)
 	for i in seeds:
 		_place(st, i, seeds, 0.0)
 		for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
@@ -85,7 +90,7 @@ func _build(seeds: int, strokes: int, values: Dictionary) -> void:
 
 
 ## Spread evenly and not by chance, which would leave holes: round, outwards, own kind, height.
-func _place(st: SurfaceTool, i: int, count: int, stroke: float) -> void:
+func _place(st: SurfaceTool, i: int, count: int, part: float) -> void:
 	var n := i + 0.5
 	st.set_custom(0, Color(fposmod(n * 0.7549, 1.0), fposmod(n * 0.5698, 1.0), fposmod(n * 0.8192, 1.0), n / count))
-	st.set_uv2(Vector2(stroke, 0.0))
+	st.set_uv2(Vector2(part, 0.0)) # 0 seed, 1 stroke, 2 veil

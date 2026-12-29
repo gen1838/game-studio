@@ -18,6 +18,7 @@ boot_splash/bg_color=Color(0.62, 0.78, 0.92, 1)
 Rules="*res://core/rules.gd"
 Events="*res://core/events.gd"
 Game="*res://core/game.gd"
+LookSwitch="*res://look/soft/soft_look.gd"
 
 [debug]
 
@@ -188,4 +189,33 @@ nz={
 bl={
 "type": "sampler2D",
 "value": ""
+}
+; look/soft/soft.gdshaderinc: light of the sun, the sky and the ground, and the wind (direction, speed, strength).
+soft_cloud={
+"type": "float",
+"value": 0.0
+}
+soft_inside={
+"type": "float",
+"value": 0.0
+}
+soft_strokes={
+"type": "sampler2D",
+"value": "res://look/soft/strokes.png"
+}
+soft_sun={
+"type": "vec3",
+"value": Vector3(1.88, 1.72, 1.46)
+}
+soft_sky={
+"type": "vec3",
+"value": Vector3(0.42, 0.55, 0.78)
+}
+soft_ground={
+"type": "vec3",
+"value": Vector3(0.46, 0.4, 0.32)
+}
+soft_wind={
+"type": "vec4",
+"value": Vector4(0.970143, 0.242536, 6, 1)
 }

@@ -1,4 +1,4 @@
-// Strokes that a kite leaves in the air during a slip, along the way it really went.
+// Soft white strokes with a blue side that a kite leaves in the air during a slip, along the way it really went.
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, blend_mix, depth_draw_never;
 
@@ -14,7 +14,7 @@ uniform vec3 across = vec3(1.0, 0.0, 0.0);
 uniform vec3 up = vec3(0.0, 1.0, 0.0);
 
 // Air, drawn like the speed lines: a thin blue edge that breaks off on one side, and an end lost in the air.
-const vec3 EDGE = vec3(0.26, 0.37, 0.53);
+const vec3 EDGE = vec3(0.32, 0.51, 0.73);
 
 varying float v_long;
 varying float v_side;
@@ -39,8 +39,7 @@ void vertex() {
 
 void fragment() {
 	float inside = (1.0 - abs(v_side)) / max(fwidth(v_side), 0.0001) * 1080.0 / VIEWPORT_SIZE.y;
-	float held = v_side > 0.0 ? 1.0 : smoothstep(0.10, -0.05, sin(v_long * 13.0 + v_own * 40.0) * sin(v_long * 5.7 + v_own * 17.0));
-	float edge = (1.0 - smoothstep(held * 1.4 - 0.1, held * 1.4 + 0.9, inside)) * smoothstep(0.0, 0.4, held);
+	float edge = smoothstep(-0.05, 0.8, v_side);
 	ALBEDO = an_screen(mix(paint.rgb, EDGE, edge), AN_WHITE);
-	ALPHA = clamp(inside, 0.0, 1.0) * v_near * smoothstep(0.0, 0.25, fade) * smoothstep(1.0, 0.45, v_long);
+	ALPHA = clamp(inside / 2.2, 0.0, 1.0) * v_near * smoothstep(0.0, 0.25, fade) * smoothstep(1.0, 0.45, v_long);
 }

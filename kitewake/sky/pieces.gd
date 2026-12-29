@@ -10,9 +10,9 @@ const LIST := "res://sky/pieces.json"
 const SINGLE := 6
 ## Metres between the middles of the groups that are joined for near and far.
 const CELL := 40.0
-## The ink of plants ends here, as they are many. Then sky/shaders/paint.gdshader darkens their own colour instead.
+## Plants show their near model up to here, as they are many.
 const PLANT_INK := 65.0
-## What is smaller than a man shows its near model and its ink up to here, and a rim stone its ink.
+## What is smaller than a man shows its near model up to here.
 const SMALL := 2.2
 const SMALL_REACH := 100.0
 const THINGS_FAR := 1300.0
@@ -23,7 +23,7 @@ static var _list: Dictionary = {}
 static var _models: Dictionary[String, Array] = {}
 ## What is in a picture -> the first one read with it. See _share_pictures().
 static var _shared: Dictionary[String, Texture2D] = {}
-## Models made ready for one island's colours: [mesh, ink].
+## Models made ready for one island's colours: {"mesh"}.
 static var _looks: Dictionary[String, Dictionary] = {}
 ## The paints of join_far(), for a sun without shadows.
 static var _summed: Dictionary[String, ShaderMaterial] = {}
@@ -58,7 +58,7 @@ static func has_model(called: String) -> bool:
 
 
 ## Plants, rim stones and everything else that keeps still and names no model file in pieces.json look the same from near and far. The bake pours them
-## into the island's own mesh, so that they cost no draw of their own, and only their ink, if any, is shown here.
+## into the island's own mesh, so that they cost no draw of their own.
 static func grown(called: String) -> bool:
 	return not about(called).is_empty() and not about(called).has("file") and not _moves(called)
 
@@ -67,7 +67,7 @@ static func _moves(called: String) -> bool:
 	return MOVING.any(func(move: String) -> bool: return float(about(called).get(move, 0.0)) != 0.0)
 
 
-## Metres up to which a thing shows its near model and its ink.
+## Metres up to which a thing shows its near model.
 static func _reach(called: String) -> float:
 	var size: Array = about(called).get("size", [SMALL])
 	if about(called).has("reach"):
@@ -109,21 +109,9 @@ static func show(called: String, places: Array, skin: Dictionary, alive: bool, s
 		for i in model.size():
 			var part: Dictionary = model[i]
 			var look := _look("%s %d %s %s" % [called, i, skin, moves], part, skin, moves, swap.until)
-			var node: MultiMeshInstance3D = null # a grown thing's body is baked with the island: here is only its ink
-			if not grown(called):
-				node = _crowd(called, look["mesh"], places, part["at"], tones)
-				swap.parts.append([node, node.multimesh, part["at"], part["far"]])
-				shown.append(node)
-			for ink: Array in look["ink"]:
-				var line := _crowd(ink[0], ink[1], places, part["at"], tones)
-				line.material_override = ink[2]
-				line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				line.visibility_range_end = swap.until + _spread(places)
-				if node != null:
-					node.add_child(line)
-				else:
-					shown.append(line)
-				swap.parts.append([line, line.multimesh, part["at"], part["far"]])
+			var node := _crowd(called, look["mesh"], places, part["at"], tones)
+			swap.parts.append([node, node.multimesh, part["at"], part["far"]])
+			shown.append(node)
 		if model.any(func(part: Dictionary) -> bool: return part["far"]):
 			for part: Array in swap.parts: # until the first look round, everything is far
 				(part[0] as Node3D).visible = part[3]
@@ -138,8 +126,7 @@ static func show(called: String, places: Array, skin: Dictionary, alive: bool, s
 	return shown
 
 
-## An island's single things that stand still, joined: one draw for all of them and two for their ink, in place of
-## three or more for each. Things that have a far model are joined with their neighbours, once near and once far.
+## An island's single things that stand still, joined: one draw for all of them. Things that have a far model are joined with their neighbours, once near and once far.
 ## Returns the names it took; the caller shows the rest with show().
 static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D) -> Array[String]:
 	var taken: Array[String] = []
@@ -164,23 +151,18 @@ static func join(pieces: Dictionary, skin: Dictionary, alive: bool, into: Node3D
 				var where := here + (" far" if model[i]["far"] else " near" if two else "")
 				for surface in 0 if grown(called) else mesh.get_surface_count():
 					_pour_surface(groups, where, mesh, surface, at)
-				for line: Array in look["ink"]:
-					_pour(_group(groups, where, line[0], line[2]), (line[1] as Mesh).surface_get_arrays(0), at, Color.WHITE)
 	var rooms: Dictionary[String, AABB] = {} # distance is measured from a box's middle: near and far need the same one
 	for which in groups:
 		var where := which.get_slice("|", 0)
-		var ink := which.get_slice("|", 1) in ["Outline", "Lines"]
 		var node := _set_down(groups[which], into)
 		var here := where.trim_suffix(" near").trim_suffix(" far")
 		if here != "":
 			node.set_meta(&"room", here)
 			rooms[here] = rooms[here].merge(node.get_aabb()) if rooms.has(here) else node.get_aabb()
-		var near := SkyNearFar.FAR + (CELL if where != "" else node.get_aabb().size.length() * 0.5)
-		if ink:
-			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var near := SkyNearFar.MOST + (CELL if where != "" else node.get_aabb().size.length() * 0.5)
 		if where.ends_with(" far"):
 			node.visibility_range_begin = near
-		node.visibility_range_end = near if ink or where.ends_with(" near") else THINGS_FAR
+		node.visibility_range_end = near if where.ends_with(" near") else THINGS_FAR
 	for node in into.get_children():
 		if node.has_meta(&"room"):
 			(node as MeshInstance3D).custom_aabb = rooms[node.get_meta(&"room")]
@@ -230,6 +212,8 @@ static func _tone(i: int) -> Color:
 ## Single things, or a stack in one spot like the drums of a winch. Not an island's own houses once they stand apart:
 ## each spot would want draws of its own.
 static func _few(called: String, places: Array) -> bool:
+	if about(called).get("kinds", false) and about(called).get("solid", false):
+		return false # a new house has ten times its far one's triangles: each is near or far by its own distance
 	var cells := {}
 	for place: Transform3D in places:
 		cells[(place.origin / CELL).round()] = true
@@ -324,12 +308,15 @@ static func _spread(places: Array) -> float:
 	return group.size.length() * 0.5
 
 
-## A part of a model in the anime look: its mesh and, for a near one, its ink as [name, mesh, material]. Made once.
+## A part of a model with its paint, made once: {"mesh"}.
 static func _look(key: String, part: Dictionary, skin: Dictionary, moves: Dictionary, until := SkyNearFar.FAR) -> Dictionary:
 	if not _looks.has(key):
 		if part["far"] and skin.has("roof_far"): # near roofs have dark ink between their tiles, far ones its colour instead
 			skin = skin.merged({"roof": skin["roof_far"]}, true)
 		var painted := AnimeLook.painted(part["mesh"], skin)
+		if part.has("kinds"):
+			for i in painted.get_surface_count():
+				painted.surface_get_material(i).set_meta(&"kinds", true)
 		var mesh := _fewer(painted)
 		for i in mesh.get_surface_count():
 			if not moves.values().all(func(move: float) -> bool: return move == 0.0): # what stands still shares its paint
@@ -339,15 +326,7 @@ static func _look(key: String, part: Dictionary, skin: Dictionary, moves: Dictio
 		for i in painted.get_surface_count():
 			for move: String in moves:
 				(painted.surface_get_material(i) as ShaderMaterial).set_shader_parameter(move, moves[move])
-		var ink := []
-		if not part["far"]:
-			var bench := MeshInstance3D.new()
-			bench.mesh = painted
-			AnimeLook.dress(bench, until)
-			for line in bench.get_children():
-				ink.append([line.name, (line as MeshInstance3D).mesh, (line as MeshInstance3D).material_override])
-			bench.free()
-		_looks[key] = {"mesh": mesh, "ink": ink}
+		_looks[key] = {"mesh": mesh}
 	return _looks[key]
 
 
@@ -376,13 +355,34 @@ static func _on_screen(arrays: Array, tint: Color, alpha: float) -> PackedColorA
 	return colours
 
 
+## The paint of what says itself, in UV.x, what it is made of.
+static func kinds() -> ShaderMaterial:
+	var paint := SkyLight.paint("paint", "says its kind")
+	paint.set_shader_parameter(&"kind", -1)
+	return paint
+
+
 static func _pour_surface(groups: Dictionary[String, Dictionary], where: String, mesh: Mesh, surface: int, at: Transform3D, tone := Color.WHITE) -> void:
 	var paint := mesh.surface_get_material(surface) as ShaderMaterial
+	if paint == kinds():
+		_pour(_group(groups, where, "kinds", paint), mesh.surface_get_arrays(surface), at, tone)
+		return
 	if paint.shader == SkyLight.paint("paint", "models").shader: # _fewer has been here: its colours are the screen's
 		_pour(_group(groups, where, "plain", paint), mesh.surface_get_arrays(surface), at, tone)
 		return
 	var tint: Variant = paint.get_shader_parameter("tint")
 	var glows: bool = paint.get_shader_parameter("glow") != null
+	if paint.has_meta(&"kinds") and not glows and paint.get_shader_parameter("picture") == null: # one draw for whatever they are made of
+		var arrays := mesh.surface_get_arrays(surface)
+		arrays[Mesh.ARRAY_COLOR] = _on_screen(arrays, Color.WHITE, 1.0) # their corners hold the whole colour
+		var kind: Variant = paint.get_shader_parameter("kind")
+		if kind != null and int(kind) >= 0:
+			var says: PackedVector2Array = []
+			says.resize(arrays[Mesh.ARRAY_VERTEX].size())
+			says.fill(Vector2(int(kind), 0.0))
+			arrays[Mesh.ARRAY_TEX_UV] = says
+		_pour(_group(groups, where, "kinds", kinds()), arrays, at, tone)
+		return
 	if paint.get_shader_parameter("picture") == null: # sky/shaders/paint.gdshader draws the same tones, and lamps too
 		var arrays := mesh.surface_get_arrays(surface)
 		arrays[Mesh.ARRAY_COLOR] = _on_screen(arrays, tint if tint is Color else Color.WHITE, 0.3 if glows else 1.0)
@@ -538,9 +538,17 @@ static func stand_in(called: String, skin: Dictionary, alive: bool) -> ArrayMesh
 	return kit.s.mesh()
 
 
+## The meshes of a model's file as it is, for what brings its own paint: [{"mesh", "at", "far"}].
+static func meshes(file: String) -> Array:
+	return _read_model(file)
+
+
 static func _model(called: String) -> Array:
 	if not _models.has(called):
 		_models[called] = _read_model(about(called).get("file", ""))
+		if about(called).get("kinds", false): # its materials say what they are made of
+			for part: Dictionary in _models[called]:
+				part["kinds"] = true
 		if _models[called].is_empty() and about(called).get("ink", false):
 			var mesh := _for_ink(stand_in(called, {}, true), called)
 			_models[called] = [{"mesh": mesh, "at": Transform3D.IDENTITY, "far": false}, {"mesh": mesh, "at": Transform3D.IDENTITY, "far": true}]

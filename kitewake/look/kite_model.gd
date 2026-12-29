@@ -8,7 +8,7 @@ extends Node3D
 ## Files: `look/models/<person>.glb`. Until one exists, the plain `stand_in.glb` is shown.
 ## Optional `look/models/<person>_pilot.glb`: a pilot of its own file, who takes the place of the one in the kite's
 ## file. Parts pilot, head, scarf, bell; empties grip_l and grip_r in the hands, which are put on the kite's bar.
-## Its far_pilot, far_head and far_scarf take over beyond FAR_PILOT metres, without ink.
+## Its far_pilot, far_head and far_scarf take over beyond FAR_PILOT metres, for a rival beyond FAR_RIVAL.
 ## Optional `look/models/<person>_far.glb` (same names, under 800 triangles) takes over beyond FAR metres.
 ## Colours, edges and ink lines: project/kitewake/look-anime.md.
 ##
@@ -31,9 +31,14 @@ extends Node3D
 const CLOTHS := {"tam": ["#f9ebd1", "#e7814a"], "stand_in": ["#7e8a96", "#603c2a"]}
 const FOLDER := "res://look/models/"
 const STAND_IN := "res://look/models/stand_in.glb"
+## Over the grey one's colours: everybody but Tam.
+const STAND_IN_TINT := Color(0.55, 0.66, 0.82)
 const FAR := 60.0
 ## The same for the `far_` parts of a pilot in its own file.
 const FAR_PILOT := 150.0
+## The same for a rival, who has only 18,000 triangles to spare beside a street of houses. The mirror, which is small,
+## never shows more than the far parts.
+const FAR_RIVAL := 150.0
 ## Metres up to which outline and inner lines are drawn.
 const OUTLINE_UNTIL := 300.0
 ## A rival's wings keep a dark edge far away, at most this many metres thick: 2 pixels at 120 m, 1 at 260 m. Thicker,
@@ -118,7 +123,9 @@ func setup(person_id: String) -> void:
 	var path := FOLDER + person_id + ".glb"
 	stand_in = not ResourceLoader.exists(path)
 	var pilot_path := FOLDER + person_id + "_pilot.glb"
-	kite = KiteMesh.of(STAND_IN if stand_in else path, pilot_path if ResourceLoader.exists(pilot_path) else "")
+	var manned := ResourceLoader.exists(pilot_path) # by a pilot with a file of his own, who keeps his colours
+	var tint := STAND_IN_TINT if stand_in and manned else Color.WHITE
+	kite = KiteMesh.of(STAND_IN if stand_in else path, pilot_path if manned else "", false, tint)
 	for problem in kite.problems:
 		push_warning("Kite %s: %s" % [person_id, problem])
 	_bones.resize(12)
@@ -130,14 +137,17 @@ func setup(person_id: String) -> void:
 	var far := KiteMesh.of(far_path) if ResourceLoader.exists(far_path) else null
 	var from := FAR
 	if far == null and kite.has_far:
-		far = KiteMesh.of(STAND_IN if stand_in else path, pilot_path, true)
-		from = FAR_PILOT
-	_show(kite, 0.0, from if far != null else 0.0)
+		far = KiteMesh.of(STAND_IN if stand_in else path, pilot_path, true, tint)
+		from = FAR_PILOT if person_id == "tam" else FAR_RIVAL
+	var light := far != null and person_id != "tam" # for the mirror; the player's own kite is not in it at all
+	_show(kite, 0.0, from if far != null else 0.0, World.MAIN_ONLY if light else 1)
 	if far != null:
-		_show(far, from, 0.0)
-	if stand_in and person_id != "tam":
+		_show(far, from, 0.0, World.MAIN_ONLY if light else 1)
+	if light:
+		_show(far, 0.0, 0.0, World.MIRROR_ONLY)
+	if stand_in and not manned and person_id != "tam":
 		for paint in _paints:
-			paint.set_shader_parameter(&"tint", Color(0.55, 0.66, 0.82))
+			paint.set_shader_parameter(&"tint", STAND_IN_TINT)
 	_make_pennant()
 	set_hurt(_hurt)
 	pose(34.0, 0.0, 1.0, false, 0.0, 0.0)
@@ -150,7 +160,8 @@ func cloth_colors() -> Array[Color]:
 	return [Color.html(pair[0]), Color.html(pair[1])]
 
 
-func _show(from: KiteMesh, begin: float, end: float) -> void:
+func _show(from: KiteMesh, begin: float, end: float, seen_by: int) -> void:
+	var first := _shown.size()
 	var shown := MeshInstance3D.new()
 	shown.mesh = from.mesh
 	shown.visibility_range_begin = begin
@@ -171,12 +182,14 @@ func _show(from: KiteMesh, begin: float, end: float) -> void:
 	_ink(from.outline, preload("res://look/kite_ink.gdshader"), RIVAL_OUTLINE_UNTIL if rival else OUTLINE_UNTIL, from, begin, end)
 	if rival and from.outline != null:
 		_paints.back().set_shader_parameter(&"cap_wing", RIVAL_OUTLINE)
-	if from.lines != null and begin < LINES_UNTIL:
+	if from.lines != null and (rival or begin < LINES_UNTIL):
 		_ink(from.lines, preload("res://look/kite_line.gdshader"), RIVAL_OUTLINE_UNTIL if rival else LINES_UNTIL, from, begin, end)
 		if rival:
 			_paints.back().set_shader_parameter(&"until", LINES_UNTIL)
 			_paints.back().set_shader_parameter(&"until_wing", RIVAL_OUTLINE_UNTIL)
 			_paints.back().set_shader_parameter(&"cap_wing", RIVAL_OUTLINE)
+	for i in range(first, _shown.size()):
+		_shown[i].layers = seen_by
 
 
 func _ink(mesh: ArrayMesh, shader: Shader, until: float, from: KiteMesh, begin: float, end: float) -> void:
