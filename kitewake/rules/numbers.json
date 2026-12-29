@@ -208,7 +208,7 @@
     "line_length": { "value": 12, "unit": "m below the kite", "try": [8, 20], "from": "flight 8", "reason": "Guess. Clear of the wings, short enough for a 60 m deck" },
     "light_pull_lost": { "value": 0.4, "unit": "m/s2 of steady_pull", "try": [0.2, 0.6], "from": "flight 8", "reason": "Level speed 31 m/s, best climb 2.2" },
     "heavy_pull_lost": { "value": 0.8, "unit": "m/s2 of steady_pull", "try": [0.6, 1], "from": "flight 12", "reason": "Fergus, or a bell. Level speed 27 m/s. Holding up climbs 1.4 m/s at 18 (project/sims/kitewake-nose.mjs). In weak warm air 5.5" },
-    "heavy_turn": { "value": 0.8, "unit": "times turn rate", "try": [0.7, 0.9], "from": "flight 12", "reason": "Turn wide" },
+    "heavy_turn": { "value": 0.8, "unit": "times turn rate", "try": [0.7, 0.9], "from": "flight 12", "reason": "Turn wide: a full turn at 30 m/s has a radius of 27 m instead of 21.5. Only turns to the side; the nose rises as fast as without a load. full_turn_cost counts for the turn really made (0.8 of the stick), or holding up would sink from half a turn on (gameplay, measured)" },
     "heavy_slip": { "value": 0, "unit": "yes or no", "try": [0, 1], "from": "flight 16", "reason": "No slipping under a heavy load, which is why Vesna guards you" },
     "share_side": { "value": 25, "unit": "m between two kites under one bell", "try": [18, 35], "from": "flight 21", "reason": "Guess, made when a kite was 6.8 m wide. Now 4.6: decide when flight 21 is built" },
     "share_slack": { "value": 8, "unit": "m too high, low, near or far", "try": [5, 12], "from": "flight 21", "reason": "Barnaby also moves towards you by half" },

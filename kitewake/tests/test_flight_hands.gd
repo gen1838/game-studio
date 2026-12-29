@@ -78,10 +78,13 @@ func test_mouse_does_not_run_away(t: Check) -> void:
 ## The owner, with the mouse: "when steering up, the game pushes you down hard." Somebody who only asks for up is
 ## never thrown down: mouse pushed on and on, mouse pushed once and left, keys, gamepad. In still and in sinking air.
 func test_only_up_never_falls(t: Check) -> void:
-	for device: String in ["mouse", "mouse, one push", "keys", "gamepad"]:
+	for case: Array in [["mouse", &""], ["mouse, one push", &""], ["keys", &""], ["gamepad", &""], ["mouse", &"light"], ["keys", &"light"], ["gamepad", &"light"], ["mouse", &"heavy"], ["keys", &"heavy"], ["gamepad", &"heavy"]]:
+		var device: String = case[0]
+		var load_name: StringName = case[1]
 		for speed: float in [22.0, 34.0, 50.0]:
 			for lift: float in [0.0, -6.0]:
 				var m := FlightModel.new(Vector3.ZERO, 0.0, 0.0, speed)
+				m.weight = load_name
 				var air := Air.new()
 				air.lift = lift
 				var pilot := PlayerPilot.new()
@@ -90,7 +93,7 @@ func test_only_up_never_falls(t: Check) -> void:
 				var lowest := 0.0
 				var highest := 0.0
 				var lost := 0.0
-				for i in 60 * 30:
+				for i in 60 * (30 if load_name == &"" else 60):
 					var hand := Vector2.ZERO
 					var moved := Vector2.ZERO
 					if device.begins_with("mouse"):
@@ -106,8 +109,8 @@ func test_only_up_never_falls(t: Check) -> void:
 					var own := m.position.y - lift * TICK * (i + 1)
 					highest = maxf(highest, own)
 					lost = maxf(lost, highest - own)
-				t.ok(stalls == 0 and lowest > -0.01 and lost < 0.5, "%s, from %.0f m/s, air %.0f: stalled %d ticks, lowest nose %.0f, lost %.0f m of its climb" % [device, speed, lift, stalls, rad_to_deg(lowest), lost])
-				t.ok(rad_to_deg(m.pitch) > 6.0, "%s: still climbing after 30 s, nose %.0f" % [device, rad_to_deg(m.pitch)])
+				t.ok(stalls == 0 and lowest > -0.01 and lost < 0.5, "%s %s, from %.0f m/s, air %.0f: stalled %d ticks, lowest nose %.0f, lost %.0f m of its climb" % [device, load_name, speed, lift, stalls, rad_to_deg(lowest), lost])
+				t.ok(rad_to_deg(m.pitch) > (6.0 if load_name == &"" else 3.0), "%s %s: still climbing in the end, nose %.0f" % [device, load_name, rad_to_deg(m.pitch)])
 				pilot.free()
 
 

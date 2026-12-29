@@ -1172,3 +1172,40 @@ func test_the_rings_stay_with_a_kite_in_sight(check: Check) -> void:
 		var nearer := word.get_center().distance_to(now) < word.get_center().distance_to(then)
 		t.equal(nearer, not hidden, "%s: name at %s, he at %s, the bell at %s" % ["in cloud" if hidden else "in sight", word.get_center(), now, then])
 	await finish()
+
+
+## With a bell or a person on the line a slip does nothing: the warning says so by asking for none, in every setting.
+func test_no_slip_is_asked_of_a_heavy_kite(check: Check) -> void:
+	await begin(check)
+	for help: String in ["learning", "always", "never"]:
+		Options.put("help_slip", help)
+		await fly_high()
+		var me := Game.world.player
+		var mirror := display().mirror
+		mirror._dodges = 0
+		me.set_physics_process(false)
+		var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
+		rival.set_physics_process(false)
+		Events.attack_warned.emit(rival, me)
+		# In one attack, as the load changes in flight, and once more after a fall has taken it off.
+		for load_name: StringName in [FlightModel.NOTHING, FlightModel.LIGHT, FlightModel.HEAVY, FlightModel.NOTHING, FlightModel.HEAVY]:
+			me.weight = load_name
+			await wait(3)
+			_shows_warning(help != "never" and load_name != FlightModel.HEAVY, "%s, load '%s'" % [help, load_name])
+		Game.world.put(me, {"position": [0, 900, 0]})
+		me.set_physics_process(false)
+		await wait(3)
+		_shows_warning(help != "never", "%s, put back without a load" % help)
+		me.weight = FlightModel.HEAVY
+		await wait(3)
+		_shows_warning(false, "%s, loaded again" % help)
+		Events.attack_ended.emit(rival)
+		Game.world.remove_kite(rival)
+	await finish()
+
+
+func _shows_warning(asks: bool, where: String) -> void:
+	var mirror := display().mirror
+	t.ok(mirror.in_danger() and mirror.parts.has("warning"), "%s: the pennant hangs" % where)
+	t.equal(mirror._slip.visible, asks, "%s: the slip button" % where)
+	t.equal(mirror._warning_word(), UiText.of("slip_now" if asks else "whistle"), "%s: the word" % where)

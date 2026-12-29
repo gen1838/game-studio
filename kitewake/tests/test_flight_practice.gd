@@ -33,6 +33,18 @@ func test_beginner_finishes_with_every_device(t: Check) -> void:
 			t.ok(told["done"], "beginner %d with %s: %s" % [seed_value + 1, hands, told])
 
 
+## With crates or a bell on the line all the same is possible: circling up in warm air, and landing.
+func test_beginner_finishes_with_a_load(t: Check) -> void:
+	for load_name: StringName in [FlightModel.LIGHT, FlightModel.HEAVY]:
+		for hands: StringName in [PlayerPilot.STICK, PlayerPilot.KEYS, PlayerPilot.MOUSE]:
+			for seed_value in Pilots.beginners():
+				var pilot := Pilots.Beginner.new(hands, seed_value + 1)
+				var told := await _course(t, pilot, 600.0, load_name)
+				pilot.done()
+				print("FLOWN practice, %s, beginner %d with %s: %s" % [load_name, seed_value + 1, hands, told])
+				t.ok(told["done"], "%s, beginner %d with %s: %s" % [load_name, seed_value + 1, hands, told])
+
+
 ## The second pole asks for warm air: flying straight at it must fail.
 func test_second_pole_needs_warm_air(t: Check) -> void:
 	var pilot := Pilots.Reader.new()
@@ -50,7 +62,7 @@ func test_second_pole_needs_warm_air(t: Check) -> void:
 	t.ok(highest < -5.0, "arrives %.0f m above the second island's ground, which is %.0f m higher" % [highest, Rules.num(HEIGHT)])
 
 
-func _course(t: Check, pilot: Object, seconds: float) -> Dictionary:
+func _course(t: Check, pilot: Object, seconds: float, load_name := FlightModel.NOTHING) -> Dictionary:
 	var kite := Pilots.start(pilot)
 	var falls := 0
 	var tick := 0
@@ -62,6 +74,7 @@ func _course(t: Check, pilot: Object, seconds: float) -> Dictionary:
 			falls += 1
 			kite = Game.world.player
 			kite.pilot = pilot
+		kite.weight = load_name
 		if Pilots.course().finished():
 			break
 	var times: Array[int] = []

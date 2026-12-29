@@ -3,7 +3,7 @@ extends Control
 ## The round brass mirror at the top. A second, small and slow camera looks back; signs drawn over it show
 ## each kite behind you, because a rival 110 m away is only ten units wide.
 ## It comes out only while somebody or a bell is behind you: in a climb it hangs over the way ahead.
-## An attack hangs the rival's red pennant under it, with a word and the slip button. That works without the
+## An attack hangs the rival's red pennant under it, with a word and, if he can slip, the button. That works without the
 ## picture too, and without the mirror.
 
 const WIDE := 132.0
@@ -160,8 +160,13 @@ func _process(_delta: float) -> void:
 			if _view.msaa_3d != smooth:
 				_view.msaa_3d = smooth
 			_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-	_slip.visible = in_danger() and _teaches()
+	_slip.visible = in_danger() and _can_slip() and _teaches()
 	queue_redraw()
+
+
+## Under a heavy load a slip does nothing, so nobody is told to. The load may change in flight: ask each time.
+func _can_slip() -> bool:
+	return Game.world.player.get(&"weight") != FlightModel.HEAVY or Rules.num("carry.heavy_slip") > 0.0
 
 
 func _teaches() -> bool:
@@ -260,7 +265,7 @@ func _name_beside(words: String, tags: Array[Rect2]) -> Rect2:
 func _draw_warning(top: float) -> void:
 	var middle := WIDE * 0.5
 	var letter := _warning_letter()
-	var word := UiText.of("slip_now" if _slip.visible else "whistle")
+	var word := _warning_word()
 	var wide := UiLook.letters_width(word, letter)
 	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
 	var box := _warning_box(top)
@@ -282,6 +287,10 @@ func _draw_warning(top: float) -> void:
 	UiLook.letters(self, word, Vector2(left + glyph, top + 34.0 - letter * 0.5), letter, UiLook.LIGHT)
 
 
+func _warning_word() -> String:
+	return UiText.of("slip_now" if _slip.visible else "whistle")
+
+
 func _warning_letter() -> float:
 	return 24.0 * lerpf(1.0, UiLook.text_scale, 0.6)
 
@@ -289,7 +298,7 @@ func _warning_letter() -> float:
 func _warning_box(top: float) -> Rect2:
 	var letter := _warning_letter()
 	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
-	var half := (UiLook.letters_width(UiText.of("slip_now" if _slip.visible else "whistle"), letter) + glyph) * 0.5 + 26.0
+	var half := (UiLook.letters_width(_warning_word(), letter) + glyph) * 0.5 + 26.0
 	return Rect2(WIDE * 0.5 - half, top, half * 2.0, letter + 56.0).grow(6.0)
 
 

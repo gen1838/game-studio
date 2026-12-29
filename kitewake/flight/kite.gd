@@ -38,6 +38,14 @@ var speed: float:
 	get:
 		return model.speed
 
+## What hangs on the line, for whoever makes the flight: &"", &"light" or &"heavy", see FlightModel.weight.
+## place_at takes it off, so say it again after a fall or a checkpoint; saying it every tick is fine.
+var weight: StringName:
+	get:
+		return model.weight
+	set(value):
+		model.weight = value
+
 ## Shots wound into the crossbow's spring.
 var shots: float:
 	get:
@@ -382,7 +390,7 @@ func _tell(air: Air) -> void:
 				Events.kite_slipped.emit(self, model.slip_asked)
 			FlightModel.TOOK_OFF:
 				Events.took_off.emit(self)
-	# What it catches is for the flight to say: flights/pieces/. The line never changes how the kite flies.
+	# What it catches is for the flight to say: flights/pieces/. Only `weight` changes how the kite flies.
 	if asked.line and _line_wait <= 0.0 and not model.landed:
 		_line_wait = Feel.num("line.wait")
 		Events.line_thrown.emit(self)

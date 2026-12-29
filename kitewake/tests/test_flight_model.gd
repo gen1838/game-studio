@@ -112,16 +112,86 @@ func test_up_in_a_turn(t: Check) -> void:
 		t.ok(absf(m.yaw_rate) > 0.2, "and still turns by %.0f degrees/s" % rad_to_deg(absf(m.yaw_rate)))
 
 
-## With Fergus or a bell on the line: less pull, the same line.
-func test_a_heavy_kite_climbs(t: Check) -> void:
-	var m := FlightModel.new()
-	m._pull -= Rules.num("carry.heavy_pull_lost")
-	var stalls := 0
-	for i in 60 * 60:
-		m.step(_ask(Vector2(0.0, 1.0)), _still, TICK)
-		stalls += int(m.stalled)
-	t.equal(stalls, 0, "no stall with a load")
-	t.ok(m.velocity.y > 1.2, "climbs %.1f m/s at %.1f m/s" % [m.velocity.y, m.speed])
+## With Fergus or a bell on the line, or with crates: less pull, the same line.
+func test_a_loaded_kite_climbs(t: Check) -> void:
+	for case: Array in [[FlightModel.LIGHT, 1.9, 30.0, 32.0], [FlightModel.HEAVY, 1.2, 26.0, 28.0]]:
+		var m := FlightModel.new()
+		m.weight = case[0]
+		var stalls := 0
+		for i in 60 * 60:
+			m.step(_ask(Vector2(0.0, 1.0)), _still, TICK)
+			stalls += int(m.stalled)
+		t.equal(stalls, 0, "%s: no stall" % case[0])
+		t.ok(m.velocity.y > case[1], "%s: climbs %.1f m/s at %.1f m/s" % [case[0], m.velocity.y, m.speed])
+		m = FlightModel.new()
+		m.weight = case[0]
+		_fly(m, KiteInput.new(), 60.0)
+		t.ok(m.speed > case[2] and m.speed < case[3], "%s: flies level at %.1f m/s" % [case[0], m.speed])
+
+
+## "Up" must not mean down with a load either: it climbs in half a turn, and out of a long full turn soon after the
+## hand asks for less turn.
+func test_up_in_a_turn_with_a_load(t: Check) -> void:
+	for load_name: StringName in [FlightModel.NOTHING, FlightModel.LIGHT, FlightModel.HEAVY]:
+		var m := FlightModel.new()
+		m.weight = load_name
+		_fly(m, _ask(Vector2(0.5, 1.0)), 60.0)
+		t.ok(m.velocity.y > 0.2, "%s: half a turn and up: %.2f m/s up" % [load_name, m.velocity.y])
+		m = FlightModel.new()
+		m.weight = load_name
+		_fly(m, _ask(Vector2(1.0, 1.0)), 45.0)
+		var from := m.position.y
+		_fly(m, _ask(Vector2(0.5, 1.0)), 3.0)
+		t.ok(m.velocity.y > 0.0 and from - m.position.y < 4.0, "%s: eased to half after a long full turn: %.2f m/s up after 3 s, %.1f m lost" % [load_name, m.velocity.y, from - m.position.y])
+
+
+## A heavy load turns wide and does not slip. A light one turns and slips as always.
+func test_what_a_load_takes(t: Check) -> void:
+	var free := FlightModel.new()
+	for load_name: StringName in [FlightModel.LIGHT, FlightModel.HEAVY]:
+		var m := FlightModel.new()
+		m.weight = load_name
+		var heavy := load_name == FlightModel.HEAVY
+		t.near(m.turn_rate(27.0) / free.turn_rate(27.0), Rules.num("carry.heavy_turn") if heavy else 1.0, 0.001, "%s: share of the turn" % load_name)
+		m.step(_slip(Vector2.LEFT), _still, TICK)
+		t.equal(m.happened.has(FlightModel.SLIPPED), not heavy, "%s: slips" % load_name)
+		t.equal(m.slipping(), not heavy, "%s: and moves aside" % load_name)
+		if heavy:
+			t.ok(m.speed > 33.5 and m.slip_wait == 0.0, "a slip refused costs nothing")
+
+
+## Picked up or dropped in flight: speed and nose change by themselves, without a jerk.
+func test_a_load_comes_and_goes_smoothly(t: Check) -> void:
+	for case: Array in [[Vector2.ZERO, 0.0], [Vector2(0.0, 1.0), 0.0], [Vector2(0.7, 0.7), 0.0], [Vector2.ZERO, 1.0]]:
+		var m := FlightModel.new()
+		_fly(m, _ask(case[0], case[1]), 6.0)
+		for load_name: StringName in [FlightModel.HEAVY, FlightModel.NOTHING, FlightModel.LIGHT, FlightModel.NOTHING]:
+			var twin := FlightModel.new(m.position, m.yaw, m.pitch, m.speed)
+			twin.weight = m.weight
+			twin.steer = m.steer
+			m.weight = load_name
+			var asked := _ask(case[0], case[1])
+			var before := m.speed
+			m.step(asked, _still, TICK)
+			twin.step(asked, _still, TICK)
+			t.ok(absf(m.speed - twin.speed) < 0.02 and absf(m.pitch - twin.pitch) < 0.002 and absf(m.bank - twin.bank) < 0.001 and m.position.distance_to(twin.position) < 0.01, "%s to %s: speed %.3f to %.3f, %.3f with the old load" % [case, load_name, before, m.speed, twin.speed])
+			_fly(m, asked, 6.0)
+
+
+## Whoever has let go of the load flies exactly as if he had never had one.
+func test_a_load_leaves_nothing_behind(t: Check) -> void:
+	var free := FlightModel.new()
+	var was := FlightModel.new()
+	was.weight = FlightModel.HEAVY
+	was.weight = FlightModel.LIGHT
+	was.weight = FlightModel.NOTHING
+	for i in 60 * 30:
+		var asked := _ask(Vector2(sin(i * 0.01), cos(i * 0.017)))
+		if i % 400 == 0:
+			asked.slip = Vector2.RIGHT
+		free.step(asked, _still, TICK)
+		was.step(asked, _still, TICK)
+	t.ok(free.position == was.position and free.speed == was.speed, "the same to the last digit")
 
 
 ## A slip up is paid with speed; what the speed cannot pay for is not gained.

@@ -17,6 +17,11 @@ const SLIPPED := &"slipped"
 const SLIP_REFUSED := &"slip_refused"
 const TOOK_OFF := &"took_off"
 
+## What the kite carries, see `weight`.
+const NOTHING := &""
+const LIGHT := &"light"
+const HEAVY := &"heavy"
+
 ## World position in metres and velocity in m/s, air and wind included.
 var position := Vector3.ZERO
 var velocity := Vector3.ZERO
@@ -24,6 +29,28 @@ var velocity := Vector3.ZERO
 var basis := Basis.IDENTITY
 ## Speed through the air in m/s.
 var speed := 0.0
+## NOTHING, LIGHT (crates: a little less pull) or HEAVY (a bell, a person: less pull, wider turns, no slip), from
+## carry in the rules. It may change in flight: speed and height then change slowly, by themselves.
+var weight := NOTHING:
+	set(value):
+		if value == weight:
+			return
+		weight = value
+		_pull_lost = 0.0
+		_turn_share = 1.0
+		_may_slip = true
+		match value:
+			LIGHT:
+				_pull_lost = Rules.num("carry.light_pull_lost")
+			HEAVY:
+				_pull_lost = Rules.num("carry.heavy_pull_lost")
+				_turn_share = Rules.num("carry.heavy_turn")
+				_may_slip = Rules.num("carry.heavy_slip") > 0.0
+			NOTHING:
+				pass
+			_:
+				push_error("FlightModel: no such weight: %s" % value)
+				weight = NOTHING
 ## Too slow to slip. For looks and sound; steering works as always.
 var stalled := false
 var landed := false
@@ -58,6 +85,10 @@ var happened: Array[StringName] = []
 var _push := Vector3.ZERO
 ## Metres of the whole slip under way.
 var _slip_way := Vector3.ZERO
+# From the weight.
+var _pull_lost := 0.0
+var _turn_share := 1.0
+var _may_slip := true
 
 # Numbers, read once. A new model reads them again.
 var _pull := Rules.num("flight.steady_pull")
@@ -106,8 +137,14 @@ func heading() -> Vector3:
 	return Vector3(-sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch))
 
 
-## Fastest turn at a speed, in radians a second: helpless when slow, best at 30 m/s, wide when fast.
+## Fastest turn to the side at a speed, in radians a second: helpless when slow, best at 30 m/s, wide when fast,
+## and wider with a heavy load.
 func turn_rate(at_speed: float) -> float:
+	return _nose_rate(at_speed) * _turn_share
+
+
+## The same for the nose, which no load slows: "up" answers as always.
+func _nose_rate(at_speed: float) -> float:
 	if at_speed >= _best_speed:
 		return _best_rate * _best_speed / at_speed
 	var share := clampf((at_speed - _stall_speed) / (_best_speed - _stall_speed), 0.0, 1.0)
@@ -228,7 +265,7 @@ func hit_rock(normal: Vector3) -> float:
 
 
 func _start_slip(asked: Vector2) -> void:
-	if slip_wait > 0.0 or stalled:
+	if slip_wait > 0.0 or stalled or not _may_slip:
 		happened.append(SLIP_REFUSED)
 		return
 	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
@@ -272,6 +309,8 @@ func _check_stall() -> void:
 
 
 ## Turns the path. Returns the part of the stick that did work, which is what costs speed.
+## A heavy kite turns less for the same stick, and pays only for the turn it makes: else "up" with a bell on the
+## line would sink in turns in which an empty kite climbs.
 func _turn(delta: float) -> Vector2:
 	# In a steep climb or dive a big turn on the compass is only a small turn of the path.
 	var narrow := maxf(cos(pitch), 0.3)
@@ -282,17 +321,17 @@ func _turn(delta: float) -> Vector2:
 	var most := climb_limit(_stall_speed if stalled else speed)
 	if used.y > 0.0:
 		used.y *= clampf((most - pitch) / _climb_soft, 0.0, 1.0)
-	pitch = clampf(pitch + used.y * rate * delta, -_pitch_limit, _pitch_limit)
+	pitch = clampf(pitch + used.y * _nose_rate(speed) * delta, -_pitch_limit, _pitch_limit)
 	if pitch > most:
 		pitch -= minf(_climb_ease, (pitch - most) * 6.0) * delta
 	yaw_rate = -used.x * rate / narrow
 	yaw = wrapf(yaw + yaw_rate * delta, -PI, PI)
-	return used
+	return Vector2(used.x * _turn_share, used.y)
 
 
 func _acceleration(used: Vector2) -> float:
 	var braking := clampf((speed - _float_speed) / (_landing_speed - _float_speed), 0.0, 1.0)
-	return _pull - _drag * speed * speed - _gravity * sin(pitch) \
+	return _pull - _pull_lost - _drag * speed * speed - _gravity * sin(pitch) \
 			- _turn_cost * used.length_squared() - _brake * spread * braking
 
 

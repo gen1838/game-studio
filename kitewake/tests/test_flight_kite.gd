@@ -233,6 +233,19 @@ func test_near_enough_is_down(t: Check) -> void:
 	Events.landed.disconnect(listen)
 
 
+## The flight says what hangs on the line. A kite put somewhere else has nothing on it until it is said again.
+func test_a_load_on_the_line(t: Check) -> void:
+	var kite := Pilots.start(Still.new(), {"position": [0, 1500, 0]})
+	t.equal(kite.weight, &"", "nothing at the start")
+	kite.weight = &"heavy"
+	await t.ticks(60 * 5)
+	t.ok(kite.speed < 32.0 and kite.weight == &"heavy", "slower with a bell: %.1f m/s" % kite.speed)
+	Game.world.put(kite, {"position": [0, 1500, 0]})
+	t.equal(kite.weight, &"", "put back, it is free")
+	await t.ticks(60 * 5)
+	t.near(kite.speed, 34.0, 0.1, "and flies as always")
+
+
 func test_the_line_is_thrown(t: Check) -> void:
 	var pilot := Still.new()
 	var kite := Pilots.start(pilot, {"position": [0, 1500, 0]})
