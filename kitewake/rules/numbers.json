@@ -176,9 +176,9 @@
     "wren_distance": { "value": 90, "unit": "m", "try": [80, 105], "from": "flight 14", "reason": "npc" },
     "wren_volley": { "value": 3, "unit": "bolts", "try": [2, 4], "from": "flight 14", "reason": "npc" },
     "wren_damage": { "value": 5, "unit": "hull", "try": [4, 7], "from": "flight 14", "reason": "npc" },
-    "metal_warning": { "value": 5, "unit": "s of whistle before he shoots at Ilka", "try": [3.5, 6], "from": "flight 20", "reason": "Was 3.5: a perfect defender who waited to be passed stopped 3 of 48 (npc simulation). 5 s failed as well, 8 of 48. Will be replaced, with all metal_ and wave values: project/kitewake/design/flight-20.md" },
-    "metal_from": { "value": 235, "unit": "m from her, there he may whistle", "try": [190, 265], "from": "flight 20", "reason": "Was 190. He gains about 31 m/s on her, so he shoots from about 80 m, as before. Grows with the setting Time to dodge, up to 330, where his dive begins" },
-    "metal_pause": { "value": 10, "unit": "s from anybody's volley to the next dive at her", "try": [8, 14], "from": "flight 20", "reason": "npc simulation: without it three volleys in 38 s" }
+    "steal_time": { "value": 10, "unit": "s from the thief's whistle until he has it, times the setting Time to dodge", "try": [8, 12], "from": "flight 20", "reason": "Home without losing a wave, 5 fights each: with 8 s clumsy 2, beginner 3, expert 3; with 10 s 3, 5, 5 (npc simulation, open sky)" },
+    "steal_from": { "value": 45, "unit": "m ahead of Ilka, there he whistles", "try": [40, 60], "from": "flight 20", "reason": "Then he settles beside her with Partner.steer, as in flight 21" },
+    "steal_speed": { "value": 17, "unit": "m/s while he drops back to her", "try": [16, 18], "from": "flight 20", "reason": "She flies 22, a kite stalls at 14" }
   },
   "difficulty": {
     "gentle_warning": { "value": 1.5, "unit": "times the usual warning", "try": [1.5, 2], "from": "flight 3", "reason": "Gentle is three help settings that exist already: Time to dodge Longer, Damage to you Half, Kinder aim on. No second set of rules" },
@@ -243,17 +243,16 @@
     "attacking": { "value": 1, "unit": "at a time", "try": [1, 1], "from": "flight 14", "reason": "npc. The others circle in sight" },
     "next_warning": { "value": 3, "unit": "s after the last volley", "try": [2.5, 5], "from": "flight 14", "reason": "npc. Never during an opening you earned" },
     "busy_is_open": { "value": 1, "unit": "yes", "try": [0, 1], "from": "flight 16", "reason": "A pilot who is attacking somebody else is open to you. The only rule that flights 16 and 20 add" },
-    "ignore_you": { "value": 1, "unit": "yes, in flight 20", "try": [0, 1], "from": "flight 20", "reason": "Raiders there never shoot at you: they run the normal attack against Ilka instead" },
+    "ignore_you": { "value": 1, "unit": "yes, in flight 20", "try": [0, 1], "from": "flight 20", "reason": "Raiders there never shoot at all: they steal from Ilka" },
     "drive_off_hits": { "value": 2, "unit": "hits", "try": [1, 3], "from": "flight 16", "reason": "Two hits before his volley and he breaks off, but he comes back. Flight 20 has metal_drive_off instead" },
-    "metal_drive_off": { "value": 1, "unit": "hit from dive to pass, then he flies home for good", "try": [1, 2], "from": "flight 20", "reason": "Was 2, and he came back: in 20 defended fights it happened once (npc simulation). A hit always counts, and a wave needs two good moments instead of six. Not measured" },
-    "metal_raider_hull": { "value": 40, "unit": "hull", "try": [30, 60], "from": "flight 20", "reason": "Counts only for hits outside his attack, where he weaves" },
-    "guarded_hull": { "value": 120, "unit": "hull", "try": [100, 160], "from": "flight 20", "reason": "Each volley that hits costs 1 / guarded_volleys of it. Full again after each wave" },
-    "guarded_volleys": { "value": 4, "unit": "volleys, she falls at this one", "try": [3, 5], "from": "flight 20", "reason": "Was 3. My reckoning, not measured: who stops 65 of 100 attacks keeps her through all three waves at the first try 79 times of 100; with 3 it is 58" },
+    "metal_drive_off": { "value": 1, "unit": "hit before he has stolen, then he flies home for good", "try": [1, 2], "from": "flight 20", "reason": "A hit always counts. Beginners stopped 52 of 60 thieves (npc simulation)" },
+    "metal_raider_hull": { "value": 40, "unit": "hull", "try": [30, 60], "from": "flight 20", "reason": "Hardly matters: one hit sends him home" },
+    "guarded_hull": { "value": 120, "unit": "hull", "try": [100, 160], "from": "flight 20", "reason": "Each theft costs 1 / guarded_volleys of it. Full again after each wave" },
+    "guarded_volleys": { "value": 3, "unit": "thefts in one wave, she falls at this one", "try": [3, 4], "from": "flight 20", "reason": "Of four thieves in a wave the player may miss two" },
     "guarded_speed": { "value": 22, "unit": "m/s", "try": [20, 26], "from": "flight 20", "reason": "You can fly rings round her" },
-    "wave_size": { "value": 2, "unit": "raiders", "try": [1, 3], "from": "flight 20", "reason": "One attacks, one waits" },
-    "last_wave_size": { "value": 3, "unit": "raiders", "try": [2, 3], "from": "flight 20", "reason": "The ones who wait above her column. Seven raiders in all" },
-    "waves": { "value": 3, "unit": "waves", "try": [3, 4], "from": "flight 20", "reason": "Was 4. Two, two and three raiders: about 3 to 4 minutes" },
-    "wave_gap": { "value": 25, "unit": "s from the end of one wave to the next", "try": [20, 40], "from": "flight 20", "reason": "Was 40. Room to climb in one of the two columns" }
+    "wave_size": { "value": 4, "unit": "thieves, one behind the other", "try": [3, 4], "from": "flight 20", "reason": "The first 120 m ahead of her, then 90 m apart: one about every 18 s" },
+    "waves": { "value": 3, "unit": "waves", "try": [2, 3], "from": "flight 20", "reason": "53 to 90 s each. In all about 4.5 minutes (npc simulation)" },
+    "wave_gap": { "value": 25, "unit": "s from the end of one wave to the next", "try": [15, 40], "from": "flight 20", "reason": "A breath, and time to get back to her" }
   },
   "search": {
     "quiet_speed": { "value": 25, "unit": "m/s, at most", "try": [22, 28], "from": "flight 23", "reason": "Faster and the wind covers Jory's bell. A tap on the brake holds it for 4 s" },

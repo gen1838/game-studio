@@ -69,3 +69,13 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, damage: float, _position: Vector3) -
 		volley_hit.emit(volleys)
 	_last_by = by
 	_last_at = _time
+
+
+## A thief has torn something off: it counts as a volley.
+func robbed() -> void:
+	volleys += 1
+	hull_floor = maxf(number(&"hull") * (1.0 - volleys / volleys_most), 0.0)
+	var more := float(_kite.get(&"hull")) - hull_floor
+	volley_hit.emit(volleys)
+	if more > 0.0:
+		_kite.call(&"lose_hull", more, "stolen")

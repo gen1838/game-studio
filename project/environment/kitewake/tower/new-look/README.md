@@ -4,7 +4,7 @@
 One material `kinds`, kind number in UV.x, colours in the corners, no pictures. The island's wall and roof colours must not tint it. Kind 15 (chimney) needs UV.y, metres along the wall, and art's `so_courses`; without it the chimney is plain.
 
 Origin: middle of the house, ground at 0, front towards +Z in Godot. The mark `steam` is the chimney's mouth: 38.05 m of the file, in the middle.
-Triangles near/far: 8,058/1,106.
+Triangles near/far: 8,058/835. The far shape leaves out faces that no one can see from outside (`unseen`).
 
 Measures in metres of the file (x left to right, y up, z towards the front):
 - house with eaves and the hearth's back: x -7.0 to 6.9, z -8.0 to 8.0, y 0 to 11.4

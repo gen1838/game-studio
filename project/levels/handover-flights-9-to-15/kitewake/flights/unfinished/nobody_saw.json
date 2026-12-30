@@ -1,0 +1,1382 @@
+{
+ "order": 13,
+ "title": "Nobody Saw",
+ "about": "Reach {sunday} without being counted.",
+ "story": "a2_f13",
+ "next": "lamp_at_sunday",
+ "sea_level": 40,
+ "time_of_day": 22,
+ "surprise": false,
+ "crossbow": false,
+ "islands": [
+  "doorstep",
+  "doorstep_low",
+  "shrug",
+  "arch",
+  "sunday",
+  "dark_rock"
+ ],
+ "harbour": "sunday",
+ "places": {
+  "turn": [
+   -60,
+   262,
+   1980
+  ],
+  "shore": [
+   -150,
+   235,
+   2000
+  ],
+  "after_bank": [
+   110,
+   262,
+   1580
+  ]
+ },
+ "start": {
+  "position": [
+   0,
+   250,
+   10
+  ],
+  "yaw": 180,
+  "pitch": 0,
+  "speed": 30
+ },
+ "air": [
+  {
+   "id": "bank_1",
+   "kind": "cloud",
+   "at": [
+    0,
+    250,
+    220
+   ],
+   "size": [
+    220,
+    170,
+    220
+   ]
+  },
+  {
+   "id": "bank_2",
+   "kind": "cloud",
+   "at": [
+    -60,
+    250,
+    640
+   ],
+   "size": [
+    220,
+    170,
+    220
+   ]
+  },
+  {
+   "id": "bank_3",
+   "kind": "cloud",
+   "at": [
+    60,
+    250,
+    1060
+   ],
+   "size": [
+    220,
+    170,
+    220
+   ]
+  },
+  {
+   "id": "bank_4",
+   "kind": "cloud",
+   "at": [
+    -20,
+    250,
+    1480
+   ],
+   "size": [
+    220,
+    170,
+    220
+   ]
+  }
+ ],
+ "kites": [
+  {
+   "id": "vesna",
+   "name": "vesna",
+   "pilot": "patrol",
+   "looks": "ahead",
+   "loop": true,
+   "path": [
+    [
+     22.6,
+     262,
+     273.7
+    ],
+    [
+     141.4,
+     262,
+     290.7
+    ],
+    [
+     113.1,
+     262,
+     488.7
+    ],
+    [
+     -5.7,
+     262,
+     471.7
+    ]
+   ],
+   "start": {
+    "position": [
+     -0.0,
+     262.0,
+     432.1
+    ],
+    "yaw": 8.1,
+    "speed": 26
+   }
+  },
+  {
+   "id": "patrol_3",
+   "name": "",
+   "pilot": "patrol",
+   "looks": "ahead",
+   "loop": true,
+   "path": [
+    [
+     -17.4,
+     262,
+     679.8
+    ],
+    [
+     98.0,
+     262,
+     646.9
+    ],
+    [
+     152.9,
+     262,
+     839.2
+    ],
+    [
+     37.5,
+     262,
+     872.1
+    ]
+   ],
+   "start": {
+    "position": [
+     26.5,
+     262.0,
+     833.6
+    ],
+    "yaw": 344.1,
+    "speed": 26
+   }
+  },
+  {
+   "id": "patrol_2",
+   "name": "",
+   "pilot": "patrol",
+   "looks": "ahead",
+   "loop": true,
+   "path": [
+    [
+     80.1,
+     262,
+     1114.7
+    ],
+    [
+     198.0,
+     262,
+     1137.2
+    ],
+    [
+     160.6,
+     262,
+     1333.7
+    ],
+    [
+     42.7,
+     262,
+     1311.2
+    ]
+   ],
+   "start": {
+    "position": [
+     50.2,
+     262.0,
+     1272.0
+    ],
+    "yaw": 10.8,
+    "speed": 26
+   }
+  },
+  {
+   "id": "maud",
+   "name": "maud",
+   "pilot": "patrol",
+   "looks": "ahead",
+   "loop": true,
+   "path": [
+    [
+     80,
+     262,
+     1570
+    ],
+    [
+     80,
+     262,
+     1710
+    ],
+    [
+     -80,
+     262,
+     1710
+    ],
+    [
+     -80,
+     262,
+     1570
+    ]
+   ],
+   "start": {
+    "position": [
+     -40.0,
+     262.0,
+     1570.0
+    ],
+    "yaw": 90.0,
+    "speed": 26
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "cloud_1",
+   "piece": "follow",
+   "kite": "vesna",
+   "watchers": [
+    "vesna",
+    "patrol_3",
+    "patrol_2",
+    "maud"
+   ],
+   "near": false,
+   "heard": false,
+   "place": "bank_1",
+   "within": 45,
+   "others": {
+    "vesna": {
+     "path": [
+      [
+       22.6,
+       262,
+       273.7
+      ],
+      [
+       141.4,
+       262,
+       290.7
+      ],
+      [
+       113.1,
+       262,
+       488.7
+      ],
+      [
+       -5.7,
+       262,
+       471.7
+      ]
+     ],
+     "loop": true,
+     "looks": "ahead"
+    },
+    "patrol_3": {
+     "path": [
+      [
+       -17.4,
+       262,
+       679.8
+      ],
+      [
+       98.0,
+       262,
+       646.9
+      ],
+      [
+       152.9,
+       262,
+       839.2
+      ],
+      [
+       37.5,
+       262,
+       872.1
+      ]
+     ],
+     "loop": true,
+     "looks": "ahead"
+    },
+    "patrol_2": {
+     "path": [
+      [
+       80.1,
+       262,
+       1114.7
+      ],
+      [
+       198.0,
+       262,
+       1137.2
+      ],
+      [
+       160.6,
+       262,
+       1333.7
+      ],
+      [
+       42.7,
+       262,
+       1311.2
+      ]
+     ],
+     "loop": true,
+     "looks": "ahead"
+    },
+    "maud": {
+     "path": [
+      [
+       80,
+       262,
+       1570
+      ],
+      [
+       80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1570
+      ]
+     ],
+     "loop": true,
+     "looks": "ahead"
+    }
+   },
+   "goal": "a2_f13_goal",
+   "hint": "a2_f13_hint",
+   "button": "bell"
+  },
+  {
+   "id": "cloud_2",
+   "piece": "follow",
+   "kite": "vesna",
+   "watchers": [
+    "vesna",
+    "patrol_3",
+    "patrol_2",
+    "maud"
+   ],
+   "near": false,
+   "heard": false,
+   "place": "bank_2",
+   "within": 45,
+   "others": {
+    "vesna": {
+     "path": [
+      [
+       22.6,
+       262,
+       273.7
+      ],
+      [
+       141.4,
+       262,
+       290.7
+      ],
+      [
+       113.1,
+       262,
+       488.7
+      ],
+      [
+       -5.7,
+       262,
+       471.7
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "patrol_3": {
+     "path": [
+      [
+       -17.4,
+       262,
+       679.8
+      ],
+      [
+       98.0,
+       262,
+       646.9
+      ],
+      [
+       152.9,
+       262,
+       839.2
+      ],
+      [
+       37.5,
+       262,
+       872.1
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "patrol_2": {
+     "path": [
+      [
+       80.1,
+       262,
+       1114.7
+      ],
+      [
+       198.0,
+       262,
+       1137.2
+      ],
+      [
+       160.6,
+       262,
+       1333.7
+      ],
+      [
+       42.7,
+       262,
+       1311.2
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "maud": {
+     "path": [
+      [
+       80,
+       262,
+       1570
+      ],
+      [
+       80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1570
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    }
+   },
+   "checkpoint": {
+    "position": [
+     0,
+     250,
+     200
+    ],
+    "yaw": 180,
+    "speed": 30,
+    "kites": {
+     "vesna": {
+      "position": [
+       75.1,
+       262.0,
+       281.2
+      ],
+      "yaw": 98.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_3": {
+      "position": [
+       33.6,
+       262.0,
+       665.3
+      ],
+      "yaw": 74.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_2": {
+      "position": [
+       132.2,
+       262.0,
+       1124.6
+      ],
+      "yaw": 100.8,
+      "pitch": 0,
+      "speed": 26
+     },
+     "maud": {
+      "position": [
+       80.0,
+       262.0,
+       1623.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0,
+      "speed": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "cloud_3",
+   "piece": "follow",
+   "kite": "vesna",
+   "watchers": [
+    "vesna",
+    "patrol_3",
+    "patrol_2",
+    "maud"
+   ],
+   "near": false,
+   "heard": false,
+   "place": "bank_3",
+   "within": 45,
+   "others": {
+    "vesna": {
+     "path": [
+      [
+       22.6,
+       262,
+       273.7
+      ],
+      [
+       141.4,
+       262,
+       290.7
+      ],
+      [
+       113.1,
+       262,
+       488.7
+      ],
+      [
+       -5.7,
+       262,
+       471.7
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "patrol_3": {
+     "path": [
+      [
+       -17.4,
+       262,
+       679.8
+      ],
+      [
+       98.0,
+       262,
+       646.9
+      ],
+      [
+       152.9,
+       262,
+       839.2
+      ],
+      [
+       37.5,
+       262,
+       872.1
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "patrol_2": {
+     "path": [
+      [
+       80.1,
+       262,
+       1114.7
+      ],
+      [
+       198.0,
+       262,
+       1137.2
+      ],
+      [
+       160.6,
+       262,
+       1333.7
+      ],
+      [
+       42.7,
+       262,
+       1311.2
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "maud": {
+     "path": [
+      [
+       80,
+       262,
+       1570
+      ],
+      [
+       80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1570
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    }
+   },
+   "checkpoint": {
+    "position": [
+     -60,
+     250,
+     620
+    ],
+    "yaw": 180,
+    "speed": 30,
+    "kites": {
+     "vesna": {
+      "position": [
+       75.1,
+       262.0,
+       281.2
+      ],
+      "yaw": 98.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_3": {
+      "position": [
+       33.6,
+       262.0,
+       665.3
+      ],
+      "yaw": 74.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_2": {
+      "position": [
+       132.2,
+       262.0,
+       1124.6
+      ],
+      "yaw": 100.8,
+      "pitch": 0,
+      "speed": 26
+     },
+     "maud": {
+      "position": [
+       80.0,
+       262.0,
+       1623.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0,
+      "speed": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "cloud_4",
+   "piece": "follow",
+   "kite": "vesna",
+   "watchers": [
+    "vesna",
+    "patrol_3",
+    "patrol_2",
+    "maud"
+   ],
+   "near": false,
+   "heard": false,
+   "place": "bank_4",
+   "within": 45,
+   "others": {
+    "vesna": {
+     "path": [
+      [
+       22.6,
+       262,
+       273.7
+      ],
+      [
+       141.4,
+       262,
+       290.7
+      ],
+      [
+       113.1,
+       262,
+       488.7
+      ],
+      [
+       -5.7,
+       262,
+       471.7
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "patrol_3": {
+     "path": [
+      [
+       -17.4,
+       262,
+       679.8
+      ],
+      [
+       98.0,
+       262,
+       646.9
+      ],
+      [
+       152.9,
+       262,
+       839.2
+      ],
+      [
+       37.5,
+       262,
+       872.1
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "patrol_2": {
+     "path": [
+      [
+       80.1,
+       262,
+       1114.7
+      ],
+      [
+       198.0,
+       262,
+       1137.2
+      ],
+      [
+       160.6,
+       262,
+       1333.7
+      ],
+      [
+       42.7,
+       262,
+       1311.2
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    },
+    "maud": {
+     "path": [
+      [
+       80,
+       262,
+       1570
+      ],
+      [
+       80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1710
+      ],
+      [
+       -80,
+       262,
+       1570
+      ]
+     ],
+     "loop": true,
+     "looks": "around"
+    }
+   },
+   "checkpoint": {
+    "position": [
+     60,
+     250,
+     1040
+    ],
+    "yaw": 180,
+    "speed": 30,
+    "kites": {
+     "vesna": {
+      "position": [
+       75.1,
+       262.0,
+       281.2
+      ],
+      "yaw": 98.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_3": {
+      "position": [
+       33.6,
+       262.0,
+       665.3
+      ],
+      "yaw": 74.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_2": {
+      "position": [
+       132.2,
+       262.0,
+       1124.6
+      ],
+      "yaw": 100.8,
+      "pitch": 0,
+      "speed": 26
+     },
+     "maud": {
+      "position": [
+       80.0,
+       262.0,
+       1623.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0,
+      "speed": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "wait",
+   "piece": "until",
+   "when": [
+    {
+     "kite": "vesna",
+     "kite_near": "after_bank",
+     "within": 70
+    }
+   ],
+   "place": "bank_4",
+   "others": {
+    "maud": {
+     "path": [
+      [
+       110,
+       262,
+       1560
+      ],
+      [
+       60,
+       262,
+       1760
+      ],
+      [
+       -60,
+       262,
+       1880
+      ],
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 30
+    },
+    "patrol_2": {
+     "path": [
+      [
+       110,
+       262,
+       1560
+      ],
+      [
+       60,
+       262,
+       1760
+      ],
+      [
+       -60,
+       262,
+       1880
+      ],
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 30
+    },
+    "patrol_3": {
+     "path": [
+      [
+       110,
+       262,
+       1560
+      ],
+      [
+       60,
+       262,
+       1760
+      ],
+      [
+       -60,
+       262,
+       1880
+      ],
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 34
+    },
+    "vesna": {
+     "path": [
+      [
+       110,
+       262,
+       1560
+      ],
+      [
+       60,
+       262,
+       1760
+      ],
+      [
+       -60,
+       262,
+       1880
+      ],
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 36
+    }
+   },
+   "checkpoint": {
+    "position": [
+     -20,
+     250,
+     1460
+    ],
+    "yaw": 180,
+    "speed": 30,
+    "kites": {
+     "vesna": {
+      "position": [
+       22.6,
+       262.0,
+       273.7
+      ],
+      "yaw": 98.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_3": {
+      "position": [
+       -17.4,
+       262.0,
+       679.8
+      ],
+      "yaw": 74.1,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_2": {
+      "position": [
+       80.1,
+       262.0,
+       1114.7
+      ],
+      "yaw": 100.8,
+      "pitch": 0,
+      "speed": 26
+     },
+     "maud": {
+      "position": [
+       80.0,
+       262.0,
+       1570.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0,
+      "speed": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "behind",
+   "piece": "follow",
+   "kite": "vesna",
+   "watchers": [
+    "vesna",
+    "patrol_3",
+    "patrol_2",
+    "maud"
+   ],
+   "place": "turn",
+   "within": 60,
+   "hint": "a2_f13_hint_2",
+   "others": {
+    "maud": {
+     "path": [
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 26
+    },
+    "patrol_2": {
+     "path": [
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 26
+    },
+    "patrol_3": {
+     "path": [
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 26
+    },
+    "vesna": {
+     "path": [
+      [
+       110,
+       262,
+       1560
+      ],
+      [
+       60,
+       262,
+       1760
+      ],
+      [
+       -60,
+       262,
+       1880
+      ],
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "ahead",
+     "speed": 26
+    }
+   },
+   "checkpoint": {
+    "position": [
+     20,
+     250,
+     1490
+    ],
+    "yaw": 180,
+    "speed": 30,
+    "kites": {
+     "vesna": {
+      "position": [
+       85,
+       262,
+       1610
+      ],
+      "yaw": 190,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_3": {
+      "position": [
+       -20,
+       262,
+       1840
+      ],
+      "yaw": 210,
+      "pitch": 0,
+      "speed": 26
+     },
+     "patrol_2": {
+      "position": [
+       -60,
+       262,
+       2100
+      ],
+      "yaw": 180,
+      "pitch": 0,
+      "speed": 26
+     },
+     "maud": {
+      "position": [
+       -60,
+       262,
+       2380
+      ],
+      "yaw": 180,
+      "pitch": 0,
+      "speed": 26
+     }
+    }
+   }
+  },
+  {
+   "id": "weather",
+   "piece": "until",
+   "when": [
+    {
+     "after": "a2_f13_160"
+    },
+    {
+     "since": 20
+    }
+   ],
+   "others": {
+    "vesna": {
+     "path": [
+      [
+       -60,
+       262,
+       2600
+      ]
+     ],
+     "loop": false,
+     "looks": "back",
+     "kind": true
+    }
+   }
+  },
+  {
+   "id": "shore",
+   "piece": "goto",
+   "place": "shore",
+   "within": 70
+  }
+ ],
+ "linger": 6,
+ "failed": [
+  {
+   "when": [
+    {
+     "kite": "vesna",
+     "state": "caught"
+    },
+    {
+     "kite": "patrol_3",
+     "state": "caught"
+    },
+    {
+     "kite": "patrol_2",
+     "state": "caught"
+    },
+    {
+     "kite": "maud",
+     "state": "caught"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "say": "a2_f13_170",
+   "when": {
+    "falls": 1,
+    "back": 3
+   }
+  },
+  {
+   "say": "a2_f13_180",
+   "when": {
+    "falls": 2,
+    "back": 3
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f13_100",
+   "when": {
+    "at": 2
+   }
+  },
+  {
+   "say": "a2_f13_110",
+   "when": {
+    "after": "a2_f13_100"
+   }
+  },
+  {
+   "say": "a2_f13_120",
+   "when": {
+    "after": "a2_f13_110"
+   }
+  },
+  {
+   "say": "a2_f13_130",
+   "when": [
+    {
+     "kite": "vesna",
+     "noticed": 0.15
+    },
+    {
+     "kite": "patrol_3",
+     "noticed": 0.15
+    },
+    {
+     "kite": "patrol_2",
+     "noticed": 0.15
+    },
+    {
+     "kite": "maud",
+     "noticed": 0.15
+    }
+   ]
+  },
+  {
+   "say": "a2_f13_140",
+   "when": [
+    {
+     "kite": "vesna",
+     "noticed": 0.5
+    },
+    {
+     "kite": "patrol_3",
+     "noticed": 0.5
+    },
+    {
+     "kite": "patrol_2",
+     "noticed": 0.5
+    },
+    {
+     "kite": "maud",
+     "noticed": 0.5
+    }
+   ],
+   "repeat": 20,
+   "most": 2
+  },
+  {
+   "say": "a2_f13_150",
+   "when": {
+    "rang": 2
+   }
+  },
+  {
+   "say": "a2_f13_210",
+   "when": {
+    "done": "wait"
+   }
+  },
+  {
+   "say": "a2_f13_220",
+   "when": [
+    {
+     "step": "behind",
+     "since": 10
+    },
+    {
+     "step": "weather"
+    }
+   ]
+  },
+  {
+   "say": "a2_f13_160",
+   "when": {
+    "step": "weather",
+    "after": "a2_f13_220",
+    "since": 2
+   }
+  },
+  {
+   "say": "a2_f13_190",
+   "when": {
+    "done": "shore"
+   }
+  },
+  {
+   "say": "a2_f13_200",
+   "when": {
+    "after": "a2_f13_190"
+   }
+  }
+ ]
+}

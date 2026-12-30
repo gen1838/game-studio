@@ -1,5 +1,6 @@
 extends RefCounted
-## Flight 18, Please Bank Left: rocks against long shots.
+## Flight 18, Please Bank Left: rocks against long shots. Without KITEWAKE_WHO one fight of each kind of player, and
+## each must win it. KITEWAKE_FIGHTS says how many each.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
 
@@ -7,12 +8,16 @@ const Pilots := preload("res://tests/flights_pilots.gd")
 func test_trying(t: Check) -> void:
 	var people := OS.get_environment("KITEWAKE_WHO").split(",", false)
 	var only := int(OS.get_environment("KITEWAKE_ONLY"))
-	for who: String in people if not people.is_empty() else PackedStringArray(["rocks beginner", "open beginner", "slips beginner"]):
-		for number in 4:
+	for who: String in people if not people.is_empty() else PackedStringArray(["rocks clumsy", "rocks beginner", "rocks expert"]):
+		for number in maxi(int(OS.get_environment("KITEWAKE_FIGHTS")), 1):
 			if only > 0 and number + 1 != only:
 				continue
-			_tell("%s %d" % [who, number + 1], await _fly(t, who, number + 1, 240.0))
-	t.ok(true, "")
+			var how := await _fly(t, who, number + 1, 240.0)
+			_tell("%s %d" % [who, number + 1], how)
+			t.ok(how["ended"] or not people.is_empty(), "%s: over within 240 s" % who)
+			if how["ended"] and people.is_empty():
+				for key: String in ["100", "110", "130", "180", "190", "200", "210", "220"]:
+					t.ok("a2_f18_" + key in how["spoken"], "%s: %s is said" % [who, key])
 
 
 func _fly(t: Check, who: String, number: int, most: float, from := "", watch := Callable()) -> Dictionary:
@@ -25,10 +30,10 @@ func _fly(t: Check, who: String, number: int, most: float, from := "", watch := 
 				how["covered"] += 1
 			seen[0] = maxf(facts.sheltered_at, -INF)
 			how["longest"] = maxf(how["longest"], facts.hidden)
-			if OS.has_environment("KITEWAKE_TRACE") and facts.is_here("vesna") and Engine.get_physics_frames() % 90 == 0:
+			if OS.has_environment("KITEWAKE_TRACE") and facts.is_here("vesna") and Engine.get_physics_frames() % 45 == 0:
 				var her: Node3D = facts.kites["vesna"]
 				var she: Rival = facts.pilots["vesna"]
-				print("NOTE %4.0f s, me x %.0f z %.0f y %.0f %.0f m/s hull %.0f shots %.0f; she %.0f m, %.0f m/s, %s%s, place %.0f m from her, hull %.2f, hidden %.1f" % [facts.seconds, facts.player.position.x, facts.player.position.z, facts.player.position.y, facts.player.get(&"speed"), facts.player.get(&"hull"), facts.player.get(&"shots"), her.position.distance_to(facts.player.position), her.get(&"speed"), she.state, " OPEN" if she.open else "", she.place.distance_to(her.position), facts.bout.hull("vesna"), facts.hidden])
+				print("NOTE %4.0f s, me x %.0f z %.0f y %.0f %.0f m/s hull %.0f shots %.0f; she %.0f m, %.0f m/s, %s%s, place %.0f m from her, hull %.2f, hidden %.1f, off his nose %.0f, wind %.0f" % [facts.seconds, facts.player.position.x, facts.player.position.z, facts.player.position.y, facts.player.get(&"speed"), facts.player.get(&"hull"), facts.player.get(&"shots"), her.position.distance_to(facts.player.position), her.get(&"speed"), she.state, " OPEN" if she.open else "", she.place.distance_to(her.position), facts.bout.hull("vesna"), facts.hidden, rad_to_deg((-facts.player.basis.z).angle_to(her.position - facts.player.position)), her.position.y - facts.player.position.y])
 		if watch.is_valid():
 			watch.call()
 	var warned := func(_kite: Node3D, _target: Node3D) -> void: how["shots"] += 1

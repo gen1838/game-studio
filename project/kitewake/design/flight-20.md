@@ -1,6 +1,14 @@
 # Flight 20: Everyone Wants Metal
 
-By `designer`, 2026-12-29, **last design and its fallback**. Not flown yet. The lead's limit: all settled by **31 December, 12:00 UTC**.
+By `designer`, 2026-12-30. **Decided: design A, with 10 s from whistle to theft.** Its trial passed (npc, simulated, open sky, 5 fights a line). Not yet flown in the real flight, and by no person. B goes in only if A does not work in the flight file by **31 December, 12:00 UTC**.
+
+| 10 s | Home without losing a wave | Thieves stopped | Median time |
+|---|---|---|---|
+| Clumsy | 3 of 5 | 44 of 73 | 290 s |
+| Beginner | 5 of 5 | 52 of 60 | 268 s |
+| Expert | 5 of 5 | 50 of 60 | 278 s |
+
+With 8 s the beginner managed 3 of 5. The weak place is ahead of Ilka, where the thief whistles behind the player's back: beginners stopped 16 of 24 from there, 36 of 36 from beside or behind her. So every wave starts with the player 60 m behind her, and the hint says to stay there.
 
 ## What was tried (npc, simulated)
 
@@ -15,25 +23,23 @@ So the raider has to stay near, in front of the player, for long enough. That is
 
 1. **The raiders fly ahead of Ilka, her way, and let themselves drop back to her.** She flies 22 m/s, they about 17. A kite stalls at 14, so they cannot be slower.
 2. **They do not shoot. They steal.** Shooting backwards would be new and odd, and the texts already sound like stealing: "Somebody's leaning." "Get off her kite!" "Dropped a saucepan."
-3. **Four in a wave, one behind the other,** the first 120 m ahead of her, then 90 m apart, sides by turns. She reaches one about every 16 s. All are in sight from the start, and whoever flies ahead may strike first.
-4. **Pennant and whistle at 45 m ahead of her.** The raider settles 14 m beside her, at her height. **8 s after the whistle** he tears something off.
+3. **Four in a wave, one behind the other,** the first 120 m ahead of her, then 90 m apart, sides by turns. She reaches one about every 18 s. All are in sight from the start, and whoever flies ahead may strike first.
+4. **Pennant and whistle at 45 m ahead of her.** The raider settles 14 m beside her, at her height. **10 s after the whistle** he tears something off.
 5. **One hit at any time before that, and he flies home** with nothing.
 6. **Nobody hits him in time:** a third of her hull, and he leaves for good. At the third in one wave she falls. Full again after each wave.
 7. **Three waves,** 25 s apart, each a checkpoint. In all about 4 to 5 minutes.
-8. The player's bolts never harm Ilka. Raiders never attack the player. "Time to dodge: longer" lengthens the 8 s.
+8. The player's bolts never harm Ilka. Raiders never attack the player. "Time to dodge: longer" lengthens the 10 s.
 
 **No new manoeuvre:** keeping a place beside a kite, and braking to drop back to it, is `Partner.steer` from flight 21 (`kitewake/flight/partner.gd`). The hull in thirds, the restart and "one hit, he flies home" exist already.
 
-**One value to tune:** the 8 s, between 6 and 12, three rounds at most.
-
-| Limit | Trial, of 5 | Later, of 20 |
+| Limit | Trial, of 5 | In the finished flight, of 20 |
 |---|---|---|
 | Beginner home without losing a wave | **4** | 14 |
 | Clumsy | 2 | 8 |
 | Expert | 5 | 19 |
 | Nobody there | 0 | 0 |
 
-**The beginner decides.** Fewer than 4 of 5 after the third round, or no result by 30 December, 20:00 UTC: B goes in, without further discussion.
+**Texts:** goal stays. Hint 1 and line 110 need new words ("Right behind you!" is no longer true). Unused: hint 2, 170, 220, 230.
 
 ## B. The fallback
 
@@ -50,4 +56,3 @@ Ordinary raiders attack **the player** beside Ilka. Nothing in it is new, so its
 
 - Height matters little in A. That flight teaches "a busy pilot is open to you"; others teach climbing.
 - The second turn (third wave at the top of her column) falls away. That leaves 9 of 15.
-- `metal_drive_off`, `metal_from`, `metal_warning`, `guarded_volleys` and the wave values in `numbers.json` belong to earlier versions. They are replaced or removed when A or B is settled.

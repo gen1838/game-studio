@@ -234,7 +234,18 @@ func washing(a: Vector3, b: Vector3, ks: Array, sz := 1.8, posts := Vector2(5.0,
 		var a0: Vector3 = p.call(t0); var a1: Vector3 = p.call(t1); var bl := r.randf_range(0.3, 0.75)
 		var m0 := a0 + (Vector3.DOWN * 0.6 + d * bl * 0.4) * l * 0.5; var m1 := a1 + (Vector3.DOWN * 0.6 + d * bl * 0.4) * l * 0.5
 		var e0 := a0 + (Vector3.DOWN * 0.8 + d * bl) * l; var e1 := a1 + (Vector3.DOWN * 0.8 + d * bl * 1.1) * l
-		c.quad(a0, a1, m1, m0, k); c.quad(m0, m1, e1, e0, k)
+		_sheet([a0, m0, e0], [a1, m1, e1], k)
+
+## A cloth with two sides 3 cm apart and closed edges: a single sheet would shade itself in stripes.
+func _sheet(left: Array[Vector3], right: Array[Vector3], k: Color) -> void:
+	var off := (left[-1] - left[0]).cross(right[0] - left[0]).normalized() * 0.015
+	for i in left.size() - 1:
+		c.quad(left[i] + off, right[i] + off, right[i + 1] + off, left[i + 1] + off, k)
+		c.quad(right[i] - off, left[i] - off, left[i + 1] - off, right[i + 1] - off, k)
+		c.quad(left[i] - off, left[i] + off, left[i + 1] + off, left[i + 1] - off, k)
+		c.quad(right[i] + off, right[i] - off, right[i + 1] - off, right[i + 1] + off, k)
+	c.quad(left[-1] + off, right[-1] + off, right[-1] - off, left[-1] - off, k)
+	c.quad(right[0] + off, left[0] + off, left[0] - off, right[0] - off, k)
 
 # Rounded leaf mass: normals point out from its middle, dark below and warm on top, so clumps read as one soft crown.
 func blob(o: Vector3, z: Vector3, k: Color, wob := 0.12, sun_up := 0.16) -> void:

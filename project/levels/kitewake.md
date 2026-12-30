@@ -116,20 +116,20 @@ Flying too straight, tight or steep loses people. They fly 15 m apart; a wake re
 
 ## 6. Where the flights stand (29 December, evening)
 
-Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratchpad/levels/m10b` (main c09890d plus flight 8's hand-over plus the later flights). Times are of scripted pilots, not people.
+The hand-over copy is `/tmp/claude-0/s/599889995537/scratchpad/levels/mh` (main e6c8ec7 plus the flights below). Times are of scripted pilots, not people.
 
 | Flight | State | Figures | Still to do |
 |---|---|---|---|
 | 8 | in main since 2628d88 | – | one PC run of ten took 159 s (limit 90); the check now prints where he was |
-| 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | fly again after Ladle's bake (Arne's deck and shoulder) |
-| 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in the PC package `for-pc2/` beside m10b, then hand over |
+| 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | flown on the baked Ladle, in `handover-flights-9-to-15/` |
+| 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in `handover-flights-9-to-15/` |
 | 15 | passes, usual three pilots too | careful 97–98, beginner 99–104, clumsy 117–122 s; wrong side costs 27–36 s | in the PC package; fly again after Goat island's bake |
 | 9 | passes on Halfloaf's second bake, 4 of 4 | careful 106–188, beginner 105–182, clumsy 135–215 s, no falls | in `handover-flights-9-to-15/` |
 | 16 | passes on Halfloaf's second bake: 5 of 5 | 206 and 252 s | once more after Goat island's bake, then hand over |
-| 13 | waiting pilots get through uncaught, 108–111 s | – | whoever never hides gets through too: a gap of 140 m gives the lamp 1.6 of the 2 s it needs. Gaps being widened to 200 m |
-| 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | hand over; pale edge at night before qa |
+| 13 | done: gaps of 200 m, new rounds for the lamps | careful 137, beginner 139, clumsy 140 s, never caught, no falls; whoever rushes is caught, 4 of 4 from the start and from each cloud | in `handover-flights-9-to-15/` |
+| 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | in `handover-flights-9-to-15/`; pale edge at night before qa |
 | 11 | done, 14 of 15 win; second turn left out, his bell is a gamble (designer) | expert 117–145, beginner 148–312, clumsy 254–382 s, one of five not in 600 s | in `handover-flights-9-to-15/` |
-| 18 | in main since d6d2390 | `project/levels/flight-18/` | fly it to the designer's limits |
+| 18 | one flight per kind of player: all won, no falls | clumsy 63, beginner 62, expert 77 s; whistles 2, 2, 4, stopped by rock 0, 0, 1 | series of five on the PC: `project/levels/flight-18/JOB.txt`. Open: is it won without using the rocks? |
 | Crack | A's lighter rock (`light.bin`): 12 of 12 pilots through, no falls | out of the hill in 8–25 s; clumsy 3–5 knocks | once more with houses when A's Doorstep bake is in main |
 
 **"Wrong way" is no longer said within 450 m of the deck** (`land.gd`, `post.gd`), but whoever has flown past the deck is still told; this also holds in flights 1 and 2.

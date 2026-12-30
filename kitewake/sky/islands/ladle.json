@@ -5,7 +5,7 @@
   "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#aa9f91", "roof": "#eca182", "trim": "#4d7565"},
   "band": 0.03,
   "hill": {"pow": 0.86, "wobble": 0.08, "wild": 0.42, "blocks": [0.03, 1.5, 2.2, 0.9], "wild_side": 1.4, "levels": [0, 26, 54, 84, 112], "soft": 5},
-  "hills": {"12": {"levels": [0, 34], "pow": 1.0, "soft": 3}, "13": {"levels": [0, 30], "pow": 1.0, "soft": 3}, "14": {"levels": [0, 28], "pow": 1.0, "soft": 3}},
+  "hills": {"12": {"levels": [0, 34], "pow": 1.0, "soft": 3}, "13": {"levels": [0, 30], "pow": 1.0, "soft": 3}, "14": {"levels": [0, 28], "pow": 1.0, "soft": 3}, "15": {"levels": [0, 40, 78], "pow": 0.9, "soft": 3}},
   "shelf": {"blocks": [0.03, 1.0, 1.2, 0.5]},
   "root": {"rough": 0, "pow": 0.55, "drift": [18, -8], "blocks": [0.03, 2.8, 3.2, 1.1]},
   "streaks": [[-90, 84, -148, 56, 2.4], [94, 84, -133, 56, 2.0], [164, 54, 14, 44, 2.2], [-140, 84, 58, 56, 2.0], [66, 54, 148, 44, 2.0]],
@@ -15,16 +15,24 @@
     {"kind": "chain", "points": [[172, -8, 182], [232, 18, 246], [292, 62, 308], [338, 116, 356], [362, 158, 382], [356, 178, 376], [340, 172, 358]], "radii": [38, 24, 18, 14, 11, 9, 6], "rough": 3, "bed": 12, "soft": 14}
   ],
   "limewash": [[-7, -1, 0.95, 0.75]],
+  "decks": {"inga": "planks", "arne": "stone"},
   "bells": {"harbour": {"at": [20, -17], "high": 14}},
   "houses": {"house_small": ["ladle_low", "ladle_shop"], "house_tall": ["ladle_tall"]},
   "machines": [
-    {"type": "main_house", "what": "ladle_house", "at": [-37, 1], "yaw": 1.2, "earth": ["#8d8172", 8.5, 9.5, 0.4, 5.5]},
-    {"type": "one", "what": "furnace", "at": [36, -56], "yaw": 2.3}
+    {"type": "main_house", "what": "ladle_house", "at": [-37, 1], "yaw": 1.2, "lift": 0.10, "earth": ["#a29b8d", 8.5, 9.5, 0.4, 5.5, 0.07]},
+    {"type": "one", "what": "furnace", "at": [36, -56], "yaw": 2.3},
+    {"type": "one", "what": "bellows", "at": [48.7, -41.8], "yaw": 2.3},
+    {"type": "sack_poles", "at": [[-19, 212, 0], [18.79, -215.99, 6], [125.18, -177.62, -36]]},
+    {"type": "lane", "colour": "#a29b8d", "wide": 4, "through": [[-26, 6], [-14, 26], [6, 39], [28, 32], [44, 12], [56, -8], [66, -28], [64, -50], [48, -66]]},
+    {"type": "lane", "colour": "#a29b8d", "wide": 3, "through": [[6, 39], [2, 62], [-8, 84]]},
+    {"type": "homesteads", "kinds": ["ladle_low", "ladle_tall", "ladle_shop", "ladle_tall"], "count": 24, "x": [-110, 110], "z": [-110, 110], "y": [-4, 8], "face": [36, -56], "clear": 14, "slope": 2.2, "steam": 0.7, "earth": "#a29b8d", "seed": 61},
+    {"type": "homesteads", "kinds": ["ladle_low", "ladle_shop", "ladle_tall"], "count": 20, "x": [-250, 250], "z": [-250, 250], "y": [18, 100], "face": [36, -56], "clear": 14, "slope": 2.6, "steam": 0.5, "earth": "#a29b8d", "seed": 62, "leave": [[-61.5, -168.4]]}
   ],
   "props": [
     {"type": "bell_row", "count": 6, "from": [341, 171, 359], "to": [323, 171, 339], "stay": [352, 181, 372]},
-    {"type": "scatter", "what": "house", "count": 24, "x": [-95, 95], "z": [-95, 95], "y": [-4, 8], "clear": 15, "slope": 2.2, "steam": 0.7},
-    {"type": "scatter", "what": "house", "count": 18, "x": [-250, 250], "z": [-250, 250], "y": [20, 90], "clear": 15, "slope": 3.4},
+    {"type": "scatter", "what": "ladle_row_a", "count": 5, "x": [-255, 255], "z": [-255, 255], "y": [100, 134], "slope": 1.6, "clear": 12},
+    {"type": "scatter", "what": "ladle_row_b", "count": 5, "x": [-255, 255], "z": [-255, 255], "y": [100, 134], "slope": 1.6, "clear": 12},
+    {"type": "scatter", "what": "ladle_row_c", "count": 5, "x": [-255, 255], "z": [-255, 255], "y": [100, 134], "slope": 1.6, "clear": 12},
     {"type": "scatter", "what": "pine", "count": 8, "x": [-255, 255], "z": [-255, 255], "y": [-4, 135], "slope": 3.4, "size": [8, 14], "colour": ["#48685a", "#567a62"], "clear": 9},
     {"type": "rim", "gap": 5},
     {"type": "one", "what": "pennant", "at": [-201, 45], "size": 16, "colour": "#b36b33"},

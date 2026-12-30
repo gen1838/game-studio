@@ -14,6 +14,7 @@ By `props`, 2026-12-29. Models: `kitewake/props/`.
 | Belt house, Shrug | 30.5 x 15.4 x 9.1 | 7,024, 12 clay drums | 3 wheels |
 | Furnace, Ladle | 18.5 x 28 x 16 | 1,994, light 792 | Light |
 | Bellows | 18 x 13 x 9.4 | 3,222, 3 clay drums | 2 lungs, beam |
+| Iron drum, Ladle | 1.4 x 2.3 x 1.5 | 364 | None |
 | Tally, Halfloaf | 20 x 14.2 x 5.2 | 12,600 | 6 numbers, shaft, 8 carry wheels |
 | Shrug's yard; four rows | 11.3 x 2.9 x 11 | 10,338; 878–1,952 | |
 | Sunday's yard; three rows | 11.4 x 2.4 x 17.2 | 1,828; 452–596 | |

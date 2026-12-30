@@ -623,7 +623,9 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			_kit.person(at, yaw, _colour(p.get("colour"), Color(0.3, 0.4, 0.5)), p.get("wave", false))
 		_:
 			_kit.houses.append(at)
-			piece(what, _settled(what, _kit.at(at, yaw, size)))
+			var stands := _settled(what, _kit.at(at, yaw, size))
+			stands.origin.y += float(p.get("lift", 0.0)) # its flagstones lie higher than the bare ground
+			piece(what, stands)
 
 
 ## A house stands as high as the ground, as drawn, before its first door: "door" in pieces.json, a list of
@@ -1656,7 +1658,7 @@ func _trodden(house: Transform3D, earth: Array) -> void:
 	_patch(house, earth[1], earth[2], Color.html(earth[0]), 0.12, 72)
 	for i in 9:
 		var on := house * Vector3(earth[3] + (0.55 if i % 2 == 0 else -0.5) + _kit.r.randf_range(-0.15, 0.15), 0.0, earth[4] + 0.6 + i * 0.62)
-		on.y = _drawn_ground(on) + 0.06
+		on.y = _drawn_ground(on) + 0.06 - (float(earth[5]) if earth.size() > 5 else 0.0) # the sixth number: how much deeper they lie
 		_kit.box(_kit.at(on, _kit.r.randf() * TAU), Vector3(_kit.r.randf_range(0.75, 1.15), 0.18, _kit.r.randf_range(0.6, 0.85)), SkyKit.STONE.lightened(0.25), 0.88, 0.09)
 
 

@@ -50,6 +50,8 @@ extends RefCounted
 ##   posted: the letter from that door was delivered
 ##   threw: how the last throw missed, "far" or "fast", for a moment after it
 ## With several who follow: lost_count: exactly so many of them are lost now
+## With "stoke": ridden, missed_puffs: at least so many in a row      between_puffs: came in between two, so many seconds ago at most
+##   carries: at least so many loads hang on his kite
 ## A list of conditions means: any one of them.
 
 const PLAYER := "player"
@@ -101,6 +103,10 @@ var door := ""
 var visited: Array[String] = []
 var threw := ""
 var threw_at := -INF
+## With "stoke": puffs ridden and missed in a row, and when he last came into the air between two.
+var ridden := 0
+var missed_puffs := 0
+var between_at := -INF
 ## Seconds spent in another kite's wake.
 var in_wake := 0.0
 ## Seconds spent in each column and cloud.
@@ -146,7 +152,7 @@ func update(delta: float) -> void:
 			time_in[id] = time_in.get(id, 0.0) + delta
 			if id not in been:
 				been.append(id)
-			if air["kind"] == "warm":
+			if air["kind"] in ["warm", "puff"]:
 				lifted_at = seconds
 	if not learning:
 		fastest = maxf(fastest, player.get(&"speed"))
@@ -204,13 +210,14 @@ func recall(kept: Dictionary) -> void:
 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
 	# The clock goes back: what happened after that moment has not happened.
 	note_at = -INF
+	between_at = -INF
 
 
 ## Fields a condition may have, for the check that finds slips of the pen.
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "door", "visited", "door_heard", "flag", "threw", "lost_count", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "door", "visited", "door_heard", "flag", "threw", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -368,6 +375,14 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return value in visited
 		"threw":
 			return threw == value and seconds - threw_at <= 1.0
+		"ridden":
+			return ridden >= value
+		"missed_puffs":
+			return missed_puffs >= value
+		"between_puffs":
+			return seconds - between_at <= value
+		"carries":
+			return loads.values().filter(func(load: Dictionary) -> bool: return load["hooked"]).size() >= value
 		"lost_count":
 			return pilots.values().filter(func(pilot: Object) -> bool: return pilot is Follower and pilot.state == Follower.LOST).size() == int(value)
 		"wait", "within", "kite":

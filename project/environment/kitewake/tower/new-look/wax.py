@@ -7,6 +7,15 @@ S=1/.72; W,D=4.3,5.2; EAV,RID=3.3,7.6; TOP=40.2/S; LOW=-4.3; OAK=('#94744f',4); 
 F=(V(0,-D,0),V(1,0,0),V(0,-1,0)); R=(V(W,0,0),V(0,1,0),V(1,0,0)); L=(V(-W,0,0),V(0,-1,0),V(-1,0,0)); B=(V(0,D,0),V(-1,0,0),V(0,1,0))
 zr=lambda x:RID-(RID-EAV)*abs(x)/W
 HEARTH=(-2.9,-.3); DOOR_=(1.1,2.3); LOAD=(-.75,.75)
+def unseen(h): # the far shape leaves out what no one can see from outside: faces inside others, against walls or under the ground. The outline stays
+    from mathutils.bvhtree import BVHTree
+    tr=BVHTree.FromPolygons([tuple(p) for p in h.v],[tuple(q) for q in h.f]); k=np.arange(160)+.5; z=np.linspace(-.35,.98,160); a=k*2.399963; D_=np.stack([np.sqrt(1-z*z)*np.cos(a),np.sqrt(1-z*z)*np.sin(a),z],1); keep=[]
+    for i,q in enumerate(h.f):
+        p=np.array([h.v[j] for j in q]); n=np.cross(p[1]-p[0],p[2]-p[0]); l=np.linalg.norm(n)
+        if l<1e-8: continue
+        n=n/l; G=[d for d in D_ if d@n>.03]; W_=[(1/3,1/3,1/3)]+[w for t in (.96,.6) for w in ((t,(1-t)/2,(1-t)/2),((1-t)/2,t,(1-t)/2),((1-t)/2,(1-t)/2,t))]+[(.49,.49,.02),(.02,.49,.49),(.49,.02,.49)]
+        if any(tr.ray_cast(Vector(tuple(o)),Vector(tuple(d)),90.)[0] is None for o in (V(*(np.array(w)@p))+V(*n)*.004 for w in W_) if o[2]>-1.2 for d in G): keep.append(i)
+    h.f,h.c,h.part=([L[i] for i in keep] for L in (h.f,h.c,h.part))
 def wax(far):
     h=Soft(9,lambda p:p); poly=[(-W,LOW),(W,LOW),(W,EAV),(0,RID),(-W,EAV)]
     wins=[] if far else [(L,-3.7,-2.8,1.2,2.2,.25),(L,2.,2.9,1.2,2.2,.25),(B,-.5,.5,4.4,5.4,.25)]
@@ -78,7 +87,7 @@ def wax(far):
     m,i_,o_=cx(RID-1),2.24,2.60; top_=lambda x:max(zr(x)+.52,RID+.64-max(0,abs(x)-.28)*1.23 if abs(x)<.82 else 0); G=1.5; XO=-5.05
     def kerb(xs,y0,y1,c,lo,hi,w):
         for x0,x1 in zip(xs,xs[1:]): h.hull([V(x,y,top_(x)+z) for x in (x0+w/9,x1-w/9) for y in (y0,y1) for z in (lo,hi)],c() if callable(c) else c,w)
-    K=lambda:(hx(rgb('#cbbda6')*h.u(.94,1.06)),5); w=0 if far else .045; xs=[m-o_,-2.35,-1.55,-.80,-.28,.28,.80,m+o_]; xl=[XO,m-i_] if far else list(np.linspace(XO+.02,m-i_,5))
+    K=lambda:(hx(rgb('#cbbda6')*h.u(.94,1.06)),5); w=0 if far else .045; xs=[m-o_,-.80,0,.80,m+o_] if far else [m-o_,-2.35,-1.55,-.80,-.28,.28,.80,m+o_]; xl=[XO,m-i_] if far else list(np.linspace(XO+.02,m-i_,5))
     for e in (-1,1): kerb(xs,*sorted((e*i_,e*o_)),K,-.30,.26,w); kerb(xl,*sorted((e*(G+.10),e*(G+.42))),K,-.30,.20,w); kerb((m-o_,m-i_),*sorted((e*(G+.42),e*i_)),K,-.30,.26,w)
     Y=np.linspace(-i_,i_,2 if far else 7); [kerb((m+i_,m+o_),p,q_,K,-.30,.26,w) for p,q_ in zip(Y,Y[1:])]
     if not far: kerb([m-i_-.02]+xs[1:-1]+[m+i_+.02],-i_-.02,i_+.02,SOOT,-.35,.03,0); [kerb((XO+.05,m-i_),*sorted((e*(G-.05),e*(G+.12))),SOOT,-.35,.03,0) for e in (-1,1)]
@@ -88,7 +97,7 @@ def wax(far):
     for x0,x1 in zip(xs,xs[1:]): h.hull([V(x,y,top_(x)+up+z) for x in (x0+.01,x1-.01) for y in (-G-.09,G+.09) for z in (-.02,.16)],K(),w) # flat stones on its slope
     # wood store along the right side: a lean-to on posts, split logs stacked under it
     y0,y1=-3.9,2.6; h.hull([V(x,y,z+t) for y in (y0-.3,y1+.3) for x,z in ((W-.05,2.95),(W+2.0,2.05)) for t in (0,.16)],STRAW if False else PALE,0 if far else .03)
-    for y in (y0,(y0+y1)/2,y1): h.beam((W+1.75,y,LOW*.3),(W+1.75,y,2.15),.17,.17,OAK,0 if far else .025)
+    for y in ((y0,y1) if far else (y0,(y0+y1)/2,y1)): h.beam((W+1.75,y,LOW*.3),(W+1.75,y,2.15),.17,.17,OAK,0 if far else .025)
     if far: h.block((W+.05,y0+.3,0),(W+1.3,y1-.3,1.55),LOG[0],0)
     else:
         h.block((W+.02,y0+.34,-.3),(W+1.28,y1-.34,1.45),LOG[1],0); r=.17
@@ -99,9 +108,15 @@ def wax(far):
                 q=r*h.u(.86,1.04); z=.17+i*.30; P=[V(W+1.30,y+q*math.cos(t),z+q*math.sin(t)) for t in np.arange(6)*math.pi/3+h.u(0,1)]; h.grid([P,[p+V(.16,0,0) for p in P]],LOG[int(h.r.integers(3))],caps=False); bm=bmesh.new(); f=bm.faces.new([bm.verts.new(p+V(.16,0,0)) for p in P]); bm.normal_update(); f.normal.x<0 and f.normal_flip(); h.add(bm,END,False)
     # drying rack at the left front: cast wax sheets hang in it
     x0,x1,y=-W-1.75,-W-1.75,0; Y=(-5.0,-3.65,-2.3)
-    for y in Y: [h.beam((-W-1.9+q,y,LOW*.3),(-W-1.9+q,y,2.0),.11,.11,OAK,0) for q in (0,1.1)]
+    for y in (Y[::2] if far else Y): [h.beam((-W-1.9+q,y,LOW*.3),(-W-1.9+q,y,2.0),.11,.11,OAK,0) for q in (0,1.1)]
     for q in (0,1.1): h.beam((-W-1.9+q,Y[0]-.2,1.9),(-W-1.9+q,Y[-1]+.2,1.9),.10,.10,OAK,0,up=(0,0,1))
-    for y in (np.linspace(Y[0]+.3,Y[-1]-.3,3) if far else np.linspace(Y[0]+.25,Y[-1]-.25,7)): h.block((-W-1.75,y-.035,.75),(-W-.95,y+.035,1.86),(hx(rgb(WAX[0])*h.u(.94,1.04)),12),0 if far else .02)
+    for y in ((-4.3,-3.0) if far else np.linspace(Y[0]+.25,Y[-1]-.25,7)): h.block((-W-1.75,y-.035,.75),(-W-.95,y+.035,1.86),(hx(rgb(WAX[0])*h.u(.94,1.04)),12),0 if far else .02)
+    if far: # the sides of the hearth are sooty, so that no pale strip shows beside the fire
+        a,e=HEARTH
+        for i,q in enumerate(h.f):
+            p=np.array([h.v[j] for j in q])
+            if p[:,0].min()>a-.02 and p[:,0].max()<e+.02 and p[:,1].min()>-D-.02 and p[:,1].max()<-D+1.6 and p[:,2].min()>-.05 and p[:,2].max()<2.15 and np.ptp(p[:,1])>.3 and h.c[i]!=GLOWS: h.c[i]=SOOT
+        unseen(h)
     if not far: h.marks.append(('steam',V(0,0,TOP-1.55),0.))
     return h
 argv=sys.argv[1:]; P=argv[argv.index('-p')+1] if '-p' in argv else None

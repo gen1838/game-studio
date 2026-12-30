@@ -1,0 +1,14 @@
+Hand-over, levels B, 30 December 2026: flight 25, Three Behind, on the baked Long Breath
+
+GOES IN TOGETHER WITH Long Breath's bake (env-b/handover-long-breath). flight-25.patch applies to main e6c8ec7:
+  - flights/unfinished/three_behind.json moves to flights/three_behind.json, without its block "new_islands" (now in map.json)
+  - tests/test_flights_three.gd: FLIGHT is "three_behind"
+Nothing else of the flight has changed.
+
+FLOWN on e6c8ec7 plus Long Breath's files plus this patch (cloud computer, 30 December, 02:25 to 02:30 UTC, one try each; rows in flown.txt)
+  all passed: test_flights_data 3, test_sky_world 19, and the seven tests of flight 25
+  expert 336 s, beginner 203 s, clumsy 203 s, no falls: the same times as on the coarse island. The 15 new houses touch nobody.
+  After a fall made on purpose with one kite down: on with the second, home.
+
+NOT CHECKED: five runs each on the baked island, pictures of the harbour with its village, any flight by a person.
+KNOWN: the expert needs longer than the beginner, because he loses Gran twice more on the tight circles. It was so before the bake.

@@ -26,6 +26,7 @@ const ALL := {
 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
 	"bring": {"script": "res://flights/pieces/bring.gd", "needs": ["on", "all", "air"]},
+	"stoke": {"script": "res://flights/pieces/stoke.gd", "needs": ["place", "air", "sack", "at"]},
 	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
 	# Later: flying in somebody's wake, for the last flight.
 	"follow": {"script": "", "needs": []},

@@ -30,6 +30,8 @@ static func make(m: IslandMaker, p: Dictionary) -> bool:
 		"rubble": _rubble(m, p)
 		"lane": _lane(m, p)
 		"edge_path": _edge_path(m, p)
+		"homesteads": _homesteads(m, p)
+		"sack_poles": _sack_poles(m, p)
 		"rim_wall": _rim_wall(m, p)
 		"farmsteads": _farmsteads(m, p)
 		"wall_greens": _wall_greens(m, p)
@@ -416,7 +418,7 @@ static func _town(m: IslandMaker, p: Dictionary) -> void:
 				since_line = 0.0
 				var a := at + way * (deep * 0.5) + Vector3.UP * 5.2
 				var b := at + way * (deep * 0.5 + float(row["lane"])) + Vector3.UP * 5.0
-				kit.washing(a, b, ["#f3ead0", "#c9554a", "#6f8fb0", "#e9d9b0"].map(func(c: String) -> Color: return Color.html(c)), 1.25)
+				kit.washing(a, b, ["#f3ead0", "#8fae84", "#6f8fb0", "#e9d9b0"].map(func(c: String) -> Color: return Color.html(c)), 1.25)
 				_post_down(m, a)
 				_post_down(m, b)
 			together -= 1
@@ -984,3 +986,57 @@ static func _edge_path(m: IslandMaker, p: Dictionary) -> void:
 			last = top
 		if through.size() > 2:
 			_lane(m, {"through": through, "wide": p["wide"], "colour": p["colour"]})
+
+
+## Houses here and there on the ground and on the terraces, every door towards one place and with a way out.
+## {"kinds": [...], "count", "x", "z", "y": [from, to], "face": [x, z], "clear": m apart, "slope", "steam", "earth", "seed",
+## "leave": [[x, z], ...] places where no house stands}
+static func _homesteads(m: IslandMaker, p: Dictionary) -> void:
+	var kit := m._kit
+	var before: int = kit.r.state
+	var dice := RandomNumberGenerator.new() # its own: what is given to one house moves no other thing
+	dice.seed = int(p["seed"])
+	var made := 0
+	for i in int(p["count"]) * 120:
+		if made >= int(p["count"]):
+			break
+		var x := dice.randf_range(p["x"][0], p["x"][1])
+		var z := dice.randf_range(p["z"][0], p["z"][1])
+		var turn := dice.randf_range(-0.3, 0.3)
+		var scale := dice.randf_range(0.95, 1.1)
+		var y := m.rock.ground(x, z, float(p["y"][1]) + 4.0)
+		var at := Vector3(x, y, z)
+		if y < p["y"][0] or y > p["y"][1] or kit.near_house(at, p["clear"]) or kit.near_step(at, 5.0) or m._near_deck(at, 8.0) or m._in_lane(at) \
+				or absf(m.rock.ground(x + 1.5, z, y + 4.0) - y) + absf(m.rock.ground(x, z + 1.5, y + 4.0) - y) > p["slope"]:
+			continue
+		var yaw := atan2(float(p["face"][0]) - x, float(p["face"][1]) - z) + turn
+		var kind: String = p["kinds"][made % p["kinds"].size()]
+		if not m._stands(at, yaw, 1.6, 1.1):
+			continue
+		var stands := _at_its_door(m, kind, kit.at(at, yaw, scale))
+		if absf(stands.origin.y - y) > 1.6 or not _has_yard(m, kind, stands):
+			continue
+		kit.houses.append(stands.origin)
+		made += 1
+		if p.get("leave", []).any(func(one: Array) -> bool: return Vector2(x, z).distance_to(RockShape.v2(one)) < 1.5):
+			continue
+		m.piece(kind, stands, fposmod(x * 0.618 + z * 0.377, 1.0) < float(p["steam"]))
+		m._beside(kind, stands)
+		_doorstep(m, kind, stands, p["earth"])
+	if made < int(p["count"]):
+		push_warning("homesteads: room for %d of %d" % [made, p["count"]])
+	kit.r.state = before
+
+
+## Leaning poles from which sacks hang over the rim, each with a pennant in the wind. Nothing tall may grow round them.
+## {"at": [[x, z, turn in degrees], ...]}
+static func _sack_poles(m: IslandMaker, p: Dictionary) -> void:
+	for one: Array in p["at"]:
+		var at := Vector3(one[0], 0.0, one[1])
+		at.y = m._drawn_ground(Vector3(at.x, m.rock.ground(at.x, at.z, 160.0), at.z))
+		var x := m._kit.at(at, deg_to_rad(one[2]))
+		m.piece("sack_hanger", x)
+		m.piece("sack_pennant", m._kit.at(x * Vector3(0.0, 14.45, -0.94), -0.245)) # with the wind, as every flag here
+		for r: float in [0.0, 9.0, 18.0, 25.0]:
+			for i in 10:
+				m._kit.houses.append(at + Vector3(r, 0.0, 0.0).rotated(Vector3.UP, TAU * i / 10.0))
