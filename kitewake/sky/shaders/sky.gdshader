@@ -52,6 +52,7 @@ void sky() {
 		// Over the horizon
 		if (y < 0.34) {
 			float turn = atan(v.x, -v.z) / TAU;
+			turn = fwidth(turn) > fwidth(fract(turn)) + 0.0001 ? fract(turn) : turn;
 			vec2 here = vec2(turn, y);
 			float b = bank(here);
 			float side = clamp(cross(vec3(v.x, 0.0, v.z), vec3(sun_dir.x, 0.0, sun_dir.z)).y * 3.0, -1.0, 1.0); // where the sun is from here

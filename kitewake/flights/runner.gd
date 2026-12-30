@@ -358,7 +358,7 @@ func _finish() -> void:
 	if is_inf(_over_at):
 		_over_at = facts.seconds + float(flight.get("linger", 2.0))
 	# Everybody may finish what they are saying, within reason.
-	if facts.seconds >= _over_at and (facts.seconds >= _voice_free + 0.6 or facts.seconds >= _over_at + 9.0):
+	if facts.seconds >= _over_at and (flight.get("cuts_words", false) or facts.seconds >= _voice_free + 0.6 or facts.seconds >= _over_at + 9.0):
 		set_physics_process(false)
 		if not facts.landed.is_empty() and flight.has("kites"):
 			Game.progress["flags"][Game.flight + "_first_down"] = facts.landed[0]

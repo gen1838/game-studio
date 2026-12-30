@@ -10,6 +10,8 @@ const LEVEL := 1.5
 const STILL := 0.12
 ## Seconds in which it is lowered into its tower.
 const LOWERS := 3.0
+## Half the width of the tower's rail with a little room for the rope, and its height.
+const RAIL := Vector2(0.47, 0.95)
 
 var facts: FlightFacts = null
 var load_: SharedLoad = null
@@ -22,6 +24,10 @@ var _look: SharedLook = null
 var _gone_at := -INF
 var _from := Vector3.ZERO
 var _to := Vector3.ZERO
+## The legs of its way in the last picture, see `come_to_rest`.
+var _legs: Array = []
+var _sling: MeshInstance3D = null
+var _rail := INF
 
 
 ## Barnaby as a partner who is afraid of cloud: in it, or just before it, he comes along only while the player rings.
@@ -127,6 +133,57 @@ func set_down(to: Vector3) -> void:
 	load_ = null
 
 
+## In the last picture it is seen from its first point on, and goes from one to the next, resting a moment at each.
+func come_to_rest(legs: Array, rail := INF) -> void:
+	_legs = legs
+	_rail = rail
+	if is_finite(rail):
+		_make_sling()
+	_gone_at = facts.seconds
+	if load_ != null:
+		load_.set_down()
+		load_ = null
+
+
+## The same rope that held it between the kites, now once round the rail.
+func _make_sling() -> void:
+	_sling = MeshInstance3D.new()
+	_sling.mesh = LineLook._build()
+	var paint := EffectShapes.paint(SharedLook.ROPE)
+	paint.render_priority = 1
+	paint.set_shader_parameter(&"hooked", false)
+	paint.set_shader_parameter(&"cord", SharedLook.CORD)
+	_sling.material_override = paint
+	_sling.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sling.custom_aabb = AABB(Vector3.ONE * -9e4, Vector3.ONE * 18e4)
+	add_child(_sling)
+
+
+func _hang_from_rail(crown: Vector3) -> void:
+	var under := _rail - crown.y
+	var round_it: Array[Vector2] = [Vector2.ZERO, Vector2(-RAIL.x, under), Vector2(-RAIL.x, under + RAIL.y), Vector2(RAIL.x, under + RAIL.y), Vector2(RAIL.x, under), Vector2.ZERO]
+	var rope := PackedVector3Array()
+	for k in LineLook.PLACES:
+		var along := k / float(LineLook.PLACES - 1) * (round_it.size() - 1)
+		var from := mini(int(along), round_it.size() - 2)
+		var at := round_it[from].lerp(round_it[from + 1], along - from)
+		rope.append(crown + Vector3(at.x, at.y, 0.0))
+	(_sling.material_override as ShaderMaterial).set_shader_parameter(&"rope", rope)
+
+
+func _on_its_way() -> Vector3:
+	var spent := facts.seconds - _gone_at
+	if _legs.is_empty():
+		return _from.lerp(_to, smoothstep(0.0, 1.0, spent / LOWERS))
+	var at := LaneMap.point(_legs[0]["to"])
+	for i in range(1, _legs.size()):
+		at = at.lerp(LaneMap.point(_legs[i]["to"]), smoothstep(0.0, 1.0, spent / float(_legs[i]["in"])))
+		spent -= float(_legs[i]["in"])
+		if spent <= 0.0:
+			break
+	return at
+
+
 func _physics_process(delta: float) -> void:
 	if facts == null:
 		return
@@ -146,7 +203,9 @@ func _process(_delta: float) -> void:
 		return
 	if load_ == null:
 		if _gone_at > -INF:
-			_bell.global_transform = Transform3D(Basis.IDENTITY, _from.lerp(_to, smoothstep(0.0, 1.0, (facts.seconds - _gone_at) / LOWERS)))
+			_bell.global_transform = Transform3D(Basis.IDENTITY, _on_its_way())
+			if _sling != null:
+				_hang_from_rail(_bell.global_position)
 		return
 	if not is_instance_valid(load_) or not is_instance_valid(other):
 		return

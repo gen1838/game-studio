@@ -235,6 +235,11 @@ func _only(state: String, place: Callable) -> void:
 		if _layer == state:
 			place.call()
 		return
+	_apart(state, place)
+
+
+## Places something in a layer of its own, which a flight shows or not. See BakedIsland.loose.
+func _apart(state: String, place: Callable) -> void:
 	if not _layers.has(state):
 		var empty: SkyKit = SkySoftKit.new() if soft else SkyKit.new()
 		_layers[state] = {"s": empty.s, "c": empty.c, "pieces": {}, "solids": [], "vents": []}
@@ -486,6 +491,12 @@ func _belt(p: Dictionary) -> void:
 
 
 func _props(seed_number: int) -> void:
+	for lane: Array in _style.get("keep_clear", []): # [middle x, z, heading in degrees, m long, m wide]: nobody builds in a way out
+		var way := Vector2.from_angle(deg_to_rad(float(lane[2]) - 90.0))
+		for i in ceili(lane[3] / 6.0) + 1:
+			for side: float in [-0.3, 0.0, 0.3]:
+				var on: Vector2 = Vector2(lane[0], lane[1]) + way * (i * 6.0 - lane[3] * 0.5) + way.orthogonal() * side * float(lane[4])
+				_kit.houses.append(Vector3(on.x, 0.0, on.y))
 	for machine: Dictionary in _style.get("machines", []): # first, because houses make room for them
 		_kit.r.seed = seed_number
 		match machine["type"]:
@@ -513,7 +524,18 @@ func _props(seed_number: int) -> void:
 			_prop(prop)
 
 
+## With "light_mirror" the first look, which only the mirror's small picture still shows, does without what is too small to be seen there:
+## loose stones, drawn blades of turf, dry walls of a metre and the tips of roots.
+func _too_small(what: String) -> bool:
+	return not soft and _style.get("light_mirror", false) and what in ["scree", "lip", "wall", "root tip"]
+
+
 func _prop(p: Dictionary) -> void:
+	if _too_small(p["type"]):
+		return
+	if p.has("loose") and _layer == "":
+		_apart(p["loose"], _prop.bind(p))
+		return
 	if SkyPlaceThings.make(self, p): # what only one island has
 		return
 	match p["type"]:
@@ -583,6 +605,12 @@ func _prop(p: Dictionary) -> void:
 			_path(p["through"].map(func(on: Array) -> Vector2: return RockShape.v2(on)), p.get("wide", 2.2), 6.0)
 		"cellars":
 			_cellars(p)
+		"scree":
+			_scree(p)
+		"watchers":
+			SkyWatchers.make(self, p)
+		"homes":
+			_homes(p)
 		"tiles_drying":
 			_tiles_drying(p)
 		"gutter":
@@ -629,6 +657,8 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			at = Vector3(moved["to"][0], 0.0, moved["to"][1])
 			at.y = rock.ground(at.x, at.z, moved.get("below", 12.0))
 			yaw = moved.get("yaw", yaw)
+			if moved.has("lift"):
+				p = p.merged({"lift": moved["lift"]}, true)
 			break
 	var size := _span(p.get("size"), 1.0)
 	match what:
@@ -637,13 +667,14 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 			var tall := _kit.r.randf() < float(p.get("tall", 0.45))
 			var turn := yaw + (_kit.r.randf_range(-0.12, 0.12) if p.get("crooked", true) else 0.0)
 			var scale := _kit.r.randf_range(0.92, 1.14) * size
+			scale = p.get("scale", scale)
 			# Not every fire is lit. Chosen by the place, so that nothing else changes with it.
 			var kind := "house_tall" if tall else "house_small"
 			var own: Array = _style.get("houses", {}).get(kind, [])
 			if not own.is_empty(): # the island's own houses in turn, so that no two neighbours are alike
 				_turns[kind] = _turns.get(kind, -1) + 1
 				kind = own[_turns[kind] % own.size()]
-			var stands := _settled(kind, _kit.at(at, turn, scale))
+			var stands := _settled(kind, _kit.at(at, turn, scale), 1.5, p.get("lift", 0.0))
 			piece(kind, stands, fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
 			_beside(kind, stands)
 		"tower", "hall", "shrug_kiln":
@@ -656,6 +687,10 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 		"tree":
 			built("tree", _kit.at(at, _kit.r.randf_range(-0.25, 0.25), size))
 		"fruit": # small, and walled against the wind: soil and tall wood are scarce
+			var torn := rock.prim("gorge")
+			if torn and torn.gorge.broken(at): # nobody plants on what has fallen
+				_kit.r.randf()
+				return
 			built("tree", _kit.at(at, _kit.r.randf_range(-0.25, 0.25), size))
 			for i in 5:
 				var turn := PI + atan2(SkyKit.WIND.z, SkyKit.WIND.x) + (i - 2) * 0.55
@@ -693,7 +728,7 @@ func _thing(what: String, at: Vector3, yaw: float, p: Dictionary) -> void:
 const SILL := 0.05
 const TREAD := 0.34
 
-func _settled(house: String, at: Transform3D, most := 1.5) -> Transform3D: # `most`: metres it may go down
+func _settled(house: String, at: Transform3D, most := 1.5, lift := 0.0) -> Transform3D: # `most`: metres it may go down; `lift`: trodden earth lies so much over the bare ground
 	var doors: Array = SkyPieces.about(house).get("door", [])
 	if doors.is_empty():
 		return at
@@ -701,7 +736,7 @@ func _settled(house: String, at: Transform3D, most := 1.5) -> Transform3D: # `mo
 	for side: float in [-0.8, 0.0, 0.8]:
 		for ahead: float in [0.15, 0.6]:
 			high = maxf(high, _drawn_ground(at * _before(doors[0], side, ahead)))
-	at.origin.y = clampf(high, at.origin.y - most, at.origin.y + 0.8)
+	at.origin.y = clampf(high, at.origin.y - most, at.origin.y + 0.8) + lift
 	if soft:
 		var dice := _kit.r.state # the first look knows no steps and must go on with the same dice
 		for door: Array in doors:
@@ -722,8 +757,9 @@ func _door_steps(at: Transform3D, door: Array) -> void:
 		var middle := at * _before(door, 0.0, TREAD * (i + 0.5))
 		var low := INF
 		for side: float in [-1.0, 0.0, 1.0]:
-			low = minf(low, _drawn_ground(at * _before(door, side, TREAD * (i + 1.2))))
-		if low > top + 0.17 - 0.15: # from here one steps onto the ground
+			for ahead: float in [1.2, 1.8]:
+				low = minf(low, _drawn_ground(at * _before(door, side, TREAD * (i + ahead))))
+		if low > top + 0.17 - 0.1: # from here one steps onto the ground
 			return
 		_kit.box(Transform3D(out_way.basis.orthonormalized(), Vector3(middle.x, minf(low, top) - 0.4, middle.z)), Vector3((float(door[2]) * 2.0 + 0.5) * at.basis.get_scale().x, top - minf(low, top) + 0.4, TREAD * 1.1), SkyKit.STONE)
 
@@ -822,7 +858,7 @@ func _scatter(p: Dictionary) -> void:
 	var tries := 0
 	var last := Vector3.ZERO
 	var near: float = p.get("near", 15.0)
-	for i in int(p["count"]) * (200 if p["what"] == "house" else 60 if p.has("group") else 14):
+	for i in int(p["count"]) * (600 if p.get("yard", false) else 200 if p["what"] == "house" else 60 if p.has("group") else 14):
 		if made >= p["count"]:
 			break
 		var x := _kit.r.randf_range(p["x"][0], p["x"][1])
@@ -847,13 +883,42 @@ func _scatter(p: Dictionary) -> void:
 			yaw = atan2(p["face"][0] - x, p["face"][1] - z)
 		if p["what"] == "house" and not _stands(at, yaw, p.get("deep", 0.8), 1.2): # a house may be a little larger and stand a little askew
 			continue
-		_thing(p["what"], at, yaw, p)
-		if p.has("earth"):
+		if p.get("yard", false): # the door looks to the middle or, where the ground falls away there, to a side with room to walk out
+			var its := _with_way_out(at, yaw, p)
+			if its.is_empty():
+				continue
+			_thing(p["what"], at, its["yaw"], its)
+		else:
+			_thing(p["what"], at, yaw, p)
+		if p.has("earth") and not _style.get("moved", []).any(func(one: Dictionary) -> bool: # no trodden earth where the house has gone elsewhere
+				return Vector2(at.x - one["from"][0], at.z - one["from"][1]).length() < 2.5 and Vector2(one["to"][0] - one["from"][0], one["to"][1] - one["from"][1]).length() > 6.0):
 			_patch(_kit.at(at, yaw), 5.0, 6.0, Color.html(p["earth"]), 0.12, 20)
 		made += 1
 		tries = 0
 		last = at
 		left = left - 1 if left > 0 else int(p.get("group", 1)) - 1
+
+
+## The house that comes next in a row of scattered ones, tall or low, turned so that one can walk out of its door: `p` with
+## "tall" and "yaw" for this one. Empty where no house can stand so.
+func _with_way_out(at: Vector3, yaw: float, p: Dictionary) -> Dictionary:
+	var tall := _kit.r.randf() < float(p.get("tall", 0.45))
+	var scale := _kit.r.randf_range(0.92, 1.12)
+	for turn: float in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.1, -2.1]:
+		if not _stands(at, yaw + turn, p.get("deep", 0.8), 1.2):
+			continue
+		for high: bool in [tall, not tall]:
+			var kind := "house_tall" if high else "house_small"
+			var own: Array = _style.get("houses", {}).get(kind, [])
+			if not own.is_empty():
+				kind = own[(_turns.get(kind, -1) + 1) % own.size()]
+			var x := _kit.at(at, yaw + turn, scale)
+			x.origin.y = SkyPlaceThings._at_its_door(self, kind, x).origin.y
+			if x.origin.y > at.y - 1.4 and x.origin.y < at.y + 0.75 and SkyPlaceThings._has_yard(self, kind, x): # as far as _settled() goes
+				var its := p.duplicate()
+				its.merge({"tall": 1.0 if high else 0.0, "yaw": yaw + turn, "crooked": false, "scale": scale, "lift": 0.12}, true)
+				return its
+	return {}
 
 
 ## Knee-high limewashed stones: the pale line that shows where an island ends.
@@ -1873,8 +1938,24 @@ func _street(p: Dictionary) -> void:
 		if not _stands(at, yaw, 0.8, 1.1):
 			push_warning("%s: no level ground for a house at %s" % [p["type"], at])
 			continue
-		_thing("house", at, yaw, {"tall": 1.0 if house[2] == "tall" else 0.0, "steam": p.get("steam", 0.4), "size": 1.05})
+		_thing("house", at, yaw, {"tall": 1.0 if house[2] == "tall" else 0.0, "steam": p.get("steam", 0.4), "size": 1.05, "lift": 0.09})
 		_patch(_kit.at(at, yaw), 5.2, 7.0, colour, 0.12, 20)
+
+
+## Broken stone at the foot of two walls, thicker towards the wall: "way" is [x, z, half the width between the walls] each.
+func _scree(p: Dictionary) -> void:
+	var way: Array = p["way"]
+	for i in int(p["count"]):
+		var k := _kit.r.randi() % (way.size() - 1)
+		var a := Vector2(way[k][0], way[k][1])
+		var b := Vector2(way[k + 1][0], way[k + 1][1])
+		var side := (b - a).normalized().orthogonal() * (1.0 if _kit.r.randf() < 0.5 else -1.0)
+		var on := a.lerp(b, _kit.r.randf()) + side * (float(way[k][2]) - 0.6 - 6.0 * pow(_kit.r.randf(), 2.0))
+		var size := lerpf(p["size"][0], p["size"][1], pow(_kit.r.randf(), 3.0))
+		var at := Vector3(on.x, rock.ground(on.x, on.y, p["from"]), on.y)
+		at.y = _drawn_ground(at)
+		var lies := Transform3D(Basis.from_euler(Vector3(_kit.r.randf_range(-0.3, 0.3), _kit.r.randf() * TAU, _kit.r.randf_range(-0.3, 0.3))), at + Vector3.DOWN * size * 0.25)
+		_kit.box(lies, Vector3(size, size * _kit.r.randf_range(0.5, 0.75), size * _kit.r.randf_range(0.6, 0.95)), _kit.vary(Color.html(p["stone"]), 0.1), 0.72, size * 0.1)
 
 
 ## Pumpkins in rows on ridges of dug earth, behind a knee-high wall with a gap on its +Z side.
@@ -2110,7 +2191,8 @@ func _root(angle: float, y: float, long: float) -> void:
 		var thick := 0.3 - branch * 0.07
 		for i in 3:
 			var to := from + (away * (0.9 - i * 0.6) + Vector3.DOWN * (0.5 + i * 0.35) + side * _kit.r.randf_range(-0.6, 0.6) + side * (branch - 1) * 0.5) * long * 0.28
-			_kit.rod(from, to, thick, thick * 0.62, bark, 4)
+			if not (i == 2 and _too_small("root tip")):
+				_kit.rod(from, to, thick, thick * 0.62, bark, 3 if _too_small("root tip") else 4)
 			from = to
 			thick *= 0.62
 
@@ -2220,3 +2302,58 @@ func _colour(wish: Variant, otherwise: Color) -> Color:
 
 func _span(wish: Variant, otherwise: float) -> float:
 	return _kit.r.randf_range(wish[0], wish[1]) if wish is Array else (float(wish) if wish != null else otherwise)
+
+
+## What a household keeps by its door: "near" is where its house stands, "house" one that is built for it, "boxes" is packed or packed_few, "pegs" the
+## board on the wall, "wall" a dry wall beside the house where its quilt can hang.
+func _homes(p: Dictionary) -> void:
+	for home: Dictionary in p["at"]:
+		var near := Vector2(home["near"][0], home["near"][1])
+		if home.has("house"): # [x, z, yaw, size]: set down last, so that no other house moves for it
+			var its: Array = home["house"]
+			var ground := Vector3(near.x, rock.ground(near.x, near.y, float(home["y"]) + 5.0), near.y)
+			_kit.houses.append(ground)
+			piece("house_small", _settled("house_small", _kit.at(ground, its[2], its[3])))
+		var x := Transform3D()
+		var least := INF
+		for called: String in ["house_small", "house_tall"]:
+			for at: Transform3D in out.pieces.get(called, []):
+				var far := Vector2(at.origin.x, at.origin.z).distance_to(near)
+				if far < least and absf(at.origin.y - float(home["y"])) < 5.0:
+					least = far
+					x = at
+		var on := func(here: Vector3) -> Vector3:
+			var at := x * here
+			at.y = _drawn_ground(at)
+			return at
+		var yaw := x.basis.get_euler().y
+		if home.has("boxes"):
+			var spot: Vector3 = on.call(Vector3(1.55, 0.0, 3.4))
+			for side: Vector3 in [Vector3(0.5, 0.0, 4.4), Vector3(2.6, 0.0, 4.4), Vector3(2.6, 0.0, 3.5)]:
+				spot.y = minf(spot.y, on.call(side).y)
+			piece(home["boxes"], _kit.at(spot, yaw))
+		if home.has("pegs"):
+			piece(home["pegs"], x * _kit.at(Vector3(-2.85, 0.0, 3.24)))
+		if home.has("wall"):
+			var wall: Array = home["wall"] # [x, z, yaw], seen from the house
+			var foot: Vector3 = on.call(Vector3(wall[0], 0.0, wall[1]))
+			var stands := _kit.at(foot, yaw + float(wall[2]))
+			for side: float in [-1.2, 1.2]:
+				stands.origin.y = maxf(stands.origin.y, _drawn_ground(stands * Vector3(side, 0.0, 0.0)))
+			if not _too_small("wall"):
+				_quilt_wall(stands)
+
+
+## 3 m of dry stone, 1.4 m high and 0.4 m thick, with a flat top.
+func _quilt_wall(x: Transform3D) -> void:
+	for row in 5:
+		var from := -1.5
+		while from < 1.49:
+			var long := minf(_kit.r.randf_range(0.45, 0.85), 1.5 - from)
+			if 1.5 - from - long < 0.3:
+				long = 1.5 - from
+			var high := 1.0 if row == 0 else 0.35
+			_kit.box(x * _kit.at(Vector3(from + long * 0.5, (row * 0.35 if row > 0 else -0.65), 0.0)), Vector3(long - 0.02, high - 0.015, 0.4 + _kit.r.randf_range(-0.03, 0.03)), _kit.vary(SkyKit.STONE.lightened(0.16), 0.09))
+			from += long
+		if row == 3:
+			break
