@@ -1,0 +1,538 @@
+diff --git a/kitewake/flights/pieces/fetch.gd b/kitewake/flights/pieces/fetch.gd
+new file mode 100644
+index 0000000..e5b556e
+--- /dev/null
++++ b/kitewake/flights/pieces/fetch.gd
+@@ -0,0 +1,188 @@
++extends FlightPiece
++## Somebody has fallen into the white, and the player fetches her (flight 26). She does not flee as Barnaby did in flight 7:
++## she circles where she is, answers the player's bell, and follows as soon as he passes within `lead.rejoin_distance`.
++## {"piece": "fetch", "kite": "maud", "home": "doorstep.harbour", "great": "great_bell"}: she lies `AWAY` m from the player,
++## clear of rock, as near to `FROM_HOME` m from home as can be. Done when she flies behind him. "great": once, the great bell sounds from there.
++## {"piece": "fetch", "kite": "maud", "to": "doorstep.harbour", "within": 110, "bell": "doorstep"}: bring her there. That bell rings by
++## itself every `EVERY` s. Done when both are there.
++## A checkpoint in the file only has to be a safe place; begin() writes the real one over it.
++
++const AWAY := 200.0
++## If that would leave her nearer home than NEAREST, for a player who is over the village, then so far. Her bell carries 400.
++const FAR_AWAY := 370.0
++const NEAREST := 450.0
++const FROM_HOME := 800.0
++## m around her that have to be free of rock: she circles with 70.
++const FREE := 95.0
++const LOWEST := 40.0
++const HIGHEST := 85.0
++## Two who circle in white can miss each other for ever, so each answer makes the m at which she counts as found wider, as in flight 7.
++## She circles with 70 m and he with about 45: opposite each other they stay 100 to 115 apart, so the widest has to be more than that.
++const FOUND := 30.0
++const WIDER := 8.0
++const FOUND_MOST := 150.0
++## s in which she comes to her place behind the player. After that only his flying keeps her: with the usual 20 s nobody needed to weave.
++const HURRIES := 7.0
++const GREAT_AT := 7.0
++const EVERY := 5.0
++## s of searching, then the arrow helps.
++const HELP_AFTER := 45.0
++
++var _next_ring := 1.0
++var _great_rung := false
++var _settled := false
++
++
++func begin() -> void:
++	var id: String = step["kite"]
++	Events.bell_rung.connect(_on_bell_rung)
++	# Whoever falls in here begins again in the white.
++	if Game.world.sky.get(&"high") != null and int(Game.world.sky.get(&"high").step) < 3:
++		Game.world.sky.call(&"lower_cloud", 3)
++	if step.has("to"):
++		if facts.is_here(id) and facts.pilots[id] is not Follower:
++			# After a fall the flight's file has brought back the one who fought.
++			_make_her(facts.kites[id].position, facts.map.place(step["to"]))
++		if step.has("checkpoint"):
++			step["checkpoint"] = _here()
++		return
++	var you := player().position
++	var home := facts.map.place(step["home"])
++	var place := _place(you, home)
++	if not place.is_finite():
++		place = home + Vector3(FROM_HOME, 30.0, 0.0)
++	if facts.back_at == facts.seconds and facts.is_here(id):
++		# After a fall she is where she was.
++		place = facts.kites[id].position
++	_make_her(place, home)
++	if step.has("checkpoint"):
++		step["checkpoint"] = _here()
++
++
++func tick(_delta: float) -> StringName:
++	if not facts.is_here(step["kite"]):
++		return &""
++	var her := facts.pilots[step["kite"]] as Follower
++	if step.has("to"):
++		if facts.in_step >= _next_ring and step.has("bell"):
++			_next_ring = facts.in_step + EVERY
++			facts.bells.ring_alone(step["bell"])
++		_let_her_join(her)
++		return DONE if her.state != Follower.LOST and away_from_home() <= float(step.get("within", 110.0)) else &""
++	if not _settled:
++		if her._kite == null:
++			return &""
++		_settled = true
++		her._hurry_until = -INF
++		her._go(Follower.LOST, "she fell")
++		return &""
++	if step.has("great") and not _great_rung and facts.in_step >= GREAT_AT:
++		_great_rung = true
++		_ring_the_great_bell(facts.map.place(step["great"]))
++	_let_her_join(her)
++	return DONE if her.state == Follower.WITH else &""
++
++
++func _let_her_join(her: Follower) -> void:
++	var answers: int = facts.bells.answers.get(str(step["kite"]), 0)
++	if her.state != Follower.LOST or answers == 0:
++		return
++	var off: Vector3 = facts.kites[step["kite"]].position - player().position
++	# In the white nothing carries him up again: that she is higher does not count.
++	off.y = minf(off.y, 0.0)
++	if off.length() < minf(FOUND + WIDER * answers, FOUND_MOST):
++		her._out_for = 0.0
++		her._hurry_until = her._time + HURRIES
++		her._go(Follower.WITH, "you came for her")
++
++
++func target() -> Vector3:
++	var lost: bool = facts.is_here(step["kite"]) and facts.pilots[step["kite"]].get(&"state") == Follower.LOST
++	if lost or not step.has("to"):
++		return facts.kites[step["kite"]].position if facts.is_here(step["kite"]) else player().position
++	return facts.map.place(step["to"])
++
++
++func leads() -> bool:
++	return step.has("to") or facts.in_step > HELP_AFTER
++
++
++func away_from_home() -> float:
++	return player().position.distance_to(facts.map.place(step["to"]))
++
++
++## The same kite, new: she no longer fights.
++func _make_her(place: Vector3, home: Vector3) -> void:
++	var id: String = step["kite"]
++	var way := home - place
++	var before: Variant = facts.kites.get(id)
++	Game.world.runner.call(&"_send_away", id)
++	if is_instance_valid(before):
++		# He goes at the end of this moment only, and look, sound and lines know her by her name.
++		(before as Node).name = id + "_gone"
++	facts.bout.fallen.erase(id)
++	facts.bout.hulls.erase(id)
++	Game.world.runner.call(&"_add_kite", {"id": id, "pilot": "follower", "torn": true,
++			"start": {"position": [place.x, place.y, place.z], "yaw": rad_to_deg(atan2(way.x, -way.z)), "speed": 26}})
++
++
++func _here() -> Dictionary:
++	var ahead := Steering.heading(player())
++	var at := player().position
++	at.y = clampf(at.y, _sea() + LOWEST, _sea() + HIGHEST)
++	return {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(ahead.x, -ahead.z)), "speed": 28}
++
++
++func _place(you: Vector3, home: Vector3) -> Vector3:
++	var place := _place_at(you, home, AWAY)
++	return place if place.is_finite() and _flat(place, home) >= NEAREST else _place_at(you, home, FAR_AWAY)
++
++
++func _flat(a: Vector3, b: Vector3) -> float:
++	return Vector2(a.x - b.x, a.z - b.z).length()
++
++
++func _place_at(you: Vector3, home: Vector3, away_from_you: float) -> Vector3:
++	var best := Vector3.INF
++	var least := INF
++	for i in 24:
++		var at := you + Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 24.0) * away_from_you
++		at.y = clampf(you.y, _sea() + LOWEST, _sea() + HIGHEST)
++		var off := absf(_flat(at, home) - FROM_HOME)
++		if off < least and _is_free(at) and _is_open(you, at):
++			least = off
++			best = at
++	return best
++
++
++func _is_free(at: Vector3) -> bool:
++	var room := SphereShape3D.new()
++	room.radius = FREE
++	var ask := PhysicsShapeQueryParameters3D.new()
++	ask.shape = room
++	ask.transform = Transform3D(Basis.IDENTITY, at)
++	ask.collision_mask = 1
++	return player().get_world_3d().direct_space_state.intersect_shape(ask, 1).is_empty()
++
++
++func _is_open(from: Vector3, to: Vector3) -> bool:
++	return player().get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1)).is_empty()
++
++
++func _sea() -> float:
++	return float(facts.map.flight.get("sea_level", 0.0))
++
++
++## By name, so that a flight also loads without sound and look.
++func _ring_the_great_bell(place: Vector3) -> void:
++	var main := Game.world.get_parent()
++	for part: Array in [[^"Sound", &"ring", ["bell_great", place]], [^"Effects", &"great_bell", [place]]]:
++		var node := main.get_node_or_null(part[0]) if main != null else null
++		if node != null and node.has_method(part[1]):
++			node.callv(part[1], part[2])
++
++
++## She answers with her own bell. The flight's lines ask how often she has.
++func _on_bell_rung(kite: Node3D, _at: Vector3) -> void:
++	if kite.name == StringName(step["kite"]) and (_settled or step.has("to")):
++		facts.bells.answers[str(step["kite"])] = facts.bells.answers.get(str(step["kite"]), 0) + 1
+diff --git a/kitewake/flights/pieces/lid.gd b/kitewake/flights/pieces/lid.gd
+new file mode 100644
+index 0000000..d2a4200
+--- /dev/null
++++ b/kitewake/flights/pieces/lid.gd
+@@ -0,0 +1,27 @@
++extends FlightPiece
++## Maud's fight under a ceiling of cloud that comes down (flight 26). The flight's file needs "high_cloud", see sky/high_cloud.gd.
++## {"piece": "lid", "kite": "maud", "part": 1}: the cloud goes to the height of that part, 1 to 3, and she fights until the
++## part is over: two thirds of her hull left, one third, and then until she falls.
++## {"piece": "lid", "kite": "maud", "part": 4, "seconds": 9}: she has fallen, and the cloud closes. Done after that time.
++
++
++func begin() -> void:
++	var part := int(step["part"])
++	Game.world.sky.call(&"lower_cloud", part - 1)
++	# After a fall she is new, and begins with this part. In a fight that goes on she knows it already.
++	if part <= 3 and facts.pilots.get(step["kite"]) is Maud:
++		(facts.pilots[step["kite"]] as Maud).first_part = part
++
++
++func tick(_delta: float) -> StringName:
++	var part := int(step["part"])
++	if part > 3:
++		return DONE if facts.in_step >= float(step.get("seconds", 9.0)) else &""
++	if step["kite"] in facts.bout.fallen:
++		return DONE
++	var her := facts.pilots.get(step["kite"]) as Maud
++	return DONE if part < 3 and her != null and her.part > part else &""
++
++
++func target() -> Vector3:
++	return facts.kites[step["kite"]].position if facts.is_here(step["kite"]) else player().position
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index bfa9ac4..b936989 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -25,6 +25,8 @@ const ALL := {
+ 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
+ 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
+ 	"escort": {"script": "res://flights/pieces/escort.gd", "needs": ["kite"]},
++	"lid": {"script": "res://flights/pieces/lid.gd", "needs": ["kite", "part"]},
++	"fetch": {"script": "res://flights/pieces/fetch.gd", "needs": ["kite"]},
+ 	"share": {"script": "res://flights/pieces/share.gd", "needs": ["with", "place"]},
+ 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
+ 	"choose": {"script": "res://flights/pieces/choose.gd", "needs": ["true", "false"]},
+diff --git a/kitewake/flights/unfinished/as_agreed.json b/kitewake/flights/unfinished/as_agreed.json
+new file mode 100644
+index 0000000..2731791
+--- /dev/null
++++ b/kitewake/flights/unfinished/as_agreed.json
+@@ -0,0 +1,52 @@
++{
++  "order": 26,
++  "title": "As Agreed",
++  "about": "Beat {maud}. Then fetch her.",
++  "story": "a3_f26",
++  "harbour": "doorstep",
++  "sea_level": 120,
++  "time_of_day": 8,
++  "weather": {"grey": 0.6},
++  "islands": ["doorstep", "doorstep_low", "dark_rock"],
++  "high_cloud": {"at": [300, 260, 220], "takes": 12, "closes": 8},
++  "start": {"position": [450, 240, 300], "yaw": 0, "pitch": 0, "speed": 34},
++  "kites": [
++    {"id": "maud", "pilot": "maud", "start": {"position": [490, 285, 460], "yaw": 0, "speed": 30}}
++  ],
++  "places": {"great_bell": [1000, 220, 2600]},
++  "bells": [{"id": "doorstep", "place": [0, 170, 0], "after": "search"}],
++  "steps": [
++    {"id": "first", "piece": "lid", "kite": "maud", "part": 1, "goal": "a3_f26_goal", "hint": "a3_f26_hint"},
++    {"id": "second", "piece": "lid", "kite": "maud", "part": 2, "checkpoint": {"position": [450, 200, 300], "yaw": 0, "speed": 34, "kites": {"maud": {"position": [490, 245, 460], "yaw": 0, "pitch": 0, "speed": 30}}}},
++    {"id": "third", "piece": "lid", "kite": "maud", "part": 3, "checkpoint": {"position": [450, 162, 300], "yaw": 0, "speed": 34, "kites": {"maud": {"position": [490, 205, 460], "yaw": 0, "pitch": 0, "speed": 30}}}},
++    {"id": "closing", "piece": "lid", "kite": "maud", "part": 4, "seconds": 9, "music": ""},
++    {"id": "search", "piece": "fetch", "kite": "maud", "home": "doorstep.harbour", "great": "great_bell", "checkpoint": {"position": [450, 170, 300], "yaw": 0, "speed": 28}, "goal": "a3_f26_goal_2", "hint": "a3_f26_hint_2", "button": "bell"},
++    {"id": "lead", "piece": "fetch", "kite": "maud", "to": "doorstep.harbour", "within": 110, "bell": "doorstep", "checkpoint": {"position": [450, 170, 200], "yaw": 300, "speed": 28}, "goal": "a3_f26_goal_3", "hint": "a3_f26_hint_3"},
++    {"id": "home", "piece": "until", "when": [{"after": "a3_f26_385"}, {"since": 12}]}
++  ],
++  "linger": 2,
++  "lines": [
++    {"say": "a3_f26_290", "when": {"back": 2, "falls": 1, "not_done": "third"}},
++    {"say": "a3_f26_300", "when": {"back": 2, "after": "a3_f26_290", "not_done": "third"}, "repeat": 5},
++    {"say": "a3_f26_388", "when": {"back": 3, "done": "closing"}, "repeat": 5},
++    {"say": "a3_f26_200", "when": {"at": 1}},
++    {"say": "a3_f26_210", "when": {"attacks_over": 1, "quiet": true}},
++    {"say": "a3_f26_240", "when": {"done": "first"}},
++    {"say": "a3_f26_280", "when": {"fallen": "maud"}},
++    {"say": "a3_f26_310", "when": {"step": "search", "since": 0.5}},
++    {"say": "a3_f26_320", "when": {"step": "search", "since": 8}},
++    {"say": "a3_f26_330", "when": {"kite": "maud", "answers": 1}},
++    {"say": "a3_f26_340", "when": {"after": "a3_f26_330"}},
++    {"say": "a3_f26_360", "when": [{"kite": "maud", "close": 80, "step": "search", "after": "a3_f26_340"}, {"step": "lead"}]},
++    {"say": "a3_f26_370", "when": {"after": "a3_f26_360", "kite": "maud", "state": "with"}},
++    {"say": "a3_f26_380", "when": {"step": "lead", "since": 2, "after": "a3_f26_370"}},
++    {"say": "a3_f26_385", "when": [{"near": "doorstep.harbour", "within": 190, "step": "lead"}, {"step": "home"}]},
++    {"say": "a3_f26_375", "when": {"kite": "maud", "state": "lost", "step": "lead"}, "repeat": 20, "most": 2},
++    {"say": "a3_f26_350", "when": {"kite": "maud", "far": 300, "step": "search", "since": 10}, "repeat": 20, "most": 2},
++    {"say": "a3_f26_250", "when": {"cloud": true, "not_done": "third"}, "repeat": 25, "most": 2},
++    {"say": "a3_f26_270", "when": {"kite": "maud", "hull_below": 0.12, "quiet": true}},
++    {"say": "a3_f26_260", "when": {"kite": "maud", "struck": 1, "quiet": true}},
++    {"say": "a3_f26_220", "when": {"dodge": "clean", "after": "a3_f26_210"}},
++    {"say": "a3_f26_230", "when": [{"dodge": "stayed"}, {"dodge": "late"}]}
++  ]
++}
+diff --git a/kitewake/tests/test_flights_agreed.gd b/kitewake/tests/test_flights_agreed.gd
+new file mode 100644
+index 0000000..0427583
+--- /dev/null
++++ b/kitewake/tests/test_flights_agreed.gd
+@@ -0,0 +1,197 @@
++extends RefCounted
++## Flight 26: Maud under a cloud that comes down, then she lies in the white and is fetched. Simulated people, no measured players.
++
++const Pilots := preload("res://tests/flights_pilots.gd")
++const Fight := preload("res://tests/test_pilots_maud.gd")
++const Duel := preload("res://tests/pilots_duel.gd")
++const FLIGHT := "unfinished/as_agreed"
++const MOST := 900.0
++
++var _next := 0.0
++
++
++func hands() -> Object:
++	return Hands.new("beginner", 1)
++
++
++func test_agreed_expert(t: Check) -> void:
++	await _whole(t, "expert")
++
++
++func test_agreed_beginner(t: Check) -> void:
++	await _whole(t, "beginner")
++
++
++func test_agreed_clumsy(t: Check) -> void:
++	await _whole(t, "clumsy")
++
++
++## Only the search and the way home, by ear. `KITEWAKE_LONG`: ten of them.
++func test_agreed_search(t: Check) -> void:
++	for number in 10:
++		var how := await _fly(t, Hands.new("beginner", number + 1), 240.0, "search")
++		_tell("search %d" % (number + 1), how)
++		t.ok(how["ended"], "%d: found and brought home" % (number + 1))
++
++
++## Straight home without looking after her is not enough.
++func test_agreed_hurry(t: Check) -> void:
++	var how := await _fly(t, Hands.new("beginner", 1, true), 150.0, "search")
++	_tell("hurry", how)
++	t.ok(not how["ended"], "arriving alone is not enough")
++
++
++## A fall in the last part, in the search and on the way home: each time it goes on there.
++func test_agreed_falls(t: Check) -> void:
++	for at: String in ["third", "search", "lead"]:
++		var seen := {"fell": false, "back": ""}
++		var watch := func() -> void:
++			var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++			if facts == null or Game.phase != Game.FLYING:
++				return
++			if not seen["fell"] and facts.step == at and facts.in_step > 4.0:
++				seen["fell"] = true
++				(Game.world.player as Kite).lose_hull(1000.0, "rock")
++			elif seen["fell"] and seen["back"].is_empty() and facts.falls > 0 and not (Game.world.player as Kite).fallen and facts.in_step > 0.2:
++				var her: Variant = facts.pilots.get("maud")
++				seen["back"] = "%s, cloud at %.0f, she %s part %s" % [facts.step, Game.world.sky.get(&"high").under(), her.get(&"state") if her != null else "gone", her.get(&"part") if her is Maud else "-"]
++		var how := await _fly(t, Hands.new("expert", 1), 400.0, at, watch)
++		_tell("falls in %s, back in %s" % [at, seen["back"]], how)
++		t.ok(seen["back"].begins_with(at) and how["ended"], "after a fall in %s it goes on there and ends: %s" % [at, seen["back"]])
++
++
++func _whole(t: Check, who: String) -> void:
++	var first := int(OS.get_environment("KITEWAKE_FROM"))
++	var many := int(OS.get_environment("KITEWAKE_MANY")) if OS.has_environment("KITEWAKE_MANY") else 1
++	for number in range(first, first + many):
++		var how := await _fly(t, Hands.new(who, number + 1), MOST)
++		_tell("%s %d" % [who, number + 1], how)
++		t.ok(how["ended"], "%s %d brings her home" % [who, number + 1])
++		if how["ended"]:
++			for key: String in ["200", "210", "240", "280", "310", "320", "330", "340", "360", "370", "380", "385"]:
++				t.ok("a3_f26_" + key in how["spoken"], "%s: %s is said" % [who, key])
++
++
++func _fly(t: Check, pilot: Object, most: float, from := "", watch := Callable()) -> Dictionary:
++	_next = 0.0
++	var look := func() -> void:
++		if watch.is_valid():
++			watch.call()
++		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++		if facts == null or Game.world.player == null or not OS.has_environment("KITEWAKE_TRACE"):
++			return
++		if Engine.get_physics_frames() % 480 == 0:
++			var her: Variant = facts.kites.get("maud")
++			Pilots.tell("  %s %.0f you %s v %.0f hull %.0f, cloud %.0f, she %s" % [facts.step, facts.seconds, Vector3i(Game.world.player.position), Game.world.player.get(&"speed"), Game.world.player.get(&"hull"), Game.world.sky.get(&"high").under(),
++					"%s %.0f m off, %.0f up, hull %.0f %s" % [facts.pilots["maud"].get(&"state"), her.position.distance_to(Game.world.player.position), her.position.y - Game.world.player.position.y, her.get(&"hull"), Vector3i(her.position)] if is_instance_valid(her) else "gone"])
++	return await Pilots.fly(t, FLIGHT, func(_map: LaneMap, _step: int) -> Object: return pilot, most, 1000, look, from)
++
++
++func _tell(who: String, how: Dictionary) -> void:
++	Pilots.tell("FLOWN As Agreed, %s: %.0f s, ended %s, steps at %s, falls %d %s, spoken %s" % [who, how["seconds"], how["ended"], how["steps"], how["falls"], how["where"], how["spoken"].map(func(key: String) -> String: return key.trim_prefix("a3_f26_"))])
++
++
++## Fights as npc's "right" does, fast and above her, then finds her by ear and weaves home by the harbour's bell.
++class Hands:
++	extends RefCounted
++	var _who := ""
++	var _seed := 0
++	var _hurry := false
++	var _fighter: Fight.Flies = null
++	var _rival: Maud = null
++	var _cloud := Fight.HighCloud.new()
++	var _chance := RandomNumberGenerator.new()
++	var _seems := Vector3.INF
++	var _heard := 0
++	var _wait := 0.0
++	var _time := 0.0
++	var _home := Vector3.INF
++
++	func _init(who: String, number: int, hurry := false) -> void:
++		_who = who
++		_seed = number
++		_hurry = hurry
++		_chance.seed = hash("knots %d" % number)
++
++	func _notification(what: int) -> void:
++		if what == NOTIFICATION_PREDELETE:
++			_cloud.free()
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		_time += delta
++		_wait -= delta
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var asked: KiteInput
++		if facts.step in ["first", "second", "third"] and facts.pilots.get("maud") is Maud:
++			asked = _fight(kite, facts.pilots["maud"], delta)
++		elif facts.step == "search":
++			asked = _search(kite, facts)
++		elif facts.step in ["lead", "home"]:
++			asked = _lead(kite, facts)
++		else:
++			asked = Steering.ask(kite, Steering.toward(kite, kite.position + Vector3(Steering.heading(kite).x, 0.0, Steering.heading(kite).z) * 100.0))
++		var ahead := Steering.heading(kite) * float(kite.get(&"speed")) * 2.0
++		var ray := PhysicsRayQueryParameters3D.create(kite.position, kite.position + ahead, 1)
++		if not kite.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
++			asked.steer = Vector2(0.6, 0.7)
++		return asked
++
++	func _fight(kite: Node3D, her: Maud, delta: float) -> KiteInput:
++		if her._kite == null:
++			return KiteInput.new()
++		if her != _rival:
++			_rival = her
++			_fighter = Fight.Flies.new()
++			_fighter.skill = Duel.PEOPLE[_who]
++			_fighter.plan = Duel.WAIT
++			_fighter.dives = true
++			_fighter.chance.seed = hash("person %d %d" % [_seed, _time])
++			_fighter.rival = her
++			_fighter.cloud = _cloud
++		_cloud.height = Game.world.sky.get(&"high").under()
++		var asked := _fighter.think(kite, delta)
++		# People stay near the island: in a calm he turns back to it.
++		var off := Vector2(kite.position.x - 350.0, kite.position.z)
++		if off.length() > 450.0 and not her.open and her.state not in [Rival.WARN, Rival.VOLLEY, Rival.PASS]:
++			var fire := asked.fire
++			asked = Steering.ask(kite, Steering.toward(kite, Vector3(350.0, minf(maxf(kite.position.y, 185.0), _cloud.height - 25.0), 0.0)))
++			asked.fire = fire
++		# The sea is at 120 here, not at 0 as in npc's trial.
++		if kite.position.y < 150.0:
++			asked.steer.y = maxf(asked.steer.y, 0.4)
++		return asked
++
++	func _search(kite: Node3D, facts: FlightFacts) -> KiteInput:
++		var answers: int = facts.bells.answers.get("maud", 0)
++		if answers != _heard and facts.is_here("maud"):
++			_heard = answers
++			var at: Vector3 = facts.kites["maud"].position
++			_seems = at + Vector3(_chance.randfn(), 0.0, _chance.randfn()) * kite.position.distance_to(at) * 0.12
++		var goal := _seems if _seems.is_finite() else kite.position + Steering.heading(kite) * 100.0
++		var wish := Steering.toward(kite, goal)
++		if kite.position.distance_to(goal) < 40.0:
++			wish = Steering.circle(kite, goal, 45.0)
++		if float(kite.get(&"speed")) > 26.0 and kite.position.y > goal.y - 8.0:
++			wish.z = maxf(wish.z, 0.6)
++		if kite.position.y < goal.y - 8.0:
++			wish.y = maxf(wish.y, 5.0)
++			wish.z = 0.0
++		var asked := Steering.ask(kite, wish)
++		if _wait <= 0.0:
++			_wait = 3.5
++			asked.bell = true
++		return asked
++
++	func _lead(kite: Node3D, facts: FlightFacts) -> KiteInput:
++		var place := facts.bells.place("doorstep")
++		if not _hurry and facts.is_true({"kite": "maud", "state": "lost"}):
++			place = facts.kites["maud"].position
++		var way := (place - kite.position) if _hurry else (place - kite.position).rotated(Vector3.UP, 0.6 * sin(_time * 0.9))
++		var wish := Steering.toward(kite, kite.position + way)
++		if not _hurry:
++			wish.z = 0.5 if float(kite.get(&"speed")) > 25.0 else 0.0
++		var asked := Steering.ask(kite, wish)
++		if not _hurry and facts.is_true({"kite": "maud", "state": "lost"}) and _wait <= 0.0:
++			_wait = 3.5
++			asked.bell = true
++		return asked
+diff --git a/kitewake/tests/test_flights_data.gd b/kitewake/tests/test_flights_data.gd
+index af8e994..c159b38 100644
+--- a/kitewake/tests/test_flights_data.gd
++++ b/kitewake/tests/test_flights_data.gd
+@@ -4,7 +4,7 @@ extends RefCounted
+ ## node kitewake/tools/test.mjs flights_data
+ 
+ const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
+-		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
++		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with", "high_cloud"]
+ 
+ 
+ func test_every_flight(t: Check) -> void:
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index ad830e3..17f59c4 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -20,6 +20,9 @@ func test_pictures(t: Check) -> void:
+ 			RenderingServer.render_loop_enabled = false
+ 			return
+ 		RenderingServer.render_loop_enabled = spent[0] > moments[0] - WARM
++		if RenderingServer.render_loop_enabled and Game.world != null and Game.world.sky != null:
++			# Pilots.start() switches it off to save time, but it makes the white inside a cloud.
++			Game.world.sky.set_process(true)
+ 		if spent[0] >= moments[0]:
+ 			var facts: FlightFacts = Game.world.runner.get(&"facts")
+ 			var file := "%s/%s-%03d-%s.png" % [asked[0], asked[1].get_file(), int(moments.pop_front()), facts.step]
+@@ -42,6 +45,9 @@ func test_pictures(t: Check) -> void:
+ 		"two_kites":
+ 			var two: GDScript = load("res://tests/test_flights_bell.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return two.new().call(&"hands")
++		"as_agreed":
++			var agreed: GDScript = load("res://tests/test_flights_agreed.gd")
++			hands = func(_map: LaneMap, _step: int) -> Object: return agreed.new().call(&"hands")
+ 		"the_goose":
+ 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")

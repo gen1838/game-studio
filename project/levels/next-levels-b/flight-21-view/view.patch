@@ -1,0 +1,293 @@
+diff --git a/kitewake/flights/pieces/held_view.gd b/kitewake/flights/pieces/held_view.gd
+new file mode 100644
+index 0000000..e004340
+--- /dev/null
++++ b/kitewake/flights/pieces/held_view.gd
+@@ -0,0 +1,77 @@
++extends FlightPiece
++## The last picture of a flight: a second camera that stands still, while a load comes to rest and the kites fly on by themselves.
++## {"piece": "held_view", "camera": [x, y, z], "at": [x, y, z], "seconds": 4.5, "kites": {"player": {"position", "yaw", "speed", "path"}, ...},
++##  "load": [{"to": [x, y, z]}, {"to": [x, y, z], "in": seconds}, ...]}. The first point of "load" is where it is seen first.
++## "rail": height of the underside of a rail along Z from which it hangs on a rope. "until_said": a line that may finish first.
++## From here on the flight is won: the player's kite has a racer's pilot, and no key does anything but skip the picture.
++
++## Degrees from the lowest to the highest line of the picture.
++const LENS := 45.0
++## Seconds before a press skips. A button held since before the cut does not count.
++const SKIP_FROM := 0.5
++const SKIPS: Array[StringName] = [&"fire", &"bell", &"line", &"slip", &"slip_left", &"slip_right", &"slip_up", &"slip_down", &"spread"]
++
++## Seconds after which it ends, whoever is still talking.
++const LONGEST := 6.0
++
++var _camera: Camera3D = null
++
++
++func begin() -> void:
++	for id: String in step["kites"]:
++		var kite: Node3D = player() if id == "player" else facts.kites.get(id)
++		if not is_instance_valid(kite):
++			continue
++		var data: Dictionary = step["kites"][id]
++		var pilot := Racer.new({"path": data["path"], "patience": 0.0}, facts.map)
++		kite.set(&"pilot", pilot)
++		if id != "player":
++			facts.pilots[id] = pilot
++		Game.world.put(kite, data)
++	var bell := Game.world.get_node_or_null(^"SharedBell") as FlightSharedBell
++	if bell != null:
++		bell.come_to_rest(step["load"], float(step.get("rail", INF)))
++	_camera = Camera3D.new()
++	_camera.name = "HeldView"
++	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++	_camera.fov = LENS
++	_camera.far = Game.world.camera.far
++	_camera.near = Game.world.camera.near
++	_camera.cull_mask = Game.world.camera.cull_mask
++	_camera.environment = Game.world.camera.environment
++	_camera.attributes = Game.world.camera.attributes
++	Game.world.add_child(_camera)
++	_camera.look_at_from_position(LaneMap.point(step["camera"]), LaneMap.point(step["at"]))
++	_camera.make_current()
++
++
++func tick(_delta: float) -> StringName:
++	_hide_display()
++	if facts.in_step >= float(step.get("seconds", 4.5)) and (_is_said() or facts.in_step >= LONGEST):
++		return DONE
++	if facts.in_step >= SKIP_FROM and SKIPS.any(func(action: StringName) -> bool: return Input.is_action_just_pressed(action)):
++		return DONE
++	return &""
++
++
++func _is_said() -> bool:
++	return not step.has("until_said") or facts.is_true({"after": step["until_said"]})
++
++
++## Every tick, because the pause shows the display again. If it can keep the spoken words alone, it does.
++func _hide_display() -> void:
++	var ui := Game.world.get_parent().get_node_or_null(^"Ui")
++	var display: Variant = ui.get(&"display") if ui != null else null
++	if display is Control:
++		if &"only_words" in display:
++			display.set(&"only_words", true)
++		else:
++			display.visible = false
++
++
++func target() -> Vector3:
++	return LaneMap.point(step["at"])
++
++
++func leads() -> bool:
++	return false
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index bfa9ac4..073e2bd 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -26,6 +26,7 @@ const ALL := {
+ 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
+ 	"escort": {"script": "res://flights/pieces/escort.gd", "needs": ["kite"]},
+ 	"share": {"script": "res://flights/pieces/share.gd", "needs": ["with", "place"]},
++	"held_view": {"script": "res://flights/pieces/held_view.gd", "needs": ["camera", "at", "kites"]},
+ 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
+ 	"choose": {"script": "res://flights/pieces/choose.gd", "needs": ["true", "false"]},
+ 	"chase": {"script": "res://flights/pieces/chase.gd", "needs": ["thief", "letters"]},
+diff --git a/kitewake/flights/runner.gd b/kitewake/flights/runner.gd
+index fd23b31..e852086 100644
+--- a/kitewake/flights/runner.gd
++++ b/kitewake/flights/runner.gd
+@@ -358,7 +358,7 @@ func _finish() -> void:
+ 	if is_inf(_over_at):
+ 		_over_at = facts.seconds + float(flight.get("linger", 2.0))
+ 	# Everybody may finish what they are saying, within reason.
+-	if facts.seconds >= _over_at and (facts.seconds >= _voice_free + 0.6 or facts.seconds >= _over_at + 9.0):
++	if facts.seconds >= _over_at and (flight.get("cuts_words", false) or facts.seconds >= _voice_free + 0.6 or facts.seconds >= _over_at + 9.0):
+ 		set_physics_process(false)
+ 		if not facts.landed.is_empty() and flight.has("kites"):
+ 			Game.progress["flags"][Game.flight + "_first_down"] = facts.landed[0]
+diff --git a/kitewake/flights/shared_bell.gd b/kitewake/flights/shared_bell.gd
+index 3577750..48ac690 100644
+--- a/kitewake/flights/shared_bell.gd
++++ b/kitewake/flights/shared_bell.gd
+@@ -10,6 +10,8 @@ const LEVEL := 1.5
+ const STILL := 0.12
+ ## Seconds in which it is lowered into its tower.
+ const LOWERS := 3.0
++## Half the width of the tower's rail with a little room for the rope, and its height.
++const RAIL := Vector2(0.47, 0.95)
+ 
+ var facts: FlightFacts = null
+ var load_: SharedLoad = null
+@@ -22,6 +24,10 @@ var _look: SharedLook = null
+ var _gone_at := -INF
+ var _from := Vector3.ZERO
+ var _to := Vector3.ZERO
++## The legs of its way in the last picture, see `come_to_rest`.
++var _legs: Array = []
++var _sling: MeshInstance3D = null
++var _rail := INF
+ 
+ 
+ ## Barnaby as a partner who is afraid of cloud: in it, or just before it, he comes along only while the player rings.
+@@ -127,6 +133,57 @@ func set_down(to: Vector3) -> void:
+ 	load_ = null
+ 
+ 
++## In the last picture it is seen from its first point on, and goes from one to the next, resting a moment at each.
++func come_to_rest(legs: Array, rail := INF) -> void:
++	_legs = legs
++	_rail = rail
++	if is_finite(rail):
++		_make_sling()
++	_gone_at = facts.seconds
++	if load_ != null:
++		load_.set_down()
++		load_ = null
++
++
++## The same rope that held it between the kites, now once round the rail.
++func _make_sling() -> void:
++	_sling = MeshInstance3D.new()
++	_sling.mesh = LineLook._build()
++	var paint := EffectShapes.paint(SharedLook.ROPE)
++	paint.render_priority = 1
++	paint.set_shader_parameter(&"hooked", false)
++	paint.set_shader_parameter(&"cord", SharedLook.CORD)
++	_sling.material_override = paint
++	_sling.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++	_sling.custom_aabb = AABB(Vector3.ONE * -9e4, Vector3.ONE * 18e4)
++	add_child(_sling)
++
++
++func _hang_from_rail(crown: Vector3) -> void:
++	var under := _rail - crown.y
++	var round_it: Array[Vector2] = [Vector2.ZERO, Vector2(-RAIL.x, under), Vector2(-RAIL.x, under + RAIL.y), Vector2(RAIL.x, under + RAIL.y), Vector2(RAIL.x, under), Vector2.ZERO]
++	var rope := PackedVector3Array()
++	for k in LineLook.PLACES:
++		var along := k / float(LineLook.PLACES - 1) * (round_it.size() - 1)
++		var from := mini(int(along), round_it.size() - 2)
++		var at := round_it[from].lerp(round_it[from + 1], along - from)
++		rope.append(crown + Vector3(at.x, at.y, 0.0))
++	(_sling.material_override as ShaderMaterial).set_shader_parameter(&"rope", rope)
++
++
++func _on_its_way() -> Vector3:
++	var spent := facts.seconds - _gone_at
++	if _legs.is_empty():
++		return _from.lerp(_to, smoothstep(0.0, 1.0, spent / LOWERS))
++	var at := LaneMap.point(_legs[0]["to"])
++	for i in range(1, _legs.size()):
++		at = at.lerp(LaneMap.point(_legs[i]["to"]), smoothstep(0.0, 1.0, spent / float(_legs[i]["in"])))
++		spent -= float(_legs[i]["in"])
++		if spent <= 0.0:
++			break
++	return at
++
++
+ func _physics_process(delta: float) -> void:
+ 	if facts == null:
+ 		return
+@@ -146,7 +203,9 @@ func _process(_delta: float) -> void:
+ 		return
+ 	if load_ == null:
+ 		if _gone_at > -INF:
+-			_bell.global_transform = Transform3D(Basis.IDENTITY, _from.lerp(_to, smoothstep(0.0, 1.0, (facts.seconds - _gone_at) / LOWERS)))
++			_bell.global_transform = Transform3D(Basis.IDENTITY, _on_its_way())
++			if _sling != null:
++				_hang_from_rail(_bell.global_position)
+ 		return
+ 	if not is_instance_valid(load_) or not is_instance_valid(other):
+ 		return
+diff --git a/kitewake/flights/two_kites.json b/kitewake/flights/two_kites.json
+index 3dc36ea..634b1b3 100644
+--- a/kitewake/flights/two_kites.json
++++ b/kitewake/flights/two_kites.json
+@@ -39,10 +39,17 @@
+       "checkpoint": {"position": [1055, 214, 2190], "yaw": 180, "speed": 27, "kites": {"barnaby": {"position": [1041, 214, 2190], "yaw": 180, "pitch": 0, "speed": 27}}},
+       "gusts": [{"when": {"since": 0.5}, "who": "barnaby", "lift": 2.7, "seconds": 6.5}],
+       "note": "He is lifted while you go down: whoever does not look at him and wait loses the bell here."},
+-    {"id": "hangs", "piece": "until", "when": {"since": 3.5},
+-      "others": {"barnaby": {"pilot": "racer", "patience": 0, "path": [{"fly": [1090, 215, 2760]}, {"fly": [1300, 230, 2900]}, {"fly": [1500, 240, 2700]}]}}}
++    {"id": "hangs", "piece": "held_view", "camera": [1077, 163, 2486], "at": [1070, 166, 2530], "seconds": 4.5,
++      "until_said": "a2_f21_200",
++      "load": [{"to": [1070, 161.7, 2521]}, {"to": [1070, 161.7, 2521], "in": 1}, {"to": [1070, 161.7, 2530], "in": 1.6}], "rail": 162.9,
++      "kites": {
++        "player": {"position": [1096, 187, 2541], "yaw": 176, "speed": 24, "path": [{"fly": [1101, 193, 2620], "under": 24}, {"fly": [1106, 200, 2720], "under": 24}, {"fly": [1150, 210, 2900]}]},
++        "barnaby": {"position": [1048, 176, 2526], "yaw": 198, "speed": 24, "path": [{"fly": [1026, 187, 2590], "under": 24}, {"fly": [1000, 205, 2670], "under": 24}, {"fly": [950, 225, 2900]}]}
++      },
++      "note": "The roof is closed: the bell hangs from the tower's own rail outside the arch and rolls in along it."}
+   ],
+-  "linger": 1,
++  "linger": 0,
++  "cuts_words": true,
+ 
+   "lines": [
+     {"say": "a2_f21_210", "when": [{"spilt": 3}, {"back": 3, "falls": 1}]},
+diff --git a/kitewake/tests/test_flights_bell.gd b/kitewake/tests/test_flights_bell.gd
+index c27a0e6..be962ff 100644
+--- a/kitewake/tests/test_flights_bell.gd
++++ b/kitewake/tests/test_flights_bell.gd
+@@ -56,6 +56,49 @@ func test_from_the_checkpoints(t: Check) -> void:
+ 		t.ok(how["ended"], "home from \"%s\"" % step)
+ 
+ 
++## The last picture: one camera that stands still, the same after a fall, four to six seconds, and no key but a fresh press ends it.
++func test_closing_view(t: Check) -> void:
++	var first := Vector3.INF
++	for what: String in ["alone", "falls", "stick", "held", "skips"]:
++		var seen := {"barnaby": Vector3.INF, "said": false, "cameras": {}, "fell": what != "falls"}
++		var watch := func() -> void:
++			if Game.world == null or Game.world.runner == null or Game.world.player == null or Game.phase != Game.FLYING:
++				return
++			var facts: FlightFacts = Game.world.runner.get(&"facts")
++			if facts == null:
++				return
++			if facts.step == "down" and facts.in_step > 1.0:
++				if not seen["fell"]:
++					seen["fell"] = true
++					(Game.world.player as Kite).lose_hull(1000.0, "rock")
++				elif what == "held":
++					Input.action_press(&"bell")
++				elif what == "stick":
++					Input.action_press(&"steer_right")
++			elif facts.step == "hangs":
++				var camera := Game.world.get_viewport().get_camera_3d()
++				seen["cameras"][[camera.name, camera.global_transform]] = true
++				if facts.in_step >= 2.0 and not seen["barnaby"].is_finite():
++					seen["barnaby"] = facts.kites["barnaby"].position
++				seen["said"] = facts.is_true({"after": "a2_f21_200"})
++				if what == "skips" and facts.in_step >= 1.0:
++					Input.action_press(&"bell")
++		var how := await _fly(t, Bearer.new("beginner", 1, "through"), 120.0, "down", watch)
++		for action: StringName in [&"bell", &"steer_right"]:
++			Input.action_release(action)
++		# The last step's own time: the clock goes back after a fall.
++		var took: float = how["steps"][-1] - how["steps"][-2] if how["steps"].size() > 1 else 0.0
++		_tell("closing view, %s, %.1f s of it" % [what, took], how)
++		t.ok(how["ended"] and how["falls"] == int(what == "falls"), "%s: home, and nobody falls in the last picture" % what)
++		t.equal(seen["cameras"].size(), 1, "%s: one camera, and it stands still" % what)
++		t.ok(took > 0.9 and took < 1.6 if what == "skips" else took >= 4.0 and took <= 6.0, "%s: %.1f s" % [what, took])
++		if what != "skips":
++			t.ok("a2_f21_200" in how["spoken"] and seen["said"], "%s: \"We're level\" is over before the end" % what)
++			if not first.is_finite():
++				first = seen["barnaby"]
++			t.ok(first.distance_to(seen["barnaby"]) < 1.0, "%s: Barnaby is where he always is" % what)
++
++
+ ## A fall: the bell is taken anew, and nobody is left with two of them.
+ func test_fall(t: Check) -> void:
+ 	var seen := {"fell": false, "bells": 0, "loads": 0}
+diff --git a/kitewake/tests/test_flights_data.gd b/kitewake/tests/test_flights_data.gd
+index af8e994..0b7eacc 100644
+--- a/kitewake/tests/test_flights_data.gd
++++ b/kitewake/tests/test_flights_data.gd
+@@ -4,7 +4,7 @@ extends RefCounted
+ ## node kitewake/tools/test.mjs flights_data
+ 
+ const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
+-		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
++		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
+ 
+ 
+ func test_every_flight(t: Check) -> void:

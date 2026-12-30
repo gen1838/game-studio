@@ -1,0 +1,15 @@
+Seventh test job of levels B for the main PC, 30 December 2026: flight 20, twenty flights per player type
+=========================================================================================================
+
+Branch: main as soon as flights 21 and 20 (handover-21, handover-20) are in it. files/ is empty on purpose.
+One flight needs about 30 s here, so each line is split in three. Nine commands, each with its own row file (KITEWAKE_FLOWN).
+Do not set KITEWAKE_LONG.
+
+  test_flights_metal.gd:test_metal_expert      KITEWAKE_FROM=0  KITEWAKE_MANY=7
+  the same                                     KITEWAKE_FROM=7  KITEWAKE_MANY=7
+  the same                                     KITEWAKE_FROM=14 KITEWAKE_MANY=6
+  test_flights_metal.gd:test_metal_beginner    the same three
+  test_flights_metal.gd:test_metal_clumsy      the same three
+
+The designer's limits for the sum of three, "without a lost wave" in the METAL rows: expert 19 of 20, beginner 14, clumsy 8.
+A single command says FAIL when one of its flights is not home; what counts is the sum. If one is stopped after 300 s, send its rows all the same.

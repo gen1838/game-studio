@@ -1,0 +1,14 @@
+Sixth test job of levels B for the main PC, 30 December 2026: flight 21, five flights per player type
+====================================================================================================
+
+Branch: main as soon as flight 21 (handover-21) is in it. files/ is empty on purpose.
+KITEWAKE_LONG=1, one command for each line, a row file (KITEWAKE_FLOWN) for each. Send back what each printed and its rows.
+
+  test_flights_bell.gd:test_bell_expert
+  test_flights_bell.gd:test_bell_beginner
+  test_flights_bell.gd:test_bell_clumsy
+  test_flights_bell.gd:test_bell_round_expert
+  test_flights_bell.gd:test_bell_round_beginner
+  test_flights_bell.gd:test_bell_round_clumsy
+
+If one is stopped after 300 s, send its rows all the same.

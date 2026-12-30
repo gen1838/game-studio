@@ -1,0 +1,29 @@
+Flight 27, Worst Pilot's Pace: first version of the whole flight. Based on main 8712013; 27.patch applies cleanly to d797f2d too.
+
+Land it only if every line in /tmp/claude-0/s/599889995537/scratchpad/levels/f27/RESULT.txt says PASS. That run was still waiting
+for its turn when these files were laid down: the merged version is NOT_RUN. If the file is gone, run it again from the root:
+  node kitewake/tools/test.mjs --only test_flights_crossing,test_flights_data,test_pilots_follower,test_pilots_twelve,test_flights_three
+
+Either    git apply project/levels/handover-27/27.patch
+or        copy kitewake/ over main, if main has not touched these files since 8712013.
+
+New       flights/worst_pilots_pace.json; flights/pieces/gather.gd, ringer.gd, all_home.gd; tests/test_flights_crossing.gd
+Changed   flights/pieces/piece.gd   three names; line_up()
+          flights/facts.gd          missing, roll, fetches, found_him, rang_twice; and flight 11's "trap"
+          flights/runner.gd         step field "great_bell"; checkpoint "line": true
+          flights/bells.gd          "own": a bell that rings by itself every n seconds
+          pilots/follower.gd, pilots/README.md, tests/test_pilots_follower.gd   npc's files. npc agreed to waits / wait_here() / join();
+                                    the later join(most), waits_for_you(), _join_the_end(), the hurry up to 54 m/s and the
+                                    mend after a restart are not yet shown to npc: npc must read them.
+          tests/test_flights_data.gd   "roll" is an allowed field
+make27.py wrote the JSON (its output path is a scratch folder). From now on the JSON is the source.
+
+Last run that ended, before the last changes (scripted pilots, one flight each): 5 of 5 checks passed; clumsy 241 s, none lost
+before the sun; beginner 241 s, a few lost and found; expert 303 s, all twelve lost once (cause mended since, not flown);
+whoever rushes 426 s, all lost, as wanted. Everyone came home, no falls.
+
+Changed since and NOT_RUN: gather joins near a group's place; all_home moves only kites more than 500 m from the deck;
+lines 260, 270, 280, 440 no longer wait for the sun; gentle pilots may wait for the missing once; the merge; safe starts.
+
+Falls short: no rock at Vesna's gap, only falling air. Kites that have landed simply vanish after 7 s. No mirror lamps yet.
+About 4 minutes flown, 8 planned. Nobody has seen a picture of it, and no person has flown it.
