@@ -30,7 +30,7 @@ NEW = {
     "#9cb8a3": ("#9fbea8", METAL), "#86a894": ("#8aae99", METAL), "#7ea4b8": ("#7a9bb8", WOOD), "#87adc1": ("#86a5bf", WOOD), "#557287": ("#6488a6", WOOD), "#5c798e": ("#6c90ad", WOOD),
     "#f3e2c0": ("#efe2c8", METAL), "#d2b272": ("#d9b56a", CLOTH), "#8f9596": ("#979da0", METAL), "#93a7ae": ("#9bb0b8", METAL)}
 SKIN = {"worn": ("#ad8f50", METAL), "roof": ("#d6ba78", STRAW), "wall": ("#f1ede4", PLASTER)}
-OWN = {"wind_flag_cloth": {"#f3e2c0": ("#f1e3c6", THIN), "#d2b272": ("#d9b56a", THIN)}, "hoist_car": {"#cdb58a": ("#cfae80", WOOD)}, "drum": {"#f3e2c0": ("#efe2c8", WOOD)}}
+OWN = {"wind_flag_cloth": {"#f3e2c0": ("#f1e3c6", THIN), "#d2b272": ("#d9b56a", THIN)}, "hoist_car": {"#cdb58a": ("#cfae80", WOOD)}, "drum": {"#f3e2c0": ("#efe2c8", WOOD)}, "drum_iron": {"#f3e2c0": ("#efe2c8", WOOD)}}
 # The other islands keep their own colours, a little brighter and fuller; today's colours of each, and of what. Walls and roofs as the houses there.
 WOODS, IRONS = "#8a7358 #7c6955 #99815f #c9b48a", "#575352 #4d4a45 #6a6562 #5f5b59 #787370"
 ISLAND = {
@@ -60,6 +60,12 @@ ISLAND["great"] = ({METAL: IRONS + " #6f6b69 #8b8683 #ad8f50 #7f6839 #8d7546 #d0
 ISLAND["crate"] = ({WOOD: "#4b3b30 #4a3b31 #8a7358 #7c6955 #99815f", METAL: IRONS, STRAW: "#d8bd78", LEATHER: "#9a5f3c #3f6f73 #8a7a55 #7a4a32 #4f6a86 #a86d4a #885840 #4d7d81 #988863 #5d7894", CLOTH: "#6f4f6d #5d4160 #ead9bf #c08f3c #a97b32 #8f6a35 #4b3750 #775775 #c89744 #93805c #f2ede1 #d9d3c6"}, {})
 ISLAND["tally"] = ({WOOD: WOODS, STONE: "#c2b9a7 #cfc7b6 #d5cdb9 #b3ab9b", CLOTH: "#f3e2c0 #d2b272", METAL: IRONS + " #6f6b69 #7d7875 #d0b577 #c3a668 #9c8965 #b99a58 #38352f"}, {"wall": ("#e6bd82", CLAY), "roof": ("#d6805f", CLAY)})      # as Halfloaf's tower
 LAID = {"clock": RUBBLE, "far_clock": RUBBLE, "furnace": BLOCKS, "far_furnace": BLOCKS}      # large stone bodies laid in courses by the shader (so_courses), as the houses beside them
+# Copper belongs to Doorstep only: Ladle's metal is dark iron, its leather a dull dark brown. Today's colour: exactly this one.
+IRON = {"#575352": "#4a4d52", "#4d4a45": "#43464b", "#6a6562": "#5b5e63", "#5f5b59": "#525559", "#787370": "#6b6e72"}
+TUBS = {"#b86d4b": "#4a4d52", "#d28c64": "#6b6e72", "#af7e5d": "#4a4d52", "#a27253": "#43464b", "#b78665": "#6b6e72", "#bd8b68": "#6b6e72"}
+EXACT = {"furnace": (IRON, METAL), "bellows": ({**IRON, **TUBS}, METAL), "drum_iron": ({**IRON, **TUBS}, METAL), "bellows_lung": (IRON, METAL)}
+HIDE = {"bellows_lung": {"#754a31": "#473d37", "#93613f": "#5a4e46"}}
+MADE_FROM = {"drum_iron": "drum"}
 rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 known = {}
 
@@ -82,6 +88,9 @@ def newer(name, material, old):
             known[key] = np.clip(rgb(new) * (c.mean() / 255) ** .6, 0, 255) / 255, kind
         elif material == "lamp":
             known[key] = c / 255, GLOW
+        elif own := [(q, table, kind) for table, kind in (EXACT.get(name, ({}, METAL)), (HIDE.get(name, {}), LEATHER)) for q in table if abs(rgb(q) - c).max() <= 3]:
+            q, table, kind = own[0]
+            known[key] = rgb(table[q]) / 255, kind
         elif island:
             kind = min((((rgb(q) - c) ** 2).sum(), k) for k, qs in island[0].items() for q in qs.split())[1]
             known[key] = raised(c, kind) / 255, kind
@@ -327,7 +336,10 @@ if __name__ == "__main__":
     out = os.environ["PROPS_OUT"]
     for name in sys.argv[1:]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        bpy.ops.import_scene.gltf(filepath=next(p for p in (os.path.join(q, name + ".glb") for q in (os.environ.get("SOURCE", ""), GAME, WAITING)) if os.path.exists(p)))
+        bpy.ops.import_scene.gltf(filepath=next(p for p in (os.path.join(q, MADE_FROM.get(name, name) + ".glb") for q in (os.environ.get("SOURCE", ""), GAME, WAITING)) if os.path.exists(p)))
+        if name in MADE_FROM:
+            for o in bpy.data.objects:
+                o.name = o.name.replace(MADE_FROM[name], name)
         old = shape()
         report = []
         for o in [o for o in bpy.data.objects if o.type == "MESH"]:
