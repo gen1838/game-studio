@@ -8,7 +8,7 @@ By `designer`, 2026-12-30. **Decided: design A, with 10 s from whistle to theft.
 | Beginner | 5 of 5 | 52 of 60 | 268 s |
 | Expert | 5 of 5 | 50 of 60 | 278 s |
 
-With 8 s the beginner managed 3 of 5. The weak place is ahead of Ilka, where the thief whistles behind the player's back: beginners stopped 16 of 24 from there, 36 of 36 from beside or behind her. So every wave starts with the player 60 m behind her, and the hint says to stay there.
+With 8 s the beginner managed 3 of 5. The weak place is ahead of Ilka, where the thief whistles behind the player's back: beginners stopped 16 of 24 from there, 36 of 36 from beside or behind her. So every wave starts with the player 60 m behind her, and the hint says to stay there. Straight behind and 20 m above, Tam's kite hid her (picture by levels B); now being tried: 15 m to the left, 5 m above. The whole flight takes about 6 minutes without a lost wave (levels B, simulated); limit with restarts: 9.
 
 ## What was tried (npc, simulated)
 
@@ -39,7 +39,7 @@ So the raider has to stay near, in front of the player, for long enough. That is
 | Expert | 5 | 19 |
 | Nobody there | 0 | 0 |
 
-**Texts:** goal stays. Hint 1 and line 110 need new words ("Right behind you!" is no longer true). Unused: hint 2, 170, 220, 230.
+**Texts** (narrative): goal stays. Hint: "Stay behind {ilka}. They drop back to steal." 110: "{ilka}! Right in front of you!" 120: "Yes. Lovely view." 130 comes when the first thief is over, 140 and 180 at the first and second theft. Unused: hint 2, 170, 220, 230.
 
 ## B. The fallback
 

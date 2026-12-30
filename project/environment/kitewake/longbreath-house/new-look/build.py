@@ -29,10 +29,10 @@ def snow(t,old): # the small houses: thin lines on beams, lintels and sills, a f
         if any(q is None or abs(q.z-p[0].z)>.4 for q in R): continue
         bm=bmesh.new(); c=bm.verts.new(p[0]+Vector((0,0,.05))); L=[bm.verts.new(q+Vector((0,0,.012))) for q in R]; [bm.faces.new((c,L[k],L[(k+1)%7])) for k in range(7)]; h.add(bm,SNOW,False); got+=1
 # Snow lies along the ridge, in one field on the lee side (-x here: left of the door; on the store behind the house), a little on the lean-to roofs and on the chimney. The hearth has melted the rest.
-def lying_snow(h,old,seed,far=None): # laid over the finished roof; the same shapes near and far
+def lying_snow(h,old,seed,far=None,turn=1): # turn -1: the field lies on the other roof side (the _b houses) # laid over the finished roof; the same shapes near and far
     from mathutils.bvhtree import BVHTree
     tr=BVHTree.FromPolygons([tuple(p) for p in h.v],[tuple(q) for q in h.f]); ph=np.random.default_rng(seed).uniform(0,6.28,8); swap=False; M=lambda x,y,z:(y,x,z) if swap else (x,y,z); box=lambda n,q=old:[(V(*M(*o['v'].min(0))),V(*M(*o['v'].max(0)))) for o in q.solids if o['name']==n]
-    P=box('pole'); a,b=np.min([p[0] for p in P],0),np.max([p[1] for p in P],0); swap=bool((b-a)[0]>(b-a)[1]); P=box('pole'); a,b=np.min([p[0] for p in P],0),np.max([p[1] for p in P],0); LEE=1 if swap else -1 # everything below is written for a ridge along y
+    P=box('pole'); a,b=np.min([p[0] for p in P],0),np.max([p[1] for p in P],0); swap=bool((b-a)[0]>(b-a)[1]); P=box('pole'); a,b=np.min([p[0] for p in P],0),np.max([p[1] for p in P],0); LEE=turn*(1 if swap else -1) # everything below is written for a ridge along y
     xr=(a[0]+b[0])/2; y0,y1=a[1]+.22,b[1]-.22; ch=box('chimney',far or old) or box('chimney'); c0,c1=(np.min([p[0] for p in ch],0),np.max([p[1] for p in ch],0)) if ch else (None,None)
     def z(x,y,top): q=tr.ray_cast(Vector(M(x,y,top)),Vector((0,0,-1)),6.)[0]; return None if q is None else q.z
     def over(x,y,top,ex,ey,k): # the highest shingle round about, so that none comes through the snow
@@ -46,7 +46,7 @@ def lying_snow(h,old,seed,far=None): # laid over the finished roof; the same sha
             for j,x in enumerate(R):
                 low=not far and (i in (0,len(Y)-1) or j in edge); u,v=z(x-.2,y,top),z(x+.2,y,top); k=0 if None in (u,v) or abs(u-v)>1.1 else (v-u)/.4; q=over(x,y,top,.12,ey,k)
                 if q is None: return print('Error: no roof under the snow at',round(x,2),round(y,2))
-                row.append((x,y,q+(-.035 if low else .085 if far else .065)))
+                row.append((x,y,q+(-.035 if low else .085 if far else .065 if turn>0 else .095)))
             G.append(row)
         bm=bmesh.new(); W=[[bm.verts.new(M(*p)) for p in row] for row in G]; F=[bm.faces.new(q) for A,B in zip(W,W[1:]) for q in zip(A,B,B[1:],A[1:])]; bm.normal_update()
         if sum(q.normal.z*q.calc_area() for q in F)<0: bmesh.ops.reverse_faces(bm,faces=F)
@@ -70,7 +70,7 @@ def lying_snow(h,old,seed,far=None): # laid over the finished roof; the same sha
     if ch: # two sides of the rim
         zt=c1[2]; e=.11; A=((c0[0]+.015,c0[1]+.02,c0[0]+e,c1[1]-.10),(c0[0]+e+.01,c0[1]+.015,c1[0]-.14,c0[1]+e))
         for a0,b0,a1,b1 in A: h.hull([V(*M(x+(m*.02 if x==a0 else -m*.02),y+(m*.02 if y==b0 else -m*.02),zt+k)) for m,k in ((0,-.01),(1,.045)) for x in (a0,a1) for y in (b0,b1)],SNOW,0,open=lambda p:p[2]<zt)
-def make(name,i):
+def make(name,i,turn=1):
     near,farm,o={**breath.BUILD,**breath_row.BUILD}[name]; big=name=='longbreath_house'
     def f():
         old=near(); t=Turned(old,LOOK,False,120+i,cut=False,amp=.01)
@@ -81,6 +81,11 @@ def make(name,i):
         print(name,'near parts',sorted(t.count.items(),key=lambda q:-q[1])[:9]); q=farm()
         for s in q.solids:
             if not big and s['name']=='door': s['v']=s['v']-V(0,.08,0) # the beam runs behind the door here, as in the near model
-        r=Turned(q,LOOK,True,120+i,marks=False); lying_snow(t.h,old,120+i); lying_snow(r.h,old,120+i,q); return t.h,r.h,o
+        r=Turned(q,LOOK,True,120+i,marks=False)
+        if name=='longbreath_tall': # the common script takes the chimney's left side for hidden here
+            c=[s for s in q.solids if s['name']=='chimney'][0]['v']; a,b=c.min(0),c.max(0); bm=bmesh.new(); F=bm.faces.new([bm.verts.new(p) for p in ((a[0],b[1],a[2]),(a[0],a[1],a[2]),(a[0],a[1],b[2]),(a[0],b[1],b[2]))]); bm.normal_update(); F.normal.x>0 and F.normal_flip(); r.h.add(bm,('#868580',14),False)
+        lying_snow(t.h,old,120+i,None,turn); lying_snow(r.h,old,120+i,q,turn); return t.h,r.h,o
     return f
-export(HERE,{n:make(n,i) for i,n in enumerate({**breath.BUILD,**breath_row.BUILD})},sys.argv[1:])
+ALL={n:make(n,i) for i,n in enumerate({**breath.BUILD,**breath_row.BUILD})}
+ALL.update({n+'_b':make(n,i,-1) for i,n in enumerate({**breath.BUILD,**breath_row.BUILD}) if n in breath_row.BUILD}) # the same houses for places where the wind comes from the other side
+export(HERE,ALL,sys.argv[1:])

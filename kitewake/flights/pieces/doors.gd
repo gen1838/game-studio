@@ -5,7 +5,8 @@ extends FlightPiece
 ## or the door counts as heard out, else TALK. Whoever flies off earlier has been there too.
 ## "sent": true offers only doors whose letter went out (flags.post_sent) and those under "always".
 ## "answered": true writes the doors into flags.post_answered when the flight is won.
-## Lines ask {"door": "nell"}: he stands there now, or {"visited": "nell"}: he has been there.
+## Lines ask {"door": "nell"}: he stands there now, or {"visited": "nell"}: he has been there,
+## or {"door_left": "nell"}: that one is still to come.
 ## A fall costs nobody a door: each one is a checkpoint, in the air behind its deck.
 
 const TALK := 6.0
@@ -37,6 +38,7 @@ func tick(delta: float) -> StringName:
 			_visit(_at)
 	elif _at != "":
 		_at = ""
+	facts.doors_left = _open()
 	var heard: bool = _at == "" or _stood >= float(step.get("talk", {}).get(_at, TALK))
 	return DONE if _open().is_empty() and heard else &""
 

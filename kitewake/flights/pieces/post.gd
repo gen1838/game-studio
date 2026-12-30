@@ -10,6 +10,8 @@ const TALK := 5.0
 ## Passed: so many metres farther away than at the nearest, or than at the start.
 const PASSED := 160.0
 const PATIENCE := 120.0
+## Metres from the deck in which one lines up for it.
+const APPROACH := 450.0
 
 var _nearest := INF
 var _stood := 0.0
@@ -35,3 +37,9 @@ func tick(delta: float) -> StringName:
 
 func target() -> Vector3:
 	return facts.map.place(step["on"])
+
+
+## The way down begins with a way out, often away from the deck. Near it the arrow still helps, but nobody says "wrong way".
+func is_high() -> bool:
+	var from: Vector3 = player().position - target()
+	return Vector2(from.x, from.z).length() < APPROACH

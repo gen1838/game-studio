@@ -167,10 +167,14 @@ func _hunt(t: Check, who: String, make: Callable) -> Array:
 	var took: Array = []
 	for number in 10:
 		var hunt: Array = []
+		var track: Array = []
 		var watch := func() -> void:
 			if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null or Engine.get_physics_frames() % 60 != 0:
 				return
 			var facts: FlightFacts = Game.world.runner.get(&"facts")
+			if Engine.get_physics_frames() % 300 == 0:
+				var goose: Variant = facts.loads["crate_goose"]["at"] if facts.loads.has("crate_goose") else null
+				track.append("%.0f s he %s, she %s, %s" % [facts.seconds, Vector3i(facts.player.position), Vector3i(goose) if goose is Vector3 else "gone", facts.step])
 			if facts.loads.has("crate_goose") and not facts.loads["crate_goose"]["hooked"]:
 				var off: Vector3 = facts.loads["crate_goose"]["at"] - facts.player.position
 				if off.length() < 60.0:
@@ -178,6 +182,8 @@ func _hunt(t: Check, who: String, make: Callable) -> Array:
 		var how := await Pilots.fly(t, "the_goose", func(_map: LaneMap, _step: int) -> Object: return make.call(number + 1), 240.0, 1, watch, "goose")
 		print("NOTE %s %d near her, second:metres/above/speed: %s" % [who, number + 1, " ".join(hunt)])
 		took.append(snappedf(how["steps"][0], 0.1) if not how["steps"].is_empty() else 240.0)
+		if took[-1] > 90.0:
+			print("NOTE %s %d took long, every five seconds: %s" % [who, number + 1, " | ".join(track)])
 	print("FLOWN The Goose, ten times %s: %s" % [who, took])
 	took.sort()
 	return took
@@ -317,7 +323,7 @@ class Catcher:
 		return asked
 
 	func _land(kite: Node3D, deck: Dictionary) -> Vector3:
-		if deck["at"] != _deck: # another deck, another approach
+		if deck["at"].distance_to(_deck) > 20.0: # another deck, another approach. Some pilots aim beside the middle
 			_deck = deck["at"]
 			_final = false
 		if not _final and Steering.lined_up(kite, deck):

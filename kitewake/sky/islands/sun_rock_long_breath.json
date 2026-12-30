@@ -1,0 +1,13 @@
+{
+  "seed": 31, "cell": 1.4, "triangles": [16000, 3000],
+  "colours": {"rock_a": "#7f8087", "rock_b": "#565a66", "crack": "#262a38", "grass_a": "#8a8f78", "grass_b": "#6f7564", "wall": "#ffffff", "roof": "#82807b", "trim": "#6b5442", "rim": "#b9bdc4"},
+  "band": 0.05, "columns": 1.0, "grass_above": 900,
+  "shelf": null, "root": null,
+  "extra": [
+    {"kind": "pillars", "at": [0, 0, 0], "soft": 0.3, "seed": 4, "wide": 6.0, "uneven": 2.4, "lobes": 0.2, "beds": [-12, -28],
+     "top": [[0, 9], [8, 6], [16, 3], [28, 0], [38, -2]],
+     "base": [[0, -54], [8, -46], [16, -34], [26, -20], [38, -9]]}
+  ],
+  "limewash": [],
+  "props": []
+}

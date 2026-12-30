@@ -1,0 +1,21 @@
+Flights 9, 10 and 10b move up to flights/. On main 64a9f44.
+
+now/        copy kitewake/ over main, and delete kitewake/flights/unfinished/stop_thief.json and answers_home.json
+with-reef/  only together with or after environment B's reef (scratchpad env-b/handover-long-breath-ladle-reef/): copy kitewake/
+            over main, and delete kitewake/flights/unfinished/two_bells.json
+
+now
+- stop_thief.json (9), answers_home.json (10b): moved, their tests renamed. the_goose.json: "next" is stop_thief.
+- answers_home.json: "surprise" taken out, there is no enemy in it.
+- unfinished/lamp_at_sunday.json (14): "surprise": false now stands with each raider. For the whole flight it did nothing.
+  unfinished/nobody_saw.json (13): the same useless field taken out.
+- test_flights_data.gd: a racer who flies round and round (the thief in 9) needs no "race_to".
+
+with-reef
+- two_bells.json (10): the baked reef instead of its own rocks; bells on rocks 5 m lower, where they are seen.
+- After a fall in the second or the fourth pair the kite began towards a tall rock and hit it within five seconds. Mended.
+
+Tested in one copy, main 64a9f44's flights with the reef: 31 checks passed, 0 failed (data, pieces, 9, 10, 10b, 13, 14).
+Not tested: now/ without the reef in one run with the last changes.
+
+11 stays in unfinished: see project/levels/flight-11/JOB.txt.

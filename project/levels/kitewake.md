@@ -121,15 +121,16 @@ The hand-over copy is `/tmp/claude-0/s/599889995537/scratchpad/levels/mh` (main 
 | Flight | State | Figures | Still to do |
 |---|---|---|---|
 | 8 | in main since 2628d88 | – | one PC run of ten took 159 s (limit 90); the check now prints where he was |
-| 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | flown on the baked Ladle, in `handover-flights-9-to-15/` |
-| 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in `handover-flights-9-to-15/` |
+| 10 | passes on the baked Ladle and reef | 82–104 s, one knock | moves up with the reef: `handover-up-9-10-10b/with-reef/` |
+| 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in `handover-up-9-10-10b/now/` |
 | 15 | passes, usual three pilots too | careful 97–98, beginner 99–104, clumsy 117–122 s; wrong side costs 27–36 s | in the PC package; fly again after Goat island's bake |
-| 9 | passes on Halfloaf's second bake, 4 of 4 | careful 106–188, beginner 105–182, clumsy 135–215 s, no falls | in `handover-flights-9-to-15/` |
+| 9 | passes on Halfloaf's second bake, 4 of 4 | careful 106–188, beginner 105–182, clumsy 135–215 s, no falls | in `handover-up-9-10-10b/now/` |
 | 16 | passes on Halfloaf's second bake: 5 of 5 | 206 and 252 s | once more after Goat island's bake, then hand over |
 | 13 | done: gaps of 200 m, new rounds for the lamps | careful 137, beginner 139, clumsy 140 s, never caught, no falls; whoever rushes is caught, 4 of 4 from the start and from each cloud | in `handover-flights-9-to-15/` |
 | 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | in `handover-flights-9-to-15/`; pale edge at night before qa |
-| 11 | done, 14 of 15 win; second turn left out, his bell is a gamble (designer) | expert 117–145, beginner 148–312, clumsy 254–382 s, one of five not in 600 s | in `handover-flights-9-to-15/` |
-| 18 | one flight per kind of player: all won, no falls | clumsy 63, beginner 62, expert 77 s; whistles 2, 2, 4, stopped by rock 0, 0, 1 | series of five on the PC: `project/levels/flight-18/JOB.txt`. Open: is it won without using the rocks? |
+| 11 | open: five fights do not decide it | clumsy won 4 of 5, then 3 of 5; at the bell 4 falls, then none | 20 a line on the PC: `project/levels/flight-11/JOB.txt`, then the designer |
+| 18 | one flight per kind of player: all won, no falls | clumsy 63, beginner 62, expert 77 s; whistles 2, 2, 4, stopped by rock 0, 0, 1 | series of five on the PC: `project/levels/flight-18/JOB.txt`. One clumsy fight each: rocks 63 s, slips 183 s, open not won in 240 s. Open: line 140 is said too seldom |
+| 23 | built but for the way through the rock, in `project/levels/flight-23/`; new piece `listen` | the search alone: expert 38, beginner 39–67, clumsy 35–48 s, all found him, no falls | the rock, with Doorstep's second hand-over; Jory's ledge at (-300, 122, -320) for environment A |
 | Crack | A's lighter rock (`light.bin`): 12 of 12 pilots through, no falls | out of the hill in 8–25 s; clumsy 3–5 knocks | once more with houses when A's Doorstep bake is in main |
 
 **"Wrong way" is no longer said within 450 m of the deck** (`land.gd`, `post.gd`), but whoever has flown past the deck is still told; this also holds in flights 1 and 2.
@@ -139,6 +140,8 @@ The hand-over copy is `/tmp/claude-0/s/599889995537/scratchpad/levels/mh` (main 
 **14.** Straight up never reaches the lamp and one alone needs 41 s: both as wanted. With gannet or wren there is one whistle, 59–66 s. Two herons give four whistles (18, 26, 45, 59 s) and 77–84 s.  Designer, 29 December: both raiders are herons, nothing new from npc; column 2.5, cold air 3, start 180 at 27 m/s stay. Limits, five runs a line: beginner median 70–150 s, all light the lamp; clumsy 4 of 5; two whistles in every run, each bird at least once; up outside the column never 260 in 150 s. Never slipping: fly five, write down time and hull, no limit. First one run that prints how far each bolt passes that pilot: npc measured 16–17 hull per attack, I saw 0 (my mistake: hull counts to 100; in truth all six bolts hit, 36 hull). A miss goes to him, no further values. The pale edge at night is still needed before qa. Lines 190, 200 and hint_2 are out.
 
 **For qa, 10b.** At the start the arrow leads to Hob. Fly high over his house without landing: the mountain lies straight ahead. Do you see it in time?
+
+**For qa, 23.** Scripted pilots find Jory in 35 to 67 s. How long do people need? The plan wants one to two minutes; that people take twice as long as our pilots is a guess nobody has measured. Write down seconds from the first white to the white cloth, and whether they understood that they must fly slowly and keep their own bell quiet.
 
 **For qa, 14.** The designer lowered the beginner's limit from 70 to 65 s after the measurement. All figures are simulated, five runs a line; nobody has flown it. Before you begin, the raiders need their pale edge at night. Does the hull on the screen go down when you do not slip?
 

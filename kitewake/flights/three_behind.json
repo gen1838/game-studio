@@ -1,0 +1,72 @@
+{
+  "order": 25,
+  "title": "Three Behind",
+  "about": "Lead {nell}, {gran} and {sten} to {long_breath}.",
+  "story": "a3_f25",
+  "harbour": "long_breath",
+  "sea_level": 120,
+  "time_of_day": 10,
+  "crossbow": false,
+  "race_to": "long_breath.harbour",
+  "islands": ["shrug", "arch", "sunday", "long_breath", "sun_rock_long_breath"],
+  "start": {"position": [70, 250, 560], "yaw": 180, "pitch": 0, "speed": 30},
+
+  "air": [
+    {"id": "lid_a", "kind": "cloud", "at": [60, 440, 900], "size": [620, 90, 900], "note": "High cloud over the first half. Nobody has to go near it."},
+    {"id": "lid_b", "kind": "cloud", "at": [90, 445, 1750], "size": [640, 90, 1000]},
+    {"id": "harbour_air", "kind": "warm", "at": [300, 3740], "radius": 120, "top": 360, "seeds": 300, "shows": "seeds over the sunlit rock before the harbour"}
+  ],
+  "places": {
+    "over_shrug": [70, 275, 1250],
+    "past_sunday": [40, 300, 2250],
+    "sunlight": [118, 310, 3100]
+  },
+
+  "kites": [
+    {"id": "nell", "pilot": "follower", "behind": "player", "lamp": "nell", "start": {"position": [80, 249, 544], "yaw": 180, "speed": 30}},
+    {"id": "gran", "pilot": "follower", "behind": "nell", "lamp": "gran", "start": {"position": [60, 248, 528], "yaw": 180, "speed": 30}},
+    {"id": "sten", "pilot": "follower", "behind": "gran", "lamp": "sten", "torn": true, "start": {"position": [80, 247, 512], "yaw": 180, "speed": 30}}
+  ],
+
+  "steps": [
+    {"id": "out", "piece": "lead", "kite": "sten", "all": ["nell", "gran", "sten"], "place": "over_shrug", "within": 170, "states": ["with", "fading"], "points_back": true,
+      "goal": "a3_f25_goal", "hint": "a3_f25_hint"},
+    {"id": "over", "piece": "lead", "kite": "sten", "all": ["nell", "gran", "sten"], "place": "past_sunday", "within": 170, "states": ["with", "fading"], "points_back": true,
+      "checkpoint": {"position": [70, 275, 1200], "yaw": 180, "speed": 30, "kites": {
+        "nell": {"position": [80, 274, 1184], "yaw": 180, "speed": 30}, "gran": {"position": [60, 273, 1168], "yaw": 180, "speed": 30}, "sten": {"position": [80, 272, 1152], "yaw": 180, "speed": 30}}}},
+    {"id": "sun", "piece": "lead", "kite": "sten", "all": ["nell", "gran", "sten"], "place": "sunlight", "within": 170, "states": ["with", "fading"], "points_back": true,
+      "checkpoint": {"position": [40, 300, 2250], "yaw": 180, "speed": 30, "kites": {
+        "nell": {"position": [50, 299, 2234], "yaw": 180, "speed": 30}, "gran": {"position": [30, 298, 2218], "yaw": 180, "speed": 30}, "sten": {"position": [50, 297, 2202], "yaw": 180, "speed": 30}}}},
+    {"id": "bring", "piece": "bring", "on": "long_breath.harbour", "all": ["nell", "gran", "sten"], "air": "harbour_air",
+      "sides": {"nell": -8, "gran": 8, "sten": 0}, "sinks": {"sten": 165}, "goal": "a3_f25_goal_2", "hint": "a3_f25_hint_2",
+      "checkpoint": {"position": [118, 312, 3150], "yaw": 180, "speed": 30, "kites": {
+        "nell": {"position": [128, 311, 3134], "yaw": 180, "speed": 30}, "gran": {"position": [108, 310, 3118], "yaw": 180, "speed": 30}, "sten": {"position": [128, 309, 3102], "yaw": 180, "speed": 30}}}},
+    {"id": "counted", "piece": "until", "when": [{"after": "a3_f25_260"}, {"since": 15}]}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a3_f25_240", "when": {"back": 3, "falls": 1}},
+    {"say": "a3_f25_250", "when": {"back": 3, "after": "a3_f25_240"}, "repeat": 10},
+    {"say": "a3_f25_100", "when": {"at": 1.5}},
+    {"say": "a3_f25_110", "when": {"after": "a3_f25_100"}},
+    {"say": "a3_f25_120", "when": {"after": "a3_f25_110"}},
+    {"say": "a3_f25_130", "when": {"after": "a3_f25_120", "wait": 1}},
+    {"say": "a3_f25_150", "when": [{"lost_count": 1}, {"lost_count": 2}, {"lost_count": 3}], "repeat": 20, "most": 3},
+    {"say": "a3_f25_160", "when": {"after": "a3_f25_150", "lost_count": 0, "not_done": "sun"}, "repeat": 25, "most": 3},
+    {"say": "a3_f25_290", "when": [
+      {"kite": "nell", "state": "fading", "far": 42, "flag": {"post_answered": "nell"}}, {"kite": "sten", "state": "fading", "flag": {"post_answered": "sten"}},
+      {"kite": "gran", "state": "fading", "flag": {"post_answered": "gran"}}], "repeat": 40, "most": 2},
+    {"say": "a3_f25_140", "when": [{"kite": "nell", "state": "fading", "not_done": "sun"}, {"kite": "gran", "state": "fading", "not_done": "sun"}, {"kite": "sten", "state": "fading", "not_done": "sun"}], "repeat": 25, "most": 2},
+    {"say": "a3_f25_170", "when": {"slower": 20, "after": "a3_f25_130", "not_done": "sun"}},
+    {"say": "a3_f25_180", "when": {"faster": 41, "after": "a3_f25_130"}},
+    {"say": "a3_f25_190", "when": [{"step": "sun", "lost_count": 0, "since": 3}, {"step": "bring"}]},
+    {"say": "a3_f25_200", "when": {"after": "a3_f25_190"}},
+    {"say": "a3_f25_210", "when": {"after": "a3_f25_200"}},
+    {"say": "a3_f25_220", "when": {"after": "a3_f25_210"}},
+    {"say": "a3_f25_230", "when": {"after": "a3_f25_220", "wait": 2}},
+    {"say": "a3_f25_270", "when": {"step": "bring", "near": "long_breath.harbour", "within": 520}},
+    {"say": "a3_f25_280", "when": {"step": "bring", "kite": "sten", "not_higher": -18}, "repeat": 30, "most": 2},
+    {"say": "a3_f25_260", "when": {"done": "bring"}}
+  ]
+}

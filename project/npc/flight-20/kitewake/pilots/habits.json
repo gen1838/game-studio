@@ -56,9 +56,6 @@
     "cloud_look_ahead": { "value": 3, "unit": "s of flight he watches for cloud", "reason": "Guess. He brakes and goes round" }
   },
   "raider": {
-    "steal_time": { "value": 10, "unit": "s from his whistle until he has it, times \"Time to dodge\"", "reason": "Flight 20, npc simulation, 5 fights each: at 8 a beginner came home without losing a wave 3 times, at 10 5 times" },
-    "steal_from": { "value": 45, "unit": "m ahead of her, there he whistles", "reason": "Designer, flight 20" },
-    "steal_speed": { "value": 17, "unit": "m/s while he drops back to her", "reason": "Designer, flight 20: she flies 22, a kite stalls at 14" },
     "heron_follow": { "value": 40, "unit": "degrees/s while shooting", "reason": "Each bolt goes to the circle. At 8 the later ones lag behind it" },
     "heron_cross": { "value": 55, "unit": "degrees between your way and the line to him, at most, to begin", "reason": "npc simulation: when you crossed in front of him, turning the other way did not help" },
     "heron_nearest": { "value": 170, "unit": "m, to begin; from straight behind attack_distance_min", "reason": "npc simulation: with the usual 270 he turned in, was too near, and drew off again for 40 s" },

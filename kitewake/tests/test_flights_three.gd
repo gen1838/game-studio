@@ -2,7 +2,7 @@ extends RefCounted
 ## Flight 25: lead three kites over the lane, then bring them down one by one.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
-const FLIGHT := "unfinished/three_behind"
+const FLIGHT := "three_behind"
 const ALL := ["nell", "gran", "sten"]
 
 var _answered: Array = []
