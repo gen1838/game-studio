@@ -1,0 +1,7 @@
+Held view at the end of 21 (designer, 30 Dec), after 20 is handed over. Step "hangs": one still second camera, made current; no change to world.gd or chase_camera.gd without their owner.
+Cut when the bell is let go; stands still. Bell sinks 3 s (straight from above the tower), hangs still >= 1 s, then harbour. 4-5 s, never > 6 even if somebody talks (line 200 must not hold it).
+Both kites put in fixed places at the cut, both "racer" past/round the tower. From the cut: won; no fall, hull, slip; stick dead. Speed, height, goal hidden; lines may stay.
+Skip: fresh press of any action button from 0.5 s on (held one does not count) -> harbour. No bell stroke.
+1280x720: bell whole, uncovered, >= 80 px high, top of tower round it. Barnaby whole >= 2 s and when bell comes to rest, >= 45 px wide, never before the bell. Tam if free.
+Same picture through / round / after restart. Checks: each way, skip, stick hard over, reduce_motion. Pictures 0.5, 2, 4 s to designer BEFORE it goes in. If both don't fit: bell first, tell him.
+Tower's own bell (great_bell.glb, free clapper) and the tied one: only ONE may show at a time. Look whether environment B's tower holds one.

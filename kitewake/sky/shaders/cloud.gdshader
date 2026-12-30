@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_back, blend_mix, depth_prepass_alpha, shadows_disabled, fog_disabled;
+render_mode unshaded, cull_back, blend_mix, depth_draw_always, shadows_disabled, fog_disabled;
 #include "world.gdshaderinc"
 uniform float soft = 0.5;
 uniform float opacity = 1.0;
@@ -28,11 +28,25 @@ void fragment() {
 		col = mix(col, cloud_lit.rgb, smoothstep(0.62, 0.95, k));
 		float face = clamp(dot(n, v), 0.0, 1.0);
 		col += haze_sun.rgb * pow(1.0 - face, 2.0) * pow(max(dot(-v, sun_dir), 0.0), 3.0) * 0.5; // glowing edge against the sun
+		// Close by all heaps take one colour that goes by the direction you look in and not by their surface: then no heap has
+		// an edge before another, and only soft white is left.
+		float far = length(CAMERA_POSITION_WORLD - wp) + (f - 0.5) * 6.0;
+		float close = smoothstep(85.0, 42.0, far);
+		if (close > 0.0) {
+			float drift = kw_tri(v, v, 0.21) * 0.65 + kw_tri(v, v, 0.6) * 0.35;
+			col = mix(col, mix(cloud_mid.rgb, cloud_lit.rgb, 0.55 + 0.45 * smoothstep(0.25, 0.7, drift)), close); // as bright as the scraps
+		}
 		ALBEDO = an_keep(col);
 		// A soft, uneven outline, but a narrow one: what is half clear hides the heap behind it, and the sky shows as a crack.
-		ALPHA = smoothstep(0.08, 0.08 + soft * 0.3, face + (t - 0.5) * 0.3 + (f - 0.5) * 0.25) * opacity * there;
+		// Close by, where all heaps have one colour, it is narrower still.
+		float edge = smoothstep(0.08, 0.08 + soft * 0.3 * (1.0 - 0.8 * close), face + (t - 0.5) * 0.3 + (f - 0.5) * 0.25);
+		ALPHA = edge * opacity * there;
 		// A heap has no skin: close by it dissolves and the haze takes over, or it would hide the player's kite.
-		ALPHA *= smoothstep(28.0, 75.0, length(CAMERA_POSITION_WORLD - wp));
+		// What is nearly gone writes no depth either: the scraps behind it must show.
+		ALPHA *= smoothstep(16.0, 38.0, far);
+		if (ALPHA < 0.2 * close || edge < 0.5 * close) {
+			discard;
+		}
 		ALBEDO = mix(ALBEDO, h.rgb, h.a);
 	}
 }

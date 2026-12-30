@@ -1,0 +1,21 @@
+Flight 11, Wrong Note: the second series, after "he does not hide beside you" (project/kitewake/design/second-turns.md,
+"After the series of 30 December"). Numbers only, no window. 60 fights: clumsy goes, beginner goes, clumsy refuses, 20 each.
+
+1. Check out branch claude/pc-flights-11b at 21d290f, nothing else. Copy everything in files/ over the root of that checkout.
+   Do not take these files into another state: they belong to 21d290f.
+2. Delete project/levels/flight-11/results/ if it is there.
+3. From the root:   node kitewake/tools/test.mjs --only test_pilots_fergus
+   It must end without FAIL. If not, stop and send back what it says.
+4. From the root:   node project/levels/flight-11/run.mjs 6 20 "" 2
+   6 = fights at once, 20 = fights a line, 2 = minutes after which no new fight starts; the fights in the air still finish.
+   It ends with "MORE: ... fights left" (exit code 2, no error): the same command again, until it ends with "all ran".
+   Change no file in between, or it begins anew.
+
+Must come back: project/levels/flight-11/results/series.txt, whole. It holds for every fight FLOWN, HIDING and SERIES,
+at the end TABLE, EACH and HIDINGS for each line and seven LIMIT lines (six as before, one new: median hull lost, clumsy refuses
+at least 30 below clumsy goes). And the last line on the screen ("all ran" or "... BROKEN").
+
+HIDING = one time he hides: when, how far the player was from his bell then, whether the bell rang, whether the trap sprang.
+The strikes are now counted by Fergus's own signal: before, a trap that sprang in the tick in which he hid was missed.
+
+One attempt: a missed limit changes nothing here. The series goes to the designer, the choice to the owner through the lead.

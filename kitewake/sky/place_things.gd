@@ -29,6 +29,7 @@ static func make(m: IslandMaker, p: Dictionary) -> bool:
 		"fields": _fields(m, p)
 		"rubble": _rubble(m, p)
 		"lane": _lane(m, p)
+		"quilts": _quilts(m, p)
 		"edge_path": _edge_path(m, p)
 		"homesteads": _homesteads(m, p)
 		"sack_poles": _sack_poles(m, p)
@@ -331,11 +332,13 @@ static func _mound(m: IslandMaker, at: Vector3, way: Vector3, size: Vector3) -> 
 			ring.append(on)
 		rings.append(ring)
 	var top := at + Vector3.UP * size.y * 1.04
+	var first := m._kit.s.v.size()
 	for i in ROUND:
 		var j := (i + 1) % ROUND
 		for k in 3:
 			m._kit.s.quad(rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i], SNOW)
 		m._kit.s.tri(top, rings[3][i], rings[3][j], SNOW)
+	_no_moss(m, first)
 
 
 ## Washing across a way for kites, between two masts that stand clear of it. Nothing of it is solid.
@@ -777,6 +780,16 @@ static func _before(x: Transform3D, door: Array, side: float, out_by: float) -> 
 	return x * (Vector3(door[0], 0.05, door[1]) + Basis(Vector3.UP, door[3]) * Vector3(side, 0.0, out_by))
 
 
+## Snow stays on the side of a roof that the wind does not reach. "snow_side" in pieces.json says where a house has it,
+## [x, z] in the house's own metres, and "other_side" names the same house with the snow on the other side.
+static func _in_lee(kind: String, x: Transform3D) -> String:
+	var about := SkyPieces.about(kind)
+	if not about.has("snow_side"):
+		return kind
+	var side := x.basis * Vector3(about["snow_side"][0], 0.0, about["snow_side"][1])
+	return about["other_side"] if side.dot(SkyKit.WIND) < 0.0 else kind
+
+
 ## What feet leave before a door: worn earth, a few flagstones, and steps where the ground falls away.
 static func _doorstep(m: IslandMaker, kind: String, x: Transform3D, earth: String) -> void:
 	var door := _door(kind)
@@ -803,7 +816,9 @@ static func _doorstep(m: IslandMaker, kind: String, x: Transform3D, earth: Strin
 		sill = maxf(sill - RISE, low + 0.03)
 		var on := _before(x, door, 0.0, from + TREAD * 0.5)
 		on.y = low - 0.3
+		var first := kit.s.v.size()
 		kit.box(Transform3D(turn, on), Vector3(half * 2.0 + 0.5, sill - on.y, TREAD + 0.04), Color(0.72, 0.69, 0.62).darkened(dice.randf() * 0.08))
+		_no_moss(m, first)
 		out_by = from + TREAD
 	var middle := _before(x, door, 0.0, out_by + 0.75)
 	_worn(m, Transform3D(turn, middle), half + 0.7, 1.35, Color.html(earth))
@@ -823,11 +838,13 @@ static func _slab(m: IslandMaker, at: Vector3, size: float, dice: RandomNumberGe
 	for i in CORNERS:
 		var way := Vector2.from_angle(TAU * (i + dice.randf_range(-0.2, 0.2)) / CORNERS) * size * dice.randf_range(0.85, 1.15)
 		ring.append(Vector3(at.x + way.x * 1.2, y, at.z + way.y))
+	var first := bag.v.size()
 	for i in CORNERS:
 		var a := ring[i]
 		var b := ring[(i + 1) % CORNERS]
 		bag.tri(Vector3(at.x, y, at.z), a, b, colour)
 		bag.quad(a, a + Vector3(0.0, -0.2, 0.0), b + Vector3(0.0, -0.2, 0.0), b, colour.darkened(0.2))
+	_no_moss(m, first)
 
 
 ## A triangle whose corners have colours of their own, seen from above.
@@ -843,6 +860,32 @@ static func _blend(m: IslandMaker, at: Array[Vector3], colours: Array[Color]) ->
 	bag.v.append_array(at)
 	bag.n.append_array([way.normalized(), way.normalized(), way.normalized()])
 	bag.c.append_array(colours)
+	_no_moss(m, bag.v.size() - 3)
+
+
+## Corners of earth, snow and the stones in them, from `from` on: on an island in snow no moss grows there.
+static func _no_moss(m: IslandMaker, from: int) -> void:
+	var bag := m._kit.s as SkySoftKit.SoftBag
+	if bag != null and m._style.has("snow"):
+		bag.earth.append_array([from, bag.v.size()])
+
+
+## Quilts airing, models of sky/pieces/quilts/ poured into the island's one cloth: {"hang": [[model, x, y, z of the middle of its
+## upper edge, yaw, size], ...], "rails": [[[x, y, z], [x, y, z], m its posts go down], ...]}
+static func _quilts(m: IslandMaker, p: Dictionary) -> void:
+	for rail: Array in p["rails"]:
+		var a := RockShape.v3(rail[0])
+		var b := RockShape.v3(rail[1])
+		m._kit.beam(a, b, 0.08, SkyKit.WOODL)
+		var posts := maxi(ceili(a.distance_to(b) / 4.2), 1)
+		for i in posts + 1:
+			var top := a.lerp(b, float(i) / posts)
+			m._kit.beam(top + Vector3.DOWN * float(rail[2]), top + Vector3.UP * 0.08, 0.14, SkyKit.WOOD)
+	for one: Array in p["hang"]:
+		var scene := (load("res://sky/pieces/quilts/%s.glb" % one[0]) as PackedScene).instantiate()
+		var part := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		m._kit.c.pour(part.mesh.surface_get_arrays(0), m._kit.at(Vector3(one[1], one[2], one[3]), one[4], one[5]))
+		scene.free()
 
 
 ## Bare earth that fades into the meadow.
@@ -918,7 +961,7 @@ static func _lane(m: IslandMaker, p: Dictionary) -> void:
 		var side := Vector2(-way.y, way.x)
 		var left := half * (1.0 + 0.35 * RockShape.n1.get_noise_2d(on.x * 5.0, on.y * 5.0))
 		var right := half * (1.0 + 0.35 * RockShape.n1.get_noise_2d(on.x * 5.0 + 90.0, on.y * 5.0))
-		var fade := 0.7 + 0.5 * absf(RockShape.n1.get_noise_2d(on.x * 23.0, on.y * 23.0 + 40.0))
+		var fade := (1.6 if m._style.has("snow") else 1.0) * (0.7 + 0.5 * absf(RockShape.n1.get_noise_2d(on.x * 23.0, on.y * 23.0 + 40.0)))
 		var row: Array[Vector3] = []
 		var tone: Array[Color] = []
 		for off: float in [-left - fade, -left, -left * 0.45, right * 0.45, right, right + fade]:
@@ -973,6 +1016,7 @@ static func _lane_houses(m: IslandMaker, p: Dictionary, curve: Curve2D, half: fl
 			m._turns[kind] = m._turns.get(kind, -1) + 1
 			kind = own[m._turns[kind] % own.size()]
 		var stands := _at_its_door(m, kind, kit.at(at, yaw + kit.r.randf_range(-0.08, 0.08), 1.05))
+		kind = _in_lee(kind, stands)
 		kit.houses.append(stands.origin)
 		var dice: int = kit.r.state # what one house is given moves no other
 		if not p.get("leave", []).any(func(one: Array) -> bool: return Vector2(at.x, at.z).distance_to(RockShape.v2(one)) < 1.5):

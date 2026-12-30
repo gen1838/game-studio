@@ -1,0 +1,415 @@
+diff --git a/kitewake/flights/unfinished/soup.json b/kitewake/flights/unfinished/soup.json
+new file mode 100644
+index 0000000..693891c
+--- /dev/null
++++ b/kitewake/flights/unfinished/soup.json
+@@ -0,0 +1,78 @@
++{
++  "order": 17,
++  "title": "Soup",
++  "about": "Follow {vesna} at dusk, unseen.",
++  "story": "a2_f17",
++  "next": "please_bank_left",
++  "sea_level": 80,
++  "time_of_day": 19,
++  "crossbow": false,
++  "islands": ["goat_island", "closed_rock"],
++  "new_islands": {
++    "goat_island": {
++      "centre": [-590, 165, 2900], "radius": 100, "depth": 150,
++      "hills": [
++        {"at": [-600, 165, 2835], "foot": 52, "top": 14, "height": 120},
++        {"at": [-600, 165, 2965], "foot": 52, "top": 14, "height": 140}
++      ],
++      "decks": {"harbour": {"at": [-480, 167, 2900], "yaw": 0, "length": 60, "width": 30}},
++      "note": "Mind the Goat, exactly as in flight 16."
++    },
++    "closed_rock": {
++      "centre": [-150, 195, 3060], "radius": 44, "depth": 70,
++      "hills": [{"at": [-150, 195, 3060], "foot": 42, "top": 30, "height": 85}],
++      "note": "A bare pillar in the closed lane, of the same kind as the five rocks: Vesna flies once round it. Wide and high enough to hide a kite at 200 to 270. A first shape, not baked."
++    }
++  },
++  "race_to": "goat_island.harbour",
++  "start": {"position": [970, 238, 3340], "yaw": 270, "pitch": 0, "speed": 32},
++
++  "air": [
++    {"id": "sink_first", "kind": "sink", "at": [330, 200, 3345], "size": [200, 260, 200]},
++    {"id": "sink_north", "kind": "sink", "at": [290, 200, 3055], "size": [280, 260, 200]},
++    {"id": "cloud_over", "kind": "cloud", "at": [260, 288, 3200], "size": [320, 56, 150]},
++    {"id": "cloud_rock", "kind": "cloud", "at": [-30, 232, 3255], "size": [130, 80, 120]}
++  ],
++
++  "places": {
++    "at_the_bend": [440, 235, 3205],
++    "past_the_sink": [110, 235, 3195],
++    "past_the_rock": [-300, 235, 3125]
++  },
++
++  "kites": [
++    {"id": "vesna", "light": true, "pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[560, 235, 3330], [440, 235, 3205], [110, 235, 3195]], "start": {"position": [880, 235, 3330], "yaw": 270, "speed": 30}}
++  ],
++
++  "steps": [
++    {"id": "behind", "piece": "follow", "kite": "vesna", "place": "at_the_bend", "goal": "a2_f17_goal", "hint": "a2_f17_hint",
++      "others": {"vesna": {"pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[560, 235, 3330], [440, 235, 3205], [110, 235, 3195]]}}},
++    {"id": "between", "piece": "follow", "kite": "vesna", "place": "past_the_sink",
++      "others": {"vesna": {"pilot": "patrol", "looks": "back", "lamp": false, "loop": false, "speed": 30, "path": [[280, 235, 3200], [110, 235, 3195], [-60, 235, 3165]]}},
++      "checkpoint": {"position": [535, 240, 3278], "yaw": 320, "speed": 30, "kites": {"vesna": {"position": [470, 235, 3215], "yaw": 290, "speed": 30}}}},
++    {"id": "rock", "piece": "follow", "kite": "vesna", "place": "past_the_rock",
++      "others": {"vesna": {"pilot": "patrol", "looks": "back", "lamp": true, "lamp_wait": 4.5, "loop": false, "speed": 30, "path": [[0, 235, 3175], [-83, 235, 3127], [-150, 235, 3155], [-217, 235, 3127], [-245, 235, 3060], [-217, 235, 2993], [-150, 235, 2965], [-70, 235, 2965], [5, 235, 3060], [-60, 235, 3140], [-150, 235, 3155], [-300, 235, 3125], [-420, 235, 3160]]}},
++      "checkpoint": {"position": [200, 240, 3208], "yaw": 275, "speed": 30, "kites": {"vesna": {"position": [110, 235, 3195], "yaw": 275, "speed": 30}}}},
++    {"id": "home", "piece": "land", "on": "goat_island.harbour", "goal": "a1_f1_goal_2", "hint": "a1_f1_hint_2", "button": "spread",
++      "others": {"vesna": {"pilot": "racer", "patience": 0, "path": [{"land": "goat_island.harbour", "side": -9}]}},
++      "checkpoint": {"position": [-240, 240, 3190], "yaw": 275, "speed": 30, "kites": {"vesna": {"position": [-360, 235, 3150], "yaw": 250, "speed": 30}}}}
++  ],
++  "failed": [
++    {"when": {"kite": "vesna", "state": "caught", "unsaid": "a2_f17_170"}, "say": "a2_f17_170"},
++    {"when": {"kite": "vesna", "state": "caught"}, "say": "a2_f17_180"}
++  ],
++  "linger": 2,
++
++  "lines": [
++    {"say": "a2_f17_100", "when": {"at": 1.5}},
++    {"say": "a2_f17_110", "when": {"glinted": 4}},
++    {"say": "a2_f17_120", "when": {"kite": "vesna", "noticed": 0.2}},
++    {"say": "a2_f17_130", "when": {"close_call": 1}},
++    {"say": "a2_f17_140", "when": {"kite": "vesna", "far": 240, "not_done": "rock"}, "repeat": 15, "most": 2},
++    {"say": "a2_f17_150", "when": {"done": "behind"}},
++    {"say": "a2_f17_160", "when": {"done": "between"}},
++    {"say": "a2_f17_200", "when": {"step": "rock", "since": 5}},
++    {"say": "a2_f17_210", "when": {"done": "rock"}},
++    {"say": "a2_f17_190", "when": {"step": "home", "since": 4, "after": "a2_f17_210"}}
++  ]
++}
+diff --git a/kitewake/pilots/patrol.gd b/kitewake/pilots/patrol.gd
+index b7da38b..dbab28e 100644
+--- a/kitewake/pilots/patrol.gd
++++ b/kitewake/pilots/patrol.gd
+@@ -6,10 +6,12 @@ extends RefCounted
+ ## - Where he looks: `looks` "around" (the lamp goes round and round), "ahead" (it sweeps from side to side, and
+ ##   behind him you are safe) or "back".
+ ## - Without a lamp he looks back in a mirror, only `follow.mirror_look` seconds in every `follow.mirror_every`.
+-##   One second before, the signal `mirror_glints`.
++##   `follow.mirror_warning` seconds before, the signal `mirror_glints`.
+ ## - Cloud hides you, and rock.
+ ## - Ring your bell within reach and the lamp turns to where it rang, for a while.
+-## - The lamp never jumps: `follow.lamp_turn` degrees a second.
++## - The lamp never jumps: `follow.lamp_turn` degrees a second, or "lamp_turn" in his entry. With "lamp_wait": 4.5 it
++##   shines straight ahead for so many seconds first.
++## - The mirror sees less wide than a lamp: `follow.mirror_angle`.
+ ## Numbers: rules/numbers.json, group `follow`, and pilots/habits.json, group `patrol`.
+ 
+ signal state_changed(from: StringName, to: StringName, why: String)
+@@ -34,6 +36,10 @@ var looking_now := true
+ var lamp_way := Vector3.FORWARD
+ var lamp_angle := Rules.num("follow.sight_angle")
+ var lamp_reach := Rules.num("follow.sight_reach")
++## Degrees a second.
++var lamp_turn := Rules.num("follow.lamp_turn")
++## Seconds in which the lamp shines straight ahead before it begins to sweep.
++var lamp_wait := 0.0
+ ## Points [x, y, z] in metres in the world, one after the other. After the last the first again, unless `loop` is
+ ## false: then he flies straight on. May be changed at any time.
+ var path: Array = []:
+@@ -72,6 +78,8 @@ func setup(entry: Dictionary) -> void:
+ 		push_error("Patrol: nobody can look \"%s\"" % looks)
+ 		looks = "ahead"
+ 	lamp = bool(entry.get("lamp", lamp))
++	lamp_turn = float(entry.get("lamp_turn", lamp_turn))
++	lamp_wait = float(entry.get("lamp_wait", lamp_wait))
+ 	loop = bool(entry.get("loop", loop))
+ 	speed = float(entry.get("speed", speed))
+ 	kind_to_you = bool(entry.get("kind", kind_to_you))
+@@ -149,9 +157,13 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
+ func _turn_lamp(delta: float) -> void:
+ 	var ahead := _flat(-_kite.basis.z)
+ 	var wide := _number(&"sweep") * 0.5
++	lamp_angle = Rules.num("follow.sight_angle" if lamp else "follow.mirror_angle")
+ 	if not lamp:
+ 		_use_mirror(ahead)
+ 		return
++	if _time < lamp_wait and _time >= _listens_until:
++		lamp_way = ahead
++		return
+ 	var wanted := _side * wide
+ 	if _time < _listens_until:
+ 		wanted = rad_to_deg(ahead.signed_angle_to(_flat(_heard_at - _kite.position), Vector3.DOWN))
+@@ -163,7 +175,7 @@ func _turn_lamp(delta: float) -> void:
+ 	# On the light side he does not sweep on while he is wondering who you are.
+ 	if _lit and not kind_to_you and _time >= _listens_until:
+ 		off = 0.0
+-	_turned = wrapf(_turned + clampf(off, -1.0, 1.0) * minf(absf(off), Rules.num("follow.lamp_turn") * delta), -180.0, 180.0)
++	_turned = wrapf(_turned + clampf(off, -1.0, 1.0) * minf(absf(off), lamp_turn * delta), -180.0, 180.0)
+ 	if absf(off) < 1.0 and not _lit:
+ 		_side = -_side
+ 	lamp_way = ahead.rotated(Vector3.DOWN, deg_to_rad(_turned))
+@@ -180,7 +192,8 @@ func _use_mirror(ahead: Vector3) -> void:
+ 	var before := fmod(maxf(_time - 1.0 / 60.0, 0.0), every)
+ 	var now := fmod(_time, every)
+ 	var begins := every - Rules.num("follow.mirror_look")
+-	if before < begins - 1.0 and now >= begins - 1.0:
++	var warns := begins - Rules.num("follow.mirror_warning")
++	if before < warns and now >= warns:
+ 		mirror_glints.emit()
+ 	looking_now = now >= begins
+ 	lamp_way = ahead if looks == "ahead" else -ahead
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index ad830e3..b156449 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -42,6 +42,9 @@ func test_pictures(t: Check) -> void:
+ 		"two_kites":
+ 			var two: GDScript = load("res://tests/test_flights_bell.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return two.new().call(&"hands")
++		"soup":
++			var soup: GDScript = load("res://tests/test_flights_soup.gd")
++			hands = func(_map: LaneMap, _step: int) -> Object: return soup.Shadow.new("beginner", 1)
+ 		"the_goose":
+ 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
+diff --git a/kitewake/tests/test_flights_soup.gd b/kitewake/tests/test_flights_soup.gd
+new file mode 100644
+index 0000000..bf4ebb1
+--- /dev/null
++++ b/kitewake/tests/test_flights_soup.gd
+@@ -0,0 +1,239 @@
++extends RefCounted
++## Flight 17, following Vesna unseen: whoever gets out of her mirror at the glint comes through, whoever only flies behind her does not.
++
++const Pilots := preload("res://tests/flights_pilots.gd")
++
++
++## Limits by the designer: a beginner gets home every time and is caught three times at most, a clumsy one gets home in four of five.
++func test_soup(t: Check) -> void:
++	var runs := _runs()
++	for who: String in ["expert", "beginner", "clumsy"]:
++		var home := 0
++		for number in runs:
++			var how := await _fly(t, who, number + 1, 400.0)
++			_tell("%s %d" % [who, number + 1], how)
++			home += int(how["ended"])
++			if who == "beginner":
++				t.ok(_caught(how) <= 3, "beginner %d: caught three times at most, was %d" % [number + 1, _caught(how)])
++			if how["ended"]:
++				for key: String in ["100", "110", "150", "160", "190", "200", "210"]:
++					t.ok("a2_f17_" + key in how["spoken"], "%s: %s is said" % [who, key])
++		t.ok(home >= runs - int(who == "clumsy" and runs >= 5), "%s: home in %d of %d" % [who, home, runs])
++
++
++## Only to tell which change did the work: near her, but with the old warning of 1 s. Asks nothing.
++func test_old_warning(t: Check) -> void:
++	if not OS.has_environment("KITEWAKE_LONG"):
++		t.ok(true, "only in long runs")
++		return
++	var kept: float = Rules.num("follow.mirror_warning")
++	Rules._values["follow.mirror_warning"] = 1.0
++	for who: String in ["expert", "beginner"]:
++		_tell("old warning, %s" % who, await _fly(t, who, 1, 400.0))
++	Rules._values["follow.mirror_warning"] = kept
++	t.equal(Rules.num("follow.mirror_warning"), kept, "the number is put back")
++
++
++## The idea: straight behind her, without a care for the glint, nobody gets past the second look.
++func test_only_behind(t: Check) -> void:
++	var how := await _fly(t, "straight", 1, 60.0)
++	_tell("only behind her", how)
++	t.ok(how["steps"].is_empty() and "a2_f17_170" in how["spoken"], "caught, and not past the first step")
++
++
++## The second turn. Behind the rock or in the cloud a beginner comes through unnoticed in four of five. Staying on her tail, or
++## waiting in the open, wherever it is, does not do: caught in four of five (the designer's decision).
++func test_round_the_rock(t: Check) -> void:
++	var runs := _runs()
++	for who: String in ["expert, with", "beginner, with", "beginner, cloud", "clumsy, with", "clumsy, cloud", "beginner, straight", "beginner, aside",
++			"beginner, east", "beginner, north", "beginner, south", "beginner, west", "beginner, stays"]:
++		var through := 0
++		for number in runs:
++			var how := await _fly(t, who, number + 1, 45.0, "rock", 1)
++			_tell("at the rock, %s %d" % [who, number + 1], how)
++			through += int(how["steps"].size() > 0 and _caught(how) == 0)
++		Pilots.tell("ROCK %s: through unseen in %d of %d" % [who, through, runs])
++		if who in ["beginner, with", "beginner, cloud"]:
++			t.ok(through >= runs - int(runs >= 5), "%s: comes through, %d of %d" % [who, through, runs])
++		elif who.begins_with("beginner"):
++			t.ok(through <= int(runs >= 5), "%s: does not come through, %d of %d" % [who, through, runs])
++
++
++## The row with the old script, which cuts the corner at 85 m, so that nobody takes the script's gain for the lamp's. Only those
++## who go round the rock use the ring. Asks nothing: the verdict counts at 100 m.
++func test_old_ring(t: Check) -> void:
++	t.ok(true, "looks only")
++	if not OS.has_environment("KITEWAKE_LONG"):
++		return
++	Shadow.ring = 85.0
++	for who: String in ["expert, with", "beginner, with", "clumsy, with"]:
++		var through := 0
++		for number in _runs():
++			var how := await _fly(t, who, number + 1, 45.0, "rock", 1)
++			_tell("at the rock, ring 85, %s %d" % [who, number + 1], how)
++			through += int(how["steps"].size() > 0 and _caught(how) == 0)
++		Pilots.tell("ROCK ring 85, %s: through unseen in %d of %d" % [who, through, _runs()])
++	Shadow.ring = 100.0
++
++
++## For looking into single flights: KITEWAKE_LOOK="beginner, cloud/1/rock;beginner/3/between". Asks nothing.
++func test_look(t: Check) -> void:
++	t.ok(true, "looks only")
++	for each: String in OS.get_environment("KITEWAKE_LOOK").split(";", false):
++		var parts := each.split("/")
++		_tell(each, await _fly(t, parts[0], int(parts[1]), 45.0, parts[2], 1))
++
++
++func _runs() -> int:
++	return 5 if OS.has_environment("KITEWAKE_LONG") else 1
++
++
++func _caught(how: Dictionary) -> int:
++	return how["spoken"].count("a2_f17_170") + how["spoken"].count("a2_f17_180")
++
++
++## Somebody who does not follow is put back and not left alone.
++func test_waiting(t: Check) -> void:
++	var how := await _fly(t, "idle", 1, 80.0)
++	_tell("never touches the stick", how)
++	t.ok(not how["ended"], "nobody wins by waiting")
++
++
++func _fly(t: Check, who: String, number: int, most: float, from := "", steps := 1000) -> Dictionary:
++	var trace: Array[String] = []
++	var clock := [0]
++	# Every second, for looking into a flight that went wrong: step, distance, degrees off her mirror's middle, noticed.
++	var watch := func() -> void:
++		clock[0] += 1
++		if clock[0] % 60 != 0 or Game.world == null or Game.world.runner == null:
++			return
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		if facts != null and facts.is_here("vesna") and facts.pilots["vesna"] is Patrol:
++			var her: Node3D = facts.kites["vesna"]
++			var to := facts.player.position - her.position
++			# In the step for so long, he at x z, she at x z, metres apart, degrees off her tail, noticed, * in her light.
++			trace.append("%d: he %d %d she %d %d, %d m %d deg %.1f%s" % [facts.in_step, facts.player.position.x, facts.player.position.z, her.position.x, her.position.z,
++				to.length(), rad_to_deg(her.basis.z.angle_to(to)), facts.pilots["vesna"].sees, "*" if facts.pilots["vesna"].is_lit(facts.player.position) else ""])
++	Shadow.tries = 0
++	var how := await Pilots.fly(t, "unfinished/soup", func(_map: LaneMap, _step: int) -> Object: return Pilots.Idle.new() if who == "idle" else Shadow.new(who, number), most, steps, watch, from)
++	if OS.has_environment("KITEWAKE_TRACE"):
++		Pilots.tell("TRACE %s: %s" % [who, " | ".join(trace.slice(0, 90))])
++	return how
++
++
++func _tell(who: String, how: Dictionary) -> void:
++	Pilots.tell("FLOWN Soup, %s: %.0f s, ended %s, steps at %s, caught %d, falls %d %s" % [who, how["seconds"], how["ended"], how["steps"], _caught(how), how["falls"], how["where"]])
++
++
++## Keeps a place behind her and leaves her mirror when it glints.
++## "straight" never does. "expert" does at once, and stays aside between sinking air. "beginner" 0.6 s later, "clumsy" 1.1 s
++## later, badly aimed, and one glint in five he misses. At the rock, after a comma: "with" (else he does so too) keeps the rock
++## between them, "cloud" waits in the cloud, "aside" flies on beside her old line, "straight" stays on her tail, and those in
++## WAITS circle in the open there, 240 m from the rock or at the checkpoint, and do not mind the lamp.
++class Shadow:
++	extends RefCounted
++	const LATE := {"expert": 0.2, "beginner": 0.6, "clumsy": 1.1}
++	const WAITS := {"east": Vector3(90.0, 235.0, 3060.0), "north": Vector3(-150.0, 235.0, 2820.0), "south": Vector3(-150.0, 235.0, 3300.0),
++		"west": Vector3(-390.0, 235.0, 3060.0), "stays": Vector3(200.0, 235.0, 3208.0)}
++	static var tries := 0
++	## Metres from the rock's middle at which all of them alike go round it. It was 85, and nearly every one scraped the north
++	## side; the designer allowed 100, a change of the script and not of the flight.
++	static var ring := 100.0
++	var _who := ""
++	var _way := "with"
++	var _chance := RandomNumberGenerator.new()
++	var _glint := -INF
++	var _missed := false
++	var _final := false
++	var _side := 1.0
++	var _off := Vector3.ZERO
++	var _new_off := 0.0
++	var _home := Vector3.INF
++
++	func _init(who: String, number: int) -> void:
++		_who = who.get_slice(", ", 0)
++		if ", " in who:
++			_way = who.get_slice(", ", 1)
++		elif who == "straight":
++			_way = who
++		# A new pilot sits in the kite after every restart: he must not repeat the very same slips.
++		tries += 1
++		_chance.seed = number * 91 + tries * 1009
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		if "landed" in kite.call(&"flags"):
++			return KiteInput.new()
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		_new_off -= delta
++		if _new_off <= 0.0:
++			_new_off = 1.2
++			var wide: float = {"clumsy": 14.0, "beginner": 7.0}.get(_who, 2.0)
++			_off = Vector3(_chance.randf_range(-wide, wide), _chance.randf_range(-wide, wide) * 0.6, _chance.randf_range(-wide, wide))
++		if facts.step == "home":
++			var deck: Dictionary = facts.decks["goat_island.harbour"]
++			if not _final and Steering.lined_up(kite, deck):
++				_final = true
++			elif _final and (deck["at"] - kite.position).dot(deck["way"]) < -deck["length"] * 0.5:
++				_final = false
++			return Steering.ask(kite, Steering.land(kite, deck) if _final else Steering.toward(kite, Steering.gate(deck)))
++		if not facts.is_here("vesna"):
++			return KiteInput.new()
++		var her: Node3D = facts.kites["vesna"]
++		if facts.step == "rock" and _way not in ["with", "straight"]:
++			return _at_the_rock(kite, facts, her)
++		if facts.step == "rock" and _way == "with":
++			# The rock stays between them: across from her, as soon as she goes round it.
++			var rock := Vector3(-150.0, 235.0, 3060.0)
++			var from := her.position - rock
++			from.y = 0.0
++			if from.length() < 140.0:
++				# Round it, not through it: at most 50 degrees further on than he is.
++				var mine := kite.position - rock
++				mine.y = 0.0
++				var turn := clampf(mine.signed_angle_to(-from, Vector3.UP), -0.87, 0.87)
++				return _keep(kite, her, rock + mine.normalized().rotated(Vector3.UP, turn) * ring + _off * 0.5, false)
++		if facts.glinted_at != _glint:
++			_glint = facts.glinted_at
++			_missed = _who == "clumsy" and _chance.randf() < 0.2
++			# To the side on which he already is.
++			_side = 1.0 if (kite.position - her.position).dot(her.basis.x) >= 0.0 else -1.0
++		var ago := facts.seconds - _glint
++		var hides: bool = LATE.has(_who) and not _missed and ago > float(LATE.get(_who, 0.0)) and ago < 4.2
++		var back := 95.0
++		var aside := 0.0
++		if hides:
++			aside = 55.0
++			back = 85.0
++		elif _who == "expert":
++			aside = 25.0
++		var place := her.position + her.basis.z * back + her.basis.x * aside * _side + _off
++		return _keep(kite, her, place)
++
++	func _at_the_rock(kite: Node3D, facts: FlightFacts, her: Node3D) -> KiteInput:
++		if not _home.is_finite():
++			# Where each one waits differs a little from run to run.
++			_home = Vector3(_chance.randf_range(-15.0, 15.0), 0.0, _chance.randf_range(-15.0, 15.0))
++		if _way == "aside":
++			return Steering.ask(kite, _past_rock(kite, Steering.toward(kite, Vector3(-600.0, 240.0, 3230.0))))
++		var gone := facts.in_step > (23.0 if _way == "cloud" else 25.0)
++		if gone:
++			return _keep(kite, her, her.position + her.basis.z * 95.0)
++		var at: Vector3 = facts.map.place("cloud_rock") + _off if _way == "cloud" else WAITS[_way] + _home
++		return Steering.ask(kite, _past_rock(kite, Steering.circle(kite, at, 28.0 if _way == "cloud" else 45.0)))
++
++	## People see rock.
++	func _past_rock(kite: Node3D, wish: Vector3) -> Vector3:
++		var ray := PhysicsRayQueryParameters3D.create(kite.position, kite.position + Steering.heading(kite) * 60.0, 1)
++		if not kite.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
++			wish.x = 1.0 if (kite.position - Vector3(-150.0, 0.0, 3060.0)).dot(kite.basis.x) > 0.0 else -1.0
++		return wish
++
++	## Slower and faster by wings and nose, so that the place is held.
++	func _keep(kite: Node3D, her: Node3D, place: Vector3, behind := true) -> KiteInput:
++		var ahead := Steering.heading(her) if behind else Steering.heading(kite)
++		var wish := Steering.toward(kite, place + (ahead * 45.0 if behind else Vector3.ZERO))
++		var short := (place - kite.position).dot(ahead)
++		var speed: float = kite.get(&"speed")
++		var wanted := clampf(30.0 + short * 0.25, 20.0, 40.0)
++		wish.z = clampf((speed - wanted) * 0.4, 0.0, 1.0)
++		return Steering.ask(kite, _past_rock(kite, wish))

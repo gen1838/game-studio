@@ -1,0 +1,10 @@
+The twelve lamps on the mirror's rim, for flight 27. git apply project/kitewake/ui/handover-lamps/lamps.patch
+Applies to main f4066b4; tested on e1ce1bb: test_ui_lamps and test_ui_flight, 34 of 34 passed. Pictures: lamps-close.jpg.
+
+They read Game.world.runner.facts: roll (12 ids, front to back), lit, rolled_at, seconds. Without a roll nothing shows.
+From the ring on they light clockwise from the top within lead.roll_call_time, and stay 3 s after the last.
+Small dark glass: not asked yet. Full lamp with rays: there. Cream ring, empty: lost. Size and shape tell them apart without colour.
+They bring the mirror out by themselves, also when nobody is behind and with the mirror set to "Off".
+A second ring during a call does not start it again. Nothing goes dark in between, so nothing flashes.
+
+NOT_RUN: together with flight 27 itself. The tests and pictures use a stand-in for its facts.

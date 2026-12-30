@@ -128,8 +128,8 @@ The hand-over copy is `/tmp/claude-0/s/599889995537/scratchpad/levels/mh` (main 
 | 16 | passes on Halfloaf's second bake: 5 of 5 | 206 and 252 s | once more after Goat island's bake, then hand over |
 | 13 | done: gaps of 200 m, new rounds for the lamps | careful 137, beginner 139, clumsy 140 s, never caught, no falls; whoever rushes is caught, 4 of 4 from the start and from each cloud | in `handover-flights-9-to-15/` |
 | 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | in `handover-flights-9-to-15/`; pale edge at night before qa |
-| 11 | open: five fights do not decide it | clumsy won 4 of 5, then 3 of 5; at the bell 4 falls, then none | 20 a line on the PC: `project/levels/flight-11/JOB.txt`, then the designer |
-| 18 | one flight per kind of player: all won, no falls | clumsy 63, beginner 62, expert 77 s; whistles 2, 2, 4, stopped by rock 0, 0, 1 | series of five on the PC: `project/levels/flight-18/JOB.txt`. One clumsy fight each: rocks 63 s, slips 183 s, open not won in 240 s. Open: line 140 is said too seldom |
+| 11 | fixed checks pass with npc's new Fergus (no opening from the attack at his bell) | first series, before that: clumsy goes, 4 fights with a fall, refuses 1; mean hull lost 70 and 35 | 60 fights on the PC: `flight-11/JOB.txt`; limits in `second-turns.md`, "The trap in 11" |
+| 18 | passes; designer accepted it, also an expert who wins in the open | rocks, five each, 30 December: 15 of 15 won, clumsy 63–187, beginner 62–105, expert 77–189 s, two falls in all; line 140 said in all 15 | ready to land in `unfinished/`; moves up after the bake of Goat island and the five rocks |
 | 23 | built but for the way through the rock, in `project/levels/flight-23/`; new piece `listen` | the search alone: expert 38, beginner 39–67, clumsy 35–48 s, all found him, no falls | the rock, with Doorstep's second hand-over; Jory's ledge at (-300, 122, -320) for environment A |
 | Crack | A's lighter rock (`light.bin`): 12 of 12 pilots through, no falls | out of the hill in 8–25 s; clumsy 3–5 knocks | once more with houses when A's Doorstep bake is in main |
 

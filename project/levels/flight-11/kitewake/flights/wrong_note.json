@@ -238,9 +238,8 @@
   {
    "say": "a2_f11_130",
    "when": {
-    "dodge": "stayed",
-    "unsaid": "a2_f11_120",
-    "quiet": true
+    "kite": "fergus",
+    "state": "goes_home"
    }
   },
   {
@@ -267,7 +266,9 @@
    "say": "a2_f11_150",
    "when": {
     "dodge": "clean",
-    "quiet": true
+    "quiet": true,
+    "kite": "fergus",
+    "trap": false
    }
   },
   {

@@ -25,8 +25,40 @@ static func rain() -> WeatherLook:
 
 static func scraps() -> WeatherLook:
 	var made := _make(2, 70, Vector3(130, 64, 130), Vector3(6.0, 0.0, 1.5))
+	# After the heaps: in the order of their middles it would be drawn first and vanish under them.
+	(made.material_override as ShaderMaterial).render_priority = 1
 	made.visible = false
 	return made
+
+
+## The soft, torn edge of the heaped cloud before you: its finished shapes are smooth from close by.
+static func edge() -> WeatherLook:
+	var made := _make(3, 260, Vector3(150, 80, 150), Vector3(2.0, 0.0, 0.5))
+	(made.material_override as ShaderMaterial).render_priority = 1
+	made.visible = false
+	return made
+
+
+## `airs`: those of the flight. `cloud` 0 to 1 at the camera: inside, the scraps take over. Only for the edge.
+func near(airs: Array, eye: Vector3, cloud: float) -> void:
+	var least := 110.0
+	var paint := material_override as ShaderMaterial
+	for air: Dictionary in airs:
+		if air["kind"] != "cloud" or air.get("off", false):
+			continue
+		var half := LaneMap.point(air["size"]) * 0.5
+		var at := LaneMap.point(air["at"])
+		var way := (eye - at) / half
+		if air.has("hole") and way.length() < 0.95:
+			continue # in the clear room of a cloud
+		var far := eye.distance_to(at + way.normalized() * half) if way.length() > 1.0 else 0.0
+		if far < least:
+			least = far
+			paint.set_shader_parameter(&"heap_at", at)
+			paint.set_shader_parameter(&"heap_half", half)
+	_shown = smoothstep(85.0, 48.0, least) * (1.0 - smoothstep(0.4, 0.95, cloud))
+	visible = _shown > 0.02
+	paint.set_shader_parameter(&"there", _shown)
 
 
 ## `cloud` 0 to 1 at the camera. Only for the scraps.

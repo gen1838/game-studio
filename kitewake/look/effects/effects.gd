@@ -24,6 +24,8 @@ var seeds := SeedsLook.round_view()
 var leaves := LeavesLook.round_view()
 ## Scraps of the cloud you are in: they show that you move.
 var mist := WeatherLook.scraps()
+## The soft edge of the heap before you.
+var edge := WeatherLook.edge()
 
 ## Full hull of each kite: the most ever seen.
 var _hull: Dictionary = {}
@@ -61,7 +63,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line, shared, mist]:
+	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line, shared, mist, edge]:
 		add_child(part)
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
@@ -141,6 +143,8 @@ func _process(delta: float) -> void:
 	leaves.follow(maxf(-air.lift - 0.5, 0.0), delta)
 	_shine(delta)
 	mist.follow(air.cloud)
+	var map: LaneMap = world.get(&"sky").get(&"map") if world != null and is_instance_valid(world.get(&"sky")) else null
+	edge.near(map.air() if map != null else [], at, air.cloud)
 	_tie_loads()
 	line.follow(delta)
 	shared.follow(delta)

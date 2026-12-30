@@ -68,7 +68,7 @@ func _fly(t: Check, who: String, number: int, most := 420.0, stop_at := 1000, fr
 			var facts: FlightFacts = Game.world.runner.get(&"facts")
 			if facts.step in ["arne", "home"] and facts.player.position.distance_to(facts.decks["ladle.arne"]["at"]) < 450.0:
 				way.append("%s%s" % [Vector3i(facts.player.position), "v" if "landed" in facts.player.call(&"flags") else ""])
-	var how := await Pilots.fly(t, "unfinished/two_bells", func(_map: LaneMap, _step: int) -> Object: return Ears.new(who, number), most, stop_at, both, from)
+	var how := await Pilots.fly(t, "two_bells", func(_map: LaneMap, _step: int) -> Object: return Ears.new(who, number), most, stop_at, both, from)
 	print("NOTE %s %d near Arne's deck, every second: %s" % [who, number, " ".join(way)])
 	return how
 

@@ -6,9 +6,11 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabl
 #include "res://look/anime.gdshaderinc"
 #include "res://look/anime_move.gdshaderinc"
 
-uniform int kind = 0;               // 0 snow, 1 rain, 2 scraps of cloud
+uniform int kind = 0;               // 0 snow, 1 rain, 2 scraps of cloud, 3 the soft edge of a heap you come near
 uniform vec3 size = vec3(60.0);     // the box in metres
 uniform vec3 flow = vec3(0.0);      // metres a second
+uniform vec3 heap_at = vec3(0.0);   // the egg of cloud that is nearest
+uniform vec3 heap_half = vec3(1.0);
 uniform float there = 1.0;          // less than 1 while it comes or goes
 uniform float calm = 0.0;           // 1: "Less motion"
 
@@ -41,18 +43,32 @@ void vertex() {
 	float zoom = abs(PROJECTION_MATRIX[1][1]);
 	line = VIEWPORT_SIZE.y / 1080.0;
 	seed_of = own.w;
-	float pace = kind == 2 ? 1.0 : mix(1.0, 0.6, calm);
-	vec3 p = mod(own.xyz * size + flow * kw_time * pace - eye, size) - size * 0.5 + eye;
+	float pace = kind == 3 ? 1.0 - calm : kind == 2 ? 1.0 : mix(1.0, 0.6, calm);
+	vec3 round_ = eye;
+	if (kind == 3) {
+		vec3 q = (eye - heap_at) / heap_half;
+		round_ = heap_at + q * heap_half * min(1.0, 0.9 / max(length(q), 0.01));
+	}
+	vec3 p = mod(own.xyz * size + flow * kw_time * pace - round_, size) - size * 0.5 + round_;
+	vec3 off = abs(p - round_) / size;
+	float inside_ = 1.0;
+	if (kind == 3) { // half of them fill the egg, half are drawn onto its shell. None outside: what is beside a cloud stays in sight
+		vec3 q = (p - heap_at) / heap_half;
+		if (fract(own.w * 5.3) < 0.5) {
+			q = normalize(q) * mix(0.72, 0.92, fract(own.w * 10.6));
+			p = heap_at + q * heap_half;
+		}
+		inside_ = smoothstep(0.98, 0.84, length(q));
+	}
 	if (kind == 0) {
 		p += vec3(sin(kw_time * 1.3 + own.w * 40.0), 0.0, cos(kw_time * 1.1 + own.x * 40.0)) * 0.7 * (1.0 - calm);
 	}
 	vec3 to = eye - p;
 	float far = max(length(to), 0.1);
 	to /= far;
-	vec3 off = abs(p - eye) / size;
 	strong = smoothstep(0.5, 0.40, max(max(off.x, off.y), off.z)) * clamp(there * 2.0 - own.w, 0.0, 1.0);
-	// With less motion only a part of them.
-	strong *= 1.0 - calm * step(0.45, fract(own.w * 7.31));
+	// With less motion only a part of them. The edge of a heap keeps all, but they stand still.
+	strong *= kind == 3 ? inside_ : 1.0 - calm * step(0.45, fract(own.w * 7.31));
 	float covers = far * 2.0 / (VIEWPORT_SIZE.y * zoom);
 	vec3 along;
 	vec3 across;
@@ -71,15 +87,15 @@ void vertex() {
 			strong *= smoothstep(4.0, 7.0, far);
 		} else {
 			// Never between the camera and the player.
-			half_ = vec2(mix(10.0, 21.0, own.w), mix(5.0, 9.0, fract(own.w * 3.7)));
-			strong *= smoothstep(16.0, 38.0, far);
+			half_ = kind == 3 ? vec2(mix(14.0, 27.0, own.w), mix(10.0, 17.0, fract(own.w * 3.7))) : vec2(mix(10.0, 21.0, own.w), mix(5.0, 9.0, fract(own.w * 3.7)));
+			strong *= kind == 3 ? smoothstep(15.0, 27.0, far) : smoothstep(16.0, 38.0, far);
 		}
 	}
 	vec2 room = 1.0 + 1.5 * covers / half_;
 	at_ = UV * room;
 	pixel = covers / half_.y;
 	wp = p + along * at_.x * half_.x + across * at_.y * half_.y;
-	if (kind == 2) {
+	if (kind >= 2) {
 		at_.x *= half_.x / half_.y;
 		seed_of = own.w + half_.x / half_.y * 10.0; // its length goes along with its number
 	}
@@ -91,7 +107,7 @@ void vertex() {
 
 void fragment() {
 	vec4 h = kw_haze(wp, CAMERA_POSITION_WORLD);
-	if (kind == 2) {
+	if (kind >= 2) {
 		// A swathe without an edge: thick in the middle, torn by noise, light above and a little darker below.
 		float long_ = floor(seed_of) / 10.0;
 		float own = fract(seed_of);
@@ -103,6 +119,10 @@ void fragment() {
 		float lit = clamp(0.5 + q.y * 0.5 + (torn - 0.5) * 1.6, 0.0, 1.0);
 		ALBEDO = h.rgb * mix(vec3(0.86, 0.89, 0.93), vec3(1.10, 1.09, 1.07), smoothstep(0.1, 0.9, lit));
 		ALPHA = thick * strong * 0.62 * (1.0 - h.a * 0.4); // a rock behind it must stay a dark shape
+		if (kind == 3) { // from outside it has the colours of the heap
+			ALBEDO = mix(an_keep(mix(cloud_mid.rgb, cloud_lit.rgb, 0.35 + 0.65 * smoothstep(0.0, 0.75, lit))), h.rgb, h.a);
+			ALPHA = thick * strong * 0.8;
+		}
 	} else if (kind == 1) {
 		float inside = (sqrt(clamp(1.0 - at_.x * at_.x, 0.0, 1.0)) - abs(at_.y)) / pixel;
 		vec3 body = at_.y > 0.0 ? RAIN_LIT : RAIN_SHADE;

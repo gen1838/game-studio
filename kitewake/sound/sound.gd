@@ -567,10 +567,25 @@ func _bell_rung(kite: Node3D, place: Vector3) -> void:
 func _bell_answered(kite: Node3D, place: Vector3, false_bell: bool) -> void:
 	if kite != null and not _is_here(kite):
 		return
-	if false_bell:
+	var reef := _reef_bell(kite, false_bell)
+	if reef != "":
+		_send_bell(reef, place)
+	elif false_bell:
 		_send_bell("bell_false", place)
 	elif kite == null or _first_ring(kite):
 		_send_pilot_bell(kite, place)
+
+
+## Ilka's bells on the reef, "whole_1" and "cracked_1" to 4: a whole one says it once, a cracked one twice. A cracked
+## one that is too far to tell sounds whole, on its own note. The two of a pair have different notes, so that the ear
+## can follow each, and whether the whole one is the higher changes with every pair: the note gives nothing away.
+## "cracked" without a number is no reef bell but the one Fergus carries, bell_false.
+static func _reef_bell(kite: Node3D, cracked: bool) -> String:
+	var parts := PackedStringArray() if kite == null else str(kite.get_meta(&"who", kite.name)).to_lower().trim_prefix("bell_").split("_")
+	if parts.size() != 2 or parts[0] not in ["whole", "cracked"] or not parts[1].is_valid_int():
+		return ""
+	var high := (parts[1].to_int() % 2 == 1) == (parts[0] == "whole")
+	return "reef_%s_%s" % ["cracked" if cracked else "whole", "high" if high else "low"]
 
 
 ## The same stroke may arrive as bell_rung and as bell_answered. It sounds once.

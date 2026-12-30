@@ -59,6 +59,11 @@ extends RefCounted
 ## With several who follow: lost_count: exactly so many of them are lost now
 ## With "stoke": ridden, missed_puffs: at least so many in a row      between_puffs: came in between two, so many seconds ago at most
 ##   carries: at least so many loads hang on his kite
+## With "share": level: for so many seconds as high as the partner, and beside him      still: the bell has not swung for so many
+##   ahead_by, behind_by: metres the player is before him, or after him      gust: one was seen coming in the last so many seconds
+##   gusts: so many have come in this step or before      swings: at least this share of what the line bears, 0 to 1
+## With "escort": stolen: so many thefts in this wave      robbed: anything was ever stolen      thieves_over: so many have left, with or without
+##   driven_off: so many of them had nothing
 ## A list of conditions means: any one of them.
 
 const PLAYER := "player"
@@ -143,6 +148,15 @@ var pilots: Dictionary = {}
 var hidden := 0.0
 var sheltered_at := -INF
 
+## With "escort": thefts in the wave under way, whether there ever was one, and thieves who have left.
+var stolen := 0
+var stolen_once := false
+var stolen_in_all := 0
+var thieves_over := 0
+
+## With "share": what shared_bell.gd says about the bell between two kites.
+var shared: Dictionary = {}
+
 var _dodged_at := -INF
 var _nearest: Dictionary[String, float] = {}
 var _inside: Dictionary[String, bool] = {}
@@ -224,7 +238,7 @@ func over_warm_air() -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate(), "wrong_bells": wrong_bells}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "stolen_once": stolen_once, "stolen_in_all": stolen_in_all, "thieves_over": thieves_over, "time_in": time_in.duplicate(), "been": been.duplicate(), "wrong_bells": wrong_bells}
 
 
 func recall(kept: Dictionary) -> void:
@@ -239,7 +253,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -435,6 +449,26 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return loads.values().filter(func(load: Dictionary) -> bool: return load["hooked"]).size() >= value
 		"lost_count":
 			return pilots.values().filter(func(pilot: Object) -> bool: return pilot is Follower and pilot.state == Follower.LOST).size() == int(value)
+		"level", "still":
+			return shared.get(field, 0.0) >= value
+		"ahead_by":
+			return shared.get("ahead", 0.0) >= value
+		"behind_by":
+			return shared.get("ahead", 0.0) <= -value
+		"gust":
+			return seconds - shared.get("gust_at", -INF) <= value
+		"gusts":
+			return shared.get("gusts", 0) >= value
+		"swings":
+			return shared.get("strain", 0.0) >= value
+		"stolen":
+			return stolen >= value
+		"robbed":
+			return stolen_once == value
+		"thieves_over":
+			return thieves_over >= value
+		"driven_off":
+			return thieves_over - stolen_in_all >= value
 		"wait", "within", "kite":
 			return true
 	push_error("Flight: no condition is called \"%s\"" % field)

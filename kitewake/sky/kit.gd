@@ -4,15 +4,25 @@ extends RefCounted
 ## "s" collects solid things, "c" collects cloth. The buildings stay only until pieces.json has models.
 
 class Bag:
-	var v := PackedVector3Array(); var n := PackedVector3Array(); var c := PackedColorArray()
+	var v := PackedVector3Array(); var n := PackedVector3Array(); var c := PackedColorArray(); var uv := PackedVector2Array() # only what pour() brought has one
 	func tri(a: Vector3, b: Vector3, d: Vector3, col: Color) -> void:
 		var m := (d - a).cross(b - a).normalized()
 		v.append_array([a, b, d]); n.append_array([m, m, m]); c.append_array([col, col, col])
 	func quad(a: Vector3, b: Vector3, d: Vector3, e: Vector3, col: Color) -> void:
 		tri(a, b, d, col); tri(a, d, e, col)
+	## A model's surface, with the colours of its file as the screen shows them. Alpha and UV stay: cloth.gdshader reads them.
+	func pour(arrays: Array, at: Transform3D) -> void:
+		var from: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]; var ways: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var tones: PackedColorArray = arrays[Mesh.ARRAY_COLOR]; var says: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		uv.resize(v.size())
+		for i: int in arrays[Mesh.ARRAY_INDEX]:
+			var tone := tones[i].linear_to_srgb()
+			tone.a = tones[i].a
+			v.append(at * from[i]); n.append((at.basis * ways[i]).normalized()); c.append(tone); uv.append(says[i])
 	func mesh() -> ArrayMesh:
 		var arr := []; arr.resize(Mesh.ARRAY_MAX)
 		arr[Mesh.ARRAY_VERTEX] = v; arr[Mesh.ARRAY_NORMAL] = n; arr[Mesh.ARRAY_COLOR] = c
+		if not uv.is_empty(): uv.resize(v.size()); arr[Mesh.ARRAY_TEX_UV] = uv
 		var m := ArrayMesh.new()
 		if v.size() > 0: m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 		return m

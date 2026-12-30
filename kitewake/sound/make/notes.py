@@ -19,5 +19,9 @@ PILOTS = {
 }
 # The false bell starts right and ends 65 cents flat, so the lie can be heard without knowing the true note.
 FALSE = ("D5", 65)
+# The bells that Ilka has hung on the reef. "A whole bell says it once. A cracked one says it twice."
+# Two notes, so that in a pair each can be followed by ear. Which of the two is whole changes from pair to pair.
+REEF = {"low": "D5", "high": "F#5"}
+REEF_TWICE = 0.46  # seconds from the first stroke of a cracked one to the second
 HARBOURS = {"doorstep": "D4", "shrug": "F#4", "sunday": "B3", "ladle": "E4", "halfloaf": "A3", "long_breath": "A4", "goat_island": "B4"}
 GREAT = "D3"

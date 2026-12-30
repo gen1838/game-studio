@@ -1,9 +1,10 @@
 {
   "makes": "Bells, boilers and pipes. The harbour and the foundry lie in the middle of a ring of hills; the handle leads away from Doorstep",
-  "seed": 61,
+  "deck_wear": {"boards": "#8d745a", "lies": "#c3bdb2", "reach": 2.2, "spots": "#4a4340", "many": 0.45},
+  "winch": "harbour_winch_iron", "seed": 61,
   "cell": 2.6, "triangles": [118000, 22000],
   "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#aa9f91", "roof": "#eca182", "trim": "#4d7565"},
-  "band": 0.03,
+  "band": 0.03, "bare_walls": 1.6, "turf": [14, 2.5], "turf_tufts": ["#a3c77e", "#93ba74"],
   "hill": {"pow": 0.86, "wobble": 0.08, "wild": 0.42, "blocks": [0.03, 1.5, 2.2, 0.9], "wild_side": 1.4, "levels": [0, 26, 54, 84, 112], "soft": 5},
   "hills": {"12": {"levels": [0, 34], "pow": 1.0, "soft": 3}, "13": {"levels": [0, 30], "pow": 1.0, "soft": 3}, "14": {"levels": [0, 28], "pow": 1.0, "soft": 3}, "15": {"levels": [0, 40, 78], "pow": 0.9, "soft": 3}},
   "shelf": {"blocks": [0.03, 1.0, 1.2, 0.5]},

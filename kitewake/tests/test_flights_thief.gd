@@ -61,7 +61,7 @@ func test_a_fall_in_every_step(t: Check) -> void:
 
 
 func _fly(t: Check, who: String, number: int, most: float, from := "", watch := Callable()) -> Dictionary:
-	return await Pilots.fly(t, "unfinished/stop_thief", func(_map: LaneMap, _step: int) -> Object: return Chaser.new(who, number), most, 1000, watch, from)
+	return await Pilots.fly(t, "stop_thief", func(_map: LaneMap, _step: int) -> Object: return Chaser.new(who, number), most, 1000, watch, from)
 
 
 func _tell(who: String, how: Dictionary) -> void:

@@ -1,14 +1,19 @@
 Flight 11, Wrong Note: the series for "The trap in 11" (project/kitewake/design/second-turns.md). Numbers only, no window.
+Flight 20's series goes first.
 
-NOT READY TO RUN. It waits for npc's change in pilots/fergus.gd and for the cue of a2_f11_130 in wrong_note.json.
-
-1. On a main that has npc's change, copy this folder's kitewake/ over kitewake/ (two files: the flight and its test).
+1. On main 8712013 or later, copy over kitewake/, in this order:
+     project/npc/flight-11/kitewake/      (npc: Fergus gives no opening after the attack at his bell)
+     project/levels/flight-11/kitewake/   (levels: the flight, its test, one condition "trap" in flights/facts.gd)
+   If main has moved flights/facts.gd meanwhile, merge that one file: three small additions, all with the word "trap".
 2. From the root:   node project/levels/flight-11/run.mjs 6 20
    6 = fights at once, 20 = fights a line. 60 fights in three lines, one process a fight.
 3. Send back project/levels/flight-11/results/series.txt whole. It must end with "all ran" on the screen.
 
 The limits are in the design and are printed as LIMIT ... met or MISSED. If one is missed, nothing is tuned: the series goes to
 the designer, and the choice to the owner through the lead.
+
+Checked here on 30 December, on main 8712013: the five fixed checks and the two data checks passed.
+Not flown: any of the 60 fights with this Fergus.
 
 First series, 30 December (branch claude/pc-results, pc-results/11), before the change: clumsy goes, 4 of 20 fights with a fall,
 8 falls; refuses, 1 and 1. Median hull lost 30 in both, mean 70 and 35. Won 16 and 17.

@@ -86,7 +86,7 @@ func test_expert_finishes(t: Check) -> void:
 	var how := await _fly(t, "expert", "refuses", 1, 600.0)
 	_tell("expert", how)
 	t.ok(how["ended"], "the expert brings him down in ten minutes")
-	for key: String in ["a2_f11_100", "a2_f11_120", "a2_f11_220", "a2_f11_230", "a2_f11_210"]:
+	for key: String in ["a2_f11_100", "a2_f11_120", "a2_f11_150", "a2_f11_220", "a2_f11_230", "a2_f11_210"]:
 		t.ok(key in how["spoken"], "%s is said" % key)
 
 
@@ -130,6 +130,7 @@ func test_the_trap_never_opens_him(t: Check) -> void:
 	t.ok(trap.sprung > 0, "he strikes at his bell")
 	t.ok(not trap.opened_by_it, "and that attack never opens him")
 	t.ok("a2_f11_130" in how["spoken"], "a2_f11_130 is said after it")
+	t.ok("a2_f11_150" not in how["spoken"] or how["spoken"].find("a2_f11_130") < how["spoken"].find("a2_f11_150"), "and before any praise")
 
 
 func test_he_comes_out_by_himself(t: Check) -> void:

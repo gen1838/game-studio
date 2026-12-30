@@ -1,18 +1,10 @@
-Flight 18, Please Bank Left: series of five. Numbers only, no window, no pictures.
+Flight 18, Please Bank Left: ready to land. Nothing to run on the PC any more.
 
-1. On main e6c8ec7 or later, copy this folder's kitewake/ over kitewake/ (two files: the flight and its test).
-2. From the root:   node project/levels/flight-18/run.mjs bank 6 "" 5
-   6 = fights at once. 75 fights: five each for rocks, waits, open, both, slips, by clumsy, beginner and expert players.
-3. Send back project/levels/flight-18/results/bank.txt whole. It must end with "all ran" on the screen.
+Copy this folder's kitewake/ over kitewake/: flights/unfinished/please_bank_left.json and tests/test_flights_bank.gd.
+It stays in unfinished/ until Goat island and five_rocks_1 to 5 are baked. Then it is flown again and moves up.
 
-Limits, from the designer's 20 a line (at least 16, 19, 20 won within 240 s), taken down to five:
-  rocks clumsy at least 4 of 5, rocks beginner and rocks expert 5 of 5. With 19 of 20 allowed, one beginner lost in five
-  is no FAIL yet: then that line runs again with 20.
-  waits: fewer than half won. open: fewer won than rocks, or 1.5 times as long.
-  both, slips: no limit.
-
-Expected and no fault: "goat_island" and "five_rocks_1" ... "is not up to date in sky/baked/". They are not baked yet.
-
-What I read: "whistles" and "stopped by rock" in the FLOWN lines. Tried here, one clumsy fight each: rocks 63 s, both 74 s, slips 183 s,
-waits 215 s, open not won in 240 s. So the rocks pay. But rock rarely stops a shot: behind it she does not whistle at all, and
-then the line "She's winding up again. Next rock!" (a2_f18_140, a must) stays unsaid. In how many of the fifteen "rocks" fights is it said?
+Checked on 30 December, on main 5d80137 with these two files:
+  Series on the PC (branch claude/pc-results, pc-results/18), 75 fights: the designer accepted it, open expert included.
+  After that one change: "Next rock!" (a2_f18_140) also comes when her first attack is over. Fifteen rocks fights here:
+  15 of 15 won, the line is said in every one. The test now asks for it.
+Not flown again after that change: waits, open, both, slips. Only the cue of a line changed.

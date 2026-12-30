@@ -12,7 +12,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
 | **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake and lose height, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
 | **10** | Avoid the double flicker | Two choices too far off to tell, but the false bell moves between rings | Go at once, or ring twice and compare? | Ring | Fourth choice | 3 |
-| **11, left out** | His bell is a trap: go to him, and his first attack earns you nothing (ordered, not built; see below) | Taken out by the lead after two tries. Was: he falls silent; ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
+| **11, left out** | His bell is a trap: go to him, and his first attack earns you nothing (built by npc, series not flown; see below) | Taken out by the lead after two tries. Was: he falls silent; ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
 | **12, not counted** | Heavy: turn wide | Failed its test: simulated beginners land as quickly without the echo. It stays as story and help. No lamp, no bell. Sunday's cliff echoes your ring | Brake now, or trust one more echo? | Ring, land | School in sight | 2 |
 | **13** | Hide in cloud | The cloud ends. Lamps shine forward | Leave cover and follow 60 m behind the last lamp? | Follow | Last cloud | 3 |
 | **14, left out** | Climb while two take turns | Failed its test: climbing on took 8 s, ringing 31. Was: they stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
@@ -34,7 +34,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 
 **The trap in 11: one change, ordered 30 December, limits written before it flies.** Two limits were missed (clumsy players, 20 fights a line, simulated): median hull lost was 30 going and 30 refusing; fights with a fall were 4 going and 1 refusing, where 4 more were asked. The second limit was set after the series, which was wrong. 16 of 20 who went paid nothing.
 
-*The change:* whoever goes to his bell gets no opening from the attack that follows, even after a clean slip. He whistles and shoots as always, then is straight back in the white, and says "Sorry. Everyone does that.", hit or not. His next attack is an ordinary one, without hiding first, so each visit costs one attack and nobody is caught in a loop. Slipping still saves the hull and gives the shots back. Refusing him and the second half stay as they are.
+*The change:* whoever goes to his bell gets no opening from the attack that follows, even after a clean slip. He whistles and shoots as always, then flies straight home towards the white (he turns back early if the player is out of earshot, or he is silent too long), and says "Sorry. Everyone does that.", hit or not. His next attack is an ordinary one, without hiding first, so each visit costs one attack and nobody is caught in a loop. Slipping still saves the hull and gives the shots back. Refusing him and the second half stay as they are.
 
 *Limits, 20 fights a line on the PC, first half only, at most 300 s:*
 
@@ -46,6 +46,18 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | Clumsy refuses | At least 19 of 20 without one such attack |
 
 If one is missed, nothing more is tuned: the choice goes to the owner through the lead. These lines show that the trap costs something, not that a person notices why; qa asks that.
+
+**After the series of 30 December: he does not hide beside you.** Five limits met; "clumsy refuses" missed, 11 of 20 without a strike instead of 19.
+
+*What the numbers say.* Refusing works when it is a choice: in 20 of 20 refusing fights he first gave up and came out ("120"), and his trap line ("130") never came before that; in 20 of 20 going fights it was the other way round. The strikes come at a later visit. The 11 fights without one: 10 reach his half hull, median hull lost 0. The 9 with one: 4 and 60. (Longer fights also hold more visits, so not all of that is the trap's doing.) Over all 20, refusing costs less hull than going (median 30 against 60) but takes longer (244 s against 188).
+
+*Why, from the code, not yet measured.* After each attack he takes the cloud nearest to himself, and whoever is within 130 m of its middle has "gone to his bell" at once, up to a second before it first rings. A weak player still in the fight can be there already, or cross it on the way out. That is no choice, and nobody would call it falling for the bell.
+
+*The change, one rule:* when he goes to hide, he takes the nearest cloud whose middle is at least **250 m from the player**; if there is none, the nearest, as now. The first hiding place is 275 m off already and stays. The reason in the world: a thief does not hide where you are looking, and a bell only lures somebody who is elsewhere. 250 m leaves about 3.5 s at 34 m/s before the 130 m, time to hear it and turn away. The 130 m, his strike and what the trap costs stay.
+
+*To fly again:* the same three lines, 20 fights each, all six limits unchanged, 19 of 20 included. One more, set now: refusing loses at least 30 less hull than going, by the median. The series also prints, for each hiding, the player's distance at its start, whether the bell had rung, and whether the trap sprang; that proves or refutes the cause. Its strike count needs a check: in refusing fights 9, 11 and 18 "130" was spoken but no strike counted, so the true miss may be 12 of 20, not 9.
+
+One attempt. The paragraph above gave a miss to the owner: the lead tells him of this change before it is built. If it misses again, nothing more is tuned and he chooses.
 
 **Shared parts.** Late? Then the flight ships without its turn.
 
