@@ -92,3 +92,8 @@ Never loosen one yourself: take the figures to whoever set it.
 8. I blamed flights for what the simulated player did (19 twice). Check what he can see and what he wants.
 9. I measured times over a fall: the clock goes back. Use the steps' own times.
 10. I changed files in a copy while its run was waiting or going. Then nobody knows what was tested.
+
+## Added by the lead, 30 December: Sunday's cliff
+
+The echo cliff behind `sunday.harbour` is allowed for the deck in every flight that shows the island: only rock, only from 60 m past the deck's middle on.
+To be flown after Sunday's bake, in each flight that lands there (12, 13, 14, 28): a player who overshoots the deck and leaves it straight on must be able to turn away before the cliff. If somebody crashes there, the cliff moves back; the exemption is not widened.
