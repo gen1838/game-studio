@@ -1,0 +1,52 @@
+﻿last mouse or keyboard use 33443 s ago, so 16 of 32 threads
+
+=== 20b part expert-19: exit 0, 61 s
+kite-69c3b1f33b6a, the working tree, ready after 2.3 s
+slowest: test_flights_metal.gd:test_metal_expert 56.0 s
+all 1 passed in 61 s
+
+=== 20b part expert-5: exit 0, 115 s
+kite-69c3b1f33b6a, the working tree, ready after 2.3 s
+slowest: test_flights_metal.gd:test_metal_expert 109.6 s
+all 1 passed in 115 s
+
+=== 20b part expert-12: exit 0, 115 s
+kite-69c3b1f33b6a, the working tree, ready after 2.3 s
+slowest: test_flights_metal.gd:test_metal_expert 109.7 s
+all 1 passed in 115 s
+
+=== 20b part beginner-19: exit 0, 62 s
+kite-69c3b1f33b6a, the working tree, ready after 2.2 s
+slowest: test_flights_metal.gd:test_metal_beginner 57.3 s
+all 1 passed in 62 s
+
+=== 20b part beginner-5: exit 0, 118 s
+kite-69c3b1f33b6a, the working tree, ready after 2.2 s
+slowest: test_flights_metal.gd:test_metal_beginner 113.6 s
+all 1 passed in 118 s
+
+=== 20b part beginner-12: exit 1, 132 s
+kite-69c3b1f33b6a, the working tree, ready after 2.2 s
+FAIL test_flights_metal.gd:test_metal_beginner
+     beginner: 210 is said
+slowest: test_flights_metal.gd:test_metal_beginner 127.3 s
+1 FAILED, 0 passed in 132 s
+
+=== 20b part clumsy-5: exit 0, 117 s
+kite-69c3b1f33b6a, the working tree, ready after 2.4 s
+slowest: test_flights_metal.gd:test_metal_clumsy 112.2 s
+all 1 passed in 117 s
+
+=== 20b part clumsy-12: exit 0, 118 s
+kite-69c3b1f33b6a, the working tree, ready after 2.3 s
+slowest: test_flights_metal.gd:test_metal_clumsy 112.6 s
+all 1 passed in 117 s
+
+=== 20b part clumsy-18: exit 1, 133 s
+kite-69c3b1f33b6a, the working tree, ready after 2.4 s
+FAIL test_flights_metal.gd:test_metal_clumsy
+     clumsy: 210 is said
+slowest: test_flights_metal.gd:test_metal_clumsy 128.2 s
+1 FAILED, 0 passed in 133 s
+
+20b at d58dcbb: 9 parts, 2 with a failure in this run

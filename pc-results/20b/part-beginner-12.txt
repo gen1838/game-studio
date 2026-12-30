@@ -1,0 +1,5 @@
+kite-69c3b1f33b6a, the working tree, ready after 2.2 s
+FAIL test_flights_metal.gd:test_metal_beginner
+     beginner: 210 is said
+slowest: test_flights_metal.gd:test_metal_beginner 127.3 s
+1 FAILED, 0 passed in 132 s

@@ -1,0 +1,5 @@
+kite-69c3b1f33b6a, the working tree, ready after 2.4 s
+FAIL test_flights_metal.gd:test_metal_clumsy
+     clumsy: 210 is said
+slowest: test_flights_metal.gd:test_metal_clumsy 128.2 s
+1 FAILED, 0 passed in 133 s
