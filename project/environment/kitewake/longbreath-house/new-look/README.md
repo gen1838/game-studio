@@ -4,7 +4,7 @@ Files (.glb), each with its `far_` model inside. Names, origins, sizes and marks
 One material `kinds`, kind number in UV.x (4 wood, 5 stone, 8 plaster, 9 metal, 12 clay, 13 glow, 14 rubble courses), colours in the corners, no pictures. The island's wall and roof colours must not tint them.
 Kinds 14 and 15 need UV.y: metres along the wall. The courses themselves are drawn by the shader (`so_courses`, by art); without it these walls are plain.
 
-Triangles near/far: `longbreath_house` 8,642/322, `longbreath_low` 2,608/150, `longbreath_tall` 3,019/186, `longbreath_store` 2,595/140.
+Triangles near/far: `longbreath_house` 8,918/394, `longbreath_low` 2,812/210, `longbreath_tall` 3,215/244, `longbreath_store` 2,771/180.
 
 The thin snow lines and flecks belong to the houses; snow on the ground is laid by the island.
 
