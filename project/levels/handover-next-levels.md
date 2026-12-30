@@ -99,3 +99,5 @@ Heavy runs go to the main PC (decision D72). Here they go through `/tmp/claude-0
 8. **A needed line behind a rare event.** Line 140 in 18 was often never said. Give it a cue everyone meets, and test that it is said.
 9. **Clearing up too early or too much.** I deleted a merge folder before copying from it. In `.tools`, keep `godot.json`.
 10. **A place that sends the player back.** A target behind him turned him round and broke the line in 27. Targets lie ahead, checkpoints never face rock, and kites in sight are never moved.
+
+**Lamps (from ux, 30 December):** `project/kitewake/ui/handover-lamps/` (patch, notes, picture); 34 of 34 tests on e1ce1bb. Land them together with 27 and fly 27 once with them.

@@ -97,3 +97,8 @@ Never loosen one yourself: take the figures to whoever set it.
 
 The echo cliff behind `sunday.harbour` is allowed for the deck in every flight that shows the island: only rock, only from 60 m past the deck's middle on.
 To be flown after Sunday's bake, in each flight that lands there (12, 13, 14, 28): a player who overshoots the deck and leaves it straight on must be able to turn away before the cliff. If somebody crashes there, the cliff moves back; the exemption is not widened.
+
+## Added by the lead, 30 December: flight 20
+
+- Series on the main PC (d58dcbb, `pc-results/20` and `20b`): expert 20 of 20, beginner 20, clumsy 18 without a lost wave; limits 19, 14, 8: met.
+- To repair with the next work on this flight: in one beginner and one clumsy flight Ilka's last line `a2_f20_210` was not said. It waits for "Ilka has landed"; the step also ends after 150 s, so presumably she had not landed by then. Find out why she sometimes does not land; do not just lengthen the time.
