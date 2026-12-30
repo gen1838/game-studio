@@ -89,7 +89,7 @@ func _ready() -> void:
 	if flight.has("load"):
 		facts.loads[flight["load"]["id"]] = {"at": facts.player.position, "hooked": true, "sinking": false,
 				"hang": LaneMap.point(flight["load"].get("hang", [2.2, -1.1, -0.6])), "scale": float(flight["load"].get("scale", 1.0))}
-	if flight.has("load") or flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] == "hook"):
+	if flight.has("load") or flight["steps"].any(func(one: Dictionary) -> bool: return one["piece"] in ["hook", "stoke"]):
 		var loads := FlightLoads.new()
 		loads.facts = facts
 		_world.add_child.call_deferred(loads)

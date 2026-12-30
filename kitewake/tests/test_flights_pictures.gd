@@ -33,6 +33,9 @@ func test_pictures(t: Check) -> void:
 		"kind_regards":
 			var regards: GDScript = load("res://tests/test_flights_regards.gd")
 			hands = func(_map: LaneMap, _step: int) -> Object: return regards.new().call(&"hands")
+		"furnace_breath":
+			var furnace: GDScript = load("res://tests/test_flights_furnace.gd")
+			hands = func(_map: LaneMap, _step: int) -> Object: return furnace.new().call(&"hands")
 		"the_goose":
 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")

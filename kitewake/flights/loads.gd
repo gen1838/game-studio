@@ -33,11 +33,18 @@ func _physics_process(delta: float) -> void:
 	if facts == null or not is_instance_valid(facts.player):
 		return
 	var place := 0
+	# What was delivered is gone.
+	for id: String in _shown.keys():
+		if not facts.loads.has(id):
+			_shown[id].queue_free()
+			_shown.erase(id)
+			_off.erase(id)
 	for id: String in facts.loads:
 		var load: Dictionary = facts.loads[id]
 		if not _shown.has(id):
-			_shown[id] = _model(id)
-			_shown[id].scale = Vector3.ONE * float(load.get("scale", 1.0))
+			_shown[id] = _model(load.get("model", id))
+			# "adrift": so many times as large until it is on the line, to be seen from afar.
+			_shown[id].scale = Vector3.ONE * float(load.get("adrift", load.get("scale", 1.0)))
 			if load.has("hang"):
 				# Tied on from the start: effects draws the rope to here.
 				_shown[id].set_meta(&"tied", Vector3(0.0, 0.1, 0.0))
@@ -53,6 +60,8 @@ func _physics_process(delta: float) -> void:
 			var hang: Vector3 = Basis(Vector3.UP, yaw) * (load["hang"] if load.has("hang") else _place(place))
 			_shown[id].rotation.y = lerp_angle(_shown[id].rotation.y, yaw, 1.0 - exp(-SWING * delta))
 			_fold(_shown[id], true)
+			if load.has("adrift"):
+				_shown[id].scale = Vector3.ONE
 			_off[id] = _off.get(id, _shown[id].position - facts.player.position).lerp(hang, 1.0 - exp(-SWING * delta))
 			_shown[id].position = facts.player.position + _off[id]
 			place += 1
