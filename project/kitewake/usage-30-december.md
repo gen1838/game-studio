@@ -18,3 +18,11 @@ Agents wait mostly for one queue on the small cloud machine: ten jobs were waiti
 5. The owner gets a playable game after every landing, not only pictures.
 
 Check: run the same measurement on 31 December. If the use per four hours has not fallen clearly, stop and tell the owner.
+
+## Agents that are not woken again
+
+Npc, effects, props, houses, gameplay, narrative, art and the first interface designer hold 80,000 to 360,000 tokens each. For new work in these fields a fresh agent starts from the role file, the design page and the last hand-over. Levels A, levels B, both island builders, sound, characters, architect and the core designer follow at their next report.
+
+## Heavy jobs go to the main PC
+
+`pcjob.sh` sends a job as a branch and waits without any agent thinking. A small runner on the PC takes it, runs only the project's own tools and sends the results back as a branch.
