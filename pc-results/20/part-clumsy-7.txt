@@ -1,0 +1,8 @@
+kite-69c3b1f33b6a, the working tree, ready after 2.3 s
+FAIL test_flights_metal.gd:test_metal_clumsy did not finish
+     FLOWN Metal, clumsy 11:355 s, ended true, steps at [85.5, 110.5, 197.6, 222.6, 311.1, 353.4], waves lost 0, stolen 2, driven off 10, lowest 339, Ilka last at (992, 158, 1131), falls 0 [], spoken ["100", "110", "120", "160", "130", "150", "140", "180", "210"]
+     FLOWN Metal, clumsy 12:329 s, ended true, steps at [65.1, 90.1, 176.7, 201.7, 288.0, 326.9], waves lost 0, stolen 1, driven off 11, lowest 338, Ilka last at (931, 158, 1181), falls 0 [], spoken ["100", "110", "120", "160", "130", "150", "140", "210"]
+     
+     Stopped after 300 s.
+slowest: 
+1 FAILED, 0 passed in 302 s

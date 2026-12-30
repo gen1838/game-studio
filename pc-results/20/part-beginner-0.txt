@@ -1,0 +1,8 @@
+kite-69c3b1f33b6a, the working tree, ready after 2.2 s
+FAIL test_flights_metal.gd:test_metal_beginner did not finish
+     FLOWN Metal, beginner 4:349 s, ended true, steps at [84.6, 109.6, 193.9, 218.9, 304.2, 347.4], waves lost 0, stolen 0, driven off 12, lowest 342, Ilka last at (998, 157, 1127), falls 0 [], spoken ["100", "110", "120", "160", "130", "150", "210"]
+     FLOWN Metal, beginner 5:349 s, ended true, steps at [84.5, 109.5, 194.2, 219.2, 303.5, 347.3], waves lost 0, stolen 1, driven off 11, lowest 338, Ilka last at (985, 159, 1143), falls 0 [], spoken ["100", "110", "120", "160", "130", "150", "140", "210"]
+     
+     Stopped after 300 s.
+slowest: 
+1 FAILED, 0 passed in 302 s
