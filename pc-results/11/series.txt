@@ -1,0 +1,288 @@
+program kite-3e1f4c8650f2, 2026-12-30T05:28:41.922Z
+FLOWN Wrong Note, clumsy win 2: 254 s, ended true, steps at [174.0, 249.7], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES clumsy win 2 253.7 1 0 90
+FLOWN Wrong Note, clumsy win 5: 314 s, ended true, steps at [176.7, 309.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+SERIES clumsy win 5 313.6 1 0 90
+FLOWN Wrong Note, clumsy win 3: 337 s, ended true, steps at [80.8, 333.1], falls 1, hull lost to bolts 100, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "190", "210"]
+SERIES clumsy win 3 337.1 1 1 100
+FLOWN Wrong Note, clumsy win 4: 382 s, ended true, steps at [259.4, 377.8], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+SERIES clumsy win 4 381.8 1 0 90
+FLOWN Wrong Note, clumsy win 7: 381 s, ended true, steps at [173.9, 377.3], falls 1, hull lost to bolts 100, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "190", "210"]
+SERIES clumsy win 7 381.3 1 1 100
+FLOWN Wrong Note, clumsy win 9: 128 s, ended true, steps at [98.9, 123.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+SERIES clumsy win 9 127.7 1 0 30
+FLOWN Wrong Note, clumsy win 6: 600 s, ended false, steps at [], falls 3, hull lost to bolts 300, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "190", "200"]
+SERIES clumsy win 6 600.0 0 3 300
+FLOWN Wrong Note, clumsy win 10: 209 s, ended true, steps at [150.1, 204.9], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES clumsy win 10 209.0 1 0 30
+FLOWN Wrong Note, clumsy win 1: 600 s, ended false, steps at [], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "190"]
+SERIES clumsy win 1 600.0 0 1 130
+FLOWN Wrong Note, clumsy win 12: 200 s, ended true, steps at [119.8, 196.4], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "210"]
+SERIES clumsy win 12 200.4 1 0 30
+FLOWN Wrong Note, clumsy win 8: 340 s, ended true, steps at [115.1, 335.7], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "190", "210"]
+SERIES clumsy win 8 339.7 1 1 130
+FLOWN Wrong Note, clumsy win 16: 163 s, ended true, steps at [80.4, 159.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES clumsy win 16 163.0 1 0 0
+FLOWN Wrong Note, clumsy win 11: 417 s, ended true, steps at [140.6, 413.4], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "190", "210"]
+SERIES clumsy win 11 417.4 1 1 130
+FLOWN Wrong Note, clumsy win 17: 249 s, ended true, steps at [168.3, 245.5], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "210"]
+SERIES clumsy win 17 249.5 1 0 30
+FLOWN Wrong Note, clumsy win 13: 427 s, ended true, steps at [203.0, 422.7], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "210"]
+SERIES clumsy win 13 426.7 1 0 90
+FLOWN Wrong Note, clumsy win 15: 350 s, ended true, steps at [212.9, 345.5], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "190", "210"]
+SERIES clumsy win 15 349.6 1 1 130
+FLOWN Wrong Note, clumsy win 18: 321 s, ended true, steps at [261.2, 317.1], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES clumsy win 18 321.1 1 0 60
+FLOWN Wrong Note, clumsy win 14: 432 s, ended true, steps at [318.5, 428.0], falls 1, hull lost to bolts 100, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "190", "210"]
+SERIES clumsy win 14 432.1 1 1 100
+FLOWN Wrong Note, clumsy win 20: 289 s, ended true, steps at [160.2, 285.0], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES clumsy win 20 289.1 1 0 60
+FLOWN Wrong Note, beginner win 3: 148 s, ended true, steps at [81.2, 143.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 3 147.6 1 0 0
+FLOWN Wrong Note, beginner win 2: 187 s, ended true, steps at [122.8, 182.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 2 186.8 1 0 0
+FLOWN Wrong Note, beginner win 1: 262 s, ended true, steps at [233.6, 258.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 1 262.2 1 0 0
+FLOWN Wrong Note, beginner win 6: 115 s, ended true, steps at [81.4, 110.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 6 114.6 1 0 0
+FLOWN Wrong Note, beginner win 5: 227 s, ended true, steps at [198.6, 222.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES beginner win 5 226.9 1 0 30
+FLOWN Wrong Note, beginner win 8: 114 s, ended true, steps at [80.7, 110.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 8 114.4 1 0 0
+FLOWN Wrong Note, beginner win 4: 312 s, ended true, steps at [280.8, 308.3], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "220", "230", "210"]
+SERIES beginner win 4 312.4 1 0 30
+FLOWN Wrong Note, clumsy win 19: 512 s, ended true, steps at [248.1, 507.9], falls 1, hull lost to bolts 170, knocks 1, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "190", "210"]
+SERIES clumsy win 19 511.9 1 1 170
+FLOWN Wrong Note, beginner win 9: 113 s, ended true, steps at [81.1, 108.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 9 112.7 1 0 0
+FLOWN Wrong Note, beginner win 7: 197 s, ended true, steps at [170.0, 192.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 7 196.6 1 0 0
+FLOWN Wrong Note, beginner win 10: 111 s, ended true, steps at [80.7, 107.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 10 111.2 1 0 0
+FLOWN Wrong Note, beginner win 12: 116 s, ended true, steps at [80.4, 111.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 12 115.7 1 0 0
+FLOWN Wrong Note, beginner win 11: 145 s, ended true, steps at [83.1, 140.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 11 144.6 1 0 0
+FLOWN Wrong Note, beginner win 15: 177 s, ended true, steps at [121.9, 173.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 15 177.4 1 0 0
+FLOWN Wrong Note, beginner win 13: 232 s, ended true, steps at [199.8, 227.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 13 231.7 1 0 0
+FLOWN Wrong Note, beginner win 18: 113 s, ended true, steps at [82.8, 108.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES beginner win 18 112.9 1 0 0
+FLOWN Wrong Note, beginner win 14: 275 s, ended true, steps at [220.1, 271.4], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES beginner win 14 275.4 1 0 90
+FLOWN Wrong Note, beginner win 16: 222 s, ended true, steps at [166.2, 217.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES beginner win 16 221.6 1 0 90
+FLOWN Wrong Note, beginner win 19: 193 s, ended true, steps at [159.8, 188.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES beginner win 19 192.6 1 0 30
+FLOWN Wrong Note, expert win 1: 140 s, ended true, steps at [80.1, 135.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 1 139.9 1 0 0
+FLOWN Wrong Note, expert win 2: 117 s, ended true, steps at [81.9, 113.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 2 117.1 1 0 0
+FLOWN Wrong Note, beginner win 20: 201 s, ended true, steps at [142.5, 196.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+SERIES beginner win 20 200.6 1 0 30
+FLOWN Wrong Note, expert win 3: 141 s, ended true, steps at [80.3, 137.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 3 141.2 1 0 0
+FLOWN Wrong Note, expert win 4: 143 s, ended true, steps at [80.7, 138.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 4 142.5 1 0 0
+FLOWN Wrong Note, beginner win 17: 398 s, ended true, steps at [279.5, 393.8], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "190", "210"]
+SERIES beginner win 17 397.8 1 1 130
+FLOWN Wrong Note, expert win 5: 145 s, ended true, steps at [80.8, 140.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 5 144.8 1 0 0
+FLOWN Wrong Note, expert win 6: 142 s, ended true, steps at [80.2, 138.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 6 142.2 1 0 0
+FLOWN Wrong Note, expert win 7: 149 s, ended true, steps at [80.5, 144.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 7 148.9 1 0 0
+FLOWN Wrong Note, expert win 10: 112 s, ended true, steps at [80.2, 107.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 10 111.7 1 0 0
+FLOWN Wrong Note, expert win 9: 144 s, ended true, steps at [80.2, 140.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 9 144.4 1 0 0
+FLOWN Wrong Note, expert win 8: 150 s, ended true, steps at [119.0, 145.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+SERIES expert win 8 149.7 1 0 30
+FLOWN Wrong Note, expert win 11: 144 s, ended true, steps at [80.1, 140.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 11 144.0 1 0 0
+FLOWN Wrong Note, expert win 12: 116 s, ended true, steps at [82.4, 111.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 12 115.7 1 0 0
+FLOWN Wrong Note, expert win 13: 146 s, ended true, steps at [80.5, 141.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 13 145.6 1 0 0
+FLOWN Wrong Note, expert win 14: 140 s, ended true, steps at [80.5, 136.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 14 140.0 1 0 0
+FLOWN Wrong Note, expert win 15: 141 s, ended true, steps at [81.0, 136.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 15 140.8 1 0 0
+FLOWN Wrong Note, expert win 16: 140 s, ended true, steps at [80.6, 135.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 16 139.8 1 0 0
+FLOWN Wrong Note, expert win 17: 146 s, ended true, steps at [80.3, 141.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 17 145.6 1 0 0
+FLOWN Wrong Note, expert win 18: 111 s, ended true, steps at [80.9, 107.3], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 18 111.3 1 0 0
+FLOWN Wrong Note, expert win 19: 150 s, ended true, steps at [80.4, 145.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 19 149.8 1 0 0
+FLOWN Wrong Note, clumsy refuses 3: 81 s, ended false, steps at [80.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES clumsy refuses 3 80.8 1 0 0
+FLOWN Wrong Note, expert win 20: 142 s, ended true, steps at [80.7, 137.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+SERIES expert win 20 141.8 1 0 0
+FLOWN Wrong Note, clumsy refuses 2: 174 s, ended false, steps at [174.0], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES clumsy refuses 2 174.0 1 0 60
+FLOWN Wrong Note, clumsy refuses 5: 177 s, ended false, steps at [176.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 5 176.7 1 0 30
+FLOWN Wrong Note, clumsy refuses 8: 115 s, ended false, steps at [115.1], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES clumsy refuses 8 115.1 1 0 30
+FLOWN Wrong Note, clumsy refuses 1: 300 s, ended false, steps at [], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+SERIES clumsy refuses 1 300.0 0 0 60
+FLOWN Wrong Note, clumsy refuses 4: 259 s, ended false, steps at [259.4], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 4 259.4 1 0 60
+FLOWN Wrong Note, clumsy refuses 9: 99 s, ended false, steps at [98.9], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 9 98.9 1 0 30
+FLOWN Wrong Note, clumsy refuses 7: 174 s, ended false, steps at [173.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES clumsy refuses 7 173.9 1 0 0
+FLOWN Wrong Note, clumsy refuses 6: 300 s, ended false, steps at [], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "190"]
+SERIES clumsy refuses 6 300.0 0 1 130
+FLOWN Wrong Note, clumsy refuses 10: 150 s, ended false, steps at [150.1], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES clumsy refuses 10 150.1 1 0 30
+FLOWN Wrong Note, clumsy refuses 12: 120 s, ended false, steps at [119.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES clumsy refuses 12 119.8 1 0 0
+FLOWN Wrong Note, clumsy refuses 11: 141 s, ended false, steps at [140.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 11 140.6 1 0 30
+FLOWN Wrong Note, clumsy refuses 16: 80 s, ended false, steps at [80.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES clumsy refuses 16 80.4 1 0 0
+FLOWN Wrong Note, clumsy refuses 13: 203 s, ended false, steps at [203.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES clumsy refuses 13 203.0 1 0 0
+FLOWN Wrong Note, clumsy refuses 15: 213 s, ended false, steps at [212.9], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 15 212.9 1 0 90
+FLOWN Wrong Note, clumsy refuses 17: 168 s, ended false, steps at [168.3], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES clumsy refuses 17 168.3 1 0 0
+FLOWN Wrong Note, clumsy refuses 14: 300 s, ended false, steps at [], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 14 300.0 0 0 30
+FLOWN Wrong Note, clumsy refuses 20: 160 s, ended false, steps at [160.2], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES clumsy refuses 20 160.2 1 0 30
+FLOWN Wrong Note, clumsy goes 1: 155 s, ended false, steps at [154.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+SERIES clumsy goes 1 154.6 1 0 30
+FLOWN Wrong Note, clumsy refuses 18: 261 s, ended false, steps at [261.2], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES clumsy refuses 18 261.2 1 0 60
+FLOWN Wrong Note, clumsy refuses 19: 248 s, ended false, steps at [248.1], falls 0, hull lost to bolts 30, knocks 1, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES clumsy refuses 19 248.1 1 0 30
+FLOWN Wrong Note, clumsy goes 3: 153 s, ended false, steps at [153.2], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+SERIES clumsy goes 3 153.2 1 0 30
+FLOWN Wrong Note, clumsy goes 7: 58 s, ended false, steps at [57.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES clumsy goes 7 57.9 1 0 0
+FLOWN Wrong Note, clumsy goes 8: 81 s, ended false, steps at [80.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES clumsy goes 8 80.5 1 0 0
+FLOWN Wrong Note, clumsy goes 6: 139 s, ended false, steps at [138.9], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180", "120"]
+SERIES clumsy goes 6 138.9 1 0 90
+FLOWN Wrong Note, clumsy goes 5: 172 s, ended false, steps at [171.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+SERIES clumsy goes 5 171.6 1 0 90
+FLOWN Wrong Note, clumsy goes 2: 300 s, ended false, steps at [], falls 2, hull lost to bolts 260, knocks 0, stalls 0, spoken ["100", "110", "130", "190", "200"]
+SERIES clumsy goes 2 300.0 0 2 260
+FLOWN Wrong Note, clumsy goes 9: 62 s, ended false, steps at [61.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+SERIES clumsy goes 9 61.8 1 0 30
+FLOWN Wrong Note, clumsy goes 14: 26 s, ended false, steps at [26.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES clumsy goes 14 26.0 1 0 0
+FLOWN Wrong Note, clumsy goes 10: 115 s, ended false, steps at [115.0], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "130", "120"]
+SERIES clumsy goes 10 115.0 1 0 30
+FLOWN Wrong Note, clumsy goes 4: 300 s, ended false, steps at [], falls 2, hull lost to bolts 200, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "190", "200"]
+SERIES clumsy goes 4 300.0 0 2 200
+FLOWN Wrong Note, clumsy goes 12: 64 s, ended false, steps at [64.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES clumsy goes 12 64.0 1 0 0
+FLOWN Wrong Note, clumsy goes 18: 27 s, ended false, steps at [27.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES clumsy goes 18 27.4 1 0 0
+FLOWN Wrong Note, clumsy goes 11: 169 s, ended false, steps at [169.5], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+SERIES clumsy goes 11 169.5 1 0 90
+FLOWN Wrong Note, clumsy goes 17: 65 s, ended false, steps at [64.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES clumsy goes 17 64.9 1 0 0
+FLOWN Wrong Note, clumsy goes 15: 184 s, ended false, steps at [184.3], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+SERIES clumsy goes 15 184.3 1 0 30
+FLOWN Wrong Note, clumsy goes 16: 209 s, ended false, steps at [209.0], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+SERIES clumsy goes 16 209.0 1 0 90
+FLOWN Wrong Note, beginner refuses 2: 123 s, ended false, steps at [122.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 2 122.8 1 0 0
+FLOWN Wrong Note, clumsy goes 13: 300 s, ended false, steps at [], falls 2, hull lost to bolts 200, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140", "190", "200"]
+SERIES clumsy goes 13 300.0 0 2 200
+FLOWN Wrong Note, clumsy goes 20: 157 s, ended false, steps at [157.3], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180", "120"]
+SERIES clumsy goes 20 157.3 1 0 30
+FLOWN Wrong Note, beginner refuses 3: 81 s, ended false, steps at [81.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 3 81.2 1 0 0
+FLOWN Wrong Note, beginner refuses 1: 234 s, ended false, steps at [233.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 1 233.6 1 0 0
+FLOWN Wrong Note, clumsy goes 19: 300 s, ended false, steps at [], falls 2, hull lost to bolts 200, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180", "120", "140", "190", "200"]
+SERIES clumsy goes 19 300.0 0 2 200
+FLOWN Wrong Note, beginner refuses 6: 81 s, ended false, steps at [81.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 6 81.4 1 0 0
+FLOWN Wrong Note, beginner refuses 8: 81 s, ended false, steps at [80.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 8 80.7 1 0 0
+FLOWN Wrong Note, beginner refuses 9: 81 s, ended false, steps at [81.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 9 81.1 1 0 0
+FLOWN Wrong Note, beginner refuses 7: 170 s, ended false, steps at [170.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 7 170.0 1 0 0
+FLOWN Wrong Note, beginner refuses 10: 81 s, ended false, steps at [80.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 10 80.7 1 0 0
+FLOWN Wrong Note, beginner refuses 5: 199 s, ended false, steps at [198.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES beginner refuses 5 198.6 1 0 30
+FLOWN Wrong Note, beginner refuses 11: 83 s, ended false, steps at [83.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 11 83.1 1 0 0
+FLOWN Wrong Note, beginner refuses 12: 80 s, ended false, steps at [80.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 12 80.4 1 0 0
+FLOWN Wrong Note, beginner refuses 4: 281 s, ended false, steps at [280.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+SERIES beginner refuses 4 280.8 1 0 30
+FLOWN Wrong Note, beginner refuses 18: 83 s, ended false, steps at [82.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 18 82.8 1 0 0
+FLOWN Wrong Note, beginner refuses 15: 122 s, ended false, steps at [121.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 15 121.9 1 0 0
+FLOWN Wrong Note, beginner refuses 16: 166 s, ended false, steps at [166.2], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES beginner refuses 16 166.2 1 0 60
+FLOWN Wrong Note, beginner refuses 13: 200 s, ended false, steps at [199.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+SERIES beginner refuses 13 199.8 1 0 0
+FLOWN Wrong Note, beginner goes 1: 28 s, ended false, steps at [27.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES beginner goes 1 27.5 1 0 0
+FLOWN Wrong Note, beginner refuses 14: 220 s, ended false, steps at [220.1], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES beginner refuses 14 220.1 1 0 60
+FLOWN Wrong Note, beginner refuses 19: 160 s, ended false, steps at [159.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES beginner refuses 19 159.8 1 0 30
+FLOWN Wrong Note, beginner goes 2: 26 s, ended false, steps at [26.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES beginner goes 2 26.1 1 0 0
+FLOWN Wrong Note, beginner refuses 20: 142 s, ended false, steps at [142.5], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+SERIES beginner refuses 20 142.5 1 0 30
+FLOWN Wrong Note, beginner refuses 17: 279 s, ended false, steps at [279.5], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+SERIES beginner refuses 17 279.5 1 0 90
+FLOWN Wrong Note, beginner goes 5: 68 s, ended false, steps at [67.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "120", "180"]
+SERIES beginner goes 5 67.5 1 0 0
+FLOWN Wrong Note, beginner goes 4: 122 s, ended false, steps at [121.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+SERIES beginner goes 4 121.7 1 0 30
+FLOWN Wrong Note, beginner goes 7: 67 s, ended false, steps at [67.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 7 67.1 1 0 0
+FLOWN Wrong Note, beginner goes 8: 27 s, ended false, steps at [26.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES beginner goes 8 26.6 1 0 0
+FLOWN Wrong Note, beginner goes 3: 144 s, ended false, steps at [143.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+SERIES beginner goes 3 143.6 1 0 30
+FLOWN Wrong Note, beginner goes 10: 27 s, ended false, steps at [27.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES beginner goes 10 27.0 1 0 0
+FLOWN Wrong Note, beginner goes 14: 26 s, ended false, steps at [25.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+SERIES beginner goes 14 25.9 1 0 0
+FLOWN Wrong Note, beginner goes 6: 174 s, ended false, steps at [173.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 6 173.7 1 0 0
+FLOWN Wrong Note, beginner goes 11: 66 s, ended false, steps at [66.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 11 66.1 1 0 0
+FLOWN Wrong Note, beginner goes 9: 124 s, ended false, steps at [123.8], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "120", "180"]
+SERIES beginner goes 9 123.8 1 0 60
+FLOWN Wrong Note, beginner goes 12: 67 s, ended false, steps at [67.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 12 67.4 1 0 0
+FLOWN Wrong Note, beginner goes 13: 67 s, ended false, steps at [67.3], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 13 67.3 1 0 0
+FLOWN Wrong Note, beginner goes 17: 64 s, ended false, steps at [64.4], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 17 64.4 1 0 0
+FLOWN Wrong Note, beginner goes 15: 142 s, ended false, steps at [141.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+SERIES beginner goes 15 141.6 1 0 30
+FLOWN Wrong Note, beginner goes 19: 66 s, ended false, steps at [65.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 19 65.6 1 0 0
+FLOWN Wrong Note, beginner goes 16: 100 s, ended false, steps at [99.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120"]
+SERIES beginner goes 16 99.9 1 0 0
+FLOWN Wrong Note, beginner goes 18: 83 s, ended false, steps at [83.2], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+SERIES beginner goes 18 83.2 1 0 30
+FLOWN Wrong Note, beginner goes 20: 145 s, ended false, steps at [145.1], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+SERIES beginner goes 20 145.1 1 0 30
+TABLE clumsy win: done 18/20, seconds median 338.4, hull lost median 90 mean 94.5, falls 11
+TABLE beginner win: done 20/20, seconds median 189.7, hull lost median 0 mean 21.5, falls 1
+TABLE expert win: done 20/20, seconds median 142, hull lost median 0 mean 1.5, falls 0
+TABLE clumsy refuses: done 17/20, seconds median 173.95, hull lost median 30 mean 35.0, falls 1
+TABLE clumsy goes: done 16/20, seconds median 153.89999999999998, hull lost median 30 mean 70.0, falls 8
+TABLE beginner refuses: done 20/20, seconds median 132.65, hull lost median 0 mean 16.5, falls 0
+TABLE beginner goes: done 20/20, seconds median 67.35, hull lost median 0 mean 10.5, falls 0
