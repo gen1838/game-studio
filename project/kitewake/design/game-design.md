@@ -62,7 +62,7 @@ Dodging pays: per attack a beginner takes 41 of his 150 hull without slipping, 7
 - **Warm air did not help** in my crude test.
 - Waiting pays a clumsy pilot less than before (45%, was 64%). "Gentle" is there for them.
 
-**Seeing behind you:** a round brass **mirror** at the top of the screen shows his pennant. *Cost:* drawing some sky twice.
+**Seeing behind you:** a round brass **mirror** at the top of the screen shows his pennant. It stays during an attack, but quiet: the red stroke alone calls for the slip. *Cost:* drawing some sky twice.
 
 **Losing:** someone fetches you, and the fight restarts within 3 s.
 

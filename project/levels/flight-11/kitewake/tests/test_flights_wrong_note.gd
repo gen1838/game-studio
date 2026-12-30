@@ -2,6 +2,7 @@ extends RefCounted
 ## Flight 11, Wrong Note: several people fight Fergus, by refusing his bell and by going to it.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
+const FLIGHT := "wrong_note"
 
 
 ## The series, one process a fight: KITEWAKE_WHO "clumsy win", "clumsy refuses" or "clumsy goes", KITEWAKE_ONLY the number.
@@ -13,100 +14,165 @@ func test_trying(t: Check) -> void:
 	var who := asked.get_slice(" ", 0)
 	var what := asked.get_slice(" ", 1)
 	var number := int(OS.get_environment("KITEWAKE_ONLY"))
-	var how := await _fly(t, who, "refuses" if what == "win" else what, number, 600.0 if what == "win" else 300.0, 1000 if what == "win" else 1)
+	var trap := Trap.new()
+	var how := await _fly(t, who, "refuses" if what == "win" else what, number, 600.0 if what == "win" else 300.0, 1000 if what == "win" else 1, trap.look)
+	trap.stop()
 	_tell("%s %d" % [asked, number], how)
-	print("SERIES %s %d %.1f %d %d %.0f" % [asked, number, how["steps"][0] if what != "win" and not how["steps"].is_empty() else how["seconds"], int(how["ended"] or what != "win" and not how["steps"].is_empty()), how["falls"], how["lost"]])
+	print("SERIES %s %d %.1f %d %d %.0f %s %d" % [asked, number, how["steps"][0] if what != "win" and not how["steps"].is_empty() else how["seconds"], int(how["ended"] or what != "win" and not how["steps"].is_empty()), how["falls"], how["lost"], trap.until_open(), trap.sprung])
 	t.ok(true, "table")
 
 
-## The limits speak of five fights together, but all five take too long for one process on a busy machine. So each is cut in two
-## parts that together say at least as much: if both pass, the limit holds. If one fails, look at all five before you judge.
+## The limits: project/kitewake/design/second-turns.md, "The trap in 11". Seconds from the whistle of the first strike at his
+## bell to the player's first opening after it, and how often he struck there.
+class Trap:
+	extends RefCounted
+	var sprung := 0
+	## Whistle, first opening after it, and an opening that such a strike gave although it must not.
+	var whistled_at := INF
+	var opened_at := INF
+	var opened_by_it := false
+	var _was := &""
+	var _clock := 0
+	## 0 no strike at the bell, 1 on his way to it, 2 from its whistle until his next one: an opening then came from it.
+	var _part := 0
+	var _falls := 0
 
-## Every kind of player wins 4 of 5 in ten minutes.
-func test_expert_wins(t: Check) -> void:
-	await _wins(t, "expert", [1, 2, 3, 4, 5], 4)
+	func _init() -> void:
+		Events.attack_warned.connect(_on_whistle)
+		Events.kite_opened.connect(_on_open)
 
+	func stop() -> void:
+		Events.attack_warned.disconnect(_on_whistle)
+		Events.kite_opened.disconnect(_on_open)
 
-func test_beginner_wins_first_three(t: Check) -> void:
-	await _wins(t, "beginner", [1, 2, 3], 3)
+	func look() -> void:
+		_clock += 1
+		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
+		var him: Fergus = facts.pilots.get("fergus") as Fergus if facts != null else null
+		if him == null:
+			return
+		if facts.falls != _falls:
+			# A fall ends the attack: he begins anew.
+			_falls = facts.falls
+			_part = 0
+			_was = &""
+		if _was == Fergus.HIDE and him.state == Rival.GET_BEHIND:
+			_part = 1
+		_was = him.state
 
+	## "none": he never opened. "never": he never struck at his bell.
+	func until_open() -> String:
+		return "never" if is_inf(whistled_at) else ("none" if is_inf(opened_at) else "%.1f" % (opened_at - whistled_at))
 
-func test_beginner_wins_last_two(t: Check) -> void:
-	await _wins(t, "beginner", [4, 5], 1)
+	func _on_whistle(kite: Node3D, target: Node3D) -> void:
+		if _part == 1 and kite.name == &"fergus" and Game.world != null and target == Game.world.player:
+			_part = 2
+			sprung += 1
+			whistled_at = minf(whistled_at, _clock / 60.0)
+		elif _part == 2 and kite.name == &"fergus":
+			_part = 0
 
-
-func test_clumsy_wins_first_two(t: Check) -> void:
-	await _wins(t, "clumsy", [1, 2], 1)
-
-
-func test_clumsy_wins_last_three(t: Check) -> void:
-	await _wins(t, "clumsy", [3, 4, 5], 3)
-
-
-## "Go to his bell and he strikes first." A gamble, says the designer: whoever can dodge is quicker that way, the clumsy
-## pays with hull and falls. Up to half his hull. The limit: the middle one of five who go is quicker than the middle one
-## of five who refuse, or for the clumsy has lost more hull, and they fall more often. Each part is held against
-## a line between the two, BELL_SECONDS and BELL_HULL.
-const BELL_SECONDS := 130.0
-const BELL_HULL := 75.0
-
-
-func test_bell_beginner_refuses(t: Check) -> void:
-	var all := await _at_the_bell(t, "beginner", "refuses")
-	t.ok(all["took"][2] >= BELL_SECONDS, "who can dodge and refuses needs longer than %.0f s" % BELL_SECONDS)
-
-
-func test_bell_beginner_goes(t: Check) -> void:
-	var all := await _at_the_bell(t, "beginner", "goes")
-	t.ok(all["took"][2] < BELL_SECONDS, "who can dodge is quicker at the bell")
-
-
-func test_bell_clumsy_refuses(t: Check) -> void:
-	var all := await _at_the_bell(t, "clumsy", "refuses")
-	t.ok(all["lost"][2] <= BELL_HULL and all["falls"] <= 1, "the clumsy who refuses loses little")
-
-
-func test_bell_clumsy_goes(t: Check) -> void:
-	var all := await _at_the_bell(t, "clumsy", "goes")
-	t.ok(all["lost"][2] > BELL_HULL and all["falls"] >= 2, "the clumsy pays with hull and falls")
-
-
-func _wins(t: Check, who: String, numbers: Array, least: int) -> void:
-	var began := Time.get_ticks_msec()
-	var won := 0
-	for number: int in numbers:
-		var how := await _fly(t, who, "refuses", number, 600.0)
-		_tell("%s %d" % [who, number], how)
-		won += int(how["ended"])
-		for key: String in ["a2_f11_100", "a2_f11_120", "a2_f11_220", "a2_f11_230", "a2_f11_210"]:
-			t.ok(key in how["spoken"] or not how["ended"], "%s %d: %s is said" % [who, number, key])
-	print("NOTE Wrong Note, %s %s: the check took %.0f s" % [who, numbers, (Time.get_ticks_msec() - began) / 1000.0])
-	t.ok(won >= least, "%s wins %d of the fights %s in ten minutes, not %d" % [who, least, numbers, won])
+	func _on_open(kite: Node3D, _seconds: float) -> void:
+		if kite.name != &"fergus" or is_inf(whistled_at):
+			return
+		opened_at = minf(opened_at, _clock / 60.0)
+		opened_by_it = opened_by_it or _part == 2
 
 
-## Five fights up to half his hull, or 300 s: seconds and hull lost, each from the least to the most, and all falls.
-func _at_the_bell(t: Check, who: String, plan: String) -> Dictionary:
-	var began := Time.get_ticks_msec()
-	var all := {"took": [], "lost": [], "falls": 0}
-	for number in 5:
-		var how := await _fly(t, who, plan, number + 1, 300.0, 1)
-		_tell("only the bell, %s %s %d" % [who, plan, number + 1], how)
-		all["took"].append(how["steps"][0] if not how["steps"].is_empty() else 300.0)
-		all["lost"].append(how["lost"])
-		all["falls"] += how["falls"]
-	all["took"].sort()
-	all["lost"].sort()
-	print("NOTE Wrong Note, the bell, %s %s: %s, the check took %.0f s" % [who, plan, all, (Time.get_ticks_msec() - began) / 1000.0])
-	return all
+## How often and how much belongs into the series: 20 fights a line decide it, one or five do not. Here only what must
+## always hold, one fight each.
+
+func test_expert_finishes(t: Check) -> void:
+	var how := await _fly(t, "expert", "refuses", 1, 600.0)
+	_tell("expert", how)
+	t.ok(how["ended"], "the expert brings him down in ten minutes")
+	for key: String in ["a2_f11_100", "a2_f11_120", "a2_f11_220", "a2_f11_230", "a2_f11_210"]:
+		t.ok(key in how["spoken"], "%s is said" % key)
 
 
-func _fly(t: Check, who: String, plan: String, number: int, most: float, stop_at := 1000) -> Dictionary:
+## "A false bell is somebody waiting for you": his whistle and his attack come before anybody can hit him.
+func test_he_strikes_first_at_his_bell(t: Check) -> void:
+	var seen := {"was": &"", "went": false, "order": []}
+	var on_whistle := func(kite: Node3D, target: Node3D) -> void:
+		if seen["went"] and kite.name == &"fergus" and target == Game.world.player:
+			seen["order"].append("whistle")
+	var on_shot := func(kite: Node3D, _at: Vector3, _way: Vector3) -> void:
+		if seen["went"] and kite.name == &"fergus":
+			seen["order"].append("bolt")
+	var on_hit := func(kite: Node3D, _by: Node3D, _damage: float, _at: Vector3) -> void:
+		if seen["went"] and kite.name == &"fergus":
+			seen["order"].append("hit on him")
+	var watch := func() -> void:
+		var him := _him()
+		if him == null:
+			return
+		if seen["was"] == Fergus.HIDE and him.state == Rival.GET_BEHIND:
+			seen["went"] = true
+		seen["was"] = him.state
+	Events.attack_warned.connect(on_whistle)
+	Events.bolt_fired.connect(on_shot)
+	Events.bolt_hit.connect(on_hit)
+	var how := await _fly(t, "beginner", "goes", 1, 150.0, 1, watch)
+	Events.attack_warned.disconnect(on_whistle)
+	Events.bolt_fired.disconnect(on_shot)
+	Events.bolt_hit.disconnect(on_hit)
+	_tell("goes to the bell", how)
+	t.ok(seen["went"], "he comes out behind whoever goes to his bell")
+	t.equal(seen["order"].slice(0, 2), ["whistle", "bolt"], "then his whistle and his attack, before anybody hits him")
+
+
+## Whoever goes to his bell gets no opening from the attack that follows, even after a clean slip.
+func test_the_trap_never_opens_him(t: Check) -> void:
+	var trap := Trap.new()
+	var how := await _fly(t, "beginner", "goes", 1, 150.0, 1, trap.look)
+	trap.stop()
+	_tell("goes to the bell, first opening after %s s" % trap.until_open(), how)
+	t.ok(trap.sprung > 0, "he strikes at his bell")
+	t.ok(not trap.opened_by_it, "and that attack never opens him")
+	t.ok("a2_f11_130" in how["spoken"], "a2_f11_130 is said after it")
+
+
+func test_he_comes_out_by_himself(t: Check) -> void:
+	var seen := {"was": &"", "out": false}
+	var watch := func() -> void:
+		var him := _him()
+		if him != null:
+			seen["out"] = seen["out"] or seen["was"] == Fergus.HIDE and him.state == Fergus.COMES_OUT
+			seen["was"] = him.state
+	var how := await _fly(t, "beginner", "refuses", 1, 150.0, 1, watch)
+	_tell("refuses the bell", how)
+	t.ok(seen["out"], "nobody goes to his bell, and he comes out")
+
+
+func test_after_a_fall_the_fight_goes_on(t: Check) -> void:
+	var seen := {"clock": 0, "fell": false, "whistles": 0}
+	var on_whistle := func(kite: Node3D, _target: Node3D) -> void:
+		seen["whistles"] += int(seen["fell"] and kite.name == &"fergus")
+	var watch := func() -> void:
+		seen["clock"] += 1
+		if seen["clock"] == 60 * 20:
+			seen["fell"] = true
+			Game.world.player.lose_hull(1000.0, "rock")
+	Events.attack_warned.connect(on_whistle)
+	var how := await _fly(t, "beginner", "refuses", 1, 110.0, 1, watch)
+	Events.attack_warned.disconnect(on_whistle)
+	_tell("falls after 20 s", how)
+	t.ok(how["falls"] >= 1 and "a2_f11_190" in how["spoken"], "he falls, and Fergus says so")
+	t.ok(seen["whistles"] > 0, "and attacks again")
+
+
+func _him() -> Fergus:
+	var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
+	return facts.pilots.get("fergus") as Fergus if facts != null else null
+
+
+func _fly(t: Check, who: String, plan: String, number: int, most: float, stop_at := 1000, watch := Callable()) -> Dictionary:
 	var hits := {"lost": 0.0}
 	var on_hit := func(kite: Node3D, _by: Node3D, damage: float, _at: Vector3) -> void:
 		if Game.world != null and kite == Game.world.player:
 			hits["lost"] += damage
 	Events.bolt_hit.connect(on_hit)
-	var how := await Pilots.fly(t, "unfinished/wrong_note", func(map: LaneMap, _step: int) -> Object: return Reader.new(map, who, plan, number), most, stop_at)
+	var how := await Pilots.fly(t, FLIGHT, func(map: LaneMap, _step: int) -> Object: return Reader.new(map, who, plan, number), most, stop_at, watch)
 	Events.bolt_hit.disconnect(on_hit)
 	how["lost"] = hits["lost"]
 	return how

@@ -12,7 +12,7 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 | **6** | Climb to the sunny side | The sun sinks. Its side is now low, by the cloud he fears | Give up height for light? | Fight | Half hull | 3 |
 | **8** | Hook drifting crates | The goose's crate jerks away above 24 m/s | Brake and lose height, or come from below and let the climb eat your speed? | Carry | Before the goose | 3 |
 | **10** | Avoid the double flicker | Two choices too far off to tell, but the false bell moves between rings | Go at once, or ring twice and compare? | Ring | Fourth choice | 3 |
-| **11, left out** | His bell is a gamble: go to him and be quick, or wait and be safe | Taken out by the lead after two tries. Was: he falls silent; ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
+| **11, left out** | His bell is a trap: go to him, and his first attack earns you nothing (ordered, not built; see below) | Taken out by the lead after two tries. Was: he falls silent; ring, and he comes to you | Be the bait high at the cloud's edge, or low, where he shoots first? | Ring, fight | Half hull | 4 |
 | **12, not counted** | Heavy: turn wide | Failed its test: simulated beginners land as quickly without the echo. It stays as story and help. No lamp, no bell. Sunday's cliff echoes your ring | Brake now, or trust one more echo? | Ring, land | School in sight | 2 |
 | **13** | Hide in cloud | The cloud ends. Lamps shine forward | Leave cover and follow 60 m behind the last lamp? | Follow | Last cloud | 3 |
 | **14, left out** | Climb while two take turns | Failed its test: climbing on took 8 s, ringing 31. Was: they stop chasing and circle the chimney | Fight for the column, or ring to draw them off? | Ring, fight | Half height | 3 |
@@ -31,6 +31,21 @@ By `designer`, 2026-12-25. The lead decided to build both. Details are **propose
 **A second half cannot be skipped** (3, 6, 11): the opening ends there, his hull stops at half, and he breaks away in plain sight. The player gets 6 shots back.
 
 **Taken out of 3:** Barnaby waiting high above. It never passed the test above: clumsy simulated players took 199 s "climbing" and 144 without. Those two pilots also differed in how they dive, so this does not show what climbing alone does. He now fights the second half like the first, and his hull stops at half once. Levels, 20 fights a line: second half at least 19 s, median 95 and 128 s for clumsy players, 41 for beginners; 18, 18 and 20 won. The warm air, the checkpoint at half hull and the new lines stay: they point to climbing. **Flight 3 worked if** a real player climbs unasked before the third attack in the second half. Nothing shows that yet.
+
+**The trap in 11: one change, ordered 30 December, limits written before it flies.** Two limits were missed (clumsy players, 20 fights a line, simulated): median hull lost was 30 going and 30 refusing; fights with a fall were 4 going and 1 refusing, where 4 more were asked. The second limit was set after the series, which was wrong. 16 of 20 who went paid nothing.
+
+*The change:* whoever goes to his bell gets no opening from the attack that follows, even after a clean slip. He whistles and shoots as always, then is straight back in the white, and says "Sorry. Everyone does that.", hit or not. His next attack is an ordinary one, without hiding first, so each visit costs one attack and nobody is caught in a loop. Slipping still saves the hull and gives the shots back. Refusing him and the second half stay as they are.
+
+*Limits, 20 fights a line on the PC, first half only, at most 300 s:*
+
+| Line | Must hold |
+|---|---|
+| Clumsy goes, beginner goes | In each line at least 18 of 20: he strikes, and from that first whistle to the player's first opening it takes 15 s or more. No opening at all counts as more; a fight in which he never strikes counts as missed |
+| Clumsy goes | At least 15 of 20 reach his half hull; a fall in at most 6 of 20 |
+| Beginner goes | At least 18 of 20 reach his half hull. May still be quicker than refusing |
+| Clumsy refuses | At least 19 of 20 without one such attack |
+
+If one is missed, nothing more is tuned: the choice goes to the owner through the lead. These lines show that the trap costs something, not that a person notices why; qa asks that.
 
 **Shared parts.** Late? Then the flight ships without its turn.
 

@@ -16,7 +16,7 @@ func test_trying(t: Check) -> void:
 			_tell("%s %d" % [who, number + 1], how)
 			t.ok(how["ended"] or not people.is_empty(), "%s: over within 240 s" % who)
 			if how["ended"] and people.is_empty():
-				for key: String in ["100", "110", "130", "180", "190", "200", "210", "220"]:
+				for key: String in ["100", "110", "130", "140", "180", "190", "200", "210", "220"]:
 					t.ok("a2_f18_" + key in how["spoken"], "%s: %s is said" % [who, key])
 
 

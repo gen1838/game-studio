@@ -327,9 +327,16 @@
   },
   {
    "say": "a2_f18_140",
-   "when": {
-    "sheltered": 2
-   }
+   "when": [
+    {
+     "sheltered": 2
+    },
+    {
+     "after": "a2_f18_130",
+     "attacks_over": 1,
+     "quiet": true
+    }
+   ]
   },
   {
    "say": "a2_f18_150",

@@ -1,17 +1,14 @@
-Flight 11, Wrong Note: a series, because five fights a line do not decide it. Numbers only, no window, no pictures.
+Flight 11, Wrong Note: the series for "The trap in 11" (project/kitewake/design/second-turns.md). Numbers only, no window.
 
-1. On main 64a9f44 or later, copy this folder's kitewake/ over kitewake/ (two files: the flight and its test).
+NOT READY TO RUN. It waits for npc's change in pilots/fergus.gd and for the cue of a2_f11_130 in wrong_note.json.
+
+1. On a main that has npc's change, copy this folder's kitewake/ over kitewake/ (two files: the flight and its test).
 2. From the root:   node project/levels/flight-11/run.mjs 6 20
-   6 = fights at once, 20 = fights a line. 140 fights in seven lines, one process a fight.
+   6 = fights at once, 20 = fights a line. 60 fights in three lines, one process a fight.
 3. Send back project/levels/flight-11/results/series.txt whole. It must end with "all ran" on the screen.
 
-Why: the same clumsy fights came out differently on 30 December in two runs. Won 4 of 5, then 3 of 5. Those who go to his bell
-fell 4 times, then never.
+The limits are in the design and are printed as LIMIT ... met or MISSED. If one is missed, nothing is tuned: the series goes to
+the designer, and the choice to the owner through the lead.
 
-Limits, unchanged, from the designer:
-  win: at least 4 of 5, so 16 of 20, within ten minutes, for each kind of player.
-  beginner: goes is quicker to the first step than refuses (median).
-  clumsy: goes loses more hull (median) and falls more often than refuses.
-If a line misses, the designer decides. I change nothing before that.
-
-The nine other checks in test_flights_wrong_note.gd must not go into the full test yet: with five fights they pass or fail by chance.
+First series, 30 December (branch claude/pc-results, pc-results/11), before the change: clumsy goes, 4 of 20 fights with a fall,
+8 falls; refuses, 1 and 1. Median hull lost 30 in both, mean 70 and 35. Won 16 and 17.
