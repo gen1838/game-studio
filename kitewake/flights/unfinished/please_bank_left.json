@@ -3,6 +3,7 @@
  "title": "Please Bank Left",
  "about": "Reach {vesna}, from rock to rock.",
  "story": "a2_f18",
+ "next": "show_jory_round",
  "harbour": "five_rocks_5",
  "signs": [
   "vesna"
@@ -46,6 +47,16 @@
      "foot": 52,
      "top": 14,
      "height": 140
+    },
+    {
+     "at": [
+      -600,
+      165,
+      3024
+     ],
+     "foot": 42,
+     "top": 17,
+     "height": 32
     }
    ],
    "decks": {
@@ -58,6 +69,16 @@
      "yaw": 0,
      "length": 60,
      "width": 30
+    },
+    "runa": {
+     "at": [
+      -600,
+      200,
+      3031
+     ],
+     "yaw": 270,
+     "length": 40,
+     "width": 24
     }
    },
    "note": "Mind the Goat: two horns and a saddle, place from the map of the environment role. The deck hangs on the side that looks towards Halfloaf. A first shape, not baked."

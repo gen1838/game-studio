@@ -1,5 +1,6 @@
 extends RefCounted
-## Flight 18, Please Bank Left: rocks against long shots. Without KITEWAKE_WHO one expert's fight, and he must win it.
+## Flight 18, Please Bank Left: rocks against long shots. Without KITEWAKE_WHO one fight of each kind of player, and
+## each must win it. KITEWAKE_FIGHTS says how many each.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
 
@@ -7,13 +8,16 @@ const Pilots := preload("res://tests/flights_pilots.gd")
 func test_trying(t: Check) -> void:
 	var people := OS.get_environment("KITEWAKE_WHO").split(",", false)
 	var only := int(OS.get_environment("KITEWAKE_ONLY"))
-	for who: String in people if not people.is_empty() else PackedStringArray(["rocks expert"]):
+	for who: String in people if not people.is_empty() else PackedStringArray(["rocks clumsy", "rocks beginner", "rocks expert"]):
 		for number in maxi(int(OS.get_environment("KITEWAKE_FIGHTS")), 1):
 			if only > 0 and number + 1 != only:
 				continue
 			var how := await _fly(t, who, number + 1, 240.0)
 			_tell("%s %d" % [who, number + 1], how)
 			t.ok(how["ended"] or not people.is_empty(), "%s: over within 240 s" % who)
+			if how["ended"] and people.is_empty():
+				for key: String in ["100", "110", "130", "180", "190", "200", "210", "220"]:
+					t.ok("a2_f18_" + key in how["spoken"], "%s: %s is said" % [who, key])
 
 
 func _fly(t: Check, who: String, number: int, most: float, from := "", watch := Callable()) -> Dictionary:
