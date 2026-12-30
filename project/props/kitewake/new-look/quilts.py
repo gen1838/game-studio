@@ -6,6 +6,8 @@ COLOR.rgb the cloth, COLOR.a how free it is: 0 where it lies on, 1 at the hem. U
 import bpy, math, os, random
 from mathutils import Vector
 COLOURS = {"blue": "7f9bb3 a3b7c6 d9d4c6 6b86a0", "green": "8fa686 adbd9f dcd8c5 77916f", "cream": "e6dcc6 d2c5ab c3cbc9 bcae94", "lilac": "a394b4 beb1ca ddd7cf 8c7da0", "brown": "9d8069 b89d84 ddd0bb 836a56", "grey": "8f9699 aeb3b3 d8d5cb 747d83"}
+# Long Breath's windows towards the harbour: a touch stronger, to hold against brown wood and snow. The green one's cloth, other patches.
+WINDOW = {"blue": "6f92b3 97b1c8 d6d2c4 587b9f", "lilac": "9f8bb3 bbabcb dcd5cf 86739e"}
 # half thickness of what it lies on, length in front, behind, width, patches across, patches down
 THICK = .03
 SHAPES = {"wall": (.22, 1.22, .62, 2.4, 6, 3, ("blue", "green", "cream", "lilac", "brown")),
@@ -13,7 +15,7 @@ SHAPES = {"wall": (.22, 1.22, .62, 2.4, 6, 3, ("blue", "green", "cream", "lilac"
           "gable": (.03, 1.8, 0, 1.5, 4, 4, ("green", "cream", "grey"))}
 
 
-def quilt(name, thick, front, behind, wide, across, down, colours, seed):
+def quilt(name, thick, front, behind, wide, across, down, colours, seed, patches=None):
     d = random.Random(seed)
     tones = [[int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)] for c in colours.split()]
     edge = .12
@@ -32,6 +34,7 @@ def quilt(name, thick, front, behind, wide, across, down, colours, seed):
     for j in range(len(way)):
         for i in range(2, len(xs) - 2):
             hand[i, j] = d.uniform(-.035, .035)
+    if patches: d = random.Random(patches)
     def at(i, j):                                                    # folds that open towards the hem, the corners hang lower
         y, z, free = way[j]
         side = 1 if y > 0 else -1
@@ -103,3 +106,7 @@ for shape, (thick, front, behind, wide, across, down, which) in SHAPES.items():
         bpy.ops.wm.read_factory_settings(use_empty=True)
         quilt(f"quilt_{shape}_{colour}", thick, front, behind, wide, across, down, COLOURS[colour], 10 * len(shape) + k)
         bpy.ops.export_scene.gltf(filepath=os.path.join(os.environ["PROPS_OUT"], f"quilt_{shape}_{colour}.glb"), export_format="GLB", export_yup=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False)
+for k, colour in enumerate(WINDOW):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    quilt(f"quilt_gable_{colour}", *SHAPES["gable"][:6], WINDOW[colour], 50, 71 + k)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(os.environ["PROPS_OUT"], f"quilt_gable_{colour}.glb"), export_format="GLB", export_yup=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False)

@@ -1,0 +1,17 @@
+Flight 11, Wrong Note: a series, because five fights a line do not decide it. Numbers only, no window, no pictures.
+
+1. On main 64a9f44 or later, copy this folder's kitewake/ over kitewake/ (two files: the flight and its test).
+2. From the root:   node project/levels/flight-11/run.mjs 6 20
+   6 = fights at once, 20 = fights a line. 140 fights in seven lines, one process a fight.
+3. Send back project/levels/flight-11/results/series.txt whole. It must end with "all ran" on the screen.
+
+Why: the same clumsy fights came out differently on 30 December in two runs. Won 4 of 5, then 3 of 5. Those who go to his bell
+fell 4 times, then never.
+
+Limits, unchanged, from the designer:
+  win: at least 4 of 5, so 16 of 20, within ten minutes, for each kind of player.
+  beginner: goes is quicker to the first step than refuses (median).
+  clumsy: goes loses more hull (median) and falls more often than refuses.
+If a line misses, the designer decides. I change nothing before that.
+
+The nine other checks in test_flights_wrong_note.gd must not go into the full test yet: with five fights they pass or fail by chance.

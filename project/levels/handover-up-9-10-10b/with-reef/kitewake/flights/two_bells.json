@@ -1,0 +1,326 @@
+{
+ "order": 10,
+ "title": "Two Bells",
+ "about": "Find the whole bells in the cloud.",
+ "story": "a2_f10",
+ "next": "answers_home",
+ "sea_level": 40,
+ "time_of_day": 11,
+ "crossbow": false,
+ "islands": [
+  "ladle",
+  "reef"
+ ],
+ "start": {
+  "position": [
+   2290,
+   320,
+   2739
+  ],
+  "yaw": 320,
+  "pitch": 0,
+  "speed": 34
+ },
+ "air": [
+  {
+   "id": "reef_cloud",
+   "kind": "cloud",
+   "at": [
+    2001,
+    330,
+    2394
+   ],
+   "size": [
+    2000,
+    700,
+    2000
+   ]
+  }
+ ],
+ "bells": [
+  {
+   "id": "whole_1",
+   "place": [
+    2166,
+    305,
+    2451
+   ],
+   "until": "pair_1"
+  },
+  {
+   "id": "cracked_1",
+   "place": [
+    2028,
+    305,
+    2567
+   ],
+   "false": true,
+   "until": "pair_1"
+  },
+  {
+   "id": "whole_2",
+   "place": [
+    1815,
+    305,
+    2328
+   ],
+   "after": "pair_1",
+   "until": "pair_2"
+  },
+  {
+   "id": "cracked_2",
+   "place": [
+    1953,
+    305,
+    2213
+   ],
+   "false": true,
+   "after": "pair_1",
+   "until": "pair_2"
+  },
+  {
+   "id": "whole_3",
+   "place": [
+    1748,
+    305,
+    1953
+   ],
+   "after": "pair_2",
+   "until": "pair_3"
+  },
+  {
+   "id": "cracked_3",
+   "place": [
+    1534,
+    310,
+    2133
+   ],
+   "false": true,
+   "after": "pair_2",
+   "until": "pair_3",
+   "tells": 60,
+   "wanders": [
+    -84,
+    0,
+    71
+   ]
+  },
+  {
+   "id": "whole_4",
+   "place": [
+    1415,
+    305,
+    1789
+   ],
+   "after": "pair_3",
+   "until": "pair_4"
+  },
+  {
+   "id": "cracked_4",
+   "place": [
+    1606,
+    310,
+    1629
+   ],
+   "false": true,
+   "after": "pair_3",
+   "until": "pair_4",
+   "tells": 60,
+   "wanders": [
+    84,
+    0,
+    -71
+   ]
+  },
+  {
+   "id": "ladle",
+   "place": [
+    1020,
+    163,
+    1183
+   ],
+   "after": "pair_4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "pair_1",
+   "piece": "choose",
+   "true": "whole_1",
+   "false": "cracked_1",
+   "goal": "a2_f10_goal",
+   "hint": "a2_f10_hint",
+   "button": "bell"
+  },
+  {
+   "id": "pair_2",
+   "piece": "choose",
+   "true": "whole_2",
+   "false": "cracked_2",
+   "checkpoint": {
+    "position": [
+     2166,
+     315,
+     2451
+    ],
+    "yaw": 303,
+    "speed": 32
+   }
+  },
+  {
+   "id": "pair_3",
+   "piece": "choose",
+   "true": "whole_3",
+   "false": "cracked_3",
+   "checkpoint": {
+    "position": [
+     1815,
+     315,
+     2328
+    ],
+    "yaw": 320,
+    "speed": 32
+   }
+  },
+  {
+   "id": "pair_4",
+   "piece": "choose",
+   "true": "whole_4",
+   "false": "cracked_4",
+   "checkpoint": {
+    "position": [
+     1711,
+     315,
+     1981
+    ],
+    "yaw": 323,
+    "speed": 32
+   }
+  },
+  {
+   "id": "arne",
+   "piece": "post",
+   "on": "ladle.arne",
+   "to": "nell",
+   "leads": 60,
+   "goal": "any_post_goal",
+   "hint": "any_post_hint",
+   "button": "spread",
+   "checkpoint": {
+    "position": [
+     1415,
+     315,
+     1789
+    ],
+    "yaw": 320,
+    "speed": 32
+   }
+  },
+  {
+   "id": "home",
+   "piece": "land",
+   "on": "ladle.harbour",
+   "checkpoint": {
+    "position": [
+     1070,
+     275,
+     1285
+    ],
+    "yaw": 320,
+    "speed": 28
+   }
+  }
+ ],
+ "linger": 2,
+ "lines": [
+  {
+   "say": "a2_f10_170",
+   "when": {
+    "back": 3
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f10_100",
+   "when": {
+    "step": "pair_1",
+    "rings": 1
+   }
+  },
+  {
+   "say": "a2_f10_110",
+   "when": {
+    "done": "pair_1",
+    "right_bells": 0
+   }
+  },
+  {
+   "say": "a2_f10_120",
+   "when": {
+    "wrong_now": 3,
+    "wrong_bells": 1
+   }
+  },
+  {
+   "say": "a2_f10_130",
+   "when": {
+    "wrong_now": 3,
+    "wrong_bells": 2
+   }
+  },
+  {
+   "say": "a2_f10_140",
+   "when": {
+    "guessed": 3
+   }
+  },
+  {
+   "say": "a2_f10_180",
+   "when": {
+    "step": "pair_3",
+    "rings": 1
+   }
+  },
+  {
+   "say": "a2_f10_190",
+   "when": [
+    {
+     "step": "pair_3",
+     "rings": 2,
+     "after": "a2_f10_180"
+    },
+    {
+     "step": "pair_4",
+     "rings": 2,
+     "after": "a2_f10_180"
+    }
+   ]
+  },
+  {
+   "say": "a2_f10_150",
+   "when": {
+    "done": "pair_4",
+    "right_bells": 0
+   }
+  },
+  {
+   "say": "a2_f10_160",
+   "when": {
+    "done": "pair_4",
+    "wrong_bells": 1
+   }
+  },
+  {
+   "say": "a2_f10_200",
+   "when": {
+    "posted": "nell"
+   }
+  },
+  {
+   "say": "a2_f10_210",
+   "when": {
+    "after": "a2_f10_200"
+   }
+  }
+ ]
+}

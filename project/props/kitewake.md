@@ -19,7 +19,7 @@ By `props`, 2026-12-29. Models: `kitewake/props/`.
 | Shrug's yard; four rows | 11.3 x 2.9 x 11 | 10,338; 878–1,952 | |
 | Sunday's yard; three rows | 11.4 x 2.4 x 17.2 | 1,828; 452–596 | |
 | Its vegetables; dry stalks; cloth | | 2,114; 364; 1,136 | Cloth |
-| Great bell; hammer with boiler | 5.4 x 5.8; 5.3 x 3.2 | 1,830; 4,132 | Hammer, rod, 2 wheels, runner |
+| Great bell; hammer with boiler | 5.4 x 5.8; 5.3 x 3.2 | 7,928, far 192; 4,132 | Hammer, rod, 2 wheels, runner |
 | Ladle's yard; ingots and scrap; three rows | 13.5 x 2.4 x 11.7 | 2,150; 1,948; 550–1,098 | None |
 | Mind the Goat's yard; three rows | 3.9 x 3.9 x 5.7 | 10,006; 764–2,018 | None |
 | Goats, 3 poses | back 1.05 high | 832–874 | None |
@@ -38,12 +38,12 @@ Pictures: `kitewake/`: [great bell](kitewake/great-bell.png), [Ladle](kitewake/l
 
 `kitewake/waiting/` goes in with its `pieces-entries`.
 
-**New look (D47):** `kitewake/new-look/`: `round.py` remakes the models above, `plants.py` grows plants. [Doorstep](kitewake/new-look/doorstep.png), [islands](kitewake/new-look/islands.png), [kiln](kitewake/new-look/kiln.png), [market](kitewake/new-look/market.png), [quilts](kitewake/new-look/quilts.png), [sack](kitewake/new-look/sack.png).
+**New look (D47):** `kitewake/new-look/`: `round.py` remakes the models above, `plants.py` grows plants. [Doorstep](kitewake/new-look/doorstep.png), [islands](kitewake/new-look/islands.png), [kiln](kitewake/new-look/kiln.png), [market](kitewake/new-look/market.png), [quilts](kitewake/new-look/quilts.png) and [window quilts](kitewake/new-look/quilts-windows.png), [sack](kitewake/new-look/sack.png), [great bell](kitewake/new-look/great-bell.png).
 
 ## How to move them
 
 - Tally: `TallyWorks.turns(count)` in `tally_works.gd`.
-- Great bell: `GreatHammer.places(seconds)`.
+- Great bell: `GreatHammer.places(seconds)`. `great_bell.glb` hangs in the tower, its clapper free. `great_bell_tied.glb` (8,248, no far part) is for flight 21: clapper in sacking, roped to the side away from the player, because the bell first sounds at Maud's one stroke.
 - Goose: `GoosePoses.be(model, &"angry")`.
 - Furnace: `FurnaceGlow.new()` beside `FireLook`.
 
