@@ -65,7 +65,8 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 		kites.append(kite["id"])
 		t.ok(not kite.has("from") or flight["steps"].any(func(one: Dictionary) -> bool: return one["id"] == kite["from"] and one.has("checkpoint")),
 				"%s: %s joins at a step with a checkpoint" % [called, kite["id"]])
-		t.ok(kite.get("pilot", "racer") != "racer" or flight.has("race_to"), "%s: a race needs \"race_to\"" % called)
+		# Round and round is no race: a thief over the roofs.
+		t.ok(kite.get("pilot", "racer") != "racer" or kite.get("loop", false) or flight.has("race_to"), "%s: a race needs \"race_to\"" % called)
 		for point: Dictionary in kite.get("path", []):
 			reached.append(point.get("name", ""))
 			t.ok(not point.has("circle") or map.has_place(point["circle"]), "%s: %s circles a column that exists" % [called, kite["id"]])

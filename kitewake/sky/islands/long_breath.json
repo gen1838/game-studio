@@ -27,7 +27,7 @@
   88,
   0.8
  ],
- "grass": 0.05,
+ "grass": 0,
  "bevel": 30000,
  "shelf": {
   "r": 82,
@@ -537,7 +537,7 @@
    ],
    "yaw": 1.2,
    "earth": [
-    "#a08c7a",
+    "#8c7159",
     7.5,
     7.5,
     -0.6,
@@ -578,7 +578,7 @@
   },
   {
    "type": "lane",
-   "colour": "#a08c7a",
+   "colour": "#8c7159",
    "wide": 3.4,
    "steam": 1,
    "through": [
@@ -654,11 +654,11 @@
      "tall"
     ]
    ],
-   "earth": "#a08c7a"
+   "earth": "#8c7159"
   },
   {
    "type": "lane",
-   "colour": "#a08c7a",
+   "colour": "#8c7159",
    "wide": 3,
    "steam": 1,
    "through": [
@@ -710,7 +710,7 @@
      "low"
     ]
    ],
-   "earth": "#a08c7a"
+   "earth": "#8c7159"
   },
   {
    "type": "charcoal",

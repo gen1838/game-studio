@@ -1,7 +1,7 @@
 """Measures what the ear cannot be asked here: levels, clicks, seams, notes, and whether the whistle and the bells stay audible.
 
     make.py check                 every file, the notes of the bells, the whistle against everything else
-    make.py check whistle         one part: files, tuning, whistle, call or speed
+    make.py check whistle         one part: files, tuning, whistle, call, speed or reef
     make.py check <folder>        a recording of the running game, made with listen/ (see there)"""
 import json
 import sys
@@ -76,7 +76,7 @@ def files():
             grows = ("bolt_pass", "cloud_", "machine_stops")  # come nearer first, on purpose
             if np.argmax(np.abs(x).max(1) > 0.02) > secs(0.05) and not path.name.startswith(grows):
                 bad.append(f"{path.name}: starts late")
-            if path.name not in used and not path.name.startswith(("bell_", "pilot_", "theme_bell_", "harbour_", "speaker_")):
+            if path.name not in used and not path.name.startswith(("bell_", "pilot_", "theme_bell_", "harbour_", "reef_", "speaker_")):
                 bad.append(f"{path.name}: no cue uses it")
         print(f"{path.name:26} {len(x) / SR:6.2f} {(loudness if path.name in loops else momentary)(x):6.1f} {peak(x):6.1f}  {note}")
     for f in used:
@@ -241,6 +241,57 @@ def speed():
     return bad
 
 
+def says(x, f0):
+    """When a bell is struck: jumps of 5 dB or more in the sound from its third tone upwards, against the 60 ms before."""
+    x = shape(x if x.ndim == 1 else x.mean(1), band(f0 * 4, 2.2))
+    hop = secs(0.01)
+    level = 10 * np.log10(np.convolve([np.mean(x[i:i + hop] ** 2) for i in range(0, len(x) - hop, hop)], np.ones(3) / 3, "same") + 1e-9)
+    level = np.concatenate([[-90.0] * 8, level])
+    jump = np.array([level[i] - level[i - 6:i - 1].max() for i in range(8, len(level))])
+    found = []
+    for i in np.flatnonzero((jump > 5) & (level[8:] > level.max() - 25)):
+        if not found or i * 0.01 - found[-1] > 0.15:
+            found.append(float(i * 0.01))
+    return found
+
+
+def reef():
+    """Is a whole bell clearly whole, and a cracked one clearly cracked, near, far, both at once, and with one ear?"""
+    bad = []
+    clean, rough = ({w: read(FILES / f"reef_{kind}_{w}.ogg").mean(1) for w in notes.REEF} for kind in ("whole", "cracked"))
+    print("\nreef bells      strokes at        20 dB softer after   two loudest tones near the note")
+    for kind, bells in (("whole", clean), ("cracked", rough)):
+        for w, x in bells.items():
+            f0 = hz(notes.REEF[w])
+            last = x[secs(notes.REEF_TWICE if kind == "cracked" else 0):]
+            hop = secs(0.05)
+            env = np.array([20 * np.log10(np.std(last[i:i + hop]) + 1e-9) for i in range(0, len(last) - hop, hop)])
+            falls = float(np.argmax(env < env[0] - 20) * 0.05) if np.any(env < env[0] - 20) else len(last) / SR
+            cut = last[secs(.02):secs(1.2)]
+            n = 2 ** 19
+            s = np.abs(np.fft.rfft(cut * np.hanning(len(cut)), n))
+            f = np.fft.rfftfreq(n, 1 / SR)
+            peaks = [i for i in np.flatnonzero((f > f0 * .93) & (f < f0 * 1.07)) if s[i] == s[max(0, i - 30):i + 30].max()]
+            tones = sorted(f[i] for i in sorted(peaks, key=lambda i: -s[i])[:2] if s[i] > s[peaks].max() * .2)
+            struck = says(x, f0)
+            print(f"  {kind:8}{w:5} {str([round(a, 2) for a in struck]):18} {falls:5.2f} s   " + ", ".join(f"{a:.1f} Hz" for a in tones) + (f": {tones[1] - tones[0]:.0f} beats a second" if len(tones) == 2 else ""))
+            if len(struck) != (2 if kind == "cracked" else 1):
+                bad.append(f"reef {kind} {w}: {len(struck)} strokes")
+            if (falls < 1) != (kind == "cracked"):
+                bad.append(f"reef {kind} {w}: dies after {falls:.2f} s")
+    # Both of a pair at the same moment: only the second stroke of the cracked one stands alone.
+    for w, other in (("low", "high"), ("high", "low")):
+        both = clean[other].copy()
+        both[:len(rough[w])] += rough[w]
+        at = secs(notes.REEF_TWICE)
+        centres = [hz(notes.REEF[w]) * k for k in (1, 2, 3, 4.17, 5.43)]
+        before, after = bands(both[at - secs(.12):at - secs(.01)], centres), bands(both[at:at + secs(.11)], centres)
+        print(f"  cracked {w} and whole {other} together: the second stroke lifts its bands by {', '.join(f'{d:.0f}' for d in after - before)} dB")
+        if np.sum(after - before > 6) < 2:
+            bad.append(f"reef: the second stroke of the cracked {w} drowns in the whole one")
+    return bad
+
+
 def runs(mask):
     edges = np.flatnonzero(np.diff(np.concatenate([[0], mask.astype(int), [0]])))
     return list(zip(edges[::2], edges[1::2]))
@@ -293,7 +344,7 @@ def picture(x, path, title=""):
 
 def main():
     what = sys.argv[2] if len(sys.argv) > 2 else ""
-    parts = {"files": files, "tuning": tuning, "whistle": whistle, "call": call, "speed": speed}
+    parts = {"files": files, "tuning": tuning, "whistle": whistle, "call": call, "speed": speed, "reef": reef}
     bad = []
     if what in parts:
         bad = parts[what]()

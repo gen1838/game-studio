@@ -103,7 +103,8 @@ varying float gap;
 // It swings a little on its way, or a near one would look like a rod.
 vec3 swung(vec3 foot, float turn, float off, float up) {
 	float seed_sway = up * 0.17 + turn * 40.0;
-	return seed_path(foot, turn, off, up) + vec3(sin(seed_sway), 0.0, cos(seed_sway * 0.8)) * mix(1.5, 0.5, calm);
+	float slow = up * 0.055 + turn * 40.0; // from afar in long, wide bows
+	return seed_path(foot, turn, off, up) + mix(vec3(sin(seed_sway), 0.0, cos(seed_sway * 0.8)) * 1.5, vec3(sin(slow), 0.0, cos(slow * 0.8)) * 5.0, distant) * mix(1.0, 0.33, calm);
 }
 
 void vertex() {
@@ -122,7 +123,7 @@ void vertex() {
 	} else if (stroke > 0.5) {
 		vec4 own = CUSTOM0;
 		vec3 foot = MODEL_MATRIX[3].xyz;
-		float long_ = LENGTH * mix(0.75, 1.2, own.z);
+		float long_ = LENGTH * mix(0.75, 1.2, own.z) * mix(1.0, 1.7, distant);
 		float up = fract(own.w + seed_climb() / (size.y + long_)) * (size.y + long_);
 		along = UV.x;
 		side = UV.y;
@@ -134,7 +135,7 @@ void vertex() {
 		vec3 to = CAMERA_POSITION_WORLD - p;
 		float far = max(length(to), 0.1);
 		scale = seed_scale(far, abs(PROJECTION_MATRIX[1][1]), VIEWPORT_SIZE.y);
-		wide = clamp(WIDE * mix(1.0, 1.55, distant) * scale.x * VIEWPORT_SIZE.y / 1080.0, LEAST, MOST * 1.5);
+		wide = clamp(WIDE * mix(1.0, 1.15, distant) * scale.x * VIEWPORT_SIZE.y / 1080.0, LEAST, MOST * 1.5);
 		wide *= smoothstep(0.0, 18.0, high) * smoothstep(size.y, size.y - 24.0, high) * seed_there(own.y) * smoothstep(8.0, 34.0, far) * puff_at(high / size.y);
 		head = clamp(wide * 2.2 / long_, 0.004, 0.2);
 		vec3 across = normalize(cross(way, to) + vec3(1e-5));
@@ -201,7 +202,9 @@ void fragment() {
 		}
 		float body = pow(clamp(along / (1.0 - head), 0.0, 1.0), 0.75);
 		float end = clamp((along - 1.0 + head) / head, 0.0, 1.0);
-		float broad = body * body * (1.0 - end * end) - smoothstep(0.035, 0.0, abs(along - gap)) * 0.7;
+		float broad = body * body * (1.0 - end * end) - smoothstep(0.035, 0.0, abs(along - gap)) * 0.7 * (1.0 - distant);
+		// From afar it is thin at both ends, a thread of the air: with a blunt head and a notch it looked like a broken horn.
+		broad = mix(broad, pow(max(sin(PI * pow(along, 1.35)), 0.0), 1.2), distant);
 		// Soft across: heart, gold, glow. Its shaded side is amber, without a step.
 		float off = abs(side) / sqrt(max(broad, 0.0001));
 		float soft = max(scale.x / wide / sqrt(max(broad, 0.0001)), 0.12);

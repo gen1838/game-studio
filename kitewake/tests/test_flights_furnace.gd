@@ -198,6 +198,9 @@ class Caller:
 class Stoker:
 	extends Caller
 	const FURNACE := Vector3(1036.0, 190.0, 1144.0)
+	## Metres from the furnace at which the hills' slopes are behind him, and a height over all of them (280).
+	const INSIDE := 115.0
+	const OVER_HILLS := 294.0
 	var _rises := false
 
 	func think(kite: Node3D, delta: float) -> KiteInput:
@@ -225,6 +228,9 @@ class Stoker:
 			_rises = false
 			var over := Vector3(FURNACE.x, 203.0, FURNACE.z)
 			var flat := Vector2(over.x - kite.position.x, over.z - kite.position.z).length()
+			# The sacks hang over the ring's hills. Until he is inside it, he stays above them: from out there the hills hide the furnace.
+			if flat > INSIDE and kite.position.y > 270.0:
+				return Steering.toward(kite, Vector3(over.x, OVER_HILLS, over.z))
 			# Too steep: once round while sinking.
 			if kite.position.y - over.y > flat * 0.7 + 15.0:
 				var wish := Steering.circle(kite, over, 75.0)

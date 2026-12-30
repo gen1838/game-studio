@@ -43,6 +43,10 @@ var plates: Array[UiPlate] = [UiPlate.new(), UiPlate.new()]
 ## "warning", "banner", "lesson", "sign", "letter", and the names. Nothing may cover anything else; tests/test_ui_flight.gd checks it.
 var parts: Dictionary[String, Rect2] = {}
 
+## For a still picture at the end of a flight: set it to true, and only the spoken line stays. Every flight starts
+## with false. After a fall everything is back, and the ring of "start again" still answers its button.
+var only_words := false
+
 ## Tam and her wings on the screen, in this picture.
 var _own: Array[Rect2] = []
 ## Where each kite stood on the screen in the last picture, by its instance.
@@ -106,6 +110,7 @@ func _physics_process(delta: float) -> void:
 
 
 func clear() -> void:
+	only_words = false
 	_lifted = 0.0
 	air_sign.clear()
 	_open_rivals.clear()
@@ -190,14 +195,18 @@ func _process(delta: float) -> void:
 		sheet_foot = minf(sheet_foot, size.y * SHEET_FOOT)
 	sheet.place(Vector2(size.x - edge() - beside, TOP), beside, sheet_foot, mirror.in_danger() or Game.phase == Game.DOWN)
 	lesson.visible = lesson.visible and not sheet.visible
+	var still := _is_still()
+	if still:
+		for part: Control in [lesson, sheet, air_sign]:
+			part.visible = false
 	prompt.place(Vector2(edge(), foot - _lifted), most, true)
 	var watched := _watched(delta)
 	_see_through(air_line, watched, 1.0, delta)
 	# One thing at a time: a step of the warm-up has its own words, and the nose is more urgent.
-	_see_through(prompt, watched, 0.0 if lesson.visible or air_sign.what in ["ease", "turn"] else 1.0, delta)
+	_see_through(prompt, watched, 0.0 if still or lesson.visible or air_sign.what in ["ease", "turn"] else 1.0, delta)
 	mirror.position = Vector2((size.x - mirror.size.x) * 0.5, 12.0)
 	# Whoever has fallen needs no mirror, and the banner needs the middle.
-	mirror.visible = Game.phase != Game.DOWN
+	mirror.visible = Game.phase != Game.DOWN and not still
 	_collect_parts(plate)
 	_place_plates(watched, delta)
 	queue_redraw()
@@ -262,8 +271,9 @@ func _again_tall() -> float:
 func _collect_parts(plate: Vector2) -> void:
 	var kite := Game.world.player
 	parts.clear()
-	parts["speed"] = Rect2(Vector2(edge(), size.y - UiLook.MARGIN - plate.y), plate)
-	if _shows_kite(kite):
+	if not _is_still():
+		parts["speed"] = Rect2(Vector2(edge(), size.y - UiLook.MARGIN - plate.y), plate)
+	if _shows_kite(kite) and not _is_still():
 		parts["kite"] = Rect2(size - Vector2(edge(), UiLook.MARGIN) - _kite_plate(), _kite_plate())
 	if _again > 0.0:
 		var tall := _again_tall()
@@ -300,6 +310,10 @@ func _draw_again(box: Rect2) -> void:
 	draw_string(font, Vector2(box.position.x + box.size.y + 6.0, middle.y + (font.get_ascent(high) - font.get_descent(high)) * 0.5), UiText.of("restart_hold"), HORIZONTAL_ALIGNMENT_LEFT, -1, high, UiLook.INK)
 
 
+func _is_still() -> bool:
+	return only_words and Game.phase != Game.DOWN
+
+
 func _shows_kite(kite: Node3D) -> bool:
 	return is_armed() or number_of(kite, "hull") < Rules.num("player_kite.hull")
 
@@ -320,10 +334,11 @@ func _draw() -> void:
 	var kite := Game.world.player
 	var camera := get_viewport().get_camera_3d()
 	_own = _own_kite(camera, kite) if camera != null else []
-	_draw_rings()
-	_draw_rivals(kite)
-	_draw_friends_attackers()
-	_draw_way()
+	if not _is_still():
+		_draw_rings()
+		_draw_rivals(kite)
+		_draw_friends_attackers()
+		_draw_way()
 	if parts.has("again"):
 		_draw_again(parts["again"])
 	if Game.phase == Game.DOWN:

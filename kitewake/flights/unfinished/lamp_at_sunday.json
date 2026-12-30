@@ -6,7 +6,6 @@
  "next": "the_toll",
  "sea_level": 40,
  "time_of_day": 23,
- "surprise": false,
  "islands": [
   "sunday",
   "shrug",
@@ -81,7 +80,8 @@
     ],
     "yaw": 290,
     "speed": 34
-   }
+   },
+   "surprise": false
   },
   {
    "id": "raider_b",
@@ -95,7 +95,8 @@
     ],
     "yaw": 70,
     "speed": 36
-   }
+   },
+   "surprise": false
   }
  ],
  "steps": [

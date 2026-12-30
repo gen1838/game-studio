@@ -7,7 +7,7 @@ No effect of flights 1 to 3 is drawn with black ink any more. Places, sizes, tim
 | Effect | Now |
 |---|---|
 | Rising seeds | Light heart, gold, deep shaded side. No line |
-| The same from afar | From 110 to 230 m a faint golden veil makes one shape of the column, about half of the seeds go, strokes get broader |
+| The same from afar | From 110 to 230 m a faint golden veil makes one shape of the column, about half of the seeds go, strokes get longer and thin at both ends (`painted-from-afar.png`) |
 | Open, hit, scraps | Thin line in blue, orange or the cloth's own deep colour |
 | Dust, splash | Soft balls, light above, blue-grey below |
 | Bolts | Thin dark red line, amber for yours |
@@ -15,7 +15,7 @@ No effect of flights 1 to 3 is drawn with black ink any more. Places, sizes, tim
 | Slip, speed, wake | White above, blue below, soft sides |
 | Snow, rain | Soft, no edge line. Swathes in cloud are art's |
 
-**Files:** `seeds.gd` and the shaders `seeds`, `marks`, `bolt`, `bell_glow`, `wake_lines`, `speed_lines`, `streaks`, `weather` in `kitewake/look/effects/`. Draws unchanged; the veil is part of the seeds' draw, two triangles more for each column.
+**Files:** `seeds.gd` and the shaders `seeds`, `marks`, `bolt`, `bell_glow`, `wake_lines`, `speed_lines`, `streaks`, `weather` in `kitewake/look/effects/`. Draws unchanged; the veil adds two triangles to each column.
 
 ## Is warm air as easy to find as before?
 
@@ -28,9 +28,10 @@ Column of 60 m radius and 240 seeds, 8:00, 960 by 540, blurred like a glance. Su
 | Cloud, 300 m | 257 | 479 |
 | Rock, 300 m | 239 | 566 |
 
-- Much of the gain at 300 m is the large faint veil.
-- **By lightness alone:** cloud 123, now 61; sky 59, now 35; rock 104, now 113. The strokes got a deep brown-gold shaded side for this (first version: 26, 15, 79). A darker one looked like wood.
-- Three kinds of colour blindness, simulated with an earlier version: stronger than before in all 12 cases.
+- Much of the gain at 300 m is the faint veil.
+- Longer strokes, 30 December, 640 by 360: 10 to 21 % more visible in all nine pictures, day and night.
+- **Lightness alone:** cloud 123, now 61; sky 59, now 35; rock 104, now 113. The strokes got a deep brown-gold shaded side for this (first version: 26, 15, 79).
+- Three kinds of colour blindness, simulated earlier: stronger in all 12 cases.
 - 17:00 and 22:30: PASS by eye.
 
 ## Checks
@@ -41,11 +42,11 @@ Column of 60 m radius and 240 seeds, 8:00, 960 by 540, blurred like a glance. Su
 | First Whistle, 60 s, hit to fall in rows of pictures | PASS by eye |
 | The Letter, first 26 s | PASS by eye |
 | Snow and rain, still pictures while flying | PASS by eye |
-| Finding test with a person who has not seen it | NOT_RUN |
-| Total colour blindness | NOT_RUN; by the figures above weaker than before |
+| Finding test with a new person | NOT_RUN |
+| Total colour blindness | NOT_RUN; probably weaker |
 | Less motion in the new look | NOT_RUN |
 | Frame time on a player's computer | NOT_RUN |
 
 ## Still with the old ink
 
-The line and its crates, fire, the patrol's lamp. Flights 1 to 3 have none of them.
+The line and its crates, fire, the patrol's lamp: none in flights 1 to 3.

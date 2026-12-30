@@ -382,6 +382,30 @@ def false_bell():
     return ends(put(y, bell(hz(note) * 2 ** (-cents / 1200), 2.5, 2.1, HAND, 0.95, 7.0, "false"), 0.42), 0.0005, 0.3)
 
 
+def reef_bell(which, cracked):
+    """Whole: one stroke that rings long and clean. Cracked: every tone is split in two that grate against each other,
+    the edges of the crack buzz, it dies soon, and it says it twice, the second time harder and a little flat."""
+    note = notes.REEF[which]
+    if not cracked:
+        return strokes(note, [(0, 1)], 3.6, 0.35, 0.8, "reef/" + which)
+    y = np.zeros(secs(1.9))
+    for at, strength, flat in ((0, 0.75, 0), (notes.REEF_TWICE, 1, 45)):
+        f0 = hz(note) * 2 ** (-flat / 1200)
+        r = rng(f"reef/cracked/{which}/{at}")
+        n = secs(1.3)
+        parts = []
+        for i, (ratio, loud, share) in enumerate(HAND):
+            loud *= 1.15 ** i
+            parts += [(ratio, loud * 0.55, 0.95 * share ** 0.5), (ratio * (1.027 + 0.006 * i), loud * 0.45, 0.85 * share ** 0.5)]
+        x = modes(n, parts, f0, 0.001)
+        x /= np.max(np.abs(x))
+        # The edges touch once in each swing, as long as it swings widely.
+        touch = np.maximum(0, np.sin(2 * np.pi * f0 / 2 * tt(n))) ** 6
+        x += shape(r.standard_normal(n) * touch, band(2300, 1.6)) * np.exp(-6.908 * tt(n) / 0.35) * 0.55
+        y = put(y, x * strength, at)
+    return ends(y, 0.0005, 0.3)
+
+
 def harbour_bell(place):
     note = notes.HARBOURS[place]
     return strokes(note, [(0, 1), (1.25, 0.8)], 4.2, 0.7, 0.9, "harbour/" + place, TOWER, 3.4)
@@ -538,6 +562,9 @@ for i in range(6):
 for who in notes.PILOTS:
     SHOTS[f"pilot_{who}.ogg"] = lambda who=who: pilot(who)
     SHOTS[f"speaker_{who}.wav"] = lambda who=who: speaker(who)
+for which in notes.REEF:
+    SHOTS[f"reef_whole_{which}.ogg"] = lambda which=which: reef_bell(which, False)
+    SHOTS[f"reef_cracked_{which}.ogg"] = lambda which=which: reef_bell(which, True)
 for place in notes.HARBOURS:
     SHOTS[f"harbour_{place}.ogg"] = lambda place=place: harbour_bell(place)
 

@@ -1629,13 +1629,16 @@ func _streak(top: Vector3, long: float, half: float, wet: Color) -> void:
 func _patch(middle: Transform3D, wide: float, long: float, colour: Color, lift := 0.12, rays := 48) -> void:
 	var rings: Array[Array] = []
 	var count := maxi(ceili(maxf(wide, long) / 3.6), 2)
+	var in_snow := _style.has("snow") # there it has no line: it runs out into the snow
+	var snow := Color.html(_style["colours"]["grass_a"])
+	var line := 2.2 if in_snow else 0.28
 	for j in count + 2: # the last one is the line, which lies lowest, so that it never crosses other earth
 		var ring: Array[Vector3] = []
 		for i in rays:
 			var way := Vector2.from_angle(TAU * i / rays)
 			var far := 0.92 + 0.3 * RockShape.n1.get_noise_2d(way.x * 40.0 + middle.origin.x, way.y * 40.0 + middle.origin.z) + 0.07 * RockShape.n1.get_noise_2d(way.x * 150.0, way.y * 150.0)
 			var share := minf(float(j) / count, 1.0) * far
-			var on := middle * Vector3(way.x * (wide * share + (0.28 if j > count else 0.0)), 0.0, way.y * (long * share + (0.28 if j > count else 0.0)))
+			var on := middle * Vector3(way.x * (wide * share + (line if j > count else 0.0)), 0.0, way.y * (long * share + (line if j > count else 0.0)))
 			on.y = _drawn_ground(on) + (lift if j <= count else 0.03)
 			if j == 0 and absf(on.y - middle.origin.y) > 1.3:
 				on.y = middle.origin.y
@@ -1646,6 +1649,13 @@ func _patch(middle: Transform3D, wide: float, long: float, colour: Color, lift :
 	for j in count + 1:
 		for i in rays:
 			var k := (i + 1) % rays
+			if in_snow:
+				var outer := colour.lerp(snow, 0.25) if j == count - 1 else snow if j == count else colour
+				var inner := colour.lerp(snow, 0.25) if j == count else colour
+				SkyPlaceThings._blend(self, [rings[j][i], rings[j + 1][i], rings[j + 1][k]] as Array[Vector3], [inner, outer, outer] as Array[Color])
+				if j > 0:
+					SkyPlaceThings._blend(self, [rings[j][i], rings[j + 1][k], rings[j][k]] as Array[Vector3], [inner, outer, inner] as Array[Color])
+				continue
 			var tone := colour if j < count else colour.darkened(0.42)
 			_kit.s.tri(rings[j][i], rings[j + 1][i], rings[j + 1][k], tone)
 			if j > 0:
@@ -1659,7 +1669,9 @@ func _trodden(house: Transform3D, earth: Array) -> void:
 	for i in 9:
 		var on := house * Vector3(earth[3] + (0.55 if i % 2 == 0 else -0.5) + _kit.r.randf_range(-0.15, 0.15), 0.0, earth[4] + 0.6 + i * 0.62)
 		on.y = _drawn_ground(on) + 0.06 - (float(earth[5]) if earth.size() > 5 else 0.0) # the sixth number: how much deeper they lie
+		var first := _kit.s.v.size() # no moss in snow
 		_kit.box(_kit.at(on, _kit.r.randf() * TAU), Vector3(_kit.r.randf_range(0.75, 1.15), 0.18, _kit.r.randf_range(0.6, 0.85)), SkyKit.STONE.lightened(0.25), 0.88, 0.09)
+		SkyPlaceThings._no_moss(self, first)
 
 
 ## Tufts along the edge of the turf on the rocks, so that it does not end like cut paper.

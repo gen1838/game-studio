@@ -5,10 +5,19 @@ extends Rival
 ## - wren: little hull, three light bolts from near by.
 ## - heron: shoots circles. When his pennant goes up he has seen how you turn, and aims from about 200 m at where
 ##   that turn will take you. Whoever goes on evenly flies into it, whoever slips or turns another way does not.
-## {"target": "ilka", "ignores_you": true}: after her metal in flight 20, with `fight.metal_raider_hull`. He never fights you,
-## also when she is gone, and is open to you while he attacks her.
+## {"target": "ilka", "ignores_you": true}: after her metal in flight 20, with `fight.metal_raider_hull`. He never fights you
+## and never shoots, he steals. APPROACH: the flight puts him ahead of her, on her course and a little to one side; he flies
+## slower than she does and drops back to her. `steal_from` ahead of her his pennant and whistle go up as for an attack, he
+## settles beside her as the partner of flight 21 does (Partner.steer), and `steal_time` times "Time to dodge" later (state
+## WARN) he takes a share of her hull, see `robbed` in guarded.gd. One hit by the player before that (`fight.metal_drive_off`),
+## and he has nothing. Either way he leaves for good: HOME, signal `flew_home`.
 ## Several of them take turns, see `_my_turn` in rival.gd.
 ## Numbers: group `raider` in rules/numbers.json, named after the bird, then pilots/habits.json, then `first_rival`.
+
+signal flew_home()
+
+const APPROACH := &"approach"
+const HOME := &"home"
 
 const PLACES := {
 	"gannet": {&"hull": "gannet_hull"},
@@ -18,11 +27,15 @@ const PLACES := {
 			&"attack_distance_max": "wren_distance", &"attack_distance_min": "wren_nearest"},
 }
 
-## After metal he whistles earlier and from further away, or nobody could come between.
-const METAL := {&"hull": "fight.metal_raider_hull", &"warning_time": "raider.metal_warning", &"attack_distance_max": "raider.metal_from", &"metal_pause": "raider.metal_pause"}
+## What a thief has of his own.
+const METAL := {&"hull": "fight.metal_raider_hull", &"warning_time": "raider.steal_time", &"steal_from": "raider.steal_from", &"steal_speed": "raider.steal_speed"}
 
 var bird := "gannet"
 var ignores_you := false
+
+var _struck := 0
+## 1: to her right, -1: to her left. Where the flight put him.
+var _beside := 1.0
 
 
 func _init() -> void:
@@ -49,13 +62,55 @@ func _places_of(key: StringName) -> Array[String]:
 	return ["raider." + own[key]] if own.has(key) else super(key)
 
 
-## One attack on her, then a pause for all of them: time to come back to her.
-func _my_turn() -> bool:
-	if ignores_you:
-		for other: Rival in _company():
-			if other.target == target and other.state != FALL and other.rested() < number(&"metal_pause"):
-				return false
-	return super()
+func _choose(delta: float) -> Vector3:
+	match state:
+		APPROACH:
+			if _beside == 0.0:
+				_beside = -1.0 if _to.dot(target.basis.x) > 0.0 else 1.0
+			if -_to.dot(_flat(_your_velocity)) <= number(&"steal_from"):
+				_raise_pennant(false)
+			return _ahead
+		WARN when ignores_you:
+			if _time - _warned_at >= warning_seconds():
+				if target.get(&"pilot") is Guarded:
+					(target.get(&"pilot") as Guarded).robbed()
+				_fly_home("he has some of it")
+			return _ahead
+		HOME:
+			_run(delta)
+			return _pitched(-_flat(_to), number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0)
+	return super(delta)
+
+
+func _ask(wish: Vector3, model: FlightModel) -> KiteInput:
+	if state != APPROACH and not (ignores_you and state == WARN):
+		return super(wish, model)
+	var asked := Partner.steer(model, target.get(&"model"), _beside, false)
+	if state == APPROACH:
+		asked.spread = clampf((model.speed - number(&"steal_speed")) * 0.5, 0.0, 1.0)
+	return asked
+
+
+func _fly_home(why: String) -> void:
+	_surprised = false
+	_end_attack()
+	_go(HOME, why)
+	flew_home.emit()
+
+
+func _count_while_busy(by: Node3D) -> void:
+	if not ignores_you:
+		super(by)
+	elif state in [APPROACH, WARN] and Game.world != null and by == Game.world.player:
+		_struck += 1
+		if _struck >= int(Rules.num("fight.metal_drive_off")):
+			_fly_home("driven off")
+
+
+## Whoever is on his way home is not interested in anything any more.
+func _check_interruptions() -> void:
+	if state != HOME:
+		super()
 
 
 ## The heron has no patience for your tail. In all else impatience works as it does for everybody.
@@ -66,6 +121,10 @@ func _impatient() -> bool:
 func _begin(kite: Node3D, model: FlightModel) -> void:
 	super(kite, model)
 	_forget_turn()
+	_struck = 0
+	if ignores_you:
+		_beside = 0.0
+		_go(APPROACH, "after her metal")
 
 
 ## Not while you cross his line of sight: there a turn only takes you towards him or away, and would be no answer.

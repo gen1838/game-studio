@@ -1,0 +1,51 @@
+{
+  "order": 20,
+  "title": "Everyone Wants Metal",
+  "about": "Keep raiders off {ilka}. She won't hear them.",
+  "story": "a2_f20",
+  "harbour": "ladle",
+  "sea_level": 80,
+  "time_of_day": 11,
+  "lost": 5000,
+  "race_to": "ladle.harbour",
+  "islands": ["ladle"],
+  "places": {"over_ladle": [1000, 340, 1200]},
+  "start": {"position": [1270, 345, 1135], "yaw": 90, "pitch": 0, "speed": 24},
+  "kites": [
+    {"id": "ilka", "pilot": "guarded", "start": {"position": [1330, 340, 1150], "yaw": 90, "speed": 22}},
+    {"id": "a_1", "from": "first", "pilot": "raider", "bird": "gannet", "target": "ilka", "ignores_you": true, "start": {"position": [1500, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "a_2", "from": "first", "pilot": "raider", "bird": "wren", "target": "ilka", "ignores_you": true, "start": {"position": [1590, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "a_3", "from": "first", "pilot": "raider", "bird": "gannet", "target": "ilka", "ignores_you": true, "start": {"position": [1680, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "a_4", "from": "first", "pilot": "raider", "bird": "wren", "target": "ilka", "ignores_you": true, "start": {"position": [1770, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "b_1", "from": "second", "pilot": "raider", "bird": "gannet", "target": "ilka", "ignores_you": true, "start": {"position": [1500, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "b_2", "from": "second", "pilot": "raider", "bird": "wren", "target": "ilka", "ignores_you": true, "start": {"position": [1590, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "b_3", "from": "second", "pilot": "raider", "bird": "gannet", "target": "ilka", "ignores_you": true, "start": {"position": [1680, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "b_4", "from": "second", "pilot": "raider", "bird": "wren", "target": "ilka", "ignores_you": true, "start": {"position": [1770, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "c_1", "from": "third", "pilot": "raider", "bird": "gannet", "target": "ilka", "ignores_you": true, "start": {"position": [1500, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "c_2", "from": "third", "pilot": "raider", "bird": "wren", "target": "ilka", "ignores_you": true, "start": {"position": [1590, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "c_3", "from": "third", "pilot": "raider", "bird": "gannet", "target": "ilka", "ignores_you": true, "start": {"position": [1680, 340, 1150], "yaw": 90, "speed": 17}},
+    {"id": "c_4", "from": "third", "pilot": "raider", "bird": "wren", "target": "ilka", "ignores_you": true, "start": {"position": [1770, 340, 1150], "yaw": 90, "speed": 17}}
+  ],
+  "steps": [
+    {"id": "first", "piece": "escort", "kite": "ilka", "heading": 90, "thieves": ["a_1", "a_2", "a_3", "a_4"], "checkpoint": {"position": [1270, 360, 1150], "yaw": 90, "speed": 24}, "goal": "a2_f20_goal", "hint": "a2_f20_hint"},
+    {"id": "turn", "piece": "escort", "kite": "ilka", "heading": 345, "pause": 25, "height": 340},
+    {"id": "second", "piece": "escort", "kite": "ilka", "heading": 345, "thieves": ["b_1", "b_2", "b_3", "b_4"], "checkpoint": {"position": [3900, 360, 500], "yaw": 345, "speed": 24}, "others": {"a_1": {"leaves": true}, "a_2": {"leaves": true}, "a_3": {"leaves": true}, "a_4": {"leaves": true}}},
+    {"id": "back", "piece": "escort", "kite": "ilka", "to": "over_ladle", "pause": 25, "height": 340},
+    {"id": "third", "piece": "escort", "kite": "ilka", "to": "over_ladle", "thieves": ["c_1", "c_2", "c_3", "c_4"], "checkpoint": {"position": [3100, 360, -1500], "yaw": 217, "speed": 24}, "others": {"b_1": {"leaves": true}, "b_2": {"leaves": true}, "b_3": {"leaves": true}, "b_4": {"leaves": true}}},
+    {"id": "home", "piece": "until", "when": [{"after": "a2_f20_210"}, {"since": 150}], "others": {"ilka": {"pilot": "racer", "patience": 0, "path": [{"name": "over", "fly": [1000, 325, 960], "within": 70, "under": 26}, {"fly": [1087, 197, 1303], "within": 50, "under": 26}, {"land": "ladle.harbour", "under": 26}]}}}
+  ],
+  "linger": 2,
+  "lines": [
+    {"say": "a2_f20_190", "when": [{"spilt": 3}, {"back": 3, "falls": 1}]},
+    {"say": "a2_f20_200", "when": [{"spilt": 3, "after": "a2_f20_190"}, {"back": 3, "after": "a2_f20_190"}], "repeat": 10},
+    {"say": "a2_f20_100", "when": {"at": 1}},
+    {"say": "a2_f20_110", "when": {"after": "a2_f20_100"}},
+    {"say": "a2_f20_120", "when": {"after": "a2_f20_110"}},
+    {"say": "a2_f20_140", "when": {"robbed": true}},
+    {"say": "a2_f20_180", "when": {"stolen": 2}},
+    {"say": "a2_f20_160", "when": {"driven_off": 1}},
+    {"say": "a2_f20_130", "when": {"thieves_over": 1}},
+    {"say": "a2_f20_150", "when": {"driven_off": 2}},
+    {"say": "a2_f20_210", "when": {"landed": "ilka"}}
+  ]
+}

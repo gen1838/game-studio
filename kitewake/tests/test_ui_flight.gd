@@ -118,6 +118,45 @@ func test_pause_keeps_the_goal(check: Check) -> void:
 	await finish()
 
 
+## The still picture at the end of flight 21: nothing but the spoken line, and the next flight is as always.
+func test_only_the_spoken_line(check: Check) -> void:
+	await begin(check)
+	use_own_words()
+	await fly_high()
+	var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
+	Events.goal_changed.emit("goal")
+	Events.line_spoken.emit("barnaby", "must")
+	Events.kite_opened.emit(rival, 60.0)
+	await _hold(rival, Vector3(0, 0, -60), 3)
+	var ahead := display().parts.keys()
+	t.ok(ahead.any(func(part: String) -> bool: return part.begins_with("sky")), "the word over an open rival is there: %s" % [ahead])
+	await _hold(rival, Vector3(10, 0, 100), 20)
+	var before := display().parts.keys()
+	for part: String in ["speed", "kite", "goal", "talk", "mirror"]:
+		t.ok(display().parts.has(part), "before, %s is there: %s" % [part, before])
+	display().set(&"only_words", true)
+	await _hold(rival, Vector3(10, 0, 100), 3)
+	t.equal(display().parts.keys(), ["talk"], "only the spoken line has a place")
+	t.ok(display().air_line.visible and display().air_line.is_visible_in_tree(), "and it shows")
+	for part: Control in [display().plates[0], display().plates[1], display().mirror, display().lesson, display().air_sign, display().sheet]:
+		t.ok(not part.is_visible_in_tree(), "%s is away" % part.get_script().get_global_name())
+	t.equal(display().prompt.modulate.a, 0.0, "the goal is away")
+	Events.goal_changed.emit("[spread] Slow down first")
+	await _hold(rival, Vector3(0, 0, -60), 3)
+	t.equal(display().parts.keys(), ["talk"], "nothing new comes in: no hint, no word over a rival")
+	Game.restart()
+	t.ok(not display().only_words, "a new start takes it back")
+	await fly_high()
+	Events.goal_changed.emit("goal")
+	await wait(20)
+	t.ok(display().parts.has("speed") and display().parts.has("goal"), "speed and goal are back: %s" % [display().parts.keys()])
+	t.ok(display().prompt.modulate.a > 0.0, "and the goal can be read")
+	display().only_words = true
+	Game.to_harbour()
+	t.ok(not display().only_words, "the harbour takes it back too")
+	await finish()
+
+
 func test_mirror_only_with_somebody_behind(check: Check) -> void:
 	await begin(check)
 	await fly_high()

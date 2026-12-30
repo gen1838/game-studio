@@ -56,9 +56,6 @@
     "cloud_look_ahead": { "value": 3, "unit": "s of flight he watches for cloud", "reason": "Guess. He brakes and goes round" }
   },
   "raider": {
-    "metal_warning": { "value": 2.5, "unit": "s of whistle before he shoots at Ilka, flight 20", "reason": "npc simulation: with the usual second nobody hit him twice" },
-    "metal_from": { "value": 160, "unit": "m from her, there he may whistle", "reason": "As above: 80 m left when he shoots" },
-    "metal_pause": { "value": 10, "unit": "s from anybody's volley to the next attack on her", "reason": "npc simulation: without it three volleys in 38 s" },
     "heron_follow": { "value": 40, "unit": "degrees/s while shooting", "reason": "Each bolt goes to the circle. At 8 the later ones lag behind it" },
     "heron_cross": { "value": 55, "unit": "degrees between your way and the line to him, at most, to begin", "reason": "npc simulation: when you crossed in front of him, turning the other way did not help" },
     "heron_nearest": { "value": 170, "unit": "m, to begin; from straight behind attack_distance_min", "reason": "npc simulation: with the usual 270 he turned in, was too near, and drew off again for 40 s" },

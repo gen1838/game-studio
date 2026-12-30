@@ -39,7 +39,7 @@ func test_no_letters_sent(t: Check) -> void:
 
 func _fly(t: Check, who: String, order: Array, number: int, most: float, sent: Array) -> Dictionary:
 	Pilots.sent = sent
-	var how := await Pilots.fly(t, "unfinished/answers_home", func(_map: LaneMap, _step: int) -> Object: return Postman.new(who, order, number), most)
+	var how := await Pilots.fly(t, "answers_home", func(_map: LaneMap, _step: int) -> Object: return Postman.new(who, order, number), most)
 	Pilots.sent = []
 	return how
 
