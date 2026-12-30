@@ -1,0 +1,10 @@
+--- a/kitewake/sky/pieces.json
++++ b/kitewake/sky/pieces.json
+@@ -9,6 +9,7 @@
+   "wax_house": {"door": [[2.36, 8.06, 1.0, 0]], "file": "res://sky/pieces/new/wax_house.glb", "kinds": true, "size": [13.9, 40.2, 16.0], "solid": true, "boxes": [[[0, 2.7, 0], [13.2, 5.4, 15.8]], [[0, 7.0, 0], [8.6, 3.4, 15.8]], [[-0.95, 7.2, 0], [6.1, 14.4, 6.0]], [[-0.2, 27.2, 0], [4.2, 26.0, 4.2]]], "triangles": 8058, "vents": [[0, 38.05, 0, 1.6]]},
+   "deck": {"size": [30, 20, 60], "solid": true, "triangles": 2500},
+   "bell_frame": {"file": "res://props/soft/bell_frame.glb", "kinds": true, "size": [10, 13.3, 6.6], "solid": false, "triangles": 910},
++  "great_bell": {"file": "res://props/soft/great_bell.glb", "kinds": true, "size": [5.4, 5.8, 5.4], "solid": true, "boxes": [[[0, -3.1, 0], [3.8, 5.0, 3.8]]], "triangles": 7928},
+   "bell": {"file": "res://props/soft/bell.glb", "kinds": true, "size": [3.7, 4.3, 3.7], "solid": false, "triangles": 536, "far": 900, "parts": [{"what": "bell_clapper", "at": [0, -1.3, 0]}, {"what": "bell_rope", "at": [0, -4.57, 0]}]},
+   "stair_step": {"size": [0.5, 2, 2.4], "solid": false, "triangles": 40},
+   "rim_stone": {"size": [3.6, 1.9, 1.8], "solid": false, "triangles": 72, "far": 900, "ink": true},

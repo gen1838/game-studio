@@ -1,0 +1,199 @@
+{
+"name": "The Plunge",
+"flat": true,
+"from": [
+-374.0,
+-15.0
+],
+"heading": 84,
+"way": [
+[
+95
+],
+[
+25
+],
+[
+84,
+-66
+],
+[
+36
+],
+[
+46,
+86
+],
+[
+30
+],
+[
+170,
+62
+]
+],
+"rock": [
+92,
+292
+],
+"lo": [
+-300,
+60,
+-200
+],
+"hi": [
+-20,
+275,
+60
+],
+"knots": [
+{
+"m": 0,
+"name": "seen",
+"y": 302,
+"half": 24,
+"up": 60,
+"down": 14,
+"thick": 8,
+"top": 8,
+"outer": 8
+},
+{
+"m": 60,
+"name": "line up",
+"y": 274,
+"half": 24,
+"up": 60,
+"down": 14,
+"thick": 8,
+"top": 8,
+"outer": 8
+},
+{
+"m": 100,
+"name": "mouth",
+"y": 238,
+"half": 27,
+"up": 60,
+"down": 16,
+"thick": 8,
+"top": 6,
+"outer": 8
+},
+{
+"m": 122,
+"name": "fall",
+"y": 214,
+"half": 18,
+"up": 60,
+"down": 16,
+"thick": 12,
+"top": 18,
+"outer": 18
+},
+{
+"m": 152,
+"name": "squeeze",
+"y": 186,
+"half": 15,
+"up": 60,
+"down": 16,
+"thick": 14,
+"top": 30,
+"outer": 30
+},
+{
+"m": 184,
+"name": "dark",
+"y": 160,
+"half": 21,
+"up": 60,
+"down": 16,
+"thick": 16,
+"top": 34,
+"outer": 34
+},
+{
+"m": 212,
+"name": "hall",
+"y": 146,
+"half": 24,
+"up": 22,
+"down": 14,
+"thick": 14,
+"top": 30,
+"outer": 30
+},
+{
+"m": 242,
+"name": "last bend",
+"y": 139,
+"half": 19,
+"up": 16,
+"down": 13,
+"thick": 13,
+"top": 26,
+"outer": 26
+},
+{
+"m": 284,
+"name": "exit",
+"y": 137,
+"half": 19,
+"up": 15,
+"down": 13,
+"thick": 9,
+"top": 20,
+"outer": 18
+},
+{
+"m": 316,
+"name": "sun",
+"y": 140,
+"half": 24,
+"up": 30,
+"down": 20,
+"thick": 8,
+"top": 14,
+"outer": 8
+},
+{
+"m": 350,
+"name": "up",
+"y": 147,
+"half": 24,
+"up": 30,
+"down": 20,
+"thick": 8,
+"top": 8,
+"outer": 8
+},
+{
+"m": 480,
+"name": "wall",
+"y": 168,
+"half": 24,
+"up": 60,
+"down": 14,
+"thick": 8,
+"top": 8,
+"outer": 8
+}
+],
+"cut": [
+{
+"at": [
+-252,
+215,
+2
+],
+"size": [
+34,
+90,
+170
+],
+"yaw": 135
+}
+],
+"add": []
+}

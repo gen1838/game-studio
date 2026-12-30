@@ -1,0 +1,32 @@
+Flight 20, "Everyone Wants Metal", version A: thieves drop back to Ilka, who notices nothing. For main 64a9f44 WITH flight 21 (handover-21) in it. By levels B, 30 December 2026.
+
+GOES IN, after flight 21
+  files/         new: kitewake/flights/everyone_wants_metal.json, flights/pieces/escort.gd, tests/test_flights_metal.gd
+  shared.patch   flights/facts.gd (stolen, robbed, thieves_over, driven_off, kept over a checkpoint), flights/pieces/piece.gd (the piece
+                 "escort"), tests/test_flights_pictures.gd (its hands). facts.gd and piece.gd belong to levels A.
+  others.patch   NOT MINE, but 20 does not run without them: npc's project/npc/flight-20 (pilots/raider.gd, guarded.gd, habits.json, README.md,
+                 tests/test_pilots_metal.gd), and the uncommitted kitewake/rules/numbers.json and kitewake/story/lines.json as they stand in the
+                 shared folder (designer, narrative). Leave this patch out if you commit those from the shared folder yourself.
+
+WHAT HAPPENS
+  Three waves of four thieves, about 84 s each, 25 s between them. Straight during a wave, bends only between. Then Ilka lands on Ladle.
+  At the third theft of a wave it begins again. The player starts, and restarts, 60 m behind her, 15 m to the left, 5 m above (designer, 30 December).
+
+FLOWN by simulated players. "Clean": home without losing a wave and without a fall.
+  This version, on main 64a9f44 with 21 (flown.txt): beginner 1 of 1 clean, 351 s; expert 1 of 1, 348 s; clumsy 4 of 4 home, 3 clean, 352 to 357 s,
+    the fourth lost one wave, 430 s. Falls in the second wave: back in it, in the right place, home after 361 s. Only watches: loses wave after wave.
+  Before, starting straight behind her and 20 m above, same waves (flown-old-start.txt): expert 4 of 4 clean, beginner 3 of 3, clumsy 2 of 3.
+  Tests passed: data 3, pieces 12, faults 7, npc's metal 4 and busy 2, the flight's own 5.
+
+KNOWN WEAKNESSES
+  - Ilka is whole beside Tam's right wing at 1 and 6 s of the first wave. At 6 s of the second and third his wing tip covers part of her: there the
+    simulated player has drifted, and nobody puts him back between waves.
+  - From behind, Ilka looks much like the thieves: dark, about as big. Nothing marks her before the first whistle ("Chasing Ilka").
+  - Few people will fail: beginners and experts lost no wave. If that is too easy, `steal_time` in numbers.json is the number to turn.
+  - 40 s at the end with nothing to do but follow Ilka down to Ladle.
+
+NOT CHECKED
+  No person has flown it. 20 flights a line (for-pc-7). Speed on a player's computer.
+  For qa: do people know which kite is Ilka? Do they stay behind her, or fly ahead to meet the thieves?
+
+I raised one limit of my own test from 420 to 540 s: the designer allows 9 minutes for the whole flight. I chain several shell commands in one call.

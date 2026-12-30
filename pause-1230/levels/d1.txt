@@ -1,0 +1,35 @@
+Sky: doorstep_low is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 600 s, ended false, steps at [146.9], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 186, 6), 101.1]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 600 s, ended false, steps at [153.7], missed decks 3, falls 0, knocks 1, stalls 0, where [["hull", (-149, 234, 37), 13.2]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 600 s, ended false, steps at [152.3], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 187, 3), 103.2]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 600 s, ended false, steps at [164.6], missed decks 3, falls 0, knocks 1, stalls 0, where [["hull", (-180, 233, 31), 14.2]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 600 s, ended false, steps at [179.2], missed decks 2, falls 0, knocks 2, stalls 1, where [["hull", (-88, 186, 7), 119.5], ["hull", (-136, 182, 64), 125.4]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 600 s, ended false, steps at [181.2], missed decks 3, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FAIL test_flights_answers.gd:test_answers_home
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+NOTE doorstep.harbour (0.0, 150.0, 0.0): free
+NOTE doorstep.gran (-102.0, 150.0, 120.0): free
+NOTE doorstep.bea (-93.0, 210.0, -17.0): free
+NOTE doorstep.hob (-102.0, 179.0, 70.0): free
+NOTE doorstep.nell (-197.0, 181.0, 57.0): free
+NOTE doorstep.sten (-226.0, 151.0, 80.0): free
+NOTE doorstep.ada (-118.0, 241.0, 34.0): free
+NOTE doorstep.pasco (-148.0, 273.0, 4.0): free
+NOTE house at (-86.8, 88.7): top (-86.8, 161.3245, 88.7)
+NOTE house at (-100.2, 93.0): top (-100.2, 157.2839, 93.0)
+NOTE house at (-76.0, 83.0): top (-76.0, 156.2039, 83.0)
+CHECKS passed=1 failed=1
+
+played 302.613
+finished 0

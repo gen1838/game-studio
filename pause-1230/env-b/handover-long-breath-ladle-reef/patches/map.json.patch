@@ -1,0 +1,25 @@
+--- a/kitewake/flights/map.json
++++ b/kitewake/flights/map.json
+@@ -3,6 +3,22 @@
+   "cloud_tops": [0, 40, 80, 120],
+   "about_cloud": "The cloud's top from flight 1, 8, 15 and 24. An island with \"gone_at\" lies under it from that height on, and is still in sight one rise earlier. Every other island keeps its ground above the last rise. The checks hold the map to this.",
+   "islands": {
++    "reef": {
++      "rocks": [
++        {"at": [2028, 235, 2567], "size": [24, 110, 24]},
++        {"at": [2166, 235, 2451], "size": [24, 110, 24]},
++        {"at": [1953, 235, 2213], "size": [24, 110, 24]},
++        {"at": [1815, 235, 2328], "size": [24, 110, 24]},
++        {"at": [1748, 235, 1953], "size": [24, 110, 24]},
++        {"at": [1415, 235, 1789], "size": [24, 110, 24]},
++        {"at": [2055, 270, 2323], "size": [26, 180, 26]},
++        {"at": [1671, 270, 2234], "size": [26, 180, 26]},
++        {"at": [1639, 270, 1823], "size": [26, 180, 26]},
++        {"at": [1431, 270, 2011], "size": [26, 180, 26]},
++        {"at": [2132, 270, 2271], "size": [26, 180, 26]}
++      ],
++      "note": "Ilka's reef: bare teeth of rock south-east of Ladle, in cloud. The low ones carry her bells, the tall ones stand beside the ways between them."
++    },
+     "long_breath": {"centre": [20, 210, 4000], "radius": 90, "depth": 84, "hills": [{"at": [-6, 210, 4006], "foot": 58, "top": 12, "height": 190}], "decks": {"harbour": {"at": [118, 212, 4000], "yaw": 180, "length": 44, "width": 24, "harbour": true}}, "note": "The needle, the highest island. Its foot at 126 m never meets the cloud. The small deck stands out from the sheltered rim; the way in from Sunday, on x 118, stays free. A ledge juts out all round the needle between 281 and 296 m, up to 54 m from its axis on the side away from the deck: warm air belongs beside it, not under it."},
+     "sun_rock_long_breath": {"centre": [300, 142, 3740], "radius": 40, "depth": 56, "note": "Low, bare and sunlit, in front of the needle's harbour. Under the wide warm column of flights 25 and 27."},
+     "halfloaf": {"centre": [1000, 150, 2600], "radius": 200, "depth": 140, "hills": [{"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45}, {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}, {"at": [1000, 150, 2770], "foot": 31, "top": 20, "height": 19}], "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."}, "decks": {"harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30}, "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}, "pim": {"at": [1000, 170, 2812], "yaw": 270, "length": 40, "width": 24}}, "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side, Pim's on its own rock on the south rim, high enough to start from. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."},

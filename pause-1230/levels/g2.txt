@@ -1,0 +1,13 @@
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Goose, by careful hands 1: 139 s, steps at [27.4, 63.4, 76.2, 136.7], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, by careful hands 2: 143 s, steps at [27.4, 67.3, 80.5, 140.6], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_110", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, by careful hands 3: 138 s, steps at [27.4, 63.6, 76.3, 136.5], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, only the goose: slowly [10.4, 29.4, 10.4, 10.4, 29.3], fast [49.8, 14.6, 14.2, 14.0, 14.8]
+FAIL test_flights_goose.gd:test_coming_fast_does_not_do_for_the_goose
+     fast hands need 20 s longer: 15 against 10
+FLOWN The Goose, home slowly: spoken ["a2_f8_200", "a2_f8_180", "any_astray_1", "any_lost_1", "any_astray_2"]
+FLOWN The Goose, home fast, then slowly: spoken ["a2_f8_200", "a2_f8_180", "a2_f8_180", "a2_f8_190", "any_astray_1", "any_lost_1", "any_astray_2"]
+CHECKS passed=3 failed=1
+
+played 85.984
+finished 0

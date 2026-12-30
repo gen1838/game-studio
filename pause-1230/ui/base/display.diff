@@ -1,0 +1,41 @@
+--- base/kitewake/ui/display.gd	2026-12-30 05:30:08.000000000 +0000
++++ strokes/kitewake/ui/display.gd	2026-12-30 06:50:17.674693212 +0000
+@@ -36,6 +36,9 @@
+ var air_line := UiAirLine.new()
+ var lesson := UiLesson.new()
+ var air_sign := UiAirSign.new()
++var numbers := UiNumbers.new()
++var wing_sign := UiWingSign.new()
++var slip_sign := UiSlipSign.new()
+ var sheet := UiSheet.new()
+ var plates: Array[UiPlate] = [UiPlate.new(), UiPlate.new()]
+ 
+@@ -68,7 +71,7 @@
+ 	# A restart comes before anybody else's part of the tick, right after Game.
+ 	process_physics_priority = -90
+ 	plates[1].right = true
+-	for part: Control in [plates[0], plates[1], mirror, prompt, air_line, lesson, air_sign, sheet]:
++	for part: Control in [plates[0], plates[1], numbers, wing_sign, slip_sign, mirror, prompt, air_line, lesson, air_sign, sheet]:
+ 		add_child(part)
+ 	Events.flight_started.connect(func(_flight: String, _seed: int) -> void: clear())
+ 	Events.kite_fell.connect(func(kite: Node3D, reason: String) -> void: _fell_by = reason if _is_player(kite) else _fell_by)
+@@ -198,6 +201,10 @@
+ 	mirror.position = Vector2((size.x - mirror.size.x) * 0.5, 12.0)
+ 	# Whoever has fallen needs no mirror, and the banner needs the middle.
+ 	mirror.visible = Game.phase != Game.DOWN
++	numbers.place(size.y - 26.0, Game.phase != Game.DOWN, delta)
++	wing_sign.place(numbers.position.y - 6.0, Game.phase != Game.DOWN and number_of(Game.world.player, &"hull") < Rules.num("player_kite.hull"), delta)
++	slip_sign.size = size
++	slip_sign.place(mirror.attacker(), mirror.teaches_slip(), delta)
+ 	_collect_parts(plate)
+ 	_place_plates(watched, delta)
+ 	queue_redraw()
+@@ -209,7 +216,7 @@
+ 	var own: Array[Rect2] = _own_kite(camera, Game.world.player) if camera != null else []
+ 	for i: int in 2:
+ 		var plate := plates[i]
+-		plate.visible = parts.has(["speed", "kite"][i])
++		plate.visible = false
+ 		if not plate.visible:
+ 			continue
+ 		var box: Rect2 = parts[["speed", "kite"][i]]

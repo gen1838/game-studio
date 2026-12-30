@@ -1,0 +1,9 @@
+=== test_flights_data.gd:test_every_flight 21:10:41
+kite-339baa43d8ee, the working tree, ready after 0.4 s
+slowest: test_flights_data.gd:test_every_flight 0.1 s
+all 1 passed in 2 s
+exit 0
+=== test_flights_furnace.gd:test_furnace_expert 21:10:43
+kite-93f1a5fdb7ff, the working tree, ready after 6.5 s
+slowest: test_flights_furnace.gd:test_furnace_expert 31.6 s
+all 1 passed in 39 s

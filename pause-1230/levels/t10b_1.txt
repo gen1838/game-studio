@@ -1,0 +1,93 @@
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 600 s, ended false, steps at [], missed decks 3, falls 0, knocks 3, stalls 0, where [["hull", (-98, 166, 62), 67.9], ["hull", (-98, 168, 61), 475.3], ["hull", (-98, 166, 62), 551.9]], visited [], spoken []
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 600 s, ended false, steps at [], missed decks 5, falls 0, knocks 6, stalls 0, where [["hull", (-149, 234, 37), 13.2], ["hull", (-182, 222, 32), 74.4], ["hull", (-182, 222, 32), 169.1], ["hull", (-199, 168, 57), 265.9], ["hull", (-181, 222, 32), 342.1], ["hull", (-181, 222, 32), 475.9]], visited [], spoken []
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 600 s, ended false, steps at [], missed decks 1, falls 1, knocks 2, stalls 0, where [["hull", (-120, 177, 75), 87.1], ["hull", (-116, 177, 71), 87.9], ["hull", (-97, 163, 66), 257.8], ["hull", (-97, 164, 65), 368.5], ["hull", (-75, 169, 7), 372.1], ["hull", (-98, 168, 61), 415.5], ["rock", (-98, 168, 61), 415.5], ["hull", (-120, 177, 75), 505.1], ["hull", (-116, 177, 71), 505.9]], visited [], spoken []
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 600 s, ended false, steps at [], missed decks 3, falls 1, knocks 6, stalls 0, where [["hull", (-180, 233, 31), 14.2], ["hull", (-198, 171, 59), 143.1], ["hull", (-183, 169, 62), 218.8], ["hull", (-198, 172, 59), 292.5], ["hull", (-250, 148, 32), 406.8], ["hull", (-192, 149, 92), 411.5], ["hull", (-173, 156, 106), 412.6], ["rock", (-173, 156, 106), 412.6], ["hull", (-98, 168, 61), 594.7]], visited ["sten"], spoken ["130", "140", "140", "150"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 600 s, ended false, steps at [], missed decks 7, falls 0, knocks 0, stalls 0, where [], visited [], spoken []
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 600 s, ended false, steps at [], missed decks 0, falls 2, knocks 0, stalls 0, where [["hull", (-202, 164, 55), 52.4], ["hull", (-209, 152, 33), 64.4], ["hull", (-172, 152, 105), 69.2], ["hull", (-185, 157, 79), 70.7], ["hull", (-223, 152, 14), 285.2], ["hull", (-209, 154, 54), 287.4], ["rock", (-209, 154, 54), 287.4], ["hull", (-202, 164, 55), 342.3], ["hull", (-209, 152, 33), 354.3], ["hull", (-172, 152, 105), 359.2], ["hull", (-185, 157, 79), 360.6], ["hull", (-223, 152, 14), 575.1], ["rock", (-209, 154, 54), 577.3]], visited [], spoken []
+FAIL test_flights_answers.gd:test_answers_home
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     careful: 100 is said
+     careful: 110 is said
+     careful: 120 is said
+     careful: 130 is said
+     careful: 140 is said
+     careful: 150 is said
+     careful: 160 is said
+     Hob shows the way out only if Sten is still to come: wanted true, found false
+     careful touches nothing: wanted 0, found 3
+     careful lands everywhere
+     three answers written: wanted 3, found 0
+     careful: 100 is said
+     careful: 110 is said
+     careful: 120 is said
+     careful: 130 is said
+     careful: 140 is said
+     careful: 150 is said
+     careful: 160 is said
+     careful touches nothing: wanted 0, found 6
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     beginner: 100 is said
+     beginner: 110 is said
+     beginner: 120 is said
+     beginner: 130 is said
+     beginner: 140 is said
+     beginner: 150 is said
+     beginner: 160 is said
+     Hob shows the way out only if Sten is still to come: wanted true, found false
+     beginner touches nothing: wanted 0, found 2
+     beginner lands everywhere
+     three answers written: wanted 3, found 0
+     beginner: 100 is said
+     beginner: 110 is said
+     beginner: 120 is said
+     beginner: 160 is said
+     beginner touches nothing: wanted 0, found 6
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy: 100 is said
+     clumsy: 110 is said
+     clumsy: 120 is said
+     clumsy: 130 is said
+     clumsy: 140 is said
+     clumsy: 150 is said
+     clumsy: 160 is said
+     Hob shows the way out only if Sten is still to come: wanted true, found false
+     clumsy lands everywhere
+     three answers written: wanted 3, found 0
+     clumsy: 100 is said
+     clumsy: 110 is said
+     clumsy: 120 is said
+     clumsy: 130 is said
+     clumsy: 140 is said
+     clumsy: 150 is said
+     clumsy: 160 is said
+FLOWN Answers Home, only gran: 300 s, ended false, steps at [], missed decks 1, falls 0, knocks 1, stalls 0, where [["hull", (-98, 166, 62), 67.9]], visited [], spoken []
+FAIL test_flights_answers.gd:test_no_letters_sent
+     only Gran, then home
+Sky: halfloaf is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+ERROR: a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+FAIL test_flights_data.gd:test_starts_and_checkpoints_are_safe
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+FLOWN The Goose, by careful hands 1: 116 s, steps at [27.4, 60.1, 73.2, 113.5], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, by careful hands 2: 121 s, steps at [27.4, 64.4, 78.2, 118.8], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_110", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, by careful hands 3: 115 s, steps at [27.4, 60.4, 73.4, 112.9], falls 0, knocks 0, stalls 0, where [], spoken ["any_astray_1", "a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_2"]
+FLOWN The Goose, beginner 1: 106 s, steps at [19.9, 54.7, 68.3, 103.7], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_1"]
+NOTE beginner 1 on the way home, every 4 s: (1578, 176, 2457) 20 | (1510, 175, 2423) 20 | (1434, 182, 2393) 21 | (1356, 190, 2363) 21 | (1278, 198, 2332) 21 | (1199, 203, 2306) 20 | (1149, 194, 2369) 24 | (1127, 180, 2465) 25 | (1123, 162, 2552) 19
+NOTE beginner 1 frightens her at second:speed (! upset): 
+FLOWN The Goose, beginner 2: 106 s, steps at [19.9, 54.7, 68.7, 103.9], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_180", "any_astray_1"]
+NOTE beginner 2 on the way home, every 4 s: (1545, 177, 2441) 19 | (1470, 180, 2411) 21 | (1393, 187, 2380) 21 | (1315, 195, 2348) 21 | (1236, 202, 2316) 21 | (1170, 199, 2335) 21 | (1133, 188, 2421) 24 | (1124, 171, 2514) 23 | (1122, 153, 2591) 20
+NOTE beginner 2 frightens her at second:speed (! upset): 
+FLOWN The Goose, clumsy 1: 280 s, steps at [23.0, 62.4, 186.3, 277.7], falls 1, knocks 0, stalls 0, where [["hull", (1130, 143, 2454), 225.3], ["hull", (1162, 142, 2498), 229.6], ["hull", (1131, 133, 2541), 236.5], ["hull", (1116, 119, 2517), 237.9], ["hull", (1111, 99, 2545), 248.6], ["rock", (1111, 99, 2545), 248.6]], spoken ["a2_f8_230", "a2_f8_240", "a2_f8_100", "a2_f8_130", "a2_f8_140", "a2_f8_160", "a2_f8_170", "a2_f8_110", "any_astray_1", "any_astray_2", "any_astray_2", "a2_f8_110", "a2_f8_180", "any_astray_2", "a2_f8_200", "any_astray_2"]
+NOTE clumsy 1 on the way home, every 4 s: (1653, 141, 2535) 15 | (1595, 133, 2516) 19 | (1525, 132, 2479) 22 | (1453, 140, 2442) 20 | (1382, 141, 2405) 20 | (1311, 142, 2368) 20 | (1241, 142, 2331) 21 | (1175, 145, 2323) 16 | (1143, 144, 2390) 20 | (1146, 146, 2452) 21 | (1170, 140, 2500) 23 | (1170, 137, 2553) 16 | (1117, 118, 2516) 22 | (1168, 113, 2483) 16 | (1154, 103, 2530) 15 | (1367, 199, 2386) 26 | (1286, 198, 2347) 22 | (1211, 204, 2312) 21 | (1155, 196, 2355) 22 | (1130, 184, 2439) 22 | (1123, 164, 2524) 22
+
+played 454.93
+finished 0

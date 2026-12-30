@@ -1,0 +1,45 @@
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+ERROR: a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (7.92, -1.8, -15.2)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (7.92, -1.8, 0.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: a deck of this island has a strut without a foot at (7.92, -1.8, 15.2)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, north then south: 91 s, ended true, steps at [22.1, 42.9, 57.1, 85.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "any_astray_2", "180", "190"]
+FLOWN The Toll, straight then south: 88 s, ended true, steps at [13.0, 33.6, 48.7, 81.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "220", "230", "any_astray_1", "180", "190"]
+FLOWN The Toll, straight then straight: 100 s, ended true, steps at [13.0, 35.0, 65.2, 93.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "100", "200", "150", "220", "230", "any_astray_1", "180", "190"]
+FAIL test_flights_toll.gd:test_the_toll
+     a deck of this island has a strut without a foot at (-7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (7.92, -1.8, -15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (7.92, -1.8, 0.0) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (-7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+     a deck of this island has a strut without a foot at (7.92, -1.8, 15.2) (res://sky/island_maker.gd:1049 in _brace)
+FLOWN The Toll, only the second, south 1: 34 s, ended false, steps at [19.6, 34.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 2: 35 s, ended false, steps at [19.9, 34.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 3: 34 s, ended false, steps at [19.5, 34.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 4: 35 s, ended false, steps at [20.4, 35.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, south 5: 35 s, ended false, steps at [19.8, 34.5], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, north 1: 67 s, ended false, steps at [32.7, 66.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 2: 70 s, ended false, steps at [31.7, 70.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 3: 72 s, ended false, steps at [33.0, 71.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 4: 68 s, ended false, steps at [30.1, 67.9], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, north 5: 70 s, ended false, steps at [32.0, 70.5], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "any_astray_1", "150", "220"]
+FLOWN The Toll, only the second, straight 1: 63 s, ended false, steps at [20.4, 62.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 2: 62 s, ended false, steps at [20.1, 62.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 3: 63 s, ended false, steps at [20.5, 63.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 4: 60 s, ended false, steps at [19.6, 60.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, only the second, straight 5: 62 s, ended false, steps at [20.2, 62.2], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["100", "200", "110", "150", "220"]
+FLOWN The Toll, second turn, seconds until Runa's deck: { "south": [34.3, 34.3, 34.5, 34.6, 35.0], "north": [66.9, 67.9, 70.1, 70.5, 71.8], "straight": [60.3, 62.0, 62.2, 62.8, 63.0] }
+FLOWN The Toll, second turn, lowest: { "south": 201.499450683594, "north": 181.052520751953, "straight": 171.740371704102 }
+CHECKS passed=1 failed=1
+
+played 112.76
+finished 0

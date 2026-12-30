@@ -1,0 +1,111 @@
+FLOWN First Whistle beginner, climbs: 94 s, steps at [63.1, 90.5], falls 0, attacks since 3, knocks 2, stalls 0, where [["hull", (195, 152, 2015), 57.7], ["hull", (188, 148, 2061), 69.0]], spoken ["a1_f3_100", "a1_f3_110", "a1_f3_130", "a1_f3_120", "a1_f3_140", "a1_f3_180", "a1_f3_200", "a1_f3_190", "a1_f3_230", "a1_f3_130", "a1_f3_240", "a1_f3_210"]
+FLOWN First Whistle beginner, does not climb: 112 s, steps at [82.6, 108.3], falls 0, attacks since 4, knocks 0, stalls 0, where [["hull", (-87, 315, 488), 51.2], ["hull", (-89, 315, 492), 51.4], ["hull", (-91, 315, 497), 51.6], ["hull", (-94, 315, 502), 51.8], ["hull", (-96, 315, 507), 52.0]], spoken ["a1_f3_100", "a1_f3_110", "a1_f3_130", "a1_f3_120", "a1_f3_140", "a1_f3_150", "a1_f3_130", "a1_f3_180", "a1_f3_200", "a1_f3_190", "a1_f3_230", "a1_f3_240", "a1_f3_210"]
+FLOWN Out of the Sun beginner: 61 s, steps at [33.2, 57.6], falls 0, attacks since 2, knocks 0, stalls 0, where [], spoken ["a2_f6_100", "a2_f6_110", "a2_f6_120", "a2_f6_200", "a2_f6_210", "a2_f6_150", "a2_f6_170"]
+FLOWN Five in a Day follows the seeds: steps at [38.2, 84.1, 123.9, 169.5, 211.9, 259.9, 306.6, 361.1], falls 0, knocks 1, stalls 0, where [["hull", (35, 204, 953), 302.0]]
+FLOWN Five in a Day repeats lap 1: steps at [38.2, 84.1, 123.9, 175.3], falls 2, knocks 0, stalls 0, where [["hull", (36, 166, 918), 214.0], ["hull", (0, 153, 937), 217.9], ["hull", (-1, 160, 957), 219.0], ["hull", (2, 160, 947), 220.0], ["hull", (-11, 165, 953), 220.7], ["hull", (-5, 167, 958), 221.4], ["rock", (-5, 167, 958), 221.4], ["hull", (38, 192, 924), 260.7], ["hull", (57, 199, 936), 261.9], ["hull", (11, 178, 927), 265.3], ["hull", (52, 170, 917), 267.7], ["hull", (92, 157, 947), 271.2], ["rock", (92, 157, 947), 271.2]]
+FLOWN Five in a Day, beginner, from lap 5: 188 s, steps at [39.8, 148.5, 185.7], falls 0, spoken ["a1_f4_160", "Round Shrug\'s kilns, then home.", "a1_f4_180", "a1_f4_170", "a1_f4_190", "a1_f4_200", "a1_f4_210", "a1_f4_220", "a1_f4_240"]
+FLOWN The Letter without the lesson, good: 118 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_170", "a1_f1_181"]
+FLOWN The Letter without the lesson, clumsy: 120 s, ended true, landed ["player"], falls 0, arrow for 0.0 s, spoken ["a1_f1_005", "a1_f1_006", "a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_170", "a1_f1_181"]
+FLOWN Pasco's Stairs, on as soon as he is high enough: 85 s, ended true, steps at [5.5, 20.4, 38.8, 52.7, 76.8, 83.3], arrow for 0.8 s
+FLOWN Pasco's Stairs, only up, straight on: stairs done at [], high at { 172: 1.8, 234: 21.0, 283: 37.7 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the arrow: stairs done at [19.7, 40.3, 73.3], high at { 172: 1.8, 234: 29.4, 283: 52.3 }, in warm air { 172: false, 234: false, 283: false }, first arrow 12.1 s, wrong way at [], falls 0
+FLOWN Pasco's Stairs, only up, to the column: stairs done at [6.3, 19.7, 36.7], high at { 172: 1.8, 234: 19.7, 283: 35.8 }, in warm air { 172: false, 234: true, 283: false }, first arrow -1.0 s, wrong way at [], falls 0
+NOTE "Now up!", mouse: 0.5 s after the sign, 5.5 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.59999999999998, "a1_f1_060": 10.3833333333334, "a1_f1_008": 12.6166666666669, "learn_seeds": 12.6166666666669, "a1_f1_010": 41.7999999999989, "dive": 41.7999999999989 }
+NOTE "Up for free!", mouse: 0.00 s after the climb is done
+NOTE "Now up!", keys: 0.0 s after the sign, 5.9 s before the climb is done; dive done at 7.2 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.16666666666665, "learn_climb": 7.16666666666665, "a1_f1_060": 10.4500000000001, "a1_f1_008": 13.0833333333336, "learn_seeds": 13.0833333333336, "a1_f1_010": 41.3166666666656, "dive": 41.3166666666656 }
+NOTE "Up for free!", keys: 0.00 s after the climb is done
+NOTE "Now up!", stick: 0.5 s after the sign, 5.3 s before the climb is done; dive done at 6.6 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_006": 4.08333333333332, "a1_f1_007": 7.09999999999999, "learn_climb": 6.56666666666665, "a1_f1_060": 10.3833333333334, "a1_f1_008": 12.4333333333335, "learn_seeds": 12.4333333333335, "a1_f1_010": 49.3999999999985, "dive": 49.3999999999985 }
+NOTE "Up for free!", stick: 0.00 s after the climb is done
+NOTE "Now up!", good: 0.3 s after the sign, 3.2 s before the climb is done; dive done at 3.7 s; { "learn_dive": 0.01666666666667, "a1_f1_005": 0.51666666666667, "a1_f1_007": 4.06666666666667, "learn_climb": 3.73333333333332, "a1_f1_008": 7.26666666666665, "learn_seeds": 7.26666666666665, "a1_f1_010": 35.3166666666659, "dive": 35.3166666666659 }
+NOTE "Up for free!", good: 0.00 s after the climb is done
+NOTE race, good, through the arch 1: apart 206 m at most, 48 in the middle, further than 250 m for 0% of the time; his lead -65 to 54 m; first player, landed { "player": 93.8, "barnaby": 95.6 }
+NOTE race, good, through the arch 2: apart 235 m at most, 49 in the middle, further than 250 m for 0% of the time; his lead -235 to 45 m; first player, landed { "player": 93.2 }
+NOTE race, good, through the arch 3: apart 247 m at most, 47 in the middle, further than 250 m for 0% of the time; his lead -246 to 69 m; first player, landed { "player": 94.4 }
+NOTE race, good, through the arch 4: apart 205 m at most, 50 in the middle, further than 250 m for 0% of the time; his lead -73 to 48 m; first player, landed { "player": 93.5, "barnaby": 95.3 }
+NOTE race, good, through the arch 5: apart 229 m at most, 46 in the middle, further than 250 m for 0% of the time; his lead -228 to 52 m; first player, landed { "player": 93.7 }
+NOTE race, good, through the arch: player first in 5 of 5
+NOTE race, good, stays high 1: apart 210 m at most, 59 in the middle, further than 250 m for 0% of the time; his lead -71 to 52 m; first player, landed { "player": 89.1, "barnaby": 91.1 }
+NOTE race, good, stays high 2: apart 242 m at most, 69 in the middle, further than 250 m for 0% of the time; his lead -242 to 53 m; first player, landed { "player": 88.9 }
+NOTE race, good, stays high 3: apart 210 m at most, 65 in the middle, further than 250 m for 0% of the time; his lead -85 to 53 m; first player, landed { "player": 89.0, "barnaby": 91.4 }
+NOTE race, good, stays high 4: apart 213 m at most, 64 in the middle, further than 250 m for 0% of the time; his lead -76 to 54 m; first player, landed { "player": 89.3, "barnaby": 91.5 }
+NOTE race, good, stays high 5: apart 247 m at most, 69 in the middle, further than 250 m for 0% of the time; his lead -247 to 54 m; first player, landed { "player": 89.0 }
+NOTE race, good, stays high: player first in 5 of 5
+NOTE race, newcomer 1: apart 304 m at most, 73 in the middle, further than 250 m for 12% of the time; his lead -58 to 258 m; first barnaby, landed { "barnaby": 109.1, "player": 112.7 }
+NOTE race, newcomer 2: apart 409 m at most, 93 in the middle, further than 250 m for 16% of the time; his lead -117 to 117 m; first player, landed { "player": 105.5, "barnaby": 109.5 }
+NOTE race, newcomer 3: apart 282 m at most, 67 in the middle, further than 250 m for 9% of the time; his lead -46 to 248 m; first barnaby, landed { "barnaby": 113.5, "player": 119.0 }
+NOTE race, newcomer 4: apart 383 m at most, 113 in the middle, further than 250 m for 16% of the time; his lead -49 to 164 m; first barnaby, landed { "barnaby": 99.2, "player": 105.5 }
+NOTE race, newcomer 5: apart 261 m at most, 57 in the middle, further than 250 m for 4% of the time; his lead -60 to 260 m; first barnaby, landed { "barnaby": 103.8, "player": 112.7 }
+NOTE race, newcomer: player first in 1 of 5
+NOTE race, only holds up 1: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 2: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 3: apart 316 m at most, 175 in the middle, further than 250 m for 27% of the time; his lead 12 to 297 m; first barnaby, landed { "barnaby": 141.2 }
+NOTE race, only holds up 4: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up 5: apart 341 m at most, 175 in the middle, further than 250 m for 26% of the time; his lead 12 to 334 m; first barnaby, landed { "barnaby": 135.0 }
+NOTE race, only holds up: player first in 0 of 5
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Kind Regards, shown to her, then helping 1: 252 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 250.4], falls 1 [["bolt", (379, 230, 2963), 139.5]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290"]
+FLOWN Kind Regards, shown to her, then helping 2: 206 s, ended true, steps at [10.9, 33.4, 53.7, 122.6, 203.9], falls 0 [], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "y_1", "280", "t_1"]
+FLOWN Kind Regards, only flying on: 240 s, ended false, steps at [10.9, 29.1, 47.6], falls 1 [["bolt", (965, 314, 2754), 159.8]], her hull 1.00, fallen ["raider_a"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250"]
+FLOWN Kind Regards, they go for her, straight 1: 53 s, ended true, steps at [51.4], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "120", "280"]
+FLOWN Kind Regards, they go for her, slow 1: 74 s, ended true, steps at [71.5], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "y_1", "120", "280"]
+FLOWN Kind Regards, they go for her, helps 1: 72 s, ended true, steps at [70.0], falls 0 [], her hull 0.44, fallen ["raider_c"], struck { "raider_c": 4 }, spoken ["270", "100", "110", "120", "280", "290"]
+FLOWN Kind Regards, they go for her, shows 1: 120 s, ended false, steps at [], falls 0 [], her hull 0.20, fallen [], struck {  }, spoken ["270", "100", "110", "280", "120", "y_1"]
+FLOWN Kind Regards, only up: 150 s, ended false, steps at [10.9], falls 2 [["bolt", (818, 337, 2658), 69.6], ["bolt", (803, 331, 2664), 130.2]], her hull 1.00, fallen [], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "250", "260"]
+FLOWN Kind Regards, falling in calm, back in calm: 172 s, ended true, steps at [17.2, 40.4, 60.5, 103.1, 170.1], falls 1 [["rock", (-381, 215, 2869), 2.0]], her hull 0.60, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "250", "100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280"]
+FLOWN Kind Regards, falling in first, back in first: 178 s, ended true, steps at [10.9, 37.0, 57.7, 94.1, 175.7], falls 1 [["rock", (-110, 227, 2793), 12.9]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "250", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "180", "270", "280"]
+FLOWN Kind Regards, falling in between, back in between: 191 s, ended true, steps at [10.9, 33.2, 51.5, 123.0, 189.2], falls 1 [["rock", (-29, 209, 2872), 35.2]], her hull 0.20, fallen ["raider_a", "raider_b"], struck {  }, spoken ["100", "110", "120", "130", "140", "200", "150", "250", "210", "220", "230", "240", "180", "270", "280"]
+FLOWN Kind Regards, falling in second, back in second: 168 s, ended true, steps at [10.9, 33.2, 53.6, 94.2, 166.4], falls 1 [["rock", (395, 223, 2755), 55.6]], her hull 0.52, fallen ["raider_a", "raider_b"], struck { "raider_c": 2 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "280", "290"]
+FLOWN Kind Regards, falling in home, back in home: 255 s, ended true, steps at [10.9, 33.2, 53.6, 178.2, 252.8], falls 2 [["bolt", (379, 230, 2963), 139.5], ["rock", (27, 259, 2918), 180.2]], her hull 0.44, fallen ["raider_b", "raider_c"], struck { "raider_c": 4 }, spoken ["100", "110", "120", "130", "140", "200", "150", "160", "170", "210", "220", "230", "240", "250", "180", "270", "260", "270", "280", "290"]
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://tests/test_flights_goose.gd".
+          at: GDScript::reload (res://tests/test_flights_thief.gd:5)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd".
+          at: GDScript::reload (res://tests/test_flights_thief.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/test_flights_thief.gd:5)
+SCRIPT ERROR: Parse Error: Constant "Goose" is not a preloaded script or class.
+          at: GDScript::reload (res://tests/test_flights_thief.gd:79)
+ERROR: Failed to load script "res://tests/test_flights_thief.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+FAIL test_flights_thief.gd does not load: Parse Error: Could not preload resource script "res://tests/test_flights_goose.gd". (res://tests/run.gd:16 in run) | Parse Error: Could not resolve script "res://tests/test_flights_goose.gd". (res://tests/run.gd:16 in run) | Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type. (res://tests/run.gd:16 in run) | Parse Error: Constant "Goose" is not a preloaded script or class. (res://tests/run.gd:16 in run) | Failed to load script "res://tests/test_flights_thief.gd" with error "Parse error". (res://tests/run.gd:16 in run)
+FLOWN Wrong Note, clumsy 1: 600 s, ended false, steps at [], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "190"]
+FLOWN Wrong Note, clumsy 2: 254 s, ended true, steps at [174.0, 249.7], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, clumsy 3: 337 s, ended true, steps at [80.8, 333.1], falls 1, hull lost to bolts 100, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "190", "210"]
+FLOWN Wrong Note, clumsy 4: 382 s, ended true, steps at [259.4, 377.8], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+FLOWN Wrong Note, clumsy 5: 314 s, ended true, steps at [176.7, 309.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+FLOWN Wrong Note, beginner 1: 262 s, ended true, steps at [233.6, 258.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 2: 187 s, ended true, steps at [122.8, 182.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 3: 148 s, ended true, steps at [81.1, 143.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 4: 312 s, ended true, steps at [280.8, 308.3], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 5: 227 s, ended true, steps at [198.6, 222.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 1: 140 s, ended true, steps at [80.1, 135.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 2: 117 s, ended true, steps at [81.9, 113.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 3: 141 s, ended true, steps at [80.3, 137.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 4: 143 s, ended true, steps at [80.6, 138.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 5: 145 s, ended true, steps at [80.8, 140.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, only the bell, beginner refuses 1: 234 s, ended false, steps at [233.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 2: 123 s, ended false, steps at [122.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 3: 81 s, ended false, steps at [81.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 4: 281 s, ended false, steps at [280.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 5: 199 s, ended false, steps at [198.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner goes 1: 28 s, ended false, steps at [27.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner goes 2: 26 s, ended false, steps at [26.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner goes 3: 144 s, ended false, steps at [143.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, beginner goes 4: 122 s, ended false, steps at [121.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, beginner goes 5: 68 s, ended false, steps at [67.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "120", "180"]
+FLOWN Wrong Note, the bell, beginner: seconds { "refuses": [81.1, 122.8, 198.6, 233.6, 280.8], "goes": [26.1, 27.5, 67.5, 121.7, 143.6] }, hull lost { "refuses": [0.0, 0.0, 0.0, 30.0, 30.0], "goes": [0.0, 0.0, 0.0, 30.0, 30.0] }, falls { "refuses": 0, "goes": 0 }
+FLOWN Wrong Note, only the bell, clumsy refuses 1: 300 s, ended false, steps at [], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the bell, clumsy refuses 2: 174 s, ended false, steps at [174.0], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+FLOWN Wrong Note, only the bell, clumsy refuses 3: 81 s, ended false, steps at [80.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, clumsy refuses 4: 259 s, ended false, steps at [259.4], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+FLOWN Wrong Note, only the bell, clumsy refuses 5: 177 s, ended false, steps at [176.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+FLOWN Wrong Note, only the bell, clumsy goes 1: 155 s, ended false, steps at [154.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, clumsy goes 2: 300 s, ended false, steps at [], falls 2, hull lost to bolts 260, knocks 0, stalls 0, spoken ["100", "110", "130", "190", "200"]
+FLOWN Wrong Note, only the bell, clumsy goes 3: 153 s, ended false, steps at [153.2], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, clumsy goes 4: 300 s, ended false, steps at [], falls 2, hull lost to bolts 200, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "190", "200"]
+FLOWN Wrong Note, only the bell, clumsy goes 5: 172 s, ended false, steps at [171.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+FLOWN Wrong Note, the bell, clumsy: seconds { "refuses": [80.8, 174.0, 176.7, 259.4, 300.0], "goes": [153.2, 154.6, 171.6, 300.0, 300.0] }, hull lost { "refuses": [0.0, 30.0, 60.0, 60.0, 60.0], "goes": [30.0, 30.0, 90.0, 200.0, 260.0] }, falls { "refuses": 0, "goes": 4 }
+CHECKS passed=26 failed=1
+BROKEN tests/test_flights_thief.gd:5, folder tests/, owner levels: Parse Error: Could not preload resource script "res://tests/test_flights_goose.gd".
+Somebody may be saving right now. With --own <your folders> you see only your own changes and the last commit.
+played 1507.535
+finished 0

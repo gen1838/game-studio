@@ -1,0 +1,11 @@
+program kite-fc26b51757db, 2026-12-30T03:03:16.228Z
+FLOWN Please Bank Left, rocks clumsy 1: 63 s, ended true, steps at [25.4, 59.4], falls 0 [], whistles 2, stopped by rock 0, hidden at most 6 s, her hull 0.00, my hits { "vesna": 9 }, spoken ["100", "110", "130", "180", "190", "200", "210", "220"]
+FLOWN Please Bank Left, waits clumsy 1: 215 s, ended true, steps at [208.1, 208.2], falls 0 [], whistles 9, stopped by rock 1, hidden at most 11 s, her hull 0.00, my hits { "vesna": 8 }, spoken ["100", "110", "130", "190", "200", "210", "120", "140", "180", "220"]
+FLOWN Please Bank Left, open clumsy 1: 240 s, ended false, steps at [27.9], falls 1 [["bolt", (-1302, 247, 2331), 188.6]], whistles 24, stopped by rock 1, hidden at most 6 s, her hull 0.17, my hits { "vesna": 7 }, spoken ["100", "110", "190", "130", "120", "170", "180", "140", "200", "210", "230"]
+FLOWN Please Bank Left, both clumsy 1: 74 s, ended true, steps at [25.8, 70.7], falls 0 [], whistles 4, stopped by rock 0, hidden at most 8 s, her hull 0.00, my hits { "vesna": 9 }, spoken ["100", "110", "130", "180", "190", "200", "210", "170", "220"]
+FLOWN Please Bank Left, slips clumsy 1: 183 s, ended true, steps at [54.9, 179.8], falls 0 [], whistles 23, stopped by rock 1, hidden at most 12 s, her hull 0.00, my hits { "vesna": 9 }, spoken ["100", "110", "190", "130", "140", "200", "210", "180", "170", "220"]
+TABLE rocks clumsy: won 1/1, median of winners 63 s [63], falls 0
+TABLE waits clumsy: won 1/1, median of winners 215 s [215], falls 0
+TABLE open clumsy: won 0/1, median of winners - s [], falls 1
+TABLE both clumsy: won 1/1, median of winners 74 s [74], falls 0
+TABLE slips clumsy: won 1/1, median of winners 183 s [183], falls 0

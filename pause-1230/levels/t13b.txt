@@ -1,0 +1,33 @@
+TABLE 16 [0.3, 1.0, 1.0, 1.0]
+TABLE 17 [0.58, 1.0, 1.0, 1.0]
+TABLE 18 [1.0, 1.0, 1.0, 1.0]
+TABLE 19 [1.0, 1.0, 0.68, 0.53]
+TABLE 20 [1.0, 0.33, 0.3, 0.3]
+TABLE 21 [1.0, 0.3, 0.33, 0.35]
+TABLE 22 [0.53, 0.4, 0.53, 0.45]
+CHOSEN {'': 480.0}
+NOTE careful, how nearly seen in each step: { "": { "most": 0.0, "caught": 0, "by": "" }, "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.58, "caught": 0, "by": "vesna" }, "cloud_3": { "most": 0.33, "caught": 0, "by": "patrol_3" }, "cloud_4": { "most": 0.0, "caught": 0, "by": "" }, "wait": { "most": 0.0, "caught": 0, "by": "" }, "behind": { "most": 0.0, "caught": 0, "by": "" }, "weather": { "most": 0.0, "caught": 0, "by": "" }, "shore": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, careful: 137 s, ended true, caught 0, steps at [5.3, 28.4, 55.3, 69.2, 105.7, 123.0, 128.4, 131.0], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "210", "220", "160", "190", "200"]
+NOTE beginner, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.63, "caught": 0, "by": "vesna" }, "cloud_3": { "most": 0.28, "caught": 0, "by": "patrol_3" }, "cloud_4": { "most": 0.0, "caught": 0, "by": "" }, "wait": { "most": 0.0, "caught": 0, "by": "" }, "behind": { "most": 0.0, "caught": 0, "by": "" }, "weather": { "most": 0.0, "caught": 0, "by": "" }, "shore": { "most": 0.0, "caught": 0, "by": "" }, "": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, beginner: 139 s, ended true, caught 0, steps at [5.3, 29.8, 56.7, 70.8, 107.5, 124.8, 130.2, 132.8], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "210", "220", "160", "190", "200"]
+NOTE clumsy, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.15, "caught": 0, "by": "vesna" }, "cloud_3": { "most": 0.0, "caught": 0, "by": "" }, "cloud_4": { "most": 0.0, "caught": 0, "by": "" }, "wait": { "most": 0.0, "caught": 0, "by": "" }, "behind": { "most": 0.0, "caught": 0, "by": "" }, "weather": { "most": 0.0, "caught": 0, "by": "" }, "shore": { "most": 0.0, "caught": 0, "by": "" }, "": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, clumsy: 140 s, ended true, caught 0, steps at [5.3, 31.4, 57.1, 72.8, 108.2, 125.5, 130.9, 133.5], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "210", "220", "160", "190", "200"]
+NOTE rushes, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 1.0, "caught": 0, "by": "vesna" } }
+FLOWN Nobody Saw, rushes from the start, 0 s later: 45 s, ended false, caught 5, steps at [5.3], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "130", "130", "130", "130", "130"]
+NOTE rushes, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 1.0, "caught": 1, "by": "vesna" } }
+FLOWN Nobody Saw, rushes from the start, 1 s later: 45 s, ended false, caught 5, steps at [6.6], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "130", "130", "130", "130"]
+NOTE rushes, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 1.0, "caught": 0, "by": "vesna" } }
+FLOWN Nobody Saw, rushes from the start, 2 s later: 45 s, ended false, caught 5, steps at [6.8], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "130", "130", "130", "130"]
+NOTE rushes, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 1.0, "caught": 0, "by": "vesna" } }
+FLOWN Nobody Saw, rushes from the start, 3 s later: 45 s, ended false, caught 5, steps at [6.8], falls 0, knocks 0, where [], spoken ["100", "110", "120", "130", "130", "130", "130", "130"]
+NOTE rushes, how nearly seen in each step: { "cloud_2": { "most": 1.0, "caught": 0, "by": "vesna" } }
+FLOWN Nobody Saw, rushes from the cloud_2: 14 s, ended false, caught 2, steps at [], falls 0, knocks 0, where [], spoken ["100", "110", "110", "120", "130"]
+NOTE rushes, how nearly seen in each step: { "cloud_3": { "most": 1.0, "caught": 0, "by": "patrol_3" } }
+FLOWN Nobody Saw, rushes from the cloud_3: 14 s, ended false, caught 2, steps at [], falls 0, knocks 0, where [], spoken ["100", "110", "110", "120", "130"]
+NOTE rushes, how nearly seen in each step: { "cloud_4": { "most": 1.0, "caught": 0, "by": "patrol_2" } }
+FLOWN Nobody Saw, rushes from the cloud_4: 14 s, ended false, caught 2, steps at [], falls 0, knocks 0, where [], spoken ["100", "110", "110", "120", "130"]
+NOTE nears, how nearly seen in each step: { "behind": { "most": 1.0, "caught": 0, "by": "vesna" } }
+FLOWN Nobody Saw, nears: 40 s, ended false, caught 3, steps at [], falls 0, knocks 0, where [], spoken ["210", "100", "110", "120", "220", "120", "130", "220", "130", "220"]
+CHECKS passed=2 failed=0
+
+played 120.008

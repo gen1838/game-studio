@@ -1,0 +1,13 @@
+SCRIPT ERROR: Invalid access to property or key 'kite' on a base object of type 'RefCounted (FlightModel)'.
+SCRIPT ERROR: Invalid type in function 'notice' in base 'Node (show.gd)'. The Object-derived class of argument 4 (previously freed) is not a subclass of the expected argument class.
+SEE landed true(2.0, 151.4998, -0.457407)
+SEE ctitle landed true at (2.46678, 151.5, -0.108325)
+SNAP ctitle
+SNAP harbour
+SEE ctitle2 landed true at (2.392212, 151.4995, -0.170895)
+SNAP ctitle2
+SEE ctitle3 landed true at (2.0, 151.4995, 0.011554)
+SNAP ctitle3
+SNAP harbour3
+SNAP fight
+kite-2be1ed7824fe 1 done

@@ -1,0 +1,23 @@
+program kite-1ca3d420164f, 2026-12-30T08:57:58.441Z
+FLOWN Wrong Note, clumsy refuses 1: 276 s, ended false, steps at [276.0], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+HIDING clumsy refuses 1 at 0.0 s: 275 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 1 at 82.8 s: 350 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 1 at 119.5 s: 358 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 1 at 158.6 s: 447 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 1 at 208.9 s: 608 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 1 at 239.3 s: 398 m from the bell, rang yes, sprang no
+SERIES clumsy refuses 1 276.0 1 0 60 never 0
+FLOWN Wrong Note, clumsy refuses 2: 300 s, ended false, steps at [], falls 1, hull lost to bolts 100, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "130", "150", "180", "190"]
+HIDING clumsy refuses 2 at 0.0 s: 275 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 2 at 85.5 s: 334 m from the bell, rang yes, sprang yes
+HIDING clumsy refuses 2 at 138.4 s: 303 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 2 at 178.0 s: 308 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 2 at 240.3 s: 1100 m from the bell, rang yes, sprang no
+HIDING clumsy refuses 2 at 276.0 s: 275 m from the bell, rang yes, sprang no
+SERIES clumsy refuses 2 300.0 0 1 100 21.6 1
+FLOWN Wrong Note, clumsy refuses 3: 81 s, ended false, steps at [80.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+HIDING clumsy refuses 3 at 0.0 s: 275 m from the bell, rang yes, sprang no
+SERIES clumsy refuses 3 80.8 1 0 0 never 0
+TABLE clumsy refuses: done 2/3, seconds median 276, hull lost median 60 mean 53.3, falls 1
+EACH clumsy refuses: whistle at his bell to first opening never 21.6 never; strikes there 0 1 0
+HIDINGS clumsy refuses: 13, nearest start 275 m, started under 250 m 0; trap sprang 1, of these before the bell had rung 0

@@ -1,0 +1,100 @@
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 182 s, ended true, steps at [145.9, 180.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 195 s, ended true, steps at [153.6, 192.5], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 188 s, ended true, steps at [151.7, 186.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 202 s, ended true, steps at [158.8, 200.0], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 215 s, ended true, steps at [171.8, 213.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 218 s, ended true, steps at [174.5, 215.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 2: 197 s, ended true, steps at [155.7, 194.7], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 3: 195 s, ended true, steps at [154.7, 193.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 4: 197 s, ended true, steps at [155.5, 194.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 2: 203 s, ended true, steps at [160.8, 201.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 3: 201 s, ended true, steps at [158.3, 199.1], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 4: 200 s, ended true, steps at [158.0, 197.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 2: 223 s, ended true, steps at [177.2, 220.5], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 3: 216 s, ended true, steps at [170.0, 214.0], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 4: 227 s, ended true, steps at [180.0, 224.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, only gran: 76 s, ended true, steps at [45.5, 73.7], missed decks 1, falls 0, knocks 0, stalls 0, where [], visited ["gran"], spoken ["100", "110", "120"]
+FAIL test_flights_data.gd:test_every_flight
+     answers_home: no field is called "surprise"
+     stop_thief: a race needs "race_to"
+ERROR: Flight: step "a" wants the piece "juggle", which does not exist yet
+   at: push_error (core/variant/variant_utility.cpp:1024)
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Stop, Thief, careful 1: 106 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 71.8, 104.3], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "140", "150"]
+FLOWN Stop, Thief, careful 2: 135 s, ended true, steps at [31.9, 46.3, 71.3, 78.3, 100.2, 132.8], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "130", "140", "150"]
+FLOWN Stop, Thief, careful 3: 188 s, ended true, steps at [32.4, 45.3, 117.8, 124.8, 153.4, 185.8], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "090", "any_astray_2", "080", "any_astray_2", "130", "140", "150"]
+FLOWN Stop, Thief, beginner 1: 182 s, ended true, steps at [30.6, 58.5, 111.6, 118.7, 147.7, 180.2], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "080", "130", "140", "150"]
+FLOWN Stop, Thief, beginner 2: 105 s, ended true, steps at [14.5, 23.8, 47.0, 54.0, 70.5, 103.1], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "140", "150"]
+FLOWN Stop, Thief, beginner 3: 122 s, ended true, steps at [14.9, 35.1, 58.5, 65.5, 87.7, 120.2], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "140", "150"]
+FLOWN Stop, Thief, clumsy 1: 145 s, ended true, steps at [33.1, 50.9, 72.9, 80.0, 110.5, 143.0], falls 0, knocks 1, stalls 0, where [["hull", (1098, 171, 2558), 77.4]], spoken ["010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "130", "140", "150"]
+FLOWN Stop, Thief, clumsy 2: 144 s, ended true, steps at [30.0, 45.1, 77.9, 84.9, 109.0, 141.5], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "090", "any_astray_1", "050", "060", "070", "any_astray_2", "090", "130", "140", "150"]
+FLOWN Stop, Thief, clumsy 3: 215 s, ended true, steps at [16.8, 60.7, 144.3, 151.3, 180.8, 213.3], falls 0, knocks 1, stalls 0, where [["hull", (1099, 165, 2559), 92.3]], spoken ["010", "020", "030", "040", "050", "060", "090", "any_astray_1", "080", "070", "any_astray_2", "090", "080", "any_astray_2", "130", "140", "150"]
+FLOWN Stop, Thief, clumsy 4: 141 s, ended true, steps at [33.6, 54.7, 76.3, 83.3, 106.0, 138.6], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "090", "any_astray_1", "050", "060", "070", "any_astray_2", "090", "130", "140", "150"]
+FLOWN Stop, Thief, clumsy 5: 135 s, ended true, steps at [16.2, 40.6, 72.5, 79.5, 100.5, 133.0], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "050", "060", "any_astray_1", "090", "070", "any_astray_2", "090", "130", "140", "150"]
+FLOWN Stop, Thief, never braking: 120 s, ended false, steps at [], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "any_astray_1", "any_lost_1", "any_astray_2", "080", "any_astray_2"]
+FLOWN Stop, Thief, dawdling: 114 s, ended true, steps at [18.6, 28.7, 52.7, 59.7, 78.9, 111.5], falls 0, knocks 0, stalls 0, where [], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "140", "150"]
+FLOWN Stop, Thief, falling in first, back in first: 184 s, ended true, steps at [41.0, 59.5, 114.8, 121.8, 149.4, 182.0], falls 1, knocks 0, stalls 0, where [["cloud_sea", (1297, -29, 2715), 4.0]], spoken ["010", "110", "010", "020", "030", "040", "any_astray_1", "090", "050", "060", "070", "any_astray_2", "090", "080", "130", "140", "150"]
+FLOWN Stop, Thief, falling in roofs, back in roofs: 167 s, ended true, steps at [14.4, 30.3, 95.1, 102.2, 132.8, 165.3], falls 1, knocks 0, stalls 0, where [["cloud_sea", (1385, -30, 2396), 18.4]], spoken ["010", "020", "030", "040", "050", "110", "050", "060", "070", "090", "any_astray_1", "080", "any_astray_2", "090", "130", "140", "150"]
+FLOWN Stop, Thief, falling in two, back in two: 193 s, ended true, steps at [14.4, 22.8, 119.5, 126.5, 158.0, 190.6], falls 1, knocks 0, stalls 0, where [["cloud_sea", (1274, -29, 2552), 26.8]], spoken ["010", "020", "030", "040", "050", "060", "090", "110", "070", "any_astray_1", "090", "080", "any_astray_2", "080", "130", "140", "150"]
+FLOWN Stop, Thief, falling in slippers, back in slippers: 112 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 77.9, 110.4], falls 1, knocks 0, stalls 0, where [["cloud_sea", (1245, -29, 2795), 57.9]], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "110", "140", "150"]
+FLOWN Stop, Thief, falling in home, back in home: 109 s, ended true, steps at [14.4, 22.8, 46.9, 53.9, 71.8, 106.6], falls 1, knocks 0, stalls 0, where [["cloud_sea", (987, -29, 2747), 75.8]], spoken ["010", "020", "030", "040", "050", "060", "070", "any_astray_1", "090", "130", "140", "150", "110"]
+FLOWN Wrong Note, expert 1: 140 s, ended true, steps at [80.1, 135.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 2: 117 s, ended true, steps at [81.9, 113.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 3: 141 s, ended true, steps at [80.3, 136.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 4: 143 s, ended true, steps at [80.6, 138.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 5: 145 s, ended true, steps at [80.8, 140.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+NOTE Wrong Note, expert [1, 2, 3, 4, 5]: the check took 71 s
+FLOWN Wrong Note, beginner 1: 262 s, ended true, steps at [233.6, 258.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 2: 187 s, ended true, steps at [122.8, 182.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 3: 148 s, ended true, steps at [81.1, 143.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+NOTE Wrong Note, beginner [1, 2, 3]: the check took 60 s
+FLOWN Wrong Note, beginner 4: 312 s, ended true, steps at [280.8, 308.3], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 5: 227 s, ended true, steps at [198.6, 222.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+NOTE Wrong Note, beginner [4, 5]: the check took 54 s
+FLOWN Wrong Note, clumsy 1: 600 s, ended false, steps at [], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "190"]
+FLOWN Wrong Note, clumsy 2: 226 s, ended true, steps at [174.0, 221.5], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+NOTE Wrong Note, clumsy [1, 2]: the check took 83 s
+FLOWN Wrong Note, clumsy 3: 600 s, ended false, steps at [80.8], falls 3, hull lost to bolts 330, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "190", "200"]
+FLOWN Wrong Note, clumsy 4: 382 s, ended true, steps at [259.4, 377.8], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+FLOWN Wrong Note, clumsy 5: 289 s, ended true, steps at [176.7, 285.3], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+NOTE Wrong Note, clumsy [3, 4, 5]: the check took 128 s
+FAIL test_flights_wrong_note.gd:test_clumsy_wins_last_three
+     clumsy wins 3 of the fights [3, 4, 5] in ten minutes, not 2
+FLOWN Wrong Note, only the bell, beginner refuses 1: 234 s, ended false, steps at [233.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 2: 123 s, ended false, steps at [122.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 3: 81 s, ended false, steps at [81.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 4: 281 s, ended false, steps at [280.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the bell, beginner refuses 5: 199 s, ended false, steps at [198.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+NOTE Wrong Note, the bell, beginner refuses: { "took": [81.1, 122.8, 198.6, 233.6, 280.8], "lost": [0.0, 0.0, 0.0, 30.0, 30.0], "falls": 0 }, the check took 95 s
+FLOWN Wrong Note, only the bell, beginner goes 1: 28 s, ended false, steps at [27.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner goes 2: 26 s, ended false, steps at [26.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the bell, beginner goes 3: 144 s, ended false, steps at [143.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, beginner goes 4: 122 s, ended false, steps at [121.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, beginner goes 5: 68 s, ended false, steps at [67.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "120", "180"]
+NOTE Wrong Note, the bell, beginner goes: { "took": [26.1, 27.5, 67.5, 121.7, 143.6], "lost": [0.0, 0.0, 0.0, 30.0, 30.0], "falls": 0 }, the check took 41 s
+FLOWN Wrong Note, only the bell, clumsy refuses 1: 300 s, ended false, steps at [], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the bell, clumsy refuses 2: 174 s, ended false, steps at [174.0], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+FLOWN Wrong Note, only the bell, clumsy refuses 3: 81 s, ended false, steps at [80.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the bell, clumsy refuses 4: 259 s, ended false, steps at [259.4], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+FLOWN Wrong Note, only the bell, clumsy refuses 5: 177 s, ended false, steps at [176.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+NOTE Wrong Note, the bell, clumsy refuses: { "took": [80.8, 174.0, 176.7, 259.4, 300.0], "lost": [0.0, 30.0, 60.0, 60.0, 60.0], "falls": 0 }, the check took 97 s
+FLOWN Wrong Note, only the bell, clumsy goes 1: 155 s, ended false, steps at [154.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, clumsy goes 2: 60 s, ended false, steps at [59.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+FLOWN Wrong Note, only the bell, clumsy goes 3: 153 s, ended false, steps at [153.2], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the bell, clumsy goes 4: 146 s, ended false, steps at [145.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+FLOWN Wrong Note, only the bell, clumsy goes 5: 172 s, ended false, steps at [171.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+NOTE Wrong Note, the bell, clumsy goes: { "took": [59.8, 145.8, 153.2, 154.6, 171.6], "lost": [30.0, 30.0, 30.0, 30.0, 90.0], "falls": 0 }, the check took 68 s
+FAIL test_flights_wrong_note.gd:test_bell_clumsy_goes
+     the clumsy pays with hull and falls
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+CHECKS passed=50 failed=3
+
+played 1213.145
+finished 0

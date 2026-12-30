@@ -1,0 +1,9 @@
+Flight 19, second sack, levels B, 30 December 2026. second-sack.patch changes ONE file, tests/test_flights_furnace.gd: the simulated player. The flight is unchanged.
+
+WHY  On the PC (b5) he took the sack behind the hills and dived straight for the furnace, which the hill between hides: into its top at about 74 s. From
+     there he was often outside the ring and too low. He now stays above the hills (294 m) until he is within 115 m of the furnace.
+FLOWN here, five each, on main 64a9f44 with 21 and 20: 15 of 15 home, nobody fell. Expert 136 to 140 s, beginner 139 to 150 s, clumsy 141 to 150 s.
+     On the PC before: 15 of 15 home, 12 falls in 7 of the flights, 125 to 315 s, knocks in 14 of 15 flights.
+     Knocks now: 10 of 15 flights, one each (two flights with two), all but two at the rock east of the furnace after the third sack, on the way home.
+     A fall after the second sack: goes on with the third, home in 128 s.
+NOT KNOWN  Whether people dive too early in the same way. If they do, the hills cost them what they cost the old simulated player.

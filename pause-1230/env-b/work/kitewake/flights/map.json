@@ -1,0 +1,132 @@
+{
+  "about": "Where everything stands, for every flight. By levels. Metres. x is east, y is up from the first cloud's top, z is along the lane: Doorstep 0, Long Breath about 4000. A flight names the islands it needs. Move a number here and it moves in the plain stand-in, in the checks and (once sky/ reads this file) in the real sky.",
+  "cloud_tops": [0, 40, 80, 120],
+  "about_cloud": "The cloud's top from flight 1, 8, 15 and 24. An island with \"gone_at\" lies under it from that height on, and is still in sight one rise earlier. Every other island keeps its ground above the last rise. The checks hold the map to this.",
+  "islands": {
+    "reef": {
+      "rocks": [
+        {"at": [2028, 235, 2567], "size": [24, 110, 24]},
+        {"at": [2166, 235, 2451], "size": [24, 110, 24]},
+        {"at": [1953, 235, 2213], "size": [24, 110, 24]},
+        {"at": [1815, 235, 2328], "size": [24, 110, 24]},
+        {"at": [1748, 235, 1953], "size": [24, 110, 24]},
+        {"at": [1415, 235, 1789], "size": [24, 110, 24]},
+        {"at": [2055, 270, 2323], "size": [26, 180, 26]},
+        {"at": [1671, 270, 2234], "size": [26, 180, 26]},
+        {"at": [1639, 270, 1823], "size": [26, 180, 26]},
+        {"at": [1431, 270, 2011], "size": [26, 180, 26]},
+        {"at": [2132, 270, 2271], "size": [26, 180, 26]}
+      ],
+      "note": "Ilka's reef: bare teeth of rock south-east of Ladle, in cloud. The low ones carry her bells, the tall ones stand beside the ways between them."
+    },
+    "long_breath": {"centre": [20, 210, 4000], "radius": 90, "depth": 84, "hills": [{"at": [-6, 210, 4006], "foot": 58, "top": 12, "height": 190}], "decks": {"harbour": {"at": [118, 212, 4000], "yaw": 180, "length": 44, "width": 24, "harbour": true}}, "note": "The needle, the highest island. Its foot at 126 m never meets the cloud. The small deck stands out from the sheltered rim; the way in from Sunday, on x 118, stays free. A ledge juts out all round the needle between 281 and 296 m, up to 54 m from its axis on the side away from the deck: warm air belongs beside it, not under it."},
+    "long_breath_quilts": {"centre": [20, 210, 4000], "rocks": [{"at": [-6, 224, 4006], "size": [16, 14, 16]}], "note": "Quilts airing on rails and at the gables: only in flight 25, together with long_breath. Its one stone is hidden inside the needle's foot."},
+    "sun_rock_long_breath": {"centre": [300, 142, 3740], "radius": 40, "depth": 56, "note": "Low, bare and sunlit, in front of the needle's harbour. Under the wide warm column of flights 25 and 27."},
+    "halfloaf": {"centre": [1000, 150, 2600], "radius": 200, "depth": 140, "hills": [{"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45}, {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}, {"at": [1000, 150, 2770], "foot": 31, "top": 20, "height": 19}], "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."}, "decks": {"harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30}, "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}, "pim": {"at": [1000, 170, 2812], "yaw": 270, "length": 40, "width": 24}}, "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side, Pim's on its own rock on the south rim, high enough to start from. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."},
+    "halfloaf_tower": {"centre": [1070, 150, 2530], "rocks": [{"at": [1070, 148.6, 2530], "size": [17, 3, 17]}], "note": "The bell tower on its paved ground: only in flights from 16 on. Not in 8 and 9, whose ways lead over its place."},
+    "sun_rock_halfloaf": {"centre": [1480, 100, 2600], "radius": 40, "depth": 80, "gone_at": 120, "note": "Low, bare and sunlit, in front of the bite. Under crate_air in flight 8."},
+    "doorstep": {
+      "centre": [-135, 148, 0], "radius": 125, "depth": 130,
+      "hills": [{"at": [-150, 148, 0], "foot": 95, "top": 24, "height": 130}],
+      "decks": {
+        "harbour": {"at": [0, 150, 0], "yaw": 0, "length": 60, "width": 30},
+        "gran": {"at": [-102, 150, 120], "yaw": 70, "length": 40, "width": 16},
+        "bea": {"at": [-93, 210, -17], "yaw": 335, "length": 40, "width": 16},
+        "hob": {"at": [-102, 179, 70], "yaw": 45, "length": 40, "width": 16},
+        "nell": {"at": [-197, 181, 57], "yaw": 135, "length": 40, "width": 16},
+        "sten": {"at": [-226, 151, 80], "yaw": 140, "length": 40, "width": 16},
+        "ada": {"at": [-118, 241, 34], "yaw": 45, "length": 40, "width": 16},
+        "pasco": {"at": [-148, 273, 4], "yaw": 90, "length": 40, "width": 16}
+      },
+      "note": "The deck runs along the rim, so missing it means open sky and not the hill. 212 steps lead from the village, high on the hill, to the hives."
+    },
+    "doorstep_low": {
+      "centre": [-150, 98, 120], "radius": 100, "depth": 60, "gone_at": 120,
+      "note": "The lower street, half of Doorstep's houses, on a step of its own beside the harbour. From flight 24 it lies 22 m under the cloud: \"There's a street under there.\" Every flight with doorstep has it too. It stays west of the way in to the deck."
+    },
+    "washing_rock": {
+      "centre": [-160, 112, -330], "radius": 34, "depth": 60, "gone_at": 120,
+      "note": "Doorstep's washing line. The warm air here lifts the washing."
+    },
+    "dark_rock": {
+      "centre": [-430, 170, -70], "radius": 40, "depth": 80, "colour": "dark",
+      "note": "Dark stone in full sun. Pasco's line about the third column is false anywhere else."
+    },
+    "shrug": {
+      "centre": [40, 60, 1130], "radius": 215, "depth": 90, "gone_at": 80,
+      "hills": [
+        {"at": [-107, 60, 1215], "foot": 75, "top": 28, "height": 145},
+        {"at": [-130, 60, 1130], "foot": 75, "top": 28, "height": 145},
+        {"at": [-107, 60, 1045], "foot": 75, "top": 28, "height": 145},
+        {"at": [-45, 60, 983], "foot": 75, "top": 28, "height": 145},
+        {"at": [40, 60, 960], "foot": 75, "top": 28, "height": 145},
+        {"at": [125, 60, 983], "foot": 75, "top": 28, "height": 145},
+        {"at": [187, 60, 1045], "foot": 75, "top": 28, "height": 145},
+        {"at": [210, 60, 1130], "foot": 75, "top": 28, "height": 145},
+        {"at": [187, 60, 1215], "foot": 75, "top": 28, "height": 145}
+      ],
+      "note": "A horseshoe, open towards Sunday, with a low green bowl inside. Whoever comes in low must get out over the rim, 205 m: with the speed of a good dive, or round and round in the bowl's warm air. The way round outside is longer. From flight 15 the bowl is full of cloud and only the ring of hills stands out."
+    },
+    "arch": {
+      "rocks": [
+        {"at": [-28, 80, 1540], "size": [16, 100, 18]},
+        {"at": [28, 80, 1540], "size": [16, 100, 18]},
+        {"at": [0, 138, 1540], "size": [72, 16, 18]}
+      ],
+      "note": "The opening is 40 m wide and 100 m high, from 30 to 130. The cloud fills it rise by rise; at the last one only the beam stands out."
+    },
+    "ladle": {"centre": [1000, 150, 1200], "radius": 270, "depth": 130, "hills": [{"at": [910, 150, 1005], "foot": 75, "top": 26, "height": 130}, {"at": [1019, 150, 986], "foot": 75, "top": 26, "height": 130}, {"at": [1124, 150, 1024], "foot": 75, "top": 26, "height": 130}, {"at": [1195, 150, 1110], "foot": 75, "top": 26, "height": 130}, {"at": [1214, 150, 1219], "foot": 75, "top": 26, "height": 130}, {"at": [1176, 150, 1324], "foot": 75, "top": 26, "height": 130}, {"at": [1090, 150, 1395], "foot": 75, "top": 26, "height": 130}, {"at": [981, 150, 1414], "foot": 75, "top": 26, "height": 130}, {"at": [876, 150, 1376], "foot": 75, "top": 26, "height": 130}, {"at": [805, 150, 1290], "foot": 75, "top": 26, "height": 130}, {"at": [786, 150, 1181], "foot": 75, "top": 26, "height": 130}, {"at": [824, 150, 1076], "foot": 75, "top": 26, "height": 130}, {"at": [888, 150, 1152], "foot": 44, "top": 17, "height": 88}, {"at": [973, 150, 1081], "foot": 44, "top": 17, "height": 80}, {"at": [1113, 150, 1148], "foot": 42, "top": 16, "height": 70}, {"at": [1162, 150, 1395], "foot": 44, "top": 15, "height": 105}], "decks": {"harbour": {"at": [1000, 152, 1200], "yaw": 320, "length": 60, "width": 30}, "inga": {"at": [841, 236, 1425], "yaw": 125, "length": 40, "width": 16}, "arne": {"at": [1162, 262, 1395], "yaw": 320, "length": 40, "width": 24}}, "note": "A closed ring of hills, 280 m, round a deep bowl with the harbour and the foundry in the middle. Three rocks stand inside: two of them stand either side of the way between Doorstep and the deck, so whoever flies over the deck passes between them, turns and lands back towards Doorstep. Its handle leads away from Doorstep and is sky's to shape."},
+    "sun_rock_first": {"centre": [60, 60, -230], "radius": 36, "depth": 50, "gone_at": 80, "note": "Low, bare and sunlit: warm air has an address. Under first_air in flight 2."},
+    "sun_rock_north": {"centre": [40, 60, 800], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under north_air in flights 3 and 6."},
+    "sun_rock_east": {"centre": [360, 60, 1240], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under east_air in flights 3 and 6."},
+    "sun_rock_west": {"centre": [-280, 60, 1240], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under west_air in flight 3."},
+    "sun_rock_north_west": {"centre": [-280, 60, 760], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under north_west_air in flight 3."},
+    "sun_rock_south": {"centre": [120, 60, 1600], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under south_air in flight 3, 56 m clear of the arch."},
+    "goat_island": {"centre": [-590, 165, 2900], "radius": 100, "depth": 150, "hills": [{"at": [-600, 165, 2835], "foot": 52, "top": 14, "height": 120}, {"at": [-600, 165, 2965], "foot": 52, "top": 14, "height": 140}, {"at": [-600, 165, 3024], "foot": 42, "top": 17, "height": 32}], "decks": {"harbour": {"at": [-480, 167, 2900], "yaw": 0, "length": 60, "width": 30}, "runa": {"at": [-600, 200, 3031], "yaw": 270, "length": 40, "width": 24}}, "note": "Mind the Goat: two horns and a saddle, and south of them a low shoulder with Runa's deck. The harbour's deck hangs on the side that looks towards Halfloaf."},
+    "five_rocks_1": {"centre": [-1090, 195, 2870], "radius": 44, "depth": 70, "hills": [{"at": [-1090, 195, 2870], "foot": 42, "top": 30, "height": 85}], "note": "Rock 1 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 1 limewashed ring: the wool pilots count them in haze."},
+    "five_rocks_2": {"centre": [-1260, 195, 2960], "radius": 44, "depth": 70, "hills": [{"at": [-1260, 195, 2960], "foot": 42, "top": 30, "height": 85}], "note": "Rock 2 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 2 limewashed rings: the wool pilots count them in haze."},
+    "five_rocks_3": {"centre": [-1440, 195, 2870], "radius": 44, "depth": 70, "hills": [{"at": [-1440, 195, 2870], "foot": 42, "top": 30, "height": 85}], "note": "Rock 3 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 3 limewashed rings: the wool pilots count them in haze."},
+    "five_rocks_4": {"centre": [-1620, 195, 2965], "radius": 44, "depth": 70, "hills": [{"at": [-1620, 195, 2965], "foot": 42, "top": 30, "height": 85}], "note": "Rock 4 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 4 limewashed rings: the wool pilots count them in haze."},
+    "five_rocks_5": {"centre": [-1820, 195, 2890], "radius": 44, "depth": 70, "hills": [{"at": [-1820, 195, 2890], "foot": 42, "top": 30, "height": 85}], "note": "Rock 5 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 5 limewashed rings: the wool pilots count them in haze."},
+    "closed_rock": {"centre": [-150, 195, 3060], "radius": 44, "depth": 70, "hills": [{"at": [-150, 195, 3060], "foot": 42, "top": 30, "height": 85}], "note": "A red pillar in the closed lane, of the same kind as the five rocks; its one ring has nearly washed off. Flight 17 only: it stands where toll_2 is in flight 15."},
+    "toll_1": {"rocks": [{"at": [400, 190, 2700], "size": [80, 260, 90]}, {"at": [400, 190, 3000], "size": [80, 260, 90]}], "note": "Two tall rocks. The air in their shelter sinks; on the side where the wind comes from it does not.", "centre": [400, 190, 2850]},
+    "toll_2": {"rocks": [{"at": [-150, 190, 2700], "size": [80, 260, 90]}, {"at": [-150, 190, 3000], "size": [80, 260, 90]}], "note": "The same again, with the wind from the other side.", "centre": [-150, 190, 2850]},
+    "halfloaf": {
+      "centre": [1000, 150, 2600],
+      "radius": 200,
+      "depth": 140,
+      "hills": [{"at": [950, 150, 2650], "foot": 110, "top": 60, "height": 45}, {"at": [1000, 150, 2462], "foot": 46, "top": 24, "height": 20}, {"at": [1000, 150, 2770], "foot": 31, "top": 20, "height": 19}],
+      "bite": {"at": [1232, 2600], "radius": 120, "note": "Cut by the environment role: a round bay, open to +X, away from the wind."},
+      "decks": {"harbour": {"at": [1122, 152, 2600], "yaw": 180, "length": 60, "width": 30}, "liv": {"at": [1000, 171, 2408], "yaw": 270, "length": 40, "width": 24}, "pim": {"at": [1000, 170, 2812], "yaw": 270, "length": 40, "width": 24}},
+      "note": "A loaf with a bite taken out. The harbour's deck runs along the edge of the bite, so missing it means open sky; the 100 m before and behind it stay free of houses over 5 m. Liv's small deck hangs on the shoulder on the far side, Pim's on its own rock on the south rim, high enough to start from. Docks at 25 m (gone from flight 8) and 65 m (gone from 15) hang on the wall of the bite and belong to its look."
+    },
+    "halfloaf_tower": {
+      "centre": [1070, 150, 2530],
+      "rocks": [{"at": [1070, 148.6, 2530], "size": [17, 3, 17]}],
+      "note": "The bell tower on its paved ground: only in flights from 16 on. Not in 8 and 9, whose ways lead over its place."
+    },
+    "halfloaf_bell": {
+      "centre": [1070, 150, 2530],
+      "rocks": [{"at": [1070, 147.6, 2530], "size": [14, 3, 14]}],
+      "note": "The great bell, hung in halfloaf_tower: only in flights from 22 on, always together with the tower. In 21 the flight itself brings it. Its one stone is hidden under the tower's paving."
+    },
+    "sun_rock_halfloaf": {
+      "centre": [1480, 100, 2600],
+      "radius": 40,
+      "depth": 80,
+      "gone_at": 120,
+      "note": "Low, bare and sunlit, in front of the bite. Under crate_air in flight 8."
+    },
+    "sunday": {
+      "centre": [70, 165, 2000], "radius": 130, "depth": 140, "colour": "dark",
+      "hills": [{"at": [100, 165, 2000], "foot": 60, "top": 15, "height": 50}],
+      "note": "No light, no name on screen before flight 13."
+    }
+  },
+  "places": {
+    "lower_street": [-150, 98, 130],
+    "top_hives": [-150, 292, 0],
+    "arch_gate": [0, 95, 1540],
+    "shrug_pass": [40, 235, 960]
+  }
+}

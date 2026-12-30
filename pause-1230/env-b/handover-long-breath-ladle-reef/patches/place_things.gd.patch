@@ -1,0 +1,66 @@
+--- a/kitewake/sky/place_things.gd
++++ b/kitewake/sky/place_things.gd
+@@ -29,6 +29,7 @@
+ 		"fields": _fields(m, p)
+ 		"rubble": _rubble(m, p)
+ 		"lane": _lane(m, p)
++		"quilts": _quilts(m, p)
+ 		"edge_path": _edge_path(m, p)
+ 		"homesteads": _homesteads(m, p)
+ 		"sack_poles": _sack_poles(m, p)
+@@ -331,11 +332,13 @@
+ 			ring.append(on)
+ 		rings.append(ring)
+ 	var top := at + Vector3.UP * size.y * 1.04
++	var first := m._kit.s.v.size()
+ 	for i in ROUND:
+ 		var j := (i + 1) % ROUND
+ 		for k in 3:
+ 			m._kit.s.quad(rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i], SNOW)
+ 		m._kit.s.tri(top, rings[3][i], rings[3][j], SNOW)
++	_no_moss(m, first)
+ 
+ 
+ ## Washing across a way for kites, between two masts that stand clear of it. Nothing of it is solid.
+@@ -843,6 +846,32 @@
+ 	bag.v.append_array(at)
+ 	bag.n.append_array([way.normalized(), way.normalized(), way.normalized()])
+ 	bag.c.append_array(colours)
++	_no_moss(m, bag.v.size() - 3)
++
++
++## Corners of earth, snow and the stones in them, from `from` on: on an island in snow no moss grows there.
++static func _no_moss(m: IslandMaker, from: int) -> void:
++	var bag := m._kit.s as SkySoftKit.SoftBag
++	if bag != null and m._style.has("snow"):
++		bag.earth.append_array([from, bag.v.size()])
++
++
++## Quilts airing, models of sky/pieces/quilts/ poured into the island's one cloth: {"hang": [[model, x, y, z of the middle of its
++## upper edge, yaw, size], ...], "rails": [[[x, y, z], [x, y, z], m its posts go down], ...]}
++static func _quilts(m: IslandMaker, p: Dictionary) -> void:
++	for rail: Array in p["rails"]:
++		var a := RockShape.v3(rail[0])
++		var b := RockShape.v3(rail[1])
++		m._kit.beam(a, b, 0.08, SkyKit.WOODL)
++		var posts := maxi(ceili(a.distance_to(b) / 4.2), 1)
++		for i in posts + 1:
++			var top := a.lerp(b, float(i) / posts)
++			m._kit.beam(top + Vector3.DOWN * float(rail[2]), top + Vector3.UP * 0.08, 0.14, SkyKit.WOOD)
++	for one: Array in p["hang"]:
++		var scene := (load("res://sky/pieces/quilts/%s.glb" % one[0]) as PackedScene).instantiate()
++		var part := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
++		m._kit.c.pour(part.mesh.surface_get_arrays(0), m._kit.at(Vector3(one[1], one[2], one[3]), one[4], one[5]))
++		scene.free()
+ 
+ 
+ ## Bare earth that fades into the meadow.
+@@ -918,7 +947,7 @@
+ 		var side := Vector2(-way.y, way.x)
+ 		var left := half * (1.0 + 0.35 * RockShape.n1.get_noise_2d(on.x * 5.0, on.y * 5.0))
+ 		var right := half * (1.0 + 0.35 * RockShape.n1.get_noise_2d(on.x * 5.0 + 90.0, on.y * 5.0))
+-		var fade := 0.7 + 0.5 * absf(RockShape.n1.get_noise_2d(on.x * 23.0, on.y * 23.0 + 40.0))
++		var fade := (1.6 if m._style.has("snow") else 1.0) * (0.7 + 0.5 * absf(RockShape.n1.get_noise_2d(on.x * 23.0, on.y * 23.0 + 40.0)))
+ 		var row: Array[Vector3] = []
+ 		var tone: Array[Color] = []
+ 		for off: float in [-left - fade, -left, -left * 0.45, right * 0.45, right, right + fade]:

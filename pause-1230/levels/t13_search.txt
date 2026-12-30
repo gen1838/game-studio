@@ -1,0 +1,52 @@
+NOTE from '' start 5: steps [5.3, 16.4, 27.7, 38.5], { "cloud_4 patrol_2": 0.43 }
+NOTE from '' start 55: steps [5.3, 16.4, 27.6, 38.5], { "cloud_4 patrol_2": 0.22 }
+NOTE from '' start 105: steps [5.3, 16.4, 27.6, 38.5], { "cloud_2 vesna": 0.72, "cloud_4 patrol_2": 0.28 }
+NOTE from '' start 155: steps [5.3, 16.4, 27.6, 38.5], { "cloud_2 vesna": 0.3, "cloud_4 patrol_2": 0.3 }
+NOTE from '' start 205: steps [5.3, 16.4, 27.6, 38.5], { "cloud_2 vesna": 0.28, "cloud_4 patrol_2": 0.4 }
+NOTE from '' start 255: steps [5.3, 16.4, 27.6, 38.5], { "cloud_2 vesna": 0.3, "cloud_4 patrol_2": 0.5 }
+NOTE from '' start 305: steps [5.3, 16.4, 27.6, 38.5], { "cloud_2 vesna": 0.2, "cloud_4 patrol_2": 0.58 }
+NOTE from '' start 355: steps [5.3, 16.4, 27.6, 38.5], { "cloud_3 patrol_3": 0.4 }
+NOTE from '' start 405: steps [5.3, 16.4, 27.6, 38.5], { "cloud_3 patrol_3": 0.38 }
+NOTE from '' start 455: steps [5.3, 16.4, 27.6, 38.5], { "cloud_3 patrol_3": 0.4 }
+NOTE from '' start 505: steps [5.3, 16.4, 27.6, 38.5], { "cloud_3 patrol_3": 0.43 }
+NOTE from '' start 555: steps [5.3, 16.4, 27.6, 38.5], { "cloud_2 vesna": 0.2, "cloud_3 patrol_3": 0.4 }
+NOTE from 'cloud_2' start 5: steps [10.7], { "cloud_2 vesna": 0.2 }
+NOTE from 'cloud_2' start 55: steps [10.7], { "cloud_2 vesna": 0.5 }
+NOTE from 'cloud_2' start 105: steps [10.7], { "cloud_2 vesna": 0.87 }
+NOTE from 'cloud_2' start 155: steps [10.7], { "cloud_2 vesna": 0.25 }
+NOTE from 'cloud_2' start 205: steps [10.7], { "cloud_2 vesna": 0.33 }
+NOTE from 'cloud_2' start 255: steps [10.7], { "cloud_2 vesna": 0.3 }
+NOTE from 'cloud_2' start 305: steps [10.7], {  }
+NOTE from 'cloud_2' start 355: steps [10.7], { "cloud_2 vesna": 0.1 }
+NOTE from 'cloud_2' start 405: steps [10.7], { "cloud_2 vesna": 0.82 }
+NOTE from 'cloud_2' start 455: steps [10.7], { "cloud_2 vesna": 1.0, "cloud_3 vesna": 1.0 }
+NOTE from 'cloud_2' start 505: steps [10.7], { "cloud_2 vesna": 0.95 }
+NOTE from 'cloud_2' start 555: steps [10.7], { "cloud_2 vesna": 0.33 }
+NOTE from 'cloud_3' start 5: steps [11.2], {  }
+NOTE from 'cloud_3' start 55: steps [11.2], { "cloud_3 patrol_3": 0.8, "cloud_4 patrol_3": 0.25 }
+NOTE from 'cloud_3' start 105: steps [11.2], { "cloud_3 patrol_3": 1.0, "cloud_4 patrol_3": 1.0 }
+NOTE from 'cloud_3' start 155: steps [11.2], { "cloud_3 patrol_3": 1.0 }
+NOTE from 'cloud_3' start 205: steps [11.2], { "cloud_3 patrol_3": 0.63 }
+NOTE from 'cloud_3' start 255: steps [11.2], { "cloud_3 patrol_3": 0.46 }
+NOTE from 'cloud_3' start 305: steps [11.2], { "cloud_3 patrol_3": 0.28 }
+NOTE from 'cloud_3' start 355: steps [11.2], {  }
+NOTE from 'cloud_3' start 405: steps [11.2], {  }
+NOTE from 'cloud_3' start 455: steps [11.2], {  }
+NOTE from 'cloud_3' start 505: steps [11.2], {  }
+NOTE from 'cloud_3' start 555: steps [11.2], {  }
+NOTE from 'cloud_4' start 5: steps [10.8], { "cloud_4 patrol_2": 0.4 }
+NOTE from 'cloud_4' start 55: steps [10.8], { "cloud_4 patrol_2": 1.0, "wait patrol_2": 1.0 }
+NOTE from 'cloud_4' start 105: steps [10.8], { "cloud_4 patrol_2": 1.0, "wait patrol_2": 1.0 }
+NOTE from 'cloud_4' start 155: steps [10.8], { "cloud_4 patrol_2": 0.38 }
+NOTE from 'cloud_4' start 205: steps [10.8], { "cloud_4 patrol_2": 0.53 }
+NOTE from 'cloud_4' start 255: steps [10.8], { "cloud_4 patrol_2": 0.63, "wait patrol_2": 0.07 }
+NOTE from 'cloud_4' start 305: steps [10.8], { "cloud_4 patrol_2": 0.4 }
+NOTE from 'cloud_4' start 355: steps [10.8], { "cloud_4 patrol_2": 0.3 }
+NOTE from 'cloud_4' start 405: steps [10.8], { "cloud_4 patrol_2": 0.95, "wait patrol_2": 0.09 }
+NOTE from 'cloud_4' start 455: steps [10.8], { "cloud_4 patrol_2": 1.0, "wait patrol_2": 1.0 }
+NOTE from 'cloud_4' start 505: steps [10.8], { "cloud_4 patrol_2": 0.87 }
+NOTE from 'cloud_4' start 555: steps [10.8], { "cloud_4 patrol_2": 0.3 }
+CHECKS passed=1 failed=0
+
+played 159.774
+finished 0

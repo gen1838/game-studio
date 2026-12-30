@@ -1,0 +1,167 @@
+{
+ "makes": "Nothing. Two posts of a red ridge whose middle has fallen; the wind goes through, and in their lee the air sinks",
+ "seed": 61,
+ "cell": 2.6,
+ "triangles": [
+  60000,
+  11000
+ ],
+ "colours": {
+  "rock_a": "#b4664a",
+  "rock_b": "#7d4439",
+  "crack": "#38202b",
+  "grass_a": "#93a850",
+  "grass_b": "#6d8440",
+  "wall": "#ffffff",
+  "roof": "#a89886",
+  "trim": "#7d6248",
+  "rim": "#b5aa9b"
+ },
+ "band": 0.04,
+ "bare_walls": 1.6,
+ "turf": [
+  14,
+  -20
+ ],
+ "grass_above": -30,
+ "damp": 30,
+ "own_rocks": true,
+ "limewash": [],
+ "turf_tufts": [
+  "#a9c464",
+  "#98b558"
+ ],
+ "bounds": [
+  [
+   -46,
+   -186,
+   -200
+  ],
+  [
+   46,
+   134,
+   200
+  ]
+ ],
+ "extra": [
+  {
+   "kind": "hill",
+   "at": [ 0, -72, -144
+   ],
+   "r": 39,
+   "r1": 29,
+   "h": 202,
+   "pow": 0.8,
+   "wobble": 0.07,
+   "wild": 0.3,
+   "wild_side": 1.57,
+   "drift": [ 5, 4
+   ],
+   "soft": 5,
+   "levels": [ 0, 24, 47, 72, 95, 120, 146, 170
+   ],
+   "blocks": [ 0.04, 1.6, 2.2, 0.9
+   ]
+  },
+  {
+   "kind": "hill",
+   "at": [ 2, -72, -159
+   ],
+   "r": 37,
+   "r1": 17,
+   "h": 168,
+   "pow": 0.7,
+   "wobble": 0.07,
+   "wild": 0.3,
+   "wild_side": -1.57,
+   "soft": 5,
+   "levels": [ 0, 28, 54, 80, 104, 128
+   ],
+   "blocks": [ 0.04, 1.6, 2.2, 0.9
+   ]
+  },
+  {
+   "kind": "root",
+   "at": [ 0, -70, -150
+   ],
+   "r": 36,
+   "h": 112,
+   "pow": 0.55,
+   "rough": 0,
+   "drift": [ 8, 6
+   ],
+   "soft": 5,
+   "blocks": [ 0.04, 2.0, 2.6, 1.0
+   ]
+  },
+  {
+   "kind": "hill",
+   "at": [ 0, -72, 144
+   ],
+   "r": 39,
+   "r1": 23,
+   "h": 202,
+   "pow": 0.8,
+   "wobble": 0.07,
+   "wild": 0.3,
+   "wild_side": -1.57,
+   "drift": [ 5, -4
+   ],
+   "soft": 5,
+   "levels": [ 0, 24, 47, 72, 95, 120, 146, 170
+   ],
+   "blocks": [ 0.04, 1.6, 2.2, 0.9
+   ]
+  },
+  {
+   "kind": "hill",
+   "at": [ 2, -72, 159
+   ],
+   "r": 37,
+   "r1": 17,
+   "h": 132,
+   "pow": 0.7,
+   "wobble": 0.07,
+   "wild": 0.3,
+   "wild_side": 1.57,
+   "soft": 5,
+   "levels": [ 0, 28, 54, 80, 104, 128
+   ],
+   "blocks": [ 0.04, 1.6, 2.2, 0.9
+   ]
+  },
+  {
+   "kind": "root",
+   "at": [ 0, -70, 150
+   ],
+   "r": 36,
+   "h": 112,
+   "pow": 0.55,
+   "rough": 0,
+   "drift": [ 8, -6
+   ],
+   "soft": 5,
+   "blocks": [ 0.04, 2.0, 2.6, 1.0
+   ]
+  }
+ ],
+ "props": [
+  {
+   "type": "scatter",
+   "what": "bush",
+   "count": 16,
+   "x": [ -34, 34
+   ],
+   "z": [ -190, 190
+   ],
+   "y": [ 40, 132
+   ],
+   "slope": 2.6,
+   "size": [ 1.0, 2.0
+   ],
+   "colour": [ "#7d8a48", "#93a050"
+   ],
+   "clear": 5
+  }
+ ]
+}

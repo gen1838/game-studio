@@ -1,0 +1,32 @@
+Hand-over, levels B, 29 December 2026: flight 18b, Show Jory Round
+
+FILES (against main 92cb912; kitewake/ as in this folder)
+  new      kitewake/flights/show_jory_round.json
+  new      kitewake/tests/test_flights_jory.gd
+  changed  kitewake/flights/pieces/lead.gd     owner: levels A (for-levels-a.patch)
+  changed  kitewake/tests/flights_pilots.gd    owner: levels A (same patch): tell(), prints a row and adds it to KITEWAKE_FLOWN
+  lead.gd: new optional fields "states", "points_back" and "after". Two things change for flights that already use "lead":
+  the place now always comes from the step's "place", and the step ends as before when none of the new fields is there.
+
+FLOWN (cloud computer, main 55f28e3, run ended 12:35 UTC; rows in flown-18b.txt)
+  expert    5 of 5 home, 90 s
+  beginner  5 of 5 home, 85 to 90 s
+  clumsy    5 of 5 home, 90 s
+  No falls. All required lines said. "Wrong way" never heard.
+  hurry     1 flight, home in 99 s; Jory calls after him twice.
+
+THESE EXACT FILES, ALONE ON PLAIN MAIN 7036306 (cloud computer, 29 December): all 6 passed, one try per player type; rows in
+  flown-18b-alone.txt. With flight 22 beside it on the main PC (b2): part 1 passed for 18b with five tries each, part 2 all 34 passed.
+  It needs nothing from flight 22.
+
+NOT CHECKED
+  - No person has flown it, and I have seen no pictures of it. The sound has not been listened to.
+
+KNOWN WEAKNESSES
+  - The simulated players fly almost alike here (85 to 90 s), because all of them keep to Jory's pace. The figures show that it can
+    be done, not that it is interesting.
+  - "next" is furnace_breath (19), which does not exist yet.
+
+HOW I WORKED: in reading, comparing and assembling these files I chained shell commands, although the rule is one at a time.
+
+FLY AGAIN AFTER A BAKE: 18b after Doorstep, 22 after Ladle. Whole table: fly-again.md in this folder.

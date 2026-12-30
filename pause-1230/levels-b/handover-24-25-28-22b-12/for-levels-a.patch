@@ -1,0 +1,203 @@
+diff --git a/kitewake/flights/facts.gd b/kitewake/flights/facts.gd
+index 63690aa..cdbe342 100644
+--- a/kitewake/flights/facts.gd
++++ b/kitewake/flights/facts.gd
+@@ -37,15 +37,19 @@ extends RefCounted
+ ##   sunny: a rival's name: he has to look into the sun to see the player
+ ##   stalled: the player stalled in the last so many seconds
+ ##   hurt: a bolt hit the player in the last so many seconds
++##   flag: {"name": value} as the save file has it, such as the answer to a question between flights. In a list it must be among them
+ ## With "cover": a rival's name, in the flight's file:
+ ##   hidden: so many seconds with rock between him and the player
+ ##   sheltered: a bolt of his flew past while the player was hidden, in the last so many seconds
+ ## With "tune": note: the last one came "early", "late" or "right", just now
++## With "doors": door: he stands at that one now      visited: he has been there
++##   door_heard: a second "after", for the talk at a door that must be over before its letter is read
+ ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
+ ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
+ ##   said_twice: that line was said at least twice
+ ##   posted: the letter from that door was delivered
+ ##   threw: how the last throw missed, "far" or "fast", for a moment after it
++## With several who follow: lost_count: exactly so many of them are lost now
+ ## A list of conditions means: any one of them.
+ 
+ const PLAYER := "player"
+@@ -90,9 +94,11 @@ var posted: Dictionary = {}
+ ## How often each line was said. The runner keeps count.
+ var said_times: Dictionary = {}
+ var flinched_at := -INF
+-## With "tune": how the last note came, "early", "late" or "right".
++## With "tune": how the last note came, "early", "late" or "right". With "doors": where he stands, and where he has been.
+ var note := ""
+ var note_at := -INF
++var door := ""
++var visited: Array[String] = []
+ var threw := ""
+ var threw_at := -INF
+ ## Seconds spent in another kite's wake.
+@@ -190,7 +196,7 @@ func over_warm_air() -> bool:
+ ## Everything a restart from a checkpoint must know.
+ func remember() -> Dictionary:
+ 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
+-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
++			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
+ 
+ 
+ func recall(kept: Dictionary) -> void:
+@@ -204,7 +210,7 @@ func recall(kept: Dictionary) -> void:
+ static func known() -> Array[String]:
+ 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+ 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
++			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "door", "visited", "door_heard", "flag", "threw", "lost_count", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
+ 
+ 
+ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+@@ -350,8 +356,20 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+ 			return seconds - flinched_at <= value
+ 		"note":
+ 			return note == value and seconds - note_at <= 1.0
++		"door_heard":
++			return said.has(value) and seconds >= said[value]
++		"flag":
++			return value.keys().all(func(id: String) -> bool:
++				var kept: Variant = Game.progress["flags"].get(id, "")
++				return value[id] in kept if kept is Array else str(kept) == str(value[id]))
++		"door":
++			return door == value
++		"visited":
++			return value in visited
+ 		"threw":
+ 			return threw == value and seconds - threw_at <= 1.0
++		"lost_count":
++			return pilots.values().filter(func(pilot: Object) -> bool: return pilot is Follower and pilot.state == Follower.LOST).size() == int(value)
+ 		"wait", "within", "kite":
+ 			return true
+ 	push_error("Flight: no condition is called \"%s\"" % field)
+diff --git a/kitewake/flights/pieces/lead.gd b/kitewake/flights/pieces/lead.gd
+index add41af..2c3aae5 100644
+--- a/kitewake/flights/pieces/lead.gd
++++ b/kitewake/flights/pieces/lead.gd
+@@ -7,15 +7,26 @@ extends FlightPiece
+ func tick(_delta: float) -> StringName:
+ 	if away_from_place() > float(step.get("within", 100.0)) or step.has("after") and not facts.is_true({"after": step["after"]}):
+ 		return &""
+-	return DONE if step.get("states", ["with"]).any(func(state: String) -> bool: return facts.is_true({"kite": step["kite"], "state": state})) else &""
++	return DONE if _all().all(_is_there) else &""
+ 
+ 
+ func target() -> Vector3:
+-	if step.get("points_back", false) and facts.is_true({"kite": step["kite"], "state": "lost"}):
+-		return facts.kites[step["kite"]].position
++	if step.get("points_back", false):
++		for id: String in _all():
++			if facts.is_true({"kite": id, "state": "lost"}):
++				return facts.kites[id].position
+ 	return facts.map.place(step["place"])
+ 
+ 
++## "all": several who must arrive, instead of `kite` alone.
++func _all() -> Array:
++	return step.get("all", [step["kite"]])
++
++
++func _is_there(id: String) -> bool:
++	return step.get("states", ["with"]).any(func(state: String) -> bool: return facts.is_true({"kite": id, "state": state}))
++
++
+ func leads() -> bool:
+ 	return step.get("points_back", false) or super()
+ 
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index 6ff1fd3..fe07f15 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -25,10 +25,14 @@ const ALL := {
+ 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
+ 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
+ 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
++	"bring": {"script": "res://flights/pieces/bring.gd", "needs": ["on", "all", "air"]},
++	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
+ 	# Later: flying in somebody's wake, for the last flight.
+ 	"follow": {"script": "", "needs": []},
+ }
+ 
++## A piece may set a place to begin again in the middle of its step. The runner takes it and empties this.
++var checkpoint: Dictionary = {}
+ var step: Dictionary = {}
+ var facts: FlightFacts = null
+ 
+diff --git a/kitewake/flights/runner.gd b/kitewake/flights/runner.gd
+index de4c320..26fd1fc 100644
+--- a/kitewake/flights/runner.gd
++++ b/kitewake/flights/runner.gd
+@@ -135,7 +135,11 @@ func _physics_process(delta: float) -> void:
+ 		if _learnt <= 0.0:
+ 			_step_done()
+ 	elif piece != null:
+-		match piece.tick(delta):
++		var how := piece.tick(delta)
++		if not piece.checkpoint.is_empty():
++			_keep(piece.checkpoint)
++			piece.checkpoint = {}
++		match how:
+ 			FlightPiece.DONE when not lesson.is_empty():
+ 				_learnt = LEARNT
+ 			FlightPiece.DONE:
+@@ -284,6 +288,7 @@ func _take(number: int) -> void:
+ 	_show_hour()
+ 	if now.has("music"):
+ 		_play_music(now["music"])
++	_be_still(now.get("still", false))
+ 	if now.has("rings"):
+ 		facts.bells.ring_alone(now["rings"])
+ 	piece = FlightPiece.make(now, facts)
+@@ -310,6 +315,15 @@ func _play_music(piece_name: String) -> void:
+ 		part.call(&"music", piece_name)
+ 
+ 
++## "still": true in a step: no wind as long as the kite stands on a deck, and no words on the screen. By name, as the music.
++func _be_still(on: bool) -> void:
++	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
++	if part != null and part.has_method(&"still"):
++		part.call(&"still", on)
++	if on:
++		Events.goal_changed.emit("")
++
++
+ ## "button" is an input action, or "steer". The display shows the right key or gamepad button before the
+ ## words and leaves both until the player has done it.
+ func _show_hint(now: Dictionary) -> void:
+@@ -619,9 +633,19 @@ func _add_kite(data: Dictionary) -> void:
+ 	if pilot != null:
+ 		facts.pilots[data["id"]] = pilot
+ 		facts.kites[data["id"]] = _world.add_kite(StringName(data["id"]), pilot, data.get("start", {}))
++		# A small lamp under the kite, drawn by effects, whoever flies it.
++		if data.get("light", false) or _has_lamp(data):
++			facts.kites[data["id"]].set_meta(&"light", true)
++
++
++## "lamp": a door on Doorstep. If the player brought its answer home, this kite carries a lamp and holds the wake longer.
++func _has_lamp(data: Dictionary) -> bool:
++	return data.has("lamp") and data["lamp"] in Game.progress["flags"].get("post_answered", [])
+ 
+ 
+ func _make_pilot(data: Dictionary) -> Object:
++	if _has_lamp(data):
++		data = data.merged({"reach": Rules.num("lead.answered_reach")}, true)
+ 	var pilot: Object = Racer.new(data, facts.map)
+ 	if data.has("pilot") and data["pilot"] != "racer":
+ 		var script := "res://pilots/%s.gd" % data["pilot"]
+diff --git a/kitewake/tests/test_flights_data.gd b/kitewake/tests/test_flights_data.gd
+index d65a80d..e241db7 100644
+--- a/kitewake/tests/test_flights_data.gd
++++ b/kitewake/tests/test_flights_data.gd
+@@ -4,7 +4,7 @@ extends RefCounted
+ ## node kitewake/tools/test.mjs flights_data
+ 
+ const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
+-		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands"]
++		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
+ 
+ 
+ func test_every_flight(t: Check) -> void:

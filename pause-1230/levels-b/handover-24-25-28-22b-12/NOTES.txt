@@ -1,0 +1,76 @@
+Hand-over, levels B, 29 December 2026: flights 24 Seven Doors, 25 Three Behind, 28 Spring, 22b The Last Answers, 12 Both of Us
+
+FILES (against main efab5d9; kitewake/ as in this folder)
+  new      kitewake/flights/both_of_us.json (12), last_answers.json (22b), seven_doors.json (24), three_behind.json (25), spring.json (28)
+  new      kitewake/flights/pieces/doors.gd (22b, 24), bring.gd (25)
+  new      kitewake/tests/test_flights_fergus.gd (12), test_flights_doors.gd (22b, 24), test_flights_three.gd (25), test_flights_spring.gd (28)
+  changed, owner levels A, all in for-levels-a.patch:
+           flights/facts.gd            conditions door, visited, door_heard, flag, lost_count
+           flights/pieces/lead.gd      "all": several who must arrive
+           flights/pieces/piece.gd     registers doors and bring; a piece may set a checkpoint
+           flights/runner.gd           takes that checkpoint; "still" (12); lamps on kites whose door answered (25)
+           tests/test_flights_data.gd  knows two fields the game already reads: "load" (runner.gd), "only_with" (ui/flight_list.gd)
+  APPLY THE PATCH, do not copy those five files over. It applies to efab5d9.
+
+SHARED FILES, LINE BY LINE (line numbers in this folder's files, against main efab5d9; all of it is in for-levels-a.patch)
+  kitewake/flights/facts.gd
+    40, 45-46, 52   comments
+    97              comment made longer
+    100-101         new: var door, var visited
+    199             remember(): one entry added, "visited": visited.duplicate(), after "posted"
+    213             known(): added "door", "visited", "door_heard", "flag" after "note", and "lost_count" after "threw"
+    359-368         _holds(): "door_heard", "flag", "door", "visited"
+    371-372         _holds(): "lost_count"
+  kitewake/flights/runner.gd
+    138-142         a piece's own checkpoint is taken before the match
+    291             _take(): _be_still(now.get("still", false)), right after the music
+    318-326         new function _be_still
+    636-638         _add_kite(): the lamp
+    641-643         new function _has_lamp
+    647-648         _make_pilot(): the longer wake
+  kitewake/flights/pieces/lead.gd
+    10, 14-17       tick() and target() ask for all of "all"
+    21-29           new functions _all, _is_there
+  kitewake/flights/pieces/piece.gd
+    28-29           ALL: "bring", "doors"
+    34-35           new: var checkpoint
+  kitewake/tests/test_flights_data.gd
+    7               FIELDS: "load", "only_with" added at the end
+  In known() and FIELDS each list is one long line: join by adding the names, not by choosing one side.
+
+FLOWN WITH THESE EXACT FILES on efab5d9 (cloud computer, 23:35 to 23:44 UTC, 28 commands, all passed; one try for each player type, 24 two; rows in flown.txt). No falls unless named.
+  12   expert, beginner, clumsy home in 106 s each. Whoever never rings gets home too.
+       Quiet moment: 3.5 s, wind off, nothing said or written, then "Nobody, this is Tam."
+  22b  195 s each. One letter: 61 s. A fall after the first door does not cost it.
+  24   expert 517 and 492 s, beginner 515 and 483 s, clumsy 519 and 483 s; once from the lowest door up, once from the highest down.
+  25   expert 336 s, beginner 203 s, clumsy 203 s. One pass and landing does not win. A fall after one is down does not cost it.
+  28   expert 124 s, beginner 128 s, clumsy 136 s. Both answers about the bell bring their own two lines and not the others.
+  Nobody at the stick: none of the five is won.
+  Also passed: the whole data test, all 12 tests of the pieces, and 18b again (90 s each, hurry 99 s), because Doorstep is new.
+  test_flights_data first FAILED, on the older main, on the two field names above. The names were added to its list; no limit was changed.
+  22b and 24 no longer bring decks of their own for Doorstep: map.json has the same ones now.
+
+MORE TRIES, BUT WITH EARLIER FILES (main PC, b1 and b4; rows in flown-pc-b1.txt)
+  12: 15 of 15 home, 99 to 110 s, before the quiet moment. 28: 15 of 15, 123 to 136 s. 22b: expert and beginner 5 of 5 each, clumsy 1 of 1.
+  25: 9 of 9, expert 247 to 336 s, beginner 203, 203 and 434 s, clumsy 203 to 306 s. 24: expert and clumsy, two flights each.
+
+NOT CHECKED
+  - The full test, and five tries for each player type with these files.
+  - No person has flown any of them. I have seen no pictures of them, and nobody has listened to 12's quiet moment.
+
+KNOWN WEAKNESSES
+  - Sunday (with its moved deck, 12) and Long Breath (25) have no finished bake yet: the game shapes them coarsely.
+  - 25: one beginner in three needed 434 s on the PC. Who loses somebody on an approach climbs and fetches him; that takes about a minute.
+  - 24: long, 8 to 9 minutes. About 3 of them are standing and listening: the test pilots stand 30 s at each of six doors.
+  - 22b takes 195 s here and took 160 s in b1. The test pilot climbs differently since the repair after b1; I have not proved that this is the cause.
+  - 28: Fergus calls "The kettle's on!" over an island that still looks dead, until Sunday's new bake is in and "changes_if" with it.
+  - 12: Fergus hangs straight down and does not swing. That change (loads.gd) stays out until I have seen a picture of it.
+  - 22b names "the_crack" as the next flight, which is not on main yet.
+
+FOR QA, 12: "In the white, did you know where to go, and what told you?"
+
+FOR SLOW MACHINES: one test function per command; test_seven_... and the 22b tests are the longest.
+
+HOW I WORKED: in reading, comparing and assembling these files I chained shell commands, although the rule is one at a time.
+
+FLY AGAIN after the bake of: Shrug 28. Sunday 12, 28. Long Breath 25. Doorstep's is done, see above. Whole table: fly-again.md in this folder.

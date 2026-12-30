@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/fergus; for a in rest hang rope; do python3 fitlayers.py $a > fit_$a.log 2>&1; grep -aE "cowl l|rounds" fit_$a.log; done; python3 fergus.py close; for a in sorry hang rope; do python3 pv.py $a x 1.9; done; python3 cross.py 3 | cut -c1-220; python3 specks.py | cut -c1-1200

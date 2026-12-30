@@ -1,0 +1,9 @@
+FLOWN Wrong Note, expert: 140 s, ended true, steps at [80.1, 135.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, goes to the bell: 150 s, ended false, steps at [], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180", "120", "140"]
+FLOWN Wrong Note, goes to the bell, first opening after 52.0 s: 150 s, ended false, steps at [], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180", "120", "140"]
+FLOWN Wrong Note, refuses the bell: 150 s, ended false, steps at [], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "130"]
+FLOWN Wrong Note, falls after 20 s: 110 s, ended false, steps at [], falls 1, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "190", "150", "180"]
+CHECKS passed=8 failed=0
+
+played 110.179
+finished 0

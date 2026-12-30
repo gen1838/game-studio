@@ -1,0 +1,47 @@
+--- a/sky/rock_shape.gd
++++ b/sky/rock_shape.gd
+@@ -18,7 +18,7 @@
+ 	var kind: String; var mode: String; var k: float; var at: Vector3; var amp: float; var bed: float
+ 	var r: float; var r1: float; var h: float; var pw: float; var wob: float; var off: Vector2; var st: Vector2
+ 	var rad: Vector3; var pts: Array[Vector3] = []; var rs: PackedFloat32Array; var lv: PackedFloat32Array
+-	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array; var pillars: SkyPillars; var ledges: Array; var off3: Vector3
++	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array; var pillars: SkyPillars; var ledges: Array; var off3: Vector3; var runs: Dictionary
+ 	func _init(d: Dictionary) -> void:
+ 		kind = d.kind; mode = d.get("mode", "add"); k = d.get("soft", 2.0); at = RockShape.v3(d.get("at")); amp = d.get("rough", 0.0); bed = d.get("bed", 10.0)
+ 		r = d.get("r", 0.0); r1 = d.get("r1", 0.0); h = d.get("h", 0.0); pw = d.get("pow", 0.75); wob = d.get("wobble", 0.0); off = RockShape.v2(d.get("drift")); st = RockShape.v2(d.get("stretch"), Vector2.ONE)
+@@ -26,6 +26,7 @@
+ 		if d.has("cliffs"): cliffs = SkyMountain.new(d["cliffs"])
+ 		if kind == "pillars": pillars = SkyPillars.new(d)
+ 		if kind == "column": off3 = RockShape.v3(d["to"]) - at
++		runs = d.get("runs_out", {}) # of a hill: {"angle", "half": [per terrace], "soft"}: there each terrace fades into a slope at its own angle
+ 		ledges = d.get("ledges", []) # of a pit: [height, radius below it]
+ 		blocks = d.get("blocks", []) # [band, m a block moves, m a soft bed lies back, m a joint is open]
+ 		for p in d.get("points", []): pts.append(RockShape.v3(p))
+@@ -56,6 +57,12 @@
+ 				var sm := smooth_r(p.y) * (1.0 + wob * w); var R := sm
+ 				if lv.size() > 0:
+ 					var m := smoothstep(0.05, 0.25, RockShape.n1.get_noise_2d(u.x * 80.0 + 200.0, u.y * 80.0 + p.y * 0.8) + wild * (0.5 - 0.75 * maxf(u.dot(Vector2(cos(wa), sin(wa))), 0.0)))
++					if not runs.is_empty():
++						var aside := absf(angle_difference(u.angle(), runs["angle"]))
++						var i := lv.size() - 1
++						while i > 0 and p.y < lv[i]: i -= 1
++						var ends: float = runs["half"][i % (runs["half"] as Array).size()] + 0.5 * RockShape.n1.get_noise_2d(u.x * 80.0, u.y * 80.0 + i * 50.0)
++						m = lerpf(m, smoothstep(runs["soft"] * 0.5, runs["soft"] * -0.5, aside - ends), smoothstep(1.9, 1.5, aside))
+ 					R = lerpf(step_r(p.y) * (1.0 + wob * 0.45 * w), sm + 1.5, m)
+ 				if p.y < 0.0: return maxf((l - r) * 0.8, -p.y - 2.0)
+ 				if not blocks.is_empty(): return RockShape.smax((l - R - _stone(p0, l - R, 1.0)) * 0.8, p.y - h + 2.0, 0.6)
+@@ -155,8 +162,12 @@
+ 	for one: Dictionary in painted:
+ 		var off := Vector2(p.x, p.z) - v2(one["at"])
+ 		var ends := 0.03 * n1.get_noise_1d(p.y * 9.0)
+-		if n.y < 0.55 and p.y > one["y"][0] and p.y < one["y"][1] and off.length() > one["r"][0] and off.length() < one["r"][1] and fposmod(off.angle(), TAU) > one["angles"][0] + ends and fposmod(off.angle(), TAU) < one["angles"][1] + ends:
+-			l = maxf(l, one["much"])
++		var y := p.y
++		if one.has("uneven"): # an old water line: it wanders a little, and in places it is gone
++			y += one["uneven"] * n1.get_noise_2d(off.angle() * 70.0, one["y"][0])
++			if n1.get_noise_2d(off.angle() * 45.0 + 300.0, one["y"][0]) < -0.12: continue
++		if n.y < 0.55 and y > one["y"][0] and y < one["y"][1] and off.length() > one["r"][0] and off.length() < one["r"][1] and fposmod(off.angle(), TAU) > one["angles"][0] + ends and fposmod(off.angle(), TAU) < one["angles"][1] + ends:
++			l = maxf(l, one["much"]) if one["much"] > PLAIN else DAMP # 0: moss, where the lee keeps it damp
+ 	for one: Array in spots:
+ 		if p.distance_to(v3(one)) < one[3]:
+ 			match one[4]:

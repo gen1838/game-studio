@@ -1,0 +1,62 @@
+--- base/kitewake/ui/mirror.gd	2026-12-30 05:30:08.000000000 +0000
++++ strokes/kitewake/ui/mirror.gd	2026-12-30 05:47:34.917120878 +0000
+@@ -122,6 +122,15 @@
+ 	return not _warnings.is_empty()
+ 
+ 
++## Who attacks the player, or null.
++func attacker() -> Node3D:
++	return _warnings.keys()[0] if in_danger() else null
++
++
++func teaches_slip() -> bool:
++	return _can_slip() and _teaches()
++
++
+ ## True while the glass itself shows. A bell, a friend's attacker or a helper behind you brings it out even when the
+ ## setting is off: they have no other place.
+ func is_out() -> bool:
+@@ -160,7 +169,7 @@
+ 			if _view.msaa_3d != smooth:
+ 				_view.msaa_3d = smooth
+ 			_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+-	_slip.visible = in_danger() and _can_slip() and _teaches()
++	_slip.visible = false
+ 	queue_redraw()
+ 
+ 
+@@ -187,15 +196,8 @@
+ 	var hang := 0.0
+ 	if is_out():
+ 		hang = WIDE - 6.0
+-		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(12.0 if in_danger() else 0.0)
++		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE)
+ 		var glass := WIDE * 0.5 - RIM
+-		if in_danger():
+-			# The rim grows teeth: a change of shape, not only of colour.
+-			var teeth := PackedVector2Array()
+-			for i: int in 48:
+-				teeth.append(middle + Vector2.from_angle(TAU * i / 48.0) * (WIDE * 0.5 + (9.0 if i % 2 == 0 else -1.0)))
+-			UiLook.halo(self, teeth, 3.0)
+-			UiLook.piece(self, teeth, UiLook.DANGER, 3.0)
+ 		if kind == "picture":
+ 			_draw_glass(middle, glass)
+ 		else:
+@@ -204,8 +206,6 @@
+ 		draw_arc(middle, glass + RIM * 0.5, 0.0, TAU, 64, UiLook.INK, RIM + 5.0, true)
+ 		draw_arc(middle, glass + RIM * 0.5, 0.0, TAU, 64, UiLook.METAL, RIM, true)
+ 		draw_arc(middle, glass + RIM * 0.62, PI * 1.1, PI * 1.6, 24, UiLook.PLATE, 2.0, true)
+-	if in_danger():
+-		_draw_warning(hang)
+ 
+ 
+ ## The picture, turned over left and right as in any mirror.
+@@ -221,8 +221,6 @@
+ func _draw_signs(middle: Vector2, radius: float) -> void:
+ 	var eye := _eye()
+ 	var tags: Array[Rect2] = []
+-	if in_danger():
+-		tags.append(_warning_box(WIDE - 6.0))
+ 	for bell: Dictionary in bells:
+ 		var place: Vector3 = bell["at"]
+ 		var at: Variant = _in_glass(eye, place, radius)

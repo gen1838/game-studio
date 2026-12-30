@@ -1,0 +1,98 @@
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://tests/test_flights_goose.gd".
+          at: GDScript::reload (res://tests/test_flights_answers.gd:5)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd".
+          at: GDScript::reload (res://tests/test_flights_answers.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/test_flights_answers.gd:5)
+SCRIPT ERROR: Parse Error: Constant "Goose" is not a preloaded script or class.
+          at: GDScript::reload (res://tests/test_flights_answers.gd:59)
+ERROR: Failed to load script "res://tests/test_flights_answers.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+FAIL test_flights_answers.gd does not load: Parse Error: Could not preload resource script "res://tests/test_flights_goose.gd". (res://tests/run.gd:16 in run) | Parse Error: Could not resolve script "res://tests/test_flights_goose.gd". (res://tests/run.gd:16 in run) | Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type. (res://tests/run.gd:16 in run) | Parse Error: Constant "Goose" is not a preloaded script or class. (res://tests/run.gd:16 in run) | Failed to load script "res://tests/test_flights_answers.gd" with error "Parse error". (res://tests/run.gd:16 in run)
+NOTE straight on: first whistle after 23.1 s, bolts before 0, after 38, his hull then 150
+NOTE back: first whistle after 19.2 s, bolts before 0, after 42, his hull then 150
+NOTE to the east: first whistle after 18.8 s, bolts before 0, after 43, his hull then 150
+NOTE in circles: first whistle after 29.2 s, bolts before 0, after 12, his hull then 150
+NOTE past the deck: wrong way from 12.0 s, pointer at 16.4, a1_f1_190 at 17.4, put back with a word at 69.2
+NOTE east from the start: wrong way from 1.2 s, pointer at 5.1, any_astray_1 at 7.1, put back with a word at 58.5
+NOTE east in the race: wrong way from 1.2 s, pointer at 6.0, any_astray_1 at 15.5, put back with a word at 58.5
+FLOWN The Letter, late: 141 s, ended true, spoken ["a1_f1_010", "a1_f1_020", "a1_f1_030", "a1_f1_040", "a1_f1_050", "a1_f1_080", "a1_f1_090", "a1_f1_110", "a1_f1_120", "a1_f1_130", "a1_f1_140", "a1_f1_150", "a1_f1_190", "a1_f1_180", "a1_f1_150", "a1_f1_184"]
+FLOWN {pasco}'s Stairs with the nose up: steps at []
+NOTE lap five, flies off: arrow at 5.1 s, words at 18.1, first attack at 78.5, steps [78.5]
+NOTE lap five, as meant: arrow at -1.0 s, words at -1.0, first attack at 39.8, steps [39.8]
+ERROR: Flight: step "a" wants the piece "juggle", which does not exist yet
+   at: push_error (core/variant/variant_utility.cpp:1024)
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd".
+          at: GDScript::reload (res://tests/test_flights_two_bells.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/test_flights_two_bells.gd:5)
+SCRIPT ERROR: Parse Error: Constant "Goose" is not a preloaded script or class.
+          at: GDScript::reload (res://tests/test_flights_two_bells.gd:89)
+ERROR: Failed to load script "res://tests/test_flights_two_bells.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+FAIL test_flights_two_bells.gd does not load: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd". (res://tests/run.gd:16 in run) | Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type. (res://tests/run.gd:16 in run) | Parse Error: Constant "Goose" is not a preloaded script or class. (res://tests/run.gd:16 in run) | Failed to load script "res://tests/test_flights_two_bells.gd" with error "Parse error". (res://tests/run.gd:16 in run)
+CHECKS passed=24 failed=2
+BROKEN tests/test_flights_answers.gd:5, folder tests/, owner levels: Parse Error: Could not preload resource script "res://tests/test_flights_goose.gd".
+BROKEN tests/test_flights_two_bells.gd:5, folder tests/, owner levels: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd".
+Somebody may be saving right now. With --own <your folders> you see only your own changes and the last commit.
+played 163.224
+finished 0
+Sky: five_rocks_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Please Bank Left, rocks expert 1: 77 s, ended true, steps at [25.3, 73.4], falls 0 [], whistles 4, stopped by rock 1, hidden at most 6 s, her hull 0.00, my hits { "vesna": 10 }, spoken ["100", "110", "130", "180", "170", "190", "140", "200", "210", "220"]
+SCRIPT ERROR: Parse Error: Expected statement, found "Indent" instead.
+          at: GDScript::reload (res://tests/test_flights_goose.gd:26)
+ERROR: Failed to load script "res://tests/test_flights_goose.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+FAIL test_flights_goose.gd does not load: Parse Error: Expected statement, found "Indent" instead. (res://tests/run.gd:16 in run) | Failed to load script "res://tests/test_flights_goose.gd" with error "Parse error". (res://tests/run.gd:16 in run)
+FLOWN Lamp, never in the column, straight: highest 225 m in 150 s, steps [], falls 0 []
+FLOWN Lamp, never in the column, round: highest 190 m in 150 s, steps [], falls 0 []
+FLOWN Lamp at Sunday, circles, no raiders: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at <null>, by <null>, where [], fallen ["raider_a", "raider_b"], spoken ["140", "100", "120", "180"]
+FLOWN Lamp at Sunday, beginner 1: 68 s, ended true, steps at [35.7, 58.1, 65.2], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 2: 68 s, ended true, steps at [35.4, 58.2, 65.3], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 3: 67 s, ended true, steps at [36.2, 56.7, 63.8], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 4: 81 s, ended true, steps at [39.8, 70.9, 78.0], falls 0, hull lost to bolts 6 in 1 hits, knocks 0, whistles at [18.1, 26.1, 40.5, 62.8], by { "raider_a": 2, "raider_b": 2 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 5: 69 s, ended true, steps at [37.6, 59.1, 66.2], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.4], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner: median 68 s, lit 5 of 5
+FLOWN Lamp at Sunday, clumsy 1: 82 s, ended true, steps at [58.5, 71.5, 78.6], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 26.2, 44.6], by { "raider_a": 2, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 2: 82 s, ended true, steps at [59.5, 71.7, 78.7], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 26.2, 44.8], by { "raider_a": 2, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 3: 69 s, ended true, steps at [37.7, 58.4, 65.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 4: 82 s, ended true, steps at [45.1, 71.8, 78.9], falls 0, hull lost to bolts 6 in 1 hits, knocks 0, whistles at [18.1, 26.1, 44.4], by { "raider_a": 2, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 5: 68 s, ended true, steps at [39.3, 58.1, 65.1], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.5], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy: median 82 s, lit 5 of 5
+FLOWN Lamp at Sunday, expert 1: 68 s, ended true, steps at [35.3, 57.4, 64.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 2: 68 s, ended true, steps at [35.0, 57.7, 64.8], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 3: 68 s, ended true, steps at [35.2, 57.6, 64.7], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.2], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 4: 68 s, ended true, steps at [34.9, 57.4, 64.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 5: 68 s, ended true, steps at [35.7, 57.4, 64.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.0], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert: median 68 s, lit 5 of 5
+FLOWN Lamp at Sunday, never slips 1: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 2: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 3: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 4: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 5: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Nine to Me to the raider: steps at [53.1, 59.7, 76.2, 88.0], falls 0, warned [["barnaby", 74.3]], hits on Barnaby 2, his hull 0.84, he is at (593, 255, 696), at most 436 m away, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060"]
+NOTE raider: 60 fly_by 426 m, he (562, 253, 284); 60 gain 425 m, he (562, 253, 285); 61 get_behind 392 m, he (587, 252, 299); 66 dive 156 m, he (757, 250, 405); 74 warn 119 m, he (859, 250, 651); 75 volley 97 m, he (862, 250, 681)
+FLOWN Nine to Me, by ear 1: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.7, 111.5, 151.3, 155.3, 161.5], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+FLOWN Nine to Me, by ear 2: 164 s, steps at [53.1, 59.7, 76.2, 88.0, 100.7, 111.3, 152.0, 156.0, 162.2], falls 0, knocks 0, stalls 0, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060", "a2_f7_070", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_130", "a2_f7_110", "a2_f7_140", "a2_f7_170", "a2_f7_180", "a2_f7_190", "a2_f7_220", "a2_f7_230"]
+FLOWN Nine to Me, falling in wide: 166 s, back in wide, ended true, falls 1, steps at [53.0, 64.0, 78.0, 90.0, 103.0, 114.0, 154.0, 158.0, 165.0]
+FLOWN Nine to Me, falling in lead: 184 s, back in search, ended true, falls 1, steps at [53.0, 60.0, 76.0, 88.0, 101.0, 111.0, 133.0, 172.0, 176.0, 182.0]
+FLOWN Nine to Me, rough hands 1: 184.02 s, ended true, falls 0, knocks 0, stalls 0, steps at [65.0, 72.0, 88.0, 102.0, 114.0, 123.0, 172.0, 176.0, 182.0], where []
+NOTE hurry: 0 search calling 363 m, he (450, 240, 599), I (799, 249, 699); 6 search calling 169 m, he (469, 240, 697), I (638, 245, 685); 12 search calling 111 m, he (403, 240, 601), I (485, 241, 676); 18 search calling 108 m, he (365, 240, 525), I (406, 238, 625); 24 lead with 37 m, he (371, 233, 563), I (335, 237, 568); 30 lead with 103 m, he (292, 237, 587), I (215, 236, 656); 36 lead with 57 m, he (110, 235, 720), I (70, 235, 761); 42 lead fading 30 m, he (-69, 233, 851), I (-86, 233, 876); 48 lead fading 39 m, he (-225, 232, 965), I (-249, 231, 995); 54 lead lost 113 m, he (-355, 231, 1021), I (-416, 230, 1117); 60 lead lost 211 m, he (-262, 231, 991), I (-423, 229, 1128); 66 lead lost 140 m, he (-311, 231, 1103), I (-449, 217, 1084); 72 lead lost 153 m, he (-378, 231, 996), I (-433, 202, 1136); 78 lead lost 208 m, he (-252, 231, 1008), I (-442, 187, 1082); 84 lead lost 123 m, he (-339, 231, 1100), I (-440, 171, 1136); 90 lead lost 151 m, he (-358, 231, 975), I (-434, 156, 1082); 96 lead lost 241 m, he (-247, 231, 1036), I (-448, 141, 1135); 102 lead lost 123 m, he (-363, 231, 1087), I (-427, 126, 1085); 108 lead lost 239 m, he (-333, 231, 964), I (-454, 110, 1132); 114 lead lost 217 m, he (-254, 231, 1063), I (-421, 95, 1089)
+FLOWN Nine to Me, in a hurry: steps at [20.8], falls 0, he is lost, spoken ["a2_f7_010", "a2_f7_020", "a2_f7_080", "a2_f7_090", "a2_f7_100", "a2_f7_110", "a2_f7_130", "a2_f7_140", "a2_f7_150", "a2_f7_160", "a2_f7_160"]
+FLOWN Nine to Me, search alone: [20.8, 20.2, 17.6, 21.1, 19.0, 18.4, 17.6, 21.1]
+SCRIPT ERROR: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd".
+          at: GDScript::reload (res://tests/test_flights_toll.gd:5)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/test_flights_toll.gd:5)
+SCRIPT ERROR: Parse Error: Constant "Goose" is not a preloaded script or class.
+          at: GDScript::reload (res://tests/test_flights_toll.gd:71)
+ERROR: Failed to load script "res://tests/test_flights_toll.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+FAIL test_flights_toll.gd does not load: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd". (res://tests/run.gd:16 in run) | Parse Error: Cannot infer the type of "Goose" constant because the value doesn't have a set type. (res://tests/run.gd:16 in run) | Parse Error: Constant "Goose" is not a preloaded script or class. (res://tests/run.gd:16 in run) | Failed to load script "res://tests/test_flights_toll.gd" with error "Parse error". (res://tests/run.gd:16 in run)
+CHECKS passed=10 failed=2
+BROKEN tests/test_flights_goose.gd:26, folder tests/, owner levels: Parse Error: Expected statement, found "Indent" instead.
+BROKEN tests/test_flights_toll.gd:5, folder tests/, owner levels: Parse Error: Could not resolve script "res://tests/test_flights_goose.gd".
+Somebody may be saving right now. With --own <your folders> you see only your own changes and the last commit.
+played 343.177
+finished 0

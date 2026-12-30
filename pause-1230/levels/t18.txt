@@ -1,0 +1,9 @@
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: five_rocks_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Please Bank Left, rocks clumsy 1: 63 s, ended true, steps at [25.4, 59.4], falls 0 [], whistles 2, stopped by rock 0, hidden at most 6 s, her hull 0.00, my hits { "vesna": 9 }, spoken ["100", "110", "130", "180", "190", "200", "210", "220"]
+FLOWN Please Bank Left, rocks beginner 1: 62 s, ended true, steps at [25.4, 59.1], falls 0 [], whistles 2, stopped by rock 0, hidden at most 6 s, her hull 0.00, my hits { "vesna": 9 }, spoken ["100", "110", "130", "180", "190", "200", "210", "220"]
+FLOWN Please Bank Left, rocks expert 1: 77 s, ended true, steps at [25.3, 73.4], falls 0 [], whistles 4, stopped by rock 1, hidden at most 6 s, her hull 0.00, my hits { "vesna": 10 }, spoken ["100", "110", "130", "180", "170", "190", "140", "200", "210", "220"]
+CHECKS passed=1 failed=0
+
+played 81.136
+finished 0

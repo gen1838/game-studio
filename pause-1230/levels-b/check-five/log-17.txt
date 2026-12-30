@@ -1,0 +1,7 @@
+kite-c0fa03ed84c0, the working tree, ready after 28.0 s
+slowest: test_flights_soup.gd:test_soup 22.1 s
+all 1 passed in 51 s
+
+Sky: closed_rock is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+TIME 109611 test_flights_pictures.gd:test_pictures ok
+CHECKS passed=1 failed=0

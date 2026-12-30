@@ -1,0 +1,150 @@
+{
+ "order": 10.5,
+ "title": "Answers Home",
+ "about": "Three small decks, in any order.",
+ "story": "a2_f10b",
+ "next": "wrong_note",
+ "sea_level": 40,
+ "time_of_day": 17.5,
+ "crossbow": false,
+ "islands": [
+  "doorstep",
+  "doorstep_low",
+  "washing_rock",
+  "dark_rock"
+ ],
+ "start": {
+  "position": [
+   230,
+   235,
+   300
+  ],
+  "yaw": 320,
+  "pitch": 0,
+  "speed": 34
+ },
+ "steps": [
+  {
+   "id": "doors",
+   "piece": "doors",
+   "island": "doorstep",
+   "doors": [
+    "gran",
+    "sten",
+    "hob"
+   ],
+   "sent": true,
+   "always": [
+    "gran"
+   ],
+   "answered": true,
+   "talk": {
+    "gran": 12,
+    "sten": 10,
+    "hob": 6
+   },
+   "ways": {
+    "sten": {
+     "after": "hob",
+     "by": [
+      [
+       -30,
+       205,
+       -235
+      ],
+      [
+       -380,
+       205,
+       -170
+      ]
+     ]
+    }
+   },
+   "goal": "a2_f10b_goal",
+   "hint": "a2_f10b_hint",
+   "button": "spread"
+  },
+  {
+   "id": "home",
+   "piece": "land",
+   "on": "doorstep.harbour"
+  }
+ ],
+ "linger": 2,
+ "lines": [
+  {
+   "say": "a2_f10b_100",
+   "when": {
+    "door": "gran"
+   }
+  },
+  {
+   "say": "a2_f10b_110",
+   "when": {
+    "after": "a2_f10b_100"
+   }
+  },
+  {
+   "say": "a2_f10b_120",
+   "when": {
+    "after": "a2_f10b_110"
+   }
+  },
+  {
+   "say": "a2_f10b_130",
+   "when": {
+    "door": "sten"
+   }
+  },
+  {
+   "say": "a2_f10b_140",
+   "when": {
+    "after": "a2_f10b_130"
+   }
+  },
+  {
+   "say": "a2_f10b_150",
+   "when": {
+    "after": "a2_f10b_140"
+   }
+  },
+  {
+   "say": "a2_f10b_160",
+   "when": {
+    "door": "hob"
+   }
+  },
+  {
+   "say": "a2_f10b_170",
+   "when": {
+    "after": "a2_f10b_160",
+    "door": "hob",
+    "door_left": "sten"
+   }
+  }
+ ],
+ "air": [
+  {
+   "id": "street_air",
+   "kind": "warm",
+   "at": [
+    30,
+    200
+   ],
+   "top": 330,
+   "seeds": 240,
+   "shows": "seeds blown off the lower street, 130 m past Gran's deck: the way up to the other doors"
+  },
+  {
+   "id": "gorge_air",
+   "kind": "warm",
+   "at": [
+    -30,
+    -235
+   ],
+   "top": 260,
+   "seeds": 240,
+   "shows": "seeds off the sunny outer wall of The Gorge: from Hob straight out, then round the outside of the rocks to Sten"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+=== test_flights_data 23:35:27
+kite-4d3211c7173b, the working tree, ready after 7.2 s
+slowest: test_flights_data.gd:test_starts_and_checkpoints_are_safe 19.6 s, test_flights_data.gd:test_every_flight 0.1 s, test_flights_data.gd:test_the_cloud_takes_what_the_story_says 0.0 s
+all 3 passed in 28 s
+exit 0
+=== test_flights_pieces 23:35:55
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_pieces.gd:test_nobody_gets_lost 2.1 s, test_flights_pieces.gd:test_checkpoints 1.8 s, test_flights_pieces.gd:test_the_fallen_stay_down 1.4 s, test_flights_pieces.gd:test_round 0.0 s, test_flights_pieces.gd:test_carry 0.0 s
+all 12 passed in 5 s
+exit 0
+=== test_flights_fergus.gd:test_with_ears 23:36:00
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_fergus.gd:test_with_ears 19.9 s
+all 1 passed in 21 s
+exit 0
+=== test_flights_fergus.gd:test_never_rings 23:36:21
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_fergus.gd:test_never_rings 8.7 s
+all 1 passed in 10 s
+exit 0
+=== test_flights_fergus.gd:test_nobody 23:36:32
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_fergus.gd:test_nobody_flies 8.7 s
+all 1 passed in 10 s
+exit 0
+=== test_flights_spring.gd:test_spring_expert 23:36:42
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_spring_expert 8.0 s
+all 1 passed in 9 s
+exit 0
+=== test_flights_spring.gd:test_spring_beginner 23:36:51
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_spring_beginner 8.1 s
+all 1 passed in 9 s
+exit 0
+=== test_flights_spring.gd:test_spring_clumsy 23:37:01
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_spring_clumsy 8.9 s
+all 1 passed in 10 s
+exit 0
+=== test_flights_spring.gd:test_where 23:37:11
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_where_the_bell_went 14.0 s
+all 1 passed in 15 s
+exit 0
+=== test_flights_spring.gd:test_nobody 23:37:27
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_nobody_flies 5.0 s
+all 1 passed in 6 s
+exit 0
+=== test_flights_doors.gd:test_answers_expert 23:37:33
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_answers_expert 9.3 s
+all 1 passed in 11 s
+exit 0
+=== test_flights_doors.gd:test_answers_beginner 23:37:44
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_answers_beginner 9.5 s
+all 1 passed in 11 s
+exit 0
+=== test_flights_doors.gd:test_answers_clumsy 23:37:55
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_doors.gd:test_answers_clumsy 11.3 s
+all 1 passed in 13 s
+exit 0
+=== test_flights_doors.gd:test_one_answer 23:38:08
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_doors.gd:test_one_answer 4.9 s
+all 1 passed in 6 s
+exit 0
+=== test_flights_doors.gd:test_a_fall 23:38:14
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_a_fall_after_a_door 10.9 s
+all 1 passed in 12 s
+exit 0
+=== test_flights_doors.gd:test_nobody 23:38:27
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_nobody_flies 6.6 s
+all 1 passed in 8 s
+exit 0
+=== test_flights_doors.gd:test_seven_expert 23:38:35
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_doors.gd:test_seven_expert 54.6 s
+all 1 passed in 56 s
+exit 0
+=== test_flights_doors.gd:test_seven_beginner 23:39:31
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_doors.gd:test_seven_beginner 55.0 s
+all 1 passed in 57 s
+exit 0
+=== test_flights_doors.gd:test_seven_clumsy 23:40:28
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_seven_clumsy 48.3 s
+all 1 passed in 50 s
+exit 0
+=== test_flights_three.gd:test_three_expert 23:41:18
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_three.gd:test_three_expert 30.9 s
+all 1 passed in 32 s
+exit 0
+=== test_flights_three.gd:test_three_beginner 23:41:50
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_three.gd:test_three_beginner 21.7 s
+all 1 passed in 24 s
+exit 0
+=== test_flights_three.gd:test_three_clumsy 23:42:14
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_three.gd:test_three_clumsy 21.6 s
+all 1 passed in 23 s
+exit 0
+=== test_flights_three.gd:test_one_pass 23:42:37
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_three.gd:test_one_pass_is_not_enough 12.2 s
+all 1 passed in 14 s
+exit 0
+=== test_flights_three.gd:test_a_fall 23:42:51
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_three.gd:test_a_fall_after_one_is_down 12.9 s
+all 1 passed in 14 s
+exit 0
+=== test_flights_three.gd:test_lamps 23:43:05
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_three.gd:test_lamps 3.2 s
+all 1 passed in 5 s
+exit 0
+=== test_flights_three.gd:test_nobody 23:43:10
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_three.gd:test_nobody_leads 10.0 s
+all 1 passed in 12 s
+exit 0
+=== test_flights_jory.gd:test_jory 23:43:22
+kite-4d3211c7173b, the working tree, ready after 0.4 s
+slowest: test_flights_jory.gd:test_jory 16.8 s
+all 1 passed in 19 s
+exit 0
+=== test_flights_jory.gd:test_hurry 23:43:41
+kite-4d3211c7173b, the working tree, ready after 0.3 s
+slowest: test_flights_jory.gd:test_hurry 7.1 s
+all 1 passed in 9 s
+exit 0

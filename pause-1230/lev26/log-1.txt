@@ -1,0 +1,48 @@
+=== test_flights_agreed.gd:test_agreed_hurry
+kite-01e7cf6f7a53, the working tree, ready after 28.9 s
+FAIL test_flights_agreed.gd:test_agreed_hurry
+     arriving alone is not enough
+     hurry: she falls behind
+slowest: test_flights_agreed.gd:test_agreed_hurry 4.2 s
+1 FAILED, 0 passed in 34 s
+=== test_flights_agreed.gd:test_agreed_hurry
+kite-34a15af876ea, the working tree, ready after 28.7 s
+FAIL test_flights_agreed.gd:test_agreed_hurry
+     arriving alone is not enough
+slowest: test_flights_agreed.gd:test_agreed_hurry 7.5 s
+1 FAILED, 0 passed in 38 s
+=== test_flights_agreed.gd:test_agreed_turns_back
+kite-34a15af876ea, the working tree, ready after 0.6 s
+slowest: test_flights_agreed.gd:test_agreed_turns_back 14.5 s
+all 1 passed in 16 s
+=== test_flights_agreed.gd:test_agreed_search
+kite-34a15af876ea, the working tree, ready after 0.6 s
+slowest: test_flights_agreed.gd:test_agreed_search 30.3 s
+all 1 passed in 32 s
+=== test_flights_agreed.gd:test_agreed_falls
+kite-34a15af876ea, the working tree, ready after 0.5 s
+slowest: test_flights_agreed.gd:test_agreed_falls 12.5 s
+all 1 passed in 14 s
+=== test_flights_agreed.gd:test_agreed_expert
+kite-34a15af876ea, the working tree, ready after 0.5 s
+slowest: test_flights_agreed.gd:test_agreed_expert 64.2 s
+all 1 passed in 66 s
+=== test_flights_agreed.gd:test_agreed_beginner
+kite-34a15af876ea, the working tree, ready after 0.5 s
+slowest: test_flights_agreed.gd:test_agreed_beginner 78.0 s
+all 1 passed in 80 s
+=== test_flights_agreed.gd:test_agreed_clumsy
+kite-34a15af876ea, the working tree, ready after 0.5 s
+slowest: test_flights_agreed.gd:test_agreed_clumsy 118.0 s
+all 1 passed in 120 s
+=== test_flights_data
+kite-34a15af876ea, the working tree, ready after 0.5 s
+slowest: test_flights_data.gd:test_starts_and_checkpoints_are_safe 14.9 s, test_flights_data.gd:test_every_flight 0.1 s, test_flights_data.gd:test_the_cloud_takes_what_the_story_says 0.0 s
+all 3 passed in 17 s
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+TIME 77011 test_flights_pictures.gd:test_pictures ok
+CHECKS passed=1 failed=0

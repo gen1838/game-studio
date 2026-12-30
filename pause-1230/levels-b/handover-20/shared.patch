@@ -1,0 +1,85 @@
+diff --git a/kitewake/flights/facts.gd b/kitewake/flights/facts.gd
+index cd1cb45..260c9d2 100644
+--- a/kitewake/flights/facts.gd
++++ b/kitewake/flights/facts.gd
+@@ -62,6 +62,8 @@ extends RefCounted
+ ## With "share": level: for so many seconds as high as the partner, and beside him      still: the bell has not swung for so many
+ ##   ahead_by, behind_by: metres the player is before him, or after him      gust: one was seen coming in the last so many seconds
+ ##   gusts: so many have come in this step or before      swings: at least this share of what the line bears, 0 to 1
++## With "escort": stolen: so many thefts in this wave      robbed: anything was ever stolen      thieves_over: so many have left, with or without
++##   driven_off: so many of them had nothing
+ ## A list of conditions means: any one of them.
+ 
+ const PLAYER := "player"
+@@ -146,6 +148,12 @@ var pilots: Dictionary = {}
+ var hidden := 0.0
+ var sheltered_at := -INF
+ 
++## With "escort": thefts in the wave under way, whether there ever was one, and thieves who have left.
++var stolen := 0
++var stolen_once := false
++var stolen_in_all := 0
++var thieves_over := 0
++
+ ## With "share": what shared_bell.gd says about the bell between two kites.
+ var shared: Dictionary = {}
+ 
+@@ -230,7 +238,7 @@ func over_warm_air() -> bool:
+ ## Everything a restart from a checkpoint must know.
+ func remember() -> Dictionary:
+ 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
+-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate(), "wrong_bells": wrong_bells}
++			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "stolen_once": stolen_once, "stolen_in_all": stolen_in_all, "thieves_over": thieves_over, "time_in": time_in.duplicate(), "been": been.duplicate(), "wrong_bells": wrong_bells}
+ 
+ 
+ func recall(kept: Dictionary) -> void:
+@@ -245,7 +253,7 @@ func recall(kept: Dictionary) -> void:
+ static func known() -> Array[String]:
+ 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+ 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings"]
++			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
+ 
+ 
+ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+@@ -453,6 +461,14 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+ 			return shared.get("gusts", 0) >= value
+ 		"swings":
+ 			return shared.get("strain", 0.0) >= value
++		"stolen":
++			return stolen >= value
++		"robbed":
++			return stolen_once == value
++		"thieves_over":
++			return thieves_over >= value
++		"driven_off":
++			return thieves_over - stolen_in_all >= value
+ 		"wait", "within", "kite":
+ 			return true
+ 	push_error("Flight: no condition is called \"%s\"" % field)
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index d36e279..bfa9ac4 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -24,6 +24,7 @@ const ALL := {
+ 	"lead": {"script": "res://flights/pieces/lead.gd", "needs": ["kite", "place"]},
+ 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
+ 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
++	"escort": {"script": "res://flights/pieces/escort.gd", "needs": ["kite"]},
+ 	"share": {"script": "res://flights/pieces/share.gd", "needs": ["with", "place"]},
+ 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
+ 	"choose": {"script": "res://flights/pieces/choose.gd", "needs": ["true", "false"]},
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index aa7f992..ad830e3 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -36,6 +36,9 @@ func test_pictures(t: Check) -> void:
+ 		"furnace_breath":
+ 			var furnace: GDScript = load("res://tests/test_flights_furnace.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return furnace.new().call(&"hands")
++		"everyone_wants_metal":
++			var metal: GDScript = load("res://tests/test_flights_metal.gd")
++			hands = func(_map: LaneMap, _step: int) -> Object: return metal.new().call(&"hands")
+ 		"two_kites":
+ 			var two: GDScript = load("res://tests/test_flights_bell.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return two.new().call(&"hands")

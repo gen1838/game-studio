@@ -1,0 +1,49 @@
+Ladle, taken over from A (ad42228bb7b052f80) on 29 Dec. Baked by 3 Jan; flights 22 and furnace flights fly on it again.
+Approved: project/kitewake/new-designs/house-ladle-gemini.jpg; card in logic.md.
+Houses: project/environment/kitewake/ladle-house/new-look/ (newest on the day of the bake; lighter far roofs come). Kind 15 walls, no tint.
+Props: project/props/kitewake/new-look/islands/ (ladle_yard, ladle_yard_ingots, ladle_row_a..c, furnace, bellows, bellows_beam, bellows_lung, furnace_glow, clock parts). props/furnace_glow.gd loads old glb: ask props.
+python3 scratchpad/env_newlook/adopt.py <kitewake folder> ladle furnace bellows   (never run yet, read its output)
+1 start from main once A's Doorstep hand-over is in (A writes). Nothing in island_maker.gd; own things in place_things.gd.
+2 sky/islands/ladle.json stays apart from points below. 3 bake.mjs ladle via turn.sh. A's last: soft rock 167,014 tri, 347,632 tufts, 22.5 MB.
+a) Arne's small deck, flight 10: (1133,262,1360) yaw 320, 40x24; free 150 m before (from SE), 100 behind, 12 each side, nothing solid above 255; gap floor ~202, brackets or small rock tower; levels A last word. decks kinds stone/planks/balcony/roof.
+b) Ilka's reef only flight 10: six teeth 24x110x24 tops 290 with gallows, bell y 310; five 26x180x26 tops 360. centres: scratchpad/levels/w7/kitewake/flights/unfinished/two_bells.json new_islands.reef. Own island, may come after Ladle.
+c) Inga deck flight 19: levels B (ae75a334c3d5aaa58), asked, by evening 1 Jan. Arne + reef: levels A sends final word after flight 10 checks. d) never counted: 800,000 / 200, worst over the bowl towards the furnace.
+e) look: furnace glow+fire, hearth in large house (HEARTH in island.gd, art), bellows moving, scrap on rim, houses towards furnace. Compare beside Doorstep. A looks once at the end.
+Props (a94317c2e76509c54), 29 Dec: keep the OLD props/furnace_glow.glb, furnace_glow.gd places it itself; never list furnace_glow in pieces.json (light would lie twice; check what adopt.py writes). New furnace.glb from project/props/kitewake/new-look/islands/ is needed. Send a picture if the glow looks flat or too strong: his shader. Stone courses show after art takes his shader addition.
+Inga (levels B, provisional 29 Dec): middle (841,236,1425) yaw 125, 40x16, outside of the hill (876,1376). Free of solids: 350 m before+behind from 25 m below upwards; right side all; left 14 m beside deck, 30 m before/behind, beyond only rock; nothing over the deck; nothing solid above 296 on the ring. After take-off right turn, away. Final by evening 1 Jan, else bake without. Keep free: 5 (from NW through the bowl to harbour), 22 (north rim, six bells 294-300, back over the rim), 19/20 between furnace, rim, harbour: ask before anything tall there.
+He wants: does rock carry it, wall's distance from the middle line, what stands in the free space -> tests/test_lz_ladle.gd in go5.
+Inga 29 Dec evening: stays (841,236,1425) yaw 125 40x16, NOT final; yes or new middle by evening 1 Jan, do NOT bake Ladle before. Everything I build there below y 236 or on the wall side; way in and out along yaw 125 free. Measured: wall 13 m left at y 230/237, rock y 188 under the middle line; brackets + gangway.
+Poles, flight 19 (levels B, 29 Dec): three charcoal sacks on poles on the rim, wished A (981,1414) B (1019,986) C (1124,1024); props makes poles; they stand for good -> in my Ladle bake. Final places with Inga's deck, evening 1 Jan. Measured by tests/test_lz_poles.gd (quick.mjs lz_poles).
+Props, flight 19: sack_hanger.glb (one leaning pole, all 3 places; origin ground, arm +Z, sack origin at (0,10,2) -> pole 2 m behind the sack; foot 3 m deep), sack_pennant.glb at (0,13.55,-0.95), flies +X, wave.
+Props FINAL 29 Dec (replaces the line above): sack_hanger.glb 840/36 tri, origin ground at pole, arm +Z, 15.6 m high, foot 3 m deep, stays reach 2.8 m, no collision; sack at (0,10,2) from the pole (pole 2 m behind the sack's place, turned with it); sack_pennant.glb 64 tri at (0,14.45,-0.94), flies +X, wave 1.6 proposed -> own piece with "wave", not poured into the island. NEVER bake the sack: load of the flight.
+Poles measured 29 Dec on the OLD bake (solids only): A, B, C all y 278.0, level within 0.2 m over 4 m, nothing solid higher within 25 m. Trees NOT measured (no drawn mesh without a window) -> in the new bake keep trees and tall things 25 m clear of the poles, measure again.
+FINAL from levels B, 29 Dec (replaces "do NOT bake before 1 Jan" for his part; Arne's deck from levels A is still open):
+Inga's deck (841,236,1425) yaw 125, 40x16, flown 15 of 15. NOTHING solid at the far end and NO railing across it (they stop 15-18 m past the middle, planks end at 20).
+Poles (model arm +Z; Godot turn = 180 - yaw; pole = sack - 2 m along the arm), world x/z:
+ A sack 981/1414 arm yaw 180 -> pole 981.00/1412.00 turn 0 deg
+ B sack 1019/986 arm yaw 174 -> pole 1018.79/984.01 turn 6 deg
+ C sack 1124/1024 arm yaw 216 -> pole 1125.18/1022.38 turn -36 deg
+Sack y = 288 at ground 278. New ground more than 1 m off 278 at a pole -> tell levels B (ae75a334c3d5aaa58) the height.
+sack_pennant REBUILT 29 Dec evening: 168 tri, same size and place (0,14.45,-0.94); copy fresh.
+FINAL from levels A, 29 Dec (replaces point a and "Arne provisional"): Arne's deck middle (1162,262,1395), yaw 320, 40x24 (local 162,112,195). Free: 150 m before, 100 m behind, 12 m each side, nothing solid over y 255 there (the deck's own struts below).
+Way out, keep free 12 m either side: straight in 320 from the deck (y 265) between the hills at (1176,1324) and (1090,1395), steeply down to y 175 at (1020,1225), harbour (1000,152,1200). Check it by rays after the bake, with houses/trees/cranes.
+Reef FINAL: 11 rocks, copy in next/two_bells.reef.json (new_islands.reef). Levels A flies all again after my bake: tell him.
+Both decks and poles are final now: Ladle waits only for A's island maker.
+
+ARNE'S DECK, SHOULDER OF ROCK (levels A, 29 Dec): deck stays (1162,262,1395) yaw 320. Struts reach only ~24 m, no rock there.
+ Shoulder: middle (1162,1395), top about y 256, radius ~15 m at the top, widening to ~44 m at y 150, grown into the outside of the ring.
+ Nothing of it above y 257, nothing in the way out (direction 320). Check after the bake: no "strut without a foot", way-out rays free.
+ Levels A's flight file has it as a rough hill from now on: take the map entry from there. (Ladle local: x 162, z 195, top y 106.)
+BELLOWS: levels B says yes, (1049,1158), in the recipe.
+
+HALFLOAF, LEAD'S DECISION (30 Dec): exactly ONE more bake, AFTER Long Breath, never before. In it: new cloth colours (next/halfloaf.next-bake.json) and the fold in the rock beside the store ramp ONLY if it touches no door, deck or free way; else the fold stays.
+
+LADLE, SECOND SMALL BAKE, after Long Breath, together with the reef (lead, 30 Dec): (1) ladle_house.glb with a visible glow behind the door (asked a8a9f2f9290202039). (2) dark iron: furnace.glb, bellows.glb, bellows_lung.glb recoloured, new drum_iron.glb (asked a94317c2e76509c54). Own piece "harbour_winch_iron" with drum_iron in its parts and "winch": "harbour_winch_iron" in ladle.json; do NOT change harbour_winch's parts (measure -> every island with it would count as old). Halfloaf uses harbour_winch too: same in its last bake.
+PROPS READY 30 Dec: furnace, bellows, bellows_lung, drum_iron.glb (1.6x2.2x1.6) in new-look/islands; copy fresh. The orange round tubs are drum_clay in the PARTS of "bellows" -> put drum_iron there (only Ladle uses bellows, so only Ladle grows old). Copper-coloured ingots in ladle_yard_ingots: as in the approved picture, lead decides.
+NEXT AFTER ld3 (30 Dec): turn.sh ./lb2_bake.sh, then turn.sh ./lb2_pics.sh (repairs of Long Breath + quilts, lead's order). House glbs with snow (a8a9f2f9290202039) and final ladle_house.glb are models only: no bake needed, copy at hand-over. Then renew handover-long-breath (hand4.sh + soft_kit.gd, kit.gd, island_maker.gd, long_breath_quilts json/res, sky/pieces/quilts), qa_way.png to narrative add1e928b33a8309a first, levels B adds "long_breath_quilts" to flight 25's islands. Then Halfloaf's last bake.
+PROPS 30 Dec: great_bell.glb rebuilt (new-look/islands), 7,744 near / 192 far, same size and origin; levels B brings it as props/soft/great_bell.glb with flight 21. At Halfloaf's LAST bake: copy fresh, set "triangles", measure the tower view near the market (was 656,930 at most, limit 800,000).
+SNOW SIDE (lead, 30 Dec): wind blows towards (1,0,.25) = SkyKit.WIND. Snow on windward side at 6 of 15: tall (55.7,-17),(47.9,35); low (62,-12),(51,-26),(56.2,30); store (50,-2.6). 2 across (tall (61.3,24.2), large house), 7 right. Asked a8a9f2f9290202039 for longbreath_{low,tall,store}_b.glb (field on the other side; low/tall +X, store +Z). When there: entries *_b in pieces.json (copy, same door/boxes), maker picks by yaw in _lane_houses after _at_its_door; rebake long_breath only, houses and ways unchanged. Combined hand-over does NOT wait.
+PROPS 30 Dec, later: great_bell.glb changed again (clapper, straps); copy FRESH at Halfloaf's last bake and count its triangles then. NEVER great_bell_tied.glb in the tower (flight 21 only).
+SMALL ADDITION ready to start once longbreath_{low,tall,store}_b.glb exist: turn.sh ./lb3_bake.sh; turn.sh ./lb3_pics.sh.
+HALFLOAF LAST BAKE DONE 30 Dec: handover-halfloaf-last (needs harbour_winch_iron from handover-long-breath-ladle-reef). Open with lead: quilts move? (3 draws), island halfloaf_bell for flights 22+?
+QUILTS: narrative said YES 30 Dec. Only if long_breath_quilts is baked again for another reason: the green quilt by the woodpile in the street (side window of a low house) a hand higher, clear of snow and axe.

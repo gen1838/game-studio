@@ -1,0 +1,14 @@
+--- a/kitewake/flights/map.json
++++ b/kitewake/flights/map.json
+@@ -96,6 +96,11 @@
+       "rocks": [{"at": [1070, 148.6, 2530], "size": [17, 3, 17]}],
+       "note": "The bell tower on its paved ground: only in flights from 16 on. Not in 8 and 9, whose ways lead over its place."
+     },
++    "halfloaf_bell": {
++      "centre": [1070, 150, 2530],
++      "rocks": [{"at": [1070, 147.6, 2530], "size": [14, 3, 14]}],
++      "note": "The great bell, hung in halfloaf_tower: only in flights from 22 on, always together with the tower. In 21 the flight itself brings it. Its one stone is hidden under the tower's paving."
++    },
+     "sun_rock_halfloaf": {
+       "centre": [1480, 100, 2600],
+       "radius": 40,

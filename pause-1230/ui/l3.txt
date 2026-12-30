@@ -1,0 +1,4 @@
+kite-5cfecdbb81fc, the working tree, ready after 32.1 s
+slowest: test_ui_sheet.gd:test_a_letter_stays 2.3 s, test_ui_sheet.gd:test_every_letter_fits 1.7 s, test_ui_sheet.gd:test_a_letter_is_put_away 0.5 s, test_ui_sheet.gd:test_a_letter_waits_for_the_landing 0.2 s, test_ui_sheet.gd:test_red_ink 0.0 s
+all 6 passed in 38 s
+done

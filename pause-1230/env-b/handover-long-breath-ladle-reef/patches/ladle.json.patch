@@ -1,0 +1,10 @@
+--- a/kitewake/sky/islands/ladle.json
++++ b/kitewake/sky/islands/ladle.json
+@@ -1,6 +1,6 @@
+ {
+   "makes": "Bells, boilers and pipes. The harbour and the foundry lie in the middle of a ring of hills; the handle leads away from Doorstep",
+-  "seed": 61,
++  "winch": "harbour_winch_iron", "seed": 61,
+   "cell": 2.6, "triangles": [118000, 22000],
+   "colours": {"rock_a": "#a8adad", "rock_b": "#6e7580", "crack": "#303347", "grass_a": "#6b8c6b", "grass_b": "#4d6b5c", "wall": "#aa9f91", "roof": "#eca182", "trim": "#4d7565"},
+   "band": 0.03,

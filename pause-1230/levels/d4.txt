@@ -1,0 +1,12 @@
+Sky: doorstep_low is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 184 s, ended true, steps at [146.9, 181.6], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-86, 186, 6), 101.1]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150", "any_astray_1"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 192 s, ended true, steps at [153.7, 189.9], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-149, 234, 37), 13.2]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160", "any_astray_1"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 190 s, ended true, steps at [152.3, 187.9], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-86, 187, 3), 103.2]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150", "any_astray_1"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 206 s, ended true, steps at [164.6, 203.5], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-180, 233, 31), 14.2]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160", "any_astray_1"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 223 s, ended true, steps at [179.2, 220.6], missed decks 4, falls 0, knocks 2, stalls 1, where [["hull", (-88, 186, 7), 119.5], ["hull", (-136, 182, 64), 125.4]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150", "any_astray_1"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 222 s, ended true, steps at [181.2, 220.1], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160", "any_astray_1"]
+FLOWN Answers Home, only gran: 76 s, ended true, steps at [45.5, 73.7], missed decks 1, falls 0, knocks 0, stalls 0, where [], visited ["gran"], spoken ["100", "110", "120"]
+CHECKS passed=2 failed=0
+
+played 138.179
+finished 0

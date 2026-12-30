@@ -1,0 +1,12 @@
+--- a/kitewake/sky/island_maker.gd
++++ b/kitewake/sky/island_maker.gd
+@@ -1669,7 +1669,9 @@
+ 	for i in 9:
+ 		var on := house * Vector3(earth[3] + (0.55 if i % 2 == 0 else -0.5) + _kit.r.randf_range(-0.15, 0.15), 0.0, earth[4] + 0.6 + i * 0.62)
+ 		on.y = _drawn_ground(on) + 0.06 - (float(earth[5]) if earth.size() > 5 else 0.0) # the sixth number: how much deeper they lie
++		var first := _kit.s.v.size() # no moss in snow
+ 		_kit.box(_kit.at(on, _kit.r.randf() * TAU), Vector3(_kit.r.randf_range(0.75, 1.15), 0.18, _kit.r.randf_range(0.6, 0.85)), SkyKit.STONE.lightened(0.25), 0.88, 0.09)
++		SkyPlaceThings._no_moss(self, first)
+ 
+ 
+ ## Tufts along the edge of the turf on the rocks, so that it does not end like cut paper.

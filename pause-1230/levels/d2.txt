@@ -1,0 +1,9 @@
+Sky: doorstep_low is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Answers Home, home: 260 s, ended false, steps at [146.9], missed decks 2, falls 0, knocks 1, stalls 0, where [["hull", (-86, 186, 6), 101.1]], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "130", "140", "150"]
+NOTE home, every 2 s: (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down | (-216, 152, 91) 0 down
+FAIL test_flights_answers.gd:test_home_trace
+     home
+CHECKS passed=0 failed=1
+
+played 23.409
+finished 0

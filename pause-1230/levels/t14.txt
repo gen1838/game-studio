@@ -1,0 +1,48 @@
+FLOWN Lamp, never in the column, straight: highest 225 m in 150 s, steps [], falls 0 []
+FLOWN Lamp, never in the column, round: highest 190 m in 150 s, steps [], falls 0 []
+FLOWN Lamp at Sunday, circles, no raiders: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at <null>, by <null>, where [], fallen ["raider_a", "raider_b"], spoken ["140", "100", "120", "180"]
+FLOWN Lamp at Sunday, beginner 1: 68 s, ended true, steps at [35.7, 58.1, 65.2], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 2: 68 s, ended true, steps at [35.4, 58.2, 65.3], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 3: 67 s, ended true, steps at [36.2, 56.7, 63.8], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 4: 81 s, ended true, steps at [39.8, 70.9, 78.0], falls 0, hull lost to bolts 6 in 1 hits, knocks 0, whistles at [18.1, 26.1, 40.5, 62.8], by { "raider_a": 2, "raider_b": 2 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner 5: 69 s, ended true, steps at [37.6, 59.1, 66.2], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.4], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, beginner: median 68 s, lit 5 of 5
+FLOWN Lamp at Sunday, clumsy 1: 82 s, ended true, steps at [58.5, 71.5, 78.6], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 26.2, 44.6], by { "raider_a": 2, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 2: 82 s, ended true, steps at [59.5, 71.7, 78.7], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 26.2, 44.8], by { "raider_a": 2, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 3: 69 s, ended true, steps at [37.7, 58.4, 65.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 4: 82 s, ended true, steps at [45.1, 71.8, 78.9], falls 0, hull lost to bolts 6 in 1 hits, knocks 0, whistles at [18.1, 26.1, 44.4], by { "raider_a": 2, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy 5: 68 s, ended true, steps at [39.3, 58.1, 65.1], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.5], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, clumsy: median 82 s, lit 5 of 5
+FLOWN Lamp at Sunday, expert 1: 68 s, ended true, steps at [35.3, 57.4, 64.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 2: 68 s, ended true, steps at [35.0, 57.7, 64.8], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 3: 68 s, ended true, steps at [35.2, 57.6, 64.7], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.2], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 4: 68 s, ended true, steps at [34.9, 57.4, 64.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.1], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert 5: 68 s, ended true, steps at [35.7, 57.4, 64.5], falls 0, hull lost to bolts 0 in 0 hits, knocks 0, whistles at [18.1, 40.0], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, expert: median 68 s, lit 5 of 5
+FAIL test_flights_lamp.gd:test_lamp_at_sunday
+     beginner in 70 to 150 s
+FLOWN Lamp at Sunday, never slips 1: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 2: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 3: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 4: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+FLOWN Lamp at Sunday, never slips 5: 51 s, ended true, steps at [27.4, 41.2, 48.3], falls 0, hull lost to bolts 36 in 6 hits, knocks 0, whistles at [18.1, 25.7], by { "raider_a": 1, "raider_b": 1 }, where [], fallen [], spoken ["100", "120", "110", "180"]
+NOTE bolt of raider_a at 19.35 s from 210 m: nearest 2.9 m, beside him 2.9, above him -0.3; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.68 s early (hit or rock), hull 100 then 94
+NOTE bolt of raider_a at 19.58 s from 194 m: nearest 2.7 m, beside him 2.7, above him -0.3; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.77 s early (hit or rock), hull 94 then 88
+NOTE bolt of raider_a at 19.83 s from 178 m: nearest 4.7 m, beside him 4.7, above him -0.5; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.87 s early (hit or rock), hull 88 then 82
+NOTE bolt of raider_b at 26.90 s from 247 m: nearest 3.2 m, beside him 3.2, above him -0.5; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.13 s early (hit or rock), hull 82 then 76
+NOTE bolt of raider_b at 27.13 s from 238 m: nearest 2.8 m, beside him 2.8, above him -0.4; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.17 s early (hit or rock), hull 76 then 70
+NOTE bolt of raider_b at 27.38 s from 229 m: nearest 4.6 m, beside him 4.5, above him -0.7; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.22 s early (hit or rock), hull 70 then 64
+FLOWN trace 1: 51 s, falls 0
+NOTE bolt of raider_a at 19.35 s from 210 m: nearest 2.9 m, beside him 2.9, above him -0.3; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.68 s early (hit or rock), hull 100 then 94
+NOTE bolt of raider_a at 19.58 s from 194 m: nearest 2.7 m, beside him 2.7, above him -0.3; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.77 s early (hit or rock), hull 94 then 88
+NOTE bolt of raider_a at 19.83 s from 178 m: nearest 4.7 m, beside him 4.7, above him -0.5; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.87 s early (hit or rock), hull 88 then 82
+NOTE bolt of raider_b at 26.90 s from 247 m: nearest 3.2 m, beside him 3.2, above him -0.5; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.13 s early (hit or rock), hull 82 then 76
+NOTE bolt of raider_b at 27.13 s from 238 m: nearest 2.8 m, beside him 2.8, above him -0.4; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.17 s early (hit or rock), hull 76 then 70
+NOTE bolt of raider_b at 27.38 s from 229 m: nearest 4.6 m, beside him 4.5, above him -0.7; aim off 0.0 degrees, turn seen -0.57 rad/s, rising 2.3 m/s; ended 0.22 s early (hit or rock), hull 70 then 64
+FLOWN trace 2: 51 s, falls 0
+FLOWN Nine to Me to the raider: steps at [53.1, 59.7, 76.2, 88.0], falls 0, warned [["barnaby", 74.3]], hits on Barnaby 2, his hull 0.84, he is at (593, 255, 696), at most 436 m away, where [], spoken ["a2_f7_010", "a2_f7_020", "a2_f7_030", "a2_f7_050", "a2_f7_060"]
+NOTE raider: 60 fly_by 426 m, he (562, 253, 284); 60 gain 425 m, he (562, 253, 285); 61 get_behind 392 m, he (587, 252, 299); 66 dive 156 m, he (757, 250, 405); 74 warn 119 m, he (859, 250, 651); 75 volley 97 m, he (862, 250, 681)
+CHECKS passed=4 failed=1
+
+played 269.506
+finished 0

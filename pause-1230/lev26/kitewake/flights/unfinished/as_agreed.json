@@ -1,0 +1,52 @@
+{
+  "order": 26,
+  "title": "As Agreed",
+  "about": "Beat {maud}. Then fetch her.",
+  "story": "a3_f26",
+  "harbour": "doorstep",
+  "sea_level": 120,
+  "time_of_day": 8,
+  "weather": {"grey": 0.6},
+  "islands": ["doorstep", "doorstep_low", "dark_rock"],
+  "high_cloud": {"at": [300, 260, 220], "takes": 12, "closes": 8},
+  "start": {"position": [450, 240, 300], "yaw": 0, "pitch": 0, "speed": 34},
+  "kites": [
+    {"id": "maud", "pilot": "maud", "start": {"position": [490, 285, 460], "yaw": 0, "speed": 30}}
+  ],
+  "places": {"great_bell": [1000, 220, 2600]},
+  "bells": [{"id": "doorstep", "place": [0, 170, 0], "after": "search"}],
+  "steps": [
+    {"id": "first", "piece": "lid", "kite": "maud", "part": 1, "goal": "a3_f26_goal", "hint": "a3_f26_hint"},
+    {"id": "second", "piece": "lid", "kite": "maud", "part": 2, "checkpoint": {"position": [450, 200, 300], "yaw": 0, "speed": 34, "kites": {"maud": {"position": [490, 245, 460], "yaw": 0, "pitch": 0, "speed": 30}}}},
+    {"id": "third", "piece": "lid", "kite": "maud", "part": 3, "checkpoint": {"position": [450, 162, 300], "yaw": 0, "speed": 34, "kites": {"maud": {"position": [490, 205, 460], "yaw": 0, "pitch": 0, "speed": 30}}}},
+    {"id": "closing", "piece": "lid", "kite": "maud", "part": 4, "seconds": 9, "music": ""},
+    {"id": "search", "piece": "fetch", "kite": "maud", "home": "doorstep.harbour", "great": "great_bell", "checkpoint": {"position": [450, 170, 300], "yaw": 0, "speed": 28}, "goal": "a3_f26_goal_2", "hint": "a3_f26_hint_2", "button": "bell"},
+    {"id": "lead", "piece": "fetch", "kite": "maud", "to": "doorstep.harbour", "within": 110, "bell": "doorstep", "checkpoint": {"position": [450, 170, 200], "yaw": 300, "speed": 28}, "goal": "a3_f26_goal_3", "hint": "a3_f26_hint_3"},
+    {"id": "home", "piece": "until", "when": [{"after": "a3_f26_385"}, {"since": 12}]}
+  ],
+  "linger": 2,
+  "lines": [
+    {"say": "a3_f26_290", "when": {"back": 2, "falls": 1, "not_done": "third"}},
+    {"say": "a3_f26_300", "when": {"back": 2, "after": "a3_f26_290", "not_done": "third"}, "repeat": 5},
+    {"say": "a3_f26_388", "when": {"back": 3, "done": "closing"}, "repeat": 5},
+    {"say": "a3_f26_200", "when": {"at": 1}},
+    {"say": "a3_f26_210", "when": {"attacks_over": 1, "quiet": true}},
+    {"say": "a3_f26_240", "when": {"done": "first"}},
+    {"say": "a3_f26_280", "when": {"fallen": "maud"}},
+    {"say": "a3_f26_310", "when": {"step": "search", "since": 0.5}},
+    {"say": "a3_f26_320", "when": {"step": "search", "since": 8}},
+    {"say": "a3_f26_330", "when": {"kite": "maud", "answers": 1}},
+    {"say": "a3_f26_340", "when": {"after": "a3_f26_330"}},
+    {"say": "a3_f26_360", "when": [{"kite": "maud", "close": 80, "step": "search", "after": "a3_f26_340"}, {"step": "lead"}]},
+    {"say": "a3_f26_370", "when": {"after": "a3_f26_360", "kite": "maud", "state": "with"}},
+    {"say": "a3_f26_380", "when": {"step": "lead", "since": 2, "after": "a3_f26_370"}},
+    {"say": "a3_f26_385", "when": [{"near": "doorstep.harbour", "within": 190, "step": "lead"}, {"step": "home"}]},
+    {"say": "a3_f26_375", "when": {"kite": "maud", "state": "lost", "step": "lead"}, "repeat": 20, "most": 2},
+    {"say": "a3_f26_350", "when": {"kite": "maud", "far": 300, "step": "search", "since": 10}, "repeat": 20, "most": 2},
+    {"say": "a3_f26_250", "when": {"cloud": true, "not_done": "third"}, "repeat": 25, "most": 2},
+    {"say": "a3_f26_270", "when": {"kite": "maud", "hull_below": 0.12, "quiet": true}},
+    {"say": "a3_f26_260", "when": {"kite": "maud", "struck": 1, "quiet": true}},
+    {"say": "a3_f26_220", "when": {"dodge": "clean", "after": "a3_f26_210"}},
+    {"say": "a3_f26_230", "when": [{"dodge": "stayed"}, {"dodge": "late"}]}
+  ]
+}

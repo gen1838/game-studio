@@ -1,0 +1,32 @@
+=== test_flights_agreed.gd:test_agreed_hurry 07:53:54
+kite-fc4f53d2ba25, the working tree, ready after 8.6 s
+FAIL test_flights_agreed.gd:test_agreed_hurry
+     arriving alone is not enough
+slowest: test_flights_agreed.gd:test_agreed_hurry 3.7 s
+1 FAILED, 0 passed in 13 s
+exit 1
+=== test_flights_agreed.gd:test_agreed_search 07:54:08
+kite-fc4f53d2ba25, the working tree, ready after 0.3 s
+slowest: test_flights_agreed.gd:test_agreed_search 29.6 s
+all 1 passed in 31 s
+exit 0
+=== test_flights_agreed.gd:test_agreed_falls 07:54:39
+kite-fc4f53d2ba25, the working tree, ready after 0.4 s
+slowest: test_flights_agreed.gd:test_agreed_falls 11.6 s
+all 1 passed in 13 s
+exit 0
+=== test_flights_agreed.gd:test_agreed_expert 07:54:52
+kite-fc4f53d2ba25, the working tree, ready after 0.4 s
+slowest: test_flights_agreed.gd:test_agreed_expert 61.6 s
+all 1 passed in 63 s
+exit 0
+=== test_flights_agreed.gd:test_agreed_beginner 07:55:56
+kite-fc4f53d2ba25, the working tree, ready after 0.4 s
+slowest: test_flights_agreed.gd:test_agreed_beginner 72.1 s
+all 1 passed in 74 s
+exit 0
+=== test_flights_agreed.gd:test_agreed_clumsy 07:57:09
+kite-fc4f53d2ba25, the working tree, ready after 0.5 s
+slowest: test_flights_agreed.gd:test_agreed_clumsy 113.1 s
+all 1 passed in 115 s
+exit 0

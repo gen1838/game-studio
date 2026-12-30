@@ -1,0 +1,27 @@
+Flight 27, final run on main 8712013 with the hand-over in project/levels/handover-27/. Written by h27.sh.
+
+c27.txt: CHECKS passed=6 failed=1
+PASS test_flights_data.gd:test_every_flight
+PASS test_flights_data.gd:test_starts_and_checkpoints_are_safe
+PASS test_flights_crossing.gd:test_crossing_expert
+PASS test_flights_crossing.gd:test_crossing_beginner
+PASS test_flights_crossing.gd:test_crossing_clumsy
+PASS test_flights_crossing.gd:test_crossing_falls
+FAIL test_flights_crossing.gd:test_crossing_rushing
+FAIL test_flights_crossing.gd:test_crossing_rushing
+     and the missing find a ringer by themselves
+expert: 226 s, home true, falls 0, most lost at once before the sun 1 of 12, waited for the missing 0 times
+beginner: 233 s, home true, falls 0, most lost at once before the sun 0 of 12, waited for the missing 0 times
+clumsy: 233 s, home true, falls 0, most lost at once before the sun 0 of 12, waited for the missing 0 times
+rushes: 218 s, home true, falls 0, most lost at once before the sun 1 of 12, waited for the missing 0 times
+
+p27.txt: CHECKS passed=9 failed=0
+PASS test_pilots_follower.gd:test_who_stays
+PASS test_pilots_follower.gd:test_speed_and_torn_wing
+PASS test_pilots_follower.gd:test_lost_and_found
+PASS test_pilots_follower.gd:test_a_line_closes_up
+PASS test_pilots_follower.gd:test_he_waits_for_you
+PASS test_pilots_twelve.gd:test_a_long_line
+PASS test_flights_three.gd:test_three_expert
+PASS test_flights_three.gd:test_three_beginner
+PASS test_flights_three.gd:test_three_clumsy

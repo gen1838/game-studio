@@ -1,0 +1,29 @@
+--- a/kitewake/sky/islands/halfloaf.json
++++ b/kitewake/sky/islands/halfloaf.json
+@@ -177,7 +177,7 @@
+    0.75
+   ]
+  ],
+- "winch": "harbour_winch",
++ "winch": "harbour_winch_iron",
+  "houses": {
+   "house_small": [
+    "halfloaf_low",
+@@ -1340,7 +1340,7 @@
+    "colours": [
+     "#f3ead0",
+     "#e9d9b0",
+-    "#c9554a",
++    "#8fae84",
+     "#6f8fb0",
+     "#f3ead0"
+    ]
+@@ -1360,7 +1360,7 @@
+    "colours": [
+     "#f3ead0",
+     "#e9d9b0",
+-    "#c9554a",
++    "#8fae84",
+     "#6f8fb0",
+     "#f3ead0"
+    ]

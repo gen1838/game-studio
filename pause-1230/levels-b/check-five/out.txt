@@ -1,0 +1,79 @@
+=== test_flights_data 19:10:39
+kite-339baa43d8ee, the working tree, ready after 7.9 s
+FAIL test_flights_data.gd:test_every_flight
+     both_of_us: no field is called "load"
+     last_answers: no field is called "only_with"
+slowest: test_flights_data.gd:test_starts_and_checkpoints_are_safe 210.8 s, test_flights_data.gd:test_every_flight 0.1 s, test_flights_data.gd:test_the_cloud_takes_what_the_story_says 0.0 s
+1 FAILED, 2 passed in 220 s
+exit 1
+=== test_flights_pieces 19:24:37
+kite-339baa43d8ee, the working tree, ready after 12.0 s
+slowest: test_flights_pieces.gd:test_nobody_gets_lost 3.4 s, test_flights_pieces.gd:test_checkpoints 3.1 s, test_flights_pieces.gd:test_the_fallen_stay_down 2.5 s, test_flights_pieces.gd:test_round 0.0 s, test_flights_pieces.gd:test_climb 0.0 s
+all 12 passed in 20 s
+exit 0
+=== test_flights_fergus.gd:test_with_ears 19:52:42
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_fergus.gd:test_with_ears 24.3 s
+all 1 passed in 26 s
+exit 0
+=== test_flights_fergus.gd:test_never_rings 20:08:36
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_fergus.gd:test_never_rings 7.6 s
+all 1 passed in 9 s
+exit 0
+=== test_flights_fergus.gd:test_nobody 20:20:04
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_fergus.gd:test_nobody_flies 8.4 s
+all 1 passed in 10 s
+exit 0
+=== test_flights_spring.gd:test_spring_expert 20:36:25
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_spring_expert 8.0 s
+all 1 passed in 9 s
+exit 0
+=== test_flights_spring.gd:test_spring_beginner 20:45:42
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_spring_beginner 7.9 s
+all 1 passed in 9 s
+exit 0
+=== test_flights_spring.gd:test_spring_clumsy 20:56:12
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_spring_clumsy 9.9 s
+all 1 passed in 11 s
+exit 0
+=== test_flights_spring.gd:test_where 21:00:56
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_where_the_bell_went 13.9 s
+all 1 passed in 15 s
+exit 0
+=== test_flights_spring.gd:test_nobody 21:01:31
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_spring.gd:test_nobody_flies 4.7 s
+all 1 passed in 6 s
+exit 0
+=== test_flights_doors.gd:test_answers_expert 21:01:37
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_answers_expert 75.6 s
+all 1 passed in 77 s
+exit 0
+=== test_flights_doors.gd:test_answers_beginner 21:02:54
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_answers_beginner 75.2 s
+all 1 passed in 77 s
+exit 0
+=== test_flights_doors.gd:test_answers_clumsy 21:04:11
+kite-339baa43d8ee, the working tree, ready after 0.3 s
+slowest: test_flights_doors.gd:test_answers_clumsy 83.6 s
+all 1 passed in 85 s
+exit 0
+=== test_flights_doors.gd:test_one_answer 21:05:36
+kite-339baa43d8ee, the working tree, ready after 0.2 s
+slowest: test_flights_doors.gd:test_one_answer 74.1 s
+all 1 passed in 75 s
+exit 0
+=== test_flights_doors.gd:test_a_fall 21:06:52
+kite-339baa43d8ee, the working tree, ready after 0.2 s
+slowest: test_flights_doors.gd:test_a_fall_after_a_door 78.2 s
+all 1 passed in 80 s
+exit 0
+=== test_flights_doors.gd:test_nobody 21:08:11

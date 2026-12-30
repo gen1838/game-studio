@@ -1,0 +1,35 @@
+=== test_flights_agreed.gd:test_agreed_hurry
+kite-44ca1923ade4, the working tree, ready after 29.9 s
+slowest: test_flights_agreed.gd:test_agreed_hurry 11.6 s
+all 1 passed in 43 s
+=== test_flights_agreed.gd:test_agreed_turns_back
+Stopped, nothing was run: only 1.5 GB are free on the disk of /tmp/claude-0/s/599889995537/scratchpad/lev26/kitewake/.tools, and Kitewake's tools need 1.5 GB. Make room, then start again.
+=== test_flights_agreed.gd:test_agreed_search
+Stopped, nothing was run: only 1.5 GB are free on the disk of /tmp/claude-0/s/599889995537/scratchpad/lev26/kitewake/.tools, and Kitewake's tools need 1.5 GB. Make room, then start again.
+=== test_flights_agreed.gd:test_agreed_falls
+Stopped, nothing was run: only 1.5 GB are free on the disk of /tmp/claude-0/s/599889995537/scratchpad/lev26/kitewake/.tools, and Kitewake's tools need 1.5 GB. Make room, then start again.
+=== test_flights_agreed.gd:test_agreed_expert
+Stopped, nothing was run: only 1.5 GB are free on the disk of /tmp/claude-0/s/599889995537/scratchpad/lev26/kitewake/.tools, and Kitewake's tools need 1.5 GB. Make room, then start again.
+=== test_flights_agreed.gd:test_agreed_beginner
+kite-44ca1923ade4, the working tree, ready after 0.4 s
+slowest: test_flights_agreed.gd:test_agreed_beginner 70.2 s
+all 1 passed in 72 s
+=== test_flights_agreed.gd:test_agreed_clumsy
+kite-44ca1923ade4, the working tree, ready after 0.4 s
+slowest: test_flights_agreed.gd:test_agreed_clumsy 127.0 s
+all 1 passed in 129 s
+=== test_flights_data
+kite-44ca1923ade4, the working tree, ready after 0.4 s
+slowest: test_flights_data.gd:test_starts_and_checkpoints_are_safe 15.4 s, test_flights_data.gd:test_every_flight 0.2 s, test_flights_data.gd:test_the_cloud_takes_what_the_story_says 0.0 s
+all 3 passed in 17 s
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+TIME 2342 test_flights_pictures.gd:test_pictures ok
+CHECKS passed=1 failed=0
+ERROR: Texture with GL ID of 41: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)
+ERROR: Texture with GL ID of 42: leaked 349524 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:82)

@@ -1,0 +1,52 @@
+== test_zz_doors.gd:test_doors
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE doorstep: 38 doors, 0 wrong; drop in m: 0.0: 36, 0.2: 2
+NOTE doorstep_low: 35 doors, 0 wrong; drop in m: 0.0: 33, 0.2: 2
+NOTE halfloaf: 103 doors, 0 wrong; drop in m: 0.0: 34, 0.2: 69
+NOTE ladle: 44 doors, 0 wrong; drop in m: 0.0: 8, 0.2: 36
+NOTE long_breath: 15 doors, 0 wrong; drop in m: 0.0: 5, 0.2: 10
+NOTE shrug: 43 doors, 0 wrong; drop in m: 0.0: 24, 0.2: 19
+NOTE sunday: 28 doors, 0 wrong; drop in m: 0.0: 24, 0.2: 4
+CHECKS passed=1 failed=0
+exit 0
+== test_zz_sunday.gd:test_zz_ways
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE way12 -120 m: ["sunday/Rock"] allowed
+NOTE way12 -85 m: ["sunday/Rock"] allowed
+NOTE way12 -80 m: ["sunday/Rock"] allowed
+NOTE way12 -75 m: ["sunday/Rock"] allowed
+NOTE way12 -70 m: ["sunday/Rock"] allowed
+NOTE way12 -65 m: ["sunday/Rock"] allowed
+NOTE way12 -60 m: ["sunday/Rock"] allowed
+NOTE way12 box at (74.0, 164.0, 2084.0): []
+NOTE way12 box at (74.0, 166.5, 2049.0): []
+NOTE echo wall at x 66: (66.0, 162.0, 2036.143)
+NOTE echo wall at x 74: (74.0, 162.0, 2036.503)
+NOTE echo wall at x 82: (82.0, 162.0, 2037.509)
+NOTE 12 before_sunday: []
+NOTE 14 column 65 m, y 190 to 335: []
+NOTE 14 chimney top: (9.999959, 186.9813, 2060.0)
+NOTE 14 lamp roof top: (100.0, 213.0, 2000.0); ground beside: (103.5, 213.0, 2000.0)
+NOTE 14 round the lamp from 21 m out, y 226 to 274: 0 hits
+NOTE 14 start: []
+NOTE 14 raider_a: []
+NOTE 14 raider_b: []
+NOTE 14 checkpoint: []
+NOTE 14 raider_a again: []
+NOTE 14 raider_b again: []
+NOTE unfinished/nobody_saw: 462 points near Sunday, hits {  }
+NOTE spring: 34 points near Sunday, hits {  }
+NOTE three_behind: 1 points near Sunday, hits {  }
+NOTE WAYS wrong: 0
+CHECKS passed=1 failed=0
+exit 0
+== test_zz_sunday.gd:test_zz_mirror
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE mirror the_letter (74.0, 190.0, 2230.0): 7 draws, 96822 triangles
+NOTE mirror the_letter (-60.0, 230.0, 2130.0): 8 draws, 127074 triangles
+NOTE mirror the_letter (210.0, 230.0, 1900.0): 6 draws, 90986 triangles
+NOTE mirror the_letter (70.0, 262.0, 1780.0): 6 draws, 90986 triangles
+NOTE mirror unfinished/lamp_at_sunday (-110.0, 200.0, 2090.0): 11 draws, 94986 triangles
+NOTE mirror unfinished/zz_alive (-60.0, 230.0, 2130.0): 8 draws, 127278 triangles
+CHECKS passed=1 failed=0
+exit 0

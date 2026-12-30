@@ -1,0 +1,39 @@
+Flight 21, "Two Kites": the great bell between two kites. For main db63988 or later. By levels B, 30 December 2026.
+
+GOES IN
+  files/        copy over the project: kitewake/flights/two_kites.json, flights/shared_bell.gd, flights/pieces/share.gd,
+                props/soft/great_bell_tied.glb, tests/test_flights_bell.gd (all new)
+  shared.patch  git apply; changes three shared files:
+                flights/facts.gd                 seven conditions (level, still, ahead_by, behind_by, gust, gusts, swings), var shared
+                flights/pieces/piece.gd          the piece "share"
+                tests/test_flights_pictures.gd   hands for its pictures
+  The effects' ropes and gust sign are in main already. facts.gd and piece.gd belong to levels A.
+
+THE CONDITION: the fussy pilot, who corrects every metre, reaches the tower without a circle. MET, on the second and last try.
+  Barnaby now sinks with the player and stays 0.5 m below him. Before, he hung 1 to 2 m above.
+  The first try let a pilot who never looks at Barnaby get home. The last gust now lasts 6.5 s instead of 5; he loses the bell again.
+
+FLOWN, one run each, simulated players (flown.txt)
+  through the cloud: fussy 59 s, expert 59, beginner 59, clumsy 59. Round it: 80, 82, 84. No slips, no falls.
+  never looks at Barnaby: 11 slips in 150 s, not home. Never rings: 9 slips, not home. Nobody at the stick: not home. As wanted.
+  From both checkpoints and after a fall: home.
+  Tests: data 3 of 3 and all twelve of the flight's own, on 22858fd with the old bell.
+  On main db63988 with the bronze bell, all passed: data 3, pieces 12, shared load 4, faults 7, and of the flight's own: fussy, both "does not",
+  clumsy through, beginner round, fall, checkpoints (flown-on-main.txt). The other five of its own were not flown again there.
+
+KNOWN WEAKNESSES
+  - Short: one minute through the cloud, 80 s round it. All pilots need the same time there: Barnaby sets the pace, so skill shows only in how the bell swings.
+  - expert, beginner and clumsy correct their height from 2 m on. At 1 m they once flew an extra circle; "fussy" keeps that case as a test of its own.
+  - The bell is props' final one, bronze, its clapper tied for the journey. On main 64a9f44 with it: data and fussy passed, pictures 9 and 49 s. The other flights above had the old bells: only the file and its name in
+    MODEL changed since. Barnaby always flies on the right; if that ever changes, the bell has to be turned.
+  - In the picture at 56 s, while the bell sinks into the tower, the player is past it: neither bell nor Barnaby is in view.
+    He may not see the moment he worked for. Decided by the designer, 30 December: a still camera at the tower for 4 to 5 s,
+    skippable, both kites in fixed places. levels B builds it after flight 20 is handed over; it comes as a patch on this flight.
+  - At the tower the bell sinks into place in 3 s, and the flight ends in the air, without a landing.
+
+NOT CHECKED
+  No person has flown it. Series of five (for-pc-6). Speed on a player's computer. 
+  For qa: do careful players fly circles before the tower? Do they understand that they must stay level with Barnaby, and ring?
+
+How I work: I chain several shell commands in one call.
+

@@ -1,0 +1,22 @@
+== display: tests
+kite-41bc75afaae9, the working tree, ready after 6.5 s
+FAIL test_ui_flight.gd:test_the_red_stroke_has_a_place
+     (1280, 720), text 1.0, below, help always: the numbers' paint is not covered
+     (1280, 720), text 1.0, below, help never: the numbers' paint is not covered
+     (1280, 800), text 1.0, below, help never: the numbers' paint is not covered
+1 FAILED, 74 passed in 65 s
+== display: pictures
+Stopped, nothing was run: only 1.5 GB are free on the disk of /tmp/claude-0/s/599889995537/scratchpad/ui/disp/kitewake/.tools, and Kitewake's tools need 1.5 GB. Make room, then start again.
+== frame time: main with the lamps, then the new display (old_, new_)
+kite-e18e852fdcb2: flying the_letter. Please leave the computer alone until this ends, at most 9 minutes.
+kite-e18e852fdcb2, llvmpipe (LLVM 20.1.2, 256 bits), Linux, window (1920, 1080), V-Sync off
+title: reading ahead took 9.7 s in 83 pictures, the longest 128 ms
+  FAILED: no picture at the title over 50 ms
+parts of a start, in ms (the start of the_letter below is a second one)
+  all models of the list: 540
+  one mesh of 15685 corners back from the graphics card: 0.73
+  all finished islands from the disk: 2408
+  end of the_letter, time 1: flight_ended 0.0, clearing the world 0.7, ui.gd 17.4, rest until drawing, where the old world is let go 68.4, picture 104.7, picture 88.2, picture 107.6
+  end of the_letter, time 2: flight_ended 0.0, clearing the world 1.1, ui.gd 17.1, rest until drawing, where the old world is let go 24.7, picture 83.2, picture 107.9, picture 112.0
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+Results: /tmp/claude-0/s/599889995537/scratchpad/ui/full/kitewake/.tools/measure

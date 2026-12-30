@@ -1,0 +1,10 @@
+Great bell and the two landing decks. On top of handover-long-breath-ladle-reef, -halfloaf-last and -quilts-snow-side.
+
+Put in: apply patches/ (sky/island_maker.gd, sky/pieces.json, flights/map.json), then copy files/kitewake/ over kitewake/.
+New island halfloaf_bell, always listed together with halfloaf_tower. No flight from 22 on shows Halfloaf now, so no list needs it.
+The patch of island_maker.gd also has three small switches for Mind the Goat and its rocks ("clay_earth", "own_rocks", "turf_tufts"); islands that do not name them stay as they are.
+
+PASS     doors: long_breath 0 of 15 wrong, ladle 0 of 44, halfloaf 0 of 103, doorstep 0 of 40, doorstep_low 0 of 35
+PASS     free ways: Long Breath's harbour, Arne's deck. Ladle's harbour: seven points of hill 20 m off its middle line, 102 m and more away
+PASS     draws and triangles, without shadows: Long Breath up to 84 / 412,318; Ladle up to 123 / 599,592 (447,580 at my last hand-over: tufts and the finer turf edge); market view with the bell 82 / 632,229
+NOT_RUN  the full set, the flights on these two islands, frame time on the PC

@@ -1,0 +1,28 @@
+Notes for whoever reads the results.
+
+Tree: main c09890d, plus flight 8's hand-over, flights 9 to 16 as far as they are, and the "Wrong way" change.
+flights/pieces/land.gd and post.gd: within 450 m of the deck nobody says "Wrong way" any more, because the way down begins with
+a way out. Whoever has flown past the deck and on is still told. This holds in flights 1 and 2 too, so the older flights are flown again.
+
+EXPECTED FAIL, not from this package:
+- Halfloaf (flights 8 and 9, and the data check that builds every flight): "a strut without a foot", "is not up to date ... shaped now",
+  until environment B's second bake is in. Ladle and Goat island are shaped now as well: Arne's and Runa's decks need their bakes.
+- test_flights_pieces.gd:test_the_fallen_stay_down, "array_len == 0" in sky/mesher.gd: comes right after "halfloaf_tower is not up to date".
+  The check's own lines all hold; I take it to be the shaping of that unbaked island, and have not proved it.
+- rules/numbers.json is the committed one, without npc's newest numbers for flight 20.
+
+NOT to be read as finished: flights 9, 11, 13 and 14 are in the tree but not in the jobs. The time of 14 is still wrong (77 to 84 s
+with two herons) and 13's second lamp does not catch those who rush.
+
+10b, Sten first. Two pilots brushed the mountain 14 s after take-off, at (-159,234,31) and (-180,233,31).
+What they touched: the upper slope of Doorstep's hill. Why: the pilot, not the way. He did not fly to Sten's deck but to a point in the
+air behind the mountain, where the landing begins, and he saw rock only from 70 m. From the start Sten's deck lies at 296 degrees;
+the straight line to it passes the hill's middle at about 105 m, the hill being about 47 m wide there at 235 m height.
+Now the pilot flies to the deck he can see, and goes round there. Result in the cloud: careful, beginner and clumsy, 12 flights with Sten
+first, not one touch, 195 to 227 s. The check is NOT narrowed: test_answers_home wants no touch in every order.
+In test_sten_first alone the clumsy pilot is checked for touches only in the first 90 s.
+One thing a person should look at: at the start the arrow leads to Hob (305 degrees), the door nearest to where the kite points.
+Whoever follows the arrow and flies high over Hob without landing has the mountain ahead of him.
+
+15 with the usual pilots, 3 runs each, in the cloud: careful 97 to 98 s, beginner 99 to 104 s, clumsy 117 to 122 s. All land, no falls.
+One clumsy pilot brushes (-114,249,3042) once. Flown on the rough Goat island.

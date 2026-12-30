@@ -1,0 +1,92 @@
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+ERROR: SkyPieces: nothing is called "house_bell" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "house_bell_clapper" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "boiler" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "boiler_pipe" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "hoist_rope" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "house_fence" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "weather_vane" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "weather_vane_arrow" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "winch" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "winch_crank" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "winch_drum" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "hoist_pinion" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "hoist_head_wheel" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "bell_clapper" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+          at: SkyPieces._pour (res://sky/pieces.gd:237)
+ERROR: SkyPieces: nothing is called "bell_rope" in res://sky/pieces.json
+   at: push_error (core/variant/variant_utility.cpp:1024)
+ERROR: Index p_surface = 0 is out of bounds (surfaces.size() = 0).
+   at: surface_get_arrays (scene/resources/mesh.cpp:1872)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+
+played 675.269

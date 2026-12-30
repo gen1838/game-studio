@@ -1,0 +1,25 @@
+--- a/kitewake/sky/soft_kit.gd
++++ b/kitewake/sky/soft_kit.gd
+@@ -6,10 +6,12 @@
+ const WOOD_KIND := 4.0
+ const STONE_KIND := 5.0
+ const LEAF_KIND := 6.0
++const CLAY_KIND := 12.0
+ 
+ 
+ class SoftBag extends SkyKit.Bag:
+ 	var wood: PackedInt32Array = [] ## from which corner on everything is wood, up to which, and so on
++	var earth: PackedInt32Array = [] ## from which corner on, up to which: trodden earth on snow, which keeps its colour and grows no moss
+ 
+ 	func smooth(at: Array, ways: Array, colour: Color) -> void:
+ 		v.append_array([at[0], at[1], at[2]])
+@@ -23,6 +25,9 @@
+ 			while part < wood.size() and wood[part] <= i:
+ 				part += 1
+ 			uv.append(Vector2(WOOD_KIND if part % 2 == 1 else kind_of(c[i]), 0.0))
++		for k in range(0, earth.size() - 1, 2):
++			for i in range(earth[k], earth[k + 1]):
++				uv[i].x = CLAY_KIND
+ 		var arrays := []
+ 		arrays.resize(Mesh.ARRAY_MAX)
+ 		arrays[Mesh.ARRAY_VERTEX] = v

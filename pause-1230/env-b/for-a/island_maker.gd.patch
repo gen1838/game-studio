@@ -1,0 +1,19 @@
+--- a/sky/island_maker.gd
++++ b/sky/island_maker.gd
+@@ -28,6 +28,8 @@
+ var _turns: Dictionary[String, int] = {}
+ ## Makes the things of the new look, see make_soft().
+ var soft := false
++## Tilled earth, where no grass grows: [from the island to its own space, half its size, middle]; none longer than 24 m.
++var tilled: Array[Array] = []
+ var _walks: PackedVector3Array = []
+ var _floor: Dictionary[Vector2i, PackedVector3Array] = {} # the rock's faces that look up, by squares of FLOOR metres
+ const FLOOR := 6.0
+@@ -1012,6 +1014,7 @@
+ 	var floors: Array[Array] = []
+ 	for solid: Array in out.solids:
+ 		floors.append([(solid[0] as Transform3D).affine_inverse(), solid[1] * 0.5 + Vector3(0.4, 1.5, 0.4), (solid[0] as Transform3D).origin])
++	floors.append_array(tilled)
+ 	var fields: Dictionary[Vector2i, Array] = {}
+ 	for i in range(0, tri.size(), 3):
+ 		var a := at[tri[i]]

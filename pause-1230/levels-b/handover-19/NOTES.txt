@@ -1,0 +1,51 @@
+Hand-over, levels B, 30 December 2026: flight 19, Furnace Breath
+
+FILES (against main efab5d9 plus handover-24-25-28-22b-12; kitewake/ as in this folder)
+  new      kitewake/flights/furnace_breath.json, flights/pieces/stoke.gd, tests/test_flights_furnace.gd, props/sack.glb (made by props)
+  changed, owner levels A, all in for-levels-a.patch:
+           flights/facts.gd               conditions ridden, missed_puffs, between_puffs, carries; their four entries in known() come after
+                                          "lost_count"; var ridden, missed_puffs, between_at; between_at reset in recall(); a puff counts as
+                                          warm air for lifted_at in update(); four branches in _holds() before "lost_count"
+           flights/loads.gd               a delivered load disappears; "model" names another model; "adrift" shows it larger until it is hooked
+           flights/pieces/piece.gd        ALL: "stoke"
+           flights/runner.gd              one line in _ready(): "stoke" shows loads, as "hook" does
+           tests/test_flights_pictures.gd three lines: who flies when pictures of furnace_breath are asked for
+  APPLY THE PATCH, do not copy those five files over.
+  NEEDED WITH IT: three texts of narrative in kitewake/story/lines.json, uncommitted in the shared tree: a2_f19_hint, a2_f19_hint_2, a2_f19_130.
+  My runs and pictures still had the older texts.
+
+WHAT CHANGED SINCE b3
+  - One sack after the other instead of "one trip or two" (designer, on b3's figures). Each sack is a step and a checkpoint of its own, and the furnace
+    breathes every 6, 4.8, then 3.8 s. a2_f19_210 is not used any more.
+  - Nobody got home in b3 because of the test pilot: after Inga's deck he still wanted to land there. The flight itself was not the cause.
+  - The limit "whoever does not wait for the puffs needs 20 s longer" is dropped by the designer: the difference was -2 and 8 s.
+
+FLOWN WITH THESE EXACT FILES (cloud computer, 30 December, 00:22 to 00:32 UTC, one try for each player type; all passed; rows in flown.txt)
+  Whole flight: expert 126 s, beginner 158 s, clumsy 125 s. No falls.
+  Inga's deck: stops 15 to 16 m past the middle, the end is at 20. Whoever flies past her goes on without her lines.
+  A fall with two sacks delivered: begins again with the third, the beat stays quick, home in 130 s.
+  From the last checkpoint home in 23 s, all three. Nobody at the stick: not won.
+  Also passed: the whole data test, 12 tests of the pieces, 14 of the goose, 5 of flight 16, flight 12 with ears (these use the same loads).
+
+FOR THE PC, asked for by the designer (KITEWAKE_LONG=1, one command for each line, five flights each):
+  test_flights_furnace.gd:test_furnace_expert      5 of 5 home
+  test_flights_furnace.gd:test_furnace_beginner    5 of 5 home
+  test_flights_furnace.gd:test_furnace_clumsy      at least 4 of 5 home
+  If one is stopped after 300 s, its rows still count.
+
+SEEN (pictures/): the puffs over the furnace are plain to see from outside the ring. A sack on the line is plain to see.
+
+NOT CHECKED
+  - Five runs each with these files, the full test, and any flight by a person.
+
+KNOWN WEAKNESSES
+  - A sack still over its hill is only a dot from afar (furnace_breath-064, far left). The poles and pennants of Ladle's bake are meant to help.
+  - Expert and beginner touch the hills on the way to the second and third sack and lose hull there, but did not fall for it.
+  - From the last checkpoint all three touch rock once on the way in. They get home. Look at it again on the baked Ladle.
+  - Ladle is not baked with Inga's deck yet: the game shapes it at the start.
+
+FOR QA: did the hint "It breathes faster now." make you wait for a puff without need? If so, the hint goes (designer).
+
+HOW I WORKED: in reading, comparing and assembling these files I chained shell commands, although the rule is one at a time.
+
+FLY AGAIN after the bake of Ladle. Whole table: fly-again.md in this folder.

@@ -1,0 +1,899 @@
+diff --git a/kitewake/pilots/README.md b/kitewake/pilots/README.md
+index d5ba4f3..12adbdb 100644
+--- a/kitewake/pilots/README.md
++++ b/kitewake/pilots/README.md
+@@ -9,8 +9,8 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
+ | `vesna` | Flight 4: like `rival`, not showing off. With `long_shots` (16, 18): one bolt from 200 to 260 m, aimed where your turn takes you, then she apologises, straight and open. From half hull two shots, open only if both miss. With `runs` (18): she keeps her distance; wait behind rock and she comes to look, once at each rock, with wings spread in front of you, then slips off behind it. As a `friend` she flies beside you and shoots raiders in front of her | `long_shots`; `place`: stays there until you are within 200 m |
+ | `fergus` | Hides in the nearest cloud with a false bell; from half hull comes to yours. States `hide`, `comes_out` | |
+ | `maud` | Flight 26. Strikes whoever is slow or beneath her, open while she climbs back beneath you. Three parts of her hull: `part`, signals `part_begun(part)` and `good_moment_came(number)` | `part`: begins there |
+-| `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird`; `ignores_you` with `target` (20): never fights you, hull `fight.metal_raider_hull` |
+-| `guarded` | Flight 20: Ilka. Notices nothing. Each volley that hits costs a third; signal `volley_hit(count)`; `mend()` after a wave | `path`, `loop`, `speed` |
++| `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird`; `ignores_you` with `target` (20): a thief. Put him ahead of her on her course, 14 m to one side. State `approach`, he drops back; `warn`, whistle, then beside her for `raider.steal_time`; `home` for good, signal `flew_home`. One hit by you before that and he has nothing |
++| `guarded` | Flight 20: Ilka. Notices nothing. Each theft (`robbed()`) or volley that hits costs a third; signal `volley_hit(count)`; `mend()` after a wave | `path`, `loop`, `speed` |
+ | `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost` | `behind`, `reach`, `torn` |
+ | `lost` | Rings in cloud, answers, bolts once. `state`: `calling`, `bolting`, `found`; then give the kite a `follower` | `place` |
+ | `patrol` | Must not see you: `sees` 0 to 1, `state` `flying`, `looking`, `caught` | `path`, `loop`, `speed`, `looks` (`around`, `ahead`, `back`), `lamp` (false: a mirror), `kind` |
+diff --git a/kitewake/pilots/guarded.gd b/kitewake/pilots/guarded.gd
+index a273f96..239a073 100644
+--- a/kitewake/pilots/guarded.gd
++++ b/kitewake/pilots/guarded.gd
+@@ -3,7 +3,7 @@ extends Patrol
+ ## Somebody you look after, who notices nothing: Ilka with her pots in flight 20.
+ ##
+ ## She flies her path at `fight.guarded_speed`, with a hull of her own, `fight.guarded_hull`. A volley that hits her
+-## costs a third of it, with one bolt or with all: she falls at the third, never before.
++## costs the same share of it, with one bolt or with all: she falls at number `fight.guarded_volleys`, never before.
+ ## - `volley_hit(count)`: the first bolt of a volley has hit her. `volleys` counts them since her hull was last full.
+ ## - `mend()`: her hull is full again, after each wave.
+ ## {"path": [[x, y, z], ...], "loop": false, "speed": 22}. She has no lamp and looks nowhere.
+@@ -13,6 +13,8 @@ signal volley_hit(count: int)
+ ## For Kite: bolts cannot take her hull below this.
+ var hull_floor := 0.0
+ var volleys := 0
++## She falls at this one.
++var volleys_most := Rules.num("fight.guarded_volleys")
+ 
+ var _last_by: Node3D = null
+ var _last_at := -INF
+@@ -53,13 +55,13 @@ func think(kite: Node3D, delta: float) -> KiteInput:
+ 	return _fly()
+ 
+ 
+-## Told before Kite takes the bolt. The first of a volley costs the whole third, the others stop at `hull_floor`.
++## Told before Kite takes the bolt. The first of a volley costs its whole share, the others stop at `hull_floor`.
+ func _on_bolt_hit(kite: Node3D, by: Node3D, damage: float, _position: Vector3) -> void:
+ 	if _kite == null or kite != _kite:
+ 		return
+ 	if by != _last_by or _time - _last_at > _number(&"one_volley"):
+ 		volleys += 1
+-		hull_floor = maxf(number(&"hull") * (1.0 - volleys / 3.0), 0.0)
++		hull_floor = maxf(number(&"hull") * (1.0 - volleys / volleys_most), 0.0)
+ 		# The bolt itself takes the last of it, and it alone can bring her down.
+ 		var more := float(_kite.get(&"hull")) - hull_floor - damage
+ 		if more > 0.0:
+@@ -67,3 +69,13 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, damage: float, _position: Vector3) -
+ 		volley_hit.emit(volleys)
+ 	_last_by = by
+ 	_last_at = _time
++
++
++## A thief has torn something off: it counts as a volley.
++func robbed() -> void:
++	volleys += 1
++	hull_floor = maxf(number(&"hull") * (1.0 - volleys / volleys_most), 0.0)
++	var more := float(_kite.get(&"hull")) - hull_floor
++	volley_hit.emit(volleys)
++	if more > 0.0:
++		_kite.call(&"lose_hull", more, "stolen")
+diff --git a/kitewake/pilots/habits.json b/kitewake/pilots/habits.json
+index 2651c31..9642e2b 100644
+--- a/kitewake/pilots/habits.json
++++ b/kitewake/pilots/habits.json
+@@ -56,9 +56,6 @@
+     "cloud_look_ahead": { "value": 3, "unit": "s of flight he watches for cloud", "reason": "Guess. He brakes and goes round" }
+   },
+   "raider": {
+-    "metal_warning": { "value": 2.5, "unit": "s of whistle before he shoots at Ilka, flight 20", "reason": "npc simulation: with the usual second nobody hit him twice" },
+-    "metal_from": { "value": 160, "unit": "m from her, there he may whistle", "reason": "As above: 80 m left when he shoots" },
+-    "metal_pause": { "value": 10, "unit": "s from anybody's volley to the next attack on her", "reason": "npc simulation: without it three volleys in 38 s" },
+     "heron_follow": { "value": 40, "unit": "degrees/s while shooting", "reason": "Each bolt goes to the circle. At 8 the later ones lag behind it" },
+     "heron_cross": { "value": 55, "unit": "degrees between your way and the line to him, at most, to begin", "reason": "npc simulation: when you crossed in front of him, turning the other way did not help" },
+     "heron_nearest": { "value": 170, "unit": "m, to begin; from straight behind attack_distance_min", "reason": "npc simulation: with the usual 270 he turned in, was too near, and drew off again for 40 s" },
+diff --git a/kitewake/pilots/raider.gd b/kitewake/pilots/raider.gd
+index 6968484..f7b7232 100644
+--- a/kitewake/pilots/raider.gd
++++ b/kitewake/pilots/raider.gd
+@@ -5,11 +5,20 @@ extends Rival
+ ## - wren: little hull, three light bolts from near by.
+ ## - heron: shoots circles. When his pennant goes up he has seen how you turn, and aims from about 200 m at where
+ ##   that turn will take you. Whoever goes on evenly flies into it, whoever slips or turns another way does not.
+-## {"target": "ilka", "ignores_you": true}: after her metal in flight 20, with `fight.metal_raider_hull`. He never fights you,
+-## also when she is gone, and is open to you while he attacks her.
++## {"target": "ilka", "ignores_you": true}: after her metal in flight 20, with `fight.metal_raider_hull`. He never fights you
++## and never shoots, he steals. APPROACH: the flight puts him ahead of her, on her course and a little to one side; he flies
++## slower than she does and drops back to her. `steal_from` ahead of her his pennant and whistle go up as for an attack, he
++## settles beside her as the partner of flight 21 does (Partner.steer), and `steal_time` times "Time to dodge" later (state
++## WARN) he takes a share of her hull, see `robbed` in guarded.gd. One hit by the player before that (`fight.metal_drive_off`),
++## and he has nothing. Either way he leaves for good: HOME, signal `flew_home`.
+ ## Several of them take turns, see `_my_turn` in rival.gd.
+ ## Numbers: group `raider` in rules/numbers.json, named after the bird, then pilots/habits.json, then `first_rival`.
+ 
++signal flew_home()
++
++const APPROACH := &"approach"
++const HOME := &"home"
++
+ const PLACES := {
+ 	"gannet": {&"hull": "gannet_hull"},
+ 	"heron": {&"hull": "heron_hull", &"bolt_damage": "heron_damage", &"warning_time": "heron_warning", &"volley_size": "heron_volley",
+@@ -18,12 +27,16 @@ const PLACES := {
+ 			&"attack_distance_max": "wren_distance", &"attack_distance_min": "wren_nearest"},
+ }
+ 
+-## After metal he whistles earlier and from further away, or nobody could come between.
+-const METAL := {&"hull": "fight.metal_raider_hull", &"warning_time": "raider.metal_warning", &"attack_distance_max": "raider.metal_from", &"metal_pause": "raider.metal_pause"}
++## What a thief has of his own.
++const METAL := {&"hull": "fight.metal_raider_hull", &"warning_time": "raider.steal_time", &"steal_from": "raider.steal_from", &"steal_speed": "raider.steal_speed"}
+ 
+ var bird := "gannet"
+ var ignores_you := false
+ 
++var _struck := 0
++## 1: to her right, -1: to her left. Where the flight put him.
++var _beside := 1.0
++
+ 
+ func _init() -> void:
+ 	super()
+@@ -49,13 +62,55 @@ func _places_of(key: StringName) -> Array[String]:
+ 	return ["raider." + own[key]] if own.has(key) else super(key)
+ 
+ 
+-## One attack on her, then a pause for all of them: time to come back to her.
+-func _my_turn() -> bool:
+-	if ignores_you:
+-		for other: Rival in _company():
+-			if other.target == target and other.state != FALL and other.rested() < number(&"metal_pause"):
+-				return false
+-	return super()
++func _choose(delta: float) -> Vector3:
++	match state:
++		APPROACH:
++			if _beside == 0.0:
++				_beside = -1.0 if _to.dot(target.basis.x) > 0.0 else 1.0
++			if -_to.dot(_flat(_your_velocity)) <= number(&"steal_from"):
++				_raise_pennant(false)
++			return _ahead
++		WARN when ignores_you:
++			if _time - _warned_at >= warning_seconds():
++				if target.get(&"pilot") is Guarded:
++					(target.get(&"pilot") as Guarded).robbed()
++				_fly_home("he has some of it")
++			return _ahead
++		HOME:
++			_run(delta)
++			return _pitched(-_flat(_to), number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0)
++	return super(delta)
++
++
++func _ask(wish: Vector3, model: FlightModel) -> KiteInput:
++	if state != APPROACH and not (ignores_you and state == WARN):
++		return super(wish, model)
++	var asked := Partner.steer(model, target.get(&"model"), _beside, false)
++	if state == APPROACH:
++		asked.spread = clampf((model.speed - number(&"steal_speed")) * 0.5, 0.0, 1.0)
++	return asked
++
++
++func _fly_home(why: String) -> void:
++	_surprised = false
++	_end_attack()
++	_go(HOME, why)
++	flew_home.emit()
++
++
++func _count_while_busy(by: Node3D) -> void:
++	if not ignores_you:
++		super(by)
++	elif state in [APPROACH, WARN] and Game.world != null and by == Game.world.player:
++		_struck += 1
++		if _struck >= int(Rules.num("fight.metal_drive_off")):
++			_fly_home("driven off")
++
++
++## Whoever is on his way home is not interested in anything any more.
++func _check_interruptions() -> void:
++	if state != HOME:
++		super()
+ 
+ 
+ ## The heron has no patience for your tail. In all else impatience works as it does for everybody.
+@@ -66,6 +121,10 @@ func _impatient() -> bool:
+ func _begin(kite: Node3D, model: FlightModel) -> void:
+ 	super(kite, model)
+ 	_forget_turn()
++	_struck = 0
++	if ignores_you:
++		_beside = 0.0
++		_go(APPROACH, "after her metal")
+ 
+ 
+ ## Not while you cross his line of sight: there a turn only takes you towards him or away, and would be no answer.
+diff --git a/kitewake/rules/numbers.json b/kitewake/rules/numbers.json
+index f0141f9..7e27fe1 100644
+--- a/kitewake/rules/numbers.json
++++ b/kitewake/rules/numbers.json
+@@ -169,13 +169,16 @@
+     "gannet_hull": { "value": 60, "unit": "hull", "try": [40, 80], "from": "flight 7", "reason": "Dives like first_rival" },
+     "heron_distance": { "value": 200, "unit": "m", "try": [160, 240], "from": "flight 14", "reason": "npc. Prepares you for Vesna" },
+     "heron_hull": { "value": 60, "unit": "hull", "try": [40, 80], "from": "flight 14", "reason": "Guess: npc gives none" },
+-    "heron_volley": { "value": 3, "unit": "bolts", "try": [1, 3], "from": "flight 14", "reason": "Was 1 and nearly harmless; three with the old aim cost only 1.0 to 1.2 hull an attack. Now he aims where your turn leads: even flying, straight or in circles, costs 16 to 17, turning the other way 0.3, a slip 0 (npc simulation, 20 to 29 attacks a line, level flight). Not measured in warm air" },
++    "heron_volley": { "value": 3, "unit": "bolts", "try": [1, 3], "from": "flight 14", "reason": "Was 1 and nearly harmless; three with the old aim cost only 1.0 to 1.2 hull an attack. Now he aims where your turn leads: even flying, straight or in circles, costs 16 to 17, turning the other way 0.3, a slip 0 (npc simulation, 20 to 29 attacks a line, level flight). In flight 14's warm air two herons cost somebody who never slips 36 hull in one climb of 51 s; who slips needs about 68 s (levels, simulated, 5 runs each)" },
+     "heron_damage": { "value": 6, "unit": "hull, each bolt", "try": [4, 8], "from": "flight 14", "reason": "Was 12 for a single bolt. All three together 18, near the wren's 15" },
+     "heron_warning": { "value": 1.2, "unit": "s", "try": [1, 1.5], "from": "flight 14", "reason": "npc" },
+     "wren_hull": { "value": 40, "unit": "hull", "try": [30, 50], "from": "flight 14", "reason": "npc" },
+     "wren_distance": { "value": 90, "unit": "m", "try": [80, 105], "from": "flight 14", "reason": "npc" },
+     "wren_volley": { "value": 3, "unit": "bolts", "try": [2, 4], "from": "flight 14", "reason": "npc" },
+-    "wren_damage": { "value": 5, "unit": "hull", "try": [4, 7], "from": "flight 14", "reason": "npc" }
++    "wren_damage": { "value": 5, "unit": "hull", "try": [4, 7], "from": "flight 14", "reason": "npc" },
++    "steal_time": { "value": 10, "unit": "s from the thief's whistle until he has it, times the setting Time to dodge", "try": [8, 12], "from": "flight 20", "reason": "Home without losing a wave, 5 fights each: with 8 s clumsy 2, beginner 3, expert 3; with 10 s 3, 5, 5 (npc simulation, open sky)" },
++    "steal_from": { "value": 45, "unit": "m ahead of Ilka, there he whistles", "try": [40, 60], "from": "flight 20", "reason": "Then he settles beside her with Partner.steer, as in flight 21" },
++    "steal_speed": { "value": 17, "unit": "m/s while he drops back to her", "try": [16, 18], "from": "flight 20", "reason": "She flies 22, a kite stalls at 14" }
+   },
+   "difficulty": {
+     "gentle_warning": { "value": 1.5, "unit": "times the usual warning", "try": [1.5, 2], "from": "flight 3", "reason": "Gentle is three help settings that exist already: Time to dodge Longer, Damage to you Half, Kinder aim on. No second set of rules" },
+@@ -240,14 +243,16 @@
+     "attacking": { "value": 1, "unit": "at a time", "try": [1, 1], "from": "flight 14", "reason": "npc. The others circle in sight" },
+     "next_warning": { "value": 3, "unit": "s after the last volley", "try": [2.5, 5], "from": "flight 14", "reason": "npc. Never during an opening you earned" },
+     "busy_is_open": { "value": 1, "unit": "yes", "try": [0, 1], "from": "flight 16", "reason": "A pilot who is attacking somebody else is open to you. The only rule that flights 16 and 20 add" },
+-    "ignore_you": { "value": 1, "unit": "yes, in flight 20", "try": [0, 1], "from": "flight 20", "reason": "Raiders there never shoot at you: they run the normal attack against Ilka instead" },
+-    "drive_off_hits": { "value": 2, "unit": "hits", "try": [1, 3], "from": "flight 20", "reason": "Two hits before his volley and he breaks off. A beginner can protect without shooting anyone down" },
+-    "metal_raider_hull": { "value": 40, "unit": "hull", "try": [30, 60], "from": "flight 20", "reason": "Two to four hits on a busy raider" },
+-    "guarded_hull": { "value": 120, "unit": "hull", "try": [100, 160], "from": "flight 20", "reason": "Ilka falls at the third volley nobody stops. Full again after each wave" },
++    "ignore_you": { "value": 1, "unit": "yes, in flight 20", "try": [0, 1], "from": "flight 20", "reason": "Raiders there never shoot at all: they steal from Ilka" },
++    "drive_off_hits": { "value": 2, "unit": "hits", "try": [1, 3], "from": "flight 16", "reason": "Two hits before his volley and he breaks off, but he comes back. Flight 20 has metal_drive_off instead" },
++    "metal_drive_off": { "value": 1, "unit": "hit before he has stolen, then he flies home for good", "try": [1, 2], "from": "flight 20", "reason": "A hit always counts. Beginners stopped 52 of 60 thieves (npc simulation)" },
++    "metal_raider_hull": { "value": 40, "unit": "hull", "try": [30, 60], "from": "flight 20", "reason": "Hardly matters: one hit sends him home" },
++    "guarded_hull": { "value": 120, "unit": "hull", "try": [100, 160], "from": "flight 20", "reason": "Each theft costs 1 / guarded_volleys of it. Full again after each wave" },
++    "guarded_volleys": { "value": 3, "unit": "thefts in one wave, she falls at this one", "try": [3, 4], "from": "flight 20", "reason": "Of four thieves in a wave the player may miss two" },
+     "guarded_speed": { "value": 22, "unit": "m/s", "try": [20, 26], "from": "flight 20", "reason": "You can fly rings round her" },
+-    "wave_size": { "value": 2, "unit": "raiders", "try": [1, 3], "from": "flight 20", "reason": "One attacks, one waits" },
+-    "waves": { "value": 4, "unit": "waves", "try": [3, 5], "from": "flight 20", "reason": "Guess" },
+-    "wave_gap": { "value": 40, "unit": "s from one wave to the next", "try": [30, 60], "from": "flight 20", "reason": "Room to climb in one of the two columns. This is what makes height matter here" }
++    "wave_size": { "value": 4, "unit": "thieves, one behind the other", "try": [3, 4], "from": "flight 20", "reason": "The first 120 m ahead of her, then 90 m apart: one about every 18 s" },
++    "waves": { "value": 3, "unit": "waves", "try": [2, 3], "from": "flight 20", "reason": "53 to 90 s each. In all about 4.5 minutes (npc simulation)" },
++    "wave_gap": { "value": 25, "unit": "s from the end of one wave to the next", "try": [15, 40], "from": "flight 20", "reason": "A breath, and time to get back to her" }
+   },
+   "search": {
+     "quiet_speed": { "value": 25, "unit": "m/s, at most", "try": [22, 28], "from": "flight 23", "reason": "Faster and the wind covers Jory's bell. A tap on the brake holds it for 4 s" },
+diff --git a/kitewake/story/lines.json b/kitewake/story/lines.json
+index 2f5fc78..b6a2e53 100644
+--- a/kitewake/story/lines.json
++++ b/kitewake/story/lines.json
+@@ -54,7 +54,7 @@
+   "a2_f19_goal": {"who": "", "text": "Bring charcoal to the furnace", "where": "goal", "note": "from the start"},
+   "a2_f19_hint": {"who": "", "text": "When it breathes out, you go up.", "where": "hint", "note": ""},
+   "a2_f20_goal": {"who": "", "text": "Keep raiders off {ilka}", "where": "goal", "note": "from the start"},
+-  "a2_f20_hint": {"who": "", "text": "They only look at her. Strike first.", "where": "hint", "note": ""},
++  "a2_f20_hint": {"who": "", "text": "Stay behind {ilka}. They drop back to steal.", "where": "hint", "note": ""},
+   "a2_f21_goal": {"who": "", "text": "Take the great bell to {halfloaf}", "where": "goal", "note": "from the start"},
+   "a2_f21_hint": {"who": "", "text": "Keep level with {barnaby}, side by side.", "where": "hint", "note": ""},
+   "a2_f22_goal": {"who": "", "text": "Brush the six bells in time", "where": "goal", "note": "from the start"},
+@@ -96,7 +96,7 @@
+   "a2_f15_hint_2": {"who": "", "text": "The wind has turned. Your scarf shows where air sinks.", "where": "hint", "note": "when the wind turns. The goal stays"},
+   "a2_f16_hint_2": {"who": "", "text": "They are busy with {vesna}. Strike first, or fly on.", "where": "hint", "note": "when they go for her. The goal stays"},
+   "a2_f19_hint_2": {"who": "", "text": "It breathes faster now.", "where": "hint", "note": "when the second sack is taken. Every load quickens the furnace. The goal stays"},
+-  "a2_f20_hint_2": {"who": "", "text": "They wait above her. Climb ahead, or stay close.", "where": "hint", "note": "when the last raiders sit at the top of her column. The goal stays"},
++  "a2_f20_hint_2": {"who": "", "text": "They wait above her. Climb ahead, or stay close.", "where": "hint", "note": "Not used now, as a2_f20_220"},
+   "a2_f21_hint_2": {"who": "", "text": "Ring, and he follows. His answer tells how far.", "where": "hint", "note": "when the cloud is ahead. The goal stays"},
+   "a2_f22b_goal": {"who": "", "text": "Take the last answers home", "where": "goal", "note": "from the start. 22b is the second round of doors, on the morning of flight 23. If none of its three letters went out, leave the flight out"},
+   "a2_f22b_hint": {"who": "", "text": "Slow down early. Lift your nose to leave.", "where": "hint", "note": ""},
+@@ -769,22 +769,22 @@
+   "a2_f20_080": {"who": "tam", "text": "That isn't an answer.", "where": "harbour", "note": ""},
+   "a2_f20_090": {"who": "ilka", "text": "It's advice.", "where": "harbour", "note": "end of the talk before flight 20"},
+ 
+-  "a2_f20_100": {"who": "ilka", "text": "Nice quiet day.", "where": "air", "note": "When: the first raiders come into view behind her. must, once"},
+-  "a2_f20_110": {"who": "tam", "text": "{ilka}! Right behind you!", "where": "air", "note": "When: after 100. must, once"},
+-  "a2_f20_120": {"who": "ilka", "text": "Bit of a draught.", "where": "air", "note": "When: after 110, ending two seconds before the whistle. must, once"},
+-  "a2_f20_130": {"who": "tam", "text": "They don't even look at me.", "where": "air", "note": "When: the first attack on Ilka has passed. It tells the player that a raider busy with her can be hit. must, once"},
+-  "a2_f20_140": {"who": "ilka", "text": "Somebody's leaning.", "where": "air", "note": "When: the first volley hits her kite; after the attack. must, once"},
+-  "a2_f20_150": {"who": "tam", "text": "Get off her kite!", "where": "air", "note": "When: player hits a raider who is busy with her. skip, once"},
++  "a2_f20_100": {"who": "ilka", "text": "Nice quiet day.", "where": "air", "note": "When: the first raiders come into view ahead of her. must, once"},
++  "a2_f20_110": {"who": "tam", "text": "{ilka}! Right in front of you!", "where": "air", "note": "When: after 100. must, once"},
++  "a2_f20_120": {"who": "ilka", "text": "Yes. Lovely view.", "where": "air", "note": "When: after 110, ending two seconds before the first whistle. She takes the shout for a remark about the scenery. must, once"},
++  "a2_f20_130": {"who": "tam", "text": "They don't even look at me.", "where": "air", "note": "When: the first thief is over, stopped or not. It tells the player that a raider busy with her can be hit. must, once"},
++  "a2_f20_140": {"who": "ilka", "text": "Somebody's leaning.", "where": "air", "note": "When: the first theft succeeds. must, once"},
++  "a2_f20_150": {"who": "tam", "text": "Get off her kite!", "where": "air", "note": "When: player hits a thief who is beside her. skip, once"},
+   "a2_f20_160": {"who": "tam", "text": "Gone. There's always another.", "where": "air", "note": "When: the first raider is driven off. skip, once"},
+-  "a2_f20_170": {"who": "tam", "text": "Two columns. She'll take the slow one.", "where": "air", "note": "When: the two warm columns come into view. must, once"},
+-  "a2_f20_180": {"who": "ilka", "text": "Dropped a saucepan. Never mind.", "where": "air", "note": "When: a second volley hits her; after the attack. skip, once a fight"},
++  "a2_f20_170": {"who": "tam", "text": "Two columns. She'll take the slow one.", "where": "air", "note": "Not used now: her way no longer has two columns to choose from. once"},
++  "a2_f20_180": {"who": "ilka", "text": "Dropped a saucepan. Never mind.", "where": "air", "note": "When: a second theft succeeds. skip, once a fight"},
+   "a2_f20_190": {"who": "ilka", "text": "I did say. Don't lean on it.", "where": "air", "note": "When: Ilka's kite or the player fell and the flight restarts, first time. Clear it in two seconds. once"},
+   "a2_f20_200": {"who": "ilka", "text": "Off we go. The pot's waiting.", "where": "air", "note": "When: the flight restarts, second time and after. Clear it in two seconds. repeat"},
+   "a2_f20_210": {"who": "ilka", "text": "Home. Didn't see a soul.", "where": "air", "note": "When: she lands. must, once"},
+-  "a2_f20_220": {"who": "tam", "text": "{ilka}, wait! Not up there!", "where": "air", "note": "When: the last raiders sit at the top of her column and she turns into it. must, once"},
+-  "a2_f20_230": {"who": "ilka", "text": "That's the one. Hold on, saucepans.", "where": "air", "note": "When: after 220. must, once"},
++  "a2_f20_220": {"who": "tam", "text": "{ilka}, wait! Not up there!", "where": "air", "note": "Not used now: no raiders wait at the top of her column. once"},
++  "a2_f20_230": {"who": "ilka", "text": "That's the one. Hold on, saucepans.", "where": "air", "note": "Not used now, as 220. once"},
+ 
+-  "a2_f20_300": {"who": "ilka", "text": "Quiet trip.", "where": "harbour", "note": "Ladle. Tam's kite is full of holes"},
++  "a2_f20_300": {"who": "ilka", "text": "Quiet trip.", "where": "harbour", "note": "Ladle. Tam is out of breath, her hair on end"},
+   "a2_f20_310": {"who": "tam", "text": "Very.", "where": "harbour", "note": ""},
+   "a2_f20_320": {"who": "ilka", "text": "I felt every whistle. They come up through the frame.", "where": "harbour", "note": ""},
+   "a2_f20_330": {"who": "tam", "text": "You knew they were there?", "where": "harbour", "note": ""},
+diff --git a/kitewake/tests/test_pilots_metal.gd b/kitewake/tests/test_pilots_metal.gd
+index 9a5fde4..1d1488d 100644
+--- a/kitewake/tests/test_pilots_metal.gd
++++ b/kitewake/tests/test_pilots_metal.gd
+@@ -1,12 +1,22 @@
+ extends RefCounted
+-## Raiders who ignore you, after somebody who notices nothing: flight 20. Ilka is `guarded`, the raiders `ignores_you`.
+-## The wave trial flies when asked, KITEWAKE_WHO="clumsy,beginner,expert,hunts beginner,asleep" and KITEWAKE_FIGHTS, 20 for a table.
++## Thieves who ignore you, beside somebody who notices nothing: flight 20. Ilka is `guarded`, the raiders `ignores_you`.
++## The wave trial flies when asked, KITEWAKE_WHO="perfect,clumsy,beginner,expert,asleep" and KITEWAKE_FIGHTS, 20 for a table.
+ ## Simulated people, npc's guesses.
+ 
+ const Duel := preload("res://tests/pilots_duel.gd")
+ const HIGH := 1500.0
+ ## s, then a wave counts as not over.
+-const MOST := 120.0
++const MOST := 150.0
++## m ahead of her, the first of a wave and then between two.
++const FIRST := 120.0
++const APART := 90.0
++const ASIDE := 14.0
++const WAVE := 4
++const VOLLEYS := 3
++## s, the designer's.
++const HOME_IN := 420.0
++## Where the defender keeps, in m ahead of her.
++const PLACES: Array[float] = [80.0, 0.0, -80.0]
+ 
+ 
+ class Straight:
+@@ -16,85 +26,282 @@ class Straight:
+ 		return Steering.ask(kite, Vector3.ZERO)
+ 
+ 
+-## "guards": stays above and behind her, where the raiders come from, lets them dive past and shoots them from behind.
+-## "hunts": flies out at the nearest raider, as in any other fight.
++## Flies straight on and can be hit, for the aim check.
++class Mark:
++	extends Straight
++
++	func bolt_damage() -> float:
++		return 0.0
++
++
++## The defender of project/kitewake/design/flight-20.md: near her and a little above. At the whistle, after his own delay, he
++## turns to the raider with his nose a little down and shoots at where the raider will be. "perfect" has no delay and no
++## error, and shoots only what passes within 3 m of him by his reckoning; people shoot within their cone.
+ class Defender:
+ 	extends RefCounted
+-	var person := Duel.Person.new()
++	const PERFECT := {"react": 0.0, "spread": 0.0, "miss": 0.0, "lag": 0.0, "gain": 8.0, "wander": 0.0, "lead": 1.0, "cone": 0.0}
++	const ATTACK: Array[StringName] = [Rival.WARN]
++	## m ahead of her where he keeps.
++	var place := 0.0
++	## m by which a bolt may miss for him to shoot, by his own reckoning.
++	const SURE := 3.0
++	var skill: Dictionary
++	var chance := RandomNumberGenerator.new()
+ 	var raiders: Array[Raider] = []
+ 	var ilka: Node3D
+-	var way := "guards"
++	var doing := ""
++	## m by which a bolt that leaves now would miss him, INF out of reach. Without anybody's errors.
++	var misses := INF
++	var bolt_speed := Rules.num("player_arms.bolt_speed")
++	var reach := Rules.num("player_arms.bolt_life")
++	var _time := 0.0
++	var _heard := -INF
++	var _late := 0.0
++	var _side := 1.0
++	var _circles := false
++	var _wander := Vector2.ZERO
++	var _past: PackedVector3Array = []
++	var _past_velocity: PackedVector3Array = []
++	var _last_aim := Vector3.ZERO
++	## Above her, where he wants to be. "holder" is a beginner who only holds the height that a dive has left him.
++	var _height := 20.0
++	var climbs := true
++	var _over := -INF
++	var _begins := 0.0
++
++	func _init(who: String) -> void:
++		climbs = who != "holder"
++		who = "beginner" if who == "holder" else who
++		skill = Duel.PEOPLE.get(who, PERFECT)
+ 
+ 	func think(kite: Node3D, delta: float) -> KiteInput:
+-		var best: Raider = null
++		_time += delta
++		var his: Raider = null
+ 		for one in raiders:
+-			if is_instance_valid(one._kite) and one.state != Rival.FALL and (best == null or _worth(one, kite) < _worth(best, kite)):
+-				best = one
+-		if best == null:
+-			return _keep_post(kite)
+-		if person.rival != best:
+-			person.rival = best
+-			# What he remembers of the other one.
+-			person._past.clear()
+-			person._past_velocity.clear()
+-		var asked := person.think(kite, delta)
+-		if way == "hunts" or _is_mine(best, kite):
+-			return asked
+-		# He saves his shots for whoever is attacking her.
+-		return _keep_post(kite)
+-
+-	func _worth(one: Raider, kite: Node3D) -> float:
+-		return one._kite.position.distance_to(ilka.position) - (1000.0 if one.open and (way == "hunts" or _is_mine(one, kite)) else 0.0)
+-
+-	## Attacking her, and in front of him.
+-	func _is_mine(one: Raider, kite: Node3D) -> bool:
+-		var off := one._kite.position - kite.position
+-		return one.state in [Rival.DIVE, Rival.WARN, Rival.VOLLEY] and off.length() < 220.0 and rad_to_deg((-kite.basis.z).angle_to(off)) < 75.0
+-
+-	func _keep_post(kite: Node3D) -> KiteInput:
+-		var her: Vector3 = Rival._flat(-ilka.basis.z)
+-		var post := ilka.position - her * 170.0 + Vector3.UP * 45.0
+-		var ahead := (kite.position - post).dot(her)
+-		var wish := Steering.toward(kite, post + her * maxf(120.0, ahead + 120.0) if post.distance_to(kite.position) < 90.0 else post)
+-		wish.z = clampf((float(kite.get(&"speed")) - (22.0 if ahead > 0.0 else 30.0)) * 0.3, 0.0, 1.0)
+-		return Steering.ask(kite, wish)
+-
+-
+-## Nobody helps her: each volley that hits costs a third, she falls at the third, and nobody ever fights the player.
++			if is_instance_valid(one._kite) and one.state in ATTACK:
++				his = one
++		_wander += _wander * (-delta / 0.4) + Vector2(chance.randfn(), chance.randfn()) * float(skill["wander"]) * sqrt(2.0 * delta / 0.4)
++		if his == null:
++			if _heard > 0.0:
++				_over = _time
++				_begins = maxf(chance.randfn(skill["react"], skill["spread"]), 0.0)
++			_heard = -INF
++			misses = INF
++			doing = "near her"
++			return _keep_near(kite)
++		if _heard < 0.0:
++			_heard = _time
++			_late = maxf(chance.randfn(skill["react"], skill["spread"]), 0.0)
++			# Whoever misses the whistle hears it a second later.
++			_late += 1.0 if chance.randf() < skill["miss"] else 0.0
++			forget()
++			_circles = false
++			_side = -_side
++		var asked := at_him(kite, his._kite, delta)
++		if _time - _heard < _late:
++			doing = "has not noticed"
++			return _keep_near(kite)
++		doing = "at him"
++		return asked
++
++	func forget() -> void:
++		_past.clear()
++		_past_velocity.clear()
++		_last_aim = Vector3.ZERO
++
++	func at_him(kite: Node3D, him: Node3D, delta: float) -> KiteInput:
++		var model: FlightModel = kite.get(&"model")
++		var ahead := -kite.basis.z
++		var velocity: Vector3 = him.get(&"velocity")
++		misses = _miss(kite.position, ahead, him.position, velocity)
++		_past.append(him.position)
++		_past_velocity.append(velocity)
++		var lag: float = skill["lag"]
++		if lag > 0.0 and rad_to_deg(ahead.angle_to(him.position - kite.position)) > 55.0:
++			lag += 0.35
++		var back := maxi(0, _past.size() - 1 - roundi(lag / delta))
++		var seen := _past[back] + _past_velocity[back] * lag * 0.7
++		var aim := (seen + _past_velocity[back] * _bolt_time(kite.position, seen, _past_velocity[back]) * float(skill["lead"]) - kite.position).normalized()
++		var right := ahead.cross(Vector3.UP).normalized()
++		var wish := (aim + right * deg_to_rad(_wander.x) + right.cross(ahead) * deg_to_rad(_wander.y)).normalized()
++		var flat := Vector2(him.position.x - kite.position.x, him.position.z - kite.position.z).length()
++		var apart := rad_to_deg(ahead.angle_to(him.position - kite.position))
++		# Beside or over him no turn brings the nose round: away in a circle first, he flies on meanwhile.
++		if flat < 35.0 and apart > 50.0:
++			_circles = true
++		elif flat > 50.0:
++			_circles = false
++		var narrow := maxf(cos(model.pitch), 0.3)
++		var turn := Vector2(ahead.x, ahead.z).angle_to(Vector2(wish.x, wish.z))
++		var rise := asin(clampf(wish.y, -1.0, 1.0))
++		var rate := Vector2(turn * narrow, 0.0) * float(skill["gain"])
++		if absf(turn) > deg_to_rad(25.0):
++			# In the turn the nose goes a little down, more the slower he is.
++			rise = minf(rise, deg_to_rad(-clampf((30.0 - model.speed) * 3.0, 0.0, 20.0)))
++		elif model.speed < 20.0:
++			rise = minf(rise, 0.0)
++		elif skill["wander"] == 0.0 and _last_aim != Vector3.ZERO:
++			# He goes along with the raider and does not lag behind him.
++			rate.x += Vector2(_last_aim.x, _last_aim.z).angle_to(Vector2(aim.x, aim.z)) / delta * narrow
++			rate.y += (asin(clampf(aim.y, -1.0, 1.0)) - asin(clampf(_last_aim.y, -1.0, 1.0))) / delta
++		_last_aim = aim
++		if _circles:
++			rate = Vector2(_side * 9.0, 0.0)
++			rise = clampf((him.position.y + 8.0 - kite.position.y) / 40.0, deg_to_rad(-25.0), deg_to_rad(5.0))
++		rate.y += (rise - model.pitch) * float(skill["gain"])
++		var asked := KiteInput.new()
++		# Near enough: he stays behind him instead of flying past.
++		var closing := (kite.get(&"velocity") as Vector3).dot(ahead) - velocity.dot(ahead)
++		if apart < 30.0 and flat < 45.0 and closing > (flat - 40.0) * 0.5 and model.speed > 18.0:
++			asked.spread = 1.0
++		asked.steer = (rate / model.turn_rate(model.speed)).clamp(-Vector2.ONE, Vector2.ONE)
++		if skill["wander"] == 0.0:
++			asked.fire = misses < SURE
++		else:
++			asked.fire = seen.distance_to(kite.position) < 60.0 and rad_to_deg(ahead.angle_to(aim)) < float(skill["cone"])
++		return asked
++
++	## s until a bolt from here meets somebody who flies on like this.
++	func _bolt_time(from: Vector3, at: Vector3, velocity: Vector3) -> float:
++		var time := 0.0
++		for i in 5:
++			time = (at + velocity * time - from).length() / bolt_speed
++		return time
++
++	func _miss(from: Vector3, way: Vector3, at: Vector3, velocity: Vector3) -> float:
++		var off := at - from
++		var closing := velocity - way * bolt_speed
++		var when := -off.dot(closing) / closing.length_squared()
++		return (off + closing * when).length() if when > 0.0 and when < reach else INF
++
++	## Straight on with her. Below his height he climbs with the nose up at 20 to 22 m/s, and spare speed becomes height
++	## too; at his height he keeps his place. People begin late, and their nose and way are as unsteady as their aim.
++	func _keep_near(kite: Node3D) -> KiteInput:
++		var speed := float(kite.get(&"speed"))
++		var hers: Vector3 = ilka.get(&"velocity")
++		var along := Vector3(hers.x, 0.0, hers.z).normalized()
++		var across := along.cross(Vector3.UP)
++		var off := kite.position - ilka.position
++		var way := along * 80.0 - across * clampf(off.dot(across), -60.0, 60.0)
++		var ahead := -kite.basis.z
++		var turn := rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(way.x, way.z))) + _wander.x
++		var nose := clampf((_height - off.y) * 0.8, -10.0, 8.0)
++		var spread := clampf((speed - clampf(22.0 + (place - off.dot(along)) * 0.2, 20.0, 30.0)) * 0.5, 0.0, 1.0)
++		if not climbs:
++			_height = minf(_height, off.y) if _time - _over < 0.5 else _height
++		if climbs and off.y < _height - 4.0:
++			spread = 0.0
++			nose = clampf(8.5 + (speed - 21.0) * 3.0, -8.0, 25.0) if _time - _over > _begins else 0.0
++		return Steering.ask(kite, Vector3(turn / 28.0, nose + _wander.y, spread))
++
++
++## The defender's aim alone, before any fight: somebody flies straight on 60 m ahead, level, then sinking and across.
++func test_aim(t: Check) -> void:
++	for how: Array in [["straight ahead", 0.0, 0.0], ["40 degrees across", 40.0, 0.0], ["his nose 20 degrees off", 0.0, 20.0]]:
++		Game.start_flight("first_flight", 1)
++		var world := Game.world
++		var defender := Defender.new("perfect")
++		var kite := world.add_kite(&"mark", Mark.new(), {"position": [0, HIGH, -60], "yaw": how[1], "speed": 32})
++		var aiming := Aiming.new()
++		aiming.defender = defender
++		aiming.him = kite
++		world.player.pilot = aiming
++		world.put(world.player, {"position": [0, HIGH, 0], "yaw": how[2], "speed": 32})
++		var count := {"fired": 0, "hits": 0}
++		var fired := func(by: Node3D, _at: Vector3, _way: Vector3) -> void: count["fired"] += int(by == world.player)
++		var hit := func(_mark: Node3D, by: Node3D, _damage: float, _at: Vector3) -> void: count["hits"] += int(by == world.player)
++		Events.bolt_fired.connect(fired)
++		Events.bolt_hit.connect(hit)
++		for i in 60 * 5:
++			kite.set(&"hull", 1000.0)
++			await t.tree.physics_frame
++		aiming.him = null
++		await t.ticks(60 * 2)
++		Events.bolt_fired.disconnect(fired)
++		Events.bolt_hit.disconnect(hit)
++		print("METAL AIM %s: %d bolts, %d hit" % [how[0], count["fired"], count["hits"]])
++		t.ok(count["fired"] >= 5 and count["hits"] >= 0.9 * count["fired"], "%s: %d of %d bolts hit" % [how[0], count["hits"], count["fired"]])
++		Game.to_title()
++
++
++class Aiming:
++	extends RefCounted
++	var defender: Defender
++	var him: Node3D
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		return defender.at_him(kite, him, delta) if him != null else KiteInput.new()
++
++
++## Nobody helps her: each thief takes a third, she falls at the third, and nobody ever does anything to the player.
+ func test_she_falls_at_the_third(t: Check) -> void:
+-	var seen := {"left": [], "at_you": 0, "hits": 0}
++	var seen := {"left": [], "at_you": 0, "count": 0}
+ 	var warned := func(_kite: Node3D, whom: Node3D) -> void: seen["at_you"] += int(whom == Game.world.player)
+ 	Events.attack_warned.connect(warned)
+ 	var world := _world(Straight.new())
+ 	var ilka: Guarded = world["ilka"]
+-	ilka.volley_hit.connect(func(count: int) -> void: seen["hits"] = count)
+ 	var kite: Node3D = world["kite"]
+-	_wave(kite)
+-	var before := 0
+-	for i in 60 * 240:
+-		await t.tree.physics_frame
+-		if seen["hits"] > before and i % 60 == 0:
+-			before = seen["hits"]
+-			seen["left"].append(roundi(float(kite.get(&"hull"))))
+-		if kite.get(&"fallen") == true:
+-			break
++	ilka.volleys_most = VOLLEYS
++	_leg(world, 0.0)
++	ilka.volley_hit.connect(func(count: int) -> void: seen["count"] = count)
++	var side := 1.0
++	for i in 3:
++		var raider := _thief(kite, "one_%d" % i, side, FIRST)
++		side = -side
++		while raider.state != Raider.HOME and raider._time < 40.0:
++			await t.tree.physics_frame
++		seen["left"].append(roundi(float(kite.get(&"hull"))))
+ 	Events.attack_warned.disconnect(warned)
++	t.equal(seen["left"], [80, 40, 0], "a third each")
+ 	t.ok(kite.get(&"fallen") == true, "she falls when nobody helps her")
+-	t.equal(seen["hits"], 3, "at the third volley")
+-	t.equal(seen["left"].slice(0, 2), [80, 40], "a third each")
++	t.equal(seen["count"], 3, "at the third")
+ 	t.equal(seen["at_you"], 0, "nobody whistles at the player")
+ 	Game.to_title()
+ 
+ 
+-func test_raider_after_metal(t: Check) -> void:
+-	var world := _world(Straight.new())
+-	var raider := _wave(world["kite"])[0]
+-	await t.ticks(2)
+-	t.near(float(raider._kite.get(&"hull")), Rules.num("fight.metal_raider_hull"), 0.01, "his own hull")
+-	Game.world.remove_kite(world["kite"])
+-	await t.ticks(60 * 20)
+-	t.ok(raider.target == null and raider.state not in Rival.ATTACKING, "she is gone, and he leaves you in peace")
+-	Game.to_title()
++## He drops back to her, whistles, flies beside her and has it; hit before that, he has nothing.
++func test_thief(t: Check) -> void:
++	for hit_in: StringName in [&"", Raider.APPROACH, Rival.WARN]:
++		var world := _world(Straight.new())
++		var ilka: Guarded = world["ilka"]
++		var kite: Node3D = world["kite"]
++		ilka.volleys_most = VOLLEYS
++		_leg(world, 0.0)
++		var raider := _thief(kite, "one", 1.0, FIRST)
++		var gone := [0]
++		raider.flew_home.connect(func() -> void: gone[0] += 1)
++		var whistle := -1.0
++		var shots := [0]
++		var fired := func(by: Node3D, _at: Vector3, _way: Vector3) -> void: shots[0] += int(by == raider._kite)
++		Events.bolt_fired.connect(fired)
++		var slowest := 99.0
++		var last := Vector3.ZERO
++		while raider._time < 40.0 and raider.state != Raider.HOME:
++			await t.tree.physics_frame
++			slowest = minf(slowest, raider._speed if raider._speed > 0.0 else 99.0)
++			last = kite.basis.inverse() * (raider._kite.position - kite.position)
++			if raider.state == Rival.WARN and whistle < 0.0:
++				whistle = raider._time
++				t.near(-last.z, 45.0, 3.0, "m ahead of her, there he whistles")
++			if raider.state == hit_in and raider._time > (whistle + 1.0 if hit_in == Rival.WARN else 1.0):
++				Events.bolt_hit.emit(raider._kite, Game.world.player, 7.0, raider._kite.position)
++		var player_marks: Array[Node3D] = (Game.world.player as Kite).bolt_marks()
++		t.ok(kite not in player_marks and raider._kite in player_marks, "your bolts reach him, never her")
++		t.equal(raider.state, Raider.HOME, "he goes home")
++		t.equal(gone[0], 1, "and says so once")
++		t.equal(ilka.volleys, 1 if hit_in == &"" else 0, "times she lost something")
++		t.ok(slowest > Rules.num("flight.stall_speed"), "he never stalls: %.1f m/s" % slowest)
++		if hit_in == &"":
++			t.near(raider._time - whistle, raider.warning_seconds(), 0.1, "s from whistle to theft")
++			t.ok(absf(last.x - ASIDE) < 6.0 and absf(last.z) < 10.0 and absf(last.y) < 8.0, "beside her when he takes it: %s" % last)
++			print("METAL THIEF beside her at %s, whistle after %.1f s, slowest %.1f m/s" % [last, whistle, slowest])
++		var far := raider._kite.position.distance_to(kite.position)
++		await t.ticks(60 * 15)
++		t.equal(raider.state, Raider.HOME, "for good")
++		t.ok(raider._kite.position.distance_to(kite.position) > far + 100.0, "away from her")
++		t.equal(shots[0], 0, "he never shoots")
++		Events.bolt_fired.disconnect(fired)
++		Game.to_title()
+ 
+ 
+ func test_waves(t: Check) -> void:
+@@ -104,91 +311,159 @@ func test_waves(t: Check) -> void:
+ 		return
+ 	var fights := maxi(int(OS.get_environment("KITEWAKE_FIGHTS")), 1)
+ 	for who: String in people:
+-		var saved := 0
+-		var lost_at: Array[int] = []
++		var clean := 0
++		var home := 0
+ 		var times: Array[int] = []
+-		var hits: Array[int] = []
+-		var off := 0
++		var lost: Array = []
++		var all := [0, 0]
++		var up: Array = []
+ 		for number in fights:
+-			var how := await _fight(t, who, number + 1)
+-			saved += int(how["saved"])
+-			if not how["saved"]:
+-				lost_at.append(how["wave"])
+-			times.append_array(how["times"])
+-			hits.append_array(how["hits"])
+-			off += how["driven_off"]
+-			print("METAL FIGHT %s %d: %s, wave %d, seconds a wave %s, volleys that hit her in each %s, driven off %d" % [who, number + 1, "saved" if how["saved"] else "lost", how["wave"], how["times"], how["hits"], how["driven_off"]])
++			var how := await _fight(who, number)
++			clean += int(how["home"] and how["lost"].is_empty())
++			home += int(how["home"])
++			times.append(how["time"])
++			lost.append_array(how["lost"])
++			all[0] += how["stopped"]
++			all[1] += how["attacks"]
++			up.append_array(how["up"])
++			print("METAL FIGHT %s %d, %.0f m ahead of her: %s after %d s, lost [wave, s] %s, waves %s s, stopped %d of %d, before the whistle %d" % [who, number + 1, PLACES[number % 3], "home" if how["home"] else "not home", how["time"], how["lost"], how["waves"], how["stopped"], how["attacks"], how["early"]])
+ 		times.sort()
+-		print("METAL %s: saved her in %d of %d, lost in waves %s, median wave %d s, longest %d s, volleys that hit her a wave %.1f, driven off %d" % [who, saved, fights, lost_at,
+-				times[times.size() / 2] if not times.is_empty() else -1, times.max() if not times.is_empty() else -1, hits.reduce(func(a: int, b: int) -> int: return a + b, 0) / maxf(hits.size(), 1.0), off])
++		up.sort()
++		print("METAL %s: height at the whistle median %d, lowest %d; home without losing a wave %d, home within 7 minutes %d of %d, median %d s, attacks stopped %d of %d, lost %s" % [who, up[up.size() / 2] if not up.is_empty() else 0, up[0] if not up.is_empty() else 0, clean, home, fights, times[times.size() / 2], all[0], all[1], lost])
+ 	t.ok(true, "flown")
+ 
+ 
+-func _fight(t: Check, who: String, number: int) -> Dictionary:
+-	var how := {"saved": false, "wave": 1, "times": [], "hits": [], "driven_off": 0}
+-	var defender := Defender.new()
+-	var world := _world(Straight.new() if who == "asleep" else defender)
+-	var ilka: Guarded = world["ilka"]
+-	var kite: Node3D = world["kite"]
+-	defender.ilka = kite
+-	defender.way = "hunts" if who.begins_with("hunts") else "guards"
+-	if who != "asleep":
+-		defender.person.skill = Duel.PEOPLE[who.get_slice(" ", who.get_slice_count(" ") - 1)]
+-	defender.person.plan = Duel.CHASE
+-	defender.person.slips = false
+-	defender.person.bystander = true
+-	defender.person.set(&"keeps_speed", true)
+-	defender.person.chance.seed = hash("metal %s %d" % [who, number])
+-	for wave in int(Rules.num("fight.waves")):
+-		how["wave"] = wave + 1
++## Three waves, a lost one again from its beginning, at most seven minutes. Nobody there: until she falls.
++func _fight(who: String, number: int) -> Dictionary:
++	var how := {"home": false, "time": 0, "lost": [], "waves": [], "attacks": 0, "stopped": 0, "early": 0, "up": []}
++	var trace := OS.has_environment("KITEWAKE_TRACE")
++	var defender := Defender.new(who)
++	defender.chance.seed = hash("metal %s %d" % [who, number])
++	defender.place = PLACES[number % 3]
++	var dice := RandomNumberGenerator.new()
++	dice.seed = hash("start %d" % number)
++	var count := {"fired": 0}
++	var fired := func(by: Node3D, _at: Vector3, _way: Vector3) -> void: count["fired"] += int(by == Game.world.player)
++	Events.bolt_fired.connect(fired)
++	var tree: SceneTree = Engine.get_main_loop()
++	var seconds := 0.0
++	var wave := 0
++	var world := {}
++	while wave < 3 and seconds < HOME_IN:
++		if world.is_empty():
++			world = _world(Straight.new() if who == "asleep" else defender)
++			(world["ilka"] as Guarded).volleys_most = VOLLEYS
++			_leg(world, 0.0)
++			var she: Node3D = world["kite"]
++			defender._height = 20.0
++			Game.world.put(Game.world.player, {"position": [she.position.x + dice.randf_range(-20.0, 20.0), she.position.y + 20.0, she.position.z - defender.place], "yaw": 0, "speed": 30})
++		var ilka: Guarded = world["ilka"]
++		var kite: Node3D = world["kite"]
++		var me: Node3D = Game.world.player
++		defender.ilka = kite
+ 		ilka.mend()
+-		var raiders := _wave(kite, wave)
+-		for one in raiders:
+-			one.state_changed.connect(func(_from: StringName, _to: StringName, why: String) -> void: how["driven_off"] += int(why == "driven off"))
+-		defender.raiders.assign(raiders)
++		var raiders: Array[Raider] = []
++		defender.raiders = raiders
++		var side := 1.0 if dice.randf() < 0.5 else -1.0
++		var now: Dictionary = {}
+ 		var ticks := 0
+-		while ticks < 60 * MOST and kite.get(&"fallen") != true and raiders.any(func(one: Raider) -> bool: return one.state != Rival.FALL):
+-			await t.tree.physics_frame
++		while kite.get(&"fallen") != true and ticks < 60 * MOST:
++			if raiders.is_empty():
++				for i in WAVE:
++					raiders.append(_thief(kite, "%d_%d" % [wave, i], side, FIRST + i * APART))
++					side = -side
++			elif raiders.all(func(one: Raider) -> bool: return one.state in [Rival.FALL, Raider.HOME]):
++				break
++			await tree.physics_frame
+ 			ticks += 1
+-			if OS.has_environment("KITEWAKE_TRACE") and ticks % 60 == 0:
+-				var you := Game.world.player
+-				print("NOTE wave %d %3d s, you %.0f m from her, up %.0f, %.0f m/s, shots %.0f; %s; volleys %d" % [wave + 1, ticks / 60, you.position.distance_to(kite.position), you.position.y - kite.position.y, you.get(&"speed"), you.get(&"shots"), raiders.map(func(one: Raider) -> String: return "%s%s %.0f m from you, %.0f from her, off your nose %.0f, hull %.0f" % [one.state, " OPEN" if one.open else "", one._kite.position.distance_to(you.position), one._kite.position.distance_to(kite.position), rad_to_deg((-you.basis.z).angle_to(one._kite.position - you.position)), one._kite.get(&"hull")]), ilka.volleys])
+-		how["times"].append(roundi(ticks / 60.0))
+-		how["hits"].append(ilka.volleys)
++			for one in raiders:
++				if one.state == Rival.WARN and now.is_empty():
++					var off := me.position - kite.position
++					now = {"by": one, "at": ticks, "could": -1.0, "close": -1.0, "along": off.dot(-kite.basis.z), "up": off.y, "speed": float(me.get(&"speed")), "fired": count["fired"], "volleys": ilka.volleys,
++							"far": one._kite.position.distance_to(me.position), "nose": rad_to_deg((-me.basis.z).angle_to(one._kite.position - me.position))}
++			if not now.is_empty():
++				var his: Raider = now["by"]
++				if now["could"] < 0.0 and his.state == Rival.WARN and defender.misses < Defender.SURE:
++					now["could"] = (ticks - now["at"]) / 60.0
++				if now["close"] < 0.0 and his.state == Rival.WARN and his._kite.position.distance_to(me.position) < 60.0:
++					now["close"] = (ticks - now["at"]) / 60.0
++				if his.state in [Raider.HOME, Rival.FALL] or kite.get(&"fallen") == true:
++					var stopped: bool = his._struck > 0
++					how["up"].append(roundi(now["up"]))
++					print("METAL ATTACK %s %d wave %d: he is %.0f m ahead of her, %.0f above, %.0f m/s, raider %.0f m away, %.0f degrees off his nose; %s; within 60 m after %.1f s; bolts %d; %s after %.1f s" % [who, number + 1, wave + 1, now["along"], now["up"], now["speed"], now["far"], now["nose"],
++							"could hit %.1f s before he had it" % (his.warning_seconds() - now["could"]) if now["could"] >= 0.0 else "could never hit", now["close"], count["fired"] - now["fired"], "stopped" if stopped else "NOT stopped", (ticks - now["at"]) / 60.0])
++					now = {}
++			if trace and ticks % 30 == 0:
++				print("NOTE w%d %5.1f %s, %.0f m ahead of her, up %.0f, %.0f m/s, shots %.0f; %s; volleys %d" % [wave + 1, ticks / 60.0, defender.doing, (me.position - kite.position).dot(-kite.basis.z), me.position.y - kite.position.y, me.get(&"speed"), me.get(&"shots"),
++						raiders.filter(func(one: Raider) -> bool: return one.state not in [Rival.FALL, Raider.HOME]).map(func(one: Raider) -> String: return "%s %.0f m, nose %.0f, up %.0f, %.0f from her, %.0f m/s" % [one.state, one._kite.position.distance_to(me.position), rad_to_deg((-me.basis.z).angle_to(one._kite.position - me.position)), one._kite.position.y - me.position.y, one._kite.position.distance_to(kite.position), one._kite.get(&"speed")]), ilka.volleys])
++		seconds += ticks / 60.0
++		for one in raiders:
++			how["stopped"] += int(one._struck > 0)
++			how["attacks"] += int(one._struck > 0 or one.state == Raider.HOME)
++			how["early"] += int(one._struck > 0 and one._warned_at < 0.0)
+ 		if kite.get(&"fallen") == true or ticks >= 60 * MOST:
++			how["lost"].append([wave + 1, roundi(ticks / 60.0)])
+ 			Game.to_title()
+-			return how
+-		defender.raiders.clear()
+-		await t.ticks(60 * 4)
++			world = {}
++			if who == "asleep":
++				break
++			continue
++		how["waves"].append(roundi(ticks / 60.0))
++		wave += 1
++		defender.raiders = []
++		if wave < 3:
++			# A wide bend between two waves, then straight on again.
++			_leg(world, 90.0 if dice.randf() < 0.5 else -90.0)
++			for i in 60 * 25:
++				await tree.physics_frame
++			seconds += 25.0
+ 		for one in raiders:
+ 			if is_instance_valid(one._kite):
+ 				Game.world.remove_kite(one._kite)
+-	how["saved"] = true
++	Events.bolt_fired.disconnect(fired)
++	how["home"] = wave >= 3 and seconds <= HOME_IN
++	how["time"] = roundi(seconds)
+ 	Game.to_title()
+ 	return how
+ 
+ 
++## Her way from here: a bend of so many degrees with a radius of 330 m, about 23 s, then straight on.
++func _leg(world: Dictionary, bend: float) -> void:
++	var ilka: Guarded = world["ilka"]
++	var kite: Node3D = world["kite"]
++	var way := -kite.basis.z
++	way = Vector3(way.x, 0.0, way.z).normalized()
++	var at := Vector3(kite.position.x, HIGH, kite.position.z)
++	var path := PackedVector3Array()
++	for i in 9 if bend != 0.0 else 0:
++		way = way.rotated(Vector3.UP, deg_to_rad(bend / 9.0))
++		at += way * 330.0 * absf(deg_to_rad(bend / 9.0))
++		path.append(at)
++	for i in 8:
++		at += way * 400.0
++		path.append(at)
++	ilka.path.assign(Array(path))
++	ilka._next = 0
++
++
++## Ahead of her, beside her way, flying as she does. KITEWAKE_STEAL: other s from whistle to theft.
++func _thief(ilka: Node3D, named: String, side: float, ahead: float) -> Raider:
++	var raider := Raider.new()
++	raider.setup({"bird": "gannet", "target": "ilka", "ignores_you": true, "busy_is_open": true})
++	if OS.has_environment("KITEWAKE_STEAL"):
++		raider._known[&"warning_time"] = float(OS.get_environment("KITEWAKE_STEAL"))
++	var way := Vector3(-ilka.basis.z.x, 0.0, -ilka.basis.z.z).normalized()
++	var at := ilka.position + way * ahead + way.cross(Vector3.UP) * side * ASIDE
++	raider._kite = Game.world.add_kite(StringName("metal_%s" % named), raider, {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(-way.x, -way.z)), "speed": 17})
++	return raider
++
++
+ func _world(pilot: RefCounted) -> Dictionary:
+ 	Game.start_flight("first_flight", 1)
+ 	var world := Game.world
+ 	world.player.pilot = pilot
+-	world.put(world.player, {"position": [30, HIGH + 45, 170], "yaw": 0, "speed": 32})
++	world.put(world.player, {"position": [30, HIGH + 50, 200], "yaw": 0, "speed": 32})
+ 	var ilka := Guarded.new()
+ 	# Round and round, far above all rock.
+ 	ilka.setup({"path": [[0, HIGH, -300], [250, HIGH, -550], [500, HIGH, -300], [250, HIGH, 0]], "loop": true})
+ 	return {"ilka": ilka, "kite": world.add_kite(&"ilka", ilka, {"position": [0, HIGH, 0], "yaw": 0, "speed": 24})}
+-
+-
+-func _wave(ilka: Node3D, wave := 0) -> Array[Raider]:
+-	var out: Array[Raider] = []
+-	for i in int(Rules.num("fight.wave_size")):
+-		var raider := Raider.new()
+-		raider.setup({"bird": "gannet", "target": "ilka", "ignores_you": true, "busy_is_open": true})
+-		if OS.get_environment("KITEWAKE_METAL") == "usual":
+-			# As the raiders of other flights whistle, to compare.
+-			raider._known.merge({&"warning_time": Rules.num("first_rival.warning_time"), &"attack_distance_max": 100.0, &"metal_pause": 0.0}, true)
+-		var way := Vector3.BACK.rotated(Vector3.UP, wave * 1.7 + i * 0.5) * 330.0
+-		var at := ilka.position + way + Vector3.UP * 60.0
+-		raider._kite = Game.world.add_kite(StringName("metal_%d_%d" % [wave, i]), raider, {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(way.x, way.z)), "speed": 32})
+-		out.append(raider)
+-	return out

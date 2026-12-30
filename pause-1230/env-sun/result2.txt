@@ -1,0 +1,97 @@
+/dev/vda        252G   68G  1.5G  98% /
+bake exit 0
+BAKED sunday: rock 60000 and 11000 triangles, things 59640, cloth 12939, 384 built things, 74 boxes, 14.2 s
+BAKED warm_rock_a: rock 9308 and 1784 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED warm_rock_b: rock 9416 and 1804 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.0 s
+BAKED soft sunday: rock 104574 and 0 triangles, things 42500, cloth 12939, 107282 tufts in 1429 fields, 14.7 s
+BAKED soft warm_rock_a: rock 9308 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.1 s
+BAKED soft warm_rock_b: rock 9416 and 0 triangles, things 0, cloth 0, 0 tufts in 0 fields, 0.1 s
+== test_zz_doors.gd:test_doors
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE doorstep: 38 doors, 0 wrong; drop in m: 0.0: 36, 0.2: 2
+NOTE doorstep_low: 35 doors, 0 wrong; drop in m: 0.0: 33, 0.2: 2
+NOTE halfloaf: 103 doors, 0 wrong; drop in m: 0.0: 34, 0.2: 69
+NOTE ladle: 44 doors, 0 wrong; drop in m: 0.0: 8, 0.2: 36
+NOTE long_breath: 15 doors, 0 wrong; drop in m: 0.0: 5, 0.2: 10
+NOTE shrug: 43 doors, 0 wrong; drop in m: 0.0: 24, 0.2: 19
+NOTE sunday sunday_low at (42.2, 14.0, 35.7): -0.21 m
+NOTE sunday sunday_long at (37.5, 26.9, 23.9): 0.20 m
+NOTE sunday sunday_long at (49.7, 26.4, 22.6): 38.90 m
+NOTE sunday sunday_long at (56.7, 26.5, 8.900001): 0.25 m
+NOTE sunday sunday_long at (49.7, 26.4, 22.6): 39.07 m
+NOTE sunday: 36 doors, 5 wrong; drop in m: -0.2: 1, 0.0: 24, 0.2: 9, 38.8: 1, 39.0: 1
+FAIL test_zz_doors.gd:test_doors
+     5 doors nobody can walk out of
+TIME 9103 test_zz_doors.gd:test_doors FAIL
+CHECKS passed=0 failed=1
+exit 1
+== test_zz_sunday.gd:test_zz_ways
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE way12 -120 m: ["sunday/Rock"] allowed
+NOTE way12 -85 m: ["sunday/Rock"] allowed
+NOTE way12 -80 m: ["sunday/Rock"] allowed
+NOTE way12 -75 m: ["sunday/Rock"] allowed
+NOTE way12 -70 m: ["sunday/Rock"] allowed
+NOTE way12 -65 m: ["sunday/Rock"] allowed
+NOTE way12 -60 m: ["sunday/Rock"] allowed
+NOTE way12 box at (74.0, 164.0, 2084.0): []
+NOTE way12 box at (74.0, 166.5, 2049.0): []
+NOTE echo wall at x 66: (66.0, 162.0, 2036.143)
+NOTE echo wall at x 74: (74.0, 162.0, 2036.503)
+NOTE echo wall at x 82: (82.0, 162.0, 2037.509)
+NOTE 12 before_sunday: []
+NOTE 14 column 65 m, y 190 to 335: []
+NOTE 14 chimney top: (9.999959, 186.9813, 2060.0)
+NOTE 14 lamp roof top: (100.0, 213.0, 2000.0); ground beside: (103.5, 213.0, 2000.0)
+NOTE 14 round the lamp from 21 m out, y 226 to 274: 0 hits
+NOTE 14 start: []
+NOTE 14 raider_a: []
+NOTE 14 raider_b: []
+NOTE 14 checkpoint: []
+NOTE 14 raider_a again: []
+NOTE 14 raider_b again: []
+NOTE unfinished/nobody_saw: 462 points near Sunday, hits {  }
+NOTE spring: 34 points near Sunday, hits {  }
+NOTE three_behind: 1 points near Sunday, hits {  }
+NOTE WAYS wrong: 0
+CHECKS passed=1 failed=0
+exit 0
+== test_zz_sunday.gd:test_zz_mirror
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE mirror the_letter (74.0, 190.0, 2230.0): 7 draws, 98602 triangles
+NOTE mirror the_letter (-60.0, 230.0, 2130.0): 8 draws, 128854 triangles
+NOTE mirror the_letter (210.0, 230.0, 1900.0): 6 draws, 92766 triangles
+NOTE mirror the_letter (70.0, 262.0, 1780.0): 6 draws, 92766 triangles
+NOTE mirror unfinished/lamp_at_sunday (-110.0, 200.0, 2090.0): 11 draws, 96766 triangles
+NOTE mirror unfinished/zz_alive (-60.0, 230.0, 2130.0): 8 draws, 129058 triangles
+CHECKS passed=1 failed=0
+exit 0
+== test_zz_sunday.gd:test_zz_look
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+NOTE picture 01approach: 109 draws, 507030 triangles
+NOTE picture 02harbour: 136 draws, 560054 triangles
+NOTE picture 03deck: 140 draws, 571102 triangles
+NOTE picture 04street: 47 draws, 362141 triangles
+NOTE picture 05street_east: 99 draws, 339678 triangles
+NOTE picture 06above: 114 draws, 540366 triangles
+NOTE picture 07school: 95 draws, 544713 triangles
+NOTE picture 08shore13: 91 draws, 352752 triangles
+NOTE picture 09dyers: 96 draws, 640538 triangles
+NOTE picture 10north: 90 draws, 347051 triangles
+NOTE picture 11alive_approach: 114 draws, 508184 triangles
+NOTE picture 12alive_street: 54 draws, 364955 triangles
+NOTE picture 13alive_dyers: 95 draws, 624934 triangles
+NOTE picture 14night: 105 draws, 345816 triangles
+NOTE picture 15dusk12: 101 draws, 620018 triangles
+NOTE picture 17back: 89 draws, 270011 triangles
+NOTE picture 18hill: 115 draws, 556009 triangles
+NOTE picture 16warm_rock: 58 draws, 320128 triangles
+CHECKS passed=1 failed=0
+exit 0
+tests exit 1
+FAIL test_sky_doors.gd:test_doors
+     5 doors nobody can walk out of
+slowest: test_core_preparing.gd:test_drawn_look_comes_before_preparing 68.1 s, test_sky_world.gd:test_drawn_heaviest_places 66.8 s, test_sky_world.gd:test_drawn_mirror 39.5 s, test_core_preparing.gd:test_no_new_way_of_drawing_in_flight 39.2 s, test_core_preparing.gd:test_drawn_preparing 35.0 s
+1 FAILED, 32 passed in 192 s
+/dev/vda        252G   66G  3.4G  96% /
+ALLDONE

@@ -1,0 +1,26 @@
+== test_flights_nobody_saw.gd:test_rushing_is_seen, 15 s, code 1
+NOTE rushes, how nearly seen in each step: { "": { "most": 0.0, "caught": 0, "by": "" }, "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.0, "caught": 0, "by": "" }, "cloud_3": { "most": 0.0, "caught": 0, "by": "" }, "cloud_4": { "most": 0.0, "caught": 0, "by": "" }, "wait": { "most": 0.0, "caught": 0, "by": "" }, "behind": { "most": 1.0, "caught": 0, "by": "patrol_3" }, "weather": { "most": 0.0, "caught": 0, "by": "" }, "shore": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, rushes: 111 s, ended true, steps at [6.4, 15.7, 24.9, 33.7, 68.9, 86.8, 101.8, 104.3], falls 0, knocks 0, where [], spoken ["100", "110", "120", "210", "130", "220", "190", "200"]
+NOTE nears, how nearly seen in each step: { "behind": { "most": 0.0, "caught": 0, "by": "" }, "weather": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, nears: 8 s, ended false, steps at [7.7], falls 0, knocks 0, where [], spoken ["210", "100", "110"]
+FAIL test_flights_nobody_saw.gd:test_rushing_is_seen
+     rushes does not come through unseen
+TIME 14206 test_flights_nobody_saw.gd:test_rushing_is_seen FAIL
+CHECKS passed=0 failed=1
+
+== test_flights_nobody_saw.gd:test_nobody_saw, 38 s, code 1
+NOTE careful, how nearly seen in each step: { "": { "most": 0.0, "caught": 0, "by": "" }, "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.0, "caught": 0, "by": "" }, "cloud_3": { "most": 0.0, "caught": 0, "by": "" }, "cloud_4": { "most": 0.77, "caught": 0, "by": "patrol_2" }, "wait": { "most": 0.08, "caught": 0, "by": "patrol_2" }, "behind": { "most": 0.36, "caught": 0, "by": "patrol_3" }, "weather": { "most": 1.0, "caught": 0, "by": "patrol_2" }, "shore": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, careful: 127 s, ended true, steps at [6.4, 15.7, 36.2, 53.9, 86.5, 98.1, 108.5, 113.9, 120.9], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "130", "210", "220", "140", "160", "160", "190", "200"]
+NOTE beginner, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.0, "caught": 0, "by": "" }, "cloud_3": { "most": 0.0, "caught": 0, "by": "" }, "cloud_4": { "most": 0.0, "caught": 0, "by": "" }, "wait": { "most": 0.0, "caught": 0, "by": "" }, "behind": { "most": 1.0, "caught": 0, "by": "patrol_3" }, "weather": { "most": 0.0, "caught": 0, "by": "" }, "shore": { "most": 0.0, "caught": 0, "by": "" }, "": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, beginner: 113 s, ended true, steps at [6.4, 15.7, 36.2, 47.7, 75.4, 88.9, 103.9, 106.4], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "210", "130", "190", "200"]
+NOTE clumsy, how nearly seen in each step: { "cloud_1": { "most": 0.0, "caught": 0, "by": "" }, "cloud_2": { "most": 0.0, "caught": 0, "by": "" }, "cloud_3": { "most": 0.0, "caught": 0, "by": "" }, "cloud_4": { "most": 0.72, "caught": 0, "by": "patrol_2" }, "wait": { "most": 0.0, "caught": 0, "by": "patrol_2" }, "behind": { "most": 0.91, "caught": 0, "by": "patrol_3" }, "weather": { "most": 1.0, "caught": 0, "by": "patrol_2" }, "shore": { "most": 0.0, "caught": 0, "by": "" }, "": { "most": 0.0, "caught": 0, "by": "" } }
+FLOWN Nobody Saw, clumsy: 132 s, ended true, steps at [6.4, 15.7, 36.2, 54.0, 86.7, 98.3, 108.0, 123.0, 125.4], falls 0, knocks 0, where [], spoken ["100", "110", "120", "any_astray_1", "130", "210", "140", "220", "190", "200"]
+FAIL test_flights_nobody_saw.gd:test_nobody_saw
+     beginner: 220 is said
+     beginner: 160 is said
+     clumsy: 160 is said
+TIME 36522 test_flights_nobody_saw.gd:test_nobody_saw FAIL
+CHECKS passed=0 failed=1
+
+2 NOT PASSED
+finished 1

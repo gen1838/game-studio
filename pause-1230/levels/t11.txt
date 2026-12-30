@@ -1,0 +1,42 @@
+FLOWN Wrong Note, clumsy 1: 600 s, ended false, steps at [], falls 1, hull lost to bolts 130, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "190"]
+FLOWN Wrong Note, clumsy 2: 254 s, ended true, steps at [174.0, 249.7], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, clumsy 3: 337 s, ended true, steps at [80.8, 333.1], falls 1, hull lost to bolts 100, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "140", "190", "210"]
+FLOWN Wrong Note, clumsy 4: 382 s, ended true, steps at [259.4, 377.8], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+FLOWN Wrong Note, clumsy 5: 314 s, ended true, steps at [176.7, 309.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140", "220", "230", "210"]
+FLOWN Wrong Note, beginner 1: 262 s, ended true, steps at [233.6, 258.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 2: 187 s, ended true, steps at [122.8, 182.7], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 3: 148 s, ended true, steps at [81.1, 143.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 4: 312 s, ended true, steps at [280.8, 308.3], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180", "220", "230", "210"]
+FLOWN Wrong Note, beginner 5: 227 s, ended true, steps at [198.6, 222.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 1: 140 s, ended true, steps at [80.1, 135.9], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 2: 117 s, ended true, steps at [81.9, 113.0], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 3: 141 s, ended true, steps at [80.3, 137.2], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 4: 143 s, ended true, steps at [80.6, 138.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, expert 5: 145 s, ended true, steps at [80.8, 140.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "220", "230", "210"]
+FLOWN Wrong Note, only the trap, beginner refuses 1: 234 s, ended false, steps at [233.6], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 2: 123 s, ended false, steps at [122.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 3: 81 s, ended false, steps at [81.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 4: 281 s, ended false, steps at [280.8], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the trap, beginner refuses 5: 199 s, ended false, steps at [198.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 1: 28 s, ended false, steps at [27.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 2: 26 s, ended false, steps at [26.1], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "180"]
+FLOWN Wrong Note, only the trap, beginner goes 3: 144 s, ended false, steps at [143.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the trap, beginner goes 4: 122 s, ended false, steps at [121.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the trap, beginner goes 5: 68 s, ended false, steps at [67.5], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "150", "120", "180"]
+FLOWN Wrong Note, the trap, beginner: seconds { "refuses": [81.1, 122.8, 198.6, 233.6, 280.8], "goes": [26.1, 27.5, 67.5, 121.7, 143.6] }, hull lost { "refuses": [0.0, 0.0, 0.0, 30.0, 30.0], "goes": [0.0, 0.0, 0.0, 30.0, 30.0] }
+FLOWN Wrong Note, only the trap, clumsy refuses 1: 300 s, ended false, steps at [], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "140", "180"]
+FLOWN Wrong Note, only the trap, clumsy refuses 2: 174 s, ended false, steps at [174.0], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "140", "150", "180"]
+FLOWN Wrong Note, only the trap, clumsy refuses 3: 81 s, ended false, steps at [80.8], falls 0, hull lost to bolts 0, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180"]
+FLOWN Wrong Note, only the trap, clumsy refuses 4: 259 s, ended false, steps at [259.4], falls 0, hull lost to bolts 60, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+FLOWN Wrong Note, only the trap, clumsy refuses 5: 177 s, ended false, steps at [176.7], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "120", "150", "180", "140"]
+FLOWN Wrong Note, only the trap, clumsy goes 1: 155 s, ended false, steps at [154.6], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the trap, clumsy goes 2: 300 s, ended false, steps at [], falls 2, hull lost to bolts 260, knocks 0, stalls 0, spoken ["100", "110", "130", "190", "200"]
+FLOWN Wrong Note, only the trap, clumsy goes 3: 153 s, ended false, steps at [153.2], falls 0, hull lost to bolts 30, knocks 0, stalls 0, spoken ["100", "110", "150", "180", "120", "140"]
+FLOWN Wrong Note, only the trap, clumsy goes 4: 300 s, ended false, steps at [], falls 2, hull lost to bolts 200, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "190", "200"]
+FLOWN Wrong Note, only the trap, clumsy goes 5: 172 s, ended false, steps at [171.6], falls 0, hull lost to bolts 90, knocks 0, stalls 0, spoken ["100", "110", "130", "150", "180"]
+FLOWN Wrong Note, the trap, clumsy: seconds { "refuses": [80.8, 174.0, 176.7, 259.4, 300.0], "goes": [153.2, 154.6, 171.6, 300.0, 300.0] }, hull lost { "refuses": [0.0, 30.0, 60.0, 60.0, 60.0], "goes": [30.0, 30.0, 90.0, 200.0, 260.0] }
+FAIL test_flights_wrong_note.gd:test_his_bell_is_a_trap
+     beginner: going to the bell costs hull
+CHECKS passed=1 failed=1
+
+played 827.414

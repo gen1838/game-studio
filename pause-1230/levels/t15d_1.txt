@@ -1,0 +1,37 @@
+FLOWN Answers Home, careful ["gran", "hob", "sten"]: 182 s, ended true, steps at [145.9, 180.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, careful ["sten", "gran", "hob"]: 195 s, ended true, steps at [154.4, 192.7], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-158, 242, 29), 13.9]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, beginner ["gran", "hob", "sten"]: 188 s, ended true, steps at [151.7, 186.3], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, beginner ["sten", "gran", "hob"]: 202 s, ended true, steps at [159.5, 200.1], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, clumsy ["gran", "hob", "sten"]: 215 s, ended true, steps at [171.8, 213.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["gran", "hob", "sten"], spoken ["100", "110", "120", "160", "170", "130", "140", "150"]
+FLOWN Answers Home, clumsy ["sten", "gran", "hob"]: 223 s, ended true, steps at [179.2, 221.4], missed decks 4, falls 0, knocks 0, stalls 1, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FAIL test_flights_answers.gd:test_answers_home
+     careful touches nothing: wanted 0, found 1
+FLOWN Answers Home, sten first, careful 2: 200 s, ended true, steps at [158.7, 197.7], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-159, 240, 28), 13.8]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 3: 197 s, ended true, steps at [156.0, 194.6], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-158, 242, 29), 13.9]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, careful 4: 198 s, ended true, steps at [156.9, 195.7], missed decks 4, falls 0, knocks 1, stalls 0, where [["hull", (-159, 241, 28), 14.0]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 2: 199 s, ended true, steps at [157.6, 197.4], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 3: 201 s, ended true, steps at [158.3, 198.8], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, beginner 4: 198 s, ended true, steps at [156.3, 195.6], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 2: 229 s, ended true, steps at [182.5, 227.4], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 3: 214 s, ended true, steps at [173.9, 212.4], missed decks 4, falls 0, knocks 1, stalls 2, where [["hull", (-49, 158, 12), 177.5]], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FLOWN Answers Home, sten first, clumsy 4: 223 s, ended true, steps at [177.8, 221.2], missed decks 4, falls 0, knocks 0, stalls 0, where [], visited ["sten", "gran", "hob"], spoken ["130", "140", "150", "100", "110", "120", "160"]
+FAIL test_flights_answers.gd:test_sten_first
+     careful 2 touches nothing: wanted 0, found 1
+     careful 3 touches nothing: wanted 0, found 1
+     careful 4 touches nothing: wanted 0, found 1
+     clumsy 3 touches nothing: wanted 0, found 1
+Sky: goat_island is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+Sky: toll_1 is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN The Toll, careful 1: 98 s, ended true, steps at [21.5, 43.2, 57.7, 91.7], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, careful 2: 98 s, ended true, steps at [21.7, 43.2, 57.8, 91.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, careful 3: 97 s, ended true, steps at [21.4, 43.2, 57.6, 91.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 1: 99 s, ended true, steps at [21.4, 44.9, 61.3, 92.8], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 2: 100 s, ended true, steps at [23.1, 45.3, 62.4, 94.0], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, beginner 3: 104 s, ended true, steps at [21.6, 45.0, 61.3, 98.1], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 1: 122 s, ended true, steps at [30.8, 58.6, 77.4, 116.3], falls 0, knocks 1, stalls 0, where [["hull", (-114, 249, 3042), 49.7]], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 2: 117 s, ended true, steps at [30.6, 55.0, 73.4, 111.6], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "any_astray_1", "200", "150", "220", "230", "180", "190"]
+FLOWN The Toll, clumsy 3: 117 s, ended true, steps at [28.4, 54.7, 72.9, 111.3], falls 0, knocks 0, stalls 0, where [], posted { "post_sent": ["bea"] }, spoken ["110", "200", "150", "220", "230", "180", "190"]
+CHECKS passed=1 failed=2
+
+played 408.102
+finished 0

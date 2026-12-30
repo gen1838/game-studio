@@ -1,0 +1,56 @@
+--- base/kitewake/ui/faces.gd	2026-12-30 05:30:08.000000000 +0000
++++ strokes/kitewake/ui/faces.gd	2026-12-30 05:38:15.836639164 +0000
+@@ -94,6 +94,53 @@
+ 		on.draw_texture_rect_region(drawn, frame, part)
+ 
+ 
++## The part of a portrait from the hair to the chest, with both shoulders.
++func _bust_part(who: String, drawn: Texture2D) -> Rect2:
++	var at: Array = _people[who].get("head", HEADS.get(who, HEAD))
++	var full := drawn.get_size()
++	return Rect2(0.0, at[1] * full.y, full.x, minf(at[3] * full.y * 1.32, full.y))
++
++
++func bust_size(who: String, tall: float) -> Vector2:
++	var part := _bust_part(who, picture(who))
++	return Vector2(tall * part.size.x / part.size.y, tall)
++
++
++## `tall` is what stands above the paint; the picture goes on for a tenth below it.
++func draw_bust(on: CanvasItem, who: String, at: Vector2, tall: float) -> void:
++	var made := _bust(on, who, tall)
++	if made != null:
++		on.draw_texture_rect(made, Rect2(at, bust_size(who, tall)), false)
++
++
++func _bust(on: CanvasItem, who: String, tall: float) -> Texture2D:
++	var real := _real(on, bust_size(who, tall))
++	var key := "bust " + _key(who, real)
++	if not _heads.has(key):
++		var whole := picture(who).get_image()
++		if whole == null or whole.is_empty():
++			return null
++		if whole.is_compressed():
++			whole.decompress()
++		whole.convert(Image.FORMAT_RGBA8)
++		var made := whole.get_region(Rect2i(_bust_part(who, picture(who))))
++		made.premultiply_alpha()
++		made.resize(real.x, real.y, Image.INTERPOLATE_LANCZOS)
++		for y: int in real.y:
++			for x: int in real.x:
++				var c := made.get_pixel(x, y)
++				if c.a > 0.0:
++					made.set_pixel(x, y, Color(minf(c.r / c.a, 1.0), minf(c.g / c.a, 1.0), minf(c.b / c.a, 1.0), c.a))
++		_heads[key] = ImageTexture.create_from_image(made)
++	return _heads[key]
++
++
++func prepare_busts(on: CanvasItem, whom: Array, tall: float) -> void:
++	for who: String in whom:
++		if has(who) and picture(who) != null:
++			_bust(on, who, tall)
++
++
+ ## Loads portraits and makes their heads at this size, before the flight: in flight it would stop the picture.
+ ## The large pictures are not kept for it; a flight needs the heads alone.
+ func prepare(on: CanvasItem, whom: Array, frame: Vector2) -> void:

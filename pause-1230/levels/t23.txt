@@ -1,0 +1,23 @@
+Sky: jory_ledge is not up to date in sky/baked/, so it is shaped now. Run: node kitewake/sky/make/bake.mjs
+FLOWN Crack, expert 1: 30 s, ended true, steps at [26.7], falls 0 [], lowest 144, spoken ["150", "180", "200"]
+FLOWN Crack, expert 2: 51 s, ended true, steps at [47.8], falls 0 [], lowest 143, spoken ["150", "180", "200"]
+FLOWN Crack, expert 3: 47 s, ended true, steps at [43.5], falls 0 [], lowest 143, spoken ["150", "180", "200"]
+FLOWN Crack, expert 4: 38 s, ended true, steps at [35.4], falls 0 [], lowest 143, spoken ["150", "180", "200"]
+FLOWN Crack, expert 5: 30 s, ended true, steps at [26.6], falls 0 [], lowest 144, spoken ["150", "180", "200"]
+FLOWN Crack, beginner 1: 30 s, ended true, steps at [27.1], falls 0 [], lowest 144, spoken ["150", "180", "200"]
+FLOWN Crack, beginner 2: 51 s, ended true, steps at [47.7], falls 0 [], lowest 143, spoken ["150", "180", "200"]
+FLOWN Crack, beginner 3: 43 s, ended true, steps at [39.9], falls 0 [], lowest 143, spoken ["150", "180", "200"]
+FLOWN Crack, beginner 4: 39 s, ended true, steps at [36.2], falls 0 [], lowest 142, spoken ["150", "180", "200"]
+FLOWN Crack, beginner 5: 39 s, ended true, steps at [35.7], falls 0 [], lowest 142, spoken ["150", "180", "200"]
+FLOWN Crack, clumsy 1: 32 s, ended true, steps at [29.2], falls 0 [], lowest 148, spoken ["150", "180", "200"]
+FLOWN Crack, clumsy 2: 59 s, ended true, steps at [56.4], falls 0 [["hull", (-294, 121, -309), 56.8]], lowest 120, spoken ["150", "180", "170", "200"]
+FLOWN Crack, clumsy 3: 72 s, ended true, steps at [69.2], falls 0 [], lowest 135, spoken ["150", "170", "180", "170", "200"]
+FLOWN Crack, clumsy 4: 48 s, ended true, steps at [45.4], falls 0 [], lowest 132, spoken ["150", "180", "170", "200"]
+FLOWN Crack, clumsy 5: 31 s, ended true, steps at [28.3], falls 0 [], lowest 142, spoken ["150", "180", "170", "200"]
+FLOWN Crack, fast: 100 s, ended false, steps at [], falls 0 [], lowest 170, spoken ["150", "170", "170"]
+FLOWN Crack, rings: 100 s, ended false, steps at [], falls 0 [], lowest 172, spoken ["150", "160", "160"]
+FLOWN Crack, from behind: 59 s, ended true, steps at [8.0, 16.0, 31.1, 56.0], falls 0 [["hull", (-101, 172, 60), 8.5], ["hull", (-219, 166, -13), 17.0]], lowest 141, spoken ["130", "140", "150", "180", "200"]
+CHECKS passed=8 failed=0
+
+played 82.78
+finished 0

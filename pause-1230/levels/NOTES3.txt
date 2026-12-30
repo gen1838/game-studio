@@ -1,0 +1,31 @@
+Hand-over: flights 9, 10, 10b, 11, 13, 14 and 15, and "Wrong way". On main @MAIN@. Copy kitewake/ over the tree; nothing is deleted.
+
+The flights stay in flights/unfinished/, as their tests name them. They follow each
+other by "next" already (9, 10, 10b, 11, then 12, which is missing). When they move up to flights/, the_goose.json needs "next": "stop_thief"
+and the tests' "unfinished/..." their new names. I do that when you say so.
+
+What is what
+- flights/unfinished/stop_thief.json (9), two_bells.json (10), answers_home.json (10b), wrong_note.json (11),
+  nobody_saw.json (13), lamp_at_sunday.json (14), the_toll.json (15)
+- flights/unfinished/kind_regards.json (16): new places on Goat island, the same as in 15. Not finished, comes along so that both agree.
+- flights/pieces/land.gd, post.gd: "Wrong way". Within 450 m of the deck nobody says it any more, because the way down begins with a
+  way out. In land.gd whoever has flown past the deck is still told. This also changes flights 1 and 2.
+- flights/pieces/choose.gd, doors.gd: 10 and 10b. chase.gd: 9. follow.gd: 13; nobody says "Wrong way" to whoever waits in a cloud.
+- flights/lane_map.gd: sinking air may leave a hole ("spares"), for the column in 14.
+- facts.gd, runner.gd, bells.gd, racer.gd, loads.gd, piece.gd, map.json: conditions and places for the above, merged with main.
+- tests/flights_pilots.gd: with several rivals the pilot answers the one who attacks. With one rival nothing changes.
+- tests/test_flights_goose.gd: a run of more than 90 s prints where kite and goose were, every five seconds.
+
+LADLE: flown on the baked island. Its two decks are main's, so two_bells.json no longer changes the island.
+
+FLY AGAIN: 15 after Goat island's bake (Runa's deck, the rocks).
+Until then "goat_island", "toll_1" ... "is not up to date" is expected.
+
+For qa
+- 10b: at the start the arrow leads to Hob. Fly high over his house without landing: the mountain lies ahead. Do you see it in time?
+- 14: the designer lowered the beginner's limit from 70 to 65 s after the measurement (68 s). Before qa the raiders need their pale edge
+  at night. Does the hull on the screen go down when you do not slip?
+- 11: its second turn is left out; his bell is a gamble. Ask: "When you heard his bell, what did you think would happen if you went?"
+  One clumsy pilot of five was not done after 600 s, and going to the bell cost some of them two falls.
+- 13: "Did you know why you were seen?" and "Did waiting in the cloud feel tense or dull?" The lamps' light must be readable at night.
+- All figures are of scripted pilots. No person has flown any of these.
