@@ -13,7 +13,8 @@ and the shaders; levels own `flights/`; the lead commits. Never open `evaluation
 
 | Folder | What | State |
 |---|---|---|
-| `E/j2` | Main 59867b2 with Shrug AND Doorstep (Gorge, watchers, Jory's ledge) | Checks running at the time of writing; see my last report |
+| `E/land` | Main e1ce1bb with Shrug AND Doorstep (Gorge, watchers, Jory's ledge); my files are listed in `E/land-files.txt` | Handed to the lead |
+| `E/j2` | The same on main 59867b2 | All 33 tests and all doors passed on this one |
 | `E/su` | Sunday begun, on an old main (2407ad4) | Never baked. Take only the files named below, not the folder |
 | `R/project/environment/kitewake/sunday-begun/` | `sunday.json`, `quay.gd` from `E/su` | Safe copies |
 
@@ -70,8 +71,8 @@ Centre (70,165,2000), radius 130. Local place = world place minus centre. Places
 - Flight 14: lamp on a mast of 45 m at (100,260,2000), ropes within 20 m; bakery chimney with the warm column at (10,2060),
   65 m round it free from y 190 to 335. Ask levels A (`afb52a7a7c62e31ef`) whether these are still the last numbers.
 - Dark rocks for flight 12, radius 36, top y 75: (-60,3420) and (170,2960). Ask environment B whether they are done with Goat.
-- Deck and turf cure: environment B (`a180d34dcee47e189`) has `deck_wear` (the harbour deck drawn as wood, without moss)
-  in his `island_maker.gd`. I have not seen it, nor a separate cure for turf. Take both from him or from main.
+- Deck and turf cure: `deck_wear` (the harbour deck drawn as wood, without moss) is by environment B
+  (`a180d34dcee47e189`) and is in main's `island_maker.gd`. I know of no separate cure for turf; ask him.
 - Flights 13 and 28: I hold no special numbers. Read their files in `flights/` and ask levels B.
 - The windows of Sunday's houses and the choice alive or closed must look right in both states: take pictures of both.
 
