@@ -1,0 +1,13 @@
+Fifth test job of levels B for the main PC, 30 December 2026: flight 19 on the baked Ladle, five flights per player type
+========================================================================================================================
+
+Branch: main 22858fd, or later as long as flight 19 and Ladle are unchanged. files/ is empty on purpose: everything needed is in main.
+KITEWAKE_LONG=1, one command for each line, a row file (KITEWAKE_FLOWN) for each, as before. Send back what each printed and its rows.
+
+  test_flights_furnace.gd:test_furnace_expert      limit of the designer: 5 of 5 home
+  test_flights_furnace.gd:test_furnace_beginner    limit of the designer: 5 of 5 home
+  test_flights_furnace.gd:test_furnace_clumsy      limit of the designer: at least 4 of 5 home
+
+If one is stopped after 300 s, send its rows all the same: every finished flight counts.
+A failure is possible. In single flights here all three got home, but expert and beginner knocked against the hills on the way to the second
+sack, and the beginner fell once. The rows show where ("hull" and "rock" with places), so please send them even when everything passes.
