@@ -1,0 +1,21 @@
+﻿last mouse or keyboard use 23017 s ago, so 16 of 32 threads
+
+=== 18 part bank: exit 0, 1231 s
+TABLE rocks clumsy: won 5/5, median of winners 119 s [63,94,119,168,182], falls 1
+TABLE rocks beginner: won 5/5, median of winners 85 s [62,62,85,100,105], falls 0
+TABLE rocks expert: won 5/5, median of winners 78 s [77,77,78,79,189], falls 1
+TABLE waits clumsy: won 2/5, median of winners 167.5 s [114,221], falls 1
+TABLE waits beginner: won 1/5, median of winners 141 s [141], falls 2
+TABLE waits expert: won 2/5, median of winners 161.5 s [110,213], falls 2
+TABLE open clumsy: won 0/5, median of winners - s [], falls 8
+TABLE open beginner: won 2/5, median of winners 155 s [140,170], falls 5
+TABLE open expert: won 5/5, median of winners 83 s [41,45,83,110,152], falls 3
+TABLE both clumsy: won 5/5, median of winners 48 s [42,47,48,68,74], falls 0
+TABLE both beginner: won 5/5, median of winners 85 s [47,63,85,90,109], falls 0
+TABLE both expert: won 5/5, median of winners 70 s [59,60,70,110,126], falls 0
+TABLE slips clumsy: won 4/5, median of winners 110.5 s [99,105,116,183], falls 0
+TABLE slips beginner: won 4/5, median of winners 84.5 s [48,82,87,115], falls 0
+TABLE slips expert: won 4/5, median of winners 148.5 s [83,118,179,190], falls 0
+all ran
+
+18 at 35232de: 1 parts, 0 with a failure in this run
