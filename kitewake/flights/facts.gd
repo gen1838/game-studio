@@ -37,15 +37,19 @@ extends RefCounted
 ##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
 ##   hurt: a bolt hit the player in the last so many seconds
+##   flag: {"name": value} as the save file has it, such as the answer to a question between flights. In a list it must be among them
 ## With "cover": a rival's name, in the flight's file:
 ##   hidden: so many seconds with rock between him and the player
 ##   sheltered: a bolt of his flew past while the player was hidden, in the last so many seconds
 ## With "tune": note: the last one came "early", "late" or "right", just now
+## With "doors": door: he stands at that one now      visited: he has been there
+##   door_heard: a second "after", for the talk at a door that must be over before its letter is read
 ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
 ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
 ##   said_twice: that line was said at least twice
 ##   posted: the letter from that door was delivered
 ##   threw: how the last throw missed, "far" or "fast", for a moment after it
+## With several who follow: lost_count: exactly so many of them are lost now
 ## A list of conditions means: any one of them.
 
 const PLAYER := "player"
@@ -90,9 +94,11 @@ var posted: Dictionary = {}
 ## How often each line was said. The runner keeps count.
 var said_times: Dictionary = {}
 var flinched_at := -INF
-## With "tune": how the last note came, "early", "late" or "right".
+## With "tune": how the last note came, "early", "late" or "right". With "doors": where he stands, and where he has been.
 var note := ""
 var note_at := -INF
+var door := ""
+var visited: Array[String] = []
 var threw := ""
 var threw_at := -INF
 ## Seconds spent in another kite's wake.
@@ -190,7 +196,7 @@ func over_warm_air() -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
 
 
 func recall(kept: Dictionary) -> void:
@@ -204,7 +210,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "door", "visited", "door_heard", "flag", "threw", "lost_count", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -350,8 +356,20 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return seconds - flinched_at <= value
 		"note":
 			return note == value and seconds - note_at <= 1.0
+		"door_heard":
+			return said.has(value) and seconds >= said[value]
+		"flag":
+			return value.keys().all(func(id: String) -> bool:
+				var kept: Variant = Game.progress["flags"].get(id, "")
+				return value[id] in kept if kept is Array else str(kept) == str(value[id]))
+		"door":
+			return door == value
+		"visited":
+			return value in visited
 		"threw":
 			return threw == value and seconds - threw_at <= 1.0
+		"lost_count":
+			return pilots.values().filter(func(pilot: Object) -> bool: return pilot is Follower and pilot.state == Follower.LOST).size() == int(value)
 		"wait", "within", "kite":
 			return true
 	push_error("Flight: no condition is called \"%s\"" % field)

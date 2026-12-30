@@ -11,7 +11,10 @@ const MAX_LINKS := 47
 ## Legs of pilots who lie in flight, so that they can stand on a deck. By file, in its own metres: for the leg at -x and
 ## the one at +x, as the file is turned in flight, [knee y, knee z, ankle y, ankle z, turn of the knee, of the ankle].
 const LEGS := {"tam_pilot": [[-0.12, -0.35, 0.07, -0.68, 0.77, 0.88], [-0.11, -0.36, 0.02, -0.71, 0.59, 0.89]],
-	"barnaby_pilot": [[-0.10, -0.39, 0.07, -0.71, 0.80, 0.985], [-0.11, -0.40, 0.01, -0.74, 0.68, 0.95]]}
+	"barnaby_pilot": [[-0.10, -0.39, 0.07, -0.71, 0.80, 0.985], [-0.11, -0.40, 0.01, -0.74, 0.68, 0.95]],
+	"vesna_pilot": [[-0.13, -0.42, -0.145, -0.80, 0.28, 0.80], [-0.12, -0.42, -0.13, -0.81, 0.27, 0.80]]}
+## Pilots whose neck bends inside the collar: its foot stays with the body when the head turns, as it does by 65 degrees on a deck.
+const NECKS: Array[String] = ["vesna_pilot", "barnaby_pilot"]
 ## A deck is this far below a kite's middle: RADIUS in flight/kite.gd.
 const DECK := 1.5
 ## Parts that belong to the pilot and not to the kite.
@@ -66,6 +69,7 @@ var _root: Node3D
 var _grip := Vector3.INF
 var _tint := Color.WHITE
 var _slim := false
+var _bends_neck := false
 
 static var _made: Dictionary = {}
 
@@ -89,6 +93,7 @@ func _init(root: Node3D, pilot: Node3D = null, far := false, pilot_name := "", t
 	_tint = tint
 	_legs = LEGS.get(pilot_name, [])
 	_slim = pilot != null and pilot_name != "tam_pilot"
+	_bends_neck = pilot_name in NECKS
 	var parts := _parts_of(root)
 	_turn = Transform3D(Basis.from_scale(Vector3.ONE * SIZE), Vector3.ZERO)
 	_find_places(parts, pilot == null)
@@ -335,6 +340,8 @@ func _ties(part: MeshInstance3D, points: PackedVector3Array, normals: PackedVect
 		_tie_pilot(points, ties)
 	elif _is(part, "head"):
 		_tie_bone(Bone.HEAD, points, ties)
+		if _bends_neck:
+			_tie_neck(points, ties)
 	elif _is(part, "bell"):
 		_tie_bone(Bone.BELL, points, ties)
 	else:
@@ -347,6 +354,16 @@ func _tie_bone(bone: Bone, points: PackedVector3Array, ties: Dictionary) -> void
 		ties["uv2"][i] = Vector2.ZERO
 		ties["own"][i * 4] = bone
 		ties["own"][i * 4 + 1] = bone
+
+
+## The foot of the neck, below the mark of the head and close to the line of the back, goes with the body.
+func _tie_neck(points: PackedVector3Array, ties: Dictionary) -> void:
+	var up := (head_at - pilot_at).normalized()
+	for i in points.size():
+		var from := points[i] - head_at
+		var high := from.dot(up)
+		ties["own"][i * 4] = Bone.BODY
+		ties["own"][i * 4 + 2] = maxf(smoothstep(-0.05, 0.02, high), smoothstep(0.08, 0.11, (from - up * high).length()))
 
 
 ## The hands stay on the bar while the body moves: the closer to the mark "grip", the stiller.
