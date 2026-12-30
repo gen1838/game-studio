@@ -33,6 +33,7 @@ extends RefCounted
 ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
 ##   felled_by_friend: that rival has fallen, and the last hit was not the player's
 ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
+##   kite / trap: Fergus attacks somebody who went to his cracked bell, or not
 ##   kite_near: that `kite` is `within` metres of a place
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
@@ -253,7 +254,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off", "trap"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -469,6 +470,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return thieves_over >= value
 		"driven_off":
 			return thieves_over - stolen_in_all >= value
+		"trap":
+			return is_here(when["kite"]) and pilots[when["kite"]].get(&"_trap") == value
 		"wait", "within", "kite":
 			return true
 	push_error("Flight: no condition is called \"%s\"" % field)
