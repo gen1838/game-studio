@@ -64,9 +64,15 @@ static func tell(text: String) -> void:
 		file.store_line(text)
 
 
+## Letters delivered in earlier flights, for a flight that asks.
+static var sent: Array = []
+
+
 ## Starts a flight in the sky the player gets: sky/sky.tscn, or the plain one where that is missing.
 static func start(flight: String) -> void:
 	Game.load_progress("")
+	if not sent.is_empty():
+		Game.progress["flags"]["post_sent"] = sent.duplicate()
 	Game.start_flight(flight, 1)
 	# Drifting seeds have nothing to do here, and cost time.
 	Game.world.sky.set_process(false)
@@ -129,10 +135,16 @@ class Fighter:
 	var _climbs := false
 	var _person := Duel.Person.new()
 	var _home := Vector3.INF
+	var _who := ""
+	var _seed := 0
+	## With several rivals: a pair of eyes for each.
+	var _persons := {}
 
 	func _init(map: LaneMap, who: String, climbs: bool, seed_value: int) -> void:
 		_map = map
 		_climbs = climbs
+		_who = who
+		_seed = seed_value
 		_person.skill = Duel.PEOPLE[who]
 		_person.plan = Duel.WAIT
 		# Height is worth something only to somebody who turns it into speed.
@@ -151,6 +163,22 @@ class Fighter:
 			_home = rival.place if rival.place.is_finite() else kite.position + Steering.heading(kite) * 300.0
 		_person.rival = rival
 		var asked := _person.think(kite, delta)
+		# Several of them: he answers the one who attacks him.
+		for other: Node3D in Game.world.kites():
+			var he: Rival = other.get(&"pilot") as Rival
+			if he == null or he == rival or he._kite == null:
+				continue
+			if not _persons.has(other.name):
+				var person := Duel.Person.new()
+				person.skill = Duel.PEOPLE[_who]
+				person.plan = Duel.WAIT
+				person.dives = _climbs
+				person.chance.seed = hash("person %d %s" % [_seed, other.name])
+				_persons[other.name] = person
+			_persons[other.name].rival = he
+			var answer: KiteInput = _persons[other.name].think(kite, delta)
+			if he.state in [Rival.WARN, Rival.VOLLEY] and (he.target == null or he.target == kite):
+				asked = answer
 		var calm := rival.state in [Rival.FLY_BY, Rival.GAIN, Rival.WAIT, Rival.GET_BEHIND]
 		if _climbs and rival.state in [Rival.GAIN, Rival.WAIT]:
 			asked = Steering.ask(kite, Steering.circle(kite, _column(kite.position), 45.0))

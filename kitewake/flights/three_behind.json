@@ -9,15 +9,6 @@
   "crossbow": false,
   "race_to": "long_breath.harbour",
   "islands": ["shrug", "arch", "sunday", "long_breath", "sun_rock_long_breath"],
-  "new_islands": {
-    "long_breath": {
-      "centre": [20, 210, 4000], "radius": 90, "depth": 84,
-      "hills": [{"at": [-6, 210, 4006], "foot": 58, "top": 12, "height": 190}],
-      "decks": {"harbour": {"at": [118, 212, 4000], "yaw": 180, "length": 44, "width": 24, "harbour": true}},
-      "note": "From environment B's map entry. Shaped in a hurry until its last bake is in main."
-    },
-    "sun_rock_long_breath": {"centre": [300, 142, 3740], "radius": 40, "depth": 56, "note": "The same."}
-  },
   "start": {"position": [70, 250, 560], "yaw": 180, "pitch": 0, "speed": 30},
 
   "air": [

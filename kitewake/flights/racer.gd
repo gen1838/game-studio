@@ -24,6 +24,9 @@ var waited := 0.0
 var patience := 40.0
 ## "ahead": so many metres more than usual he likes to be in front.
 var ahead := 0.0
+## "waits": further ahead than so many metres he circles where he is. "loop": after the last point the first again.
+var waits := INF
+var loop := false
 ## Metres he is ahead of the player, or behind when negative. The runner tells him what he could see.
 var lead := 0.0
 ## 1 circles as tightly as he means to. The checks' beginner has less.
@@ -34,6 +37,7 @@ var hull_floor := 10.0
 var _map: LaneMap
 var _decks: Dictionary = {}
 var _final := false
+var _circles := Vector3.INF
 ## Where the present entry of the path began: its number, height and seconds since.
 var _since := -1
 var _from := 0.0
@@ -44,6 +48,8 @@ func _init(data: Dictionary, map: LaneMap) -> void:
 	path = data.get("path", [])
 	patience = data.get("patience", patience)
 	ahead = data.get("ahead", ahead)
+	waits = data.get("waits", waits)
+	loop = data.get("loop", loop)
 	_map = map
 	_decks = map.decks()
 
@@ -54,7 +60,7 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 
 ## What he wants: x turn, y nose in degrees, z wings spread.
 func plan(kite: Node3D, delta: float) -> Vector3:
-	var under: float = path[index].get("under", INF) if index < path.size() else INF
+	var under: float = path[index].get("under", INF) if index < path.size() and path[index] is Dictionary else INF
 	var wish := _plan(kite, delta)
 	if float(kite.get(&"speed")) > under - 3.0:
 		wish.z = maxf(wish.z, 0.6)
@@ -63,6 +69,14 @@ func plan(kite: Node3D, delta: float) -> Vector3:
 
 
 func _plan(kite: Node3D, delta: float) -> Vector3:
+	if loop and index >= path.size():
+		index = 0
+	if lead > waits * (0.7 if _circles.is_finite() else 1.0):
+		if not _circles.is_finite():
+			# Over the point he is making for, if it is near, else beside him.
+			_circles = kite.position + Steering.heading(kite) * 45.0
+		return Steering.circle(kite, _circles, 40.0, skill)
+	_circles = Vector3.INF
 	if index >= path.size() or "landed" in kite.call(&"flags"):
 		return Vector3(0.0, 0.0, 1.0)
 	if path[index].has("with_low") and Game.world.player.position.y > float(path[index]["with_low"]):

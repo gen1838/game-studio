@@ -157,7 +157,14 @@ static func amount(air: Dictionary, at: Vector3) -> float:
 		return smoothstep(1.0, EDGE, away) * smoothstep(top, top - FADE, at.y)
 	if air.has("hole"):
 		return _egg(air, at) * (1.0 - _egg(air["hole"], at))
-	return _egg(air, at) if air["kind"] == "cloud" else _box(air, at)
+	if air["kind"] == "cloud":
+		return _egg(air, at)
+	# Sinking air may spare the warm column in its middle: "spares": {"at": [x, z], "radius": 65}.
+	var spared: Dictionary = air.get("spares", {})
+	if spared.is_empty():
+		return _box(air, at)
+	var from := Vector2(at.x - spared["at"][0], at.z - spared["at"][1]).length() / float(spared["radius"])
+	return _box(air, at) * (1.0 - smoothstep(1.0, EDGE, from))
 
 
 ## A cloud. It may have a "hole", an egg without cloud: {"at": [x, y, z], "size": [x, y, z]}.

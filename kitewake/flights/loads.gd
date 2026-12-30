@@ -53,7 +53,11 @@ func _physics_process(delta: float) -> void:
 			_shown[id].add_to_group(&"crates")
 			_shown[id].position = load["at"]
 			_fold(_shown[id], load["hooked"])
-		if load["hooked"]:
+		if load.get("stowed", false) and load["hooked"]:
+			# A letter goes into the satchel as soon as it is on the line.
+			_shown[id].visible = false
+			_shown[id].remove_from_group(&"crates")
+		elif load["hooked"]:
 			# It hangs straight down whatever the wings do, and swings round after the kite a little late.
 			var ahead := Steering.heading(facts.player)
 			var yaw := atan2(-ahead.x, -ahead.z)
@@ -111,7 +115,7 @@ static func _fold(model: Node3D, folded: bool) -> void:
 
 
 static func _model(id: String) -> Node3D:
-	for path: String in ["res://props/%s.glb" % id, "res://props/crate.glb"]:
+	for path: String in ["res://props/%s.glb" % id, "" if id == "letter" else "res://props/crate.glb"]:
 		if ResourceLoader.exists(path):
 			var model: Node3D = (load(path) as PackedScene).instantiate()
 			for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
@@ -120,6 +124,6 @@ static func _model(id: String) -> Node3D:
 			return model
 	var box := MeshInstance3D.new()
 	var shape := BoxMesh.new()
-	shape.size = Vector3(1.3, 1.3, 1.3)
+	shape.size = Vector3(1.6, 0.06, 1.1) if id == "letter" else Vector3(1.3, 1.3, 1.3)
 	box.mesh = shape
 	return box

@@ -3,6 +3,8 @@ extends RefCounted
 ## Bells that answer the player's own. A flight names them: "bells": [{"id": "ladle", "place": [x, y, z]}].
 ## A ring travels to the bell with the speed of sound, the bell is struck, and its sound travels back: how
 ## long it takes says how far it is. "false": true is a bell that lies, "until" and "after" name a step.
+## "tells": farther than so many metres a cracked bell sounds whole. "wanders": [x, y, z]: it hangs from a kite, and
+## after each ring it has moved by that much, and next time back again.
 ## What the player heard is kept here for the conditions of lines.
 
 var player: Node3D = null
@@ -11,6 +13,8 @@ var took := INF
 var heard_at := -INF
 var behind := false
 var rang_at := 0.0
+## When the ring was sent off that was answered last.
+var heard_rang := -INF
 ## Pressed again while an answer was still on its way.
 var early_at := -INF
 ## How often each kite has answered the player's bell. Kites answer by themselves, the places in this file do not.
@@ -58,6 +62,7 @@ func update(seconds: float, done: Array[String]) -> void:
 		elif _seconds >= one["heard"]:
 			_coming.erase(one)
 			took = _seconds - one["rang"]
+			heard_rang = one["rang"]
 			heard_at = _seconds
 			behind = Steering.heading(player).dot(place(one["bell"]) - player.position) < 0.0
 	# The kite refuses a second ring too soon after the first, but the player has pressed.
@@ -92,7 +97,13 @@ func _is_there(id: String) -> bool:
 
 
 func _strike(id: String) -> void:
-	Events.bell_answered.emit(_bells[id]["node"], place(id), _bells[id]["false"])
+	var bell := _bells[id]
+	var tells: bool = player.position.distance_to(place(id)) <= float(bell["data"].get("tells", INF))
+	Events.bell_answered.emit(bell["node"], place(id), bell["false"] and tells)
+	if bell["data"].has("wanders"):
+		var home := LaneMap.point(bell["data"]["place"])
+		bell["at"] = home if bell["at"] != home else home + LaneMap.point(bell["data"]["wanders"])
+		(bell["node"] as Node3D).position = bell["at"]
 
 
 func _travel(id: String) -> float:

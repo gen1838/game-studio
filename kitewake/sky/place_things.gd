@@ -285,10 +285,18 @@ static func _trunk_rope(m: IslandMaker, p: Dictionary) -> void:
 	kit.houses.append(Vector3(to.x, ground, to.y))
 
 
-## Snow blown round each house and left behind it, against the walls that the wind does not reach. {"size": m}
+## Snow blown round each house and left behind it, against the walls that the wind does not reach. People keep
+## the ways out of their doors clear. {"size": m}
 static func _snow_drifts(m: IslandMaker, p: Dictionary) -> void:
 	var kit := m._kit
 	var lee := Vector3(SkyKit.WIND.x, 0.0, SkyKit.WIND.z).normalized()
+	var ways_out: Array[Vector3] = []
+	for called: String in m.out.pieces:
+		var door := _door(called)
+		if not door.is_empty():
+			for stands: Transform3D in m.out.pieces[called]:
+				ways_out.append(_before(stands, door, 0.0, 0.2))
+				ways_out.append(_before(stands, door, 0.0, 1.8))
 	for solid: Array in m.out.solids.duplicate():
 		var size: Vector3 = solid[1]
 		var x: Transform3D = solid[0]
@@ -303,6 +311,8 @@ static func _snow_drifts(m: IslandMaker, p: Dictionary) -> void:
 			if absf(y - (x.origin.y - size.y * 0.5)) > 2.5 or kit.near_step(Vector3(on.x, y, on.z), 1.2):
 				continue
 			var big := float(p.get("size", 2.6)) * (1.0 if turn == 0.0 else 0.65) * kit.r.randf_range(0.8, 1.2)
+			if ways_out.any(func(one: Vector3) -> bool: return Vector2(one.x - on.x, one.z - on.z).length() < big * 1.25 + 0.9 and absf(one.y - y) < 3.0):
+				continue
 			_mound(m, Vector3(on.x, y - 0.12, on.z), way, Vector3(big, big * 0.36, big * 1.25))
 
 
@@ -887,7 +897,7 @@ static func _ramped(m: IslandMaker, rows: Array[Array]) -> void:
 
 
 ## A street of trodden earth between houses. Unlike "street" it has no drawn line at its sides: the earth thins out
-## into the grass. {"colour", "wide": m, "through": [[x, z], ...]}. Earth has to stay greyer than wood, or the new
+## into the grass. {"colour", "wide": m, "through": [[x, z], ...], "houses"}. Earth has to stay greyer than wood, or the new
 ## look paints it as boards (SkySoftKit.kind_of).
 static func _lane(m: IslandMaker, p: Dictionary) -> void:
 	var through: Array = p["through"]
@@ -940,6 +950,36 @@ static func _lane(m: IslandMaker, p: Dictionary) -> void:
 			_blend(m, [rows[i][k], rows[i + 1][k + 1], rows[i][k + 1]] as Array[Vector3], [tones[i][k], tones[i + 1][k + 1], tones[i][k + 1]] as Array[Color])
 	for end: Array in [rows[0], rows[-1]]: # it ends round, or runs into the earth it leads to
 		_worn(m, Transform3D(Basis.IDENTITY, (end[2] + end[3]) * 0.5), half * 1.3, half * 1.3, earth)
+	_lane_houses(m, p, curve, half)
+
+
+## Houses along a lane whose doors look onto it: "houses" is [metres along, side, kind] each, where side -1 is left and
+## 1 right as one walks from the first point. "leave": [[x, z], ...] places where none stands.
+static func _lane_houses(m: IslandMaker, p: Dictionary, curve: Curve2D, half: float) -> void:
+	var kit := m._kit
+	for house: Array in p.get("houses", []):
+		var on := curve.sample_baked(house[0], true)
+		var way := (curve.sample_baked(house[0] + 2.0, true) - curve.sample_baked(house[0] - 2.0, true)).normalized()
+		var off := Vector2(-way.y, way.x) * float(house[1])
+		var flat := on + off * (half + 5.6)
+		var at := Vector3(flat.x, m.rock.ground(flat.x, flat.y, 20.0), flat.y)
+		var yaw := atan2(-off.x, -off.y)
+		if not m._stands(at, yaw, 1.2, 1.1):
+			push_warning("lane: no level ground for a house at %s" % at)
+			continue
+		var kind: String = "house_tall" if house[2] == "tall" else "house_small"
+		var own: Array = m._style.get("houses", {}).get(kind, [])
+		if not own.is_empty():
+			m._turns[kind] = m._turns.get(kind, -1) + 1
+			kind = own[m._turns[kind] % own.size()]
+		var stands := _at_its_door(m, kind, kit.at(at, yaw + kit.r.randf_range(-0.08, 0.08), 1.05))
+		kit.houses.append(stands.origin)
+		var dice: int = kit.r.state # what one house is given moves no other
+		if not p.get("leave", []).any(func(one: Array) -> bool: return Vector2(at.x, at.z).distance_to(RockShape.v2(one)) < 1.5):
+			m.piece(kind, stands, fposmod(at.x * 0.618 + at.z * 0.377, 1.0) < float(p.get("steam", 0.4)))
+			m._beside(kind, stands)
+			_doorstep(m, kind, stands, p.get("earth", ""))
+		kit.r.state = dice
 
 
 ## A trodden path along the edge of a round bay, with a rail before the drop. No kite stops at it.

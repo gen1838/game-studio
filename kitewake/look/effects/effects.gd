@@ -17,6 +17,8 @@ var bells := BellGlow.new()
 ## The line that can be thrown next, and those that hold a crate.
 var line := LineLook.new()
 var _full: Array[LineLook] = []
+## Ropes and gusts of a load between two kites.
+var shared := SharedLook.new()
 var cloud_light := CloudLight.new()
 var seeds := SeedsLook.round_view()
 var leaves := LeavesLook.round_view()
@@ -32,6 +34,14 @@ static func great_bell(place: Vector3) -> void:
 	if is_instance_valid(_it):
 		_it.cloud_light.ring(place)
 		_it.bells.toll(place)
+
+
+## The great bell between two kites: its ropes and the signs of its gusts, until the load is set down. Null outside a flight.
+static func share(load_: SharedLoad, you: Kite, other: Kite) -> SharedLook:
+	if not is_instance_valid(_it):
+		return null
+	_it.shared.take(load_, you, other)
+	return _it.shared
 
 
 ## A puff of steam at `place`, `strength` 0..1. Does nothing outside a flight.
@@ -51,7 +61,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line, mist]:
+	for part: Node in [bolts, marks, streaks, speed_lines, bells, cloud_light, seeds, leaves, line, shared, mist]:
 		add_child(part)
 	var events := get_node_or_null(^"/root/Events")
 	if events == null:
@@ -110,6 +120,7 @@ func clear() -> void:
 	streaks.clear()
 	bells.clear()
 	line.clear()
+	shared.clear()
 	for held in _full:
 		held.queue_free()
 	_full.clear()
@@ -132,6 +143,7 @@ func _process(delta: float) -> void:
 	mist.follow(air.cloud)
 	_tie_loads()
 	line.follow(delta)
+	shared.follow(delta)
 	for held in _full:
 		held.follow(delta)
 	var player := _player()

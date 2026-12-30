@@ -33,19 +33,26 @@ extends RefCounted
 ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
 ##   felled_by_friend: that rival has fallen, and the last hit was not the player's
 ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
+##   kite_near: that `kite` is `within` metres of a place
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
 ##   stalled: the player stalled in the last so many seconds
+## While following somebody: glinted: his mirror gave its sign in the last so many seconds
+##   kite / noticed: at least this share, 0 to 1, of being caught      close_call: nearly caught, so many seconds ago at most
+##   flag: {"name": value} as the save file has it, such as the answer to a question between flights. In a list it must be among them
 ##   hurt: a bolt hit the player in the last so many seconds
 ##   flag: {"name": value} as the save file has it, such as the answer to a question between flights. In a list it must be among them
 ## With "cover": a rival's name, in the flight's file:
 ##   hidden: so many seconds with rock between him and the player
 ##   sheltered: a bolt of his flew past while the player was hidden, in the last so many seconds
 ## With "tune": note: the last one came "early", "late" or "right", just now
-## With "doors": door: he stands at that one now      visited: he has been there
+## With "doors": door: he stands at that one now      visited: he has been there      door_left: he still has to go there
 ##   door_heard: a second "after", for the talk at a door that must be over before its letter is read
 ## With crates to catch: hooked: that crate is on the line      sinking: one is about to be lost in the cloud
 ##   crate_near: metres to the nearest one still adrift          flinched: one has jerked away, so many seconds ago at most
+##   let_go: the thief dropped a letter, in the last so many seconds      sent_on: one was missed, in the last so many
+##   wrong_bells: at least so many wrong ones; right_bells: at most so many; wrong_now, guessed, rings: see pieces/choose.gd
+##   in_white: so many seconds in cloud without a break     rang: the player rang in the last so many seconds
 ##   said_twice: that line was said at least twice
 ##   posted: the letter from that door was delivered
 ##   threw: how the last throw missed, "far" or "fast", for a moment after it
@@ -101,6 +108,20 @@ var note := ""
 var note_at := -INF
 var door := ""
 var visited: Array[String] = []
+## Doors still to come.
+var doors_left: Array[String] = []
+## Following somebody: his mirror's last sign, and when the player was last nearly caught.
+var glinted_at := -INF
+var close_call_at := -INF
+var let_go_at := -INF
+var sent_on_at := -INF
+## Two bells, one lies (the piece "choose"): wrong ones so far, answers heard in this step.
+var wrong_bells := 0
+var wrong_at := -INF
+var guessed_at := -INF
+var rings := 0
+## Seconds without a break in cloud.
+var in_white := 0.0
 var threw := ""
 var threw_at := -INF
 ## With "stoke": puffs ridden and missed in a row, and when he last came into the air between two.
@@ -143,6 +164,7 @@ func update(delta: float) -> void:
 		bout.update(delta)
 	if bells != null:
 		bells.update(seconds, done)
+	in_white = in_white + delta if Air.sample(player.position).cloud > 0.5 else 0.0
 	if is_instance_valid(player.get(&"wake_of")):
 		in_wake += delta
 	for air: Dictionary in map.air():
@@ -202,22 +224,22 @@ func over_warm_air() -> bool:
 ## Everything a restart from a checkpoint must know.
 func remember() -> Dictionary:
 	return {"seconds": seconds, "done": done.duplicate(), "said": said.duplicate(), "landed": landed.duplicate(),
-			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate()}
+			"loads": loads.duplicate(true), "posted": posted.duplicate(true), "visited": visited.duplicate(), "overshot": overshot, "bumps": bumps, "stalls": stalls, "falls": falls, "in_wake": in_wake, "crept": crept, "fastest": fastest, "time_in": time_in.duplicate(), "been": been.duplicate(), "wrong_bells": wrong_bells}
 
 
 func recall(kept: Dictionary) -> void:
 	for field: String in kept:
 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
 	# The clock goes back: what happened after that moment has not happened.
-	note_at = -INF
-	between_at = -INF
+	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at"]:
+		set(field, -INF)
 
 
 ## Fields a condition may have, for the check that finds slips of the pen.
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "door", "visited", "door_heard", "flag", "threw", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "posted", "astray", "moved", "crept", "slower_than", "hurt", "hidden", "sheltered"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -373,6 +395,34 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return door == value
 		"visited":
 			return value in visited
+		"door_left":
+			return value in doors_left
+		"kite_near":
+			return is_here(when["kite"]) and kites[when["kite"]].position.distance_to(map.place(value)) <= float(when.get("within", 60.0))
+		"glinted":
+			return seconds - glinted_at <= value
+		"noticed":
+			return pilots.get(when["kite"]) is Patrol and pilots[when["kite"]].sees >= value
+		"close_call":
+			return seconds - close_call_at <= value
+		"let_go":
+			return seconds - let_go_at <= value
+		"sent_on":
+			return seconds - sent_on_at <= value
+		"wrong_bells":
+			return wrong_bells >= value
+		"right_bells":
+			return wrong_bells <= value
+		"wrong_now":
+			return seconds - wrong_at <= value
+		"guessed":
+			return seconds - guessed_at <= value
+		"in_white":
+			return in_white >= value
+		"rang":
+			return bells.rang_at > 0.0 and seconds - bells.rang_at <= value
+		"rings":
+			return rings >= value
 		"threw":
 			return threw == value and seconds - threw_at <= 1.0
 		"ridden":
