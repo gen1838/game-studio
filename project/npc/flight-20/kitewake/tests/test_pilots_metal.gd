@@ -60,8 +60,15 @@ class Defender:
 	var _past: PackedVector3Array = []
 	var _past_velocity: PackedVector3Array = []
 	var _last_aim := Vector3.ZERO
+	## Above her, where he wants to be. "holder" is a beginner who only holds the height that a dive has left him.
+	var _height := 35.0
+	var climbs := true
+	var _over := -INF
+	var _begins := 0.0
 
 	func _init(who: String) -> void:
+		climbs = who != "holder"
+		who = "beginner" if who == "holder" else who
 		skill = Duel.PEOPLE.get(who, PERFECT)
 
 	func think(kite: Node3D, delta: float) -> KiteInput:
@@ -70,7 +77,11 @@ class Defender:
 		for one in raiders:
 			if is_instance_valid(one._kite) and one.state in ATTACK:
 				his = one
+		_wander += _wander * (-delta / 0.4) + Vector2(chance.randfn(), chance.randfn()) * float(skill["wander"]) * sqrt(2.0 * delta / 0.4)
 		if his == null:
+			if _heard > 0.0:
+				_over = _time
+				_begins = maxf(chance.randfn(skill["react"], skill["spread"]), 0.0)
 			_heard = -INF
 			misses = INF
 			doing = "near her"
@@ -106,7 +117,6 @@ class Defender:
 		var back := maxi(0, _past.size() - 1 - roundi(lag / delta))
 		var seen := _past[back] + _past_velocity[back] * lag * 0.7
 		var aim := (seen + _past_velocity[back] * _bolt_time(kite.position, seen, _past_velocity[back]) * float(skill["lead"]) - kite.position).normalized()
-		_wander += _wander * (-delta / 0.4) + Vector2(chance.randfn(), chance.randfn()) * float(skill["wander"]) * sqrt(2.0 * delta / 0.4)
 		var right := ahead.cross(Vector3.UP).normalized()
 		var wish := (aim + right * deg_to_rad(_wander.x) + right.cross(ahead) * deg_to_rad(_wander.y)).normalized()
 		var narrow := maxf(cos(model.pitch), 0.3)
@@ -145,27 +155,25 @@ class Defender:
 		var when := -off.dot(closing) / closing.length_squared()
 		return (off + closing * when).length() if when > 0.0 and when < reach else INF
 
-	## Her way, in bows from side to side over her, because he is the faster one: at 28 m/s or more, within 80 m.
+	## Straight on with her. Below his height he climbs with the nose up at 20 to 22 m/s, and spare speed becomes height
+	## too; at his height he keeps his place. People begin late, and their nose and way are as unsteady as their aim.
 	func _keep_near(kite: Node3D) -> KiteInput:
 		var speed := float(kite.get(&"speed"))
 		var hers: Vector3 = ilka.get(&"velocity")
 		var along := Vector3(hers.x, 0.0, hers.z).normalized()
 		var across := along.cross(Vector3.UP)
 		var off := kite.position - ilka.position
-		var beside := off.dot(across)
-		if beside * _side > 20.0:
-			_side = -_side
-		var wanted := clampf(hers.length() - (off.dot(along) - place) * 0.35, 4.0, speed)
-		var sideways := sqrt(maxf(speed * speed - wanted * wanted, 0.0)) * _side
-		if absf(beside) > 60.0:
-			sideways = clampf(-beside * 0.5, -absf(sideways), absf(sideways))
-		var way := along * wanted + across * sideways
+		var way := along * 80.0 - across * clampf(off.dot(across), -60.0, 60.0)
 		var ahead := -kite.basis.z
-		var turn := Vector2(ahead.x, ahead.z).angle_to(Vector2(way.x, way.z)) / deg_to_rad(28.0)
-		var nose := clampf((ilka.position.y + 35.0 - kite.position.y) * 0.5, -12.0, 8.0)
-		if speed < 31.0:
-			nose = minf(nose, (28.5 - speed) * -4.0 if speed < 28.5 else (speed - 28.5) * 3.0)
-		return Steering.ask(kite, Vector3(turn, maxf(nose, -20.0), 0.0))
+		var turn := rad_to_deg(Vector2(ahead.x, ahead.z).angle_to(Vector2(way.x, way.z))) + _wander.x
+		var nose := clampf((_height - off.y) * 0.8, -10.0, 8.0)
+		var spread := clampf((speed - clampf(22.0 + (place - off.dot(along)) * 0.2, 20.0, 30.0)) * 0.5, 0.0, 1.0)
+		if not climbs:
+			_height = minf(_height, off.y) if _time - _over < 0.5 else _height
+		if climbs and off.y < _height - 4.0:
+			spread = 0.0
+			nose = clampf(8.5 + (speed - 21.0) * 3.0, -8.0, 25.0) if _time - _over > _begins else 0.0
+		return Steering.ask(kite, Vector3(turn / 28.0, nose + _wander.y, spread))
 
 
 ## The defender's aim alone, before any fight: somebody flies straight on 60 m ahead, level, then sinking and across.
@@ -277,6 +285,7 @@ func test_waves(t: Check) -> void:
 		var times: Array[int] = []
 		var lost: Array = []
 		var all := [0, 0]
+		var up: Array = []
 		for number in fights:
 			var how := await _fight(who, number)
 			clean += int(how["home"] and how["lost"].is_empty())
@@ -285,15 +294,17 @@ func test_waves(t: Check) -> void:
 			lost.append_array(how["lost"])
 			all[0] += how["stopped"]
 			all[1] += how["attacks"]
+			up.append_array(how["up"])
 			print("METAL FIGHT %s %d, %.0f m ahead of her: %s after %d s, lost [wave, s] %s, waves %s s, stopped %d of %d" % [who, number + 1, PLACES[number % 3], "home" if how["home"] else "not home", how["time"], how["lost"], how["waves"], how["stopped"], how["attacks"]])
 		times.sort()
-		print("METAL %s: home without losing a wave %d, home within 6 minutes %d of %d, median %d s, attacks stopped %d of %d, lost %s" % [who, clean, home, fights, times[times.size() / 2], all[0], all[1], lost])
+		up.sort()
+		print("METAL %s: height at the whistle median %d, lowest %d; home without losing a wave %d, home within 6 minutes %d of %d, median %d s, attacks stopped %d of %d, lost %s" % [who, up[up.size() / 2], up[0], clean, home, fights, times[times.size() / 2], all[0], all[1], lost])
 	t.ok(true, "flown")
 
 
 ## Three waves, a lost one again from its beginning, at most six minutes. Nobody there: until she falls.
 func _fight(who: String, number: int) -> Dictionary:
-	var how := {"home": false, "time": 0, "lost": [], "waves": [], "attacks": 0, "stopped": 0}
+	var how := {"home": false, "time": 0, "lost": [], "waves": [], "attacks": 0, "stopped": 0, "up": []}
 	var trace := OS.has_environment("KITEWAKE_TRACE")
 	var defender := Defender.new(who)
 	defender.chance.seed = hash("metal %s %d" % [who, number])
@@ -313,6 +324,7 @@ func _fight(who: String, number: int) -> Dictionary:
 			(world["ilka"] as Guarded).volleys_most = VOLLEYS
 			_leg(world, 0.0)
 			var she: Node3D = world["kite"]
+			defender._height = 35.0
 			Game.world.put(Game.world.player, {"position": [she.position.x + dice.randf_range(-20.0, 20.0), she.position.y + 35.0, she.position.z - defender.place], "yaw": 0, "speed": 30})
 		var ilka: Guarded = world["ilka"]
 		var kite: Node3D = world["kite"]
@@ -346,6 +358,7 @@ func _fight(who: String, number: int) -> Dictionary:
 				if his.state in [Raider.HOME, Rival.FALL] or kite.get(&"fallen") == true:
 					var stopped: bool = his._bolts == 0
 					how["attacks"] += 1
+					how["up"].append(roundi(now["up"]))
 					how["stopped"] += int(stopped)
 					print("METAL ATTACK %s %d wave %d: he is %.0f m ahead of her, %.0f above, %.0f m/s, raider %.0f m away, %.0f degrees off his nose; %s; bolts %d; %s, volleys that hit her %d" % [who, number + 1, wave + 1, now["along"], now["up"], now["speed"], now["far"], now["nose"],
 							"could hit %.1f s before the first bolt" % (his.warning_seconds() - now["could"]) if now["could"] >= 0.0 else "could never hit", count["fired"] - now["fired"], "stopped" if stopped else "NOT stopped", ilka.volleys - now["volleys"]])

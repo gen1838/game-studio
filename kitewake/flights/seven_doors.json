@@ -1,0 +1,70 @@
+{
+  "order": 24,
+  "title": "Seven Doors",
+  "about": "Ask everybody. Nobody is timing you.",
+  "story": "a3_f24",
+  "next": "three_behind",
+  "harbour": "doorstep",
+  "sea_level": 120,
+  "time_of_day": 8,
+  "weather": {"grey": 0.6},
+  "crossbow": false,
+  "islands": ["doorstep", "doorstep_low", "dark_rock"],
+  "start": {"position": [150, 260, 420], "yaw": 330, "pitch": 0, "speed": 30},
+
+  "air": [
+    {"id": "hive_air", "kind": "warm", "at": [60, -230], "top": 330},
+    {"id": "street_air", "kind": "warm", "at": [30, 200], "top": 330, "seeds": 160, "shows": "seeds blown off the drowned street, 120 m past Gran's deck, which is only 30 m above the cloud"},
+    {"id": "dark_air","kind": "warm", "at": [-430, -70], "top": 340}
+  ],
+  "places": {"drowned_street": [-150, 130, 120]},
+
+  "steps": [
+    {"id": "doors", "piece": "doors", "island": "doorstep", "doors": ["gran", "bea", "hob", "nell", "sten", "ada", "pasco"], "last": "pasco",
+      "talk": {"pasco": 5}, "goal": "a3_f24_goal", "hint": "a3_f24_hint", "button": "spread", "music": ""}
+  ],
+  "linger": 2,
+
+  "lines": [
+    {"say": "a3_f24_390", "when": {"back": 3}, "repeat": 10},
+    {"say": "a3_f24_100", "when": {"door": "gran"}},
+    {"say": "a3_f24_110", "when": {"after": "a3_f24_100", "door": "gran"}},
+    {"say": "a3_f24_120", "when": {"after": "a3_f24_110", "door": "gran"}},
+    {"say": "a3_f24_130", "when": {"after": "a3_f24_120", "door": "gran"}},
+    {"say": "a3_f24_140", "when": {"door": "bea"}},
+    {"say": "a3_f24_150", "when": {"after": "a3_f24_140", "door": "bea"}},
+    {"say": "a3_f24_160", "when": {"after": "a3_f24_150", "door": "bea"}},
+    {"say": "a3_f24_170", "when": {"after": "a3_f24_160", "door": "bea"}},
+    {"say": "a3_f24_190", "when": {"door": "hob"}},
+    {"say": "a3_f24_200", "when": {"after": "a3_f24_190", "door": "hob"}},
+    {"say": "a3_f24_210", "when": {"after": "a3_f24_200", "door": "hob"}},
+    {"say": "a3_f24_220", "when": {"after": "a3_f24_210", "door": "hob"}},
+    {"say": "a3_f24_230", "when": {"after": "a3_f24_220", "door": "hob"}},
+    {"say": "a3_f24_240", "when": {"after": "a3_f24_230", "door": "hob"}},
+    {"say": "a3_f24_250", "when": {"door": "nell"}},
+    {"say": "a3_f24_260", "when": {"after": "a3_f24_250", "wait": 2, "door": "nell"}},
+    {"say": "a3_f24_270", "when": {"after": "a3_f24_260", "door": "nell"}},
+    {"say": "a3_f24_280", "when": {"after": "a3_f24_270", "wait": 3, "door": "nell"}},
+    {"say": "a3_f24_290", "when": {"door": "sten"}},
+    {"say": "a3_f24_300", "when": {"after": "a3_f24_290", "door": "sten"}},
+    {"say": "a3_f24_310", "when": {"after": "a3_f24_300", "door": "sten"}},
+    {"say": "a3_f24_320", "when": {"after": "a3_f24_310", "door": "sten"}},
+    {"say": "a3_f24_330", "when": {"door": "ada"}},
+    {"say": "a3_f24_340", "when": {"after": "a3_f24_330", "door": "ada"}},
+    {"say": "a3_f24_350", "when": {"after": "a3_f24_340", "door": "ada"}},
+    {"say": "a3_f24_360", "when": {"after": "a3_f24_350", "door": "ada"}},
+    {"say": "a3_f24_370", "when": {"after": "a3_f24_360", "door": "ada"}},
+    {"say": "a3_f24_395", "when": [
+      {"door": "gran", "after": "a3_f24_130", "flag": {"post_answered": "gran"}}, {"door": "bea", "after": "a3_f24_170", "flag": {"post_answered": "bea"}},
+      {"door": "hob", "after": "a3_f24_240", "flag": {"post_answered": "hob"}}, {"door": "nell", "after": "a3_f24_280", "flag": {"post_answered": "nell"}},
+      {"door": "sten", "after": "a3_f24_320", "flag": {"post_answered": "sten"}}, {"door": "ada", "after": "a3_f24_370", "flag": {"post_answered": "ada"}}]},
+    {"say": "a2_f9_310", "must": true, "when": {"door": "gran", "after": "a3_f24_395", "flag": {"post_answered": "gran"}, "door_heard": "a3_f24_130"}},
+    {"say": "a3_post_bea", "must": true, "when": {"door": "bea", "after": "a3_f24_395", "flag": {"post_answered": "bea"}, "door_heard": "a3_f24_170"}},
+    {"say": "a3_post_hob", "must": true, "when": {"door": "hob", "after": "a3_f24_395", "flag": {"post_answered": "hob"}, "door_heard": "a3_f24_240"}},
+    {"say": "a3_post_nell", "must": true, "when": {"door": "nell", "after": "a3_f24_395", "flag": {"post_answered": "nell"}, "door_heard": "a3_f24_280"}},
+    {"say": "a3_post_sten", "must": true, "when": {"door": "sten", "after": "a3_f24_395", "flag": {"post_answered": "sten"}, "door_heard": "a3_f24_320"}},
+    {"say": "a3_post_ada", "must": true, "when": {"door": "ada", "after": "a3_f24_395", "flag": {"post_answered": "ada"}, "door_heard": "a3_f24_370"}},
+    {"say": "a3_f24_180", "when": {"near": "drowned_street", "within": 60}},
+    {"say": "a3_f24_380", "when": {"door": "pasco"}}
+  ]
+}

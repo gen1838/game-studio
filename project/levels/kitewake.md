@@ -120,15 +120,15 @@ Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratc
 
 | Flight | State | Figures | Still to do |
 |---|---|---|---|
-| 8 | passes on Halfloaf's second bake: 13 of 13 | careful 115–121, beginner 106, clumsy 117–272 s with one fall | `project/levels/handover-flight-8/`; lands with that bake, then delete `flights/unfinished/the_goose.json` |
+| 8 | in main since 2628d88 | – | one PC run of ten took 159 s (limit 90); the check now prints where he was |
 | 10 | passes, 4 of 4 | 81–94 s; second turn 48–53 s, 26 s without the trap | fly again after Ladle's bake (Arne's deck and shoulder) |
 | 10b | passes in every order, no touch | 182–227 s, only Gran 76 s | in the PC package `for-pc2/` beside m10b, then hand over |
 | 15 | passes, usual three pilots too | careful 97–98, beginner 99–104, clumsy 117–122 s; wrong side costs 27–36 s | in the PC package; fly again after Goat island's bake |
-| 9 | on the second bake: 122–202 s, no falls of their own except one | – | the touch after Pim was the pilot, not the way (he flew at the hill); flying again |
+| 9 | passes on Halfloaf's second bake, 4 of 4 | careful 106–188, beginner 105–182, clumsy 135–215 s, no falls | in `handover-flights-9-to-15/` |
 | 16 | passes on Halfloaf's second bake: 5 of 5 | 206 and 252 s | once more after Goat island's bake, then hand over |
-| 13 | being flown | – | fault found: the lamps ahead turned back at the step "behind" and caught everybody; mended |
+| 13 | waiting pilots get through uncaught, 108–111 s | – | whoever never hides gets through too: a gap of 140 m gives the lamp 1.6 of the 2 s it needs. Gaps being widened to 200 m |
 | 14 | done: two herons, beginner's median 68 s | expert 68, clumsy 82 s, no falls; never slipping 51 s and 36 of 100 hull | hand over; pale edge at night before qa |
-| 11 | first half: going to his bell is quicker than refusing it (26–144 s against 81–281) | – | being flown again with the hull counted |
+| 11 | done, 14 of 15 win; second turn left out, his bell is a gamble (designer) | expert 117–145, beginner 148–312, clumsy 254–382 s, one of five not in 600 s | in `handover-flights-9-to-15/` |
 | 18 | in main since d6d2390 | `project/levels/flight-18/` | fly it to the designer's limits |
 | Crack | A's lighter rock (`light.bin`): 12 of 12 pilots through, no falls | out of the hill in 8–25 s; clumsy 3–5 knocks | once more with houses when A's Doorstep bake is in main |
 
@@ -141,3 +141,5 @@ Everything is on one tree, not yet in main: `/tmp/claude-0/s/599889995537/scratc
 **For qa, 10b.** At the start the arrow leads to Hob. Fly high over his house without landing: the mountain lies straight ahead. Do you see it in time?
 
 **For qa, 14.** The designer lowered the beginner's limit from 70 to 65 s after the measurement. All figures are simulated, five runs a line; nobody has flown it. Before you begin, the raiders need their pale edge at night. Does the hull on the screen go down when you do not slip?
+
+**For qa, 11.** Ask: "When you heard his bell, what did you think would happen if you went?" Going to it is quicker for whoever can dodge; it cost two clumsy pilots of five two falls each. One of five clumsy pilots was not done after 600 s. Simulated, five runs a line.

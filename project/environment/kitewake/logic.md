@@ -33,7 +33,10 @@ Law 1 holds up every one. Halfloaf, Long Breath and Mind the Goat are not in the
 - **Built with** its own stone and lime, straw from Halfloaf (p), short beams.
 - **Wax house, lower street:** the one large fire. Combs are melted here and wax is cast for wings. A low house with a store for comb and wood; the chimney is far taller than the house, because the lane's calm air behind the hill gives no draught and wax smoke must not settle on the drying cloth (p). In 24 the cloud covers the street and only this chimney stands out.
 - **Household decks (p):** seven families land at their own door, 40 x 16 m each. Boards are grey because sun and wind bleach bare wood; struts stand in pairs on stone brackets, because one alone would twist in the wind. Limed edges show the deck in haze. What a family has spare is at its edge: Gran's paving, Bea's hives behind a rail, Hob's straw, Nell's washing, Sten's cut stone. Ada keeps hers bare.
-- **Paths:** worn earth from the harbour past the doors to the quarry, with a branch to Sten's deck: the way his stone goes.
+- **Paths:** worn earth from the harbour past the doors to the quarry, with a branch to Sten's deck: the way his stone goes. Another runs along the rim to the Gorge, where people stand and watch.
+- **The Gorge:** one mountain that split. A part broke off along the joints, slid outwards and dropped one step, so both walls show the same beds, one step apart. Two fallen blocks are wedged between them. In the bay a slab slid off later: flat walls, open joints in its corners. Broken stone lies at the foot of the walls, moss on the side without sun.
+- **By the doors (p):** boxes under a cloth since May at Gran, Nell and Sten, half as many at Bea and Ulf, none elsewhere. A low dry wall beside five houses, where a quilt can lie to air.
+- **For the day of the Gorge (p):** nine banners of household cloth on the rim, 2 m outside the path, because cloth blows away from the people there.
 - **You see:** hives beside heather, flags pointing out over the deck, a dead hoist, a patched copper wheel with one round, hive-blue plate (n).
 - **Why the hill looks as it does (p):**
   - Ledges and undercuts: hard beds stand out, soft ones are worn back.

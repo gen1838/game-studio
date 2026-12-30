@@ -135,7 +135,11 @@ func _physics_process(delta: float) -> void:
 		if _learnt <= 0.0:
 			_step_done()
 	elif piece != null:
-		match piece.tick(delta):
+		var how := piece.tick(delta)
+		if not piece.checkpoint.is_empty():
+			_keep(piece.checkpoint)
+			piece.checkpoint = {}
+		match how:
 			FlightPiece.DONE when not lesson.is_empty():
 				_learnt = LEARNT
 			FlightPiece.DONE:
@@ -284,6 +288,7 @@ func _take(number: int) -> void:
 	_show_hour()
 	if now.has("music"):
 		_play_music(now["music"])
+	_be_still(now.get("still", false))
 	if now.has("rings"):
 		facts.bells.ring_alone(now["rings"])
 	piece = FlightPiece.make(now, facts)
@@ -308,6 +313,15 @@ func _play_music(piece_name: String) -> void:
 		part.call(&"music_auto")
 	else:
 		part.call(&"music", piece_name)
+
+
+## "still": true in a step: no wind as long as the kite stands on a deck, and no words on the screen. By name, as the music.
+func _be_still(on: bool) -> void:
+	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
+	if part != null and part.has_method(&"still"):
+		part.call(&"still", on)
+	if on:
+		Events.goal_changed.emit("")
 
 
 ## "button" is an input action, or "steer". The display shows the right key or gamepad button before the
@@ -619,9 +633,19 @@ func _add_kite(data: Dictionary) -> void:
 	if pilot != null:
 		facts.pilots[data["id"]] = pilot
 		facts.kites[data["id"]] = _world.add_kite(StringName(data["id"]), pilot, data.get("start", {}))
+		# A small lamp under the kite, drawn by effects, whoever flies it.
+		if data.get("light", false) or _has_lamp(data):
+			facts.kites[data["id"]].set_meta(&"light", true)
+
+
+## "lamp": a door on Doorstep. If the player brought its answer home, this kite carries a lamp and holds the wake longer.
+func _has_lamp(data: Dictionary) -> bool:
+	return data.has("lamp") and data["lamp"] in Game.progress["flags"].get("post_answered", [])
 
 
 func _make_pilot(data: Dictionary) -> Object:
+	if _has_lamp(data):
+		data = data.merged({"reach": Rules.num("lead.answered_reach")}, true)
 	var pilot: Object = Racer.new(data, facts.map)
 	if data.has("pilot") and data["pilot"] != "racer":
 		var script := "res://pilots/%s.gd" % data["pilot"]

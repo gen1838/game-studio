@@ -25,10 +25,14 @@ const ALL := {
 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
+	"bring": {"script": "res://flights/pieces/bring.gd", "needs": ["on", "all", "air"]},
+	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
 	# Later: flying in somebody's wake, for the last flight.
 	"follow": {"script": "", "needs": []},
 }
 
+## A piece may set a place to begin again in the middle of its step. The runner takes it and empties this.
+var checkpoint: Dictionary = {}
 var step: Dictionary = {}
 var facts: FlightFacts = null
 
