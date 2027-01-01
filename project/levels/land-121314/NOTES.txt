@@ -1,0 +1,47 @@
+FLIGHTS 12, 13, 14 on the finished Sunday. Levels, 1 January 2027. On bb7f1ec plus Sunday's hand-over; nothing committed.
+All figures come from scripted pilots, not people. Worktree: /tmp/claude-0/s/599889995537/scratchpad/lev121314 (has both patches).
+
+LAND   flights-12-13-14.patch: the three flights with their tests. Final state: test_flights_data, test_flights_fergus and
+       the sky tests for named ways, decks and fresh islands 11 of 11 passed; 13's and 14's test files passed.
+DO NOT LAND YET   round-check.patch (on top of the first): the check "going round again". It FAILS in all three flights, see below.
+
+TIMES  expert or careful / beginner / clumsy
+12     106 / 105 / 106 s, no falls. Overshoot into the cliff on purpose: 23.7 s lost (limit 30), one fall, back at "home".
+13     137 / 139 / 140 s, never caught. Whoever rushes is caught from the start (4 of 4) and from clouds 2, 3 and 4.
+14     medians 67 / 68 / 81 s, each 5 of 5. Never in the column: highest 225 m. Never slipping: 51 s, 5 of 5.
+       The beginner's median is only 3 s above the lower limit of 65.
+
+GOING ROUND AGAIN: FAIL, the cliff is too near
+Level or climbing, 22, 27 and 34 m/s, 6 and 14 m above the deck, to both sides and straight on. Runs without touching rock:
+  begins to turn at    the middle   15 m past   30 m past (the far end)
+  12 (with Fergus)      11 of 30     7 of 30      7 of 30
+  13's sky              21 of 30     5 of 30      6 of 30
+  14's sky              17 of 30     9 of 30     10 of 30   (at 22 m/s and 6 m the sinking air sets him on the deck: counted free)
+The same in the real flight 12: full speed over the deck, turn at its far end. All three players hit the rock three times
+((90,163,2050), (75,163,2038), (57,163,2054)). Nobody falls; they land at the second try after 61 s, usual is about 20 s.
+Flights 13 and 14 do not land on this deck. There the check was flown from a kite placed before the deck.
+Why: a level turn needs up to 32 m ahead (34 m/s, with Fergus). From the far end that is 62 m past the middle, and with half a
+second to notice (17 m) about 80 m. The rock stands at 67 m in the middle, but at 54 m at x 90 and from 39 m on at x 57.
+The bay is also narrow: rock was hit at x 38 to 57 and x 90 to 99, from z 2079 on. A turn goes about 55 m to one side.
+So moving the back wall alone is not enough: one side must open too. That is an estimate; fly round-check.patch after the new bake.
+The exemption in test_sky_world.gd was not touched.
+
+CHANGED, to fit the finished island
+12  deck now comes from map.json, its copy in the flight is gone. Bell "cliff" from z 2070 to 2038, at the baked rock. The test
+    pilot's braking distance to the cliff from 165 to 197 m, the same spot as before. Overshoot test: he now aims into the rock
+    (z 1990), not at a point in front of it (2040). Aimed there he circled before the wall and lost 30.1 s, over the limit.
+    The warm rocks stay in the flight's own "new_islands": at 75 m they fit none of the cloud's rises in map.json.
+14  place "lamp" from (100,260,2000) to (113,260,2021), 25 m beside the mast. Before, every pilot flew into the lamp after lighting
+    it (21 hull); now nobody touches it.
+Tests  test_flights_data and test_sky_world could not read a patrol's path (bare [x, y, z]); the sky test now checks those places too.
+       No limit was changed. test_flights_pictures knows the three flights.
+
+OPEN
+1. 14: nothing lights up. The lamp stays dark when the flight says it is lit, and Fergus's "Oh." comes over a dark sky, with the lamp
+   behind the player. A player would call this broken. Needs a light from art or environment, and a field for it from gameplay.
+2. 13: the last picture shows open cloud, Sunday is behind the player. I tried "shore" at (50,235,2070); it did not help, so it is back
+   at (-150,235,2000). Question for the designer: where should the flight end?
+3. 12: Sunday's clock shows twelve, the flight is at 20.5 (see Sunday's notes, c).
+4. Flight 11 is not in this main. Its hand-over already has "next": "both_of_us". 14's "next" is the_toll, still unfinished.
+5. NOT_RUN: the whole suite, a run of five each for 12 (KITEWAKE_LONG), flight 28, a real device.
+6. sheet-12 was taken before the overshoot test was changed; the flight itself is the same. sheet-13 and sheet-14 show the handed-over flights.
