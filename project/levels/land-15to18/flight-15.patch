@@ -1,0 +1,717 @@
+diff --git a/kitewake/flights/the_toll.json b/kitewake/flights/the_toll.json
+new file mode 100644
+index 0000000..1872978
+--- /dev/null
++++ b/kitewake/flights/the_toll.json
+@@ -0,0 +1,280 @@
++{
++ "order": 15,
++ "title": "The Toll",
++ "about": "Take goat feed to {goat_island}.",
++ "story": "a2_f15",
++ "next": "kind_regards",
++ "sea_level": 40,
++ "time_of_day": 10,
++ "crossbow": false,
++ "islands": [
++  "goat_island",
++  "toll_1",
++  "toll_2"
++ ],
++ "places": {
++  "between": [
++   230,
++   240,
++   2850
++  ],
++  "past": [
++   -380,
++   205,
++   3000
++  ]
++ },
++ "start": {
++  "position": [
++   800,
++   250,
++   2850
++  ],
++  "yaw": 270,
++  "pitch": 0,
++  "speed": 34
++ },
++ "air": [
++  {
++   "id": "gate_1",
++   "kind": "sink",
++   "at": [
++    400,
++    225,
++    2850
++   ],
++   "size": [
++    190,
++    190,
++    190
++   ],
++   "sink": 6,
++   "until": "second"
++  },
++  {
++   "id": "shelter_1",
++   "kind": "sink",
++   "at": [
++    400,
++    225,
++    3140
++   ],
++   "size": [
++    190,
++    190,
++    190
++   ],
++   "sink": 6,
++   "until": "second"
++  },
++  {
++   "id": "gate_2",
++   "kind": "sink",
++   "at": [
++    -140,
++    225,
++    2850
++   ],
++   "size": [
++    400,
++    190,
++    190
++   ],
++   "sink": 8,
++   "after": "first"
++  },
++  {
++   "id": "shelter_2",
++   "kind": "sink",
++   "at": [
++    -140,
++    225,
++    2560
++   ],
++   "size": [
++    400,
++    190,
++    190
++   ],
++   "sink": 8,
++   "after": "first"
++  },
++  {
++   "id": "goat_air",
++   "kind": "warm",
++   "at": [
++    -330,
++    3120
++   ],
++   "top": 300,
++   "seeds": 240
++  }
++ ],
++ "steps": [
++  {
++   "id": "first",
++   "piece": "goto",
++   "place": "between",
++   "within": 130,
++   "wind": [
++    0,
++    1
++   ],
++   "goal": "a2_f15_goal",
++   "hint": "a2_f15_hint",
++   "hint_when": [
++    {
++     "after": "a2_f15_110"
++    },
++    {
++     "since": 8
++    }
++   ]
++  },
++  {
++   "id": "second",
++   "piece": "goto",
++   "place": "past",
++   "within": 150,
++   "wind": [
++    0,
++    -1
++   ],
++   "hint": "a2_f15_hint_2",
++   "checkpoint": {
++    "position": [
++     330,
++     235,
++     2850
++    ],
++    "yaw": 270,
++    "speed": 34
++   }
++  },
++  {
++   "id": "runa",
++   "piece": "post",
++   "on": "goat_island.runa",
++   "to": "bea",
++   "leads": 60,
++   "goal": "any_post_goal",
++   "hint": "any_post_hint",
++   "button": "spread",
++   "checkpoint": {
++    "position": [
++     -300,
++     225,
++     3010
++    ],
++    "yaw": 270,
++    "speed": 32
++   }
++  },
++  {
++   "id": "home",
++   "piece": "land",
++   "on": "goat_island.harbour",
++   "checkpoint": {
++    "position": [
++     -400,
++     215,
++     3080
++    ],
++    "yaw": 330,
++    "speed": 30
++   }
++  }
++ ],
++ "linger": 4,
++ "lines": [
++  {
++   "say": "a2_f15_160",
++   "when": {
++    "falls": 1,
++    "back": 3
++   }
++  },
++  {
++   "say": "a2_f15_170",
++   "when": {
++    "falls": 2,
++    "back": 3
++   },
++   "repeat": 15
++  },
++  {
++   "say": "a2_f15_110",
++   "when": {
++    "at": 2
++   }
++  },
++  {
++   "say": "a2_f15_100",
++   "when": [
++    {
++     "in": "gate_1"
++    },
++    {
++     "in": "shelter_1"
++    },
++    {
++     "in": "gate_2"
++    },
++    {
++     "in": "shelter_2"
++    }
++   ]
++  },
++  {
++   "say": "a2_f15_120",
++   "when": [
++    {
++     "in": "gate_1",
++     "faster": 44
++    },
++    {
++     "in": "gate_2",
++     "faster": 44
++    }
++   ]
++  },
++  {
++   "say": "a2_f15_200",
++   "when": {
++    "step": "second"
++   }
++  },
++  {
++   "say": "a2_f15_150",
++   "when": {
++    "near": "goat_island.harbour",
++    "within": 330
++   }
++  },
++  {
++   "say": "a2_f15_220",
++   "when": {
++    "posted": "bea"
++   }
++  },
++  {
++   "say": "a2_f15_230",
++   "when": {
++    "after": "a2_f15_220"
++   }
++  },
++  {
++   "say": "a2_f15_180",
++   "when": {
++    "done": "home"
++   }
++  },
++  {
++   "say": "a2_f15_190",
++   "when": {
++    "after": "a2_f15_180",
++    "wait": 1
++   }
++  }
++ ]
++}
+diff --git a/kitewake/flights/unfinished/the_toll.json b/kitewake/flights/unfinished/the_toll.json
+deleted file mode 100644
+index da93bb1..0000000
+--- a/kitewake/flights/unfinished/the_toll.json
++++ /dev/null
+@@ -1,403 +0,0 @@
+-{
+- "order": 15,
+- "title": "The Toll",
+- "about": "Take goat feed to {goat_island}.",
+- "story": "a2_f15",
+- "next": "kind_regards",
+- "sea_level": 40,
+- "time_of_day": 10,
+- "crossbow": false,
+- "islands": [
+-  "goat_island",
+-  "toll_1",
+-  "toll_2"
+- ],
+- "new_islands": {
+-  "goat_island": {
+-   "centre": [
+-    -590,
+-    165,
+-    2900
+-   ],
+-   "radius": 100,
+-   "depth": 150,
+-   "hills": [
+-    {
+-     "at": [
+-      -600,
+-      165,
+-      2835
+-     ],
+-     "foot": 52,
+-     "top": 14,
+-     "height": 120
+-    },
+-    {
+-     "at": [
+-      -600,
+-      165,
+-      2965
+-     ],
+-     "foot": 52,
+-     "top": 14,
+-     "height": 140
+-    },
+-    {
+-     "at": [
+-      -600,
+-      165,
+-      3024
+-     ],
+-     "foot": 42,
+-     "top": 17,
+-     "height": 32
+-    }
+-   ],
+-   "decks": {
+-    "harbour": {
+-     "at": [
+-      -480,
+-      167,
+-      2900
+-     ],
+-     "yaw": 0,
+-     "length": 60,
+-     "width": 30
+-    },
+-    "runa": {
+-     "at": [
+-      -600,
+-      200,
+-      3031
+-     ],
+-     "yaw": 270,
+-     "length": 40,
+-     "width": 24
+-    }
+-   }
+-  },
+-  "toll_1": {
+-   "rocks": [
+-    {
+-     "at": [
+-      400,
+-      190,
+-      2700
+-     ],
+-     "size": [
+-      80,
+-      260,
+-      90
+-     ]
+-    },
+-    {
+-     "at": [
+-      400,
+-      190,
+-      3000
+-     ],
+-     "size": [
+-      80,
+-      260,
+-      90
+-     ]
+-    }
+-   ],
+-   "note": "Two tall rocks. The air in their shelter sinks; on the side where the wind comes from it does not."
+-  },
+-  "toll_2": {
+-   "rocks": [
+-    {
+-     "at": [
+-      -150,
+-      190,
+-      2700
+-     ],
+-     "size": [
+-      80,
+-      260,
+-      90
+-     ]
+-    },
+-    {
+-     "at": [
+-      -150,
+-      190,
+-      3000
+-     ],
+-     "size": [
+-      80,
+-      260,
+-      90
+-     ]
+-    }
+-   ],
+-   "note": "The same again, with the wind from the other side."
+-  }
+- },
+- "places": {
+-  "between": [
+-   230,
+-   240,
+-   2850
+-  ],
+-  "past": [
+-   -380,
+-   205,
+-   3000
+-  ]
+- },
+- "start": {
+-  "position": [
+-   800,
+-   250,
+-   2850
+-  ],
+-  "yaw": 270,
+-  "pitch": 0,
+-  "speed": 34
+- },
+- "air": [
+-  {
+-   "id": "gate_1",
+-   "kind": "sink",
+-   "at": [
+-    400,
+-    225,
+-    2850
+-   ],
+-   "size": [
+-    190,
+-    190,
+-    190
+-   ],
+-   "sink": 6,
+-   "until": "second"
+-  },
+-  {
+-   "id": "shelter_1",
+-   "kind": "sink",
+-   "at": [
+-    400,
+-    225,
+-    3140
+-   ],
+-   "size": [
+-    190,
+-    190,
+-    190
+-   ],
+-   "sink": 6,
+-   "until": "second"
+-  },
+-  {
+-   "id": "gate_2",
+-   "kind": "sink",
+-   "at": [
+-    -140,
+-    225,
+-    2850
+-   ],
+-   "size": [
+-    400,
+-    190,
+-    190
+-   ],
+-   "sink": 8,
+-   "after": "first"
+-  },
+-  {
+-   "id": "shelter_2",
+-   "kind": "sink",
+-   "at": [
+-    -140,
+-    225,
+-    2560
+-   ],
+-   "size": [
+-    400,
+-    190,
+-    190
+-   ],
+-   "sink": 8,
+-   "after": "first"
+-  },
+-  {
+-   "id": "goat_air",
+-   "kind": "warm",
+-   "at": [
+-    -330,
+-    3120
+-   ],
+-   "top": 300,
+-   "seeds": 240
+-  }
+- ],
+- "steps": [
+-  {
+-   "id": "first",
+-   "piece": "goto",
+-   "place": "between",
+-   "within": 130,
+-   "wind": [
+-    0,
+-    1
+-   ],
+-   "goal": "a2_f15_goal",
+-   "hint": "a2_f15_hint",
+-   "hint_when": [
+-    {
+-     "after": "a2_f15_110"
+-    },
+-    {
+-     "since": 8
+-    }
+-   ]
+-  },
+-  {
+-   "id": "second",
+-   "piece": "goto",
+-   "place": "past",
+-   "within": 150,
+-   "wind": [
+-    0,
+-    -1
+-   ],
+-   "hint": "a2_f15_hint_2",
+-   "checkpoint": {
+-    "position": [
+-     330,
+-     235,
+-     2850
+-    ],
+-    "yaw": 270,
+-    "speed": 34
+-   }
+-  },
+-  {
+-   "id": "runa",
+-   "piece": "post",
+-   "on": "goat_island.runa",
+-   "to": "bea",
+-   "leads": 60,
+-   "goal": "any_post_goal",
+-   "hint": "any_post_hint",
+-   "button": "spread",
+-   "checkpoint": {
+-    "position": [
+-     -300,
+-     225,
+-     3010
+-    ],
+-    "yaw": 270,
+-    "speed": 32
+-   }
+-  },
+-  {
+-   "id": "home",
+-   "piece": "land",
+-   "on": "goat_island.harbour",
+-   "checkpoint": {
+-    "position": [
+-     -400,
+-     215,
+-     3080
+-    ],
+-    "yaw": 330,
+-    "speed": 30
+-   }
+-  }
+- ],
+- "linger": 4,
+- "lines": [
+-  {
+-   "say": "a2_f15_160",
+-   "when": {
+-    "falls": 1,
+-    "back": 3
+-   }
+-  },
+-  {
+-   "say": "a2_f15_170",
+-   "when": {
+-    "falls": 2,
+-    "back": 3
+-   },
+-   "repeat": 15
+-  },
+-  {
+-   "say": "a2_f15_110",
+-   "when": {
+-    "at": 2
+-   }
+-  },
+-  {
+-   "say": "a2_f15_100",
+-   "when": [
+-    {
+-     "in": "gate_1"
+-    },
+-    {
+-     "in": "shelter_1"
+-    },
+-    {
+-     "in": "gate_2"
+-    },
+-    {
+-     "in": "shelter_2"
+-    }
+-   ]
+-  },
+-  {
+-   "say": "a2_f15_120",
+-   "when": [
+-    {
+-     "in": "gate_1",
+-     "faster": 44
+-    },
+-    {
+-     "in": "gate_2",
+-     "faster": 44
+-    }
+-   ]
+-  },
+-  {
+-   "say": "a2_f15_200",
+-   "when": {
+-    "step": "second"
+-   }
+-  },
+-  {
+-   "say": "a2_f15_150",
+-   "when": {
+-    "near": "goat_island.harbour",
+-    "within": 330
+-   }
+-  },
+-  {
+-   "say": "a2_f15_220",
+-   "when": {
+-    "posted": "bea"
+-   }
+-  },
+-  {
+-   "say": "a2_f15_230",
+-   "when": {
+-    "after": "a2_f15_220"
+-   }
+-  },
+-  {
+-   "say": "a2_f15_180",
+-   "when": {
+-    "done": "home"
+-   }
+-  },
+-  {
+-   "say": "a2_f15_190",
+-   "when": {
+-    "after": "a2_f15_180",
+-    "wait": 1
+-   }
+-  }
+- ]
+-}
+diff --git a/kitewake/tests/test_flights_toll.gd b/kitewake/tests/test_flights_toll.gd
+index 36f428b..9d7cfd9 100644
+--- a/kitewake/tests/test_flights_toll.gd
++++ b/kitewake/tests/test_flights_toll.gd
+@@ -21,7 +21,7 @@ func test_the_toll(t: Check) -> void:
+ func test_other_hands(t: Check) -> void:
+ 	for who: String in ["careful", "beginner", "clumsy"]:
+ 		for number in 3:
+-			var how := await Pilots.fly(t, "unfinished/the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(["north", "south"], number + 1, who), 400.0)
++			var how := await Pilots.fly(t, "the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(["north", "south"], number + 1, who), 400.0)
+ 			_tell("%s %d" % [who, number + 1], how)
+ 			t.ok(how["ended"], "%s %d lands" % [who, number + 1])
+ 			for key: String in ["110", "200", "220", "230", "180"]:
+@@ -53,7 +53,7 @@ func _fly(t: Check, ways: Array, number: int, most: float, stop_at := 1000, from
+ 			var facts: FlightFacts = Game.world.runner.get(&"facts")
+ 			if facts.step in ["second", "runa"]:
+ 				_lowest[ways[1]] = minf(_lowest.get(ways[1], INF), facts.player.position.y)
+-	return await Pilots.fly(t, "unfinished/the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(ways, number), most, stop_at, watch, from)
++	return await Pilots.fly(t, "the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(ways, number), most, stop_at, watch, from)
+ 
+ 
+ func _tell(who: String, how: Dictionary) -> void:
