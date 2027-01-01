@@ -1,0 +1,46 @@
+MIND THE GOAT, hand-over, 1 January 2027
+Worktree: /tmp/claude-0/s/599889995537/scratchpad/goatland (detached, on main bb7f1ec, Sunday's files copied in, nothing committed).
+FILES.txt: only what differs from main WITH Sunday. Land Sunday first; map.json, island_maker.gd and pieces.json here hold both.
+Check result: /tmp/claude-0/s/599889995537/scratchpad/env-goat/RESULT.txt, pictures: /tmp/claude-0/s/599889995537/scratchpad/env-goat/sheet.jpg
+World coordinates. Goat's centre (-590,165,2900).
+
+CHECKED on the merged maker, after a new bake of Goat and its eight rocks
+PASS  doors: goat_island 21, 0 wrong; the other seven islands 0 wrong
+PASS  free balls and ways listed below: 12 of 12; both decks free over their own width (see DECKS for what is beside Runa's)
+PASS  mirror, 8 places: at most 8 draws and 104,207 triangles; limits 60 and 150,000
+PASS  8 pictures: at most 92 draws and 515,355 triangles; limits 200 and 800,000
+PASS  33 of 33 tests (sky, test_core_preparing, test_flights_data); all islands count as up to date, no other island baked again
+NOT_RUN  the whole test suite; the flights flown by simulated pilots on the new rock
+
+DECKS (flights/map.json)
+goat_island.harbour  middle (-480,167,2900), yaw 0, 60 long, 30 wide. Nothing too high from north or south, 40 m to each side.
+goat_island.runa     middle (-600,200,3031), yaw 270, 40 long, 24 wide. Free 12 m to each side, from east and west.
+  Beside it stands the southern horn. West of the deck, 22 to 32 m past the middle and 27 to 35 m to the north, rock up to
+  103 m above it. From the east one place 9 m too high, 22 m before the middle and 33 m to the side: come in straight.
+
+FLIGHT 15 the_toll: gates toll_1, rocks at (400,190,2700) and (400,190,3000); toll_2, rocks at (-150,190,2700) and
+  (-150,190,3000); each box 80 x 260 x 90. At most 2.1 m outside the box, 14 to 16 m inside on average. Between the two rocks
+  of each gate a ball of 95 m is free at y 225, z 2850. Checkpoints (-300,225,3010) and (-400,215,3080): 40 m free.
+FLIGHT 16 kind_regards: start (-440,215,2880) and Vesna (-395,226,2898): 40 m free.
+FLIGHT 17 (no flight file yet): closed_rock (-150,195,3060), foot 42, top 30, 85 high. It stands where toll_2's southern rock
+  is: never show both in one flight. Way in (-300,235,3125) to (-420,235,3160): 20 m free. Warm air (-330,y,3120), y 200 to 300:
+  80 m free. Measured WITHOUT closed_rock there; by calculation its foot is over 100 m from both. Its outline was not measured.
+FLIGHT 18 please_bank_left: five_rocks_1 (-1090,195,2870), _2 (-1260,195,2960), _3 (-1440,195,2870), _4 (-1620,195,2965),
+  _5 (-1820,195,2890); foot 42, top 30, 85 high. Surface 0.8 m inside that outline on average, at most 4.4 m inside and 4.1 m
+  outside, no holes. Rock n has n white rings (rock 1 one, and so on). Start (-770 to -970,232,2905): 60 m free; checkpoint
+  (-1400 to -1600,232,2800): 30 m; Vesna (-1325,240,2800) and (-1860,240,3030): 60 m.
+
+CHANGED now
+a) Stairs of the northern horn: wooden rail with posts on the valley side, side stones lowered under the treads, treads paler.
+   Key "rail" of "steps" in goat_island.json. In the picture they read as a stair.
+b) Dark single blades: turf-edge tufts keep 5.5 m from houses and 2.75 m from paths. Key "turf_clear". See OPEN.
+Both keys are used by Goat only. The maker's VERSION is unchanged, so no other island needs a bake.
+MERGE: rock_shape.gd, soft_kit.gd and kit.gd stay main's. place_things.gd gets "clay_earth" in _no_moss. No test file and no
+cloud file changed.
+
+OPEN
+- Dark blades, NOT proven cured: the new picture stands elsewhere than the old picture 5. Dark blades still stand under the
+  white flowers left of the path there; probably the flowers' stems in _wayside (colour grass_b), which b) does not touch.
+- levels: kind_regards, please_bank_left and the_toll still bring these islands in "new_islands"; now they are in map.json. The
+  places are the same, only toll_1 and toll_2 have a "centre" more in the map. Take "new_islands" out when the flights are finished.
+NOT_RUN  Look on a real device, and frame time.

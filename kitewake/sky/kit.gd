@@ -73,6 +73,10 @@ func vary(k: Color, a := 0.08) -> Color:
 func wooden(_on: bool) -> void:
 	pass
 
+## What follows is cloth (0), skin (1), hair (2) and so on, as in look/soft; -1: as its colour tells. Only the new look asks.
+func made_of(_kind: int) -> void:
+	pass
+
 # Box with its base at the origin of x; "top" shrinks the upper face.
 func box(x: Transform3D, z: Vector3, k: Color, top := 1.0, wob := 0.0) -> void:
 	var p: Array[Vector3] = []

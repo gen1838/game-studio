@@ -1,0 +1,28 @@
+FLIGHT 23, THE CRACK: ready to land on bb7f1ec (git apply land.patch). 1 January 2027, levels.
+Checked with this patch: test_flights_data and test_flights_the_crack, all 12 passed. All figures are scripted players, not people.
+The other tests were NOT run; the patch touches four shared files (bells, facts, runner, pieces/piece), so run the full set when landing.
+
+WHOLE WAY, three flights each, all ended, no falls (seconds):
+  expert 73, 98, 90 (no knocks) | beginner 85, 106, 102 (2 knocks each) | clumsy 81, 132, 120 (1 knock each)
+  Out in the sun after: expert 13, beginner 27, clumsy 16-18. The expert's and the beginner's three flights are the same inside the rock;
+  they differ only in the search. So the rock counts as 1 + 1 + 3 tries, not 9.
+SEARCH alone, from its checkpoint: 15 of 15 found him, 30-72 s. Always fast / always ringing: not found in 100 s.
+Jory's bell reaches the rock: heard in all 9 whole flights.
+
+CHANGED
+  Flight: moved up to flights/; the watchers; two more points for the arrow ("deep", "bend"); "race_to": "sun" (the data test asks for it).
+  Start, checkpoints and the rest of the way fit the finished rock as they were.
+  jory_ledge stays in the flight's own new_islands, which is where its bake comes from. Flight 22b already names this flight as next.
+  Test: the whole way is new, and "nobody finds him so" for always fast and always ringing. The test's expert knocked the bay's east wall
+  once at full speed in the first run; since then he brakes to about 32 m/s at the end, as Tam tells the player. No limit was changed.
+
+OPEN
+  1. The ledge is bare: no Jory, no kite, no white cloth, only his bell's sign. Tam says "White cloth." to nothing. Needs a model
+     (props / art; the story also wants the pale new lath there). I would not show the flight to players before that.
+  2. At the ledge the picture is not white: you see far clouds and blue sky (pictures 7 and 8). The story says "White all round".
+     The cloud counts as cloud for the rules. Whether its look or its size is the cause was not looked into. Environment / art.
+  3. The beginner, who brakes early and knows only the arrow, still knocks the first bridge (-172, 212, -62) and a wall at (-150, 186, -48).
+     Before the two new points it was 3 knocks. He now also turns back once and hears "Wrong way. Turn round." (any_astray_1) inside the rock.
+  4. Picture 6 is the moment when Jory flies in behind; he is not to be seen in it, and no mirror either. Not looked into.
+  5. Washing rock (-160, 112, -330) still stands at this cloud height but is not in the flight. It would lie in the search. Designer's choice.
+SHEET, left to right, top to bottom: above, mouth, squeeze, hall, out, Jory goes in behind, ledge from afar, ledge near.

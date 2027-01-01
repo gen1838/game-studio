@@ -56,6 +56,49 @@ func test_from_the_checkpoints(t: Check) -> void:
 		t.ok(how["ended"], "home from \"%s\"" % step)
 
 
+## The last picture: one camera that stands still, the same after a fall, four to six seconds, and no key but a fresh press ends it.
+func test_closing_view(t: Check) -> void:
+	var first := Vector3.INF
+	for what: String in ["alone", "falls", "stick", "held", "skips"]:
+		var seen := {"barnaby": Vector3.INF, "said": false, "cameras": {}, "fell": what != "falls"}
+		var watch := func() -> void:
+			if Game.world == null or Game.world.runner == null or Game.world.player == null or Game.phase != Game.FLYING:
+				return
+			var facts: FlightFacts = Game.world.runner.get(&"facts")
+			if facts == null:
+				return
+			if facts.step == "down" and facts.in_step > 1.0:
+				if not seen["fell"]:
+					seen["fell"] = true
+					(Game.world.player as Kite).lose_hull(1000.0, "rock")
+				elif what == "held":
+					Input.action_press(&"bell")
+				elif what == "stick":
+					Input.action_press(&"steer_right")
+			elif facts.step == "hangs":
+				var camera := Game.world.get_viewport().get_camera_3d()
+				seen["cameras"][[camera.name, camera.global_transform]] = true
+				if facts.in_step >= 2.0 and not seen["barnaby"].is_finite():
+					seen["barnaby"] = facts.kites["barnaby"].position
+				seen["said"] = facts.is_true({"after": "a2_f21_200"})
+				if what == "skips" and facts.in_step >= 1.0:
+					Input.action_press(&"bell")
+		var how := await _fly(t, Bearer.new("beginner", 1, "through"), 120.0, "down", watch)
+		for action: StringName in [&"bell", &"steer_right"]:
+			Input.action_release(action)
+		# The last step's own time: the clock goes back after a fall.
+		var took: float = how["steps"][-1] - how["steps"][-2] if how["steps"].size() > 1 else 0.0
+		_tell("closing view, %s, %.1f s of it" % [what, took], how)
+		t.ok(how["ended"] and how["falls"] == int(what == "falls"), "%s: home, and nobody falls in the last picture" % what)
+		t.equal(seen["cameras"].size(), 1, "%s: one camera, and it stands still" % what)
+		t.ok(took > 0.9 and took < 1.6 if what == "skips" else took >= 4.0 and took <= 6.0, "%s: %.1f s" % [what, took])
+		if what != "skips":
+			t.ok("a2_f21_200" in how["spoken"] and seen["said"], "%s: \"We're level\" is over before the end" % what)
+			if not first.is_finite():
+				first = seen["barnaby"]
+			t.ok(first.distance_to(seen["barnaby"]) < 1.0, "%s: Barnaby is where he always is" % what)
+
+
 ## A fall: the bell is taken anew, and nobody is left with two of them.
 func test_fall(t: Check) -> void:
 	var seen := {"fell": false, "bells": 0, "loads": 0}

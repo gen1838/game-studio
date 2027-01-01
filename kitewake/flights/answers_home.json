@@ -43,6 +43,23 @@
     "sten": 10,
     "hob": 6
    },
+   "ways": {
+    "sten": {
+     "after": "hob",
+     "by": [
+      [
+       -30,
+       205,
+       -235
+      ],
+      [
+       -380,
+       205,
+       -170
+      ]
+     ]
+    }
+   },
    "goal": "a2_f10b_goal",
    "hint": "a2_f10b_hint",
    "button": "spread"
@@ -117,6 +134,17 @@
    "top": 330,
    "seeds": 240,
    "shows": "seeds blown off the lower street, 130 m past Gran's deck: the way up to the other doors"
+  },
+  {
+   "id": "gorge_air",
+   "kind": "warm",
+   "at": [
+    -30,
+    -235
+   ],
+   "top": 260,
+   "seeds": 240,
+   "shows": "seeds off the sunny outer wall of The Gorge: from Hob straight out, then round the outside of the rocks to Sten"
   }
  ]
 }

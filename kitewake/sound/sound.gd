@@ -569,7 +569,8 @@ func _bell_answered(kite: Node3D, place: Vector3, false_bell: bool) -> void:
 		return
 	var reef := _reef_bell(kite, false_bell)
 	if reef != "":
-		_send_bell(reef, place)
+		# Louder than the whole one, whose long ring would cover its second stroke from the first pair's 313 m.
+		_send_bell(reef, place, float(_mix["bells"]["cracked_db"]) if "_cracked_" in reef else 0.0)
 	elif false_bell:
 		_send_bell("bell_false", place)
 	elif kite == null or _first_ring(kite):

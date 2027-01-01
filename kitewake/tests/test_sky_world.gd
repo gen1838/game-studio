@@ -77,7 +77,7 @@ func test_models_replace_stand_ins(t: Check) -> void:
 ## Single things are joined. Their colours must stay those they have in a row of their own.
 func test_joined_things_keep_their_colours(t: Check) -> void:
 	var skin := {"wall": Color.html("#f5edd9"), "roof": Color.html("#c9803c"), "trim": Color.html("#4a6f8c")}
-	for called: String in ["belt_house", "barrel", "woodpile"]: # and no new house: see the next test
+	for called: String in ["barrel", "woodpile"]: # what still has its first paint; nothing of the new look
 		var alone := SkyPieces.show(called, [Transform3D.IDENTITY], skin, true)
 		var into := Node3D.new()
 		SkyPieces.join({called: [Transform3D.IDENTITY]}, skin, true, into)
@@ -244,6 +244,12 @@ func test_named_ways_are_free(t: Check) -> void:
 		Game.to_harbour()
 
 
+## Sunday's harbour lies at the foot of its cliff, which gives Tam her own ring back in flight 12: that rock is meant. It is one
+## island, so the cliff stands in every flight that shows Sunday, and the exemption belongs to the deck (the lead, 30 December 2026).
+## Only this deck, only behind it, only from so many metres past its middle on, and only rock. Nearer, or built, is still a fault.
+const CLIFF_BEHIND := {"sunday.harbour": 60.0}
+
+
 ## A kite 20 m wide can come in to every deck, and leave it again straight on.
 func test_decks_have_a_free_way_in_and_out(t: Check) -> void:
 	var flights := _flights()
@@ -262,10 +268,11 @@ func test_decks_have_a_free_way_in_and_out(t: Check) -> void:
 			var deck := map.deck(id)
 			for i in 34:
 				var away := (i - 12) * 10.0 # 120 m on, 210 m before
+				var cliff: bool = away <= -float(CLIFF_BEHIND.get(id, INF))
 				var out := maxf(absf(away) - deck["length"] * 0.5, 0.0)
 				ask.transform = Transform3D(Basis.IDENTITY, deck["at"] - deck["way"] * away + Vector3.UP * (12.0 + out * 0.12))
 				# Rock further than 125 m before a deck is levels' own choice: a way in may bend.
-				var met := space.intersect_shape(ask, 4).filter(func(hit: Dictionary) -> bool: return away < 125.0 or hit["collider"].name != "Rock")
+				var met := space.intersect_shape(ask, 4).filter(func(hit: Dictionary) -> bool: return (away < 125.0 and not cliff) or hit["collider"].name != "Rock")
 				t.equal(met.size(), 0, "%s: free way to %s, %d m before it: %s" % [called, id, away, met])
 		Game.to_harbour()
 
@@ -497,3 +504,16 @@ func test_brow_hides_only_behind_rock(t: Check) -> void:
 		t.ok(not brow.behind_rock(below, at.origin + Vector3.UP * ground.size.y * 2.0), "and so is what is far above the rock")
 	t.ok(hidden > 3, "from the lower street, houses above are behind rock: %d" % hidden)
 	brow.free()
+
+
+## Who watches the Gorge comes only with a flight that says so, and hides nothing of the island by coming.
+func test_a_flight_may_show_more(t: Check) -> void:
+	var place: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://flights/map.json"))["islands"]["doorstep"]
+	var usual := SkyIsland.finished("doorstep", place)
+	t.ok(usual.loose.has("watchers"), "the watchers are a part of their own")
+	t.equal(SkyIsland.parts_of("doorstep", place), ["alive"], "as it always is")
+	var shown := place.duplicate()
+	shown["also"] = ["watchers"]
+	t.equal(SkyIsland.parts_of("doorstep", shown), ["alive", "watchers"], "with them")
+	t.equal(IslandMaker.key("doorstep", shown), IslandMaker.key("doorstep", place), "no other bake for it")
+	t.ok(usual.with(["alive", "watchers"]).pieces.size() >= usual.pieces.size(), "nothing is lost")

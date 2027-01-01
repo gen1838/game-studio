@@ -1,0 +1,770 @@
+diff --git a/kitewake/flights/bells.gd b/kitewake/flights/bells.gd
+index 592fab0..410bc3e 100644
+--- a/kitewake/flights/bells.gd
++++ b/kitewake/flights/bells.gd
+@@ -5,6 +5,7 @@ extends RefCounted
+ ## long it takes says how far it is. "false": true is a bell that lies, "until" and "after" name a step.
+ ## "tells": farther than so many metres a cracked bell sounds whole. "wanders": [x, y, z]: it hangs from a kite, and
+ ## after each ring it has moved by that much, and next time back again.
++## "silent": it does not answer the player. A piece rings it.
+ ## What the player heard is kept here for the conditions of lines.
+ 
+ var player: Node3D = null
+@@ -93,7 +94,7 @@ func _on_bell_answered(kite: Node3D, _at: Vector3, _false_bell: bool) -> void:
+ 
+ func _is_there(id: String) -> bool:
+ 	var data: Dictionary = _bells[id]["data"]
+-	return (not data.has("after") or data["after"] in _done) and (not data.has("until") or data["until"] not in _done)
++	return not data.get("silent", false) and (not data.has("after") or data["after"] in _done) and (not data.has("until") or data["until"] not in _done)
+ 
+ 
+ func _strike(id: String) -> void:
+diff --git a/kitewake/flights/facts.gd b/kitewake/flights/facts.gd
+index 260c9d2..f1c2e97 100644
+--- a/kitewake/flights/facts.gd
++++ b/kitewake/flights/facts.gd
+@@ -56,6 +56,7 @@ extends RefCounted
+ ##   said_twice: that line was said at least twice
+ ##   posted: the letter from that door was delivered
+ ##   threw: how the last throw missed, "far" or "fast", for a moment after it
++## With "listen": hears, lost_bell, covered: see pieces/listen.gd
+ ## With several who follow: lost_count: exactly so many of them are lost now
+ ## With "stoke": ridden, missed_puffs: at least so many in a row      between_puffs: came in between two, so many seconds ago at most
+ ##   carries: at least so many loads hang on his kite
+@@ -124,6 +125,10 @@ var sent_on_at := -INF
+ var wrong_bells := 0
+ var wrong_at := -INF
+ var guessed_at := -INF
++## Listening for a small bell in cloud.
++var heard_him_at := -INF
++var covered := ""
++var covered_at := -INF
+ var rings := 0
+ ## Seconds without a break in cloud.
+ var in_white := 0.0
+@@ -245,7 +250,7 @@ func recall(kept: Dictionary) -> void:
+ 	for field: String in kept:
+ 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
+ 	# The clock goes back: what happened after that moment has not happened.
+-	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at"]:
++	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at", &"heard_him_at", &"covered_at"]:
+ 		set(field, -INF)
+ 
+ 
+@@ -253,7 +258,7 @@ func recall(kept: Dictionary) -> void:
+ static func known() -> Array[String]:
+ 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+ 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
++			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hears", "lost_bell", "covered", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
+ 
+ 
+ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+@@ -437,6 +442,12 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+ 			return bells.rang_at > 0.0 and seconds - bells.rang_at <= value
+ 		"rings":
+ 			return rings >= value
++		"hears":
++			return seconds - heard_him_at <= value
++		"lost_bell":
++			return is_finite(heard_him_at) and seconds - heard_him_at >= value
++		"covered":
++			return covered == value and seconds - covered_at <= 1.0
+ 		"threw":
+ 			return threw == value and seconds - threw_at <= 1.0
+ 		"ridden":
+diff --git a/kitewake/flights/pieces/listen.gd b/kitewake/flights/pieces/listen.gd
+new file mode 100644
+index 0000000..c956fee
+--- /dev/null
++++ b/kitewake/flights/pieces/listen.gd
+@@ -0,0 +1,66 @@
++extends FlightPiece
++## Find somebody by his bell, in cloud, by flying slowly and keeping quiet. Nobody answers here: he rings by himself.
++## {"piece": "listen", "bell": "jory", "place": "white", "radius": 230}
++## The bell stands under the flight's "bells". `place` is the middle of the search, `radius` how far off it the arrow stays away.
++## He is heard within `search.bell_reach`, unless the wind is too loud ("fast") or the player's own bell still sounds ("own").
++## After `search.help_after` seconds his bell carries further and further, so nobody searches for ever.
++## Lines ask {"hears": s}: his bell came in the last s seconds, {"lost_bell": s}: it was heard in this step, and then not for s seconds,
++## and {"covered": "fast"} or "own": a stroke he would have heard was covered by that, just now.
++
++## His bell carries so much further for every so many seconds after help_after.
++const HELP := 50.0
++const HELP_EVERY := 15.0
++## Metres from which his white cloth can be made out in the white.
++const SIGHT := 45.0
++
++var _next := 1.5
++var _time := 0.0
++
++
++func begin() -> void:
++	# What was heard before a fall was heard: only the time since then starts afresh.
++	facts.covered = ""
++
++
++func tick(delta: float) -> StringName:
++	_time += delta
++	_next -= delta
++	if _next <= 0.0:
++		_next += Rules.num("search.bell_every")
++		_stroke()
++	return DONE if player().position.distance_to(target_bell()) <= float(step.get("within", Rules.num("search.found_distance"))) else &""
++
++
++func target_bell() -> Vector3:
++	return facts.bells.place(step["bell"])
++
++
++## The arrow never shows him before his cloth is in sight. Until then it only leads back to the middle of the search.
++func target() -> Vector3:
++	return target_bell() if _in_sight() else facts.map.place(step["place"])
++
++
++func leads() -> bool:
++	if _in_sight():
++		return true
++	var off := player().position - target()
++	return Vector2(off.x, off.z).length() > float(step.get("radius", Rules.num("search.area_radius")))
++
++
++func _in_sight() -> bool:
++	return player().position.distance_to(target_bell()) <= SIGHT
++
++
++func _stroke() -> void:
++	var help := maxf(0.0, floorf((_time - Rules.num("search.help_after")) / HELP_EVERY) + 1.0) * HELP
++	if player().position.distance_to(target_bell()) > Rules.num("search.bell_reach") + help:
++		return
++	facts.covered_at = facts.seconds
++	if facts.bells.rang_at > 0.0 and facts.seconds - facts.bells.rang_at < Rules.num("search.quiet_after_ring"):
++		facts.covered = "own"
++	elif float(player().get(&"speed")) > Rules.num("search.quiet_speed"):
++		facts.covered = "fast"
++	else:
++		facts.covered = ""
++		facts.heard_him_at = facts.seconds
++		facts.bells.ring_alone(step["bell"])
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index 073e2bd..37055a7 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -30,6 +30,7 @@ const ALL := {
+ 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
+ 	"choose": {"script": "res://flights/pieces/choose.gd", "needs": ["true", "false"]},
+ 	"chase": {"script": "res://flights/pieces/chase.gd", "needs": ["thief", "letters"]},
++	"listen": {"script": "res://flights/pieces/listen.gd", "needs": ["bell", "place"]},
+ 	"follow": {"script": "res://flights/pieces/follow.gd", "needs": ["kite", "place"]},
+ 	"stoke": {"script": "res://flights/pieces/stoke.gd", "needs": ["place", "air", "sack", "at"]},
+ 	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
+diff --git a/kitewake/flights/runner.gd b/kitewake/flights/runner.gd
+index e852086..ea0937f 100644
+--- a/kitewake/flights/runner.gd
++++ b/kitewake/flights/runner.gd
+@@ -289,6 +289,8 @@ func _take(number: int) -> void:
+ 	if now.has("music"):
+ 		_play_music(now["music"])
+ 	_be_still(now.get("still", false))
++	if now.has("sound"):
++		_play_sound(now["sound"])
+ 	if now.has("rings"):
+ 		facts.bells.ring_alone(now["rings"])
+ 	piece = FlightPiece.make(now, facts)
+@@ -315,6 +317,13 @@ func _play_music(piece_name: String) -> void:
+ 		part.call(&"music", piece_name)
+ 
+ 
++## "sound": one sound as the step begins, by its name in sound/mix.json. By name, as the music.
++func _play_sound(cue: String) -> void:
++	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
++	if part != null and part.has_method(&"play"):
++		part.call(&"play", cue)
++
++
+ ## "still": true in a step: no wind as long as the kite stands on a deck, and no words on the screen. By name, as the music.
+ func _be_still(on: bool) -> void:
+ 	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
+diff --git a/kitewake/flights/the_crack.json b/kitewake/flights/the_crack.json
+new file mode 100644
+index 0000000..10d10de
+--- /dev/null
++++ b/kitewake/flights/the_crack.json
+@@ -0,0 +1,397 @@
++{
++ "order": 23,
++ "title": "The Crack",
++ "about": "Dive through the Crack. Everybody is watching.",
++ "story": "a2_f23",
++ "next": "seven_doors",
++ "harbour": "doorstep",
++ "race_to": "sun",
++ "sea_level": 80,
++ "time_of_day": 14,
++ "crossbow": false,
++ "islands": [
++  "doorstep",
++  "doorstep_low",
++  "jory_ledge"
++ ],
++ "changes": {
++  "doorstep": {
++   "also": [
++    "watchers"
++   ]
++  }
++ },
++ "new_islands": {
++  "jory_ledge": {
++   "centre": [
++    -300,
++    122,
++    -320
++   ],
++   "radius": 18,
++   "depth": 42,
++   "note": "A bare ledge in the cloud north of Doorstep, where Jory's kite hangs."
++  }
++ },
++ "start": {
++  "position": [
++   -530,
++   290,
++   28
++  ],
++  "yaw": 76,
++  "pitch": 0,
++  "speed": 32
++ },
++ "air": [
++  {
++   "id": "white",
++   "kind": "cloud",
++   "at": [
++    -150,
++    210,
++    -460
++   ],
++   "size": [
++    520,
++    460,
++    520
++   ],
++   "note": "White against the back of the island, from the cloud sea to far above. Its near edge stays 30 m clear of the Crack's bay."
++  },
++  {
++   "id": "cliff_wind",
++   "kind": "warm",
++   "at": [
++    -150,
++    -460
++   ],
++   "radius": 260,
++   "lift": 1.8,
++   "top": 190,
++   "shows": "nothing: in the white nobody sees it. The wind that rises at the back of the island. It holds up whoever flies slowly and listens."
++  }
++ ],
++ "places": {
++  "over_crack": [
++   -385,
++   282,
++   -8
++  ],
++  "mouth": [
++   -260,
++   217,
++   -39
++  ],
++  "deep": [
++   -204,
++   190,
++   -49
++  ],
++  "bend": [
++   -171,
++   178,
++   -63
++  ],
++  "hall": [
++   -150,
++   169,
++   -95
++  ],
++  "sun": [
++   -81,
++   168,
++   -90
++  ],
++  "edge": [
++   80,
++   190,
++   -290
++  ],
++  "middle": [
++   -150,
++   185,
++   -460
++  ],
++  "cloth": [
++   -300,
++   134,
++   -320
++  ]
++ },
++ "bells": [
++  {
++   "id": "jory",
++   "who": "jory",
++   "place": [
++    -300,
++    134,
++    -320
++   ],
++   "silent": true
++  }
++ ],
++ "kites": [
++  {
++   "id": "jory",
++   "from": "behind",
++   "pilot": "racer",
++   "path": [
++    {
++     "fly": [
++      -309,
++      243,
++      -27
++     ],
++     "within": 18
++    },
++    {
++     "fly": [
++      -260,
++      217,
++      -39
++     ],
++     "within": 18
++    },
++    {
++     "fly": [
++      -234,
++      202,
++      -46
++     ],
++     "within": 18
++    },
++    {
++     "fly": [
++      -204,
++      190,
++      -49
++     ],
++     "within": 18
++    },
++    {
++     "fly": [
++      -171,
++      178,
++      -63
++     ],
++     "within": 18
++    },
++    {
++     "name": "inside",
++     "fly": [
++      -150,
++      169,
++      -95
++     ],
++     "within": 25
++    }
++   ],
++   "patience": 0,
++   "start": {
++    "position": [
++     -420,
++     290,
++     0
++    ],
++    "yaw": 76,
++    "speed": 30
++   }
++  }
++ ],
++ "steps": [
++  {
++   "id": "dive",
++   "piece": "goto",
++   "place": "mouth",
++   "within": 35,
++   "goal": "a2_f23_goal",
++   "hint": "a2_f23_hint"
++  },
++  {
++   "id": "deep",
++   "piece": "goto",
++   "place": "deep",
++   "within": 35
++  },
++  {
++   "id": "bend",
++   "piece": "goto",
++   "place": "bend",
++   "within": 30
++  },
++  {
++   "id": "through",
++   "piece": "goto",
++   "place": "hall",
++   "within": 35
++  },
++  {
++   "id": "out",
++   "piece": "goto",
++   "place": "sun",
++   "within": 35
++  },
++  {
++   "id": "cheer",
++   "piece": "until",
++   "when": {
++    "after": "a2_f23_120",
++    "wait": 3
++   }
++  },
++  {
++   "id": "behind",
++   "piece": "until",
++   "when": [
++    {
++     "kite": "jory",
++     "reached": "inside"
++    },
++    {
++     "since": 16
++    }
++   ],
++   "music": "",
++   "checkpoint": {
++    "position": [
++     -20,
++     172,
++     -60
++    ],
++    "yaw": 115,
++    "speed": 30
++   }
++  },
++  {
++   "id": "silence",
++   "piece": "until",
++   "when": {
++    "after": "a2_f23_140"
++   },
++   "sound": "tear",
++   "others": {
++    "jory": {
++     "leaves": true
++    }
++   }
++  },
++  {
++   "id": "to_the_white",
++   "piece": "goto",
++   "place": "edge",
++   "within": 90,
++   "goal": "a2_f23_goal_2"
++  },
++  {
++   "id": "search",
++   "piece": "listen",
++   "bell": "jory",
++   "place": "middle",
++   "radius": 265,
++   "hint": "a2_f23_hint_2",
++   "checkpoint": {
++    "position": [
++     110,
++     195,
++     -250
++    ],
++    "yaw": 315,
++    "speed": 28
++   },
++   "within": 25
++  }
++ ],
++ "linger": 3,
++ "lines": [
++  {
++   "say": "a2_f23_210",
++   "when": {
++    "step": "search",
++    "back": 3,
++    "falls": 1
++   },
++   "repeat": 15
++  },
++  {
++   "say": "a2_f23_100",
++   "when": {
++    "near": "over_crack",
++    "within": 110
++   }
++  },
++  {
++   "say": "a2_f23_110",
++   "when": {
++    "step": "through",
++    "near": "hall",
++    "within": 95
++   },
++   "button": "spread"
++  },
++  {
++   "say": "a2_f23_120",
++   "when": {
++    "done": "out"
++   }
++  },
++  {
++   "say": "a2_f23_130",
++   "when": {
++    "step": "behind"
++   }
++  },
++  {
++   "say": "a2_f23_140",
++   "when": {
++    "step": "silence",
++    "since": 5
++   }
++  },
++  {
++   "say": "a2_f23_150",
++   "when": {
++    "step": "search",
++    "cloud": true
++   }
++  },
++  {
++   "say": "a2_f23_160",
++   "when": {
++    "covered": "own"
++   },
++   "repeat": 12,
++   "most": 2
++  },
++  {
++   "say": "a2_f23_170",
++   "when": {
++    "covered": "fast"
++   },
++   "repeat": 12,
++   "most": 2
++  },
++  {
++   "say": "a2_f23_180",
++   "when": {
++    "hears": 2
++   }
++  },
++  {
++   "say": "a2_f23_190",
++   "when": {
++    "after": "a2_f23_180",
++    "lost_bell": 12
++   },
++   "repeat": 25,
++   "most": 2
++  },
++  {
++   "say": "a2_f23_200",
++   "when": {
++    "near": "cloth",
++    "within": 45
++   }
++  }
++ ]
++}
+diff --git a/kitewake/tests/test_flights_the_crack.gd b/kitewake/tests/test_flights_the_crack.gd
+new file mode 100644
+index 0000000..3034b7c
+--- /dev/null
++++ b/kitewake/tests/test_flights_the_crack.gd
+@@ -0,0 +1,175 @@
++extends RefCounted
++## Flight 23, The Crack: the whole way through The Gorge, out into the sun, Jory's silence and the search by ear.
++
++const Pilots := preload("res://tests/flights_pilots.gd")
++const FLIGHT := "the_crack"
++## name: speed he keeps, degrees by which he mistakes a direction, seconds until he turns towards it, share of strokes he misses
++const PEOPLE := {"expert": [22.0, 6.0, 0.4, 0.0], "beginner": [23.0, 18.0, 0.9, 0.1], "clumsy": [25.0, 30.0, 1.6, 0.25]}
++## "under": he brakes when Tam says so. The safe way through the rock (project/levels/crack-gorge/lines.json), and out over the harbour.
++const WAY := [{"fly": [-385, 282, -8], "within": 25}, {"fly": [-309, 243, -27], "within": 18}, {"fly": [-260, 217, -39], "within": 18}, {"fly": [-234, 202, -46], "within": 15},
++		{"fly": [-204, 190, -49], "within": 15}, {"fly": [-171, 178, -63], "within": 15}, {"fly": [-150, 169, -95], "within": 15, "under": 32}, {"fly": [-133, 166, -114], "within": 12, "under": 32},
++		{"fly": [-105, 164, -109], "within": 12, "under": 32}, {"fly": [-81, 168, -90], "within": 15}, {"fly": [-20, 176, -60], "within": 25}]
++
++
++## From the first second to Jory's ledge. The expert knows the way, the clumsy one has rough hands on it, the beginner brakes
++## and knows only the arrow.
++func test_whole_expert(t: Check) -> void:
++	await _whole(t, "expert")
++
++
++func test_whole_beginner(t: Check) -> void:
++	await _whole(t, "beginner")
++
++
++func test_whole_clumsy(t: Check) -> void:
++	await _whole(t, "clumsy")
++
++
++func _whole(t: Check, who: String) -> void:
++	for number in 3:
++		var how := await _fly(t, who, number + 1, 500.0, "")
++		_tell("whole way, %s %d" % [who, number + 1], how)
++		t.ok(how["ended"], "%s %d flies it to the end" % [who, number + 1])
++		t.equal(how["falls"], 0, "%s %d does not fall" % [who, number + 1])
++		for key: String in ["100", "110", "120", "130", "140", "150", "180", "200"]:
++			t.ok("a2_f23_" + key in how["spoken"], "%s %d: %s is said" % [who, number + 1, key])
++
++
++func test_search_expert(t: Check) -> void:
++	await _all_of(t, "expert")
++
++
++func test_search_beginner(t: Check) -> void:
++	await _all_of(t, "beginner")
++
++
++func test_search_clumsy(t: Check) -> void:
++	await _all_of(t, "clumsy")
++
++
++func _all_of(t: Check, who: String) -> void:
++	for number in 5:
++		var how := await _fly(t, who, number + 1, 400.0, "search")
++		_tell("%s %d" % [who, number + 1], how)
++		t.ok(how["ended"], "%s %d finds him" % [who, number + 1])
++		for key: String in ["150", "180", "200"]:
++			t.ok("a2_f23_" + key in how["spoken"], "%s: %s is said" % [who, key])
++
++
++## Always fast, or always ringing: his bell is covered, and he is told why.
++func test_covered(t: Check) -> void:
++	for case: Array in [["fast", "170"], ["rings", "160"]]:
++		var how := await _fly(t, case[0], 1, 100.0, "search")
++		_tell(case[0], how)
++		t.ok(not how["ended"], "%s: nobody finds him so" % case[0])
++		t.ok("a2_f23_" + case[1] in how["spoken"], "%s: %s is said" % case)
++
++
++## From the cheers to the cloud: Jory goes in and does not come out.
++func test_he_does_not_come_out(t: Check) -> void:
++	var how := await _fly(t, "beginner", 1, 60.0, "behind")
++	_tell("from behind", how)
++	for key: String in ["130", "140"]:
++		t.ok("a2_f23_" + key in how["spoken"], "%s is said" % key)
++	t.ok(not how["facts"].is_here("jory"), "he is gone")
++
++
++func _fly(t: Check, who: String, number: int, most: float, from: String) -> Dictionary:
++	var seen := {"low": INF, "falls": 0}
++	var watch := func() -> void:
++		if Game.phase == Game.FLYING and Game.world != null and is_instance_valid(Game.world.player):
++			seen["low"] = minf(seen["low"], Game.world.player.position.y)
++	var how := await Pilots.fly(t, FLIGHT, func(map: LaneMap, _step: int) -> Object: return Listener.new(map, who, number), most, 1000, watch, from)
++	how["low"] = seen["low"]
++	return how
++
++
++func _tell(who: String, how: Dictionary) -> void:
++	Pilots.tell("FLOWN Crack, %s: %.0f s, ended %s, steps at %s, falls %d %s, lowest %.0f, spoken %s" % [who, how["seconds"], how["ended"], how["steps"], how["falls"], how["where"], how["low"],
++			how["spoken"].map(func(key: String) -> String: return key.right(3))])
++
++
++## Goes slowly through the white from place to place. When he hears the bell he turns to where he thinks it was.
++## After a while without it he goes back to where he heard it last.
++class Listener:
++	extends RefCounted
++	const PLACES: Array[Vector3] = [Vector3(-150, 165, -460), Vector3(-150, 165, -590), Vector3(-280, 165, -460), Vector3(-150, 165, -330), Vector3(-20, 165, -460)]
++	var _who := ""
++	var _skill: Array = []
++	var _chance := RandomNumberGenerator.new()
++	var _time := 0.0
++	var _goal := Vector3.INF
++	var _turn_at := INF
++	var _next_goal := Vector3.INF
++	var _heard_at := -INF
++	var _heard_from := Vector3.INF
++	var _place := 0
++	var _first := 1
++	var _ring := 0.0
++	## Who flies until the cloud: a racer on the safe way, or after the arrow.
++	var _hands: Racer = null
++
++	func _init(map: LaneMap, who: String, number: int) -> void:
++		_who = who
++		_skill = PEOPLE.get(who, [34.0 if who == "fast" else 22.0, 10.0, 0.5, 0.0])
++		_chance.seed = number * 7919 + hash(who)
++		# Nobody knows where to look first: each begins somewhere else, after the middle.
++		_first = 1 + number % 4
++		_hands = Pilots.clumsy(WAY, number).call(map, 0) if who == "clumsy" else Pilots.slow([]).call(map, 0) if who == "beginner" else Pilots.good(WAY).call(map, 0)
++		Events.bell_answered.connect(_hear)
++
++	func _hear(_kite: Node3D, at: Vector3, _false_bell: bool) -> void:
++		if Game.world == null or not is_instance_valid(Game.world.player) or _chance.randf() < _skill[3]:
++			return
++		var me: Vector3 = Game.world.player.position
++		var way := (at - me).rotated(Vector3.UP, deg_to_rad(_chance.randfn(0.0, _skill[1])))
++		# How far, he only guesses: nearer things sound louder.
++		_next_goal = me + way.normalized() * maxf(way.length() * _chance.randf_range(0.7, 1.4), 25.0)
++		_turn_at = _time + _skill[2]
++		_heard_at = _time
++		_heard_from = _next_goal
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		_time += delta
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var piece: FlightPiece = Game.world.runner.get(&"piece")
++		if piece == null:
++			return Steering.ask(kite, Vector3.ZERO)
++		if facts.step in ["dive", "deep", "bend", "through", "out"]:
++			if _who == "beginner":
++				var at := piece.target()
++				_hands.path = [{"fly": [at.x, at.y, at.z], "within": 1}]
++				_hands.index = 0
++			return _hands.think(kite, delta)
++		if facts.step in ["cheer", "behind", "silence"]:
++			# Out over the harbour, and round above it, to look back for him.
++			return Steering.ask(kite, Steering.circle(kite, Vector3(60, 195, -40), 55.0))
++		if facts.step != "search":
++			return Steering.ask(kite, Steering.toward(kite, piece.target()) if facts.step == "to_the_white" else Vector3(0.3, 0.0, 0.0))
++		if _time >= _turn_at:
++			_turn_at = INF
++			_goal = _next_goal
++		if _goal.is_finite() and _time - _heard_at > 14.0:
++			_goal = Vector3.INF
++		if piece.leads():
++			var home := Steering.toward(kite, piece.target())
++			home.z = 1.0 if kite.get(&"speed") > 20.0 else 0.0
++			return Steering.ask(kite, home)
++		var to := _goal if _goal.is_finite() else PLACES[_place]
++		if not _goal.is_finite() and kite.position.distance_to(to) < 45.0:
++			_place = _first if _place == 0 else 1 + _place % 4
++		var wish := Steering.toward(kite, to)
++		# Past it: round to it again, not away from it.
++		if _goal.is_finite() and kite.position.distance_to(to) < 30.0:
++			wish = Steering.circle(kite, to, 25.0)
++		var speed: float = kite.get(&"speed")
++		if speed > _skill[0]:
++			wish.z = clampf((speed - _skill[0]) * 0.4, 0.0, 1.0)
++		if kite.position.y < 112.0:
++			wish.y = maxf(wish.y, 6.0)
++		var asked := Steering.ask(kite, wish)
++		_ring -= delta
++		if _who == "rings" and _ring <= 0.0:
++			_ring = 2.5
++			asked.bell = true
++		return asked

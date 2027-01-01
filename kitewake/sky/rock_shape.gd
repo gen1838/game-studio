@@ -18,13 +18,14 @@ class Prim:
 	var kind: String; var mode: String; var k: float; var at: Vector3; var amp: float; var bed: float
 	var r: float; var r1: float; var h: float; var pw: float; var wob: float; var off: Vector2; var st: Vector2
 	var rad: Vector3; var pts: Array[Vector3] = []; var rs: PackedFloat32Array; var lv: PackedFloat32Array
-	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array; var pillars: SkyPillars; var ledges: Array; var off3: Vector3; var runs: Dictionary
+	var wild: float; var wa: float; var bulge: Vector3; var calm: float; var sides: float; var yaw: float; var cliffs: SkyMountain; var blocks: Array; var pillars: SkyPillars; var ledges: Array; var off3: Vector3; var runs: Dictionary; var gorge: SkyGorge
 	func _init(d: Dictionary) -> void:
 		kind = d.kind; mode = d.get("mode", "add"); k = d.get("soft", 2.0); at = RockShape.v3(d.get("at")); amp = d.get("rough", 0.0); bed = d.get("bed", 10.0)
 		r = d.get("r", 0.0); r1 = d.get("r1", 0.0); h = d.get("h", 0.0); pw = d.get("pow", 0.75); wob = d.get("wobble", 0.0); off = RockShape.v2(d.get("drift")); st = RockShape.v2(d.get("stretch"), Vector2.ONE)
 		rad = RockShape.v3(d.get("size")); wild = d.get("wild", 0.0); wa = d.get("wild_side", 0.0); bulge = RockShape.v3(d.get("bulge")); calm = d.get("calm_above", 1e9); sides = d.get("sides", 10.0); yaw = deg_to_rad(d.get("yaw", 0.0))
 		if d.has("cliffs"): cliffs = SkyMountain.new(d["cliffs"])
 		if kind == "pillars": pillars = SkyPillars.new(d)
+		if kind == "gorge": gorge = SkyGorge.new(d)
 		if kind == "column": off3 = RockShape.v3(d["to"]) - at
 		runs = d.get("runs_out", {}) # of a hill: {"angle", "half": [per terrace], "soft"}: there each terrace fades into a slope at its own angle
 		ledges = d.get("ledges", []) # of a pit: [height, radius below it]
@@ -136,6 +137,9 @@ static func rough(p: Vector3, d: float, amp: float, bed: float) -> float:
 func sdf(p: Vector3) -> float:
 	var d := 1e9
 	for q in prims:
+		if q.gorge:
+			d = q.gorge.of(p, d)
+			continue
 		var e := q.dist(p)
 		if q.amp > 0.0:
 			var x := rough(p, e, q.amp, q.bed); e = x if q.calm > 1e8 else lerpf(x, e, smoothstep(q.calm - 3.0, q.calm, p.y))
@@ -160,6 +164,12 @@ func tint(p: Vector3, n: Vector3) -> Vector3:
 			var from := Vector2(p.x, p.z) - q.axis(p.y - q.at.y)
 			if (q.cliffs.windy(from.angle()) > 0.5 and n.y < 0.95) or q.cliffs.bare(from.angle()) > 0.3: grass = 0.12
 	var mossy := 0.0 # moss and damp with no edge, where the recipe says "fades"
+	for q in prims:
+		if q.gorge:
+			var here := q.gorge.paint(p, n)
+			if here.z > 0.0: l = PLAIN
+			if here.x > 0.0: l = DAMP
+			if here.y < 1.0: grass = 0.12
 	for one: Dictionary in painted:
 		if one.has("fades"):
 			mossy = maxf(mossy, _moss(p, n, one))

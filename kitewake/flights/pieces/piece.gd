@@ -26,6 +26,7 @@ const ALL := {
 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
 	"escort": {"script": "res://flights/pieces/escort.gd", "needs": ["kite"]},
 	"share": {"script": "res://flights/pieces/share.gd", "needs": ["with", "place"]},
+	"held_view": {"script": "res://flights/pieces/held_view.gd", "needs": ["camera", "at", "kites"]},
 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
 	"choose": {"script": "res://flights/pieces/choose.gd", "needs": ["true", "false"]},
 	"chase": {"script": "res://flights/pieces/chase.gd", "needs": ["thief", "letters"]},

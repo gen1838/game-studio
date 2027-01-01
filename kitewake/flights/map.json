@@ -82,6 +82,15 @@
     "sun_rock_west": {"centre": [-280, 60, 1240], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under west_air in flight 3."},
     "sun_rock_north_west": {"centre": [-280, 60, 760], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under north_west_air in flight 3."},
     "sun_rock_south": {"centre": [120, 60, 1600], "radius": 36, "depth": 50, "gone_at": 80, "note": "Under south_air in flight 3, 56 m clear of the arch."},
+    "goat_island": {"centre": [-590, 165, 2900], "radius": 100, "depth": 150, "hills": [{"at": [-600, 165, 2835], "foot": 52, "top": 14, "height": 120}, {"at": [-600, 165, 2965], "foot": 52, "top": 14, "height": 140}, {"at": [-600, 165, 3024], "foot": 42, "top": 17, "height": 32}], "decks": {"harbour": {"at": [-480, 167, 2900], "yaw": 0, "length": 60, "width": 30}, "runa": {"at": [-600, 200, 3031], "yaw": 270, "length": 40, "width": 24}}, "note": "Mind the Goat: two horns and a saddle, and south of them a low shoulder with Runa's deck. The harbour's deck hangs on the side that looks towards Halfloaf."},
+    "five_rocks_1": {"centre": [-1090, 195, 2870], "radius": 44, "depth": 70, "hills": [{"at": [-1090, 195, 2870], "foot": 42, "top": 30, "height": 85}], "note": "Rock 1 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 1 limewashed ring: the wool pilots count them in haze."},
+    "five_rocks_2": {"centre": [-1260, 195, 2960], "radius": 44, "depth": 70, "hills": [{"at": [-1260, 195, 2960], "foot": 42, "top": 30, "height": 85}], "note": "Rock 2 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 2 limewashed rings: the wool pilots count them in haze."},
+    "five_rocks_3": {"centre": [-1440, 195, 2870], "radius": 44, "depth": 70, "hills": [{"at": [-1440, 195, 2870], "foot": 42, "top": 30, "height": 85}], "note": "Rock 3 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 3 limewashed rings: the wool pilots count them in haze."},
+    "five_rocks_4": {"centre": [-1620, 195, 2965], "radius": 44, "depth": 70, "hills": [{"at": [-1620, 195, 2965], "foot": 42, "top": 30, "height": 85}], "note": "Rock 4 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 4 limewashed rings: the wool pilots count them in haze."},
+    "five_rocks_5": {"centre": [-1820, 195, 2890], "radius": 44, "depth": 70, "hills": [{"at": [-1820, 195, 2890], "foot": 42, "top": 30, "height": 85}], "note": "Rock 5 of five on the way west from Mind the Goat: the hard cores of its own red beds. It hides a kite that flies at 180 to 270. 5 limewashed rings: the wool pilots count them in haze."},
+    "closed_rock": {"centre": [-150, 195, 3060], "radius": 44, "depth": 70, "hills": [{"at": [-150, 195, 3060], "foot": 42, "top": 30, "height": 85}], "note": "A red pillar in the closed lane, of the same kind as the five rocks; its one ring has nearly washed off. Flight 17 only: it stands where toll_2 is in flight 15."},
+    "toll_1": {"rocks": [{"at": [400, 190, 2700], "size": [80, 260, 90]}, {"at": [400, 190, 3000], "size": [80, 260, 90]}], "note": "Two tall rocks. The air in their shelter sinks; on the side where the wind comes from it does not.", "centre": [400, 190, 2850]},
+    "toll_2": {"rocks": [{"at": [-150, 190, 2700], "size": [80, 260, 90]}, {"at": [-150, 190, 3000], "size": [80, 260, 90]}], "note": "The same again, with the wind from the other side.", "centre": [-150, 190, 2850]},
     "halfloaf": {
       "centre": [1000, 150, 2600],
       "radius": 200,
@@ -111,6 +120,7 @@
     "sunday": {
       "centre": [70, 165, 2000], "radius": 130, "depth": 140, "colour": "dark",
       "hills": [{"at": [100, 165, 2000], "foot": 60, "top": 15, "height": 50}],
+      "decks": {"harbour": {"at": [74, 152, 2104], "yaw": 0, "length": 60, "width": 30}},
       "note": "No light, no name on screen before flight 13."
     }
   },

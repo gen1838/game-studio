@@ -1,0 +1,17 @@
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index ad830e3..30d4a76 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -42,6 +42,12 @@ func test_pictures(t: Check) -> void:
+ 		"two_kites":
+ 			var two: GDScript = load("res://tests/test_flights_bell.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return two.new().call(&"hands")
++		"the_toll":
++			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_toll.gd").new().call(&"hands")
++		"soup":
++			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_soup.gd").Shadow.new("clouds", 1)
++		"please_bank_left":
++			hands = func(map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_bank.gd").Closer.new(map, "rocks beginner", 1)
+ 		"the_goose":
+ 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")

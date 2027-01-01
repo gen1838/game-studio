@@ -242,8 +242,8 @@ def speed():
 
 
 def says(x, f0):
-    """When a bell is struck: jumps of 5 dB or more in the sound from its third tone upwards, against the 60 ms before."""
-    x = shape(x if x.ndim == 1 else x.mean(1), band(f0 * 4, 2.2))
+    """When a bell is struck: jumps of 5 dB or more in the sound round twice `f0`, against the 60 ms before."""
+    x = shape(x if x.ndim == 1 else x.mean(1), band(f0 * 2, 2.2))
     hop = secs(0.01)
     level = 10 * np.log10(np.convolve([np.mean(x[i:i + hop] ** 2) for i in range(0, len(x) - hop, hop)], np.ones(3) / 3, "same") + 1e-9)
     level = np.concatenate([[-90.0] * 8, level])
@@ -256,39 +256,37 @@ def says(x, f0):
 
 
 def reef():
-    """Is a whole bell clearly whole, and a cracked one clearly cracked, near, far, both at once, and with one ear?"""
+    """Is a whole bell clearly whole and a cracked one clearly cracked, also both at once, and also on small speakers
+    that play nothing below 200 Hz?"""
     bad = []
-    clean, rough = ({w: read(FILES / f"reef_{kind}_{w}.ogg").mean(1) for w in notes.REEF} for kind in ("whole", "cracked"))
-    print("\nreef bells      strokes at        20 dB softer after   two loudest tones near the note")
-    for kind, bells in (("whole", clean), ("cracked", rough)):
-        for w, x in bells.items():
-            f0 = hz(notes.REEF[w])
-            last = x[secs(notes.REEF_TWICE if kind == "cracked" else 0):]
-            hop = secs(0.05)
-            env = np.array([20 * np.log10(np.std(last[i:i + hop]) + 1e-9) for i in range(0, len(last) - hop, hop)])
-            falls = float(np.argmax(env < env[0] - 20) * 0.05) if np.any(env < env[0] - 20) else len(last) / SR
-            cut = last[secs(.02):secs(1.2)]
-            n = 2 ** 19
-            s = np.abs(np.fft.rfft(cut * np.hanning(len(cut)), n))
-            f = np.fft.rfftfreq(n, 1 / SR)
-            peaks = [i for i in np.flatnonzero((f > f0 * .93) & (f < f0 * 1.07)) if s[i] == s[max(0, i - 30):i + 30].max()]
-            tones = sorted(f[i] for i in sorted(peaks, key=lambda i: -s[i])[:2] if s[i] > s[peaks].max() * .2)
-            struck = says(x, f0)
-            print(f"  {kind:8}{w:5} {str([round(a, 2) for a in struck]):18} {falls:5.2f} s   " + ", ".join(f"{a:.1f} Hz" for a in tones) + (f": {tones[1] - tones[0]:.0f} beats a second" if len(tones) == 2 else ""))
-            if len(struck) != (2 if kind == "cracked" else 1):
-                bad.append(f"reef {kind} {w}: {len(struck)} strokes")
-            if (falls < 1) != (kind == "cracked"):
-                bad.append(f"reef {kind} {w}: dies after {falls:.2f} s")
-    # Both of a pair at the same moment: only the second stroke of the cracked one stands alone.
-    for w, other in (("low", "high"), ("high", "low")):
-        both = clean[other].copy()
-        both[:len(rough[w])] += rough[w]
-        at = secs(notes.REEF_TWICE)
-        centres = [hz(notes.REEF[w]) * k for k in (1, 2, 3, 4.17, 5.43)]
-        before, after = bands(both[at - secs(.12):at - secs(.01)], centres), bands(both[at:at + secs(.11)], centres)
-        print(f"  cracked {w} and whole {other} together: the second stroke lifts its bands by {', '.join(f'{d:.0f}' for d in after - before)} dB")
-        if np.sum(after - before > 6) < 2:
-            bad.append(f"reef: the second stroke of the cracked {w} drowns in the whole one")
+    for small in (False, True):
+        heard = lambda x: shape(x, high(200, 8)) if small else x
+        clean, rough = ({w: heard(read(FILES / f"reef_{kind}_{w}.ogg").mean(1)) for w in notes.REEF} for kind in ("whole", "cracked"))
+        print("\nreef bells, " + ("nothing below 200 Hz" if small else "all of it") + "\n                strokes at     20 dB softer after   above 2.5 kHz")
+        falls = {}
+        for kind, bells in (("whole", clean), ("cracked", rough)):
+            for w, x in bells.items():
+                last = x[secs(notes.REEF_TWICE if kind == "cracked" else 0):]
+                hop = secs(0.05)
+                env = np.array([20 * np.log10(np.std(last[i:i + hop]) + 1e-9) for i in range(0, len(last) - hop, hop)])
+                falls[kind, w] = float(np.argmax(env < env[0] - 20) * 0.05) if np.any(env < env[0] - 20) else len(last) / SR
+                bright = 20 * np.log10(np.std(shape(x[secs(.1):secs(.44)], high(2500, 8))) / np.std(x[secs(.1):secs(.44)]))
+                struck = says(x, notes.REEF[w] / 2)
+                print(f"  {kind:8}{w:5} {str([round(a, 2) for a in struck]):14} {falls[kind, w]:5.2f} s {bright:14.0f} dB")
+                if len(struck) != (2 if kind == "cracked" else 1):
+                    bad.append(f"reef {kind} {w}: {len(struck)} strokes")
+        for w in notes.REEF:
+            if falls["cracked", w] > falls["whole", w] * 0.6:
+                bad.append(f"reef {w}: the cracked one rings nearly as long as the whole one")
+        for w, other in (("low", "high"), ("high", "low")):
+            both = clean[other].copy()
+            both[:len(rough[w])] += rough[w]
+            at = secs(notes.REEF_TWICE)
+            centres = [400 * 2 ** (i / 3) for i in range(13)]
+            lift = np.sort(bands(both[at:at + secs(.11)], centres) - bands(both[at - secs(.12):at - secs(.01)], centres))[::-1]
+            print(f"  cracked {w} and whole {other} at the same moment: the second stroke lifts its best bands by {', '.join(f'{d:.0f}' for d in lift[:3])} dB")
+            if lift[2] < 6:
+                bad.append(f"reef: the second stroke of the cracked {w} drowns in the whole one")
     return bad
 
 

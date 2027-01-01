@@ -1,0 +1,2286 @@
+diff --git a/kitewake/flights/as_agreed.json b/kitewake/flights/as_agreed.json
+new file mode 100644
+index 0000000..127991e
+--- /dev/null
++++ b/kitewake/flights/as_agreed.json
+@@ -0,0 +1,53 @@
++{
++  "order": 26,
++  "title": "As Agreed",
++  "about": "Beat {maud}. Then fetch her.",
++  "story": "a3_f26",
++  "next": "worst_pilots_pace",
++  "harbour": "doorstep",
++  "sea_level": 120,
++  "time_of_day": 8,
++  "weather": {"grey": 0.6},
++  "islands": ["doorstep", "doorstep_low", "dark_rock"],
++  "high_cloud": {"at": [300, 260, 220], "takes": 12, "closes": 8},
++  "start": {"position": [450, 240, 300], "yaw": 0, "pitch": 0, "speed": 34},
++  "kites": [
++    {"id": "maud", "pilot": "maud", "start": {"position": [490, 285, 460], "yaw": 0, "speed": 30}}
++  ],
++  "places": {"great_bell": [1000, 220, 2600]},
++  "bells": [{"id": "doorstep", "place": [0, 170, 0], "after": "search"}],
++  "steps": [
++    {"id": "first", "piece": "lid", "kite": "maud", "part": 1, "goal": "a3_f26_goal", "hint": "a3_f26_hint"},
++    {"id": "second", "piece": "lid", "kite": "maud", "part": 2, "checkpoint": {"position": [450, 200, 300], "yaw": 0, "speed": 34, "kites": {"maud": {"position": [490, 245, 460], "yaw": 0, "pitch": 0, "speed": 30}}}},
++    {"id": "third", "piece": "lid", "kite": "maud", "part": 3, "checkpoint": {"position": [450, 162, 300], "yaw": 0, "speed": 34, "kites": {"maud": {"position": [490, 205, 460], "yaw": 0, "pitch": 0, "speed": 30}}}},
++    {"id": "closing", "piece": "lid", "kite": "maud", "part": 4, "seconds": 9, "music": ""},
++    {"id": "search", "piece": "fetch", "kite": "maud", "home": "doorstep.harbour", "great": "great_bell", "checkpoint": {"position": [450, 170, 300], "yaw": 0, "speed": 28}, "goal": "a3_f26_goal_2", "hint": "a3_f26_hint_2", "button": "bell"},
++    {"id": "lead", "piece": "fetch", "kite": "maud", "to": "doorstep.harbour", "within": 110, "bell": "doorstep", "checkpoint": {"position": [450, 170, 200], "yaw": 300, "speed": 28}, "goal": "a3_f26_goal_3", "hint": "a3_f26_hint_3"},
++    {"id": "home", "piece": "until", "when": [{"after": "a3_f26_385"}, {"since": 12}]}
++  ],
++  "linger": 2,
++  "lines": [
++    {"say": "a3_f26_290", "when": {"back": 2, "falls": 1, "not_done": "third"}},
++    {"say": "a3_f26_300", "when": {"back": 2, "after": "a3_f26_290", "not_done": "third"}, "repeat": 5},
++    {"say": "a3_f26_388", "when": {"back": 3, "done": "closing"}, "repeat": 5},
++    {"say": "a3_f26_200", "when": {"at": 1}},
++    {"say": "a3_f26_210", "when": {"attacks_over": 1, "quiet": true}},
++    {"say": "a3_f26_240", "when": {"done": "first"}},
++    {"say": "a3_f26_280", "when": {"fallen": "maud"}},
++    {"say": "a3_f26_310", "when": {"step": "search", "since": 0.5}},
++    {"say": "a3_f26_320", "when": {"step": "search", "since": 8}},
++    {"say": "a3_f26_330", "when": {"kite": "maud", "answers": 1}},
++    {"say": "a3_f26_340", "when": {"after": "a3_f26_330"}},
++    {"say": "a3_f26_360", "when": [{"kite": "maud", "close": 80, "step": "search", "after": "a3_f26_340"}, {"step": "lead"}]},
++    {"say": "a3_f26_370", "when": {"after": "a3_f26_360", "kite": "maud", "state": "with"}},
++    {"say": "a3_f26_380", "when": {"step": "lead", "since": 2, "after": "a3_f26_370"}},
++    {"say": "a3_f26_385", "when": [{"near": "doorstep.harbour", "within": 190, "step": "lead"}, {"step": "home"}]},
++    {"say": "a3_f26_375", "when": {"kite": "maud", "state": "lost", "step": "lead"}, "repeat": 20, "most": 2},
++    {"say": "a3_f26_350", "when": {"kite": "maud", "far": 300, "step": "search", "since": 10}, "repeat": 20, "most": 2},
++    {"say": "a3_f26_250", "when": {"cloud": true, "not_done": "third"}, "repeat": 25, "most": 2},
++    {"say": "a3_f26_270", "when": {"kite": "maud", "hull_below": 0.12, "quiet": true}},
++    {"say": "a3_f26_260", "when": {"kite": "maud", "struck": 1, "quiet": true}},
++    {"say": "a3_f26_220", "when": {"dodge": "clean", "after": "a3_f26_210"}},
++    {"say": "a3_f26_230", "when": [{"dodge": "stayed"}, {"dodge": "late"}]}
++  ]
++}
+diff --git a/kitewake/flights/bells.gd b/kitewake/flights/bells.gd
+index 592fab0..b53bcfc 100644
+--- a/kitewake/flights/bells.gd
++++ b/kitewake/flights/bells.gd
+@@ -5,6 +5,7 @@ extends RefCounted
+ ## long it takes says how far it is. "false": true is a bell that lies, "until" and "after" name a step.
+ ## "tells": farther than so many metres a cracked bell sounds whole. "wanders": [x, y, z]: it hangs from a kite, and
+ ## after each ring it has moved by that much, and next time back again.
++## "own": somebody rings it himself every so many seconds, as long as you are near enough to hear it.
+ ## What the player heard is kept here for the conditions of lines.
+ 
+ var player: Node3D = null
+@@ -65,6 +66,11 @@ func update(seconds: float, done: Array[String]) -> void:
+ 			heard_rang = one["rang"]
+ 			heard_at = _seconds
+ 			behind = Steering.heading(player).dot(place(one["bell"]) - player.position) < 0.0
++	for id: String in _bells:
++		var every: float = _bells[id]["data"].get("own", 0.0)
++		if every > 0.0 and _is_there(id) and _seconds >= _bells[id].get("next", 0.0) and player.position.distance_to(place(id)) <= Rules.num("later.bell_reach"):
++			_bells[id]["next"] = _seconds + every
++			_strike(id)
+ 	# The kite refuses a second ring too soon after the first, but the player has pressed.
+ 	var asked: KiteInput = player.get(&"asked")
+ 	var pressed := asked != null and asked.bell
+diff --git a/kitewake/flights/facts.gd b/kitewake/flights/facts.gd
+index 260c9d2..0351a0e 100644
+--- a/kitewake/flights/facts.gd
++++ b/kitewake/flights/facts.gd
+@@ -33,6 +33,7 @@ extends RefCounted
+ ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
+ ##   felled_by_friend: that rival has fallen, and the last hit was not the player's
+ ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
++##   kite / trap: Fergus attacks somebody who went to his cracked bell, or not
+ ##   kite_near: that `kite` is `within` metres of a place
+ ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
+ ##   sunny: a rival's name: he has to look into the sun to see the player
+@@ -57,6 +58,10 @@ extends RefCounted
+ ##   posted: the letter from that door was delivered
+ ##   threw: how the last throw missed, "far" or "fast", for a moment after it
+ ## With several who follow: lost_count: exactly so many of them are lost now
++## With a "roll", the names of all who follow: missing: at least so many of them are not with you
++##   roll: the last ring's lamps came "dark" or "lit", in the last three seconds      fetches: he flies back to one
++##   rang_twice: he has just rung again, at most so many seconds after the last time
++##   found_him: the missing came to the ringer by themselves, in the last so many seconds
+ ## With "stoke": ridden, missed_puffs: at least so many in a row      between_puffs: came in between two, so many seconds ago at most
+ ##   carries: at least so many loads hang on his kite
+ ## With "share": level: for so many seconds as high as the partner, and beside him      still: the bell has not swung for so many
+@@ -107,6 +112,15 @@ var loads: Dictionary = {}
+ var posted: Dictionary = {}
+ ## How often each line was said. The runner keeps count.
+ var said_times: Dictionary = {}
++## Who flies behind the player, in the order of the lamps on his mirror. A ring asks them all: `lit` are those who
++## are there, and `rolled_at` is that moment. ui/ shows it.
++var roll: Array = []
++var lit: Array[String] = []
++var rolled_at := -INF
++var found_him_at := -INF
++## Seconds between the player's last two rings.
++var ring_gap := INF
++var _rang_before := 0.0
+ var flinched_at := -INF
+ ## With "tune": how the last note came, "early", "late" or "right". With "doors": where he stands, and where he has been.
+ var note := ""
+@@ -168,6 +182,7 @@ func _init(of_map: LaneMap) -> void:
+ 	map = of_map
+ 	decks = map.decks()
+ 	_sea = map.flight.get("sea_level", 0.0)
++	roll = map.flight.get("roll", [])
+ 
+ 
+ ## Once a tick, before anything is asked.
+@@ -178,6 +193,12 @@ func update(delta: float) -> void:
+ 		bout.update(delta)
+ 	if bells != null:
+ 		bells.update(seconds, done)
++	if bells != null and bells.rang_at != _rang_before:
++		ring_gap = bells.rang_at - _rang_before if _rang_before > 0.0 else INF
++		_rang_before = bells.rang_at
++	if not roll.is_empty() and bells != null and bells.rang_at > rolled_at and bells.rang_at > 0.0:
++		rolled_at = bells.rang_at
++		lit.assign(roll.filter(func(id: String) -> bool: return not is_missing(id)))
+ 	in_white = in_white + delta if Air.sample(player.position).cloud > 0.5 else 0.0
+ 	if is_instance_valid(player.get(&"wake_of")):
+ 		in_wake += delta
+@@ -221,6 +242,14 @@ func is_here(id: String) -> bool:
+ 	return is_instance_valid(kites.get(id))
+ 
+ 
++func is_missing(id: String) -> bool:
++	return id not in landed and is_here(id) and pilots[id] is Follower and (pilots[id].state == Follower.LOST or pilots[id].waits_for_you())
++
++
++func missing() -> Array:
++	return roll.filter(is_missing)
++
++
+ func inside(id: String) -> bool:
+ 	return _inside.get(id, false)
+ 
+@@ -245,7 +274,7 @@ func recall(kept: Dictionary) -> void:
+ 	for field: String in kept:
+ 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
+ 	# The clock goes back: what happened after that moment has not happened.
+-	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at"]:
++	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at", &"rolled_at", &"found_him_at"]:
+ 		set(field, -INF)
+ 
+ 
+@@ -253,7 +282,7 @@ func recall(kept: Dictionary) -> void:
+ static func known() -> Array[String]:
+ 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+ 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
++			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off", "trap", "missing", "roll", "fetches", "found_him", "rang_twice"]
+ 
+ 
+ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+@@ -469,6 +498,20 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+ 			return thieves_over >= value
+ 		"driven_off":
+ 			return thieves_over - stolen_in_all >= value
++		"trap":
++			return is_here(when["kite"]) and pilots[when["kite"]].get(&"_trap") == value
++		"missing":
++			return missing().size() >= value
++		"roll":
++			return seconds - rolled_at <= 3.0 and value == ("lit" if lit.size() == roll.size() else "dark")
++		"fetches":
++			return value == missing().any(func(id: String) -> bool:
++				var to: Vector3 = kites[id].position - player.position
++				return to.length() < 350.0 and rad_to_deg(Steering.heading(player).angle_to(to)) < 40.0)
++		"rang_twice":
++			return ring_gap <= value and seconds - bells.rang_at <= 1.0
++		"found_him":
++			return seconds - found_him_at <= value
+ 		"wait", "within", "kite":
+ 			return true
+ 	push_error("Flight: no condition is called \"%s\"" % field)
+diff --git a/kitewake/flights/pieces/all_home.gd b/kitewake/flights/pieces/all_home.gd
+new file mode 100644
+index 0000000..6063680
+--- /dev/null
++++ b/kitewake/flights/pieces/all_home.gd
+@@ -0,0 +1,90 @@
++extends FlightPiece
++## The end of the crossing: near the harbour the line goes down by itself, one after the other, while you circle.
++## {"piece": "all_home", "on": "long_breath.harbour", "from": place where the cloud ends, "last": ["barnaby", "maud"]}
++## Whoever was left on the way comes out of the white after them, then those in `last`, in this order.
++
++const NEAR := 420.0
++## Seconds between two of them, and how long one stands on the small deck before he has folded his kite.
++const EVERY := 4.0
++const STANDS := 7.0
++const SIDES := [-8.0, 0.0, 8.0]
++## Somebody nearer than this to the deck is in the sun and is seen: he does not come out of the white once more.
++const SEEN := 500.0
++
++var _next_at := 0.0
++var _sent: Array[String] = []
++var _down_at: Dictionary[String, float] = {}
++
++
++func begin() -> void:
++	line_up()
++	for id: String in step["last"]:
++		if facts.is_here(id) and id not in facts.landed:
++			# Until their turn they wait in the white.
++			if not facts.pilots[id] is Follower or facts.pilots[id] is Lost:
++				Game.world.runner.call(&"_change_others", {id: {"pilot": "follower"}})
++			facts.pilots[id].wait_here()
++
++
++func tick(_delta: float) -> StringName:
++	for id: String in _all():
++		if id in facts.landed and id not in _down_at:
++			_down_at[id] = facts.seconds
++		if id in _down_at and facts.is_here(id) and facts.seconds > _down_at[id] + STANDS:
++			facts.kites[id].visible = false
++	if _all().all(func(id: String) -> bool: return id in facts.landed):
++		return DONE
++	var deck: Vector3 = facts.map.deck(step["on"])["at"]
++	if facts.seconds >= _next_at and player().position.distance_to(deck) < NEAR:
++		var next := _next()
++		if next != "":
++			_next_at = facts.seconds + EVERY
++			_send(next)
++	return &""
++
++
++func target() -> Vector3:
++	return facts.map.deck(step["on"])["at"]
++
++
++func leads() -> bool:
++	return true
++
++
++func is_high() -> bool:
++	return true
++
++
++func _all() -> Array:
++	return facts.roll + step["last"]
++
++
++## First those behind you, front to back, then who was left on the way, then the last ones.
++func _next() -> String:
++	var open := func(id: String) -> bool: return facts.is_here(id) and id not in facts.landed and id not in _sent
++	var here: Array = facts.roll.filter(func(id: String) -> bool: return open.call(id) and not facts.is_missing(id))
++	if not here.is_empty():
++		here.sort_custom(func(a: String, b: String) -> bool: return _away(a) < _away(b))
++		return here[0]
++	for id: String in _all():
++		if open.call(id):
++			return id
++	return ""
++
++
++func _away(id: String) -> float:
++	return facts.kites[id].position.distance_to(player().position)
++
++
++func _send(id: String) -> void:
++	var kite: Node3D = facts.kites[id]
++	if (facts.is_missing(id) or id in step["last"]) and kite.position.distance_to(target()) > SEEN:
++		var at := facts.map.place(step["from"])
++		Game.world.put(kite, {"position": [at.x, at.y, at.z], "yaw": 180.0, "speed": 32.0})
++	var before: String = facts.pilots[id].behind if facts.pilots[id] is Follower else FlightFacts.PLAYER
++	Game.world.runner.call(&"_change_others", {id: {"patience": 0, "path": [{"land": step["on"], "side": SIDES[_sent.size() % SIDES.size()]}]}})
++	_sent.append(id)
++	# Nobody may follow a kite that lands.
++	for other: String in facts.roll:
++		if facts.pilots.get(other) is Follower and facts.pilots[other].behind == id:
++			facts.pilots[other].behind = before
+diff --git a/kitewake/flights/pieces/fetch.gd b/kitewake/flights/pieces/fetch.gd
+new file mode 100644
+index 0000000..54510e8
+--- /dev/null
++++ b/kitewake/flights/pieces/fetch.gd
+@@ -0,0 +1,228 @@
++extends FlightPiece
++## Somebody has fallen into the white, and the player fetches her (flight 26). She does not flee as Barnaby did in flight 7:
++## she circles where she is, answers the player's bell, and follows as soon as he passes within `lead.rejoin_distance`.
++## {"piece": "fetch", "kite": "maud", "home": "doorstep.harbour", "great": "great_bell"}: she lies `AWAY` m from the player,
++## clear of rock, as near to `FROM_HOME` m from home as can be. Done when she flies behind him. "great": once, the great bell sounds from there.
++## {"piece": "fetch", "kite": "maud", "to": "doorstep.harbour", "within": 110, "bell": "doorstep"}: bring her there. That bell rings by
++## itself every `EVERY` s. Done when both are there: he has arrived and she is in her place behind him, not falling behind.
++## If she falls behind on the way, only a new answer to his bell brings her back from further than she sees (`lead.rejoin_distance`).
++## A checkpoint in the file only has to be a safe place; begin() writes the real one over it.
++
++const AWAY := 200.0
++## If that would leave her nearer home than NEAREST, for a player who is over the village, then so far. Her bell carries 400.
++const FAR_AWAY := 370.0
++const NEAREST := 450.0
++const FROM_HOME := 800.0
++## m around her that have to be free of rock: she circles with 70.
++const FREE := 95.0
++const LOWEST := 40.0
++const HIGHEST := 85.0
++## Two who circle in white can miss each other for ever, so each answer makes the m at which she counts as found wider, as in flight 7.
++## She circles with 70 m and he with about 45: opposite each other they stay 100 to 115 apart, so the widest has to be more than that.
++const FOUND := 30.0
++const WIDER := 8.0
++const FOUND_MOST := 150.0
++## On the way home the first answer since she fell behind counts so far, each further one LEAD_WIDER more.
++const LEAD_FOUND := 60.0
++const LEAD_WIDER := 30.0
++## s in which she comes to her place behind the player, and 1 s more for each HURRY_EACH m beyond FOUND, because she has that way to fly.
++## After that only his flying keeps her: with the usual 20 s nobody needed to weave.
++const HURRIES := 7.0
++const HURRY_EACH := 10.0
++const HURRIES_MOST := 19.0
++## m behind him, instead of later.wake_length: in the white she follows by sight of his wing.
++const REACH := 30.0
++const GREAT_AT := 7.0
++const EVERY := 5.0
++## s of searching, then the arrow helps.
++const HELP_AFTER := 45.0
++
++var _next_ring := 1.0
++var _great_rung := false
++var _settled := false
++## The follower whose states are heard here. After a fall she is a new one.
++var _heard: Follower = null
++## Since she fell behind: he has rung and she has not answered yet, and how often she has answered.
++var _rung := false
++var _answers := 0
++## She joined by herself, because he passed close by.
++var _by_sight := false
++
++
++func begin() -> void:
++	var id: String = step["kite"]
++	Events.bell_rung.connect(_on_bell_rung)
++	# Whoever falls in here begins again in the white.
++	if Game.world.sky.get(&"high") != null and int(Game.world.sky.get(&"high").step) < 3:
++		Game.world.sky.call(&"lower_cloud", 3)
++	if step.has("to"):
++		if facts.is_here(id) and facts.pilots[id] is not Follower:
++			# After a fall the flight's file has brought back the one who fought.
++			_make_her(facts.kites[id].position, facts.map.place(step["to"]))
++		if step.has("checkpoint"):
++			step["checkpoint"] = _here()
++		return
++	var you := player().position
++	var home := facts.map.place(step["home"])
++	var place := _place(you, home)
++	if not place.is_finite():
++		place = home + Vector3(FROM_HOME, 30.0, 0.0)
++	if facts.back_at == facts.seconds and facts.is_here(id):
++		# After a fall she is where she was.
++		place = facts.kites[id].position
++	_make_her(place, home)
++	if step.has("checkpoint"):
++		step["checkpoint"] = _here()
++
++
++func tick(_delta: float) -> StringName:
++	if not facts.is_here(step["kite"]):
++		return &""
++	var her := facts.pilots[step["kite"]] as Follower
++	_hear(her)
++	if step.has("to"):
++		if facts.in_step >= _next_ring and step.has("bell"):
++			_next_ring = facts.in_step + EVERY
++			facts.bells.ring_alone(step["bell"])
++		_let_her_join(her)
++		return DONE if her.state == Follower.WITH and away_from_home() <= float(step.get("within", 110.0)) else &""
++	if not _settled:
++		if her._kite == null:
++			return &""
++		_settled = true
++		her._hurry_until = -INF
++		her._go(Follower.LOST, "she fell")
++		return &""
++	if step.has("great") and not _great_rung and facts.in_step >= GREAT_AT:
++		_great_rung = true
++		_ring_the_great_bell(facts.map.place(step["great"]))
++	_let_her_join(her)
++	return DONE if her.state == Follower.WITH else &""
++
++
++func _let_her_join(her: Follower) -> void:
++	if _by_sight:
++		_by_sight = false
++		her._hurry_until = minf(her._hurry_until, her._time + HURRIES)
++	var answers: int = _answers if step.has("to") else int(facts.bells.answers.get(str(step["kite"]), 0))
++	if her.state != Follower.LOST or answers == 0:
++		return
++	var off: Vector3 = facts.kites[step["kite"]].position - player().position
++	# In the white nothing carries him up again: that she is higher does not count.
++	off.y = minf(off.y, 0.0)
++	var counts := LEAD_FOUND + LEAD_WIDER * (answers - 1) if step.has("to") else FOUND + WIDER * answers
++	if off.length() < minf(counts, FOUND_MOST):
++		her._out_for = 0.0
++		her._hurry_until = her._time + clampf(HURRIES + (off.length() - FOUND) / HURRY_EACH, HURRIES, HURRIES_MOST)
++		her._go(Follower.WITH, "she heard you")
++
++
++func _hear(her: Follower) -> void:
++	if her != _heard:
++		_heard = her
++		her.state_changed.connect(_on_state_changed)
++
++
++func _on_state_changed(before: StringName, next: StringName, why: String) -> void:
++	if next == Follower.LOST:
++		_rung = false
++		_answers = 0
++	elif before == Follower.LOST and why == "you came for him":
++		_by_sight = true
++
++
++func target() -> Vector3:
++	var lost: bool = facts.is_here(step["kite"]) and facts.pilots[step["kite"]].get(&"state") == Follower.LOST
++	if lost or not step.has("to"):
++		return facts.kites[step["kite"]].position if facts.is_here(step["kite"]) else player().position
++	return facts.map.place(step["to"])
++
++
++func leads() -> bool:
++	return step.has("to") or facts.in_step > HELP_AFTER
++
++
++func away_from_home() -> float:
++	return player().position.distance_to(facts.map.place(step["to"]))
++
++
++## The same kite, new: she no longer fights.
++func _make_her(place: Vector3, home: Vector3) -> void:
++	var id: String = step["kite"]
++	var way := home - place
++	var before: Variant = facts.kites.get(id)
++	Game.world.runner.call(&"_send_away", id)
++	if is_instance_valid(before):
++		# He goes at the end of this moment only, and look, sound and lines know her by her name.
++		(before as Node).name = id + "_gone"
++	facts.bout.fallen.erase(id)
++	facts.bout.hulls.erase(id)
++	Game.world.runner.call(&"_add_kite", {"id": id, "pilot": "follower", "torn": true, "reach": REACH,
++			"start": {"position": [place.x, place.y, place.z], "yaw": rad_to_deg(atan2(way.x, -way.z)), "speed": 26}})
++
++
++func _here() -> Dictionary:
++	var ahead := Steering.heading(player())
++	var at := player().position
++	at.y = clampf(at.y, _sea() + LOWEST, _sea() + HIGHEST)
++	return {"position": [at.x, at.y, at.z], "yaw": rad_to_deg(atan2(ahead.x, -ahead.z)), "speed": 28}
++
++
++func _place(you: Vector3, home: Vector3) -> Vector3:
++	var place := _place_at(you, home, AWAY)
++	return place if place.is_finite() and _flat(place, home) >= NEAREST else _place_at(you, home, FAR_AWAY)
++
++
++func _flat(a: Vector3, b: Vector3) -> float:
++	return Vector2(a.x - b.x, a.z - b.z).length()
++
++
++func _place_at(you: Vector3, home: Vector3, away_from_you: float) -> Vector3:
++	var best := Vector3.INF
++	var least := INF
++	for i in 24:
++		var at := you + Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 24.0) * away_from_you
++		at.y = clampf(you.y, _sea() + LOWEST, _sea() + HIGHEST)
++		var off := absf(_flat(at, home) - FROM_HOME)
++		if off < least and _is_free(at) and _is_open(you, at):
++			least = off
++			best = at
++	return best
++
++
++func _is_free(at: Vector3) -> bool:
++	var room := SphereShape3D.new()
++	room.radius = FREE
++	var ask := PhysicsShapeQueryParameters3D.new()
++	ask.shape = room
++	ask.transform = Transform3D(Basis.IDENTITY, at)
++	ask.collision_mask = 1
++	return player().get_world_3d().direct_space_state.intersect_shape(ask, 1).is_empty()
++
++
++func _is_open(from: Vector3, to: Vector3) -> bool:
++	return player().get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1)).is_empty()
++
++
++func _sea() -> float:
++	return float(facts.map.flight.get("sea_level", 0.0))
++
++
++## By name, so that a flight also loads without sound and look.
++func _ring_the_great_bell(place: Vector3) -> void:
++	var main := Game.world.get_parent()
++	for part: Array in [[^"Sound", &"ring", ["bell_great", place]], [^"Effects", &"great_bell", [place]]]:
++		var node := main.get_node_or_null(part[0]) if main != null else null
++		if node != null and node.has_method(part[1]):
++			node.callv(part[1], part[2])
++
++
++## She answers with her own bell. The flight's lines ask how often she has. The ring with which she falls behind is no answer.
++func _on_bell_rung(kite: Node3D, _at: Vector3) -> void:
++	if kite == player():
++		_rung = true
++	elif kite.name == StringName(step["kite"]) and (_settled or step.has("to")):
++		facts.bells.answers[str(step["kite"])] = facts.bells.answers.get(str(step["kite"]), 0) + 1
++		if _rung:
++			_rung = false
++			_answers += 1
+diff --git a/kitewake/flights/pieces/gather.gd b/kitewake/flights/pieces/gather.gd
+new file mode 100644
+index 0000000..e945770
+--- /dev/null
++++ b/kitewake/flights/pieces/gather.gd
+@@ -0,0 +1,45 @@
++extends FlightPiece
++## Groups circle near a harbour, each in a line behind its first kite. Pass close by one and it falls in behind you, at
++## the end of the line. {"piece": "gather", "groups": [{"who": [ids], "place": name}, ...], "place": name, "within": 100, "past": 90}
++## `place` is the way out: whoever goes there without them has left them behind. They wait where they are.
++
++## Who comes from a circle beside the way needs longer than somebody whom you pass.
++const JOINS := 45.0
++const NEAR_PLACE := 60.0
++
++
++func begin() -> void:
++	for group: Dictionary in step["groups"]:
++		if facts.is_here(group["who"][0]) and facts.pilots[group["who"][0]] is Follower:
++			facts.pilots[group["who"][0]].wait_here()
++
++
++func tick(_delta: float) -> StringName:
++	for group: Dictionary in step["groups"]:
++		# Near its place is enough, or he would have to wait until its first one comes round again.
++		if _waits(group) and (player().position.distance_to(facts.kites[group["who"][0]].position) < float(step.get("within", 100.0)) \
++				or player().position.distance_to(facts.map.place(group["place"])) < NEAR_PLACE):
++			for id: String in group["who"]:
++				# Only the first one waits. The others come with him and need the same strong wind.
++				facts.pilots[id].join(JOINS)
++	return DONE if _next().is_empty() or player().position.distance_to(facts.map.place(step["place"])) < float(step.get("past", 90.0)) else &""
++
++
++func target() -> Vector3:
++	var group := _next()
++	return facts.map.place(step["place"] if group.is_empty() else group["place"])
++
++
++func leads() -> bool:
++	return true
++
++
++func _next() -> Dictionary:
++	for group: Dictionary in step["groups"]:
++		if _waits(group):
++			return group
++	return {}
++
++
++func _waits(group: Dictionary) -> bool:
++	return facts.is_here(group["who"][0]) and facts.pilots[group["who"][0]].waits
+diff --git a/kitewake/flights/pieces/lid.gd b/kitewake/flights/pieces/lid.gd
+new file mode 100644
+index 0000000..d2a4200
+--- /dev/null
++++ b/kitewake/flights/pieces/lid.gd
+@@ -0,0 +1,27 @@
++extends FlightPiece
++## Maud's fight under a ceiling of cloud that comes down (flight 26). The flight's file needs "high_cloud", see sky/high_cloud.gd.
++## {"piece": "lid", "kite": "maud", "part": 1}: the cloud goes to the height of that part, 1 to 3, and she fights until the
++## part is over: two thirds of her hull left, one third, and then until she falls.
++## {"piece": "lid", "kite": "maud", "part": 4, "seconds": 9}: she has fallen, and the cloud closes. Done after that time.
++
++
++func begin() -> void:
++	var part := int(step["part"])
++	Game.world.sky.call(&"lower_cloud", part - 1)
++	# After a fall she is new, and begins with this part. In a fight that goes on she knows it already.
++	if part <= 3 and facts.pilots.get(step["kite"]) is Maud:
++		(facts.pilots[step["kite"]] as Maud).first_part = part
++
++
++func tick(_delta: float) -> StringName:
++	var part := int(step["part"])
++	if part > 3:
++		return DONE if facts.in_step >= float(step.get("seconds", 9.0)) else &""
++	if step["kite"] in facts.bout.fallen:
++		return DONE
++	var her := facts.pilots.get(step["kite"]) as Maud
++	return DONE if part < 3 and her != null and her.part > part else &""
++
++
++func target() -> Vector3:
++	return facts.kites[step["kite"]].position if facts.is_here(step["kite"]) else player().position
+diff --git a/kitewake/flights/pieces/piece.gd b/kitewake/flights/pieces/piece.gd
+index 073e2bd..0a0f5ea 100644
+--- a/kitewake/flights/pieces/piece.gd
++++ b/kitewake/flights/pieces/piece.gd
+@@ -25,6 +25,8 @@ const ALL := {
+ 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
+ 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
+ 	"escort": {"script": "res://flights/pieces/escort.gd", "needs": ["kite"]},
++	"lid": {"script": "res://flights/pieces/lid.gd", "needs": ["kite", "part"]},
++	"fetch": {"script": "res://flights/pieces/fetch.gd", "needs": ["kite"]},
+ 	"share": {"script": "res://flights/pieces/share.gd", "needs": ["with", "place"]},
+ 	"held_view": {"script": "res://flights/pieces/held_view.gd", "needs": ["camera", "at", "kites"]},
+ 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
+@@ -33,6 +35,9 @@ const ALL := {
+ 	"follow": {"script": "res://flights/pieces/follow.gd", "needs": ["kite", "place"]},
+ 	"stoke": {"script": "res://flights/pieces/stoke.gd", "needs": ["place", "air", "sack", "at"]},
+ 	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
++	"gather": {"script": "res://flights/pieces/gather.gd", "needs": ["groups", "place"]},
++	"ringer": {"script": "res://flights/pieces/ringer.gd", "needs": ["place"]},
++	"all_home": {"script": "res://flights/pieces/all_home.gd", "needs": ["on", "from", "last"]},
+ 	"bring": {"script": "res://flights/pieces/bring.gd", "needs": ["on", "all", "air"]},
+ }
+ 
+@@ -77,6 +82,24 @@ func leads() -> bool:
+ 	return step["piece"] in ["goto", "round", "race", "climb", "land", "carry", "post", "hook", "learn"] and (step["piece"] != "climb" or step.has("place"))
+ 
+ 
++## The flight's "roll": everybody in his place behind the player, one after the other. Only at a new start or after
++## he was put back: then nobody is missing.
++func line_up() -> void:
++	if facts.back_at < facts.seconds:
++		return
++	var before := FlightFacts.PLAYER
++	for id: String in facts.roll:
++		if not facts.is_here(id) or id in facts.landed:
++			continue
++		if not facts.pilots[id] is Follower:
++			for kite: Dictionary in Game.world.flight["kites"]:
++				if kite["id"] == id:
++					Game.world.runner.call(&"_change_others", {id: kite})
++		facts.pilots[id].behind = before
++		facts.pilots[id].waits = false
++		before = id
++
++
+ func player() -> Node3D:
+ 	return facts.player
+ 
+diff --git a/kitewake/flights/pieces/ringer.gd b/kitewake/flights/pieces/ringer.gd
+new file mode 100644
+index 0000000..4e2c700
+--- /dev/null
++++ b/kitewake/flights/pieces/ringer.gd
+@@ -0,0 +1,79 @@
++extends FlightPiece
++## You have reached somebody who rings, and those who were lost can hear him. {"piece": "ringer", "place": name}
++## With `lead.enough_behind` of the flight's "roll" behind you, you go on: he keeps ringing for the rest, and they come
++## in last (all_home.gd). With fewer you fetch them, or circle here until, after `lead.wait_max` seconds,
++## the missing find his bell by themselves.
++
++## Somebody nearer than this flies to his place himself: in white nobody sees 100 m, and the mirror sees a lamp there.
++const OUT_OF_SIGHT := 120.0
++## Farther than this the arrow does not send him back for one.
++const NEAR := 450.0
++## The first of those who come by themselves appears so many metres behind the player.
++const CLOSEST := 30.0
++
++
++func begin() -> void:
++	line_up()
++
++
++func tick(_delta: float) -> StringName:
++	var enough := mini(int(Rules.num("lead.enough_behind")), facts.roll.size())
++	var short := enough - (facts.roll.size() - facts.missing().size())
++	if short <= 0:
++		return DONE
++	if facts.in_step >= Rules.num("lead.wait_max"):
++		_find_him(short)
++	return &""
++
++
++func target() -> Vector3:
++	var best := facts.map.place(step["place"])
++	var least := NEAR
++	for id: String in facts.missing():
++		var far: float = facts.kites[id].position.distance_to(player().position)
++		if far < least:
++			least = far
++			best = facts.kites[id].position
++	return best
++
++
++func leads() -> bool:
++	return true
++
++
++## Every way round is right here.
++func is_high() -> bool:
++	return true
++
++
++## They come out of the white on your own way, behind the last one who is with you, 15 m apart.
++func _find_him(many: int) -> void:
++	facts.found_him_at = facts.seconds
++	var trail: PackedVector3Array = player().call(&"path", 12.0)
++	var from := CLOSEST
++	for id: String in facts.roll:
++		if facts.is_here(id) and not facts.is_missing(id):
++			from = maxf(from, facts.kites[id].position.distance_to(player().position) + 15.0)
++	for id: String in facts.missing().slice(0, many):
++		var kite: Node3D = facts.kites[id]
++		if kite.position.distance_to(player().position) > OUT_OF_SIGHT:
++			var spot := _on_trail(trail, from)
++			var way := -spot.basis.z
++			Game.world.put(kite, {"position": [spot.origin.x, spot.origin.y, spot.origin.z], "yaw": rad_to_deg(atan2(way.x, -way.z)), "speed": 32.0})
++			from += 15.0
++		facts.pilots[id].join()
++
++
++## So many metres back along his way, facing along it. Beyond its end, straight on from there.
++static func _on_trail(trail: PackedVector3Array, far: float) -> Transform3D:
++	var left := far
++	var way := Vector3.FORWARD
++	for i in range(1, trail.size()):
++		var piece := trail[i - 1] - trail[i]
++		if piece.length() < 0.01:
++			continue
++		way = piece.normalized()
++		if left <= piece.length():
++			return Transform3D(Basis.looking_at(way), trail[i - 1] - way * left)
++		left -= piece.length()
++	return Transform3D(Basis.looking_at(way), trail[trail.size() - 1] - way * left)
+diff --git a/kitewake/flights/runner.gd b/kitewake/flights/runner.gd
+index e852086..3188b82 100644
+--- a/kitewake/flights/runner.gd
++++ b/kitewake/flights/runner.gd
+@@ -289,6 +289,8 @@ func _take(number: int) -> void:
+ 	if now.has("music"):
+ 		_play_music(now["music"])
+ 	_be_still(now.get("still", false))
++	if now.has("great_bell"):
++		_strike_great_bell(LaneMap.point(now["great_bell"]))
+ 	if now.has("rings"):
+ 		facts.bells.ring_alone(now["rings"])
+ 	piece = FlightPiece.make(now, facts)
+@@ -315,6 +317,14 @@ func _play_music(piece_name: String) -> void:
+ 		part.call(&"music", piece_name)
+ 
+ 
++## "great_bell": [x, y, z] in a step: the steam hammer strikes it once, and the whole cloud lights from there.
++## By name, as the music, so that flights also load without sound/ and look/.
++func _strike_great_bell(place: Vector3) -> void:
++	for call: Array in [["res://sound/sound.gd", &"ring", ["bell_great", place]], ["res://look/effects/effects.gd", &"great_bell", [place]]]:
++		if ResourceLoader.exists(call[0]):
++			(load(call[0]) as GDScript).callv(call[1], call[2])
++
++
+ ## "still": true in a step: no wind as long as the kite stands on a deck, and no words on the screen. By name, as the music.
+ func _be_still(on: bool) -> void:
+ 	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
+@@ -404,10 +414,22 @@ func _keep(place: Dictionary) -> void:
+ 			"index": facts.pilots[id].get(&"index"), "hull": _hull_of(id),
+ 		}
+ 		_kept["kites"][id].merge(place.get("kites", {}).get(id, {}), true)
++	if place.get("line", false):
++		_keep_line(place)
+ 	_kept["fought"] = facts.bout.over > 0
+ 	_kept["whistled"] = not _waits_for_whistle
+ 
+ 
++## "line": true in a checkpoint: everybody on the flight's "roll" begins there behind the player, one after the other.
++func _keep_line(place: Dictionary) -> void:
++	var at := LaneMap.point(place["position"])
++	var back := Vector3.BACK.rotated(Vector3.UP, -deg_to_rad(place.get("yaw", 0.0)))
++	for i in facts.roll.size():
++		var spot := at + back * 16.0 * (i + 1) + back.cross(Vector3.UP) * (8.0 if i % 2 == 0 else -8.0) + Vector3.DOWN * 0.6 * (i + 1)
++		if _kept["kites"].has(facts.roll[i]) and facts.roll[i] not in facts.landed:
++			_kept["kites"][facts.roll[i]].merge({"position": [spot.x, spot.y, spot.z], "yaw": place.get("yaw", 0.0), "pitch": 0.0, "speed": place.get("speed", 30.0)}, true)
++
++
+ ## Nobody says a thing twice because the player fell. What he had no time to read is said again.
+ func _keep_said() -> void:
+ 	var before: Dictionary = _kept["facts"]
+diff --git a/kitewake/flights/three_behind.json b/kitewake/flights/three_behind.json
+index 2e5cc1b..aa245fa 100644
+--- a/kitewake/flights/three_behind.json
++++ b/kitewake/flights/three_behind.json
+@@ -3,6 +3,7 @@
+   "title": "Three Behind",
+   "about": "Lead {nell}, {gran} and {sten} to {long_breath}.",
+   "story": "a3_f25",
++  "next": "as_agreed",
+   "harbour": "long_breath",
+   "sea_level": 120,
+   "time_of_day": 10,
+diff --git a/kitewake/flights/worst_pilots_pace.json b/kitewake/flights/worst_pilots_pace.json
+new file mode 100644
+index 0000000..ce17c93
+--- /dev/null
++++ b/kitewake/flights/worst_pilots_pace.json
+@@ -0,0 +1,107 @@
++{
++  "order": 27,
++  "title": "The Worst Pilot's Pace",
++  "about": "Bring everyone to {long_breath}.",
++  "story": "a3_f27",
++  "next": "spring",
++  "harbour": "long_breath",
++  "sea_level": 120,
++  "time_of_day": 8,
++  "crossbow": false,
++  "islands": ["doorstep", "doorstep_low", "shrug", "sunday", "long_breath", "sun_rock_long_breath"],
++  "signs": ["maud"],
++  "roll": ["pasco", "ada", "hob", "bea", "family_5", "family_6", "family_7", "family_8", "family_9", "family_10", "family_11", "family_12"],
++  "start": {
++    "position": [70, 186, -190],
++    "yaw": 180,
++    "pitch": 0,
++    "speed": 28
++  },
++  "air": [
++    {"id": "white_1", "kind": "cloud", "at": [150, 330, 1500], "size": [2600, 700, 2000], "note": "From behind Doorstep's harbour to beyond Sunday, higher than any kite can climb."},
++    {"id": "white_2", "kind": "cloud", "at": [150, 330, 2580], "size": [2600, 700, 1960], "note": "Ends before Long Breath, in the sun."},
++    {"id": "west_wall", "kind": "sink", "at": [-25, 300, 2950], "size": [210, 360, 300], "sink": 7, "shows": "wind falling on both sides of the straight stretch", "note": "With the east wall and the lid: a way 60 m wide, 300 m long, where nobody can climb. Straight and level loses people, so close up first."},
++    {"id": "east_wall", "kind": "sink", "at": [245, 300, 2950], "size": [210, 360, 300], "sink": 7},
++    {"id": "gap_lid", "kind": "sink", "at": [110, 385, 2950], "size": [110, 130, 300], "sink": 5},
++    {"id": "harbour_air", "kind": "warm", "at": [300, 3740], "radius": 120, "top": 360, "seeds": 300, "shows": "seeds over the sunlit rock before the harbour"}
++  ],
++  "places": {
++    "doors_b": [72, 202, 130],
++    "doors_c": [76, 210, 340],
++    "way_out": [80, 222, 640],
++    "in_white": [210, 232, 820],
++    "by_shrug": [345, 250, 1130],
++    "by_sunday": [215, 290, 2010],
++    "straight": [110, 264, 2700],
++    "through": [110, 294, 3130],
++    "in_the_middle": [110, 318, 3330],
++    "sunlight": [118, 322, 3600],
++    "cloud_ends": [118, 305, 3330]
++  },
++  "bells": [
++    {"id": "doorstep", "place": [0, 165, 0], "own": 6, "until": "white", "note": "Maud rings it until the last kite has gone."},
++    {"id": "fergus", "place": [74, 168, 2101], "own": 5, "after": "white"},
++    {"id": "vesna", "place": [110, 249, 2700], "own": 5, "after": "wait_sunday"},
++    {"id": "long_breath", "who": "jory", "place": [118, 220, 4000], "own": 4, "after": "wait_barnaby"}
++  ],
++  "kites": [
++    {"id": "pasco", "pilot": "follower", "behind": "player", "start": {"position": [78, 185, -206], "yaw": 180, "speed": 27}, "reach": 50, "light": true},
++    {"id": "ada", "pilot": "follower", "behind": "pasco", "start": {"position": [62, 184, -222], "yaw": 180, "speed": 27}, "lamp": "ada"},
++    {"id": "hob", "pilot": "follower", "behind": "ada", "start": {"position": [78, 183, -238], "yaw": 180, "speed": 27}, "lamp": "hob"},
++    {"id": "bea", "pilot": "follower", "behind": "hob", "start": {"position": [62, 182, -254], "yaw": 180, "speed": 27}, "lamp": "bea"},
++    {"id": "family_5", "pilot": "follower", "behind": "player", "start": {"position": [0, 202, 130], "yaw": 180, "speed": 27}},
++    {"id": "family_6", "pilot": "follower", "behind": "family_5", "start": {"position": [0, 202, 115], "yaw": 180, "speed": 27}},
++    {"id": "family_7", "pilot": "follower", "behind": "family_6", "start": {"position": [0, 202, 100], "yaw": 180, "speed": 27}},
++    {"id": "family_8", "pilot": "follower", "behind": "family_7", "start": {"position": [0, 202, 85], "yaw": 180, "speed": 27}},
++    {"id": "family_9", "pilot": "follower", "behind": "player", "start": {"position": [4, 210, 340], "yaw": 180, "speed": 27}},
++    {"id": "family_10", "pilot": "follower", "behind": "family_9", "start": {"position": [4, 210, 325], "yaw": 180, "speed": 27}},
++    {"id": "family_11", "pilot": "follower", "behind": "family_10", "start": {"position": [4, 210, 310], "yaw": 180, "speed": 27}},
++    {"id": "family_12", "pilot": "follower", "behind": "family_11", "start": {"position": [4, 210, 295], "yaw": 180, "speed": 27}},
++    {"id": "barnaby", "from": "barnaby", "pilot": "lost", "place": [110, 318, 3330], "start": {"position": [110, 318, 3390], "yaw": 90, "speed": 26}},
++    {"id": "maud", "from": "home", "pilot": "follower", "behind": "player", "light": true, "start": {"position": [118, 318, 3250], "yaw": 180, "speed": 28}}
++  ],
++  "steps": [
++    {"id": "launch", "piece": "gather", "groups": [{"who": ["family_5", "family_6", "family_7", "family_8"], "place": "doors_b"}, {"who": ["family_9", "family_10", "family_11", "family_12"], "place": "doors_c"}], "place": "way_out", "goal": "a3_f27_goal"},
++    {"id": "white", "piece": "goto", "place": "in_white", "within": 90, "hint": "a3_f27_hint", "button": "bell", "checkpoint": {"position": [80, 216, 500], "yaw": 180, "speed": 30, "line": true}},
++    {"id": "shrug", "piece": "goto", "place": "by_shrug", "within": 80, "great_bell": [1000, 300, 1200]},
++    {"id": "sunday", "piece": "goto", "place": "by_sunday", "within": 130, "checkpoint": {"position": [330, 252, 1250], "yaw": 180, "speed": 30, "line": true}},
++    {"id": "wait_sunday", "piece": "ringer", "place": "by_sunday"},
++    {"id": "vesna", "piece": "goto", "place": "straight", "within": 110, "checkpoint": {"position": [215, 288, 2090], "yaw": 180, "speed": 30, "line": true}},
++    {"id": "wait_vesna", "piece": "ringer", "place": "straight"},
++    {"id": "gap", "piece": "goto", "place": "through", "within": 70, "checkpoint": {"position": [110, 266, 2700], "yaw": 180, "speed": 30, "line": true}},
++    {"id": "barnaby", "piece": "search", "kite": "barnaby", "hint": "a3_f27_hint", "checkpoint": {"position": [110, 296, 3120], "yaw": 180, "speed": 30, "line": true, "kites": {"barnaby": {"position": [110, 318, 3390], "yaw": 90, "speed": 26}}}},
++    {"id": "somebody_came", "piece": "until", "when": [{"after": "a3_f27_380", "wait": 1}]},
++    {"id": "wait_barnaby", "piece": "ringer", "place": "in_the_middle"},
++    {"id": "sun", "piece": "goto", "place": "sunlight", "within": 160},
++    {"id": "home", "piece": "all_home", "on": "long_breath.harbour", "from": "cloud_ends", "last": ["barnaby", "maud"], "checkpoint": {"position": [118, 322, 3560], "yaw": 180, "speed": 30, "line": true, "kites": {"maud": {"position": [118, 318, 3250], "yaw": 180, "speed": 28}}}},
++    {"id": "counted", "piece": "until", "when": [{"after": "a3_f27_410"}, {"since": 12}]}
++  ],
++  "linger": 2,
++  "lines": [
++    {"say": "a3_f27_420", "when": {"back": 3, "falls": 1}},
++    {"say": "a3_f27_430", "when": {"back": 3, "after": "a3_f27_420"}, "repeat": 10},
++    {"say": "a3_f27_200", "when": {"at": 1}},
++    {"say": "a3_f27_210", "when": {"after": "a3_f27_200"}},
++    {"say": "a3_f27_220", "when": {"done": "launch"}},
++    {"say": "a3_f27_230", "when": {"after": "a3_f27_220", "wait": 1}},
++    {"say": "a3_f27_240", "when": {"done": "white"}},
++    {"say": "a3_f27_250", "when": {"step": "shrug", "since": 2}},
++    {"say": "a3_f27_260", "when": {"roll": "dark", "done": "launch", "missing": 1, "not_done": "sun"}, "repeat": 30, "most": 2},
++    {"say": "a3_f27_270", "when": {"after": "a3_f27_260", "fetches": true, "not_done": "sun"}},
++    {"say": "a3_f27_280", "when": {"roll": "lit", "after": "a3_f27_260", "not_done": "sun"}, "repeat": 40, "most": 2},
++    {"say": "a3_f27_290", "when": {"near": "by_shrug", "within": 260}},
++    {"say": "a3_f27_300", "when": {"near": "by_sunday", "within": 400}},
++    {"say": "a3_f27_310", "when": {"done": "sunday"}},
++    {"say": "a3_f27_320", "when": {"after": "a3_f27_310", "missing": 1, "not_done": "vesna"}},
++    {"say": "a3_f27_330", "when": [{"found_him": 4}]},
++    {"say": "a3_f27_340", "when": {"done": "vesna"}},
++    {"say": "a3_f27_350", "when": {"after": "a3_f27_340", "missing": 1, "not_done": "gap"}},
++    {"say": "a3_f27_360", "when": {"near": "in_the_middle", "within": 380, "step": "barnaby"}},
++    {"say": "a3_f27_370", "when": {"step": "barnaby", "rang_twice": 3}, "repeat": 15, "most": 2},
++    {"say": "a3_f27_380", "when": {"done": "barnaby"}},
++    {"say": "a3_f27_390", "when": {"after": "a3_f27_380", "wait": 3, "missing": 1}},
++    {"say": "a3_f27_400", "when": [{"landed": "pasco"}, {"landed": "ada"}, {"landed": "hob"}, {"landed": "bea"}, {"landed": "family_5"}, {"landed": "family_6"}, {"landed": "family_7"}, {"landed": "family_8"}, {"landed": "family_9"}, {"landed": "family_10"}, {"landed": "family_11"}, {"landed": "family_12"}]},
++    {"say": "a3_f27_410", "when": {"done": "home"}},
++    {"say": "a3_f27_440", "when": [{"kite": "pasco", "state": "fading", "not_done": "sun"}, {"kite": "ada", "state": "fading", "not_done": "sun", "flag": {"post_answered": "ada"}}, {"kite": "hob", "state": "fading", "not_done": "sun", "flag": {"post_answered": "hob"}}, {"kite": "bea", "state": "fading", "not_done": "sun", "flag": {"post_answered": "bea"}}]}
++  ]
++}
+diff --git a/kitewake/pilots/README.md b/kitewake/pilots/README.md
+index 12adbdb..431b098 100644
+--- a/kitewake/pilots/README.md
++++ b/kitewake/pilots/README.md
+@@ -11,7 +11,7 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
+ | `maud` | Flight 26. Strikes whoever is slow or beneath her, open while she climbs back beneath you. Three parts of her hull: `part`, signals `part_begun(part)` and `good_moment_came(number)` | `part`: begins there |
+ | `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird`; `ignores_you` with `target` (20): a thief. Put him ahead of her on her course, 14 m to one side. State `approach`, he drops back; `warn`, whistle, then beside her for `raider.steal_time`; `home` for good, signal `flew_home`. One hit by you before that and he has nothing |
+ | `guarded` | Flight 20: Ilka. Notices nothing. Each theft (`robbed()`) or volley that hits costs a third; signal `volley_hit(count)`; `mend()` after a wave | `path`, `loop`, `speed` |
+-| `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost` | `behind`, `reach`, `torn` |
++| `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost`. `wait_here()`: circles (`waits`, state `lost`) until you pass close by or `join()` calls him to the end of the line | `behind`, `reach`, `torn` |
+ | `lost` | Rings in cloud, answers, bolts once. `state`: `calling`, `bolting`, `found`; then give the kite a `follower` | `place` |
+ | `patrol` | Must not see you: `sees` 0 to 1, `state` `flying`, `looking`, `caught` | `path`, `loop`, `speed`, `looks` (`around`, `ahead`, `back`), `lamp` (false: a mirror), `kind` |
+ 
+diff --git a/kitewake/pilots/follower.gd b/kitewake/pilots/follower.gd
+index 0796df0..607e24c 100644
+--- a/kitewake/pilots/follower.gd
++++ b/kitewake/pilots/follower.gd
+@@ -19,6 +19,8 @@ const WITH := &"with"
+ const FADING := &"fading"
+ const LOST := &"lost"
+ const LAND := 1
++## The strong wind never carries anybody faster than this, m/s.
++const MOST_HURRY := 54.0
+ 
+ var state: StringName = WITH
+ ## The kite he follows, by its id in the flight.
+@@ -26,6 +28,8 @@ var behind := "player"
+ ## His wing is torn: he never climbs by himself. Only the wake lifts him, and the pull with which he joins you;
+ ## otherwise he could sink below your wake and never come back into it.
+ var torn := false
++## He waits where he is, like somebody who was lost, until you pass close by or `join` is called.
++var waits := false
+ ## For Kite: so far behind another he still feels its wake.
+ var wake_reach := Rules.num("later.wake_length")
+ ## Metres along the way between him and the kite he follows.
+@@ -74,10 +78,7 @@ func think(kite: Node3D, delta: float) -> KiteInput:
+ 	var leader := _leader()
+ 	if state == LOST:
+ 		if leader != null and leader.position.distance_to(_kite.position) < Rules.num("lead.rejoin_distance"):
+-			_join_the_end()
+-			_go(WITH, "you came for him")
+-			_out_for = 0.0
+-			_hurry_until = _time + _number(&"hurry")
++			join()
+ 		else:
+ 			_steer(asked, _circle(_middle, _number(&"wait_radius")), Rules.num("later.follower_speed_alone"))
+ 	if state != LOST:
+@@ -100,7 +101,47 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
+ 	_carrot = kite.position - kite.basis.z * 30.0
+ 	_middle = kite.position
+ 	_hurry_until = _number(&"hurry")
+-	_go(WITH, "a new start")
++	_go(LOST if waits else WITH, "a new start")
++
++
++## True for him and for all who fly behind him while he waits: a group circles together and comes together.
++func waits_for_you() -> bool:
++	var pilot := self
++	for i in 20:
++		if pilot.waits:
++			return true
++		var kite := _kite_called(pilot.behind)
++		var next: Variant = kite.get(&"pilot") if kite != null else null
++		if not next is Follower or next == self:
++			return false
++		pilot = next
++	return false
++
++
++## Circles where he is until you come for him.
++func wait_here() -> void:
++	waits = true
++	if _kite != null:
++		_middle = _kite.position
++		_go(LOST, "he waits")
++
++
++## Comes to the end of your line, wherever he is. `most`: seconds of strong wind, at most, until he is in his place.
++func join(most := _number(&"hurry")) -> void:
++	if _kite == null:
++		# Before his first tick: he simply begins behind whoever `behind` names.
++		waits = false
++		return
++	if state != LOST:
++		# He is in the line already, but if the one before him has only just come, he hurries with him.
++		if _is_in_a_hurry(_leader()) and not _hurries():
++			_hurry_until = _time + most
++		return
++	_join_the_end(waits)
++	waits = false
++	_go(WITH, "you came for him")
++	_out_for = 0.0
++	_hurry_until = _time + most
+ 
+ 
+ func _follow(asked: KiteInput, leader: Node3D, delta: float) -> void:
+@@ -114,10 +155,14 @@ func _follow(asked: KiteInput, leader: Node3D, delta: float) -> void:
+ 	var able := lerpf(Rules.num("later.follower_speed_alone"), Rules.num("later.follower_speed_in_wake"),
+ 			clampf(_model.wake / Rules.num("later.wake_lift"), 0.0, 1.0))
+ 	if gap < Rules.num("later.follower_gap") + 3.0 and _kite.basis.z.dot(leader.basis.z) > 0.9 \
+-			and _model.speed > float(leader.get(&"speed")) - 1.0 and absf(_kite.position.y - leader.position.y) < 5.0:
++			and _model.speed > float(leader.get(&"speed")) - 1.0 and absf(_kite.position.y - leader.position.y) < 5.0 \
++			and not _is_in_a_hurry(leader):
+ 		_hurry_until = -INF
+ 	if _hurries():
+ 		able = _number(&"hurry_speed")
++		if _is_in_a_hurry(leader):
++			# A long line would take minutes if each could only close his own gap after the one before him.
++			able = maxf(able, minf(float(leader.get(&"speed")) + 8.0, MOST_HURRY))
+ 		if _model.speed < able:
+ 			_model.speed += _number(&"hurry_pull") * delta
+ 	if _in_front > 0.0:
+@@ -126,6 +171,12 @@ func _follow(asked: KiteInput, leader: Node3D, delta: float) -> void:
+ 	_steer(asked, _carrot - _kite.position, minf(maxf(wanted, _number(&"slowest")), able))
+ 
+ 
++## Whoever follows somebody who is still catching up would lose him again as soon as he had his place.
++func _is_in_a_hurry(leader: Node3D) -> bool:
++	var pilot: Variant = leader.get(&"pilot") if leader != null else null
++	return pilot is Follower and pilot.state != LOST and pilot._hurries()
++
++
+ func _hurries() -> bool:
+ 	return _time < _hurry_until
+ 
+@@ -147,6 +198,9 @@ func _find_the_way(leader: Node3D) -> void:
+ 			nearest = i
+ 			along = done
+ 	var aside := sqrt(least)
++	if nearest == places.size() - 1:
++		# He is behind all that is known of the way, as after a restart: the rest of it counts too.
++		along += aside
+ 	gap = along if aside < _number(&"beside_most") else maxf(along, at.distance_to(leader.position))
+ 	# On the other side of the line than the one before him, so that a long line stays on your path.
+ 	var before: Variant = leader.get(&"pilot")
+@@ -198,21 +252,21 @@ func _leader() -> Node3D:
+ 		if kite == null:
+ 			return Game.world.player
+ 		var pilot: Variant = kite.get(&"pilot")
+-		if pilot is Follower and (pilot.state == LOST or kite.get(&"fallen") == true):
++		if pilot is Follower and (pilot.state == LOST and not pilot.waits or kite.get(&"fallen") == true):
+ 			name = pilot.behind
+ 			continue
+ 		return kite if kite != _kite else Game.world.player
+ 	return Game.world.player
+ 
+ 
+-## Behind the last of those who still follow.
+-func _join_the_end() -> void:
++## Behind the last of those who still follow. `with_others`: those who waited behind him stay behind him.
++func _join_the_end(with_others := false) -> void:
+ 	var last := "player"
+ 	for i in 20:
+ 		var next := ""
+ 		for kite: Node3D in Game.world.kites():
+ 			var pilot: Variant = kite.get(&"pilot")
+-			if kite != _kite and pilot is Follower and pilot.state != LOST and pilot._leader().name == last:
++			if kite != _kite and pilot is Follower and pilot.state != LOST and not pilot.waits_for_you() and pilot._leader().name == last:
+ 				next = kite.name
+ 		if next.is_empty():
+ 			break
+@@ -220,7 +274,7 @@ func _join_the_end() -> void:
+ 	# Whoever flew behind him has closed up already, and must not follow him now.
+ 	for kite: Node3D in Game.world.kites():
+ 		var pilot: Variant = kite.get(&"pilot")
+-		if kite != _kite and pilot is Follower and pilot.behind == str(_kite.name):
++		if kite != _kite and not with_others and pilot is Follower and pilot.behind == str(_kite.name):
+ 			pilot.behind = behind
+ 	behind = last
+ 
+diff --git a/kitewake/tests/test_flights_agreed.gd b/kitewake/tests/test_flights_agreed.gd
+new file mode 100644
+index 0000000..9d9a123
+--- /dev/null
++++ b/kitewake/tests/test_flights_agreed.gd
+@@ -0,0 +1,276 @@
++extends RefCounted
++## Flight 26: Maud under a cloud that comes down, then she lies in the white and is fetched. Simulated people, no measured players.
++
++const Pilots := preload("res://tests/flights_pilots.gd")
++const Fight := preload("res://tests/test_pilots_maud.gd")
++const Duel := preload("res://tests/pilots_duel.gd")
++const FLIGHT := "as_agreed"
++const MOST := 900.0
++
++var _next := 0.0
++
++
++## For the pictures: he loses her on the way home and fetches her again.
++func hands() -> Object:
++	return Hands.new("beginner", 1, true, true)
++
++
++func test_agreed_expert(t: Check) -> void:
++	await _whole(t, "expert")
++
++
++func test_agreed_beginner(t: Check) -> void:
++	await _whole(t, "beginner")
++
++
++func test_agreed_clumsy(t: Check) -> void:
++	await _whole(t, "clumsy")
++
++
++## Only the search and the way home, by ear. `KITEWAKE_LONG`: ten of them.
++func test_agreed_search(t: Check) -> void:
++	for number in 10:
++		var how := await _fly(t, Hands.new("beginner", number + 1), 240.0, "search")
++		_tell("search %d" % (number + 1), how)
++		t.ok(how["ended"], "%d: found and brought home" % (number + 1))
++
++
++## Straight home without looking after her is not enough: when he first reaches the harbour's ring without her, she counts as
++## behind and the flight goes on. Then he flies away from her and stays away.
++## Changed on 1 January, by decision of the lead: before, he circled at Doorstep until the time was over. On the rebuilt Doorstep he
++## came within 30 m of her there, and by the designer's rule (design-hurry.md) whoever passes that close has found her.
++func test_agreed_hurry(t: Check) -> void:
++	var pilot := Hands.new("beginner", 1, true)
++	var seen := {"at": -1.0, "her": &"", "off": 0.0, "nearest": INF}
++	var watch := func() -> void:
++		if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null or Game.world.player == null:
++			return
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		if facts.step != "lead":
++			return
++		var you := Game.world.player.position
++		var home := you.distance_to(facts.map.place("doorstep.harbour"))
++		seen["nearest"] = minf(seen["nearest"], home)
++		if seen["at"] < 0.0 and home <= 110.0:
++			var her := facts.kites["maud"].position as Vector3
++			seen["at"] = snappedf(facts.seconds, 0.1)
++			seen["her"] = facts.pilots["maud"].get(&"state")
++			seen["off"] = snappedf(you.distance_to(her), 0.1)
++			var away := Vector3(you.x - her.x, 0.0, you.z - her.z).normalized()
++			pilot.leaves_for = you + away * 600.0
++	var how := await _fly(t, pilot, 150.0, "search", watch)
++	_tell("hurry", how)
++	Pilots.tell("FLOWN As Agreed, hurry, at the ring: %s" % seen)
++	t.ok(seen["at"] >= 0.0, "he reaches the harbour's ring (nearest %.0f m)" % seen["nearest"])
++	# At that moment the gap has only just opened: "fading", and "lost" a second later, which _fair asks for.
++	t.ok(seen["her"] in [Follower.FADING, Follower.LOST], "and there she counts as behind (%s, %.0f m off)" % [seen["her"], seen["off"]])
++	t.ok(not how["ended"], "arriving alone is not enough")
++	_fair(t, "hurry", how)
++
++
++## He hurries, hears that she is lost, turns back and rings, and then looks after her.
++func test_agreed_turns_back(t: Check) -> void:
++	for number in 3:
++		var how := await _fly(t, Hands.new("beginner", number + 1, true, true), 150.0, "search")
++		_tell("turns back %d" % (number + 1), how)
++		t.ok(how["ended"] and how["seconds"] <= 90.0, "%d: found again and home within 90 s" % (number + 1))
++		_fair(t, "turns back %d" % (number + 1), how)
++
++
++## A fall in the last part, in the search and on the way home: each time it goes on there.
++func test_agreed_falls(t: Check) -> void:
++	for at: String in ["third", "search", "lead"]:
++		var seen := {"fell": false, "back": ""}
++		var watch := func() -> void:
++			var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++			if facts == null or Game.phase != Game.FLYING:
++				return
++			if not seen["fell"] and facts.step == at and facts.in_step > 4.0:
++				seen["fell"] = true
++				(Game.world.player as Kite).lose_hull(1000.0, "rock")
++			elif seen["fell"] and seen["back"].is_empty() and facts.falls > 0 and not (Game.world.player as Kite).fallen and facts.in_step > 0.2:
++				var her: Variant = facts.pilots.get("maud")
++				seen["back"] = "%s, cloud at %.0f, she %s part %s" % [facts.step, Game.world.sky.get(&"high").under(), her.get(&"state") if her != null else "gone", her.get(&"part") if her is Maud else "-"]
++		var how := await _fly(t, Hands.new("expert", 1), 400.0, at, watch)
++		_tell("falls in %s, back in %s" % [at, seen["back"]], how)
++		t.ok(seen["back"].begins_with(at) and how["ended"], "after a fall in %s it goes on there and ends: %s" % [at, seen["back"]])
++
++
++## On the way home she fell behind at least once, and only a new answer brought her back from further than she sees.
++func _fair(t: Check, who: String, how: Dictionary) -> void:
++	t.ok(how["met"].any(func(one: Dictionary) -> bool: return one["now"] == Follower.LOST), who + ": she falls behind")
++	for one: Dictionary in how["met"]:
++		if one["now"] == Follower.WITH:
++			t.ok(one["answers"] > 0 or one["off"] <= Rules.num("lead.rejoin_distance"), "%s: back from %.0f m after %d new answers" % [who, one["off"], one["answers"]])
++
++
++func _whole(t: Check, who: String) -> void:
++	var first := int(OS.get_environment("KITEWAKE_FROM"))
++	var many := int(OS.get_environment("KITEWAKE_MANY")) if OS.has_environment("KITEWAKE_MANY") else 1
++	for number in range(first, first + many):
++		var how := await _fly(t, Hands.new(who, number + 1), MOST)
++		_tell("%s %d" % [who, number + 1], how)
++		t.ok(how["ended"], "%s %d brings her home" % [who, number + 1])
++		if how["ended"]:
++			for key: String in ["200", "210", "240", "280", "310", "320", "330", "340", "360", "370", "380", "385"]:
++				t.ok("a3_f26_" + key in how["spoken"], "%s: %s is said" % [who, key])
++
++
++func _fly(t: Check, pilot: Object, most: float, from := "", watch := Callable()) -> Dictionary:
++	_next = 0.0
++	# Counted here and not in the piece: when she is lost and joins again on the way home, how far off, and her answers since.
++	var met: Array[Dictionary] = []
++	var now := {"her": null, "answers": 0, "asked": false}
++	var changes := func(before: StringName, next: StringName, _why: String) -> void:
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		if next == Follower.LOST:
++			now["answers"] = 0
++			now["asked"] = false
++		if facts.step == "lead" and (next == Follower.LOST or before == Follower.LOST):
++			met.append({"now": next, "at": snappedf(facts.seconds, 0.1), "answers": now["answers"], "off": snappedf(facts.kites["maud"].position.distance_to(Game.world.player.position), 0.1)})
++	var rings := func(kite: Node3D, _at: Vector3) -> void:
++		if Game.world != null and kite == Game.world.player:
++			now["asked"] = true
++		elif kite.name == &"maud" and now["asked"]:
++			now["asked"] = false
++			now["answers"] += 1
++	Events.bell_rung.connect(rings)
++	var look := func() -> void:
++		if watch.is_valid():
++			watch.call()
++		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++		if facts == null or Game.world.player == null:
++			return
++		var pilot_now: Variant = facts.pilots.get("maud")
++		if pilot_now is Follower and pilot_now != now["her"]:
++			now["her"] = pilot_now
++			(pilot_now as Follower).state_changed.connect(changes)
++		if not OS.has_environment("KITEWAKE_TRACE"):
++			return
++		if Engine.get_physics_frames() % (120 if from == "search" and most == 150.0 else 480) == 0:
++			var her: Variant = facts.kites.get("maud")
++			Pilots.tell("  %s %.0f you %s v %.0f hull %.0f, cloud %.0f, she %s" % [facts.step, facts.seconds, Vector3i(Game.world.player.position), Game.world.player.get(&"speed"), Game.world.player.get(&"hull"), Game.world.sky.get(&"high").under(),
++					"%s %.0f m off, %.0f up, hull %.0f %s" % [facts.pilots["maud"].get(&"state"), her.position.distance_to(Game.world.player.position), her.position.y - Game.world.player.position.y, her.get(&"hull"), Vector3i(her.position)] if is_instance_valid(her) else "gone"])
++	var how: Dictionary = await Pilots.fly(t, FLIGHT, func(_map: LaneMap, _step: int) -> Object: return pilot, most, 1000, look, from)
++	Events.bell_rung.disconnect(rings)
++	how["met"] = met
++	return how
++
++
++func _tell(who: String, how: Dictionary) -> void:
++	Pilots.tell("FLOWN As Agreed, %s: %.0f s, ended %s, steps at %s, falls %d %s, on the way home %s, spoken %s" % [who, how["seconds"], how["ended"], how["steps"], how["falls"], how["where"], how["met"].map(func(one: Dictionary) -> String: return "%s at %.1f, %.0f m, %d answers" % [one["now"], one["at"], one["off"], one["answers"]]), how["spoken"].map(func(key: String) -> String: return key.trim_prefix("a3_f26_"))])
++
++
++## Fights as npc's "right" does, fast and above her, then finds her by ear and weaves home by the harbour's bell.
++class Hands:
++	extends RefCounted
++	var _who := ""
++	var _seed := 0
++	var _hurry := false
++	## Hurries only until she is lost for the first time.
++	var _learns := false
++	## Away from her and from home, for good: he circles there.
++	var leaves_for := Vector3.INF
++	var _fighter: Fight.Flies = null
++	var _rival: Maud = null
++	var _cloud := Fight.HighCloud.new()
++	var _chance := RandomNumberGenerator.new()
++	var _seems := Vector3.INF
++	var _heard := 0
++	var _wait := 0.0
++	var _time := 0.0
++	var _home := Vector3.INF
++
++	func _init(who: String, number: int, hurry := false, learns := false) -> void:
++		_who = who
++		_seed = number
++		_hurry = hurry
++		_learns = learns
++		_chance.seed = hash("knots %d" % number)
++
++	func _notification(what: int) -> void:
++		if what == NOTIFICATION_PREDELETE:
++			_cloud.free()
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		_time += delta
++		_wait -= delta
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var asked: KiteInput
++		if facts.step in ["first", "second", "third"] and facts.pilots.get("maud") is Maud:
++			asked = _fight(kite, facts.pilots["maud"], delta)
++		elif facts.step == "search":
++			asked = _search(kite, facts)
++		elif facts.step in ["lead", "home"]:
++			asked = _lead(kite, facts)
++		else:
++			asked = Steering.ask(kite, Steering.toward(kite, kite.position + Vector3(Steering.heading(kite).x, 0.0, Steering.heading(kite).z) * 100.0))
++		var ahead := Steering.heading(kite) * float(kite.get(&"speed")) * 2.0
++		var ray := PhysicsRayQueryParameters3D.create(kite.position, kite.position + ahead, 1)
++		if not kite.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
++			asked.steer = Vector2(0.6, 0.7)
++		return asked
++
++	func _fight(kite: Node3D, her: Maud, delta: float) -> KiteInput:
++		if her._kite == null:
++			return KiteInput.new()
++		if her != _rival:
++			_rival = her
++			_fighter = Fight.Flies.new()
++			_fighter.skill = Duel.PEOPLE[_who]
++			_fighter.plan = Duel.WAIT
++			_fighter.dives = true
++			_fighter.chance.seed = hash("person %d %d" % [_seed, _time])
++			_fighter.rival = her
++			_fighter.cloud = _cloud
++		_cloud.height = Game.world.sky.get(&"high").under()
++		var asked := _fighter.think(kite, delta)
++		# People stay near the island: in a calm he turns back to it.
++		var off := Vector2(kite.position.x - 350.0, kite.position.z)
++		if off.length() > 450.0 and not her.open and her.state not in [Rival.WARN, Rival.VOLLEY, Rival.PASS]:
++			var fire := asked.fire
++			asked = Steering.ask(kite, Steering.toward(kite, Vector3(350.0, minf(maxf(kite.position.y, 185.0), _cloud.height - 25.0), 0.0)))
++			asked.fire = fire
++		# The sea is at 120 here, not at 0 as in npc's trial.
++		if kite.position.y < 150.0:
++			asked.steer.y = maxf(asked.steer.y, 0.4)
++		return asked
++
++	func _search(kite: Node3D, facts: FlightFacts) -> KiteInput:
++		var answers: int = facts.bells.answers.get("maud", 0)
++		if answers != _heard and facts.is_here("maud"):
++			_heard = answers
++			var at: Vector3 = facts.kites["maud"].position
++			_seems = at + Vector3(_chance.randfn(), 0.0, _chance.randfn()) * kite.position.distance_to(at) * 0.12
++		var goal := _seems if _seems.is_finite() else kite.position + Steering.heading(kite) * 100.0
++		var wish := Steering.toward(kite, goal)
++		if kite.position.distance_to(goal) < 40.0:
++			wish = Steering.circle(kite, goal, 45.0)
++		if float(kite.get(&"speed")) > 26.0 and kite.position.y > goal.y - 8.0:
++			wish.z = maxf(wish.z, 0.6)
++		if kite.position.y < goal.y - 8.0:
++			wish.y = maxf(wish.y, 5.0)
++			wish.z = 0.0
++		var asked := Steering.ask(kite, wish)
++		if _wait <= 0.0:
++			_wait = 3.5
++			asked.bell = true
++		return asked
++
++	func _lead(kite: Node3D, facts: FlightFacts) -> KiteInput:
++		if leaves_for.is_finite():
++			return Steering.ask(kite, Steering.circle(kite, Vector3(leaves_for.x, maxf(kite.position.y, 180.0), leaves_for.z), 90.0))
++		if _learns and facts.is_true({"kite": "maud", "state": "lost"}):
++			_hurry = false
++		var place := facts.bells.place("doorstep")
++		if not _hurry and facts.is_true({"kite": "maud", "state": "lost"}):
++			place = facts.kites["maud"].position
++		var way := (place - kite.position) if _hurry else (place - kite.position).rotated(Vector3.UP, 0.6 * sin(_time * 0.9))
++		var wish := Steering.toward(kite, kite.position + way)
++		if not _hurry:
++			wish.z = 0.5 if float(kite.get(&"speed")) > 25.0 else 0.0
++		var asked := Steering.ask(kite, wish)
++		if not _hurry and facts.is_true({"kite": "maud", "state": "lost"}) and _wait <= 0.0:
++			_wait = 3.5
++			asked.bell = true
++		return asked
+diff --git a/kitewake/tests/test_flights_crossing.gd b/kitewake/tests/test_flights_crossing.gd
+new file mode 100644
+index 0000000..f2f353f
+--- /dev/null
++++ b/kitewake/tests/test_flights_crossing.gd
+@@ -0,0 +1,179 @@
++extends RefCounted
++## Flight 27: lead twelve kites through the white, from bell to bell, and out into the sun.
++
++const Pilots := preload("res://tests/flights_pilots.gd")
++const FLIGHT := "worst_pilots_pace"
++
++
++func test_crossing_expert(t: Check) -> void:
++	await _gently(t, "expert")
++
++
++func test_crossing_beginner(t: Check) -> void:
++	await _gently(t, "beginner")
++
++
++func test_crossing_clumsy(t: Check) -> void:
++	await _gently(t, "clumsy")
++
++
++## Whoever flies on as if he were alone loses people, meets them again at a ringer, and still arrives.
++func test_crossing_rushing(t: Check) -> void:
++	var how := await _whole(t, "rushes")
++	t.ok(how["most"] >= 5, "he loses people on the way (%d)" % how["most"])
++	t.ok(how["came"] > 0, "and the missing find a ringer by themselves")
++
++
++func test_crossing_falls(t: Check) -> void:
++	var seen := {"fell": false, "all": false, "then": []}
++	var watch := func() -> void:
++		if Game.phase != Game.FLYING or Game.world == null or Game.world.runner == null:
++			return
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		if not seen["fell"] and facts.step == "vesna" and facts.in_step > 4.0:
++			seen["fell"] = true
++			Game.world.player.lose_hull(1000.0, "rock")
++		elif seen["fell"] and facts.falls >= 1 and facts.step == "vesna" and facts.in_step > 10.0:
++			seen["all"] = facts.missing().is_empty() and facts.step == "vesna"
++			seen["then"] = [facts.step, facts.missing()]
++	var how := await _fly(t, Leader.new("expert", 1), 45.0, "vesna", watch)
++	Pilots.tell("FLOWN Crossing, falls: %s, falls %d %s, step %s, in it %.1f, missing %s; %s; spoken %s" % [seen, how["falls"], how["where"], how["facts"].step, how["facts"].in_step, how["facts"].missing(), "; ".join(how["notes"]), how["spoken"]])
++	t.ok(seen["fell"] and seen["all"], "after a fall all twelve are behind him again")
++	t.ok("a3_f27_420" in how["spoken"], "and Pasco says so")
++
++
++## Whoever climbs gently and flies slowly keeps his people: he waits a minute for the missing at one ringer at most.
++func _gently(t: Check, who: String) -> void:
++	var how := await _whole(t, who)
++	t.ok(how["came"] <= 1, "%s keeps his line (%d times too few were left)" % [who, how["came"]])
++
++
++func _whole(t: Check, who: String) -> Dictionary:
++	var how := await _fly(t, Leader.new(who, 1), 600.0)
++	Pilots.tell("FLOWN Crossing, %s: %.0f s, ended %s, steps at %s, falls %d %s, most missing %d, came by themselves %d times; %s; spoken %s" % [who, how["seconds"], how["ended"], how["steps"],
++			how["falls"], how["where"], how["most"], how["came"], "; ".join(how["notes"]), how["spoken"].map(func(key: String) -> String: return key.trim_prefix("a3_f27_"))])
++	t.ok(how["ended"], "%s brings everyone home" % who)
++	if how["ended"]:
++		t.equal((how["facts"] as FlightFacts).landed.size(), 14, "%s: twelve, Barnaby and Maud have landed" % who)
++		for key: String in ["200", "210", "220", "230", "240", "250", "290", "300", "310", "340", "360", "380", "400", "410"]:
++			t.ok("a3_f27_" + key in how["spoken"], "%s: %s is said" % [who, key])
++	return how
++
++
++func _fly(t: Check, pilot: Object, most: float, from := "", also := Callable()) -> Dictionary:
++	var notes: Array[String] = []
++	var seen := {"most": 0, "came": 0, "last": 0, "found": -INF, "tick": 0, "who": []}
++	var watch := func() -> void:
++		if also.is_valid():
++			also.call()
++		seen["tick"] += 1
++		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++		if facts == null or facts.step == "launch":
++			return
++		var missing := facts.missing().size()
++		if missing > seen["last"] and notes.size() < 14:
++			for id: String in facts.missing():
++				if id not in seen["who"]:
++					var he: Follower = facts.pilots[id]
++					notes.append("LOSES %s: gap %.0f behind %s (says %s), %.0f m below, his speed %.0f, yours %.0f nose %.0f, near rock %s" % [id, he.gap, he._leader().name, he.behind, he._leader().position.y - facts.kites[id].position.y,
++							facts.kites[id].get(&"speed"), facts.player.get(&"speed"), rad_to_deg(asin(Steering.heading(facts.player).y)), Vector3i(facts.kites[id].position)])
++		seen["who"] = facts.missing()
++		if missing != seen["last"]:
++			notes.append("%d missing at %d s in %s, z %d" % [missing, seen["tick"] / 60, facts.step, facts.player.position.z])
++		seen["last"] = missing
++		seen["most"] = maxi(seen["most"], missing)
++		if facts.found_him_at > seen["found"]:
++			seen["found"] = facts.found_him_at
++			seen["came"] += 1
++	var how := await Pilots.fly(t, FLIGHT, func(_map: LaneMap, _step: int) -> Object: return pilot, most, 1000, watch, from)
++	how["notes"] = notes
++	how["most"] = seen["most"]
++	how["came"] = seen["came"]
++	return how
++
++
++## Climbs gently towards what the flight points at and rings now and then. "fetches" flies back for one who is lost and near,
++## "rushes" flies as fast as he can and looks at nobody. "watches" is only for the pictures of the landing.
++class Leader:
++	extends RefCounted
++	var _who := ""
++	var _chance := RandomNumberGenerator.new()
++	var _off := Vector3.ZERO
++	var _new_off := 0.0
++	var _time := 0.0
++	var _next_ring := 6.0
++	var _turns_away := false
++
++	func _init(who: String, number: int) -> void:
++		_who = who
++		_chance.seed = number * 71
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		_time += delta
++		_new_off -= delta
++		if _new_off <= 0.0:
++			_new_off = 1.3
++			var wide: float = {"clumsy": 16.0, "beginner": 8.0}.get(_who, 1.0)
++			_off = Vector3(_chance.randf_range(-wide, wide), _chance.randf_range(-wide, wide) * 0.5, _chance.randf_range(-wide, wide))
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var asked := _way(kite, facts)
++		if _time > _next_ring:
++			_next_ring = _time + {"clumsy": 5.0}.get(_who, 8.0)
++			asked.bell = true
++		return asked
++
++	func _way(kite: Node3D, facts: FlightFacts) -> KiteInput:
++		var piece: FlightPiece = Game.world.runner.get(&"piece")
++		var speed: float = kite.get(&"speed")
++		if _who == "watches" and facts.step == "home":
++			# For the pictures: to and fro before the harbour, so that he sees them land.
++			var deck := facts.map.place("long_breath.harbour") + Vector3.UP * 35.0
++			var off := Vector2(kite.position.x - deck.x, kite.position.z - deck.z).length()
++			_turns_away = off < 330.0 if _turns_away else off < 110.0
++			return _brake(Steering.toward(kite, deck + Vector3(0.0, 30.0, -450.0) if _turns_away else deck), kite, speed, 26.0)
++		if piece == null or facts.step in ["home", "counted"]:
++			return _brake(Steering.circle(kite, Vector3(260.0, kite.position.y, 3760.0), 100.0), kite, speed, 28.0)
++		var fades := facts.pilots.values().any(func(pilot: Object) -> bool: return pilot is Follower and not pilot is Lost and pilot.state == Follower.FADING)
++		var to := piece.target()
++		if facts.step in ["wait_sunday", "wait_vesna", "wait_barnaby", "somebody_came"] and to.distance_to(kite.position) < 160.0 and not to in facts.missing().map(func(id: String) -> Vector3: return facts.kites[id].position):
++			return _brake(Steering.circle(kite, Vector3(to.x, kite.position.y, to.z), 90.0), kite, speed, 28.0)
++		if _who == "fetches" and facts.step in ["white", "shrug", "sunday", "vesna", "gap"]:
++			for id: String in facts.missing():
++				if facts.kites[id].position.distance_to(kite.position) < 250.0:
++					return _brake(Steering.toward(kite, facts.kites[id].position), kite, speed, 34.0)
++		var wish := Steering.toward(kite, to + _off * 2.0)
++		if _who == "rushes":
++			return Steering.ask(kite, wish)
++		wish.x += sin(_time * 0.9) * 0.2
++		if facts.step != "barnaby":
++			# Well below the way he climbs as anybody would.
++			wish.y = clampf(wish.y, 0.0, 7.0 if to.y - kite.position.y > 35.0 else (4.0 if fades else 3.0))
++		return _brake(wish, kite, speed, 27.0 if fades else 31.0)
++
++	func _brake(wish: Vector3, _kite: Node3D, speed: float, most: float) -> KiteInput:
++		wish.z = clampf((speed - most) * 0.4, 0.0, 1.0)
++		var asked := Steering.ask(_kite, wish)
++		asked.steer += Vector2(_off.x, _off.y) * 0.004
++		return asked
++
++
++## Only asked for by name: KITEWAKE_TRACE=<who>, for example "rushes". Every 3 s your speed, and for each of the twelve
++## his state, his speed, his gap and the seconds of strong wind he has left.
++func test_trace(t: Check) -> void:
++	if not OS.has_environment("KITEWAKE_TRACE"):
++		t.ok(true, "only when asked")
++		return
++	var clock := [0]
++	var watch := func() -> void:
++		clock[0] += 1
++		if clock[0] % 180 != 0 or Game.world == null or Game.world.runner == null:
++			return
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var row := "FLOWN %d s %s you y%.0f v%.0f |" % [clock[0] / 60, facts.step, facts.player.position.y, facts.player.get(&"speed")]
++		for id: String in facts.roll:
++			var he: Follower = facts.pilots[id] as Follower
++			if he != null:
++				row += " %s%s v%.0f g%.0f h%.0f |" % [id.right(2), str(he.state)[0], facts.kites[id].get(&"speed"), he.gap, maxf(he._hurry_until - he._time, 0.0)]
++		print(row)
++	await _fly(t, Leader.new(OS.get_environment("KITEWAKE_TRACE"), 1), 140.0, "", watch)
++	t.ok(true, "traced")
+diff --git a/kitewake/tests/test_flights_data.gd b/kitewake/tests/test_flights_data.gd
+index 0b7eacc..23b7b82 100644
+--- a/kitewake/tests/test_flights_data.gd
++++ b/kitewake/tests/test_flights_data.gd
+@@ -4,7 +4,7 @@ extends RefCounted
+ ## node kitewake/tools/test.mjs flights_data
+ 
+ const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
+-		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
++		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with", "roll", "high_cloud"]
+ 
+ 
+ func test_every_flight(t: Check) -> void:
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index ad830e3..f7f6376 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -1,9 +1,11 @@
+ extends RefCounted
+ ## Pictures from a flight as a scripted player sees it, only when asked:
+-## KITEWAKE_PICTURES="<folder> <flight> <seconds>,<seconds>..." with a window. Draws only just before each one.
++## KITEWAKE_PICTURES="<folder> <flight> <moment>,<moment>... [<step to begin with, or -> [<who flies>]]" with a window.
++## A moment is seconds, or <step>+<seconds in it>. Draws only just before each one.
+ 
+ const Pilots := preload("res://tests/flights_pilots.gd")
+-const WARM := 0.14
++## Long enough for the mirror too, which draws only every third time.
++const WARM := 0.6
+ 
+ 
+ func test_pictures(t: Check) -> void:
+@@ -11,18 +13,33 @@ func test_pictures(t: Check) -> void:
+ 	var asked := OS.get_environment("KITEWAKE_PICTURES").split(" ", false)
+ 	if asked.size() < 3:
+ 		return
+-	var moments := Array(asked[2].split_floats(","))
++	var moments := Array(asked[2].split(","))
+ 	var spent := [0.0]
+ 	RenderingServer.render_loop_enabled = false
+ 	var watch := func() -> void:
+ 		spent[0] += 1.0 / 60.0
+ 		if moments.is_empty():
+ 			RenderingServer.render_loop_enabled = false
++			Game.to_harbour()
+ 			return
+-		RenderingServer.render_loop_enabled = spent[0] > moments[0] - WARM
+-		if spent[0] >= moments[0]:
+-			var facts: FlightFacts = Game.world.runner.get(&"facts")
+-			var file := "%s/%s-%03d-%s.png" % [asked[0], asked[1].get_file(), int(moments.pop_front()), facts.step]
++		if Game.world == null or Game.world.runner == null:
++			return
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var moment: PackedStringArray = (moments[0] as String).split("+")
++		var left: float = float(moment[0]) - spent[0]
++		if moment.size() == 2:
++			left = float(moment[1]) - facts.in_step if facts.step == moment[0] else INF
++			if facts.step != moment[0] and moment[0] in facts.done:
++				# That step was shorter than asked: no picture rather than an old one.
++				print("NO PICTURE ", moments.pop_front())
++				return
++		RenderingServer.render_loop_enabled = left < WARM
++		if RenderingServer.render_loop_enabled and Game.world != null and Game.world.sky != null:
++			# Pilots.start() switches it off to save time, but it makes the white inside a cloud.
++			Game.world.sky.set_process(true)
++		if left <= 0.0:
++			moments.pop_front()
++			var file := "%s/%s-%03d-%s.png" % [asked[0], asked[1].get_file(), int(spent[0]), facts.step]
+ 			(Engine.get_main_loop() as SceneTree).root.get_texture().get_image().save_png(file)
+ 	var hands: Callable = Pilots.fighter("beginner", true, 1)
+ 	match asked[1].get_file():
+@@ -42,8 +59,14 @@ func test_pictures(t: Check) -> void:
+ 		"two_kites":
+ 			var two: GDScript = load("res://tests/test_flights_bell.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return two.new().call(&"hands")
++		"as_agreed":
++			var agreed: GDScript = load("res://tests/test_flights_agreed.gd")
++			hands = func(_map: LaneMap, _step: int) -> Object: return agreed.new().call(&"hands")
++		"worst_pilots_pace":
++			var leader: Object = load("res://tests/test_flights_crossing.gd").Leader.new(asked[4] if asked.size() > 4 else "beginner", 1)
++			hands = func(_map: LaneMap, _step: int) -> Object: return leader
+ 		"the_goose":
+ 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
+-	await Pilots.fly(t, asked[1], hands, float(moments.back()) + 1.0, 1000, watch)
++	await Pilots.fly(t, asked[1], hands, 900.0, 1000, watch, asked[3] if asked.size() > 3 and asked[3] != "-" else "")
+ 	RenderingServer.render_loop_enabled = true
+diff --git a/kitewake/tests/test_pilots_follower.gd b/kitewake/tests/test_pilots_follower.gd
+index 6f4f4ed..3d2efdb 100644
+--- a/kitewake/tests/test_pilots_follower.gd
++++ b/kitewake/tests/test_pilots_follower.gd
+@@ -145,6 +145,29 @@ func test_a_line_closes_up(t: Check) -> void:
+ 	Game.to_title()
+ 
+ 
++## Flight 27: he waits until you pass close by. `join` calls him once, and a second call changes nothing.
++func test_he_waits_for_you(t: Check) -> void:
++	var lead := Leads.new()
++	lead.climb = 2.0
++	var pilot := _start(lead, {})
++	var here := Game.world.player.position
++	Game.world.put(_friend(), {"position": [here.x + 300.0, here.y, here.z - 60.0], "speed": 27})
++	pilot.wait_here()
++	await t.ticks(120)
++	t.equal(pilot.state, Follower.LOST, "he circles and waits")
++	var his := _friend().position
++	Game.world.put(Game.world.player, {"position": [his.x + 10.0, his.y, his.z], "speed": 30})
++	await t.ticks(3)
++	t.equal(pilot.state, Follower.WITH, "you pass, and he comes")
++	t.ok(not pilot.waits, "and waits no more")
++	pilot._hurry_until = -INF
++	pilot.behind = "somebody"
++	pilot.join()
++	t.equal(pilot.behind, "somebody", "a second call does not send him to the end of the line")
++	t.equal(pilot._hurry_until, -INF, "nor give him the strong wind again")
++	Game.to_title()
++
++
+ func _start(lead: Leads, entry: Dictionary) -> Follower:
+ 	Game.start_flight("first_flight", 1)
+ 	var world := Game.world
+diff --git a/kitewake/tests/test_ui_lamps.gd b/kitewake/tests/test_ui_lamps.gd
+new file mode 100644
+index 0000000..30fb057
+--- /dev/null
++++ b/kitewake/tests/test_ui_lamps.gd
+@@ -0,0 +1,65 @@
++extends "res://tests/test_ui_hands.gd"
++## The lamps on the mirror's rim: who still follows after a ring.
++
++
++class Asked:
++	extends RefCounted
++	var roll: Array = ["a", "b", "c", "d"]
++	var lit: Array[String] = []
++	var rolled_at := -INF
++	var seconds := 0.0
++
++
++func test_lamps_answer_front_to_back(check: Check) -> void:
++	await begin(check)
++	var takes := Rules.num("lead.roll_call_time")
++	var lamps := UiLamps.new()
++	t.tree.root.add_child(lamps)
++	var roll := ["a", "b", "c", "d"]
++	lamps.follow(roll, ["a", "c", "d"], 100.0, 100.0)
++	t.equal(lamps.says, [UiLamps.WAITING, UiLamps.WAITING, UiLamps.WAITING, UiLamps.WAITING] as Array[int], "the ring: all wait")
++	lamps.follow(roll, ["a", "c", "d"], 100.0, 100.0 + takes * 0.55)
++	t.equal(lamps.says, [UiLamps.THERE, UiLamps.LOST, UiLamps.WAITING, UiLamps.WAITING] as Array[int], "front to back")
++	# He rings again and again: no lamp may go dark for that.
++	lamps.follow(roll, ["a", "c", "d"], 100.0 + takes * 0.6, 100.0 + takes * 0.6)
++	t.equal(lamps.says.slice(0, 2), [UiLamps.THERE, UiLamps.LOST] as Array[int], "a second ring leaves the answers")
++	lamps.follow(roll, ["a", "c", "d"], 100.0 + takes * 0.6, 100.0 + takes)
++	t.equal(lamps.says, [UiLamps.THERE, UiLamps.LOST, UiLamps.THERE, UiLamps.THERE] as Array[int], "all have answered in time")
++	lamps.follow(roll, ["a", "b"], 100.0 + takes + 1.0, 100.0 + takes + 1.0)
++	t.ok(UiLamps.WAITING not in lamps.says, "a later ring asks anew, but nothing goes dark before its turn")
++	lamps.follow(roll, ["a", "b"], 100.0 + takes + 1.0, 100.0 + takes * 2.0 + 1.0)
++	t.equal(lamps.says, [UiLamps.THERE, UiLamps.THERE, UiLamps.LOST, UiLamps.LOST] as Array[int], "and then they say who is there now")
++	lamps.follow(roll, ["a", "b"], 100.0 + takes + 1.0, 101.1 + takes * 2.0 + UiLamps.STAY)
++	t.ok(not lamps.are_on(), "a while after the last answer they go")
++	lamps.queue_free()
++	await finish()
++
++
++func test_lamps_bring_the_mirror_out(check: Check) -> void:
++	await begin(check)
++	await fly_high()
++	var mirror := display().mirror
++	for kind: String in ["picture", "off"]:
++		Options.put("mirror", kind)
++		var asked := Asked.new()
++		mirror.lamps.asks = asked
++		await wait(3)
++		t.ok(not mirror.is_out() and not mirror.lamps.are_on(), "%s: no ring, no lamps" % kind)
++		asked.seconds = 10.0
++		asked.rolled_at = 10.0
++		asked.lit = ["a", "b", "c"]
++		await wait(3)
++		t.ok(mirror.is_out() and mirror.lamps.are_on(), "%s: a ring brings it out with nobody behind" % kind)
++		var box: Rect2 = mirror.parts["mirror"]
++		for i: int in 4:
++			var at := mirror.lamps.size * 0.5 + Vector2.from_angle(TAU * i / 4.0) * (UiMirror.WIDE - UiMirror.RIM) * 0.5
++			t.ok(box.grow(0.6).encloses(Rect2(at, Vector2.ZERO).grow(UiLamps.ACROSS * 0.5)), "the display keeps lamp %d free" % i)
++		asked.seconds = 10.0 + Rules.num("lead.roll_call_time") + UiLamps.STAY + 0.1
++		await wait(3)
++		t.ok(not mirror.is_out(), "%s: then it goes" % kind)
++		asked.roll = []
++		asked.seconds = 20.0
++		asked.rolled_at = 20.0
++		await wait(3)
++		t.ok(not mirror.lamps.are_on(), "%s: a flight without followers has none" % kind)
++	await finish()
+diff --git a/kitewake/ui/lamps.gd b/kitewake/ui/lamps.gd
+new file mode 100644
+index 0000000..797fa89
+--- /dev/null
++++ b/kitewake/ui/lamps.gd
+@@ -0,0 +1,89 @@
++class_name UiLamps
++extends Control
++## Twelve small lamps on the mirror's rim, one for each kite that follows you, from the top and round with the clock in
++## the order of their places. You ring; within lead.roll_call_time they answer one after the other, front to back.
++## Who is there gives a full lamp with rays, who is lost an empty ring: that can be told without the colours.
++## flights/facts.gd says who: `roll`, `lit` and `rolled_at`. Without a roll nothing shows.
++
++enum { WAITING, THERE, LOST }
++
++const CELL := 96.0
++const ACROSS := 24.0
++## How long they stay after the last answer, and how long one takes to come up, in seconds.
++const STAY := 3.0
++const COMES := 0.12
++
++## What each lamp says now, in the order of the roll.
++var says: Array[int] = []
++## Who is asked instead of the flight. For checks only.
++var asks: Object = null
++
++## When this call began and when the last ring was, in the flight's seconds.
++var _began := -INF
++var _rang := -INF
++var _now := 0.0
++var _picture: Texture2D = null
++
++
++func _ready() -> void:
++	mouse_filter = MOUSE_FILTER_IGNORE
++	_picture = load("res://ui/lamps.png")
++
++
++func clear() -> void:
++	says.clear()
++	_began = -INF
++	_rang = -INF
++	queue_redraw()
++
++
++## True from the ring until the lamps go.
++func are_on() -> bool:
++	return not says.is_empty()
++
++
++func look_at_flight() -> void:
++	var facts := asks
++	if facts == null and Game.world != null and Game.world.runner != null:
++		facts = Game.world.runner.get(&"facts")
++	var roll: Variant = facts.get(&"roll") if facts != null else null
++	if not roll is Array or roll.is_empty() or facts.get(&"rolled_at") == -INF:
++		if are_on():
++			clear()
++		return
++	follow(roll, facts.get(&"lit"), facts.get(&"rolled_at"), facts.get(&"seconds"))
++
++
++## `roll`: everybody, front to back. `there`: who answered the last ring. A ring while the answers still come does not begin
++## again, and a later one leaves every lamp as it is until its turn: nothing goes dark in between, so nothing flashes.
++func follow(roll: Array, there: Array, rang: float, now: float) -> void:
++	var takes := Rules.num("lead.roll_call_time")
++	if rang != _rang:
++		if says.size() != roll.size() or now - _began > takes:
++			_began = rang
++		_rang = rang
++	_now = now
++	if now - _began > takes + STAY or now < _began:
++		says.clear()
++	else:
++		if says.size() != roll.size():
++			says.resize(roll.size())
++			says.fill(WAITING)
++		for i: int in roll.size():
++			if now >= _turn(i):
++				says[i] = THERE if roll[i] in there else LOST
++	queue_redraw()
++
++
++## The moment lamp `i` answers. The last one answers when the time is over.
++func _turn(i: int) -> float:
++	return _began + Rules.num("lead.roll_call_time") * (i + 1) / says.size()
++
++
++func _draw() -> void:
++	for i: int in says.size():
++		var wide := ACROSS
++		if says[i] != WAITING and not Options.on("reduce_motion"):
++			wide *= lerpf(0.7, 1.0, clampf((_now - _turn(i)) / COMES, 0.0, 1.0))
++		var at := size * 0.5 + Vector2.from_angle(TAU * i / says.size() - PI * 0.5) * (size.x - UiMirror.RIM) * 0.5
++		draw_texture_rect_region(_picture, Rect2(at - Vector2.ONE * wide * 0.5, Vector2.ONE * wide), Rect2(CELL * says[i], 0.0, CELL, CELL))
+diff --git a/kitewake/ui/lamps.png b/kitewake/ui/lamps.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..9a15be4704586ea0938ac4f084818b2706d22841
+GIT binary patch
+literal 19364
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/kitewake/ui/mirror.gd b/kitewake/ui/mirror.gd
+index 770e868..81856fc 100644
+--- a/kitewake/ui/mirror.gd
++++ b/kitewake/ui/mirror.gd
+@@ -28,6 +28,9 @@ var helpers: Dictionary[Node3D, String] = {}
+ ## keeps everything else off them.
+ var parts: Dictionary[String, Rect2] = {}
+ 
++## Who still follows you, on the rim. A ring asks; see lamps.gd.
++var lamps := UiLamps.new()
++
+ var _view := SubViewport.new()
+ var _camera := Camera3D.new()
+ ## Attackers whose whistle is meant for the player.
+@@ -59,6 +62,8 @@ func _ready() -> void:
+ 	_slip.tall = 32.0
+ 	_slip.visible = false
+ 	add_child(_slip)
++	lamps.size = size
++	add_child(lamps)
+ 	Events.attack_warned.connect(_warn)
+ 	Events.attack_ended.connect(_forget)
+ 	# Whoever has fallen is in no danger any more, and hears what is said about it.
+@@ -114,6 +119,7 @@ func clear() -> void:
+ 	others.clear()
+ 	helpers.clear()
+ 	bells.clear()
++	lamps.clear()
+ 	_stays_until = -1.0
+ 
+ 
+@@ -122,10 +128,10 @@ func in_danger() -> bool:
+ 	return not _warnings.is_empty()
+ 
+ 
+-## True while the glass itself shows. A bell, a friend's attacker or a helper behind you brings it out even when the
++## True while the glass itself shows. A bell, a friend's attacker, a helper behind you or the lamps bring it out even when the
+ ## setting is off: they have no other place.
+ func is_out() -> bool:
+-	return not bells.is_empty() or others.keys().any(_is_behind) or helpers.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
++	return not bells.is_empty() or lamps.are_on() or others.keys().any(_is_behind) or helpers.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
+ 
+ 
+ func _is_somebody_behind() -> bool:
+@@ -145,6 +151,7 @@ func _process(_delta: float) -> void:
+ 		return
+ 	if _is_somebody_behind():
+ 		_stays_until = Game.seconds() + STAY
++	lamps.look_at_flight()
+ 	if not is_out():
+ 		# The next time it starts with a fresh picture.
+ 		_frame = 0
+@@ -187,7 +194,7 @@ func _draw() -> void:
+ 	var hang := 0.0
+ 	if is_out():
+ 		hang = WIDE - 6.0
+-		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(12.0 if in_danger() else 0.0)
++		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(maxf(12.0 if in_danger() else 0.0, 8.0 if lamps.are_on() else 0.0))
+ 		var glass := WIDE * 0.5 - RIM
+ 		if in_danger():
+ 			# The rim grows teeth: a change of shape, not only of colour.

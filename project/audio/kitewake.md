@@ -1,10 +1,10 @@
 # Kitewake: sound
 
-By `audio`, 2026-12-25. All made in code from one seed: `python3 kitewake/sound/make/make.py`. The owner heard the sampler and says the sound is good (D21). **Nobody has heard the steam sounds yet.**
+By `audio`, 2026-12-30. Made in code; the reef bells from real recordings (CC0): `python3 kitewake/sound/make/make.py`. The owner heard the sampler and says the sound is good (D21). **Nobody has heard the steam sounds yet.**
 
 ## To listen: `kitewake-steam.mp3`, one minute
 
-Puffs 0:00, valve 0:01, gears 0:05, then the harbours, the bellows stopping 0:53. *Does any sound like a factory? It should not.* Far quieter in the game.
+Puffs 0:00, valve 0:01, gears 0:05, then the harbours, the bellows stopping 0:53. *Does any sound like a factory? It should not.*
 
 ## The tune: six notes
 
@@ -14,7 +14,7 @@ Puffs 0:00, valve 0:01, gears 0:05, then the harbours, the bellows stopping 0:53
 
 - **Air:** three winds, thinner when slow; light flutter from 26 m/s down, clear below 18; warm air rises, sinking air falls; rivals passing, harbour. Heard and accepted by the owner (D43): `kitewake-climb.mp3`.
 - **Kites:** whistle; a friend's "got him", two short falling notes (Vesna, 16); crossbow, winding clicks that rise as it fills, passing bolts, hits, tear, slip, stall, landing, line, falls.
-- **Bells:** eight pilots, each with its own note *and* rhythm; seven harbours; six theme bells; the great bell; Fergus's cracked one, which goes flat; Ilka's reef bells: whole says it once and rings long, cracked says it twice, grates and dies soon. Not yet heard by anybody.
+- **Bells:** eight pilots, each with its own note *and* rhythm; seven harbours; six theme bells; the great bell; Fergus's cracked one, which goes flat; Ilka's reef bells: the whole says it once and rings long, the cracked says it twice, chatters and dies soon. Owner's choice (D67, D71).
 - **People:** eight personal sounds; text tick; tin horn.
 - **Music:** title, harbour, flying, fight (3 layers), cloud, fall, crossing (4 layers), end.
 

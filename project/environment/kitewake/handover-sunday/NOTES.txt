@@ -1,0 +1,47 @@
+SUNDAY, hand-over, 1 January 2027
+Worktree: /tmp/claude-0/s/599889995537/scratchpad/sunland (detached, on main bb7f1ec, nothing committed). Files: FILES.txt beside this page.
+Check result: /tmp/claude-0/s/599889995537/scratchpad/env-sun/RESULT.txt, pictures: /tmp/claude-0/s/599889995537/scratchpad/env-sun/land_sheet.jpg
+World coordinates. Sunday's centre (70,165,2000). Landing goes towards -z.
+
+CHECKED on the merged maker, after a new bake
+PASS  doors: sunday 28, 0 wrong; the other six islands 0 wrong
+PASS  free ways of 12, 13, 14, 28 (spring) and three_behind near Sunday: 0 wrong
+PASS  mirror limits (60 draws, 150,000 triangles)
+PASS  18 pictures: at most 137 draws (the deck) and 637,879 triangles; limits 200 and 800,000. The "at most 112"
+      reported before was too low: the old run also had 133 and 137 at harbour and deck.
+PASS  33 of 33 tests (sky, test_core_preparing, test_flights_data), with test_finished_islands_are_up_to_date for all islands
+NOT_RUN  the whole test suite; the flights flown by simulated pilots on the new rock
+
+DECK (flights 12, 13, 14): sunday.harbour, middle (74,152,2104), yaw 0, 60 long, 30 wide. In flights/map.json.
+Cliff behind it: at y 162 the rock face is at z 2036.1 to 2037.5 (x 66 to 82), 67 m past the deck's middle; it gives
+  flight 12's echo (bell cliff about (74,158,2070) is a place for the sound only, nobody can fly there).
+Test exemption CLIFF_BEHIND = {"sunday.harbour": 60.0} in test_sky_world.gd: only rock, only from 60 m past the middle.
+
+FLIGHT 12 both_of_us: before_sunday (74,218,2520) free. Way in along x 74 free from 210 m before the middle to 55 m
+  past it (ball of 10 m); boxes x 62 to 86, z 2044 to 2114 free. Warm rocks: warm_rock_a (-60,75,3420), warm_rock_b
+  (170,75,2960), radius 36, both baked now; the note "Not baked" in both_of_us.json is out of date (levels' file).
+  The flight's own harbour_cloud hides Sunday on the approach, as its note says. Seen in one picture only.
+FLIGHT 13 nobody_saw: turn (-60,262,1980), shore (-150,235,2000), after_bank (110,262,1580); 462 points near Sunday free.
+FLIGHT 14 lamp_at_sunday: lamp (100,260,2000) on its mast; free round it from 21 m out, y 226 to 274. Column over the
+  bakery chimney (10,2060), chimney top y 187; 65 m round it free from y 190 to 335. Start (-110,180,2110), checkpoint
+  (-90,210,2060) and the raiders' places free.
+FLIGHT 28 spring.json: flies past at by_sunday (-120,290,1980) and lands at Doorstep, so it needs no deck here. 34 points
+  near Sunday free (the kites' paths and its places). "alive" and "closed" are in one bake (two_states), both photographed
+  in The Letter. OPEN for levels: spring.json has no "changes_if", so Sunday stays closed there even if the bell went to
+  Sunday. If it should be alive: {"island": "sunday", "flag": {"bell_at": "sunday"}, "change": {"state": "alive"}}.
+
+CHANGED after the lead's look
+a) Streets: the tufts now stand at the sides, the middle is trodden (rule "overgrown" in _street, used by Sunday only).
+   They are still dark and pointed there.
+b) The strong red cloth is teal (#2b7f84), closed and alive. The orange cloth (#cc8040) stays; if it is too near to the
+   seeds' gold, it is one word in sunday.json, type "racks", and a new bake.
+c) Clock, NOT changed. Nothing in the story or the design says that it is always noon on Sunday. The opposite:
+   a2_f12_300, "Somebody's been weeding. And winding the clock.", note "The harbour clock is the only thing that moves.
+   It is right". The hands are built at 12:00 and then run at true speed (pieces.json), so every flight begins at twelve,
+   while time_of_day is 20.5 in flight 12, 22 in 13 and 23 in 14. Against the story. Cure: turn the two hands to the flight's
+   time_of_day at the start; that is code in the pieces (art) and a decision of the lead. Only Sunday uses this clock.
+
+OPEN
+NOT_RUN  Going round again at the deck: whoever leaves it straight on must be able to turn away before the cliff, 67 m
+         past the middle. Levels fly this in every flight that lands here.
+NOT_RUN  Look on a real device, and frame time.

@@ -11,6 +11,7 @@ const CLAY_KIND := 12.0
 
 class SoftBag extends SkyKit.Bag:
 	var wood: PackedInt32Array = [] ## from which corner on everything is wood, up to which, and so on
+	var said: Array[PackedInt32Array] = [] ## [from which corner on, kind]: what everything is until the next one; -1: as its colour tells
 	var earth: PackedInt32Array = [] ## from which corner on, up to which: trodden earth on snow, which keeps its colour and grows no moss
 
 	func smooth(at: Array, ways: Array, colour: Color) -> void:
@@ -21,9 +22,15 @@ class SoftBag extends SkyKit.Bag:
 	func mesh() -> ArrayMesh:
 		var uv: PackedVector2Array = []
 		var part := 0
+		var told := 0
 		for i in c.size():
 			while part < wood.size() and wood[part] <= i:
 				part += 1
+			while told < said.size() and said[told][0] <= i:
+				told += 1
+			if told > 0 and said[told - 1][1] >= 0:
+				uv.append(Vector2(said[told - 1][1], 0.0))
+				continue
 			uv.append(Vector2(WOOD_KIND if part % 2 == 1 else kind_of(c[i]), 0.0))
 		for k in range(0, earth.size() - 1, 2):
 			for i in range(earth[k], earth[k + 1]):
@@ -53,6 +60,10 @@ func wooden(on: bool) -> void:
 	var bag := s as SoftBag
 	if (bag.wood.size() % 2 == 1) != on:
 		bag.wood.append(bag.v.size())
+
+
+func made_of(kind: int) -> void:
+	(s as SoftBag).said.append(PackedInt32Array([s.v.size(), kind]))
 
 
 func box(x: Transform3D, z: Vector3, k: Color, top := 1.0, wob := 0.0) -> void:
