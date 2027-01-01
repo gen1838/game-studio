@@ -549,6 +549,12 @@ func _prop(p: Dictionary) -> void:
 			_rows(p)
 		"scatter":
 			_scatter(p)
+		"stairway":
+			SkyQuay.stairway(self, p)
+		"stack":
+			SkyQuay.stack(self, p)
+		"mast":
+			SkyQuay.mast(self, p)
 		"one":
 			_thing(p["what"], _spot(p), p.get("yaw", 0.0), p)
 		"hanging":
@@ -981,7 +987,7 @@ func _small_deck(deck: Dictionary, kind: String) -> void:
 	var before := _kit.r.state # the rest of the island keeps its dice
 	var dice := RandomNumberGenerator.new()
 	dice.seed = hash([kind, at.round()])
-	var foot := {"stone": SkyKit.STONE.darkened(0.12), "roof": _kit.wall}.get(kind, SkyKit.STONE) as Color
+	var foot := {"stone": SkyKit.STONE.darkened(0.12), "roof": _kit.wall}.get(kind, Color.html(_style["stones"][0]) if _style.has("clay_earth") else SkyKit.STONE) as Color
 	var ground := func(px: float, pz: float) -> float: # the rock's height below the deck's top, there
 		var on := x * Vector3(px, 0.0, pz)
 		return at.y - rock.ground(on.x, on.z, at.y + 1.0)
@@ -1277,7 +1283,7 @@ func _flight(hill: RockShape.Prim, flight: Array, rise: Vector2, count: int, way
 
 ## on(share, metres out from the wall, height) says where the flight lies. `under`: how thick it is at the wall, where
 ## it is built against the rock and not cut into it.
-func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, under: float) -> void:
+func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, under: float, rail := false) -> void:
 	const OUTER := 0.9
 	var stones: Array = _style.get("masonry", _style).get("stones", ["#a08e74", "#938169"]).map(func(one: String) -> Color: return Color.html(one))
 	var quad := func(a: Vector3, b: Vector3, c: Vector3, d: Vector3, colour: Color) -> void:
@@ -1291,7 +1297,7 @@ func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, 
 		var top := lerpf(rise.x, rise.y, to) + 0.12
 		var low := top - (rise.y - rise.x) / count # the tread slopes, so that the riser is a step people can take
 		var front := low + STEP
-		var stone: Color = _kit.vary(stones[0].lightened(0.25), 0.04)
+		var stone: Color = _kit.vary(stones[0].lightened(0.5 if rail else 0.25), 0.04)
 		if soft:
 			_soft_step(on, from, to, low - 0.25, front, top, inner, OUTER, i, stone)
 		else:
@@ -1306,6 +1312,9 @@ func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, 
 		var from := (i + 0.03) / blocks
 		var to := (i + 0.97) / blocks
 		var high := _kit.r.randf_range(0.62, 0.85)
+		if rail: # they stay below the treads, which one then sees from the valley too, and a wooden rail stands on them
+			high = 0.06
+			_rail(on, rise, from, float(i + 1) / blocks, OUTER + 0.3, i == blocks - 1)
 		var stone: Color = _kit.vary(stones[_kit.r.randi() % stones.size()].lightened(0.15), 0.05)
 		var y0 := lerpf(rise.x, rise.y, from)
 		var y1 := lerpf(rise.x, rise.y, to)
@@ -1321,6 +1330,16 @@ func _treads(on: Callable, rise: Vector2, count: int, way: float, inner: float, 
 		quad.call(on.call(from, OUTER, y0 - 0.4), on.call(from, far, y0 - 1.6), on.call(from, far, y0 + high), on.call(from, OUTER, y0 + high), stone.darkened(0.2))
 		if under > 0.0:
 			quad.call(on.call(from, inner, y0 - under), on.call(to, inner, y1 - under), on.call(to, far, y1 - 1.6), on.call(from, far, y0 - 1.6), stone.darkened(0.3))
+
+
+## One length of a stair's wooden rail: a post, the handrail and a thinner one at the knee. `last`: with the post at its end.
+func _rail(on: Callable, rise: Vector2, from: float, to: float, out_by: float, last: bool) -> void:
+	var a: Vector3 = on.call(from, out_by, lerpf(rise.x, rise.y, from))
+	var b: Vector3 = on.call(to, out_by, lerpf(rise.x, rise.y, to))
+	for post: Vector3 in ([a, b] if last else [a]):
+		_kit.beam(post - Vector3.UP * 0.3, post + Vector3.UP * 1.25, 0.17, SkyKit.WOOD)
+	_kit.beam(a + Vector3.UP * 1.2, b + Vector3.UP * 1.2, 0.13, SkyKit.WOODL)
+	_kit.beam(a + Vector3.UP * 0.7, b + Vector3.UP * 0.7, 0.09, SkyKit.WOODL)
 
 
 ## One step of the new look: its front edge is round, and no two are quite as high.
@@ -1514,7 +1533,7 @@ func _stair(p: Dictionary, from: float, middle: Callable, radius_at: Callable) -
 			var i := mini(int(share * PARTS), PARTS - 1)
 			var here := wall[i].lerp(wall[i + 1], share * PARTS - i)
 			return Vector3(here.x + cos(start + turn * share) * (here.y + 0.7 + out_by), height, here.z + sin(start + turn * share) * (here.y + 0.7 + out_by))
-		_treads(on, Vector2(y, y + rise * count), count, side, -1.9, 3.6)
+		_treads(on, Vector2(y, y + rise * count), count, side, -1.9, 3.6, p.get("rail", false))
 		done += count
 		y += rise * count
 		angle += turn
@@ -1805,6 +1824,7 @@ func _turf_edge() -> void:
 	RockMesher.turf(out.near_rock, _style["turf"][0], _style["turf"][1], rim)
 	_kit.r.seed = 7
 	var greens: Array = _style.get("turf_tufts", [_style["colours"]["grass_a"], _style["colours"]["grass_b"]]) # two colours, where the grass on the ledges is lighter than the drawn one
+	var clear: float = _style.get("turf_clear", 0.0) # metres round a house, and half of it beside a path, where none stand: in the shade single blades look black
 	var due := 0.0
 	for edge in rim:
 		var long := edge[0].distance_to(edge[1])
@@ -1812,7 +1832,7 @@ func _turf_edge() -> void:
 		while due > 3.4:
 			due -= 3.4
 			var on := edge[0].lerp(edge[1], _kit.r.randf()).lerp(edge[2], 0.06)
-			if _kit.s != null and not _kit.near_house(on, 3.0):
+			if _kit.s != null and not _kit.near_house(on, maxf(clear, 3.0)) and (clear == 0.0 or not _kit.near_step(on, clear * 0.5)):
 				_kit.tuft(on - Vector3.UP * 0.08, _kit.r.randf_range(0.55, 1.05), Color.html(greens[0 if _kit.r.randf() < 0.6 else 1]))
 
 
@@ -1924,10 +1944,10 @@ func _street(p: Dictionary) -> void:
 		_walks.append(row[2])
 	for i in range(0, rows.size(), 2):
 		_kit.steps_at.append(rows[i][2])
-	if p.has("overgrown"): # nobody has walked here for years: grass comes up in the middle
+	if p.has("overgrown"): # few walk here now: grass creeps in from the sides, the middle stays trodden
 		for row: Array in rows:
 			if _kit.r.randf() < p["overgrown"]:
-				_kit.tuft((row[2] as Vector3).lerp(row[1 if _kit.r.randf() < 0.5 else 3], _kit.r.randf() * 0.7) - Vector3.UP * 0.1, _kit.r.randf_range(0.5, 1.0), Color.html(_style["colours"]["grass_b"]).lightened(0.1))
+				_kit.tuft((row[2] as Vector3).lerp(row[1 if _kit.r.randf() < 0.5 else 3], _kit.r.randf_range(0.95, 1.2)) - Vector3.UP * 0.1, _kit.r.randf_range(0.5, 1.0), Color.html(_style["colours"]["grass_b"]).lightened(0.1))
 	for house: Array in p.get("houses", []):
 		var on := curve.sample_baked(house[0], true)
 		var way := (curve.sample_baked(house[0] + 2.0, true) - curve.sample_baked(house[0] - 2.0, true)).normalized()

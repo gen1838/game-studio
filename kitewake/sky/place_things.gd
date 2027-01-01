@@ -863,10 +863,10 @@ static func _blend(m: IslandMaker, at: Array[Vector3], colours: Array[Color]) ->
 	_no_moss(m, bag.v.size() - 3)
 
 
-## Corners of earth, snow and the stones in them, from `from` on: on an island in snow no moss grows there.
+## Corners of earth, snow and the stones in them, from `from` on: on an island in snow, or with "clay_earth", no moss grows there.
 static func _no_moss(m: IslandMaker, from: int) -> void:
 	var bag := m._kit.s as SkySoftKit.SoftBag
-	if bag != null and m._style.has("snow"):
+	if bag != null and (m._style.has("snow") or m._style.has("clay_earth")):
 		bag.earth.append_array([from, bag.v.size()])
 
 

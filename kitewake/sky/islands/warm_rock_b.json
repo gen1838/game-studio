@@ -1,0 +1,39 @@
+{
+ "makes": "Nothing. A low bare rock of dark slate, which keeps the day's warmth into the evening",
+ "seed": 67,
+ "cell": 1.9,
+ "colours": {
+  "rock_a": "#6d6172",
+  "rock_b": "#4b4358",
+  "crack": "#241f33",
+  "grass_a": "#6d6172",
+  "grass_b": "#564c62",
+  "wall": "#999890",
+  "roof": "#989585",
+  "trim": "#805c6b"
+ },
+ "limewash": [],
+ "grass_above": 500,
+ "root": {
+  "rough": 4
+ },
+ "extra": [
+  {
+   "kind": "hill",
+   "at": [
+    3,
+    -2,
+    -3
+   ],
+   "r": 25,
+   "r1": 9,
+   "h": 11,
+   "pow": 0.9,
+   "wobble": 0.2,
+   "rough": 2.2,
+   "bed": 6,
+   "soft": 6
+  }
+ ],
+ "props": []
+}

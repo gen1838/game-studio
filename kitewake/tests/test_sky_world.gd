@@ -244,6 +244,12 @@ func test_named_ways_are_free(t: Check) -> void:
 		Game.to_harbour()
 
 
+## Sunday's harbour lies at the foot of its cliff, which gives Tam her own ring back in flight 12: that rock is meant. It is one
+## island, so the cliff stands in every flight that shows Sunday, and the exemption belongs to the deck (the lead, 30 December 2026).
+## Only this deck, only behind it, only from so many metres past its middle on, and only rock. Nearer, or built, is still a fault.
+const CLIFF_BEHIND := {"sunday.harbour": 60.0}
+
+
 ## A kite 20 m wide can come in to every deck, and leave it again straight on.
 func test_decks_have_a_free_way_in_and_out(t: Check) -> void:
 	var flights := _flights()
@@ -262,10 +268,11 @@ func test_decks_have_a_free_way_in_and_out(t: Check) -> void:
 			var deck := map.deck(id)
 			for i in 34:
 				var away := (i - 12) * 10.0 # 120 m on, 210 m before
+				var cliff: bool = away <= -float(CLIFF_BEHIND.get(id, INF))
 				var out := maxf(absf(away) - deck["length"] * 0.5, 0.0)
 				ask.transform = Transform3D(Basis.IDENTITY, deck["at"] - deck["way"] * away + Vector3.UP * (12.0 + out * 0.12))
 				# Rock further than 125 m before a deck is levels' own choice: a way in may bend.
-				var met := space.intersect_shape(ask, 4).filter(func(hit: Dictionary) -> bool: return away < 125.0 or hit["collider"].name != "Rock")
+				var met := space.intersect_shape(ask, 4).filter(func(hit: Dictionary) -> bool: return (away < 125.0 and not cliff) or hit["collider"].name != "Rock")
 				t.equal(met.size(), 0, "%s: free way to %s, %d m before it: %s" % [called, id, away, met])
 		Game.to_harbour()
 
