@@ -1,0 +1,7 @@
+1. land.patch: git apply on main bb7f1ec. Flight 11 in flights/unfinished/, Fergus, his tests, the "trap" condition, run.mjs. The test flies "unfinished/wrong_note"; change that line when the flight is finished.
+2. The refuse repair is NOT in it; hide_away is removed altogether (the same as 0). Both tries missed.
+3. Second try: he hides in the nearest cloud as before; whoever was within 130 m then counted as lured only after having been 250 m away. Tests 26 of 26, but clumsy refuses was struck in 7 of 10 fights (9 strikes, median hull lost 30, 2 falls); clumsy goes 5 of 5 (11 strikes, median 90, no falls).
+4. Why: all 9 strikes came after hidings that began 157 to 364 m from the bell, and it had rung. The weak player flies into the 130 m later; 4 of those 9 began beyond 250 m.
+5. For the owner: a weak player who refuses is still often struck at the bell (PC series of 20 fights: 9).
+
+Lead, 1 January: two tries missed, no third (rule of 30 December). The flight goes in with the old hiding place. What speaks for it: refusing still pays (median hull lost 30 against 90). What speaks against it: the designer's limit "19 of 20 refuse without a strike" is missed (11 of 20; in the last try 3 of 10). First question to real players: did the false bell feel fair?

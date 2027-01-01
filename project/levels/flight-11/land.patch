@@ -1,0 +1,935 @@
+diff --git a/kitewake/flights/facts.gd b/kitewake/flights/facts.gd
+index 260c9d2..89b4c6f 100644
+--- a/kitewake/flights/facts.gd
++++ b/kitewake/flights/facts.gd
+@@ -33,6 +33,7 @@ extends RefCounted
+ ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
+ ##   felled_by_friend: that rival has fallen, and the last hit was not the player's
+ ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
++##   kite / trap: Fergus attacks somebody who went to his cracked bell, or not
+ ##   kite_near: that `kite` is `within` metres of a place
+ ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
+ ##   sunny: a rival's name: he has to look into the sun to see the player
+@@ -253,7 +254,7 @@ func recall(kept: Dictionary) -> void:
+ static func known() -> Array[String]:
+ 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
+ 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
+-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
++			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off", "trap"]
+ 
+ 
+ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+@@ -469,6 +470,8 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
+ 			return thieves_over >= value
+ 		"driven_off":
+ 			return thieves_over - stolen_in_all >= value
++		"trap":
++			return is_here(when["kite"]) and pilots[when["kite"]].get(&"_trap") == value
+ 		"wait", "within", "kite":
+ 			return true
+ 	push_error("Flight: no condition is called \"%s\"" % field)
+diff --git a/kitewake/flights/unfinished/wrong_note.json b/kitewake/flights/unfinished/wrong_note.json
+new file mode 100644
+index 0000000..4979696
+--- /dev/null
++++ b/kitewake/flights/unfinished/wrong_note.json
+@@ -0,0 +1,323 @@
++{
++ "order": 11,
++ "title": "Wrong Note",
++ "about": "Catch the thief who hides in cloud.",
++ "story": "a2_f11",
++ "next": "both_of_us",
++ "sea_level": 40,
++ "time_of_day": 16,
++ "islands": [
++  "doorstep",
++  "doorstep_low",
++  "shrug",
++  "sun_rock_north",
++  "sun_rock_north_west"
++ ],
++ "harbour": "shrug",
++ "start": {
++  "position": [
++   20,
++   250,
++   130
++  ],
++  "yaw": 180,
++  "pitch": 0,
++  "speed": 34
++ },
++ "air": [
++  {
++   "id": "bank_1",
++   "kind": "cloud",
++   "at": [
++    -170,
++    250,
++    330
++   ],
++   "size": [
++    230,
++    170,
++    230
++   ]
++  },
++  {
++   "id": "bank_2",
++   "kind": "cloud",
++   "at": [
++    210,
++    250,
++    480
++   ],
++   "size": [
++    230,
++    170,
++    230
++   ]
++  },
++  {
++   "id": "bank_3",
++   "kind": "cloud",
++   "at": [
++    -190,
++    250,
++    680
++   ],
++   "size": [
++    230,
++    170,
++    230
++   ]
++  },
++  {
++   "id": "bank_4",
++   "kind": "cloud",
++   "at": [
++    200,
++    250,
++    850
++   ],
++   "size": [
++    230,
++    170,
++    230
++   ]
++  },
++  {
++   "id": "bank_5",
++   "kind": "cloud",
++   "at": [
++    -120,
++    250,
++    1000
++   ],
++   "size": [
++    230,
++    170,
++    230
++   ]
++  },
++  {
++   "id": "north_air",
++   "kind": "warm",
++   "at": [
++    40,
++    800
++   ],
++   "top": 400,
++   "seeds": 240
++  },
++  {
++   "id": "north_west_air",
++   "kind": "warm",
++   "at": [
++    -280,
++    760
++   ],
++   "top": 400,
++   "seeds": 240
++  }
++ ],
++ "kites": [
++  {
++   "id": "fergus",
++   "pilot": "fergus",
++   "habit_at": 0.5,
++   "place": [
++    20,
++    250,
++    600
++   ],
++   "start": {
++    "position": [
++     -170,
++     250,
++     330
++    ],
++    "yaw": 180,
++    "speed": 30
++   }
++  }
++ ],
++ "steps": [
++  {
++   "id": "first",
++   "piece": "fight",
++   "against": "fergus",
++   "until": 0.5,
++   "music": "",
++   "goal": "a2_f11_goal",
++   "hint": "a2_f11_hint",
++   "hint_when": [
++    {
++     "after": "a2_f11_100"
++    },
++    {
++     "since": 12
++    }
++   ]
++  },
++  {
++   "id": "second",
++   "piece": "fight",
++   "against": "fergus",
++   "hint": "a2_f11_hint_2",
++   "button": "bell",
++   "hint_when": [
++    {
++     "after": "a2_f11_220"
++    },
++    {
++     "since": 12
++    }
++   ],
++   "checkpoint": {
++    "position": [
++     20,
++     240,
++     420
++    ],
++    "yaw": 180,
++    "speed": 34,
++    "kites": {
++     "fergus": {
++      "position": [
++       20,
++       265,
++       640
++      ],
++      "yaw": 180,
++      "pitch": 0,
++      "speed": 34
++     }
++    }
++   }
++  }
++ ],
++ "linger": 4,
++ "lines": [
++  {
++   "say": "a2_f11_190",
++   "when": {
++    "falls": 1,
++    "back": 3
++   }
++  },
++  {
++   "say": "a2_f11_200",
++   "when": {
++    "falls": 2,
++    "back": 3
++   },
++   "repeat": 15
++  },
++  {
++   "say": "a2_f11_100",
++   "when": {
++    "kite": "fergus",
++    "answers": 1
++   }
++  },
++  {
++   "say": "a2_f11_110",
++   "when": {
++    "after": "a2_f11_100",
++    "wait": 6,
++    "kite": "fergus",
++    "far": 140,
++    "step": "first",
++    "quiet": true
++   }
++  },
++  {
++   "say": "a2_f11_120",
++   "when": {
++    "kite": "fergus",
++    "state": "comes_out",
++    "step": "first"
++   }
++  },
++  {
++   "say": "a2_f11_130",
++   "when": {
++    "kite": "fergus",
++    "state": "goes_home"
++   }
++  },
++  {
++   "say": "a2_f11_140",
++   "when": [
++    {
++     "dodge": "stayed",
++     "after": "a2_f11_120",
++     "quiet": true
++    },
++    {
++     "dodge": "early",
++     "after": "a2_f11_120",
++     "quiet": true
++    },
++    {
++     "dodge": "late",
++     "after": "a2_f11_120",
++     "quiet": true
++    }
++   ]
++  },
++  {
++   "say": "a2_f11_150",
++   "when": {
++    "dodge": "clean",
++    "quiet": true,
++    "kite": "fergus",
++    "trap": false
++   }
++  },
++  {
++   "say": "a2_f11_160",
++   "when": {
++    "in_white": 15,
++    "quiet": true
++   }
++  },
++  {
++   "say": "a2_f11_180",
++   "when": {
++    "kite": "fergus",
++    "struck": 1
++   }
++  },
++  {
++   "say": "a2_f11_220",
++   "when": {
++    "step": "second",
++    "since": 5,
++    "quiet": true
++   }
++  },
++  {
++   "say": "a2_f11_230",
++   "when": {
++    "step": "second",
++    "rang": 3,
++    "kite": "fergus",
++    "close": 330,
++    "after": "a2_f11_220",
++    "quiet": true
++   }
++  },
++  {
++   "say": "a2_f11_240",
++   "when": {
++    "step": "second",
++    "dodge": "stayed",
++    "below": 170,
++    "quiet": true
++   }
++  },
++  {
++   "say": "a2_f11_210",
++   "when": {
++    "fallen": "fergus"
++   }
++  }
++ ]
++}
+\ No newline at end of file
+diff --git a/kitewake/pilots/README.md b/kitewake/pilots/README.md
+index 12adbdb..9f7b837 100644
+--- a/kitewake/pilots/README.md
++++ b/kitewake/pilots/README.md
+@@ -7,7 +7,7 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
+ | `rival` | The first rival | see below |
+ | `barnaby` | Attacks out of the sun, rolls, shuns cloud | |
+ | `vesna` | Flight 4: like `rival`, not showing off. With `long_shots` (16, 18): one bolt from 200 to 260 m, aimed where your turn takes you, then she apologises, straight and open. From half hull two shots, open only if both miss. With `runs` (18): she keeps her distance; wait behind rock and she comes to look, once at each rock, with wings spread in front of you, then slips off behind it. As a `friend` she flies beside you and shoots raiders in front of her | `long_shots`; `place`: stays there until you are within 200 m |
+-| `fergus` | Hides in the nearest cloud with a false bell; from half hull comes to yours. States `hide`, `comes_out` | |
++| `fergus` | Hides in the nearest cloud with a false bell; from half hull comes to yours. Whoever goes to his bell gets no opening from the attack that follows. States `hide`, `comes_out`, `goes_home` (after that attack, for his "Sorry") | |
+ | `maud` | Flight 26. Strikes whoever is slow or beneath her, open while she climbs back beneath you. Three parts of her hull: `part`, signals `part_begun(part)` and `good_moment_came(number)` | `part`: begins there |
+ | `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird`; `ignores_you` with `target` (20): a thief. Put him ahead of her on her course, 14 m to one side. State `approach`, he drops back; `warn`, whistle, then beside her for `raider.steal_time`; `home` for good, signal `flew_home`. One hit by you before that and he has nothing |
+ | `guarded` | Flight 20: Ilka. Notices nothing. Each theft (`robbed()`) or volley that hits costs a third; signal `volley_hit(count)`; `mend()` after a wave | `path`, `loop`, `speed` |
+diff --git a/kitewake/pilots/fergus.gd b/kitewake/pilots/fergus.gd
+index d7a22a8..114d03d 100644
+--- a/kitewake/pilots/fergus.gd
++++ b/kitewake/pilots/fergus.gd
+@@ -4,13 +4,16 @@ extends Rival
+ ## - First half: he hides in the nearest cloud, state HIDE. His cracked bell in there answers yours and rings by
+ ##   itself, always as a false one. Go to it and he is on your tail at once. Keep away and he has to come out:
+ ##   state COMES_OUT, in plain sight for a while before he whistles.
+-## - After an attack he flees into the nearest cloud, but not before the opening you earned is over.
++## - Whoever went to his bell gets no opening from the attack that follows, also after a clean slip: from it he goes straight
++##   back into the white, state GOES_HOME, and only his next attack, without hiding first, is an ordinary one again.
++## - After any other attack he flees into the nearest cloud, but not before the opening you earned is over.
+ ## - From half his hull on he is silent and comes to your bell: the habit COMES_TO_BELL of Rival.
+ ## He hears you in cloud as well as he sees you outside. The flight gives him its clouds through `warm_air`.
+ ## Numbers: groups `fergus` in rules/numbers.json and pilots/habits.json, the rest from `first_rival`.
+ 
+ const HIDE := &"hide"
+ const COMES_OUT := &"comes_out"
++const GOES_HOME := &"goes_home"
+ 
+ ## The cloud he uses: an entry of the flight's "air", or empty.
+ var cloud: Dictionary = {}
+@@ -19,6 +22,9 @@ var bell_at := Vector3.INF
+ 
+ var _next_stroke := INF
+ var _came_out_at := -INF
++## You went to his bell: until the attack that follows is over.
++var _trap := false
++var _trapped_at := -INF
+ 
+ 
+ func _init() -> void:
+@@ -48,6 +54,7 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
+ 		place = kite.position
+ 	_next_stroke = INF
+ 	_came_out_at = -INF
++	_trap = false
+ 	super(kite, model)
+ 
+ 
+@@ -76,6 +83,7 @@ func _choose(delta: float) -> Vector3:
+ 	match state:
+ 		HIDE: return _hide()
+ 		COMES_OUT: return _come_out()
++		GOES_HOME: return _back_into_the_white(delta)
+ 	return super(delta)
+ 
+ 
+@@ -95,6 +103,8 @@ func _hide() -> Vector3:
+ 		_next_stroke = _time + number(&"lure_every")
+ 		Events.bell_answered.emit(_kite, bell_at, true)
+ 	if _you.distance_to(bell_at) < number(&"lure_near"):
++		_trap = true
++		_trapped_at = _time
+ 		_go(GET_BEHIND, "you went to his bell")
+ 		_rested_at = _time
+ 	elif _since > number(&"lure_patience") or _since > number(&"lure_alone") and _distance > Rules.num("later.bell_reach"):
+@@ -121,14 +131,61 @@ func _pass() -> Vector3:
+ 	return super()
+ 
+ 
++## One visit, one attack: he does not hide before the next.
++func _raise_pennant(from_the_front: bool) -> void:
++	super(from_the_front)
++	if _trap:
++		_may_wait = false
++
++
++## A slip out of his trap saves your hull and winds your spring. His own stall and a hit out of the sun still open him.
++func _open_up(most: float) -> void:
++	if not _trap or state not in [PASS, LEAVE]:
++		super(most)
++
++
++## A dive that he breaks off before the whistle was not yet the attack.
++func _end_attack() -> void:
++	super()
++	if _warned_at > _trapped_at:
++		_trap = false
++
++
++func _off_guard() -> bool:
++	return super() or state == GOES_HOME
++
++
++func _begin_second_turn() -> void:
++	super()
++	if _turned_at == _time:
++		_trap = false
++
++
++## Into the nearest cloud, fast, and out again at you. If it is far from your way he turns round before he has lost you.
++func _back_into_the_white(delta: float) -> Vector3:
++	_run(delta)
++	if Air.sample(_at).cloud > 0.5 or _since > number(&"lure_patience") or _since > number(&"lure_alone") and _distance > Rules.num("later.bell_reach"):
++		_came_out_at = _time
++		_go(GET_BEHIND, "his next attack is an ordinary one")
++		_rested_at = _time
++	return _homewards()
++
++
++func _homewards() -> Vector3:
++	var wish := (bell_at - _at).normalized()
++	return _pitched(wish, clampf(_pitch_of(wish), -15.0, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0))
++
++
+ ## If you have earned an opening he flies straight on until it is over, like everybody. If not, home at once.
+ func _leave(delta: float) -> Vector3:
+ 	var wish := super(delta)
+ 	if open or state != LEAVE:
+ 		return wish
+ 	_go_home()
+-	wish = (bell_at - _at).normalized()
+-	return _pitched(wish, clampf(_pitch_of(wish), -15.0, number(&"climb_out_angle") if _speed > number(&"climb_speed") else 3.0))
++	if _trap and _judged:
++		_end_attack()
++		_go(GOES_HOME, "out of the white and back again")
++	return _homewards()
+ 
+ 
+ ## Whoever circles shows him his tail only for a moment. Going for it cost him 18 s, and 71 s went by without a whistle.
+diff --git a/kitewake/pilots/rival.gd b/kitewake/pilots/rival.gd
+index 8463767..f7783e7 100644
+--- a/kitewake/pilots/rival.gd
++++ b/kitewake/pilots/rival.gd
+@@ -916,12 +916,17 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3)
+ ## once: he opens a tick later. An attack out of the sun still counts when he has moved out of line before the
+ ## bolt arrives. The checks call it themselves.
+ func struck_from(from: Vector3, by_target := true) -> void:
+-	if _can_be_dazzled and not friend and not open and (state in REPOSITIONING or state in [LEAVE, LOST_YOU]) \
++	if _can_be_dazzled and not friend and not open and _off_guard() \
+ 			and _time - _dazzled_at > number(&"dazzled_again") and _time - _turned_at > number(&"turn_climb") \
+ 			and (is_in_sun(from, _kite.position) or by_target and _time - _in_sun_at < number(&"sun_memory")):
+ 		_surprised = true
+ 
+ 
++## States in which a hit out of the sun surprises him.
++func _off_guard() -> bool:
++	return state in REPOSITIONING or state in [LEAVE, LOST_YOU]
++
++
+ ## True if whoever is at `eye` has to look into the sun to see `place_seen`.
+ func is_in_sun(place_seen: Vector3, eye: Vector3) -> bool:
+ 	return sun.y > 0.0 and rad_to_deg(sun.angle_to(place_seen - eye)) < Rules.num("later.sun_angle")
+diff --git a/kitewake/tests/test_flights_wrong_note.gd b/kitewake/tests/test_flights_wrong_note.gd
+new file mode 100644
+index 0000000..8bc319b
+--- /dev/null
++++ b/kitewake/tests/test_flights_wrong_note.gd
+@@ -0,0 +1,242 @@
++extends RefCounted
++## Flight 11, Wrong Note: several people fight Fergus, by refusing his bell and by going to it.
++
++const Pilots := preload("res://tests/flights_pilots.gd")
++const FLIGHT := "unfinished/wrong_note"
++
++
++## The series, one process a fight: KITEWAKE_WHO "clumsy win", "clumsy refuses" or "clumsy goes", KITEWAKE_ONLY the number.
++func test_trying(t: Check) -> void:
++	var asked := OS.get_environment("KITEWAKE_WHO")
++	if asked.is_empty():
++		t.ok(true, "only for the series")
++		return
++	var who := asked.get_slice(" ", 0)
++	var what := asked.get_slice(" ", 1)
++	var number := int(OS.get_environment("KITEWAKE_ONLY"))
++	var trap := Trap.new()
++	var how := await _fly(t, who, "refuses" if what == "win" else what, number, 600.0 if what == "win" else 300.0, 1000 if what == "win" else 1, trap.look)
++	trap.stop()
++	_tell("%s %d" % [asked, number], how)
++	for hiding: Dictionary in trap.hidings:
++		print("HIDING %s %d at %.1f s: %.0f m from the bell, rang %s, sprang %s" % [asked, number, hiding["at"], hiding["far"], "yes" if hiding["rang"] else "no", "yes" if hiding["sprang"] else "no"])
++	print("SERIES %s %d %.1f %d %d %.0f %s %d" % [asked, number, how["steps"][0] if what != "win" and not how["steps"].is_empty() else how["seconds"], int(how["ended"] or what != "win" and not how["steps"].is_empty()), how["falls"], how["lost"], trap.until_open(), trap.sprung])
++	t.ok(true, "table")
++
++
++## The limits: project/kitewake/design/second-turns.md, "The trap in 11". Seconds from the whistle of the first strike at his
++## bell to the player's first opening after it, and how often he struck there.
++class Trap:
++	extends RefCounted
++	var sprung := 0
++	## Whistle, first opening after it, and an opening that such a strike gave although it must not.
++	var whistled_at := INF
++	var opened_at := INF
++	var opened_by_it := false
++	## Each time he hides: when, how far you were from his bell then, whether it rang before he came out, whether you sprang the trap.
++	var hidings: Array[Dictionary] = []
++	var _him: Fergus = null
++	var _clock := 0
++	## 0 no strike at the bell, 1 on his way to it, 2 from its whistle until his next one: an opening then came from it.
++	var _part := 0
++	var _falls := 0
++
++	func _init() -> void:
++		Events.attack_warned.connect(_on_whistle)
++		Events.kite_opened.connect(_on_open)
++		Events.bell_answered.connect(_on_ring)
++
++	func stop() -> void:
++		Events.attack_warned.disconnect(_on_whistle)
++		Events.kite_opened.disconnect(_on_open)
++		Events.bell_answered.disconnect(_on_ring)
++
++	func look() -> void:
++		_clock += 1
++		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++		var him: Fergus = facts.pilots.get("fergus") as Fergus if facts != null else null
++		if him == null:
++			return
++		if facts.falls != _falls:
++			# A fall ends the attack: he begins anew.
++			_falls = facts.falls
++			_part = 0
++		if him != _him:
++			_him = him
++			him.state_changed.connect(_on_state)
++			if him.state == Fergus.HIDE:
++				_on_state(&"", Fergus.HIDE, "")
++
++	## His own signal, not a look at every tick: with you already at his bell he hides and strikes within one tick.
++	func _on_state(from: StringName, to: StringName, _why: String) -> void:
++		if to == Fergus.HIDE:
++			hidings.append({"at": _clock / 60.0, "far": Game.world.player.position.distance_to(_him.bell_at), "rang": false, "sprang": false})
++		elif from == Fergus.HIDE and to == Rival.GET_BEHIND:
++			_part = 1
++			hidings.back()["sprang"] = true
++
++	func _on_ring(kite: Node3D, _at: Vector3, _false_bell: bool) -> void:
++		if _him != null and _him.state == Fergus.HIDE and kite.name == &"fergus" and not hidings.is_empty():
++			hidings.back()["rang"] = true
++
++	## "none": he never opened. "never": he never struck at his bell.
++	func until_open() -> String:
++		return "never" if is_inf(whistled_at) else ("none" if is_inf(opened_at) else "%.1f" % (opened_at - whistled_at))
++
++	func _on_whistle(kite: Node3D, target: Node3D) -> void:
++		if _part == 1 and kite.name == &"fergus" and Game.world != null and target == Game.world.player:
++			_part = 2
++			sprung += 1
++			whistled_at = minf(whistled_at, _clock / 60.0)
++		elif _part == 2 and kite.name == &"fergus":
++			_part = 0
++
++	func _on_open(kite: Node3D, _seconds: float) -> void:
++		if kite.name != &"fergus" or is_inf(whistled_at):
++			return
++		opened_at = minf(opened_at, _clock / 60.0)
++		opened_by_it = opened_by_it or _part == 2
++
++
++## How often and how much belongs into the series: 20 fights a line decide it, one or five do not. Here only what must
++## always hold, one fight each.
++
++func test_expert_finishes(t: Check) -> void:
++	var how := await _fly(t, "expert", "refuses", 1, 600.0)
++	_tell("expert", how)
++	t.ok(how["ended"], "the expert brings him down in ten minutes")
++	for key: String in ["a2_f11_100", "a2_f11_120", "a2_f11_150", "a2_f11_220", "a2_f11_230", "a2_f11_210"]:
++		t.ok(key in how["spoken"], "%s is said" % key)
++
++
++## "A false bell is somebody waiting for you": his whistle and his attack come before anybody can hit him.
++func test_he_strikes_first_at_his_bell(t: Check) -> void:
++	var seen := {"was": &"", "went": false, "order": []}
++	var on_whistle := func(kite: Node3D, target: Node3D) -> void:
++		if seen["went"] and kite.name == &"fergus" and target == Game.world.player:
++			seen["order"].append("whistle")
++	var on_shot := func(kite: Node3D, _at: Vector3, _way: Vector3) -> void:
++		if seen["went"] and kite.name == &"fergus":
++			seen["order"].append("bolt")
++	var on_hit := func(kite: Node3D, _by: Node3D, _damage: float, _at: Vector3) -> void:
++		if seen["went"] and kite.name == &"fergus":
++			seen["order"].append("hit on him")
++	var watch := func() -> void:
++		var him := _him()
++		if him == null:
++			return
++		if seen["was"] == Fergus.HIDE and him.state == Rival.GET_BEHIND:
++			seen["went"] = true
++		seen["was"] = him.state
++	Events.attack_warned.connect(on_whistle)
++	Events.bolt_fired.connect(on_shot)
++	Events.bolt_hit.connect(on_hit)
++	var how := await _fly(t, "beginner", "goes", 1, 150.0, 1, watch)
++	Events.attack_warned.disconnect(on_whistle)
++	Events.bolt_fired.disconnect(on_shot)
++	Events.bolt_hit.disconnect(on_hit)
++	_tell("goes to the bell", how)
++	t.ok(seen["went"], "he comes out behind whoever goes to his bell")
++	t.equal(seen["order"].slice(0, 2), ["whistle", "bolt"], "then his whistle and his attack, before anybody hits him")
++
++
++## Whoever goes to his bell gets no opening from the attack that follows, even after a clean slip.
++func test_the_trap_never_opens_him(t: Check) -> void:
++	var trap := Trap.new()
++	var how := await _fly(t, "beginner", "goes", 1, 150.0, 1, trap.look)
++	trap.stop()
++	_tell("goes to the bell, first opening after %s s" % trap.until_open(), how)
++	t.ok(trap.sprung > 0, "he strikes at his bell")
++	t.ok(not trap.opened_by_it, "and that attack never opens him")
++	t.ok("a2_f11_130" in how["spoken"], "a2_f11_130 is said after it")
++	t.ok("a2_f11_150" not in how["spoken"] or how["spoken"].find("a2_f11_130") < how["spoken"].find("a2_f11_150"), "and before any praise")
++
++
++func test_he_comes_out_by_himself(t: Check) -> void:
++	var seen := {"was": &"", "out": false}
++	var watch := func() -> void:
++		var him := _him()
++		if him != null:
++			seen["out"] = seen["out"] or seen["was"] == Fergus.HIDE and him.state == Fergus.COMES_OUT
++			seen["was"] = him.state
++	var how := await _fly(t, "beginner", "refuses", 1, 150.0, 1, watch)
++	_tell("refuses the bell", how)
++	t.ok(seen["out"], "nobody goes to his bell, and he comes out")
++
++
++func test_after_a_fall_the_fight_goes_on(t: Check) -> void:
++	var seen := {"clock": 0, "fell": false, "whistles": 0}
++	var on_whistle := func(kite: Node3D, _target: Node3D) -> void:
++		seen["whistles"] += int(seen["fell"] and kite.name == &"fergus")
++	var watch := func() -> void:
++		seen["clock"] += 1
++		if seen["clock"] == 60 * 20:
++			seen["fell"] = true
++			Game.world.player.lose_hull(1000.0, "rock")
++	Events.attack_warned.connect(on_whistle)
++	var how := await _fly(t, "beginner", "refuses", 1, 110.0, 1, watch)
++	Events.attack_warned.disconnect(on_whistle)
++	_tell("falls after 20 s", how)
++	t.ok(how["falls"] >= 1 and "a2_f11_190" in how["spoken"], "he falls, and Fergus says so")
++	t.ok(seen["whistles"] > 0, "and attacks again")
++
++
++func _him() -> Fergus:
++	var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
++	return facts.pilots.get("fergus") as Fergus if facts != null else null
++
++
++func _fly(t: Check, who: String, plan: String, number: int, most: float, stop_at := 1000, watch := Callable()) -> Dictionary:
++	var hits := {"lost": 0.0}
++	var on_hit := func(kite: Node3D, _by: Node3D, damage: float, _at: Vector3) -> void:
++		if Game.world != null and kite == Game.world.player:
++			hits["lost"] += damage
++	Events.bolt_hit.connect(on_hit)
++	var how := await Pilots.fly(t, FLIGHT, func(map: LaneMap, _step: int) -> Object: return Reader.new(map, who, plan, number), most, stop_at, watch)
++	Events.bolt_hit.disconnect(on_hit)
++	how["lost"] = hits["lost"]
++	return how
++
++
++func _tell(who: String, how: Dictionary) -> void:
++	print("FLOWN Wrong Note, %s: %.0f s, ended %s, steps at %s, falls %d, hull lost to bolts %.0f, knocks %d, stalls %d, spoken %s" % [who, how["seconds"], how["ended"],
++			how["steps"].map(func(at: float) -> float: return snappedf(at, 0.1)), how["falls"], how["lost"], how["facts"].bumps, how["facts"].stalls,
++			how["spoken"].map(func(key: String) -> String: return key.trim_prefix("a2_f11_"))])
++
++
++func hands() -> Object:
++	return Reader.new(Game.world.runner.get(&"facts").map, "beginner", "refuses", 1)
++
++
++## Fights as the others do. While he hides: "refuses" stays in the clear lane between the banks, "goes" flies to his bell.
++## When he is silent, rings after five seconds.
++class Reader:
++	extends Pilots.Fighter
++	var _plan := ""
++	var _silent := 0.0
++
++	func _init(map: LaneMap, who: String, plan: String, seed_value: int) -> void:
++		super(map, who, false, seed_value * 1000 + 7)
++		_plan = plan
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		var facts: FlightFacts = Game.world.runner.get(&"facts")
++		var him: Fergus = facts.pilots.get("fergus")
++		var asked := super(kite, delta)
++		if him == null:
++			return asked
++		if him.state == Fergus.HIDE:
++			if _plan == "goes" and him.bell_at.is_finite():
++				asked = Steering.ask(kite, Steering.toward(kite, him.bell_at))
++			else:
++				var south := Steering.heading(kite).z > 0.0
++				if kite.position.z > 950.0:
++					south = false
++				elif kite.position.z < 300.0:
++					south = true
++				asked = Steering.ask(kite, Steering.toward(kite, Vector3(20.0, 250.0, kite.position.z + (150.0 if south else -150.0))))
++		_silent = _silent + delta if him.state == Rival.WAIT else 0.0
++		if _silent > 5.0:
++			_silent = 0.0
++			asked.bell = true
++		return asked
+diff --git a/kitewake/tests/test_pilots_fergus.gd b/kitewake/tests/test_pilots_fergus.gd
+index 58e1caa..abea996 100644
+--- a/kitewake/tests/test_pilots_fergus.gd
++++ b/kitewake/tests/test_pilots_fergus.gd
+@@ -47,6 +47,20 @@ class Goes:
+ 		return asked
+ 
+ 
++## Goes to a point and slips once in every attack.
++class GoesAndSlips:
++	extends Goes
++	var him: Fergus
++	var _answered := -INF
++
++	func think(kite: Node3D, delta: float) -> KiteInput:
++		var asked := super(kite, delta)
++		if him.state == Rival.WARN and him._warned_at != _answered and him._time - him._warned_at > 0.6:
++			_answered = him._warned_at
++			asked.slip = Vector2.RIGHT
++		return asked
++
++
+ func test_numbers(t: Check) -> void:
+ 	var him := Fergus.new()
+ 	for key: String in ["hull", "warning_time", "volley_size", "bolt_damage", "dive_speed"]:
+@@ -87,6 +101,52 @@ func test_lure(t: Check) -> void:
+ 		_stop(duel)
+ 
+ 
++## Whoever goes to the bell and slips cleanly keeps his hull and gets shots, but no opening, and Fergus is back in the white.
++## The next attack comes without hiding, and the same slip opens him. After that he hides again.
++func test_no_opening_out_of_the_trap(t: Check) -> void:
++	var ordinary := 0
++	for k in 6:
++		var duel := _duel("beginner", Duel.WAIT, true, k + 1)
++		var him: Fergus = duel.rival
++		var you := GoesAndSlips.new()
++		you.him = him
++		you.to = Vector3(0.0, 150.0, -4000.0)
++		duel.you.pilot = you
++		var states: Array[StringName] = []
++		var on_state := func(_from: StringName, to: StringName, _why: String) -> void: states.append(to)
++		var open_after: Array[bool] = [false, false, false]
++		var white := false
++		var clean := false
++		var went := false
++		while duel.time < 200.0 and duel.attacks.size() < 3:
++			duel.you.hull = 1000.0
++			duel.him.hull = him.number(&"hull")
++			if him.state == Fergus.HIDE and not went:
++				you.to = him.bell_at
++			elif him.state != Fergus.HIDE and him._trap and not went:
++				went = true
++				him.state_changed.connect(on_state)
++			elif went and not duel.attacks.is_empty():
++				you.to = Vector3(0.0, 150.0, duel.you.position.z - 1000.0)
++			if him.state == Fergus.GOES_HOME:
++				clean = clean or him._clean
++			duel.tick()
++			open_after[duel.attacks.size() - 1] = open_after[duel.attacks.size() - 1] or him.open and not duel.attacks.is_empty()
++			white = white or states.has(Fergus.GOES_HOME) and Air.sample(duel.him.position).cloud > 0.5
++		t.ok(went and clean, "run %d: he went, and slipped cleanly" % k)
++		t.ok(not open_after[0], "run %d: no opening out of the trap" % k)
++		t.equal(states.count(Fergus.GOES_HOME), 1, "run %d: once on his way home" % k)
++		t.ok(white, "run %d: into the white" % k)
++		var second := states.find(Rival.WARN, states.find(Fergus.GOES_HOME))
++		var hidden := states.find(Fergus.HIDE)
++		t.ok(second > 0 and (hidden < 0 or hidden > second), "run %d: the next attack comes without hiding" % k)
++		ordinary += int(open_after[1])
++		if duel.attacks.size() > 2:
++			t.ok(hidden > second, "run %d: before the third he hides again" % k)
++		_stop(duel)
++	t.ok(ordinary >= 5, "the next attack opens him: %d of 6" % ordinary)
++
++
+ ## The answer to your ring is the cracked bell, as late as the sound needs.
+ func test_false_answer(t: Check) -> void:
+ 	var duel := _duel("beginner", Duel.WAIT, true, 1)
+diff --git a/project/levels/flight-11/run.mjs b/project/levels/flight-11/run.mjs
+index 7fa5667..aec5ae0 100644
+--- a/project/levels/flight-11/run.mjs
++++ b/project/levels/flight-11/run.mjs
+@@ -1,11 +1,13 @@
+ // levels, flight 11: a series, numbers only, no window, no sound. From the root of a checkout that has this folder's kitewake/ copied over it.
+-//   node project/levels/flight-11/run.mjs [at once, 6] [fights a line, 20] [part of a line, "clumsy", or "all" for the whole fights too]
+-import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
++//   node project/levels/flight-11/run.mjs [at once, 6] [fights a line, 20] [part of a line, "clumsy", or "all" for the whole fights too] [minutes]
++// With minutes it starts no new fight after that time and says "MORE"; the same command again goes on where it stopped, as long as the program is the same.
++import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+ import { join, resolve } from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ const root = process.cwd();
+ const { explain, gather, needEngine, runGame, takeTurn, testProgram, workspace } = await import(pathToFileURL(resolve(root, 'kitewake/tools/lib.mjs')).href);
+-const [atOnce = '6', fights = '20', only = ''] = process.argv.slice(2);
++const [atOnce = '6', fights = '20', only = '', minutes = ''] = process.argv.slice(2);
++const begun = Date.now();
+ const out = resolve(root, 'project/levels/flight-11/results');
+ mkdirSync(out, { recursive: true });
+ await needEngine();
+@@ -14,7 +16,9 @@ const letGo = await takeTurn(ws);
+ const program = await testProgram(ws, gather(ws));
+ letGo();
+ const file = join(out, 'series.txt');
+-writeFileSync(file, `program ${program.id}, ${new Date().toISOString()}\n`);
++const before = minutes && existsSync(file) ? readFileSync(file, 'utf8') : '';
++const goesOn = before.startsWith(`program ${program.id},`);
++if (!goesOn) writeFileSync(file, `program ${program.id}, ${new Date().toISOString()}\n`);
+ const lines = (only === 'all' ? ['clumsy win', 'beginner win', 'expert win', 'beginner refuses'] : []).concat(['clumsy goes', 'beginner goes', 'clumsy refuses']).filter((line) => only === 'all' || line.includes(only));
+ const jobs = lines.flatMap((line) => Array.from({ length: Number(fights) }, (_, i) => ({ line, number: i + 1 })));
+ const found = new Map(lines.map((line) => [line, []]));
+@@ -22,16 +26,30 @@ let broken = 0;
+ let next = 0;
+ async function play({ line, number }, lane) {
+   const run = await runGame(ws, program.exe, ['--', '--check=test_flights_wrong_note.gd:test_trying'], { home: join(ws.base, 'series-home', String(lane)), timeout: 1_500_000 }, Object.assign(process.env, { KITEWAKE_WHO: line, KITEWAKE_ONLY: String(number) }));
+-  const said = run.text.split(/\r?\n/).filter((one) => /^(FLOWN|SERIES|FAIL|SCRIPT ERROR|ERROR)/.test(one));
++  const said = run.text.split(/\r?\n/).filter((one) => /^(FLOWN|HIDING|SERIES|FAIL|SCRIPT ERROR|ERROR)/.test(one));
+   appendFileSync(file, `${said.join('\n') || `NOTHING SAID, code ${run.code}: ${explain(run.text, ws)}`}\n`);
+   const row = said.find((one) => one.startsWith(`SERIES ${line} ${number} `));
+   if (!row) { broken++; console.log(`BROKEN ${line} ${number}`); return; }
++  keep(line, number, row, said);
++}
++function keep(line, number, row, said) {
+   const parts = row.split(' ').slice(4);
+   const [seconds, won, falls, lost] = parts.map(Number);
+   // Seconds from the first whistle at his bell to the first opening: a number, "none" (he never opened) or "never" (no strike).
+-  found.get(line).push({ seconds, won, falls, lost, open: parts[4], sprung: Number(parts[5]) });
++  found.get(line).push({ number, seconds, won, falls, lost, open: parts[4], sprung: Number(parts[5]), hidings: said.filter((one) => one.startsWith(`HIDING ${line} ${number} `)) });
++}
++if (goesOn) {
++  const said = before.split(/\r?\n/);
++  for (let i = jobs.length - 1; i >= 0; i--) {
++    const { line, number } = jobs[i];
++    const row = said.find((one) => one.startsWith(`SERIES ${line} ${number} `));
++    if (row) { keep(line, number, row, said); jobs.splice(i, 1); }
++  }
+ }
+-await Promise.all(Array.from({ length: Number(atOnce) }, async (_, lane) => { while (next < jobs.length) await play(jobs[next++], lane); }));
++const inTime = () => !minutes || Date.now() - begun < Number(minutes) * 60_000;
++await Promise.all(Array.from({ length: Number(atOnce) }, async (_, lane) => { while (next < jobs.length && inTime()) await play(jobs[next++], lane); }));
++if (next < jobs.length) { console.log(`MORE: ${jobs.length - next} fights left, the same command again`); process.exit(2); }
++for (const all of found.values()) all.sort((x, y) => x.number - y.number);
+ const middle = (list) => { const a = [...list].sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : '-'; };
+ const mean = (list) => (list.length ? (list.reduce((x, y) => x + y, 0) / list.length).toFixed(1) : '-');
+ for (const [line, all] of found) {
+@@ -42,6 +60,11 @@ for (const [line, all] of found) {
+     const each = `EACH ${line}: whistle at his bell to first opening ${all.map((one) => one.open).join(' ')}; strikes there ${all.map((one) => one.sprung).join(' ')}`;
+     console.log(each);
+     appendFileSync(file, `${each}\n`);
++    const hidings = all.flatMap((one) => one.hidings).map((one) => ({ far: Number(one.match(/: (\d+) m/)[1]), rang: one.includes('rang yes'), sprang: one.endsWith('sprang yes') }));
++    const sprang = hidings.filter((one) => one.sprang);
++    const hid = `HIDINGS ${line}: ${hidings.length}, nearest start ${hidings.length ? Math.min(...hidings.map((one) => one.far)) : '-'} m, started under 250 m ${hidings.filter((one) => one.far < 250).length}; trap sprang ${sprang.length}, of these before the bell had rung ${sprang.filter((one) => !one.rang).length}`;
++    console.log(hid);
++    appendFileSync(file, `${hid}\n`);
+   }
+ }
+ // The limits stand in project/kitewake/design/second-turns.md, "The trap in 11", for 20 fights a line.
+@@ -60,5 +83,13 @@ limit('clumsy goes', 'half his hull in 300 s', (one) => one.won, undefined, 15);
+ limit('clumsy goes', 'fights with a fall', (one) => one.falls > 0, 6);
+ limit('beginner goes', 'half his hull in 300 s', (one) => one.won, undefined, 18);
+ limit('clumsy refuses', 'no strike at his bell', (one) => one.sprung === 0, undefined, 19);
++// "After the series of 30 December": refusing must cost less hull than going, by the median.
++const [goes, refuses] = ['clumsy goes', 'clumsy refuses'].map((line) => found.get(line) ?? []);
++if (goes.length === 20 && refuses.length === 20) {
++  const less = middle(goes.map((one) => one.lost)) - middle(refuses.map((one) => one.lost));
++  const row = `LIMIT clumsy refuses, median hull lost less than clumsy goes by ${less}, at least 30: ${less >= 30 ? 'met' : 'MISSED'}`;
++  console.log(row);
++  appendFileSync(file, `${row}\n`);
++}
+ console.log(broken ? `${broken} BROKEN` : 'all ran');
+ process.exit(broken ? 1 : 0);
