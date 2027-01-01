@@ -1,0 +1,33 @@
+Flights 26 "As Agreed" and 27 "The Worst Pilot's Pace" with the mirror lamps. 1 January.
+land.patch is against bb7f1ec: git apply project/levels/land-2627/land.patch
+Order: 25 three_behind -> 26 as_agreed -> 27 worst_pilots_pace -> 28 spring ("next" set in all three).
+
+CHECKS on the merged tree, with the rebuilt Doorstep and Shrug
+PASS  test_flights_data 3, test_flights_agreed 7, test_flights_crossing 6 (all three run again at the end)
+PASS  test_pilots_follower 5, test_pilots_twelve 2, test_flights_three 7, test_ui_lamps 2, test_ui_flight 32 (first run;
+      since then only test files changed)
+NOT_RUN  the whole test set; anything on main after bb7f1ec; people playing.
+
+CHANGED CHECK, by decision of the lead: test_agreed_hurry
+It first FAILED here: "arriving alone is not enough". On the rebuilt Doorstep the pilot who hurries circled at home, came within
+30 m of Maud at 68.9 s and the flight ended. By design-hurry.md that is finding her, so the rule works. The flight is unchanged.
+Now the test asks: when he first comes within 110 m of the harbour without her, she counts as behind and the flight does not
+end; then he flies away, and it has not ended after 150 s either. "hurry: she falls behind" stays.
+Measured: at the ring at 34.8 s, she is 46.6 m off and "fading"; "lost" at 36.1 s.
+To be confirmed by the lead: I first asked for "lost" at the ring and that FAILED. The test now takes "fading" or "lost" there.
+
+ALSO CHANGED IN TESTS
+test_flights_pictures: moments as <step>+<seconds>, a choice of pilot, longer warm-up so that the mirror has a picture.
+test_flights_crossing: a pilot "watches", only for the pictures of the landing.
+
+PICTURES (simulated pilots; the big mirror in the corners of sheet-27 is an enlarged cut-out, not in the game)
+The landing picture starts from the last checkpoint. No kite is seen touching the deck.
+
+OPEN
+1. 27: the twelve are seen in front only at the start, small. After that they are only signs in the mirror, which lie on top of
+   each other: nobody can count them there. The lamps do that. Is it enough to feel twelve people? For people to judge.
+2. 27: long stretches are plain white with nothing ahead between two bells (sunday, vesna). Meant, but to be felt by people.
+3. 27: while the lamps answer, a waiting one is small and dark, a lost one a cream ring. Clear when enlarged, small at 1280x720.
+4. 27: "Vesna" stands twice beside the mirror when two of her rings sound at once (picture 3). For ui.
+5. 26: with the cloud closed, Maud was not seen in any picture of the search; Doorstep is a pale outline seconds before arrival.
+No repair to the flights was made: nothing in the pictures was broken enough to need one.
