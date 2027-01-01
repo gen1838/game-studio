@@ -7,17 +7,22 @@ extends FlightPiece
 ## "answered": true writes the doors into flags.post_answered when the flight is won.
 ## Lines ask {"door": "nell"}: he stands there now, or {"visited": "nell"}: he has been there,
 ## or {"door_left": "nell"}: that one is still to come.
+## "ways": {"sten": {"after": "hob", "by": [[x, y, z], ...]}}: whoever comes from Hob is led to Sten round the rock, point by
+## point. The arrow drops a point once he is there or past it, and all of them once he is lined up with the deck.
 ## A fall costs nobody a door: each one is a checkpoint, in the air behind its deck.
 
 const TALK := 6.0
 ## Metres below a door from which on the arrow leads to warm air, and metres above it at which it leads to the door again.
 const TOO_LOW := 25.0
 const ABOVE := 30.0
+## Metres from a point of a way at which it counts as reached.
+const REACHED := 80.0
 
 var _doors: Array[String] = []
 var _at := ""
 var _stood := 0.0
 var _climbs := false
+var _passed := 0
 
 
 func begin() -> void:
@@ -47,12 +52,14 @@ func tick(delta: float) -> StringName:
 func target() -> Vector3:
 	var best := player().position
 	var least := INF
+	var chosen := ""
 	for id: String in _open():
 		var to: Vector3 = _deck(id)["at"] - player().position
 		var off := rad_to_deg(Vector2(to.x, to.z).angle_to(Vector2(Steering.heading(player()).x, Steering.heading(player()).z)))
 		var cost := absf(off) if absf(off) < 75.0 else 100.0 + to.length()
 		if cost < least:
 			least = cost
+			chosen = id
 			best = _deck(id)["at"]
 	# Too low for that door: first to the nearest warm air, until he is well above it.
 	_climbs = best.y - player().position.y > (-ABOVE if _climbs else TOO_LOW)
@@ -65,7 +72,30 @@ func target() -> Vector3:
 				if at.distance_to(player().position) < nearest and float(air.get("top", 0.0)) > door.y:
 					nearest = at.distance_to(player().position)
 					best = at
-	return best
+		return best
+	return _by_way(chosen, best)
+
+
+## The next point on the way to a door, or the door itself.
+func _by_way(id: String, door: Vector3) -> Vector3:
+	var way: Dictionary = step.get("ways", {}).get(id, {})
+	if way.is_empty() or facts.visited.is_empty() or facts.visited.back() != way["after"]:
+		return door
+	var points: Array = way["by"]
+	if Steering.lined_up(player(), _deck(id)):
+		_passed = points.size()
+	while _passed < points.size():
+		var at := _point(points[_passed])
+		var before: Vector3 = _deck(way["after"])["at"] if _passed == 0 else _point(points[_passed - 1])
+		var off := (player().position - at) * Vector3(1, 0, 1)
+		if off.length() > REACHED and off.dot(at - before) < 0.0:
+			return at
+		_passed += 1
+	return door
+
+
+func _point(at: Array) -> Vector3:
+	return Vector3(at[0], at[1], at[2])
 
 
 ## The runner asks this. The arrow still helps, but nobody says "wrong way": any order is right, and the way down to a small
@@ -98,6 +128,7 @@ func _standing() -> String:
 
 func _visit(id: String) -> void:
 	facts.visited.append(id)
+	_passed = 0
 	if step.get("answered", false):
 		facts.posted["post_answered"] = facts.posted.get("post_answered", []) + [id]
 	var deck := _deck(id)

@@ -118,6 +118,12 @@ class Postman:
 			_seen_sten = Vector2(to.x - kite.position.x, to.z - kite.position.z).length() < 130.0
 			to.y = maxf(to.y + 45.0, kite.position.y)
 			return _eyes(kite, Steering.ask(kite, Steering.toward(kite, to)))
+		# From Hob the arrow leads round the outside of The Gorge: he follows it, late and with his error, until it shows the deck.
+		var shown: Vector3 = Game.world.runner.get(&"piece").target() if facts.step == "doors" else deck["at"]
+		if door == "sten" and "hob" in facts.visited and not _final and shown.distance_to(deck["at"]) > 1.0:
+			var led := _eyes(kite, Steering.ask(kite, Steering.toward(kite, shown + Vector3(_aside, _above, _aside) * 2.0)))
+			_late.append(led)
+			return _late.pop_front() if _late.size() > _delay else KiteInput.new()
 		deck["at"] += (deck["way"] as Vector3).cross(Vector3.UP) * _aside + Vector3.UP * _above
 		var asked := Steering.ask(kite, _land(kite, deck))
 		if not _final:

@@ -77,7 +77,7 @@ func test_models_replace_stand_ins(t: Check) -> void:
 ## Single things are joined. Their colours must stay those they have in a row of their own.
 func test_joined_things_keep_their_colours(t: Check) -> void:
 	var skin := {"wall": Color.html("#f5edd9"), "roof": Color.html("#c9803c"), "trim": Color.html("#4a6f8c")}
-	for called: String in ["belt_house", "barrel", "woodpile"]: # and no new house: see the next test
+	for called: String in ["barrel", "woodpile"]: # what still has its first paint; nothing of the new look
 		var alone := SkyPieces.show(called, [Transform3D.IDENTITY], skin, true)
 		var into := Node3D.new()
 		SkyPieces.join({called: [Transform3D.IDENTITY]}, skin, true, into)
@@ -497,3 +497,16 @@ func test_brow_hides_only_behind_rock(t: Check) -> void:
 		t.ok(not brow.behind_rock(below, at.origin + Vector3.UP * ground.size.y * 2.0), "and so is what is far above the rock")
 	t.ok(hidden > 3, "from the lower street, houses above are behind rock: %d" % hidden)
 	brow.free()
+
+
+## Who watches the Gorge comes only with a flight that says so, and hides nothing of the island by coming.
+func test_a_flight_may_show_more(t: Check) -> void:
+	var place: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://flights/map.json"))["islands"]["doorstep"]
+	var usual := SkyIsland.finished("doorstep", place)
+	t.ok(usual.loose.has("watchers"), "the watchers are a part of their own")
+	t.equal(SkyIsland.parts_of("doorstep", place), ["alive"], "as it always is")
+	var shown := place.duplicate()
+	shown["also"] = ["watchers"]
+	t.equal(SkyIsland.parts_of("doorstep", shown), ["alive", "watchers"], "with them")
+	t.equal(IslandMaker.key("doorstep", shown), IslandMaker.key("doorstep", place), "no other bake for it")
+	t.ok(usual.with(["alive", "watchers"]).pieces.size() >= usual.pieces.size(), "nothing is lost")

@@ -29,7 +29,7 @@ static func make(id: String, place: Dictionary, visible_too: bool, steam := 1.0,
 	var island := SkyIsland.new()
 	island.name = id
 	island.position = IslandMaker.middle(place)
-	island.baked = finished(id, place).in_state(state_of(id, place))
+	island.baked = finished(id, place).with(parts_of(id, place))
 	island._land()
 	if visible_too:
 		island._show(id, place, steam)
@@ -40,6 +40,11 @@ static func make(id: String, place: Dictionary, visible_too: bool, steam := 1.0,
 ## "alive" or "closed": as the flight says, else as the island's own file says.
 static func state_of(id: String, place: Dictionary) -> String:
 	return place.get("state", IslandMaker.style_of(id).get("state", "alive"))
+
+
+## The loose parts of the island that this flight shows: its state, and what the flight adds under "also".
+static func parts_of(id: String, place: Dictionary) -> Array:
+	return [state_of(id, place)] + place.get("also", [])
 
 
 ## From sky/baked/, or shaped now, roughly and slowly, when the map or the style has changed since.
@@ -114,11 +119,12 @@ func _show(id: String, place: Dictionary, steam: float) -> void:
 	if baked.cloth != null:
 		_add_soft(baked.cloth, soft.cloth if soft != null else null, "cloth")
 	var state := state_of(id, place)
-	var more: Dictionary = baked.loose.get(state, {}) # washing, a bell's rope, people: only in this state
-	var rounder: Dictionary = soft.loose.get(state, {}) if soft != null else {}
-	for one: String in ["things", "cloth"]:
-		if more.get(one) != null:
-			_add_soft(more[one], rounder.get(one), "paint" if one == "things" else "cloth")
+	for part: String in parts_of(id, place):
+		var more: Dictionary = baked.loose.get(part, {}) # washing, a bell's rope, people: only in this state or this flight
+		var rounder: Dictionary = soft.loose.get(part, {}) if soft != null else {}
+		for one: String in ["things", "cloth"]:
+			if more.get(one) != null:
+				_add_soft(more[one], rounder.get(one), "paint" if one == "things" else "cloth")
 	if soft != null:
 		var grass := SkyGrass.new()
 		grass.name = "Grass"

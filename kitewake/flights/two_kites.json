@@ -39,10 +39,17 @@
       "checkpoint": {"position": [1055, 214, 2190], "yaw": 180, "speed": 27, "kites": {"barnaby": {"position": [1041, 214, 2190], "yaw": 180, "pitch": 0, "speed": 27}}},
       "gusts": [{"when": {"since": 0.5}, "who": "barnaby", "lift": 2.7, "seconds": 6.5}],
       "note": "He is lifted while you go down: whoever does not look at him and wait loses the bell here."},
-    {"id": "hangs", "piece": "until", "when": {"since": 3.5},
-      "others": {"barnaby": {"pilot": "racer", "patience": 0, "path": [{"fly": [1090, 215, 2760]}, {"fly": [1300, 230, 2900]}, {"fly": [1500, 240, 2700]}]}}}
+    {"id": "hangs", "piece": "held_view", "camera": [1077, 163, 2486], "at": [1070, 166, 2530], "seconds": 4.5,
+      "until_said": "a2_f21_200",
+      "load": [{"to": [1070, 161.7, 2521]}, {"to": [1070, 161.7, 2521], "in": 1}, {"to": [1070, 161.7, 2530], "in": 1.6}], "rail": 162.9,
+      "kites": {
+        "player": {"position": [1096, 187, 2541], "yaw": 176, "speed": 24, "path": [{"fly": [1101, 193, 2620], "under": 24}, {"fly": [1106, 200, 2720], "under": 24}, {"fly": [1150, 210, 2900]}]},
+        "barnaby": {"position": [1048, 176, 2526], "yaw": 198, "speed": 24, "path": [{"fly": [1026, 187, 2590], "under": 24}, {"fly": [1000, 205, 2670], "under": 24}, {"fly": [950, 225, 2900]}]}
+      },
+      "note": "The roof is closed: the bell hangs from the tower's own rail outside the arch and rolls in along it."}
   ],
-  "linger": 1,
+  "linger": 0,
+  "cuts_words": true,
 
   "lines": [
     {"say": "a2_f21_210", "when": [{"spilt": 3}, {"back": 3, "falls": 1}]},

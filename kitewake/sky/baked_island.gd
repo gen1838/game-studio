@@ -25,19 +25,21 @@ extends Resource
 ## Where steam leaves chimneys and pipes: [Vector3, size]. None on an island its people have left.
 @export var vents: Array = []
 ## For an island whose style says "two_states": what only one of them has. "alive" and "closed" -> {"things", "cloth": ArrayMesh or null,
-## "pieces", "solids", "vents": as above}. All above is there in both.
+## "pieces", "solids", "vents": as above}. All above is there in both. Any island may have more such parts under names of their own,
+## "watchers" for one: only a flight that says "also": ["watchers"] shows them.
 @export var loose: Dictionary = {}
 
 
-## The island as it is in `state`. It shares all meshes with this one.
-func in_state(state: String) -> BakedIsland:
+## The island with these of its loose parts. It shares all meshes with this one.
+func with(parts: Array) -> BakedIsland:
 	if loose.is_empty():
 		return self
 	var found := duplicate() as BakedIsland
-	var more: Dictionary = loose.get(state, {})
 	found.pieces = pieces.duplicate()
-	for called: String in more.get("pieces", {}):
-		found.pieces[called] = pieces[called] + more["pieces"][called] if pieces.has(called) else more["pieces"][called]
-	found.solids = solids + more.get("solids", [])
-	found.vents = vents + more.get("vents", [])
+	for part: String in parts:
+		var more: Dictionary = loose.get(part, {})
+		for called: String in more.get("pieces", {}):
+			found.pieces[called] = found.pieces.get(called, []) + more["pieces"][called]
+		found.solids = found.solids + more.get("solids", [])
+		found.vents = found.vents + more.get("vents", [])
 	return found
