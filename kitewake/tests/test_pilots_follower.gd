@@ -145,6 +145,29 @@ func test_a_line_closes_up(t: Check) -> void:
 	Game.to_title()
 
 
+## Flight 27: he waits until you pass close by. `join` calls him once, and a second call changes nothing.
+func test_he_waits_for_you(t: Check) -> void:
+	var lead := Leads.new()
+	lead.climb = 2.0
+	var pilot := _start(lead, {})
+	var here := Game.world.player.position
+	Game.world.put(_friend(), {"position": [here.x + 300.0, here.y, here.z - 60.0], "speed": 27})
+	pilot.wait_here()
+	await t.ticks(120)
+	t.equal(pilot.state, Follower.LOST, "he circles and waits")
+	var his := _friend().position
+	Game.world.put(Game.world.player, {"position": [his.x + 10.0, his.y, his.z], "speed": 30})
+	await t.ticks(3)
+	t.equal(pilot.state, Follower.WITH, "you pass, and he comes")
+	t.ok(not pilot.waits, "and waits no more")
+	pilot._hurry_until = -INF
+	pilot.behind = "somebody"
+	pilot.join()
+	t.equal(pilot.behind, "somebody", "a second call does not send him to the end of the line")
+	t.equal(pilot._hurry_until, -INF, "nor give him the strong wind again")
+	Game.to_title()
+
+
 func _start(lead: Leads, entry: Dictionary) -> Follower:
 	Game.start_flight("first_flight", 1)
 	var world := Game.world

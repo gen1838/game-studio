@@ -25,6 +25,8 @@ const ALL := {
 	"post": {"script": "res://flights/pieces/post.gd", "needs": ["on", "to"]},
 	"hook": {"script": "res://flights/pieces/hook.gd", "needs": ["crates"]},
 	"escort": {"script": "res://flights/pieces/escort.gd", "needs": ["kite"]},
+	"lid": {"script": "res://flights/pieces/lid.gd", "needs": ["kite", "part"]},
+	"fetch": {"script": "res://flights/pieces/fetch.gd", "needs": ["kite"]},
 	"share": {"script": "res://flights/pieces/share.gd", "needs": ["with", "place"]},
 	"held_view": {"script": "res://flights/pieces/held_view.gd", "needs": ["camera", "at", "kites"]},
 	"tune": {"script": "res://flights/pieces/tune.gd", "needs": ["bells"]},
@@ -33,6 +35,9 @@ const ALL := {
 	"follow": {"script": "res://flights/pieces/follow.gd", "needs": ["kite", "place"]},
 	"stoke": {"script": "res://flights/pieces/stoke.gd", "needs": ["place", "air", "sack", "at"]},
 	"doors": {"script": "res://flights/pieces/doors.gd", "needs": ["doors", "island"]},
+	"gather": {"script": "res://flights/pieces/gather.gd", "needs": ["groups", "place"]},
+	"ringer": {"script": "res://flights/pieces/ringer.gd", "needs": ["place"]},
+	"all_home": {"script": "res://flights/pieces/all_home.gd", "needs": ["on", "from", "last"]},
 	"bring": {"script": "res://flights/pieces/bring.gd", "needs": ["on", "all", "air"]},
 }
 
@@ -75,6 +80,24 @@ func leads() -> bool:
 	if step.has("leads"):
 		return facts.bout.in_step == 0 and away() > float(step["leads"])
 	return step["piece"] in ["goto", "round", "race", "climb", "land", "carry", "post", "hook", "learn"] and (step["piece"] != "climb" or step.has("place"))
+
+
+## The flight's "roll": everybody in his place behind the player, one after the other. Only at a new start or after
+## he was put back: then nobody is missing.
+func line_up() -> void:
+	if facts.back_at < facts.seconds:
+		return
+	var before := FlightFacts.PLAYER
+	for id: String in facts.roll:
+		if not facts.is_here(id) or id in facts.landed:
+			continue
+		if not facts.pilots[id] is Follower:
+			for kite: Dictionary in Game.world.flight["kites"]:
+				if kite["id"] == id:
+					Game.world.runner.call(&"_change_others", {id: kite})
+		facts.pilots[id].behind = before
+		facts.pilots[id].waits = false
+		before = id
 
 
 func player() -> Node3D:

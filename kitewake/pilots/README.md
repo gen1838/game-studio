@@ -11,7 +11,7 @@ A flight's file names them, with their fields beside `"pilot"`. Numbers: `rules/
 | `maud` | Flight 26. Strikes whoever is slow or beneath her, open while she climbs back beneath you. Three parts of her hull: `part`, signals `part_begun(part)` and `good_moment_came(number)` | `part`: begins there |
 | `raider` | `gannet` dives at your tail, `wren` is small and near, `heron` shoots where your circle takes you | `bird`; `ignores_you` with `target` (20): a thief. Put him ahead of her on her course, 14 m to one side. State `approach`, he drops back; `warn`, whistle, then beside her for `raider.steal_time`; `home` for good, signal `flew_home`. One hit by you before that and he has nothing |
 | `guarded` | Flight 20: Ilka. Notices nothing. Each theft (`robbed()`) or volley that hits costs a third; signal `volley_hit(count)`; `mend()` after a wave | `path`, `loop`, `speed` |
-| `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost` | `behind`, `reach`, `torn` |
+| `follower` | Flies your path in your wake. `state`: `with`, `fading`, `lost`. `wait_here()`: circles (`waits`, state `lost`) until you pass close by or `join()` calls him to the end of the line | `behind`, `reach`, `torn` |
 | `lost` | Rings in cloud, answers, bolts once. `state`: `calling`, `bolting`, `found`; then give the kite a `follower` | `place` |
 | `patrol` | Must not see you: `sees` 0 to 1, `state` `flying`, `looking`, `caught` | `path`, `loop`, `speed`, `looks` (`around`, `ahead`, `back`), `lamp` (false: a mirror), `kind` |
 
