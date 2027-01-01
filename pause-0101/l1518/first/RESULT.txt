@@ -1,0 +1,44 @@
+running 11:01:27
+## data exit 1
+FAIL test_flights_data.gd:test_every_flight
+     Trying to assign value of type 'Array' to a variable of type 'Dictionary'. (res://tests/test_flights_data.gd:70 in _flight)
+FAIL test_flights_data.gd:test_starts_and_checkpoints_are_safe
+     please_bank_left: five safe seconds from [-1400.0, 232.0, 2800.0]: wanted 0, found 1
+slowest: test_flights_data.gd:test_starts_and_checkpoints_are_safe 25.3 s, test_flights_pieces.gd:test_checkpoints 3.1 s, test_pilots_patrol.gd:test_flies_its_path 3.0 s, test_flights_pieces.gd:test_the_fallen_stay_down 2.1 s, test_pilots_p
+2 FAILED, 23 passed in 62 s
+## 15
+exit 0 test_flights_toll.gd:test_the_toll 26 s
+exit 0 test_flights_toll.gd:test_other_hands 70 s
+exit 0 test_flights_toll.gd:test_the_same_side_again_costs_time 69 s
+## 16
+exit 0 test_flights_regards.gd:test_kind_regards 61 s
+exit 0 test_flights_regards.gd:test_only_flying_on 31 s
+exit 0 test_flights_regards.gd:test_they_go_for_her 46 s
+exit 0 test_flights_regards.gd:test_only_up 22 s
+exit 0 test_flights_regards.gd:test_a_fall_in_every_step 156 s
+## 17
+exit 0 test_flights_soup.gd:test_soup 120 s
+exit 0 test_flights_soup.gd:test_only_behind 21 s
+exit 0 test_flights_soup.gd:test_clouds 45 s
+exit 0 test_flights_soup.gd:test_waiting 13 s
+## 18
+exit 0 test_flights_bank.gd:test_trying 54 s
+TABLE rocks clumsy: won 17/20, median 148 s [75,101,103,107,124,124,132,136,148,152,175,184,186,205,216,219,222], falls 2, line 140 in 20, broken 0
+TABLE rocks beginner: won 20/20, median 124 s [73,79,86,87,87,92,104,112,116,123,125,127,134,146,159,160,172,182,201,214], falls 0, line 140 in 20, broken 0
+TABLE rocks expert: won 19/20, median 118 s [76,76,77,77,77,77,78,95,106,118,123,134,135,140,140,151,170,185,216], falls 2, line 140 in 20, broken 0
+TABLE waits clumsy: won 5/20, median 173 s [128,144,173,214,233], falls 2, line 140 in 20, broken 0
+TABLE waits beginner: won 6/20, median 213.5 s [77,99,207,220,234,237], falls 3, line 140 in 20, broken 0
+TABLE waits expert: won 1/20, median 122 s [122], falls 5, line 140 in 20, broken 0
+TABLE open clumsy: won 11/20, median 124 s [50,85,94,111,117,124,128,129,133,222,240], falls 19, line 140 in 20, broken 0
+TABLE open beginner: won 17/20, median 110 s [50,63,75,80,90,95,98,103,110,116,131,133,144,182,201,219,224], falls 20, line 140 in 20, broken 0
+TABLE open expert: won 20/20, median 71.5 s [32,36,36,37,45,46,48,53,53,66,77,89,97,98,101,108,108,113,115,185], falls 5, line 140 in 20, broken 0
+PICS 15 the_toll [3, 19.1, 36.9, 53.5, 85.9]
+5 pictures, exit 0
+PICS 16 kind_regards [4, 16.9, 30.2, 175.2, 244.4]
+5 pictures, exit 0
+PICS 17 soup [6.5, 11.2, 42.5, 55.1, 80.6]
+5 pictures, exit 0
+PICS 18 please_bank_left [3, 12, 23.5, 33.5, 208.4]
+5 pictures, exit 0
+/dev/vda        252G   65G  4.8G  94% /
+ALLDONE

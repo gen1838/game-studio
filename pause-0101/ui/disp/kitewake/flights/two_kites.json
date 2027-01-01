@@ -1,0 +1,73 @@
+{
+  "order": 21,
+  "title": "Two Kites, One Bell",
+  "about": "Take the great bell to {halfloaf}, with {barnaby}.",
+  "story": "a2_f21",
+  "harbour": "halfloaf",
+  "sea_level": 80,
+  "time_of_day": 11,
+  "crossbow": false,
+  "islands": ["ladle", "halfloaf", "halfloaf_tower"],
+  "start": {"position": [1000, 300, 800], "yaw": 180, "pitch": 0, "speed": 27},
+  "race_to": "tower_top",
+  "places": {
+    "white_edge": [1010, 275, 1610],
+    "beyond": [1055, 212, 2230],
+    "east_wind": [1370, 250, 1960],
+    "west_wind": [710, 250, 1960],
+    "tower_top": [1070, 200, 2520]
+  },
+
+  "air": [
+    {"id": "white", "kind": "cloud", "at": [1040, 330, 1960], "size": [440, 700, 400],
+      "note": "From the cloud sea to beyond the ceiling. Straight through is the short way, and Barnaby enters it only while you ring. Round it on either side blow the strong gusts."}
+  ],
+
+  "kites": [
+    {"id": "barnaby", "pilot": "racer", "patience": 0, "path": [], "start": {"position": [986, 300, 800], "yaw": 180, "speed": 27}}
+  ],
+
+  "steps": [
+    {"id": "away", "piece": "share", "with": "barnaby", "place": "white_edge", "within": 130, "goal": "a2_f21_goal", "hint": "a2_f21_hint",
+      "gusts": [{"when": {"since": 7}, "who": "barnaby", "lift": 1.2, "seconds": 5}]},
+    {"id": "white", "piece": "share", "with": "barnaby", "place": "beyond", "within": 170, "when": {"cloud": false}, "hint": "a2_f21_hint_2", "button": "bell",
+      "checkpoint": {"position": [1010, 278, 1500], "yaw": 180, "speed": 27, "kites": {"barnaby": {"position": [996, 278, 1500], "yaw": 180, "pitch": 0, "speed": 27}}},
+      "gusts": [
+        {"when": [{"near": "east_wind", "within": 190, "cloud": false}, {"near": "west_wind", "within": 190, "cloud": false}], "who": "barnaby", "lift": 2.7, "seconds": 5}
+      ]},
+    {"id": "down", "piece": "share", "with": "barnaby", "place": "tower_top", "within": 45, "below": 228, "sets_down": [1070, 162.4, 2530],
+      "checkpoint": {"position": [1055, 214, 2190], "yaw": 180, "speed": 27, "kites": {"barnaby": {"position": [1041, 214, 2190], "yaw": 180, "pitch": 0, "speed": 27}}},
+      "gusts": [{"when": {"since": 0.5}, "who": "barnaby", "lift": 2.7, "seconds": 6.5}],
+      "note": "He is lifted while you go down: whoever does not look at him and wait loses the bell here."},
+    {"id": "hangs", "piece": "held_view", "camera": [1077, 163, 2486], "at": [1070, 166, 2530], "seconds": 4.5,
+      "until_said": "a2_f21_200",
+      "load": [{"to": [1070, 161.7, 2521]}, {"to": [1070, 161.7, 2521], "in": 1}, {"to": [1070, 161.7, 2530], "in": 1.6}], "rail": 162.9,
+      "kites": {
+        "player": {"position": [1096, 187, 2541], "yaw": 176, "speed": 24, "path": [{"fly": [1101, 193, 2620], "under": 24}, {"fly": [1106, 200, 2720], "under": 24}, {"fly": [1150, 210, 2900]}]},
+        "barnaby": {"position": [1048, 176, 2526], "yaw": 198, "speed": 24, "path": [{"fly": [1026, 187, 2590], "under": 24}, {"fly": [1000, 205, 2670], "under": 24}, {"fly": [950, 225, 2900]}]}
+      },
+      "note": "The roof is closed: the bell hangs from the tower's own rail outside the arch and rolls in along it."}
+  ],
+  "linger": 0,
+  "cuts_words": true,
+
+  "lines": [
+    {"say": "a2_f21_210", "when": [{"spilt": 3}, {"back": 3, "falls": 1}]},
+    {"say": "a2_f21_220", "when": [{"spilt": 3, "after": "a2_f21_210"}, {"back": 3, "after": "a2_f21_210"}], "repeat": 10},
+    {"say": "a2_f21_100", "when": {"at": 0.5}},
+    {"say": "a2_f21_140", "when": {"gust": 2}},
+    {"say": "a2_f21_130", "when": {"level": 5}},
+    {"say": "a2_f21_110", "when": {"ahead_by": 9, "not_done": "down", "kite": "barnaby", "state": "with"}, "repeat": 15, "most": 2},
+    {"say": "a2_f21_120", "when": {"behind_by": 9, "not_done": "down"}, "repeat": 15, "most": 2},
+    {"say": "a2_f21_150", "when": {"swings": 0.5, "kite": "barnaby", "state": "with"}, "most": 1},
+    {"say": "a2_f21_160", "when": {"step": "away", "gusts": 1, "since": 15}},
+    {"say": "a2_f21_170", "when": {"after": "a2_f21_160"}},
+    {"say": "a2_f21_180", "when": {"after": "a2_f21_170"}},
+    {"say": "a2_f21_190", "when": {"after": "a2_f21_180", "wait": 3, "not_done": "white"}},
+    {"say": "a2_f21_230", "when": {"step": "white"}},
+    {"say": "a2_f21_240", "when": {"step": "white", "kite": "barnaby", "answers": 1, "after": "a2_f21_230"}},
+    {"say": "a2_f21_250", "when": {"step": "white", "cloud": true, "no_ring": 5, "after": "a2_f21_240"}, "repeat": 8, "most": 2},
+    {"say": "a2_f21_260", "when": {"step": "down", "been_in": "white"}},
+    {"say": "a2_f21_200", "when": [{"step": "down", "since": 8, "still": 1.5}, {"step": "hangs"}], "most": 2}
+  ]
+}

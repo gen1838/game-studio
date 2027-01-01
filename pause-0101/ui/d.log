@@ -1,0 +1,3 @@
+kite-da2e29cd41ae, the working tree, ready after 31.0 s
+slowest: test_look_painted.gd:test_drawn_no_step_out_of_a_cloud 98.2 s, test_look_street.gd:test_drawn_street_with_rival 72.5 s, test_ui_flight.gd:test_the_steady_climb_is_no_fault 17.4 s, test_flights_data.gd:test_starts_and_checkpoints_are_safe 16.8 s, test_ui_flight.gd:test_every_word_fits 8.3 s
+all 80 passed in 182 s

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/$1; B=/tmp/claude-0/s/599889995537/scratchpad/blender/v/bin/python; [ -z "$2" ] && python3 $1.py look; python3 $1.py parts; $B build.py out --far 2>&1 | grep -E "kB|rror:|Trace|pose|grips"; $B build.py out --still 2>&1 | grep -E "kB|rror:|Trace"

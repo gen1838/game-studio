@@ -1,0 +1,69 @@
+
+SNAP hd_hint
+SNAP hd_step
+SNAP hd_step_done
+SNAP hd_sinking
+SNAP hd_pad
+SNAP hd_night_calm
+SEE bolts before the first whistle: false, the flight says false
+SNAP hd_talk
+SNAP hd_open
+SNAP hd_longest
+SNAP hd_right
+SEE hd_right way behind right parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (1015.362, 536.6119), S: (259.6607, 166.0599)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_left
+SEE hd_left way behind left parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (24.50985, 379.1059), S: (262.5624, 124.1547)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_below
+SEE hd_below way below parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (657.2, 626.56), S: (253.5667, 68.88)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_aheadright
+SEE hd_aheadright way ahead right parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (1003.356, 34.61449), S: (262.6982, 128.1773)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_aheadleft
+SEE hd_aheadleft way ahead left parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (23.64832, 37.03371), S: (262.6982, 128.1773)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_left_hurt
+SEE hd_left_hurt way behind left parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "kite": [P: (0.0, 576.0), S: (182.0, 54.0)], "warning": [P: (24.50985, 379.1059), S: (262.5624, 124.1547)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_below_hurt
+SEE hd_below_hurt way below parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "kite": [P: (0.0, 576.0), S: (182.0, 54.0)], "warning": [P: (657.2, 626.56), S: (253.5667, 68.88)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_hurt
+SNAP hd_right_dusk
+SEE hd_right_dusk way behind right parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (1015.362, 536.6119), S: (259.6607, 166.0599)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_talk_dusk
+SNAP hd_right_night
+SEE hd_right_night way behind right parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (1015.362, 536.6119), S: (259.6607, 166.0599)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_talk_night
+SNAP hd_whistle
+SEE hd_whistle way behind right parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (964.2184, 513.8414), S: (310.8041, 188.8304)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_below_pad
+SEE hd_below_pad way below parts { "speed": [P: (0.0, 636.0), S: (514.0, 58.0)], "warning": [P: (657.2, 626.56), S: (221.6667, 68.88)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd_slow_low_empty
+SNAP hd_bell
+SNAP hd_fallen
+SNAP hd150_hint
+SNAP hd150_step
+SNAP hd150_sinking
+SNAP hd150_talk
+SNAP hd150_longest
+SNAP hd150_right
+SEE hd150_right way behind right parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "warning": [P: (968.0582, 510.5059), S: (309.7657, 198.4584)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_left
+SEE hd150_left way behind left parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "warning": [P: (22.96039, 244.1364), S: (313.1262, 148.5357)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_below
+SEE hd150_below way below parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "warning": [P: (582.7, 611.472), S: (302.28, 82.65601)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_aheadright
+SEE hd150_aheadright way ahead right parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "warning": [P: (954.4237, 27.93109), S: (313.2974, 153.3289)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_aheadleft
+SEE hd150_aheadleft way ahead left parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "warning": [P: (21.98196, 30.35031), S: (313.2973, 153.3289)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_left_hurt
+SEE hd150_left_hurt way behind left parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "kite": [P: (0.0, 473.7), S: (222.8, 70.20001)], "warning": [P: (22.96039, 244.1364), S: (313.1262, 148.5357)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_below_hurt
+SEE hd150_below_hurt way below parts { "speed": [P: (0.0, 549.9), S: (439.5, 144.1)], "kite": [P: (0.0, 473.7), S: (222.8, 70.20001)], "warning": [P: (582.7, 611.472), S: (302.28, 82.65601)], "mirror": [P: (574.0, 12.0), S: (132.0, 132.0)] }
+SNAP hd150_hurt
+SNAP hd150_fallen
+SNAP w_hint
+SNAP w_step
+SNAP w_talk
+SNAP w_longest
+SNAP w_right
+SEE w_right way behind right parts { "speed": [P: (0.0, 636.0), S: (589.0, 58.0)], "warning": [P: (1441.362, 536.6119), S: (259.6608, 166.0599)], "mirror": [P: (787.0, 12.0), S: (132.0, 132.0)] }
+SNAP w_left
+SEE w_left way behind left parts { "speed": [P: (0.0, 636.0), S: (589.0, 58.0)], "warning": [P: (24.50985, 379.1059), S: (262.5624, 124.1547)], "mirror": [P: (787.0, 12.0), S: (132.0, 132.0)] }
+kite-b1e0784ea2fd 1 done

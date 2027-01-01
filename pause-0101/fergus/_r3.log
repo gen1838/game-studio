@@ -1,0 +1,40 @@
+nothing painted fold [-0.72082098  4.66553705]
+CROSSED sleeve    cowl      rope                100 places, 571 mm wide, about (-0.05 -0.12 1.40)
+CROSSED shirt     coat      stand                 4 places, 36 mm wide, about (-0.08 -0.15 1.29)
+CROSSED shirt     coat      sorry                 2 places, 2 mm wide, about (-0.06 -0.17 1.27)
+CROSSED shirt     coat      hang                 10 places, 208 mm wide, about (-0.04 -0.42 0.98)
+CROSSED shirt     coat      rope                 14 places, 224 mm wide, about (0.03 -0.09 1.33)
+CROSSED shirt     coat      stand > sorry 0.50    2 places, 2 mm wide, about (-0.06 -0.16 1.28)
+CROSSED coat      sleeve    stand                 5 places, 342 mm wide, about (0.11 -0.05 1.18)
+CROSSED coat      sleeve    hang                  8 places, 32 mm wide, about (-0.15 -0.37 1.00)
+CROSSED coat      hood      sorry                 1 places, 0 mm wide, about (0.05 -0.20 1.27)
+hidden places 1292
+4 pairs cross
+nothing painted fold [-0.72082098  4.66553705]
+tris 29984 [('pilot cloak', 3388), ('pilot fold', 2530), ('h
+nothing painted fold [-0.72082098  4.66553705]
+near 29984
+nothing painted fold [-0.72082098  4.66553705]
+(2400, 3850)
+grips [(0.325, -0.789, -0.014), (-0.325, -0.789, -0.014)]
+11:58:01 | INFO: Extracting primitive: far_head
+11:58:01 | INFO: Extracting primitive: far_pilot
+11:58:01 | INFO: Extracting primitive: head
+11:58:01 | INFO: Extracting primitive: pilot
+out/fergus_pilot.glb 1308 kB {'far_head': 1598, 'far_pilot': 3266, 'head': 10262, 'pilot': 19694} 34820
+11:58:03 | INFO: Extracting primitive: pilot
+out/fergus_still.glb 1047 kB {'head': 10262, 'pilot': 19722} 29984
+11:58:04 | INFO: Extracting primitive: pilot
+out/fergus_turn.glb 1045 kB {'head': 10262, 'pilot': 19694} 29956
+11:58:04 | INFO: Extracting primitive: pilot
+out/fergus_sorry.glb 1047 kB {'head': 10262, 'pilot': 19722} 29984
+11:58:05 | INFO: Extracting primitive: pilot
+out/fergus_rope.glb 1062 kB {'head': 10262, 'pilot': 20006} 30268
+total 5528
+drwxr-xr-x 2 root root    4096 Jan  1 11:58 .
+drwxr-xr-x 4 root root    4096 Jan  1 11:57 ..
+-rw-r--r-- 1 root root 1340072 Jan  1 11:58 fergus_pilot.glb
+-rw-r--r-- 1 root root 1088004 Jan  1 11:58 fergus_rope.glb
+-rw-r--r-- 1 root root 1072512 Jan  1 11:58 fergus_sorry.glb
+-rw-r--r-- 1 root root 1072480 Jan  1 11:58 fergus_still.glb
+-rw-r--r-- 1 root root 1070624 Jan  1 11:58 fergus_turn.glb

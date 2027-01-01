@@ -1,0 +1,1 @@
+W=/tmp/claude-0/s/599889995537/scratchpad; cd $W/vesna; bash headk.sh 2>&1 | grep -vE "^-rw|^total|^drw"; cd ..; ls godot-k/shots | wc -l; rm -rf godot-k/shots-vesna; cp -r godot-k/shots godot-k/shots-vesna; python3 vgame.py; python3 vsheet.py; ls -la vsheet.png vesna/out/*.glb

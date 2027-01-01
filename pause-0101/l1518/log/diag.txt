@@ -1,0 +1,5 @@
+== test_zz_knock.gd:test_knock
+FLOWN sweep x -1440 z 2800 her place false: 0
+FLOWN sweep x -1440 z 2800 her place true: 1 80 after 333 ticks
+CHECKS passed=1 failed=0
+exit 0 test_zz_knock.gd:test_knock 5 s

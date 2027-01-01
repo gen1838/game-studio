@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/fergus; for v in 0 1 2 3; do echo variant $v; python3 cloth.py hang $v > _h.log; r=$?; tail -3 _h.log | cut -c1-260; [ $r = 0 ] && break; done; python3 d8.py | cut -c1-300; for a in hang; do python3 fitlayers.py $a > fit_$a.log 2>&1; grep -E "cowl l|round" fit_$a.log; python3 pv.py $a x 1.9; done

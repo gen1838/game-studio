@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://flight/kite.gd" id="1"]
+[ext_resource type="Script" path="res://look/kite_model.gd" id="2"]
+
+[sub_resource type="SphereShape3D" id="body"]
+radius = 1.5
+
+[node name="Kite" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+shape = SubResource("body")
+
+[node name="Look" type="Node3D" parent="."]
+script = ExtResource("2")
+person = "tam"

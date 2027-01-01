@@ -1,0 +1,41 @@
+{
+  "order": 19,
+  "title": "Furnace Breath",
+  "about": "Bring charcoal to the furnace.",
+  "story": "a2_f19",
+  "sea_level": 80,
+  "time_of_day": 17,
+  "crossbow": false,
+  "islands": ["ladle"],
+  "start": {"position": [420, 330, 1130], "yaw": 125, "pitch": 0, "speed": 30},
+  "places": {"furnace": [1036, 190, 1144]},
+  "air": [
+    {"id": "rim_air", "kind": "warm", "at": [990, 1545], "top": 360},
+    {"id": "breath", "kind": "puff", "at": [1036, 1144], "top": 335, "radius": 50, "first": 2, "every": 6}
+  ],
+  "steps": [
+    {"id": "inga", "piece": "post", "on": "ladle.inga", "to": "ada", "goal": "a2_f19_goal"},
+    {"id": "up", "piece": "climb", "to": 245, "place": "rim_air", "checkpoint": {"position": [900, 262, 1467], "yaw": 125, "speed": 28}},
+    {"id": "first", "piece": "stoke", "place": "furnace", "air": "breath", "sack": "sack_a", "at": [981, 288, 1414], "hint": "a2_f19_hint", "checkpoint": {"position": [990, 322, 1580], "yaw": 0, "speed": 28}},
+    {"id": "second", "piece": "stoke", "place": "furnace", "air": "breath", "sack": "sack_b", "at": [1019, 288, 986], "beat": {"breath": 4.8}, "hint": "a2_f19_hint_2", "hint_when": {"carries": 1}, "checkpoint": {"position": [1036, 300, 1250], "yaw": 0, "speed": 28}},
+    {"id": "third", "piece": "stoke", "place": "furnace", "air": "breath", "sack": "sack_c", "at": [1124, 288, 1024], "beat": {"breath": 3.8}, "checkpoint": {"position": [1036, 300, 1250], "yaw": 0, "speed": 28}},
+    {"id": "home", "piece": "land", "on": "ladle.harbour", "leads": 400, "checkpoint": {"position": [1262, 312, 1290], "yaw": 195, "speed": 32}}
+  ],
+  "linger": 3,
+  "lines": [
+    {"say": "a2_f19_170", "when": {"falls": 1, "back": 3}},
+    {"say": "a2_f19_180", "when": {"falls": 2, "back": 3}, "repeat": 15},
+    {"say": "a2_f19_220", "when": {"landed": "player", "step": "inga"}},
+    {"say": "a2_f19_230", "when": {"after": "a2_f19_220"}},
+    {"say": "a2_f19_240", "when": {"after": "a2_f19_230"}},
+    {"say": "a2_f19_100", "when": {"step": "first", "near": "furnace", "within": 330}},
+    {"say": "a2_f19_110", "when": {"ridden": 1}},
+    {"say": "a2_f19_120", "when": {"between_puffs": 0.5}, "repeat": 20, "most": 2},
+    {"say": "a2_f19_130", "when": {"missed_puffs": 2}},
+    {"say": "a2_f19_140", "when": {"ridden": 3}},
+    {"say": "a2_f19_150", "when": {"done": "first"}},
+    {"say": "a2_f19_200", "when": {"after": "a2_f19_150", "ridden": 1, "step": "second"}},
+    {"say": "a2_f19_160", "when": {"step": "third", "carries": 1}},
+    {"say": "a2_f19_190", "when": {"done": "third"}}
+  ]
+}

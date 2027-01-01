@@ -1,0 +1,405 @@
+{
+ "order": 18,
+ "title": "Please Bank Left",
+ "about": "Reach {vesna}, from rock to rock.",
+ "story": "a2_f18",
+ "next": "show_jory_round",
+ "harbour": "five_rocks_5",
+ "signs": [
+  "vesna"
+ ],
+ "sea_level": 80,
+ "time_of_day": 12,
+ "islands": [
+  "goat_island",
+  "five_rocks_1",
+  "five_rocks_2",
+  "five_rocks_3",
+  "five_rocks_4",
+  "five_rocks_5"
+ ],
+ "new_islands": {
+  "goat_island": {
+   "centre": [
+    -590,
+    165,
+    2900
+   ],
+   "radius": 100,
+   "depth": 150,
+   "hills": [
+    {
+     "at": [
+      -600,
+      165,
+      2835
+     ],
+     "foot": 52,
+     "top": 14,
+     "height": 120
+    },
+    {
+     "at": [
+      -600,
+      165,
+      2965
+     ],
+     "foot": 52,
+     "top": 14,
+     "height": 140
+    },
+    {
+     "at": [
+      -600,
+      165,
+      3024
+     ],
+     "foot": 42,
+     "top": 17,
+     "height": 32
+    }
+   ],
+   "decks": {
+    "harbour": {
+     "at": [
+      -480,
+      167,
+      2900
+     ],
+     "yaw": 0,
+     "length": 60,
+     "width": 30
+    },
+    "runa": {
+     "at": [
+      -600,
+      200,
+      3031
+     ],
+     "yaw": 270,
+     "length": 40,
+     "width": 24
+    }
+   },
+   "note": "Mind the Goat: two horns and a saddle, place from the map of the environment role. The deck hangs on the side that looks towards Halfloaf. A first shape, not baked."
+  },
+  "five_rocks_1": {
+   "centre": [
+    -1090,
+    195,
+    2870
+   ],
+   "radius": 44,
+   "depth": 70,
+   "hills": [
+    {
+     "at": [
+      -1090,
+      195,
+      2870
+     ],
+     "foot": 42,
+     "top": 30,
+     "height": 85
+    }
+   ],
+   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+  },
+  "five_rocks_2": {
+   "centre": [
+    -1260,
+    195,
+    2960
+   ],
+   "radius": 44,
+   "depth": 70,
+   "hills": [
+    {
+     "at": [
+      -1260,
+      195,
+      2960
+     ],
+     "foot": 42,
+     "top": 30,
+     "height": 85
+    }
+   ],
+   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+  },
+  "five_rocks_3": {
+   "centre": [
+    -1440,
+    195,
+    2870
+   ],
+   "radius": 44,
+   "depth": 70,
+   "hills": [
+    {
+     "at": [
+      -1440,
+      195,
+      2870
+     ],
+     "foot": 42,
+     "top": 30,
+     "height": 85
+    }
+   ],
+   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+  },
+  "five_rocks_4": {
+   "centre": [
+    -1620,
+    195,
+    2965
+   ],
+   "radius": 44,
+   "depth": 70,
+   "hills": [
+    {
+     "at": [
+      -1620,
+      195,
+      2965
+     ],
+     "foot": 42,
+     "top": 30,
+     "height": 85
+    }
+   ],
+   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+  },
+  "five_rocks_5": {
+   "centre": [
+    -1820,
+    195,
+    2890
+   ],
+   "radius": 44,
+   "depth": 70,
+   "hills": [
+    {
+     "at": [
+      -1820,
+      195,
+      2890
+     ],
+     "foot": 42,
+     "top": 30,
+     "height": 85
+    }
+   ],
+   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+  }
+ },
+ "start": {
+  "position": [
+   -770,
+   232,
+   2905
+  ],
+  "yaw": 270,
+  "pitch": 0,
+  "speed": 32
+ },
+ "cover": "vesna",
+ "kites": [
+  {
+   "id": "vesna",
+   "pilot": "vesna",
+   "long_shots": true,
+   "place": [
+    -1325,
+    240,
+    2800
+   ],
+   "start": {
+    "position": [
+     -1325,
+     240,
+     2800
+    ],
+    "yaw": 0,
+    "speed": 32
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "rocks",
+   "piece": "cover",
+   "against": "vesna",
+   "rocks": [
+    "five_rocks_1",
+    "five_rocks_2",
+    "five_rocks_3",
+    "five_rocks_4",
+    "five_rocks_5"
+   ],
+   "past": 3,
+   "goal": "a2_f18_goal",
+   "hint": "a2_f18_hint"
+  },
+  {
+   "id": "close",
+   "piece": "cover",
+   "against": "vesna",
+   "rocks": [
+    "five_rocks_1",
+    "five_rocks_2",
+    "five_rocks_3",
+    "five_rocks_4",
+    "five_rocks_5"
+   ],
+   "checkpoint": {
+    "position": [
+     -1400,
+     232,
+     2800
+    ],
+    "yaw": 270,
+    "speed": 32,
+    "kites": {
+     "vesna": {
+      "position": [
+       -1860,
+       240,
+       3030
+      ],
+      "yaw": 0,
+      "speed": 32
+     }
+    }
+   },
+   "last": [
+    -1700,
+    240,
+    2790
+   ]
+  }
+ ],
+ "linger": 3,
+ "lines": [
+  {
+   "say": "a2_f18_230",
+   "when": {
+    "falls": 1,
+    "back": 3
+   }
+  },
+  {
+   "say": "a2_f18_240",
+   "when": {
+    "falls": 2,
+    "back": 3
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f18_100",
+   "when": {
+    "at": 1
+   }
+  },
+  {
+   "say": "a2_f18_110",
+   "when": {
+    "after": "a2_f18_100"
+   }
+  },
+  {
+   "say": "a2_f18_120",
+   "when": {
+    "step": "rocks",
+    "hurt": 4,
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f18_130",
+   "when": {
+    "hidden": 0.5,
+    "near": "first_rock",
+    "within": 140
+   }
+  },
+  {
+   "say": "a2_f18_140",
+   "when": [
+    {
+     "sheltered": 2
+    },
+    {
+     "after": "a2_f18_130",
+     "attacks_over": 1,
+     "quiet": true
+    }
+   ]
+  },
+  {
+   "say": "a2_f18_150",
+   "when": {
+    "hidden": 15,
+    "kite": "vesna",
+    "state": "gain"
+   }
+  },
+  {
+   "say": "a2_f18_160",
+   "when": {
+    "after": "a2_f18_140",
+    "wait": 4,
+    "sheltered": 2
+   }
+  },
+  {
+   "say": "a2_f18_170",
+   "when": {
+    "step": "close",
+    "hurt": 4,
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f18_180",
+   "when": {
+    "step": "close"
+   }
+  },
+  {
+   "say": "a2_f18_190",
+   "when": {
+    "kite": "vesna",
+    "close": 130
+   }
+  },
+  {
+   "say": "a2_f18_200",
+   "when": {
+    "kite": "vesna",
+    "struck": 1
+   }
+  },
+  {
+   "say": "a2_f18_210",
+   "when": {
+    "after": "a2_f18_200"
+   }
+  },
+  {
+   "say": "a2_f18_220",
+   "when": {
+    "fallen": "vesna"
+   }
+  }
+ ],
+ "places": {
+  "first_rock": [
+   -1090,
+   232,
+   2870
+  ]
+ }
+}

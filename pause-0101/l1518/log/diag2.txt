@@ -1,0 +1,321 @@
+== test_flights_bank.gd:test_trying
+NOTE    1 s, me x -793 z 2905 y 232 32 m/s hull 100 shots 12; she 539 m, 33 m/s, gain, place 261 m from her, hull 1.00, hidden 0.7, off his nose 12, wind 8
+NOTE    1 s, me x -817 z 2904 y 233 32 m/s hull 100 shots 12; she 495 m, 33 m/s, gain, place 218 m from her, hull 1.00, hidden 0.0, off his nose 15, wind 7
+NOTE    2 s, me x -841 z 2904 y 233 32 m/s hull 100 shots 12; she 448 m, 34 m/s, gain, place 172 m from her, hull 1.00, hidden 0.0, off his nose 18, wind 7
+NOTE    3 s, me x -865 z 2904 y 233 32 m/s hull 100 shots 12; she 401 m, 34 m/s, warn, place 129 m from her, hull 1.00, hidden 0.0, off his nose 21, wind 7
+NOTE    4 s, me x -889 z 2906 y 234 32 m/s hull 100 shots 12; she 354 m, 34 m/s, warn, place 92 m from her, hull 1.00, hidden 0.0, off his nose 26, wind 6
+NOTE    4 s, me x -914 z 2908 y 234 32 m/s hull 100 shots 12; she 310 m, 34 m/s, leave OPEN, place 73 m from her, hull 1.00, hidden 0.0, off his nose 32, wind 6
+NOTE    5 s, me x -938 z 2911 y 234 33 m/s hull 100 shots 12; she 267 m, 34 m/s, leave OPEN, place 84 m from her, hull 1.00, hidden 0.0, off his nose 40, wind 6
+NOTE    6 s, me x -962 z 2916 y 234 33 m/s hull 100 shots 12; she 229 m, 34 m/s, leave OPEN, place 118 m from her, hull 1.00, hidden 0.0, off his nose 51, wind 6
+NOTE    7 s, me x -985 z 2922 y 234 33 m/s hull 100 shots 12; she 198 m, 34 m/s, gain, place 160 m from her, hull 1.00, hidden 0.0, off his nose 64, wind 6
+NOTE    7 s, me x -1009 z 2928 y 234 33 m/s hull 100 shots 12; she 184 m, 34 m/s, gain, place 206 m from her, hull 1.00, hidden 0.0, off his nose 78, wind 9
+NOTE    8 s, me x -1033 z 2934 y 235 33 m/s hull 100 shots 12; she 178 m, 34 m/s, gain, place 253 m from her, hull 1.00, hidden 0.0, off his nose 94, wind 12
+NOTE    9 s, me x -1057 z 2941 y 235 33 m/s hull 100 shots 12; she 165 m, 33 m/s, gain, place 288 m from her, hull 1.00, hidden 0.0, off his nose 108, wind 14
+NOTE   10 s, me x -1081 z 2947 y 235 33 m/s hull 100 shots 12; she 149 m, 38 m/s, gain, place 306 m from her, hull 1.00, hidden 0.7, off his nose 116, wind 16
+NOTE   10 s, me x -1105 z 2953 y 235 33 m/s hull 100 shots 12; she 139 m, 44 m/s, gain, place 337 m from her, hull 1.00, hidden 1.4, off his nose 130, wind 20
+NOTE   11 s, me x -1129 z 2958 y 235 33 m/s hull 100 shots 12; she 150 m, 45 m/s, warn, place 400 m from her, hull 1.00, hidden 0.0, off his nose 146, wind 25
+NOTE   12 s, me x -1154 z 2961 y 235 32 m/s hull 100 shots 12; she 177 m, 43 m/s, warn, place 440 m from her, hull 1.00, hidden 0.0, off his nose 142, wind 25
+NOTE   13 s, me x -1174 z 2949 y 235 30 m/s hull 100 shots 12; she 206 m, 42 m/s, leave OPEN, place 476 m from her, hull 1.00, hidden 0.0, off his nose 139, wind 25
+NOTE   13 s, me x -1191 z 2936 y 235 29 m/s hull 100 shots 12; she 241 m, 42 m/s, leave OPEN, place 512 m from her, hull 1.00, hidden 0.0, off his nose 129, wind 25
+NOTE   14 s, me x -1210 z 2927 y 235 28 m/s hull 100 shots 12; she 282 m, 41 m/s, leave OPEN, place 550 m from her, hull 1.00, hidden 0.0, off his nose 159, wind 25
+NOTE   15 s, me x -1227 z 2916 y 235 27 m/s hull 100 shots 12; she 324 m, 40 m/s, leave OPEN, place 587 m from her, hull 1.00, hidden 0.0, off his nose 167, wind 25
+NOTE   16 s, me x -1247 z 2910 y 235 27 m/s hull 100 shots 12; she 365 m, 38 m/s, gain, place 622 m from her, hull 1.00, hidden 0.0, off his nose 176, wind 25
+NOTE   16 s, me x -1267 z 2906 y 235 28 m/s hull 100 shots 12; she 387 m, 34 m/s, gain, place 638 m from her, hull 1.00, hidden 0.0, off his nose 174, wind 26
+NOTE   17 s, me x -1288 z 2901 y 235 28 m/s hull 100 shots 12; she 391 m, 34 m/s, gain, place 637 m from her, hull 1.00, hidden 0.0, off his nose 173, wind 24
+NOTE   18 s, me x -1309 z 2896 y 235 29 m/s hull 100 shots 12; she 388 m, 34 m/s, gain, place 658 m from her, hull 1.00, hidden 0.0, off his nose 173, wind 22
+NOTE   19 s, me x -1330 z 2891 y 235 29 m/s hull 100 shots 12; she 384 m, 35 m/s, gain, place 653 m from her, hull 1.00, hidden 0.0, off his nose 173, wind 19
+NOTE   19 s, me x -1348 z 2881 y 235 28 m/s hull 100 shots 12; she 379 m, 35 m/s, gain, place 644 m from her, hull 1.00, hidden 0.0, off his nose 155, wind 17
+NOTE   20 s, me x -1363 z 2866 y 235 27 m/s hull 100 shots 12; she 373 m, 36 m/s, gain, place 631 m from her, hull 1.00, hidden 0.0, off his nose 142, wind 16
+NOTE   21 s, me x -1377 z 2853 y 235 26 m/s hull 100 shots 12; she 365 m, 36 m/s, gain, place 618 m from her, hull 1.00, hidden 0.0, off his nose 177, wind 14
+NOTE   22 s, me x -1391 z 2840 y 235 25 m/s hull 100 shots 12; she 358 m, 36 m/s, gain, place 604 m from her, hull 1.00, hidden 0.0, off his nose 170, wind 13
+NOTE   22 s, me x -1407 z 2832 y 235 24 m/s hull 100 shots 12; she 351 m, 36 m/s, gain, place 593 m from her, hull 1.00, hidden 0.0, off his nose 173, wind 12
+NOTE   23 s, me x -1422 z 2824 y 235 23 m/s hull 100 shots 12; she 343 m, 36 m/s, gain, place 580 m from her, hull 1.00, hidden 0.4, off his nose 163, wind 11
+NOTE   24 s, me x -1439 z 2822 y 232 24 m/s hull 100 shots 12; she 334 m, 36 m/s, gain, place 569 m from her, hull 1.00, hidden 1.2, off his nose 157, wind 13
+NOTE   25 s, me x -1456 z 2816 y 229 25 m/s hull 100 shots 12; she 329 m, 35 m/s, gain, place 559 m from her, hull 1.00, hidden 1.9, off his nose 160, wind 17
+NOTE   25 s, me x -1475 z 2815 y 226 26 m/s hull 100 shots 12; she 330 m, 34 m/s, gain, place 539 m from her, hull 1.00, hidden 2.6, off his nose 135, wind 24
+NOTE   26 s, me x -1493 z 2822 y 222 27 m/s hull 100 shots 12; she 333 m, 34 m/s, gain, place 526 m from her, hull 1.00, hidden 3.4, off his nose 113, wind 30
+NOTE   27 s, me x -1510 z 2833 y 221 28 m/s hull 100 shots 12; she 330 m, 34 m/s, gain, place 512 m from her, hull 1.00, hidden 4.1, off his nose 109, wind 34
+NOTE   28 s, me x -1528 z 2844 y 223 28 m/s hull 100 shots 12; she 314 m, 34 m/s, gain, place 488 m from her, hull 1.00, hidden 4.9, off his nose 112, wind 31
+NOTE   28 s, me x -1545 z 2855 y 225 28 m/s hull 100 shots 12; she 297 m, 35 m/s, gain, place 462 m from her, hull 1.00, hidden 0.0, off his nose 114, wind 27
+NOTE   29 s, me x -1564 z 2864 y 226 27 m/s hull 100 shots 12; she 282 m, 35 m/s, gain, place 436 m from her, hull 1.00, hidden 0.0, off his nose 139, wind 24
+NOTE   30 s, me x -1584 z 2865 y 227 27 m/s hull 100 shots 12; she 273 m, 35 m/s, gain, place 410 m from her, hull 1.00, hidden 0.0, off his nose 148, wind 22
+NOTE   31 s, me x -1604 z 2866 y 228 27 m/s hull 100 shots 12; she 264 m, 36 m/s, gain, place 384 m from her, hull 1.00, hidden 0.0, off his nose 150, wind 19
+NOTE   31 s, me x -1625 z 2866 y 229 27 m/s hull 100 shots 12; she 255 m, 36 m/s, gain, place 358 m from her, hull 1.00, hidden 0.0, off his nose 151, wind 17
+NOTE   32 s, me x -1645 z 2867 y 230 28 m/s hull 100 shots 12; she 247 m, 36 m/s, warn, place 332 m from her, hull 1.00, hidden 0.0, off his nose 153, wind 16
+NOTE   33 s, me x -1665 z 2871 y 231 27 m/s hull 100 shots 12; she 237 m, 36 m/s, warn, place 306 m from her, hull 1.00, hidden 0.0, off his nose 126, wind 15
+NOTE   34 s, me x -1676 z 2886 y 231 25 m/s hull 100 shots 12; she 215 m, 35 m/s, leave OPEN, place 280 m from her, hull 1.00, hidden 0.0, off his nose 93, wind 15
+NOTE   34 s, me x -1681 z 2904 y 232 26 m/s hull 100 shots 12; she 190 m, 35 m/s, leave OPEN, place 254 m from her, hull 1.00, hidden 0.0, off his nose 92, wind 14
+NOTE   35 s, me x -1684 z 2923 y 232 26 m/s hull 80 shots 12; she 165 m, 35 m/s, leave OPEN, place 229 m from her, hull 1.00, hidden 0.0, off his nose 84, wind 14
+NOTE   36 s, me x -1686 z 2942 y 233 24 m/s hull 80 shots 12; she 142 m, 35 m/s, gain, place 204 m from her, hull 1.00, hidden 0.7, off his nose 121, wind 13
+NOTE   37 s, me x -1697 z 2954 y 232 23 m/s hull 80 shots 12; she 140 m, 41 m/s, gain, place 176 m from her, hull 1.00, hidden 0.0, off his nose 169, wind 13
+NOTE   37 s, me x -1714 z 2960 y 229 24 m/s hull 80 shots 12; she 164 m, 45 m/s, gain, place 150 m from her, hull 1.00, hidden 0.0, off his nose 156, wind 16
+NOTE   38 s, me x -1732 z 2959 y 226 26 m/s hull 80 shots 12; she 184 m, 45 m/s, gain, place 122 m from her, hull 1.00, hidden 0.0, off his nose 128, wind 18
+NOTE   39 s, me x -1751 z 2954 y 222 27 m/s hull 80 shots 12; she 205 m, 45 m/s, gain, place 98 m from her, hull 1.00, hidden 0.0, off his nose 135, wind 21
+NOTE   40 s, me x -1770 z 2958 y 219 28 m/s hull 80 shots 12; she 229 m, 42 m/s, gain, place 78 m from her, hull 1.00, hidden 0.0, off his nose 135, wind 24
+NOTE   40 s, me x -1791 z 2955 y 218 28 m/s hull 80 shots 12; she 228 m, 38 m/s, gain, place 51 m from her, hull 1.00, hidden 0.0, off his nose 114, wind 26
+NOTE   41 s, me x -1811 z 2950 y 220 27 m/s hull 80 shots 12; she 212 m, 35 m/s, warn, place 27 m from her, hull 1.00, hidden 0.0, off his nose 117, wind 24
+NOTE   42 s, me x -1831 z 2946 y 222 27 m/s hull 80 shots 12; she 196 m, 35 m/s, warn, place 23 m from her, hull 1.00, hidden 0.2, off his nose 121, wind 22
+NOTE   43 s, me x -1850 z 2941 y 224 27 m/s hull 80 shots 12; she 181 m, 35 m/s, leave OPEN, place 41 m from her, hull 1.00, hidden 1.0, off his nose 124, wind 20
+NOTE   43 s, me x -1869 z 2934 y 225 27 m/s hull 80 shots 12; she 167 m, 39 m/s, leave OPEN, place 66 m from her, hull 1.00, hidden 1.7, off his nose 125, wind 12
+NOTE   44 s, me x -1886 z 2923 y 227 27 m/s hull 80 shots 12; she 151 m, 41 m/s, leave OPEN, place 96 m from her, hull 1.00, hidden 2.5, off his nose 118, wind 8
+NOTE   45 s, me x -1896 z 2906 y 228 26 m/s hull 80 shots 12; she 145 m, 42 m/s, leave OPEN, place 126 m from her, hull 1.00, hidden 3.2, off his nose 104, wind 11
+NOTE   46 s, me x -1897 z 2886 y 229 26 m/s hull 80 shots 12; she 154 m, 41 m/s, leave OPEN, place 154 m from her, hull 1.00, hidden 4.0, off his nose 101, wind 14
+NOTE   46 s, me x -1892 z 2868 y 230 26 m/s hull 80 shots 12; she 171 m, 41 m/s, leave OPEN, place 184 m from her, hull 1.00, hidden 4.7, off his nose 103, wind 18
+NOTE   47 s, me x -1882 z 2851 y 230 26 m/s hull 80 shots 12; she 175 m, 40 m/s, leave OPEN, place 210 m from her, hull 1.00, hidden 5.5, off his nose 106, wind 18
+NOTE   48 s, me x -1869 z 2836 y 231 26 m/s hull 80 shots 12; she 166 m, 40 m/s, leave OPEN, place 222 m from her, hull 1.00, hidden 6.2, off his nose 107, wind 14
+NOTE   49 s, me x -1853 z 2825 y 231 27 m/s hull 80 shots 12; she 145 m, 42 m/s, leave OPEN, place 217 m from her, hull 1.00, hidden 7.0, off his nose 105, wind 9
+NOTE   49 s, me x -1834 z 2819 y 232 27 m/s hull 80 shots 12; she 121 m, 44 m/s, leave OPEN, place 206 m from her, hull 1.00, hidden 7.7, off his nose 105, wind 5
+NOTE   50 s, me x -1814 z 2819 y 232 27 m/s hull 80 shots 12; she 101 m, 45 m/s, leave OPEN, place 198 m from her, hull 1.00, hidden 8.5, off his nose 103, wind 2
+NOTE   51 s, me x -1797 z 2828 y 233 26 m/s hull 80 shots 12; she 81 m, 45 m/s, leave OPEN, place 183 m from her, hull 1.00, hidden 9.2, off his nose 99, wind 1
+NOTE   52 s, me x -1787 z 2844 y 233 25 m/s hull 80 shots 12; she 61 m, 45 m/s, leave OPEN, place 159 m from her, hull 1.00, hidden 0.0, off his nose 109, wind 1
+NOTE   52 s, me x -1777 z 2859 y 233 24 m/s hull 80 shots 12; she 80 m, 44 m/s, leave OPEN, place 145 m from her, hull 1.00, hidden 0.0, off his nose 151, wind 4
+NOTE   53 s, me x -1774 z 2877 y 233 23 m/s hull 80 shots 12; she 113 m, 43 m/s, leave OPEN, place 135 m from her, hull 1.00, hidden 0.0, off his nose 156, wind 8
+NOTE   54 s, me x -1767 z 2891 y 235 21 m/s hull 80 shots 12; she 134 m, 42 m/s, leave OPEN, place 113 m from her, hull 1.00, hidden 0.0, off his nose 155, wind 10
+NOTE   55 s, me x -1754 z 2898 y 236 18 m/s hull 80 shots 12; she 133 m, 41 m/s, leave OPEN, place 83 m from her, hull 1.00, hidden 0.0, off his nose 113, wind 9
+NOTE   55 s, me x -1742 z 2898 y 237 16 m/s hull 80 shots 12; she 110 m, 42 m/s, leave OPEN, place 58 m from her, hull 1.00, hidden 0.0, off his nose 80, wind 5
+NOTE   56 s, me x -1732 z 2892 y 236 15 m/s hull 80 shots 12; she 83 m, 40 m/s, leave OPEN, place 38 m from her, hull 1.00, hidden 0.0, off his nose 48, wind 4
+NOTE   57 s, me x -1726 z 2883 y 234 16 m/s hull 80 shots 12; she 67 m, 37 m/s, warn, place 29 m from her, hull 1.00, hidden 0.0, off his nose 18, wind 5
+NOTE   58 s, me x -1722 z 2871 y 232 18 m/s hull 80 shots 12; she 60 m, 36 m/s, warn, place 42 m from her, hull 1.00, hidden 0.0, off his nose 36, wind 7
+NOTE   58 s, me x -1721 z 2858 y 230 18 m/s hull 60 shots 12; she 70 m, 36 m/s, leave OPEN, place 64 m from her, hull 1.00, hidden 0.0, off his nose 79, wind 9
+NOTE   59 s, me x -1720 z 2844 y 230 17 m/s hull 60 shots 12; she 91 m, 36 m/s, leave OPEN, place 89 m from her, hull 1.00, hidden 0.0, off his nose 69, wind 9
+NOTE   60 s, me x -1713 z 2835 y 230 15 m/s hull 60 shots 12; she 111 m, 36 m/s, leave OPEN, place 115 m from her, hull 1.00, hidden 0.0, off his nose 51, wind 9
+NOTE   61 s, me x -1703 z 2829 y 228 15 m/s hull 60 shots 12; she 129 m, 38 m/s, gain, place 142 m from her, hull 1.00, hidden 0.0, off his nose 39, wind 11
+NOTE   61 s, me x -1692 z 2824 y 226 17 m/s hull 60 shots 12; she 148 m, 43 m/s, gain, place 165 m from her, hull 1.00, hidden 0.0, off his nose 49, wind 13
+NOTE   62 s, me x -1682 z 2815 y 224 19 m/s hull 60 shots 12; she 156 m, 45 m/s, gain, place 177 m from her, hull 1.00, hidden 0.0, off his nose 59, wind 16
+NOTE   63 s, me x -1675 z 2802 y 221 21 m/s hull 60 shots 12; she 160 m, 45 m/s, gain, place 184 m from her, hull 1.00, hidden 0.0, off his nose 70, wind 18
+NOTE   64 s, me x -1672 z 2787 y 218 22 m/s hull 60 shots 12; she 167 m, 45 m/s, gain, place 193 m from her, hull 1.00, hidden 0.0, off his nose 84, wind 21
+NOTE   64 s, me x -1675 z 2770 y 215 24 m/s hull 60 shots 12; she 187 m, 45 m/s, gain, place 214 m from her, hull 1.00, hidden 0.0, off his nose 102, wind 25
+NOTE   65 s, me x -1685 z 2755 y 212 25 m/s hull 60 shots 12; she 226 m, 43 m/s, gain, place 246 m from her, hull 1.00, hidden 0.0, off his nose 128, wind 29
+NOTE   66 s, me x -1701 z 2745 y 209 26 m/s hull 60 shots 12; she 269 m, 39 m/s, gain, place 272 m from her, hull 1.00, hidden 0.0, off his nose 158, wind 33
+NOTE   67 s, me x -1720 z 2743 y 205 27 m/s hull 60 shots 12; she 301 m, 35 m/s, gain, place 279 m from her, hull 1.00, hidden 0.0, off his nose 170, wind 38
+NOTE   67 s, me x -1739 z 2750 y 202 28 m/s hull 60 shots 12; she 316 m, 34 m/s, gain, place 272 m from her, hull 1.00, hidden 0.0, off his nose 138, wind 42
+NOTE   68 s, me x -1754 z 2764 y 205 27 m/s hull 60 shots 12; she 334 m, 34 m/s, gain, place 274 m from her, hull 1.00, hidden 0.0, off his nose 125, wind 43
+NOTE   69 s, me x -1768 z 2778 y 208 27 m/s hull 60 shots 12; she 357 m, 34 m/s, gain, place 285 m from her, hull 1.00, hidden 0.0, off his nose 125, wind 44
+NOTE   70 s, me x -1783 z 2792 y 211 26 m/s hull 60 shots 12; she 386 m, 34 m/s, gain, place 302 m from her, hull 1.00, hidden 0.5, off his nose 126, wind 44
+NOTE   70 s, me x -1797 z 2805 y 214 26 m/s hull 60 shots 12; she 419 m, 34 m/s, gain, place 325 m from her, hull 1.00, hidden 1.3, off his nose 127, wind 45
+NOTE   71 s, me x -1811 z 2817 y 216 26 m/s hull 60 shots 12; she 447 m, 34 m/s, gain, place 343 m from her, hull 1.00, hidden 2.0, off his nose 128, wind 46
+NOTE   72 s, me x -1826 z 2830 y 219 25 m/s hull 60 shots 12; she 481 m, 34 m/s, gain, place 367 m from her, hull 1.00, hidden 2.8, off his nose 130, wind 47
+NOTE   73 s, me x -1841 z 2841 y 221 25 m/s hull 60 shots 12; she 503 m, 33 m/s, gain, place 380 m from her, hull 1.00, hidden 0.0, off his nose 131, wind 47
+NOTE   73 s, me x -1856 z 2853 y 223 25 m/s hull 60 shots 12; she 503 m, 33 m/s, gain, place 373 m from her, hull 1.00, hidden 0.5, off his nose 133, wind 46
+NOTE   74 s, me x -1871 z 2863 y 224 25 m/s hull 60 shots 12; she 492 m, 34 m/s, gain, place 351 m from her, hull 1.00, hidden 1.2, off his nose 136, wind 42
+NOTE   75 s, me x -1887 z 2873 y 226 26 m/s hull 60 shots 12; she 481 m, 35 m/s, gain, place 325 m from her, hull 1.00, hidden 2.0, off his nose 138, wind 37
+NOTE   76 s, me x -1903 z 2885 y 227 25 m/s hull 60 shots 12; she 468 m, 36 m/s, gain, place 299 m from her, hull 1.00, hidden 2.7, off his nose 122, wind 33
+NOTE   76 s, me x -1907 z 2902 y 228 23 m/s hull 60 shots 12; she 444 m, 36 m/s, gain, place 273 m from her, hull 1.00, hidden 3.5, off his nose 82, wind 29
+NOTE   77 s, me x -1902 z 2918 y 225 23 m/s hull 60 shots 12; she 412 m, 37 m/s, gain, place 247 m from her, hull 1.00, hidden 4.2, off his nose 63, wind 29
+NOTE   78 s, me x -1891 z 2932 y 222 25 m/s hull 60 shots 12; she 375 m, 37 m/s, gain, place 220 m from her, hull 1.00, hidden 0.0, off his nose 44, wind 30
+NOTE   79 s, me x -1874 z 2940 y 219 26 m/s hull 60 shots 12; she 333 m, 37 m/s, warn, place 194 m from her, hull 1.00, hidden 0.0, off his nose 25, wind 33
+NOTE   79 s, me x -1855 z 2941 y 215 27 m/s hull 60 shots 12; she 289 m, 37 m/s, warn, place 169 m from her, hull 1.00, hidden 0.0, off his nose 23, wind 36
+NOTE   80 s, me x -1836 z 2948 y 212 28 m/s hull 60 shots 12; she 248 m, 36 m/s, leave OPEN, place 144 m from her, hull 1.00, hidden 0.0, off his nose 35, wind 40
+NOTE   81 s, me x -1816 z 2947 y 211 27 m/s hull 60 shots 12; she 206 m, 36 m/s, leave OPEN, place 121 m from her, hull 1.00, hidden 0.0, off his nose 6, wind 41
+NOTE   82 s, me x -1800 z 2937 y 214 24 m/s hull 60 shots 12; she 166 m, 36 m/s, leave OPEN, place 101 m from her, hull 1.00, hidden 0.0, off his nose 6, wind 38
+NOTE   82 s, me x -1785 z 2929 y 217 22 m/s hull 60 shots 12; she 130 m, 38 m/s, gain, place 83 m from her, hull 1.00, hidden 0.0, off his nose 13, wind 35
+NOTE   83 s, me x -1774 z 2917 y 215 22 m/s hull 60 shots 12; she 112 m, 43 m/s, gain, place 57 m from her, hull 1.00, hidden 0.0, off his nose 34, wind 36
+NOTE   84 s, me x -1769 z 2901 y 212 24 m/s hull 60 shots 12; she 120 m, 45 m/s, gain, place 26 m from her, hull 1.00, hidden 0.0, off his nose 42, wind 38
+NOTE   85 s, me x -1770 z 2883 y 209 25 m/s hull 60 shots 12; she 139 m, 45 m/s, gain, place 22 m from her, hull 1.00, hidden 0.0, off his nose 60, wind 39
+NOTE   85 s, me x -1769 z 2864 y 206 26 m/s hull 60 shots 12; she 158 m, 45 m/s, gain, place 52 m from her, hull 1.00, hidden 0.0, off his nose 42, wind 41
+NOTE   86 s, me x -1770 z 2845 y 202 27 m/s hull 60 shots 12; she 179 m, 45 m/s, gain, place 86 m from her, hull 1.00, hidden 0.0, off his nose 69, wind 43
+NOTE   87 s, me x -1780 z 2827 y 199 28 m/s hull 60 shots 12; she 208 m, 45 m/s, gain, place 116 m from her, hull 1.00, hidden 0.0, off his nose 104, wind 46
+NOTE   88 s, me x -1797 z 2819 y 200 25 m/s hull 60 shots 12; she 240 m, 41 m/s, gain, place 135 m from her, hull 1.00, hidden 0.0, off his nose 152, wind 44
+NOTE   88 s, me x -1814 z 2826 y 203 23 m/s hull 60 shots 12; she 259 m, 37 m/s, gain, place 137 m from her, hull 1.00, hidden 0.0, off his nose 156, wind 42
+NOTE   89 s, me x -1829 z 2832 y 202 23 m/s hull 60 shots 12; she 259 m, 35 m/s, gain, place 122 m from her, hull 1.00, hidden 0.0, off his nose 167, wind 42
+NOTE   90 s, me x -1843 z 2842 y 199 24 m/s hull 60 shots 12; she 252 m, 35 m/s, warn, place 102 m from her, hull 1.00, hidden 0.0, off his nose 147, wind 45
+NOTE   91 s, me x -1859 z 2850 y 196 25 m/s hull 60 shots 12; she 247 m, 34 m/s, warn, place 85 m from her, hull 1.00, hidden 0.0, off his nose 166, wind 48
+NOTE   91 s, me x -1875 z 2861 y 192 26 m/s hull 60 shots 12; she 242 m, 35 m/s, leave OPEN, place 73 m from her, hull 1.00, hidden 0.3, off his nose 141, wind 51
+NOTE   92 s, me x -1884 z 2878 y 189 27 m/s hull 60 shots 12; she 228 m, 38 m/s, leave OPEN, place 57 m from her, hull 1.00, hidden 1.1, off his nose 122, wind 45
+NOTE   93 s, me x -1889 z 2898 y 188 28 m/s hull 60 shots 12; she 211 m, 44 m/s, leave OPEN, place 49 m from her, hull 1.00, hidden 1.8, off his nose 116, wind 31
+NOTE   94 s, me x -1891 z 2918 y 191 27 m/s hull 60 shots 12; she 188 m, 45 m/s, leave OPEN, place 61 m from her, hull 1.00, hidden 2.6, off his nose 112, wind 16
+NOTE   94 s, me x -1885 z 2936 y 194 25 m/s hull 60 shots 12; she 166 m, 44 m/s, leave OPEN, place 78 m from her, hull 1.00, hidden 3.3, off his nose 93, wind 12
+NOTE   95 s, me x -1872 z 2949 y 196 25 m/s hull 60 shots 12; she 147 m, 44 m/s, leave OPEN, place 102 m from her, hull 1.00, hidden 4.1, off his nose 93, wind 11
+NOTE   96 s, me x -1856 z 2959 y 199 24 m/s hull 60 shots 12; she 124 m, 45 m/s, leave OPEN, place 134 m from her, hull 1.00, hidden 4.8, off his nose 97, wind 5
+NOTE   97 s, me x -1839 z 2964 y 201 24 m/s hull 60 shots 12; she 120 m, 45 m/s, leave OPEN, place 165 m from her, hull 1.00, hidden 5.6, off his nose 100, wind 5
+NOTE   97 s, me x -1822 z 2962 y 203 23 m/s hull 60 shots 12; she 124 m, 43 m/s, leave OPEN, place 196 m from her, hull 1.00, hidden 6.3, off his nose 105, wind 6
+NOTE   98 s, me x -1807 z 2955 y 201 23 m/s hull 60 shots 12; she 120 m, 43 m/s, leave OPEN, place 222 m from her, hull 1.00, hidden 0.0, off his nose 100, wind 9
+NOTE   99 s, me x -1796 z 2942 y 200 22 m/s hull 60 shots 12; she 106 m, 42 m/s, leave OPEN, place 233 m from her, hull 1.00, hidden 0.0, off his nose 124, wind 7
+NOTE  100 s, me x -1786 z 2930 y 202 21 m/s hull 60 shots 12; she 88 m, 44 m/s, leave OPEN, place 228 m from her, hull 1.00, hidden 0.0, off his nose 120, wind 3
+NOTE  100 s, me x -1776 z 2919 y 202 20 m/s hull 60 shots 12; she 75 m, 45 m/s, leave OPEN, place 218 m from her, hull 1.00, hidden 0.0, off his nose 148, wind 1
+NOTE  101 s, me x -1772 z 2906 y 202 19 m/s hull 60 shots 12; she 63 m, 45 m/s, leave OPEN, place 202 m from her, hull 1.00, hidden 0.0, off his nose 160, wind 1
+NOTE  102 s, me x -1764 z 2895 y 202 17 m/s hull 60 shots 12; she 71 m, 44 m/s, leave OPEN, place 194 m from her, hull 1.00, hidden 0.0, off his nose 143, wind 4
+NOTE  103 s, me x -1753 z 2889 y 202 15 m/s hull 60 shots 12; she 85 m, 44 m/s, leave OPEN, place 193 m from her, hull 1.00, hidden 0.0, off his nose 101, wind 8
+NOTE  103 s, me x -1742 z 2889 y 200 15 m/s hull 60 shots 12; she 87 m, 43 m/s, leave OPEN, place 185 m from her, hull 1.00, hidden 0.0, off his nose 64, wind 12
+NOTE  104 s, me x -1733 z 2894 y 198 15 m/s hull 60 shots 12; she 97 m, 34 m/s, leave OPEN, place 191 m from her, hull 1.00, hidden 0.0, off his nose 35, wind 18
+NOTE  105 s, me x -1726 z 2902 y 195 15 m/s hull 60 shots 12; she 107 m, 25 m/s, leave OPEN, place 204 m from her, hull 1.00, hidden 0.0, off his nose 25, wind 23
+NOTE  106 s, me x -1720 z 2912 y 194 17 m/s hull 60 shots 12; she 112 m, 23 m/s, warn, place 217 m from her, hull 1.00, hidden 0.0, off his nose 25, wind 26
+NOTE  106 s, me x -1716 z 2925 y 191 19 m/s hull 60 shots 12; she 117 m, 24 m/s, warn, place 230 m from her, hull 1.00, hidden 0.0, off his nose 35, wind 29
+NOTE  107 s, me x -1711 z 2938 y 190 19 m/s hull 60 shots 12; she 121 m, 24 m/s, leave OPEN, place 244 m from her, hull 1.00, hidden 0.0, off his nose 15, wind 30
+NOTE  108 s, me x -1703 z 2949 y 191 18 m/s hull 60 shots 12; she 126 m, 25 m/s, leave OPEN, place 259 m from her, hull 1.00, hidden 0.0, off his nose 21, wind 29
+NOTE  109 s, me x -1695 z 2959 y 192 17 m/s hull 60 shots 12; she 131 m, 26 m/s, leave OPEN, place 275 m from her, hull 1.00, hidden 0.0, off his nose 11, wind 28
+NOTE  109 s, me x -1687 z 2970 y 192 17 m/s hull 60 shots 12; she 139 m, 30 m/s, gain, place 292 m from her, hull 1.00, hidden 0.0, off his nose 20, wind 28
+NOTE  110 s, me x -1681 z 2981 y 190 19 m/s hull 60 shots 12; she 146 m, 37 m/s, gain, place 302 m from her, hull 1.00, hidden 0.0, off his nose 45, wind 30
+NOTE  111 s, me x -1679 z 2995 y 188 20 m/s hull 60 shots 12; she 150 m, 44 m/s, gain, place 294 m from her, hull 1.00, hidden 0.0, off his nose 76, wind 35
+NOTE  112 s, me x -1681 z 3011 y 185 22 m/s hull 60 shots 12; she 164 m, 45 m/s, gain, place 279 m from her, hull 1.00, hidden 0.0, off his nose 112, wind 39
+NOTE  112 s, me x -1689 z 3025 y 182 23 m/s hull 60 shots 12; she 186 m, 45 m/s, gain, place 258 m from her, hull 1.00, hidden 0.4, off his nose 148, wind 44
+NOTE  113 s, me x -1703 z 3036 y 179 24 m/s hull 60 shots 12; she 214 m, 44 m/s, gain, place 234 m from her, hull 1.00, hidden 1.2, off his nose 172, wind 48
+NOTE  114 s, me x -1721 z 3041 y 179 24 m/s hull 60 shots 12; she 230 m, 40 m/s, gain, place 204 m from her, hull 1.00, hidden 1.9, off his nose 146, wind 50
+NOTE  115 s, me x -1739 z 3038 y 179 24 m/s hull 60 shots 12; she 227 m, 39 m/s, leave OPEN, place 177 m from her, hull 1.00, hidden 2.6, off his nose 121, wind 52
+NOTE  115 s, me x -1754 z 3028 y 179 25 m/s hull 60 shots 12; she 225 m, 39 m/s, leave OPEN, place 148 m from her, hull 1.00, hidden 3.4, off his nose 97, wind 55
+NOTE  116 s, me x -1765 z 3014 y 179 25 m/s hull 60 shots 12; she 216 m, 39 m/s, leave OPEN, place 120 m from her, hull 1.00, hidden 0.0, off his nose 72, wind 58
+NOTE  117 s, me x -1769 z 2996 y 179 25 m/s hull 60 shots 12; she 183 m, 40 m/s, leave OPEN, place 105 m from her, hull 1.00, hidden 0.0, off his nose 50, wind 52
+NOTE  118 s, me x -1765 z 2978 y 179 24 m/s hull 60 shots 12; she 138 m, 45 m/s, leave OPEN, place 113 m from her, hull 1.00, hidden 0.0, off his nose 29, wind 37
+NOTE  118 s, me x -1753 z 2965 y 182 23 m/s hull 60 shots 10; she 88 m, 46 m/s, leave OPEN, place 130 m from her, hull 1.00, hidden 0.0, off his nose 2, wind 20
+NOTE  119 s, me x -1740 z 2955 y 184 22 m/s hull 60 shots 8; she 39 m, 38 m/s, leave OPEN, place 147 m from her, hull 0.63, hidden 0.0, off his nose 6, wind 12
+NOTE  120 s, me x -1731 z 2943 y 188 21 m/s hull 60 shots 8; she 16 m, 29 m/s, leave OPEN, place 154 m from her, hull 0.63, hidden 0.0, off his nose 63, wind 12
+NOTE  121 s, me x -1729 z 2929 y 190 18 m/s hull 60 shots 8; she 33 m, 30 m/s, leave OPEN, place 161 m from her, hull 0.63, hidden 0.0, off his nose 91, wind 13
+NOTE  121 s, me x -1734 z 2917 y 191 16 m/s hull 60 shots 8; she 55 m, 32 m/s, leave OPEN, place 175 m from her, hull 0.63, hidden 0.0, off his nose 81, wind 15
+NOTE  122 s, me x -1741 z 2908 y 191 17 m/s hull 60 shots 8; she 79 m, 33 m/s, leave OPEN, place 197 m from her, hull 0.63, hidden 0.0, off his nose 91, wind 18
+NOTE  123 s, me x -1749 z 2897 y 191 17 m/s hull 60 shots 8; she 103 m, 34 m/s, leave OPEN, place 215 m from her, hull 0.63, hidden 0.0, off his nose 95, wind 22
+NOTE  124 s, me x -1756 z 2887 y 191 17 m/s hull 60 shots 8; she 125 m, 35 m/s, leave OPEN, place 232 m from her, hull 0.63, hidden 0.1, off his nose 99, wind 25
+NOTE  124 s, me x -1762 z 2875 y 190 18 m/s hull 60 shots 8; she 143 m, 37 m/s, leave OPEN, place 244 m from her, hull 0.63, hidden 0.8, off his nose 105, wind 30
+NOTE  125 s, me x -1766 z 2862 y 188 20 m/s hull 60 shots 8; she 158 m, 37 m/s, leave OPEN, place 249 m from her, hull 0.63, hidden 1.6, off his nose 117, wind 36
+NOTE  126 s, me x -1765 z 2846 y 185 22 m/s hull 60 shots 8; she 172 m, 37 m/s, leave OPEN, place 251 m from her, hull 0.63, hidden 2.3, off his nose 131, wind 42
+NOTE  127 s, me x -1758 z 2831 y 182 23 m/s hull 60 shots 8; she 182 m, 39 m/s, leave OPEN, place 245 m from her, hull 0.63, hidden 3.1, off his nose 146, wind 49
+NOTE  127 s, me x -1747 z 2818 y 179 24 m/s hull 60 shots 9; she 187 m, 39 m/s, leave OPEN, place 233 m from her, hull 0.63, hidden 0.0, off his nose 139, wind 52
+NOTE  128 s, me x -1740 z 2801 y 179 25 m/s hull 60 shots 9; she 172 m, 41 m/s, leave OPEN, place 210 m from her, hull 0.63, hidden 0.0, off his nose 116, wind 41
+NOTE  129 s, me x -1740 z 2783 y 179 25 m/s hull 60 shots 9; she 147 m, 44 m/s, warn, place 185 m from her, hull 0.63, hidden 0.0, off his nose 96, wind 27
+NOTE  130 s, me x -1748 z 2766 y 179 25 m/s hull 60 shots 9; she 116 m, 42 m/s, warn, place 158 m from her, hull 0.63, hidden 0.0, off his nose 77, wind 26
+NOTE  130 s, me x -1762 z 2754 y 180 24 m/s hull 60 shots 10; she 79 m, 42 m/s, leave OPEN, place 132 m from her, hull 0.63, hidden 0.0, off his nose 50, wind 25
+NOTE  131 s, me x -1778 z 2754 y 182 21 m/s hull 40 shots 10; she 38 m, 41 m/s, leave OPEN, place 111 m from her, hull 0.63, hidden 0.0, off his nose 30, wind 22
+NOTE  132 s, me x -1792 z 2759 y 185 20 m/s hull 40 shots 10; she 24 m, 40 m/s, leave OPEN, place 95 m from her, hull 0.63, hidden 0.0, off his nose 116, wind 20
+NOTE  133 s, me x -1806 z 2760 y 187 18 m/s hull 40 shots 10; she 59 m, 41 m/s, gain, place 87 m from her, hull 0.63, hidden 0.0, off his nose 139, wind 18
+NOTE  133 s, me x -1819 z 2759 y 186 19 m/s hull 40 shots 10; she 103 m, 45 m/s, gain, place 76 m from her, hull 0.63, hidden 0.0, off his nose 166, wind 20
+NOTE  134 s, me x -1833 z 2763 y 183 20 m/s hull 40 shots 10; she 143 m, 45 m/s, gain, place 60 m from her, hull 0.63, hidden 0.0, off his nose 166, wind 24
+NOTE  135 s, me x -1846 z 2771 y 180 22 m/s hull 40 shots 10; she 184 m, 45 m/s, gain, place 57 m from her, hull 0.63, hidden 0.0, off his nose 142, wind 28
+NOTE  136 s, me x -1856 z 2784 y 179 22 m/s hull 40 shots 10; she 223 m, 44 m/s, gain, place 73 m from her, hull 0.63, hidden 0.0, off his nose 118, wind 32
+NOTE  136 s, me x -1861 z 2801 y 179 23 m/s hull 40 shots 10; she 246 m, 39 m/s, gain, place 86 m from her, hull 0.63, hidden 0.0, off his nose 105, wind 35
+NOTE  137 s, me x -1866 z 2818 y 179 24 m/s hull 40 shots 10; she 245 m, 35 m/s, gain, place 86 m from her, hull 0.63, hidden 0.0, off his nose 103, wind 39
+NOTE  138 s, me x -1871 z 2835 y 179 25 m/s hull 40 shots 10; she 230 m, 34 m/s, warn, place 78 m from her, hull 0.63, hidden 0.0, off his nose 105, wind 40
+NOTE  139 s, me x -1876 z 2853 y 179 25 m/s hull 40 shots 11; she 216 m, 34 m/s, warn, place 77 m from her, hull 0.63, hidden 0.3, off his nose 108, wind 40
+NOTE  139 s, me x -1883 z 2871 y 179 26 m/s hull 40 shots 11; she 200 m, 35 m/s, leave OPEN, place 80 m from her, hull 0.63, hidden 1.0, off his nose 113, wind 38
+NOTE  140 s, me x -1890 z 2890 y 179 27 m/s hull 40 shots 11; she 183 m, 39 m/s, leave OPEN, place 81 m from her, hull 0.63, hidden 1.8, off his nose 119, wind 27
+NOTE  141 s, me x -1895 z 2910 y 179 27 m/s hull 40 shots 12; she 166 m, 44 m/s, leave OPEN, place 87 m from her, hull 0.63, hidden 2.5, off his nose 111, wind 17
+NOTE  142 s, me x -1891 z 2929 y 179 27 m/s hull 40 shots 12; she 144 m, 45 m/s, leave OPEN, place 105 m from her, hull 0.63, hidden 3.3, off his nose 100, wind 10
+NOTE  142 s, me x -1878 z 2945 y 179 27 m/s hull 40 shots 12; she 134 m, 45 m/s, leave OPEN, place 122 m from her, hull 0.63, hidden 4.0, off his nose 95, wind 12
+NOTE  143 s, me x -1861 z 2955 y 179 27 m/s hull 40 shots 12; she 134 m, 44 m/s, leave OPEN, place 145 m from her, hull 0.63, hidden 4.8, off his nose 99, wind 14
+NOTE  144 s, me x -1841 z 2959 y 179 27 m/s hull 40 shots 12; she 126 m, 43 m/s, leave OPEN, place 176 m from her, hull 0.63, hidden 5.5, off his nose 103, wind 12
+NOTE  145 s, me x -1821 z 2957 y 179 28 m/s hull 40 shots 12; she 110 m, 43 m/s, leave OPEN, place 200 m from her, hull 0.63, hidden 6.3, off his nose 106, wind 7
+NOTE  145 s, me x -1802 z 2948 y 179 28 m/s hull 40 shots 12; she 90 m, 45 m/s, leave OPEN, place 212 m from her, hull 0.63, hidden 7.0, off his nose 108, wind 4
+NOTE  146 s, me x -1785 z 2936 y 179 27 m/s hull 40 shots 12; she 76 m, 45 m/s, leave OPEN, place 218 m from her, hull 0.63, hidden 7.8, off his nose 155, wind 3
+NOTE  147 s, me x -1767 z 2928 y 179 26 m/s hull 40 shots 12; she 70 m, 45 m/s, leave OPEN, place 216 m from her, hull 0.63, hidden 0.0, off his nose 151, wind 2
+NOTE  148 s, me x -1761 z 2912 y 179 24 m/s hull 40 shots 12; she 81 m, 44 m/s, leave OPEN, place 223 m from her, hull 0.63, hidden 0.0, off his nose 137, wind 4
+NOTE  148 s, me x -1764 z 2895 y 180 22 m/s hull 40 shots 12; she 107 m, 43 m/s, leave OPEN, place 233 m from her, hull 0.63, hidden 0.0, off his nose 164, wind 8
+NOTE  149 s, me x -1766 z 2880 y 182 20 m/s hull 40 shots 12; she 124 m, 42 m/s, leave OPEN, place 227 m from her, hull 0.63, hidden 0.0, off his nose 153, wind 9
+NOTE  150 s, me x -1771 z 2866 y 183 18 m/s hull 40 shots 12; she 125 m, 41 m/s, leave OPEN, place 205 m from her, hull 0.63, hidden 0.0, off his nose 167, wind 10
+NOTE  151 s, me x -1769 z 2853 y 183 16 m/s hull 40 shots 12; she 111 m, 41 m/s, leave OPEN, place 177 m from her, hull 0.63, hidden 0.0, off his nose 134, wind 8
+NOTE  151 s, me x -1762 z 2844 y 183 15 m/s hull 40 shots 12; she 88 m, 43 m/s, leave OPEN, place 149 m from her, hull 0.63, hidden 0.0, off his nose 107, wind 5
+NOTE  152 s, me x -1752 z 2840 y 181 15 m/s hull 40 shots 12; she 64 m, 45 m/s, leave OPEN, place 120 m from her, hull 0.63, hidden 0.0, off his nose 74, wind 5
+NOTE  153 s, me x -1741 z 2840 y 178 15 m/s hull 40 shots 12; she 53 m, 39 m/s, warn, place 98 m from her, hull 0.63, hidden 0.0, off his nose 31, wind 5
+NOTE  154 s, me x -1730 z 2843 y 176 16 m/s hull 40 shots 12; she 57 m, 39 m/s, warn, place 89 m from her, hull 0.63, hidden 0.0, off his nose 18, wind 7
+NOTE  154 s, me x -1720 z 2850 y 176 17 m/s hull 40 shots 12; she 70 m, 38 m/s, leave OPEN, place 88 m from her, hull 0.63, hidden 0.0, off his nose 51, wind 7
+NOTE  155 s, me x -1711 z 2859 y 176 16 m/s hull 20 shots 12; she 91 m, 38 m/s, leave OPEN, place 96 m from her, hull 0.63, hidden 0.0, off his nose 63, wind 7
+NOTE  156 s, me x -1701 z 2863 y 175 15 m/s hull 20 shots 12; she 112 m, 37 m/s, leave OPEN, place 110 m from her, hull 0.63, hidden 0.0, off his nose 46, wind 8
+NOTE  157 s, me x -1690 z 2863 y 173 15 m/s hull 20 shots 12; she 131 m, 37 m/s, leave OPEN, place 129 m from her, hull 0.63, hidden 0.0, off his nose 28, wind 10
+NOTE  157 s, me x -1680 z 2859 y 171 16 m/s hull 20 shots 12; she 149 m, 42 m/s, gain, place 149 m from her, hull 0.63, hidden 0.0, off his nose 15, wind 12
+NOTE  158 s, me x -1670 z 2851 y 170 17 m/s hull 20 shots 12; she 161 m, 45 m/s, gain, place 159 m from her, hull 0.63, hidden 0.0, off his nose 8, wind 14
+NOTE  159 s, me x -1662 z 2841 y 170 17 m/s hull 20 shots 12; she 167 m, 45 m/s, gain, place 165 m from her, hull 0.63, hidden 0.0, off his nose 7, wind 16
+NOTE  160 s, me x -1657 z 2829 y 170 18 m/s hull 20 shots 12; she 177 m, 45 m/s, gain, place 176 m from her, hull 0.63, hidden 0.0, off his nose 11, wind 18
+NOTE  160 s, me x -1655 z 2816 y 170 18 m/s hull 20 shots 12; she 175 m, 45 m/s, gain, place 176 m from her, hull 0.63, hidden 0.0, off his nose 17, wind 20
+NOTE  161 s, me x -1657 z 2802 y 170 19 m/s hull 20 shots 12; she 173 m, 45 m/s, gain, place 177 m from her, hull 0.63, hidden 0.0, off his nose 24, wind 22
+NOTE  162 s, me x -1663 z 2790 y 170 19 m/s hull 20 shots 12; she 173 m, 44 m/s, warn, place 181 m from her, hull 0.63, hidden 0.0, off his nose 33, wind 22
+NOTE  163 s, me x -1673 z 2779 y 170 19 m/s hull 20 shots 12; she 177 m, 43 m/s, warn, place 191 m from her, hull 0.63, hidden 0.0, off his nose 43, wind 22
+NOTE  163 s, me x -1684 z 2769 y 170 20 m/s hull 20 shots 12; she 183 m, 42 m/s, leave OPEN, place 205 m from her, hull 0.63, hidden 0.0, off his nose 28, wind 22
+NOTE  164 s, me x -1693 z 2757 y 170 21 m/s hull 20 shots 12; she 189 m, 41 m/s, leave OPEN, place 223 m from her, hull 0.63, hidden 0.0, off his nose 11, wind 22
+NOTE  165 s, me x -1701 z 2743 y 170 22 m/s hull 20 shots 12; she 196 m, 40 m/s, leave OPEN, place 243 m from her, hull 0.63, hidden 0.0, off his nose 9, wind 22
+NOTE  166 s, me x -1710 z 2730 y 170 22 m/s hull 20 shots 12; she 203 m, 44 m/s, gain, place 264 m from her, hull 0.63, hidden 0.0, off his nose 13, wind 23
+NOTE  166 s, me x -1724 z 2719 y 170 22 m/s hull 20 shots 12; she 205 m, 45 m/s, gain, place 279 m from her, hull 0.63, hidden 0.0, off his nose 27, wind 25
+NOTE  167 s, me x -1740 z 2715 y 170 23 m/s hull 20 shots 12; she 201 m, 45 m/s, gain, place 286 m from her, hull 0.63, hidden 0.0, off his nose 42, wind 26
+NOTE  168 s, me x -1757 z 2717 y 170 23 m/s hull 20 shots 12; she 201 m, 45 m/s, gain, place 293 m from her, hull 0.63, hidden 0.0, off his nose 57, wind 28
+NOTE  169 s, me x -1772 z 2724 y 170 23 m/s hull 20 shots 12; she 204 m, 45 m/s, gain, place 302 m from her, hull 0.63, hidden 0.0, off his nose 74, wind 30
+NOTE  169 s, me x -1783 z 2737 y 170 23 m/s hull 20 shots 12; she 211 m, 44 m/s, gain, place 310 m from her, hull 0.63, hidden 0.0, off his nose 91, wind 32
+NOTE  170 s, me x -1789 z 2754 y 170 23 m/s hull 20 shots 12; she 207 m, 39 m/s, gain, place 303 m from her, hull 0.63, hidden 0.0, off his nose 110, wind 33
+NOTE  171 s, me x -1789 z 2771 y 170 24 m/s hull 20 shots 12; she 193 m, 35 m/s, gain, place 280 m from her, hull 0.63, hidden 0.0, off his nose 121, wind 36
+NOTE  172 s, me x -1788 z 2789 y 170 25 m/s hull 20 shots 12; she 181 m, 34 m/s, gain, place 255 m from her, hull 0.63, hidden 0.0, off his nose 128, wind 40
+NOTE  172 s, me x -1788 z 2808 y 170 25 m/s hull 20 shots 12; she 173 m, 34 m/s, warn, place 231 m from her, hull 0.63, hidden 0.0, off his nose 137, wind 43
+NOTE  173 s, me x -1781 z 2825 y 170 25 m/s hull 20 shots 12; she 171 m, 34 m/s, warn, place 207 m from her, hull 0.63, hidden 0.0, off his nose 162, wind 43
+NOTE  174 s, me x -1776 z 2843 y 170 25 m/s hull 20 shots 12; she 172 m, 34 m/s, leave OPEN, place 184 m from her, hull 0.63, hidden 0.0, off his nose 151, wind 43
+NOTE  175 s, me x -1776 z 2861 y 170 24 m/s hull 20 shots 12; she 175 m, 34 m/s, leave OPEN, place 161 m from her, hull 0.63, hidden 0.0, off his nose 165, wind 43
+NOTE  175 s, me x -1771 z 2879 y 170 24 m/s hull 20 shots 12; she 183 m, 34 m/s, leave OPEN, place 139 m from her, hull 0.63, hidden 0.0, off his nose 163, wind 43
+NOTE  176 s, me x -1761 z 2894 y 170 25 m/s hull 20 shots 12; she 192 m, 34 m/s, gain, place 118 m from her, hull 0.63, hidden 0.0, off his nose 143, wind 43
+NOTE  177 s, me x -1751 z 2910 y 170 25 m/s hull 20 shots 12; she 204 m, 34 m/s, gain, place 99 m from her, hull 0.63, hidden 0.0, off his nose 158, wind 47
+NOTE  178 s, me x -1749 z 2928 y 170 25 m/s hull 20 shots 12; she 219 m, 34 m/s, gain, place 84 m from her, hull 0.63, hidden 0.0, off his nose 167, wind 50
+NOTE  178 s, me x -1754 z 2945 y 170 25 m/s hull 20 shots 12; she 238 m, 34 m/s, gain, place 74 m from her, hull 0.63, hidden 0.0, off his nose 160, wind 52
+NOTE  179 s, me x -1766 z 2960 y 170 25 m/s hull 20 shots 12; she 258 m, 34 m/s, gain, place 72 m from her, hull 0.63, hidden 0.0, off his nose 146, wind 55
+NOTE  180 s, me x -1782 z 2968 y 170 25 m/s hull 20 shots 12; she 271 m, 34 m/s, gain, place 71 m from her, hull 0.63, hidden 0.0, off his nose 131, wind 57
+NOTE  181 s, me x -1801 z 2968 y 170 25 m/s hull 20 shots 12; she 275 m, 34 m/s, gain, place 71 m from her, hull 0.63, hidden 0.0, off his nose 116, wind 58
+NOTE  181 s, me x -1819 z 2963 y 170 25 m/s hull 20 shots 12; she 272 m, 34 m/s, gain, place 71 m from her, hull 0.63, hidden 0.0, off his nose 112, wind 60
+NOTE  182 s, me x -1836 z 2955 y 170 26 m/s hull 20 shots 12; she 264 m, 34 m/s, gain, place 71 m from her, hull 0.63, hidden 0.1, off his nose 115, wind 61
+NOTE  183 s, me x -1853 z 2945 y 170 27 m/s hull 20 shots 12; she 253 m, 34 m/s, gain, place 71 m from her, hull 0.63, hidden 0.8, off his nose 117, wind 62
+NOTE  184 s, me x -1870 z 2933 y 170 27 m/s hull 20 shots 12; she 241 m, 34 m/s, gain, place 71 m from her, hull 0.63, hidden 1.6, off his nose 118, wind 63
+NOTE  184 s, me x -1885 z 2920 y 170 28 m/s hull 20 shots 12; she 226 m, 34 m/s, gain, place 70 m from her, hull 0.63, hidden 2.3, off his nose 118, wind 64
+NOTE  185 s, me x -1900 z 2904 y 171 28 m/s hull 20 shots 12; she 211 m, 36 m/s, leave OPEN, place 70 m from her, hull 0.63, hidden 3.1, off his nose 122, wind 59
+NOTE  186 s, me x -1918 z 2900 y 173 24 m/s hull 20 shots 12; she 201 m, 42 m/s, leave OPEN, place 73 m from her, hull 0.63, hidden 3.8, off his nose 159, wind 42
+NOTE  187 s, me x -1932 z 2908 y 175 22 m/s hull 20 shots 12; she 189 m, 46 m/s, leave OPEN, place 89 m from her, hull 0.63, hidden 4.6, off his nose 153, wind 25
+NOTE  187 s, me x -1942 z 2922 y 175 22 m/s hull 20 shots 12; she 174 m, 46 m/s, leave OPEN, place 114 m from her, hull 0.63, hidden 5.3, off his nose 141, wind 15
+NOTE  188 s, me x -1946 z 2938 y 175 23 m/s hull 20 shots 12; she 159 m, 45 m/s, leave OPEN, place 142 m from her, hull 0.63, hidden 6.1, off his nose 131, wind 10
+NOTE  189 s, me x -1943 z 2955 y 175 23 m/s hull 20 shots 12; she 159 m, 44 m/s, leave OPEN, place 164 m from her, hull 0.63, hidden 0.0, off his nose 126, wind 14
+NOTE  190 s, me x -1935 z 2970 y 175 23 m/s hull 20 shots 12; she 154 m, 43 m/s, leave OPEN, place 194 m from her, hull 0.63, hidden 0.0, off his nose 120, wind 15
+NOTE  190 s, me x -1921 z 2979 y 175 22 m/s hull 20 shots 12; she 135 m, 43 m/s, leave OPEN, place 222 m from her, hull 0.63, hidden 0.0, off his nose 100, wind 12
+NOTE  191 s, me x -1906 z 2978 y 176 20 m/s hull 20 shots 12; she 102 m, 44 m/s, leave OPEN, place 237 m from her, hull 0.63, hidden 0.0, off his nose 72, wind 7
+NOTE  192 s, me x -1894 z 2971 y 176 18 m/s hull 20 shots 12; she 62 m, 45 m/s, leave OPEN, place 249 m from her, hull 0.63, hidden 0.0, off his nose 75, wind 4
+NOTE  193 s, me x -1882 z 2967 y 177 17 m/s hull 20 shots 12; she 42 m, 45 m/s, leave OPEN, place 270 m from her, hull 0.63, hidden 0.0, off his nose 140, wind 7
+NOTE  193 s, me x -1870 z 2964 y 177 16 m/s hull 20 shots 12; she 49 m, 43 m/s, leave OPEN, place 289 m from her, hull 0.63, hidden 0.0, off his nose 165, wind 10
+NOTE  194 s, me x -1858 z 2962 y 177 16 m/s hull 20 shots 12; she 55 m, 42 m/s, leave OPEN, place 291 m from her, hull 0.63, hidden 0.0, off his nose 134, wind 13
+NOTE  195 s, me x -1847 z 2965 y 176 15 m/s hull 20 shots 12; she 45 m, 42 m/s, leave OPEN, place 276 m from her, hull 0.63, hidden 0.0, off his nose 93, wind 12
+NOTE  196 s, me x -1839 z 2971 y 173 15 m/s hull 20 shots 12; she 37 m, 39 m/s, leave OPEN, place 262 m from her, hull 0.63, hidden 0.0, off his nose 44, wind 9
+NOTE  196 s, me x -1833 z 2981 y 171 16 m/s hull 20 shots 12; she 47 m, 31 m/s, leave OPEN, place 268 m from her, hull 0.63, hidden 0.0, off his nose 20, wind 8
+NOTE  197 s, me x -1829 z 2992 y 170 17 m/s hull 20 shots 12; she 54 m, 24 m/s, leave OPEN, place 282 m from her, hull 0.63, hidden 0.0, off his nose 7, wind 7
+NOTE  198 s, me x -1824 z 3004 y 171 18 m/s hull 20 shots 10; she 58 m, 20 m/s, leave OPEN, place 293 m from her, hull 0.63, hidden 0.0, off his nose 3, wind 5
+NOTE  199 s, me x -1818 z 3016 y 171 19 m/s hull 20 shots 7; she 59 m, 20 m/s, warn, place 303 m from her, hull 0.22, hidden 0.0, off his nose 5, wind 3
+NOTE  199 s, me x -1810 z 3028 y 171 19 m/s hull 20 shots 7; she 60 m, 21 m/s, warn, place 313 m from her, hull 0.17, hidden 0.0, off his nose 21, wind 3
+NOTE  200 s, me x -1798 z 3037 y 171 19 m/s hull 20 shots 7; she 64 m, 22 m/s, warn, place 324 m from her, hull 0.17, hidden 0.0, off his nose 43, wind 3
+NOTE   26 s, me x -1409 z 2801 y 232 31 m/s hull 100 shots 12; she 500 m, 32 m/s, gain, place 280 m from her, hull 1.00, hidden 0.0, off his nose 12, wind 9
+NOTE   26 s, me x -1431 z 2809 y 233 30 m/s hull 100 shots 12; she 460 m, 34 m/s, gain, place 256 m from her, hull 1.00, hidden 0.0, off his nose 23, wind 8
+NOTE   27 s, me x -1451 z 2816 y 233 28 m/s hull 100 shots 12; she 423 m, 34 m/s, gain, place 232 m from her, hull 1.00, hidden 0.0, off his nose 23, wind 8
+NOTE   28 s, me x -1468 z 2826 y 233 27 m/s hull 100 shots 12; she 396 m, 34 m/s, gain, place 214 m from her, hull 1.00, hidden 0.0, off his nose 6, wind 12
+NOTE   29 s, me x -1482 z 2840 y 233 26 m/s hull 100 shots 12; she 381 m, 34 m/s, gain, place 203 m from her, hull 1.00, hidden 0.4, off his nose 48, wind 15
+NOTE   29 s, me x -1490 z 2858 y 234 26 m/s hull 100 shots 12; she 379 m, 34 m/s, gain, place 201 m from her, hull 1.00, hidden 1.1, off his nose 60, wind 18
+NOTE   30 s, me x -1498 z 2876 y 234 27 m/s hull 100 shots 12; she 388 m, 34 m/s, gain, place 209 m from her, hull 1.00, hidden 1.9, off his nose 65, wind 21
+NOTE   31 s, me x -1506 z 2895 y 234 28 m/s hull 100 shots 12; she 390 m, 34 m/s, gain, place 208 m from her, hull 1.00, hidden 2.6, off his nose 72, wind 23
+NOTE   32 s, me x -1514 z 2914 y 234 28 m/s hull 100 shots 12; she 374 m, 34 m/s, gain, place 189 m from her, hull 1.00, hidden 3.4, off his nose 78, wind 22
+NOTE   32 s, me x -1522 z 2934 y 234 29 m/s hull 100 shots 12; she 355 m, 35 m/s, gain, place 165 m from her, hull 1.00, hidden 0.0, off his nose 85, wind 20
+NOTE   33 s, me x -1531 z 2954 y 234 29 m/s hull 100 shots 12; she 341 m, 35 m/s, gain, place 142 m from her, hull 1.00, hidden 0.0, off his nose 91, wind 18
+NOTE   34 s, me x -1540 z 2974 y 234 29 m/s hull 100 shots 12; she 332 m, 35 m/s, gain, place 120 m from her, hull 1.00, hidden 0.0, off his nose 97, wind 16
+NOTE   35 s, me x -1550 z 2993 y 235 30 m/s hull 100 shots 12; she 329 m, 36 m/s, gain, place 99 m from her, hull 1.00, hidden 0.7, off his nose 103, wind 15
+NOTE   35 s, me x -1566 z 3007 y 235 28 m/s hull 100 shots 12; she 324 m, 36 m/s, gain, place 83 m from her, hull 1.00, hidden 1.4, off his nose 62, wind 13
+NOTE   36 s, me x -1586 z 3012 y 235 27 m/s hull 100 shots 12; she 317 m, 36 m/s, gain, place 72 m from her, hull 1.00, hidden 2.2, off his nose 88, wind 12
+NOTE   37 s, me x -1604 z 3016 y 235 26 m/s hull 100 shots 12; she 315 m, 36 m/s, leave OPEN, place 71 m from her, hull 1.00, hidden 2.9, off his nose 60, wind 11
+NOTE   38 s, me x -1624 z 3012 y 235 26 m/s hull 100 shots 12; she 299 m, 36 m/s, leave OPEN, place 65 m from her, hull 1.00, hidden 3.7, off his nose 61, wind 11
+NOTE   38 s, me x -1643 z 3007 y 235 27 m/s hull 100 shots 12; she 268 m, 36 m/s, leave OPEN, place 48 m from her, hull 1.00, hidden 4.4, off his nose 66, wind 9
+NOTE   39 s, me x -1662 z 3000 y 235 26 m/s hull 100 shots 12; she 231 m, 38 m/s, leave OPEN, place 23 m from her, hull 1.00, hidden 0.0, off his nose 43, wind 6
+NOTE   40 s, me x -1670 z 2984 y 235 25 m/s hull 100 shots 12; she 184 m, 41 m/s, leave OPEN, place 18 m from her, hull 1.00, hidden 0.0, off his nose 2, wind 4
+NOTE   41 s, me x -1672 z 2965 y 236 25 m/s hull 100 shots 8; she 134 m, 43 m/s, leave OPEN, place 45 m from her, hull 1.00, hidden 0.0, off his nose 2, wind 2
+NOTE   41 s, me x -1673 z 2946 y 236 26 m/s hull 100 shots 5; she 82 m, 45 m/s, leave OPEN, place 77 m from her, hull 0.62, hidden 0.0, off his nose 1, wind 1
+NOTE   42 s, me x -1679 z 2928 y 236 24 m/s hull 100 shots 5; she 30 m, 45 m/s, gain, place 110 m from her, hull 0.38, hidden 0.0, off his nose 40, wind 2
+NOTE   43 s, me x -1694 z 2920 y 236 24 m/s hull 100 shots 5; she 14 m, 45 m/s, gain, place 141 m from her, hull 0.38, hidden 0.0, off his nose 129, wind 7
+NOTE   44 s, me x -1711 z 2915 y 237 24 m/s hull 100 shots 5; she 44 m, 45 m/s, gain, place 168 m from her, hull 0.38, hidden 0.0, off his nose 111, wind 11
+NOTE   44 s, me x -1726 z 2905 y 236 24 m/s hull 100 shots 5; she 83 m, 45 m/s, gain, place 198 m from her, hull 0.38, hidden 0.0, off his nose 136, wind 15
+NOTE   45 s, me x -1739 z 2892 y 236 23 m/s hull 100 shots 6; she 129 m, 45 m/s, gain, place 232 m from her, hull 0.38, hidden 0.0, off his nose 155, wind 19
+NOTE   46 s, me x -1750 z 2880 y 235 23 m/s hull 100 shots 6; she 175 m, 45 m/s, gain, place 259 m from her, hull 0.38, hidden 0.0, off his nose 139, wind 21
+NOTE   47 s, me x -1763 z 2868 y 232 24 m/s hull 100 shots 6; she 210 m, 45 m/s, gain, place 271 m from her, hull 0.38, hidden 0.0, off his nose 170, wind 23
+NOTE   47 s, me x -1775 z 2855 y 229 25 m/s hull 100 shots 6; she 235 m, 42 m/s, gain, place 267 m from her, hull 0.38, hidden 0.0, off his nose 161, wind 24
+NOTE   48 s, me x -1792 z 2847 y 226 26 m/s hull 100 shots 7; she 250 m, 39 m/s, gain, place 253 m from her, hull 0.38, hidden 0.0, off his nose 145, wind 28
+NOTE   49 s, me x -1809 z 2839 y 222 27 m/s hull 100 shots 7; she 280 m, 37 m/s, gain, place 252 m from her, hull 0.38, hidden 0.2, off his nose 177, wind 36
+NOTE   50 s, me x -1827 z 2829 y 219 28 m/s hull 100 shots 7; she 320 m, 35 m/s, gain, place 263 m from her, hull 0.38, hidden 0.9, off his nose 158, wind 43
+NOTE   50 s, me x -1847 z 2831 y 219 27 m/s hull 100 shots 8; she 351 m, 34 m/s, gain, place 270 m from her, hull 0.38, hidden 1.7, off his nose 124, wind 45
+NOTE   51 s, me x -1864 z 2841 y 222 26 m/s hull 100 shots 8; she 372 m, 34 m/s, gain, place 270 m from her, hull 0.38, hidden 2.4, off his nose 119, wind 46
+NOTE   52 s, me x -1880 z 2852 y 223 26 m/s hull 100 shots 8; she 398 m, 34 m/s, gain, place 277 m from her, hull 0.38, hidden 3.2, off his nose 119, wind 48
+NOTE   53 s, me x -1893 z 2866 y 225 26 m/s hull 100 shots 9; she 408 m, 33 m/s, gain, place 267 m from her, hull 0.38, hidden 3.9, off his nose 113, wind 49
+NOTE   53 s, me x -1899 z 2884 y 226 24 m/s hull 100 shots 9; she 393 m, 34 m/s, gain, place 244 m from her, hull 0.38, hidden 4.7, off his nose 76, wind 46
+NOTE   54 s, me x -1892 z 2899 y 226 23 m/s hull 100 shots 9; she 359 m, 35 m/s, gain, place 219 m from her, hull 0.38, hidden 5.4, off his nose 48, wind 42
+NOTE   55 s, me x -1879 z 2910 y 223 24 m/s hull 100 shots 9; she 321 m, 36 m/s, gain, place 194 m from her, hull 0.38, hidden 6.2, off his nose 35, wind 41
+NOTE   56 s, me x -1869 z 2924 y 220 24 m/s hull 100 shots 10; she 285 m, 36 m/s, gain, place 169 m from her, hull 0.38, hidden 6.9, off his nose 73, wind 41
+NOTE   56 s, me x -1866 z 2942 y 217 26 m/s hull 100 shots 10; she 260 m, 37 m/s, warn, place 145 m from her, hull 0.38, hidden 0.0, off his nose 103, wind 41
+NOTE   57 s, me x -1871 z 2961 y 213 27 m/s hull 100 shots 10; she 248 m, 37 m/s, warn, place 122 m from her, hull 0.38, hidden 0.0, off his nose 136, wind 45
+NOTE   58 s, me x -1885 z 2975 y 210 28 m/s hull 100 shots 11; she 246 m, 36 m/s, warn, place 101 m from her, hull 0.38, hidden 0.0, off his nose 169, wind 48
+NOTE   59 s, me x -1904 z 2980 y 210 26 m/s hull 100 shots 11; she 247 m, 36 m/s, warn, place 84 m from her, hull 0.38, hidden 0.0, off his nose 140, wind 48
+NOTE   59 s, me x -1919 z 2971 y 212 23 m/s hull 100 shots 11; she 238 m, 36 m/s, leave OPEN, place 75 m from her, hull 0.38, hidden 0.4, off his nose 95, wind 46
+NOTE   60 s, me x -1925 z 2955 y 211 23 m/s hull 100 shots 12; she 213 m, 38 m/s, leave OPEN, place 81 m from her, hull 0.38, hidden 1.2, off his nose 76, wind 43
+NOTE   61 s, me x -1925 z 2938 y 208 24 m/s hull 100 shots 12; she 189 m, 39 m/s, leave OPEN, place 90 m from her, hull 0.38, hidden 1.9, off his nose 55, wind 50
+NOTE   62 s, me x -1918 z 2922 y 205 25 m/s hull 100 shots 12; she 169 m, 39 m/s, leave OPEN, place 98 m from her, hull 0.38, hidden 2.6, off his nose 35, wind 57
+NOTE   62 s, me x -1907 z 2906 y 202 26 m/s hull 100 shots 12; she 150 m, 40 m/s, leave OPEN, place 114 m from her, hull 0.38, hidden 0.0, off his nose 45, wind 62
+FLOWN Please Bank Left, rocks expert 11: 240 s, ended false, steps at [25.4], falls 1 [["bolt", (-1794, 171, 3038), 200.4]], whistles 17, stopped by rock 5, hidden at most 9 s, her hull 0.38, my hits { "vesna": 6 }, spoken ["100", "110", "130", "140", "180", "170", "160", "190", "200", "210", "230"]
+CHECKS passed=1 failed=0
+exit 0 test_flights_bank.gd:test_trying 29 s

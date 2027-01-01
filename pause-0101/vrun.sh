@@ -1,0 +1,1 @@
+W=/tmp/claude-0/s/599889995537/scratchpad; cd $W; rm -f vrun.done; ./turn.sh bash vmake.sh >vrun.log 2>&1; SIZE=1000x1000 ./turn.sh sf/go.sh l2.txt 2>&1 | grep -vE "SAY t|at:|Pages" >>vrun.log; echo ok >vrun.done

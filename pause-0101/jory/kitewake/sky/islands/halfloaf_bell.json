@@ -1,0 +1,7 @@
+{
+  "makes": "The great bell in its tower, where flight 21 lets it down",
+  "seed": 5, "cell": 0.7,
+  "colours": {"rock_a": "#c9b08c", "rock_b": "#a08a6e", "crack": "#4a3530", "grass_a": "#93a850", "grass_b": "#6d8440", "wall": "#ffffff", "roof": "#eca182", "trim": "#7d5a3c"},
+  "grass_above": 900,
+  "props": [{"type": "one", "what": "great_bell", "at": [0, 12.4, 0], "yaw": 0}]
+}

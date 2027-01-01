@@ -1,0 +1,25 @@
+all 35 passed in 57 s
+s10: 13 SEE all kite-7f9493202e07 0 done 
+s43: 13 SEE all kite-7f9493202e07 0 done 
+s43big: 14 SEE all kite-7f9493202e07 0 done 
+probe full
+SEE whole 14.7
+SEE parts hide 0.1, scenery 0.0, close 0.0,   mirror 0.01,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.01, display.clear 0.2, flights 5.5, sound 0.1, harbour 9.9, keys 16, picture barnaby 12.0, picture pasco 10.8, picture maud 8.8, talk 1.3, pointer 0.2
+SEE whole 31.1
+SEE parts hide 0.1, scenery 0.0, close 0.0,   mirror 0.04,   air_sign 0.01,   prompt 0.00,   air_line 0.04,   lesson 0.00,   sheet 0.04, display.clear 0.3, flights 8.5, sound 0.0, harbour 12.8, keys 16, talk 2.2, pointer 0.1
+SEE whole 22.5
+SEE parts hide 0.0, scenery 0.0, close 0.0,   mirror 0.01,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.00, display.clear 0.1, flights 9.0, sound 0.0, harbour 11.4, keys 16, talk 0.9, pointer 10.3
+SEE whole 15.0
+SEE parts hide 0.0, scenery 0.0, close 0.0,   mirror 0.01,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.01, display.clear 0.1, flights 4.1, sound 0.0, harbour 10.0, keys 16, talk 0.7, pointer 7.8
+SEE all
+probe disp
+SEE whole 26.7
+SEE parts hide 0.0, scenery 0.0, close 0.0,   mirror 0.01,   slip_sign 0.00,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.00, display.clear 0.1, flights 4.2, sound 0.0, harbour 6.5, keys 16, picture barnaby 12.0, picture pasco 10.7, picture maud 8.6, talk 1.2, pointer 7.2
+SEE whole 39.5
+SEE parts hide 0.1, scenery 0.0, close 0.0,   mirror 0.05,   slip_sign 0.01,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.04, display.clear 0.3, flights 5.4, sound 0.1, harbour 9.4, keys 16, talk 0.9, pointer 0.7
+SEE whole 36.5
+SEE parts hide 0.0, scenery 0.0, close 0.0,   mirror 0.01,   slip_sign 0.01,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.00, display.clear 0.1, flights 4.3, sound 0.1, harbour 6.6, keys 16, talk 0.6, pointer 0.3
+SEE whole 66.7
+SEE parts hide 0.0, scenery 0.0, close 0.0,   mirror 0.01,   slip_sign 0.00,   air_sign 0.00,   prompt 0.00,   air_line 0.00,   lesson 0.00,   sheet 0.01, display.clear 0.1, flights 4.6, sound 0.1, harbour 6.7, keys 16, talk 0.7, pointer 8.1
+SEE all
+/dev/vda        252G   66G  3.6G  95% /

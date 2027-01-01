@@ -1,0 +1,401 @@
+{
+ "order": 23,
+ "title": "The Crack",
+ "about": "Dive through the Crack. Everybody is watching.",
+ "story": "a2_f23",
+ "next": "seven_doors",
+ "harbour": "doorstep",
+ "race_to": "sun",
+ "sea_level": 80,
+ "time_of_day": 14,
+ "crossbow": false,
+ "islands": [
+  "doorstep",
+  "doorstep_low",
+  "jory_ledge"
+ ],
+ "changes": {
+  "doorstep": {
+   "also": [
+    "watchers"
+   ]
+  }
+ },
+ "new_islands": {
+  "jory_ledge": {
+   "centre": [
+    -300,
+    122,
+    -320
+   ],
+   "radius": 18,
+   "depth": 42,
+   "also": [
+    "camp",
+    "camp_person"
+   ],
+   "note": "A bare ledge in the cloud north of Doorstep, where Jory's kite hangs."
+  }
+ },
+ "start": {
+  "position": [
+   -530,
+   290,
+   28
+  ],
+  "yaw": 76,
+  "pitch": 0,
+  "speed": 32
+ },
+ "air": [
+  {
+   "id": "white",
+   "kind": "cloud",
+   "at": [
+    -150,
+    210,
+    -460
+   ],
+   "size": [
+    520,
+    460,
+    520
+   ],
+   "note": "White against the back of the island, from the cloud sea to far above. Its near edge stays 30 m clear of the Crack's bay."
+  },
+  {
+   "id": "cliff_wind",
+   "kind": "warm",
+   "at": [
+    -150,
+    -460
+   ],
+   "radius": 260,
+   "lift": 1.8,
+   "top": 190,
+   "shows": "nothing: in the white nobody sees it. The wind that rises at the back of the island. It holds up whoever flies slowly and listens."
+  }
+ ],
+ "places": {
+  "over_crack": [
+   -385,
+   282,
+   -8
+  ],
+  "mouth": [
+   -260,
+   217,
+   -39
+  ],
+  "deep": [
+   -204,
+   190,
+   -49
+  ],
+  "bend": [
+   -171,
+   178,
+   -63
+  ],
+  "hall": [
+   -150,
+   169,
+   -95
+  ],
+  "sun": [
+   -81,
+   168,
+   -90
+  ],
+  "edge": [
+   80,
+   190,
+   -290
+  ],
+  "middle": [
+   -150,
+   185,
+   -460
+  ],
+  "cloth": [
+   -300,
+   134,
+   -320
+  ]
+ },
+ "bells": [
+  {
+   "id": "jory",
+   "who": "jory",
+   "place": [
+    -300,
+    134,
+    -320
+   ],
+   "silent": true
+  }
+ ],
+ "kites": [
+  {
+   "id": "jory",
+   "from": "behind",
+   "pilot": "racer",
+   "path": [
+    {
+     "fly": [
+      -309,
+      243,
+      -27
+     ],
+     "within": 18
+    },
+    {
+     "fly": [
+      -260,
+      217,
+      -39
+     ],
+     "within": 18
+    },
+    {
+     "fly": [
+      -234,
+      202,
+      -46
+     ],
+     "within": 18
+    },
+    {
+     "fly": [
+      -204,
+      190,
+      -49
+     ],
+     "within": 18
+    },
+    {
+     "fly": [
+      -171,
+      178,
+      -63
+     ],
+     "within": 18
+    },
+    {
+     "name": "inside",
+     "fly": [
+      -150,
+      169,
+      -95
+     ],
+     "within": 25
+    }
+   ],
+   "patience": 0,
+   "start": {
+    "position": [
+     -420,
+     290,
+     0
+    ],
+    "yaw": 76,
+    "speed": 30
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "dive",
+   "piece": "goto",
+   "place": "mouth",
+   "within": 35,
+   "goal": "a2_f23_goal",
+   "hint": "a2_f23_hint"
+  },
+  {
+   "id": "deep",
+   "piece": "goto",
+   "place": "deep",
+   "within": 35
+  },
+  {
+   "id": "bend",
+   "piece": "goto",
+   "place": "bend",
+   "within": 30
+  },
+  {
+   "id": "through",
+   "piece": "goto",
+   "place": "hall",
+   "within": 35
+  },
+  {
+   "id": "out",
+   "piece": "goto",
+   "place": "sun",
+   "within": 35
+  },
+  {
+   "id": "cheer",
+   "piece": "until",
+   "when": {
+    "after": "a2_f23_120",
+    "wait": 3
+   }
+  },
+  {
+   "id": "behind",
+   "piece": "until",
+   "when": [
+    {
+     "kite": "jory",
+     "reached": "inside"
+    },
+    {
+     "since": 16
+    }
+   ],
+   "music": "",
+   "checkpoint": {
+    "position": [
+     -20,
+     172,
+     -60
+    ],
+    "yaw": 115,
+    "speed": 30
+   }
+  },
+  {
+   "id": "silence",
+   "piece": "until",
+   "when": {
+    "after": "a2_f23_140"
+   },
+   "sound": "tear",
+   "others": {
+    "jory": {
+     "leaves": true
+    }
+   }
+  },
+  {
+   "id": "to_the_white",
+   "piece": "goto",
+   "place": "edge",
+   "within": 90,
+   "goal": "a2_f23_goal_2"
+  },
+  {
+   "id": "search",
+   "piece": "listen",
+   "bell": "jory",
+   "place": "middle",
+   "radius": 265,
+   "hint": "a2_f23_hint_2",
+   "checkpoint": {
+    "position": [
+     110,
+     195,
+     -250
+    ],
+    "yaw": 315,
+    "speed": 28
+   },
+   "within": 25
+  }
+ ],
+ "linger": 3,
+ "lines": [
+  {
+   "say": "a2_f23_210",
+   "when": {
+    "step": "search",
+    "back": 3,
+    "falls": 1
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f23_100",
+   "when": {
+    "near": "over_crack",
+    "within": 110
+   }
+  },
+  {
+   "say": "a2_f23_110",
+   "when": {
+    "step": "through",
+    "near": "hall",
+    "within": 95
+   },
+   "button": "spread"
+  },
+  {
+   "say": "a2_f23_120",
+   "when": {
+    "done": "out"
+   }
+  },
+  {
+   "say": "a2_f23_130",
+   "when": {
+    "step": "behind"
+   }
+  },
+  {
+   "say": "a2_f23_140",
+   "when": {
+    "step": "silence",
+    "since": 5
+   }
+  },
+  {
+   "say": "a2_f23_150",
+   "when": {
+    "step": "search",
+    "cloud": true
+   }
+  },
+  {
+   "say": "a2_f23_160",
+   "when": {
+    "covered": "own"
+   },
+   "repeat": 12,
+   "most": 2
+  },
+  {
+   "say": "a2_f23_170",
+   "when": {
+    "covered": "fast"
+   },
+   "repeat": 12,
+   "most": 2
+  },
+  {
+   "say": "a2_f23_180",
+   "when": {
+    "hears": 2
+   }
+  },
+  {
+   "say": "a2_f23_190",
+   "when": {
+    "after": "a2_f23_180",
+    "lost_bell": 12
+   },
+   "repeat": 25,
+   "most": 2
+  },
+  {
+   "say": "a2_f23_200",
+   "when": {
+    "near": "cloth",
+    "within": 45
+   }
+  }
+ ]
+}

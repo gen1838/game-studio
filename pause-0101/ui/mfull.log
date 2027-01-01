@@ -1,0 +1,14 @@
+kite-0e83e60650a2: flying the_letter. Please leave the computer alone until this ends, at most 9 minutes.
+kite-0e83e60650a2, llvmpipe (LLVM 20.1.2, 256 bits), Linux, window (1920, 1080), V-Sync off
+title: reading ahead took 5.2 s in 80 pictures, the longest 94 ms
+  FAILED: no picture at the title over 50 ms
+parts of a start, in ms (the start of the_letter below is a second one)
+  all models of the list: 576
+  one mesh of 15685 corners back from the graphics card: 0.73
+  all finished islands from the disk: 2497
+  building the_letter, time 1: 2400
+  building the_letter, time 2: 207
+  end of the_letter, time 1: flight_ended 0.1, clearing the world 1.2, ui.gd 11.8, rest until drawing, where the old world is let go 54.9, picture 60.8, picture 66.7, picture 64.2
+  end of the_letter, time 2: flight_ended 0.0, clearing the world 1.6, ui.gd 14.0, rest until drawing, where the old world is let go 38.5, picture 62.7, picture 61.7, picture 58.6
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+Results: /tmp/claude-0/s/599889995537/scratchpad/ui/full/kitewake/.tools/measure

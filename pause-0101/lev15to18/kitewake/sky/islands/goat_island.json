@@ -1,0 +1,675 @@
+{
+ "makes": "Wool for wing cloth, and cheese. Its boiler was taken away",
+ "seed": 41,
+ "cell": 1.7,
+ "triangles": [
+  70000,
+  13000
+ ],
+ "colours": {
+  "rock_a": "#b95d3f",
+  "rock_b": "#7d3c31",
+  "crack": "#38202b",
+  "grass_a": "#93a850",
+  "grass_b": "#6d8440",
+  "wall": "#ffffff",
+  "roof": "#a89886",
+  "roof_far": "#8a7660",
+  "trim": "#7d6248",
+  "rim": "#b5aa9b"
+ },
+ "band": 0.052,
+ "bare_walls": 1.6,
+ "turf_clear": 5.5,
+ "turf": [
+  14,
+  2.5
+ ],
+ "hill": {
+  "levels": [
+   0,
+   14,
+   28,
+   43,
+   58,
+   74,
+   90,
+   106
+  ],
+  "pow": 0.95,
+  "wobble": 0.08,
+  "wild": 0.3,
+  "wild_side": 3.1,
+  "soft": 4,
+  "blocks": [
+   0.052,
+   1.3,
+   1.7,
+   0.8
+  ]
+ },
+ "hills": {
+  "0": {
+   "drift": [ -16, -42
+   ],
+   "r1": 9
+  },
+  "1": {
+   "drift": [ -18, 30
+   ],
+   "r1": 10,
+   "levels": [ 0, 14, 29, 44, 60, 76, 93, 110, 126
+   ]
+  },
+  "2": {
+   "r": 40,
+   "r1": 17,
+   "h": 34,
+   "levels": [ 0, 17
+   ],
+   "pow": 0.9,
+   "wild_side": -1.57
+  }
+ },
+ "shelf": {
+  "blocks": [
+   0.052,
+   1.0,
+   1.2,
+   0.5
+  ]
+ },
+ "root": {
+  "rough": 0,
+  "pow": 0.62,
+  "drift": [
+   -10,
+   8
+  ],
+  "blocks": [
+   0.052,
+   2.4,
+   2.8,
+   1.0
+  ]
+ },
+ "streaks": [
+  [
+   34,
+   43,
+   -52,
+   40,
+   1.8
+  ],
+  [
+   36,
+   58,
+   50,
+   54,
+   2.2
+  ],
+  [
+   -14,
+   28,
+   -26,
+   26,
+   1.4
+  ],
+  [
+   20,
+   74,
+   72,
+   40,
+   1.8
+  ]
+ ],
+ "damp": 32,
+ "stones": [
+  "#a5614b",
+  "#96543f"
+ ],
+ "winch": "hand_winch",
+ "houses": {
+  "house_small": [
+   "goat_low",
+   "goat_store"
+  ],
+  "house_tall": [
+   "goat_tall"
+  ]
+ },
+ "machines": [
+  {
+   "type": "main_house",
+   "what": "goat_house",
+   "lit_when_closed": true,
+   "at": [ 36, 12
+   ],
+   "yaw": 0,
+   "earth": [ "#bd8263", 7.5, 7, 4.9, 3.0
+   ]
+  },
+  {
+   "type": "boiler_square",
+   "at": [ 38, -13
+   ],
+   "yaw": 0.12,
+   "size": 6
+  },
+  {
+   "type": "cistern",
+   "at": [ 34, -31
+   ],
+   "size": 3.6
+  },
+  {
+   "type": "earth",
+   "at": [ 84, 0
+   ],
+   "size": [ 11, 24
+   ],
+   "colour": "#bd8263"
+  },
+  {
+   "type": "lane",
+   "colour": "#bd8263",
+   "wide": 3.6,
+   "through": [ [  82,  0 ], [  62,  1 ], [  40,  2 ], [  14,  -1 ], [  -14,  1 ], [  -46,  -2 ], [  -65,  3 ]
+   ],
+   "houses": [ [  62,  1,  "low" ], [  66,  -1,  "tall" ], [  84,  1,  "low" ], [  97,  -1,  "low" ]
+   ],
+   "steam": 0.5,
+   "earth": "#bd8263"
+  },
+  {
+   "type": "lane",
+   "colour": "#bd8263",
+   "wide": 2.8,
+   "steam": 0.5,
+   "through": [ [  63,  0 ], [  62,  -18 ], [  52,  -40 ], [  42,  -58 ]
+   ],
+   "houses": [ [  15,  -1,  "low" ], [  25,  1,  "tall" ], [  29,  -1,  "low" ], [  42,  -1,  "tall" ], [  52,  -1,  "low" ]
+   ],
+   "earth": "#bd8263"
+  },
+  {
+   "type": "lane",
+   "colour": "#bd8263",
+   "wide": 2.8,
+   "steam": 0.5,
+   "through": [ [  62,  1 ], [  62,  20 ], [  54,  42 ], [  42,  60 ]
+   ],
+   "houses": [ [  17,  1,  "tall" ], [  29,  1,  "low" ], [  33,  -1,  "low" ], [  43,  1,  "low" ], [  55,  1,  "tall" ]
+   ],
+   "earth": "#bd8263"
+  },
+  {
+   "type": "lane",
+   "colour": "#bd8263",
+   "wide": 2.6,
+   "through": [ [  43,  11 ], [  48,  9 ], [  51,  2 ]
+   ]
+  },
+  {
+   "type": "pen",
+   "at": [ -77, 3
+   ],
+   "size": 11,
+   "yaw": 0,
+   "colour": "#a5624c"
+  },
+  {
+   "type": "rope_bridge",
+   "x": -14,
+   "y": 36
+  },
+  {
+   "type": "lane",
+   "colour": "#bd8263",
+   "wide": 2.4,
+   "through": [ [  42,  60 ], [  39,  80 ], [  35,  102 ], [  33,  124 ], [  26,  146 ]
+   ]
+  },
+  {
+   "type": "round_stair",
+   "axis": [ -10, 124
+   ],
+   "far": 46,
+   "climb": [ 0, 32
+   ],
+   "start": 0.62,
+   "way": -1,
+   "grade": 0.62
+  },
+  {
+   "type": "round_stair",
+   "axis": [ -12, 69
+   ],
+   "far": 60,
+   "climb": [ 29, 44
+   ],
+   "start": 0.18,
+   "way": -1,
+   "grade": 0.62
+  },
+  {
+   "type": "round_stair",
+   "axis": [ -13, 71
+   ],
+   "far": 60,
+   "climb": [ 44, 60
+   ],
+   "start": -0.7,
+   "way": 1,
+   "grade": 0.62
+  },
+  {
+   "type": "homesteads",
+   "kinds": [ "goat_low"
+   ],
+   "count": 1,
+   "x": [ 29.1, 34.1
+   ],
+   "z": [ -95.1, -90.1
+   ],
+   "y": [ 12.8, 15.6
+   ],
+   "face": [ 260, 0
+   ],
+   "clear": 9,
+   "slope": 2.4,
+   "steam": 1,
+   "earth": "#bd8263",
+   "seed": 41
+  },
+  {
+   "type": "homesteads",
+   "kinds": [ "goat_tall"
+   ],
+   "count": 1,
+   "x": [ 16.5, 21.5
+   ],
+   "z": [ -107.4, -102.4
+   ],
+   "y": [ 26.8, 29.6
+   ],
+   "face": [ 260, 0
+   ],
+   "clear": 9,
+   "slope": 2.4,
+   "steam": 1,
+   "earth": "#bd8263",
+   "seed": 42
+  },
+  {
+   "type": "homesteads",
+   "kinds": [ "goat_store"
+   ],
+   "count": 1,
+   "x": [ 21.5, 26.5
+   ],
+   "z": [ -90.2, -85.2
+   ],
+   "y": [ 41.8, 44.6
+   ],
+   "face": [ 260, 0
+   ],
+   "clear": 9,
+   "slope": 2.4,
+   "steam": 1,
+   "earth": "#bd8263",
+   "seed": 43
+  },
+  {
+   "type": "homesteads",
+   "kinds": [ "goat_low"
+   ],
+   "count": 1,
+   "x": [ 23.9, 28.9
+   ],
+   "z": [ 82.4, 87.4
+   ],
+   "y": [ 27.8, 30.6
+   ],
+   "face": [ 260, 0
+   ],
+   "clear": 9,
+   "slope": 2.4,
+   "steam": 1,
+   "earth": "#bd8263",
+   "seed": 44
+  },
+  {
+   "type": "homesteads",
+   "kinds": [ "goat_tall"
+   ],
+   "count": 1,
+   "x": [ 4.5, 9.5
+   ],
+   "z": [ 36.3, 41.3
+   ],
+   "y": [ 42.8, 45.6
+   ],
+   "face": [ 260, 0
+   ],
+   "clear": 9,
+   "slope": 2.4,
+   "steam": 1,
+   "earth": "#bd8263",
+   "seed": 45
+  },
+  {
+   "type": "homesteads",
+   "kinds": [ "goat_store"
+   ],
+   "count": 1,
+   "x": [ 14.0, 19.0
+   ],
+   "z": [ 80.7, 85.7
+   ],
+   "y": [ 58.8, 61.6
+   ],
+   "face": [ 260, 0
+   ],
+   "clear": 9,
+   "slope": 2.4,
+   "steam": 1,
+   "earth": "#bd8263",
+   "seed": 46
+  }
+ ],
+ "props": [
+  {
+   "type": "steps",
+   "rail": true,
+   "count": 96,
+   "climb": 43,
+   "start": 0.75,
+   "legs": [ 0.75, 0.7, 0.8
+   ]
+  },
+  {
+   "type": "scatter",
+   "what": "goat",
+   "count": 11,
+   "x": [ -85, -69
+   ],
+   "z": [ -5, 11
+   ],
+   "y": [ -3, 4
+   ],
+   "slope": 1.4,
+   "size": [ 1.2, 1.6
+   ],
+   "clear": 2
+  },
+  {
+   "type": "scatter",
+   "what": "goat",
+   "count": 40,
+   "x": [ -80, 50
+   ],
+   "z": [ -130, 130
+   ],
+   "y": [ 12, 150
+   ],
+   "slope": 2.4,
+   "size": [ 1.2, 1.7
+   ],
+   "clear": 2,
+   "group": 4,
+   "near": 5
+  },
+  {
+   "type": "scatter",
+   "what": "goat",
+   "count": 6,
+   "x": [ 20, 80
+   ],
+   "z": [ -60, 60
+   ],
+   "y": [ -3, 4
+   ],
+   "slope": 1.4,
+   "size": [ 1.1, 1.5
+   ],
+   "clear": 3
+  },
+  {
+   "type": "rim",
+   "gap": 4.0
+  },
+  {
+   "type": "one",
+   "what": "pennant",
+   "at": [ 70, -46
+   ],
+   "size": 13
+  },
+  {
+   "type": "one",
+   "what": "pennant",
+   "at": [ 70, 46
+   ],
+   "size": 13
+  }
+ ],
+ "last": [
+  {
+   "type": "wayside",
+   "every": 2,
+   "away": [ 2.6, 7
+   ],
+   "stone": "#a9705a",
+   "flowers": [ "#f3ead0", "#e9c95a", "#d98a9a"
+   ]
+  },
+  {
+   "type": "roots",
+   "count": 34,
+   "y": [ -30, -9
+   ],
+   "size": [ 4, 8
+   ]
+  },
+  {
+   "type": "lip",
+   "size": [ 0.7, 1.5
+   ]
+  }
+ ],
+ "clay_earth": true,
+ "deck_wear": {
+  "boards": "#8f7862",
+  "lies": "#c08a6c",
+  "reach": 2.2,
+  "spots": "#6d5646",
+  "many": 0.3
+ },
+ "decks": {
+  "runa": "planks"
+ },
+ "extra": [
+  {
+   "kind": "shelf",
+   "at": [ -10, 0, 118
+   ],
+   "r": 49,
+   "h": 10,
+   "wobble": 4,
+   "soft": 3,
+   "blocks": [ 0.052, 1.0, 1.2, 0.5
+   ]
+  },
+  {
+   "kind": "root",
+   "at": [ -10, -5, 114
+   ],
+   "r": 44,
+   "h": 78,
+   "pow": 0.7,
+   "drift": [ 0, -46
+   ],
+   "rough": 0,
+   "soft": 4,
+   "blocks": [ 0.052, 2.4, 2.8, 1.0
+   ]
+  },
+  {
+   "kind": "slab",
+   "at": [ 31.6, 9.4, -92.6
+   ],
+   "size": [ 7.6, 5.0, 7.0
+   ],
+   "yaw": -31.5,
+   "wobble": 1.2,
+   "soft": 3
+  },
+  {
+   "kind": "root",
+   "at": [ 29.1, 6, -91.0
+   ],
+   "r": 8.5,
+   "h": 13,
+   "pow": 0.8,
+   "rough": 0,
+   "drift": [ -6.0, 3.7
+   ],
+   "soft": 3
+  },
+  {
+   "kind": "slab",
+   "at": [ 19.0, 23.4, -104.9
+   ],
+   "size": [ 7.6, 5.0, 7.0
+   ],
+   "yaw": -48.7,
+   "wobble": 1.2,
+   "soft": 3
+  },
+  {
+   "kind": "root",
+   "at": [ 17.1, 20, -102.6
+   ],
+   "r": 8.5,
+   "h": 13,
+   "pow": 0.8,
+   "rough": 0,
+   "drift": [ -4.6, 5.3
+   ],
+   "soft": 3
+  },
+  {
+   "kind": "slab",
+   "at": [ 24.0, 38.4, -87.7
+   ],
+   "size": [ 7.6, 5.0, 7.0
+   ],
+   "yaw": -20.1,
+   "wobble": 1.2,
+   "soft": 3
+  },
+  {
+   "kind": "root",
+   "at": [ 21.2, 35, -86.6
+   ],
+   "r": 8.5,
+   "h": 13,
+   "pow": 0.8,
+   "rough": 0,
+   "drift": [ -6.6, 2.4
+   ],
+   "soft": 3
+  },
+  {
+   "kind": "slab",
+   "at": [ 26.4, 24.4, 84.9
+   ],
+   "size": [ 7.6, 5.0, 7.0
+   ],
+   "yaw": 24.1,
+   "wobble": 1.2,
+   "soft": 3
+  },
+  {
+   "kind": "root",
+   "at": [ 23.7, 21, 83.6
+   ],
+   "r": 8.5,
+   "h": 13,
+   "pow": 0.8,
+   "rough": 0,
+   "drift": [ -6.4, -2.9
+   ],
+   "soft": 3
+  },
+  {
+   "kind": "slab",
+   "at": [ 7.0, 39.4, 38.8
+   ],
+   "size": [ 7.6, 5.0, 7.0
+   ],
+   "yaw": -57.3,
+   "wobble": 1.2,
+   "soft": 3
+  },
+  {
+   "kind": "root",
+   "at": [ 5.4, 36, 41.3
+   ],
+   "r": 8.5,
+   "h": 13,
+   "pow": 0.8,
+   "rough": 0,
+   "drift": [ -3.8, 5.9
+   ],
+   "soft": 3
+  },
+  {
+   "kind": "slab",
+   "at": [ 16.5, 55.4, 83.2
+   ],
+   "size": [ 7.6, 5.0, 7.0
+   ],
+   "yaw": 17.2,
+   "wobble": 1.2,
+   "soft": 3
+  },
+  {
+   "kind": "root",
+   "at": [ 13.6, 52, 82.3
+   ],
+   "r": 8.5,
+   "h": 13,
+   "pow": 0.8,
+   "rough": 0,
+   "drift": [ -6.7, -2.1
+   ],
+   "soft": 3
+  }
+ ],
+ "bounds": [
+  [
+   -70,
+   -100,
+   60
+  ],
+  [
+   56,
+   45,
+   182
+  ]
+ ],
+ "turf_tufts": [
+  "#a9c464",
+  "#98b558"
+ ],
+ "limewash": [
+  [
+   -4.5,
+   -1,
+   0.8,
+   0.7
+  ]
+ ]
+}

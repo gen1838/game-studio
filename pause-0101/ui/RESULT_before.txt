@@ -1,0 +1,69 @@
+== display: tests
+kite-41bc75afaae9, the working tree, ready after 40.9 s
+FAIL test_ui_flight.gd:test_the_red_stroke_has_a_place
+     (1280, 720), text 1.0, below, help always: the numbers' paint is not covered
+     (1280, 720), text 1.0, below, help never: the numbers' paint is not covered
+     (1280, 800), text 1.0, below, help never: the numbers' paint is not covered
+1 FAILED, 74 passed in 94 s
+== display: pictures
+SNAP hd_step_done
+SEE bolts before the first whistle: false, the flight says false
+kite-b1e0784ea2fd 1 done
+
+SNAP film 0 shown 0.0 gone 1.0
+SNAP film 1 shown 0.55555555555556 gone 0.0
+SNAP film 2 shown 1.0 gone 0.0
+SNAP film 3 shown 1.0 gone 0.0
+SNAP film 4 shown 1.0 gone 0.0
+SNAP film 5 shown 1.0 gone 0.0
+SNAP film 6 shown 1.0 gone 0.55555555555556
+SNAP film 7 shown 1.0 gone 1.0
+SEE all
+kite-b1e0784ea2fd 0 done
+== frame time: main with the lamps, then the new display (old_, new_)
+kite-e18e852fdcb2: flying the_letter. Please leave the computer alone until this ends, at most 9 minutes.
+kite-e18e852fdcb2, llvmpipe (LLVM 20.1.2, 256 bits), Linux, window (1920, 1080), V-Sync off
+title: reading ahead took 6.9 s in 79 pictures, the longest 139 ms
+  FAILED: no picture at the title over 50 ms
+parts of a start, in ms (the start of the_letter below is a second one)
+  all models of the list: 574
+  one mesh of 15685 corners back from the graphics card: 0.65
+  all finished islands from the disk: 2166
+  end of the_letter, time 1: flight_ended 0.1, clearing the world 0.9, ui.gd 12.1, rest until drawing, where the old world is let go 40.4, picture 60.0, picture 62.8, picture 61.5
+  end of the_letter, time 2: flight_ended 0.1, clearing the world 1.4, ui.gd 19.5, rest until drawing, where the old world is let go 36.0, picture 82.6, picture 88.6, picture 82.5
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+Results: /tmp/claude-0/s/599889995537/scratchpad/ui/full/kitewake/.tools/measure
+kite-41bc75afaae9: flying the_letter. Please leave the computer alone until this ends, at most 9 minutes.
+kite-41bc75afaae9, llvmpipe (LLVM 20.1.2, 256 bits), Linux, window (1920, 1080), V-Sync off
+title: reading ahead took 7.0 s in 79 pictures, the longest 125 ms
+  FAILED: no picture at the title over 50 ms
+parts of a start, in ms (the start of the_letter below is a second one)
+  all models of the list: 573
+  one mesh of 15685 corners back from the graphics card: 0.65
+  all finished islands from the disk: 2173
+  end of the_letter, time 1: flight_ended 0.0, clearing the world 0.8, ui.gd 16.6, rest until drawing, where the old world is let go 74.7, picture 105.3, picture 80.0, picture 80.9
+  end of the_letter, time 2: flight_ended 0.0, clearing the world 1.6, ui.gd 30.0, rest until drawing, where the old world is let go 37.8, picture 96.6, picture 89.7, picture 84.2
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+Results: /tmp/claude-0/s/599889995537/scratchpad/ui/disp/kitewake/.tools/measure
+== sheets and colours
+see_hd.jpg (2560, 2520) 26 pictures
+see_hd150.jpg (2560, 1440) 14 pictures
+see_w.jpg (1920, 540) 6 pictures
+no pictures for /tmp/claude-0/s/599889995537/scratchpad/ui/see_s10.jpg
+no pictures for /tmp/claude-0/s/599889995537/scratchpad/ui/see_s43.jpg
+no pictures for /tmp/claude-0/s/599889995537/scratchpad/ui/see_s43big.jpg
+see_film.jpg (3200, 900) 8 pictures
+hd_right        normal  word on red 6.5, red against what is round it 5.0, against blue paint 1.5
+hd_right        protan  word on red 8.3, red against what is round it 6.7, against blue paint 1.1
+hd_right        deutan  word on red 5.7, red against what is round it 4.3, against blue paint 1.8
+hd_right        tritan  word on red 6.2, red against what is round it 4.8, against blue paint 1.6
+hd_right_dusk   normal  word on red 6.5, red against what is round it 3.2, against blue paint 1.5
+hd_right_dusk   protan  word on red 8.3, red against what is round it 4.1, against blue paint 1.1
+hd_right_dusk   deutan  word on red 5.7, red against what is round it 2.8, against blue paint 1.8
+hd_right_dusk   tritan  word on red 6.2, red against what is round it 3.0, against blue paint 1.6
+hd_right_night  normal  word on red 5.1, red against what is round it 1.2, against blue paint 2.8
+hd_right_night  protan  word on red 6.7, red against what is round it 1.2, against blue paint 2.0
+hd_right_night  deutan  word on red 4.4, red against what is round it 1.4, against blue paint 3.3
+hd_right_night  tritan  word on red 4.9, red against what is round it 1.2, against blue paint 2.8
+/dev/vda        252G   64G  5.1G  93% /
+over

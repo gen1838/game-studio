@@ -1,0 +1,22 @@
+== tests
+kite-da2e29cd41ae, the working tree, ready after 31.0 s
+all 80 passed in 182 s
+== pictures
+hd: 26 pictures, SEE all kite-3a0acbdaa08c 0 done
+hd150: 14 pictures, SEE all kite-3a0acbdaa08c 0 done
+w: 13 pictures, SEE all kite-3a0acbdaa08c 0 done
+s10: 13 pictures, SEE all kite-3a0acbdaa08c 0 done
+s43: 13 pictures, SEE all kite-3a0acbdaa08c 0 done
+s43big: 14 pictures, SEE all kite-3a0acbdaa08c 0 done
+time: 0 pictures, SEE all kite-3a0acbdaa08c 0 done
+SEE time, speech and goal: on average 995 us, worst 5680 us
+SEE time, the attack's first 60 pictures: on average 756 us, worst 3405 us
+SEE all
+kite-3a0acbdaa08c 0 done
+== frame time: bb7f1ec (full), then with the new display (disp)
+full load average: 9.24, 8.24, 8.72
+  end of the_letter, time 1: flight_ended 0.1, clearing the world 1.2, ui.gd 11.8, rest until drawing, where the old world is let go 54.9, picture 60.8, picture 66.7, picture 64.2
+  end of the_letter, time 2: flight_ended 0.0, clearing the world 1.6, ui.gd 14.0, rest until drawing, where the old world is let go 38.5, picture 62.7, picture 61.7, picture 58.6
+disp load average: 9.71, 9.09, 8.89
+  end of the_letter, time 1: flight_ended 0.2, clearing the world 2.0, ui.gd 10.7, rest until drawing, where the old world is let go 65.4, picture 118.4, picture 115.3, picture 124.7
+  end of the_letter, time 2: flight_ended 0.2, clearing the world 3.4, ui.gd 46.0, rest until drawing, where the old world is let go 99.8, picture 177.7, picture 160.2, picture 210.0

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad/v33; nice timeout 1200 node kitewake/tools/test.mjs --own pilots,flights,rules --only test_pilots_metal,test_pilots_raiders,test_pilots_twelve 2>&1 | tail -30

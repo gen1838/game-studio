@@ -1,0 +1,6 @@
+import {launchClean,untilPhase} from '/home/user/game-studio/tests/lib.mjs';
+const S='/tmp/claude-0/s/599889995537/scratchpad/';const [b]=process.argv.slice(2);
+const box=(p)=>p.evaluate(()=>{const r=Object.fromEntries(['dash','pause','menu','main','again','sound'].map(i=>{const q=document.getElementById(i).getBoundingClientRect();return[i,q.width?[q.left,q.top,q.right,q.bottom].map(Math.round):null]}));const hit=(a,b)=>a&&b&&a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];return JSON.stringify({overlap:[hit(r.dash,r.menu),hit(r.dash,r.pause)],...r})});
+await Promise.all([[640,360,1],[360,640,1],[360,640,2],[640,360,2],[1280,720,1],[800,600,1]].map(async([w,h,z])=>{const g=await launchClean(`/home/user/game-studio/builds/${b}/index.html`,{width:w,height:h});const p=await g.open();
+await p.evaluate(z=>document.documentElement.style.fontSize=z*100+'%',z);await p.waitForTimeout(100);const n=`l${w}x${h}x${z}`;await p.screenshot({path:S+n+'-t.png'});
+await p.keyboard.press('Enter');await untilPhase(p,'playing');await p.keyboard.press('Space');await p.waitForTimeout(250);await p.screenshot({path:S+n+'-g.png'});const a=await box(p);await p.keyboard.press('KeyP');await p.waitForTimeout(100);await p.screenshot({path:S+n+'-p.png'});console.log(n,'\n play',a,'\n pause',await box(p));await g.close()}));

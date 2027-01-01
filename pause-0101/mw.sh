@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/599889995537/scratchpad; bash job.sh $1 "bash mj.sh $1 '$2' '$3'"; [ -e mydone/$1.ok ] && { grep "MAUD\|FAIL\|ERROR" mydone/$1.out|cut -c1-230;  grep -a NOTE keep/maud_t.txt | cut -c6-170 | awk 'NR%4==0' | head -${4:-60}; }; cat mydone/5[3-9].out mydone/6*.out 2>/dev/null

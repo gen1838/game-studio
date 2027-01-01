@@ -1,0 +1,116 @@
+{
+ "makes": "Nothing. A hard core of the red beds that Mind the Goat stands on; the soft rock between has fallen. Its limewashed rings are counted by the wool pilots: rock 2 from the island",
+ "seed": 52,
+ "cell": 1.7,
+ "triangles": [
+  34000,
+  7000
+ ],
+ "colours": {
+  "rock_a": "#b95d3f",
+  "rock_b": "#7d3c31",
+  "crack": "#38202b",
+  "grass_a": "#93a850",
+  "grass_b": "#6d8440",
+  "wall": "#ffffff",
+  "roof": "#a89886",
+  "trim": "#7d6248",
+  "rim": "#b5aa9b"
+ },
+ "band": 0.052,
+ "bare_walls": 1.6,
+ "turf": [
+  14,
+  2.5
+ ],
+ "damp": 20,
+ "own_hills": true,
+ "turf_tufts": [
+  "#a9c464",
+  "#98b558"
+ ],
+ "extra": [
+  {
+   "kind": "hill",
+   "at": [ 0, -18, 0
+   ],
+   "r": 43.4,
+   "r1": 29.2,
+   "h": 105,
+   "pow": 1.0,
+   "wobble": 0.02,
+   "wild": 0.25,
+   "wild_side": 2.6,
+   "soft": 4,
+   "levels": [ 0, 15, 33, 45, 60, 72, 87
+   ],
+   "blocks": [ 0.052, 0.8, 0.9, 0.6
+   ]
+  }
+ ],
+ "shelf": null,
+ "root": {
+  "at": [
+   0,
+   -19,
+   0
+  ],
+  "h": 48,
+  "r": 39,
+  "rough": 0,
+  "pow": 0.5,
+  "drift": [
+   7,
+   9
+  ],
+  "blocks": [
+   0.052,
+   1.4,
+   1.8,
+   0.8
+  ]
+ },
+ "limewash": [
+  [
+   31.8,
+   34.2,
+   0.95,
+   0.4
+  ],
+  [
+   39.8,
+   42.2,
+   0.95,
+   0.4
+  ]
+ ],
+ "props": [
+  {
+   "type": "scatter",
+   "what": "bush",
+   "count": 7,
+   "x": [ -24, 24
+   ],
+   "z": [ -24, 24
+   ],
+   "y": [ 80, 88
+   ],
+   "slope": 2,
+   "size": [ 0.9, 1.8
+   ],
+   "colour": [ "#7d8a48", "#93a050"
+   ],
+   "clear": 4
+  },
+  {
+   "type": "hanging",
+   "count": 14,
+   "y": [ -14, -3
+   ],
+   "size": [ 4, 9
+   ],
+   "colour": [ "#6d8440", "#7f8a4c"
+   ]
+  }
+ ]
+}

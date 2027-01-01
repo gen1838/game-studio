@@ -1,0 +1,22 @@
+{
+  "makes": "Nothing. A piece of Doorstep's cliff that broke off long ago, bare, with one broken tooth of rock",
+  "seed": 23,
+  "colours": {"rock_a": "#b8a27e", "rock_b": "#8f7a60", "crack": "#3d334a", "grass_a": "#aeb769", "grass_b": "#7f9150", "wall": "#f7f4e8", "roof": "#dfc387", "trim": "#7ea4b8"},
+  "band": 0.07,
+  "cell": 0.8,
+  "triangles": [9000, 1800],
+  "shelf": {"r": 14.5, "blocks": [0.07, 1.0, 1.2, 0.5]},
+  "root": {"rough": 0, "r": 15.5, "drift": [5, -4], "pow": 0.62, "blocks": [0.07, 2.0, 2.4, 0.8]},
+  "limewash": [],
+  "damp": 6,
+  "bounds": [[-20, -4, -20], [20, 18, 20]],
+  "extra": [
+    {"kind": "slab", "at": [-1, 1, -8], "size": [7.5, 2.2, 3.4], "yaw": 8, "wobble": 0.7, "rough": 0.5, "bed": 2.6, "soft": 1.2},
+    {"kind": "slab", "at": [-2.2, 5, -7.6], "size": [4.2, 3.4, 2.3], "yaw": -10, "wobble": 0.5, "rough": 0.5, "bed": 2.6, "soft": 1.0},
+    {"kind": "slab", "at": [-1.2, 10, -6.4], "size": [2.1, 4, 1.7], "yaw": 14, "wobble": 0.4, "rough": 0.4, "bed": 2.6, "soft": 1.0},
+    {"kind": "slab", "at": [0.2, 12.6, -5.2], "size": [1.5, 1.0, 1.9], "yaw": 20, "wobble": 0.3, "rough": 0.3, "bed": 2.6, "soft": 0.8},
+    {"kind": "slab", "at": [9.5, 0.6, -4.5], "size": [2.0, 1.3, 1.5], "yaw": 35, "soft": 0.5},
+    {"kind": "slab", "at": [-10.5, 0.4, -2.5], "size": [1.4, 0.9, 1.8], "yaw": -25, "soft": 0.5}
+  ],
+  "props": []
+}

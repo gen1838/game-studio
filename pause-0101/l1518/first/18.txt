@@ -1,0 +1,6 @@
+== test_flights_bank.gd:test_trying
+FLOWN Please Bank Left, rocks clumsy 1: 107 s, ended true, steps at [25.5, 103.7], falls 0 [], whistles 5, stopped by rock 1, hidden at most 5 s, her hull 0.00, my hits { "vesna": 7 }, spoken ["100", "110", "130", "140", "180", "160", "190", "170", "200", "210", "220"]
+FLOWN Please Bank Left, rocks beginner 1: 214 s, ended true, steps at [25.4, 210.3], falls 0 [], whistles 23, stopped by rock 9, hidden at most 10 s, her hull 0.00, my hits { "vesna": 10 }, spoken ["100", "110", "130", "140", "180", "160", "190", "200", "210", "170", "220"]
+FLOWN Please Bank Left, rocks expert 1: 106 s, ended true, steps at [25.3, 102.6], falls 0 [], whistles 6, stopped by rock 1, hidden at most 8 s, her hull 0.00, my hits { "vesna": 9 }, spoken ["100", "110", "130", "140", "180", "170", "190", "160", "200", "210", "220"]
+CHECKS passed=1 failed=0
+exit 0 test_flights_bank.gd:test_trying 54 s

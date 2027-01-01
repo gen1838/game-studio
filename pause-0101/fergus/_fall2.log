@@ -1,0 +1,21 @@
+rounds 9 best round left 14
+cowl lifted at most 78 mm
+rounds 9 best round left 7
+cowl lifted at most 78 mm
+rounds 9 best round left 100
+nothing painted fold [-0.72082098  4.66553705]
+tris 29978 [('pilot cloak', 3388), ('pilot fold', 2530), ('head hood', 2212), ('head skull', 1998), ('pilot leg', 1490), ('pilot coat', 1428), ('head braid', 1250), ('head beard', 1164), ('pilot sleeve', 1144), ('pilot finger', 976), ('pilot shirt', 882), ('pilot bag', 816), ('head glint', 760), ('head wisp', 746), ('pilot shoe', 712), ('pilot cowl', 692), ('pilot cuff', 568), ('head mass', 568), ('head ear', 556), ('pilot flap', 544), ('head rim', 476), ('pilot forearm', 424), ('pilot button', 416), ('pilot strap', 384), ('pilot palm', 384), ('pilot collar', 364), ('pilot lace', 312), ('pilot belt', 288), ('pilot stitch', 288), ('head fold', 278)]
+nothing painted fold [-0.72082098  4.66553705]
+nothing painted fold [-0.72082098  4.66553705]
+nothing painted fold [-0.72082098  4.66553705]
+nothing painted fold [-0.72082098  4.66553705]
+CROSSED sleeve    cowl      rope                100 places, 571 mm wide, about (-0.05 -0.12 1.40)
+CROSSED coat      sleeve    stand                 8 places, 342 mm wide, about (0.13 -0.04 1.19)
+CROSSED coat      sleeve    hang                  8 places, 32 mm wide, about (-0.15 -0.37 1.00)
+hidden places 1167
+2 pairs cross
+nothing painted fold [-0.72082098  4.66553705]
+stand | lining through its own cloth: at most (215, 30, -20, [0.17, -0.04, 1.07]) | lower layer through 2 {'coat lining': (1, [(26, 0, -20, [0.15, -0.07, 1.12])]), 'cowl': (1, [(11, 30, 5, [0.06, -0.05, 1.43])])}
+sorry | lining through its own cloth: at most (41, -30, -20, [-0.25, 0.28, 0.47]) | lower layer through 0 {}
+hang | lining through its own cloth: at most (909, -90, 35, [-0.18, -0.26, 1.06]) | lower layer through 75 {'cloak lining': (74, [(35, -90, 35, [-0.19, -0.23, 1.02]), (34, -90, 5, [-0.19, -0.23, 1.02]), (31, -120, 35, [-0.19, -0.23, 1.02]), (30, 150, 5, [0.32, -0.18, 0.9])]), 'coat lining': (1, [(20, -30, 5, [-0.1, -0.29, 1.07])])}
+rope | lining through its own cloth: at most (1202, -120, 5, [0.3, 0.2, 0.57]) | lower layer through 64 {'cloak lining': (54, [(36, 0, 35, [-0.19, -0.12, 1.05]), (32, -90, 5, [-0.19, -0.11, 1.01]), (28, -90, 35, [-0.19, -0.11, 1.01]), (28, -90, -20, [-0.19, -0.11, 1.01])]), 'coat lining': (10, [(5, 60, 5, [0.24, -0.09, 0.56]), (5, 60, -20, [0.23, -0.1, 0.55]), (5, 30, 5, [0.24, -0.09, 0.56]), (5, 30, -20, [0.23, -0.1, 0.55])])}

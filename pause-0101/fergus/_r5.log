@@ -1,0 +1,26 @@
+nothing painted fold [-0.72082098  4.66553705]
+near 29984
+nothing painted fold [-0.72082098  4.66553705]
+(2400, 3850)
+CROSSED sleeve    cowl      rope                100 places, 571 mm wide, about (-0.05 -0.12 1.40)
+CROSSED shirt     coat      stand                 1 places, 0 mm wide, about (-0.07 -0.15 1.27)
+CROSSED shirt     coat      sorry                 1 places, 0 mm wide, about (-0.07 -0.17 1.25)
+CROSSED shirt     coat      hang                  5 places, 205 mm wide, about (0.06 -0.41 1.00)
+CROSSED shirt     coat      rope                 20 places, 224 mm wide, about (0.04 -0.09 1.33)
+CROSSED shirt     coat      stand > sorry 0.50    1 places, 0 mm wide, about (-0.07 -0.16 1.26)
+CROSSED coat      sleeve    stand                 7 places, 82 mm wide, about (0.17 -0.03 1.20)
+CROSSED coat      sleeve    hang                  9 places, 32 mm wide, about (-0.15 -0.37 1.00)
+hidden places 1275
+3 pairs cross
+nothing painted fold [-0.72082098  4.66553705]
+stand | lining through its own cloth: at most (226, 30, -20, [0.15, -0.07, 1.12]) | lower layer through 2 {'coat lining'
+sorry | lining through its own cloth: at most (45, 30, -20, [-0.41, 0.05, 0.49]) | lower layer through 0 {}
+hang | lining through its own cloth: at most (935, -90, 35, [-0.2, -0.29, 1.05]) | lower layer through 77 {'cloak lining
+rope | lining through its own cloth: at most (1203, -120, 5, [0.3, 0.2, 0.57]) | lower layer through 64 {'cloak lining':
+grips [(0.325, -0.789, -0.014), (-0.325, -0.789, -0.014)]
+out/fergus_pilot.glb 1264 kB {'far_head': 1238, 'far_pilot': 2550, 'head': 10262, 'pilot': 19694} 33744
+out/fergus_still.glb 1047 kB {'head': 10262, 'pilot': 19722} 29984
+out/fergus_turn.glb 1045 kB {'head': 10262, 'pilot': 19694} 29956
+out/fergus_sorry.glb 1047 kB {'head': 10262, 'pilot': 19722} 29984
+out/fergus_rope.glb 1062 kB {'head': 10262, 'pilot': 20006} 30268
+[('far_head', 1238), ('far_pilot', 2550), ('head', 10262), ('pilot', 19694)]

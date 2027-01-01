@@ -1,0 +1,41 @@
+== test_flights_soup.gd:test_soup
+FLOWN Soup, expert 1: 72 s, ended true, steps at [14.2, 31.4, 45.1, 70.0], caught 1, falls 0 []
+FLOWN Soup, expert 2: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.0], caught 1, falls 0 []
+FLOWN Soup, expert 3: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.0], caught 1, falls 0 []
+FLOWN Soup, expert 4: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.0], caught 1, falls 0 []
+FLOWN Soup, expert 5: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.0], caught 1, falls 0 []
+FLOWN Soup, beginner 1: 60 s, ended true, steps at [14.2, 24.8, 38.5, 58.5], caught 0, falls 0 []
+FLOWN Soup, beginner 2: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.3], caught 1, falls 0 []
+FLOWN Soup, beginner 3: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.3], caught 1, falls 0 []
+FLOWN Soup, beginner 4: 72 s, ended true, steps at [14.2, 31.4, 45.0, 70.3], caught 1, falls 0 []
+FLOWN Soup, beginner 5: 60 s, ended true, steps at [14.2, 24.8, 38.5, 58.5], caught 0, falls 0 []
+FLOWN Soup, clumsy 1: 71 s, ended true, steps at [14.2, 24.8, 43.7, 68.9], caught 1, falls 0 []
+FLOWN Soup, clumsy 2: 60 s, ended true, steps at [14.2, 24.8, 38.5, 58.5], caught 0, falls 0 []
+FLOWN Soup, clumsy 3: 60 s, ended true, steps at [14.2, 24.8, 38.5, 58.5], caught 0, falls 0 []
+FLOWN Soup, clumsy 4: 68 s, ended true, steps at [21.4, 32.1, 45.7, 65.7], caught 1, falls 0 []
+FLOWN Soup, clumsy 5: 71 s, ended true, steps at [14.2, 24.8, 43.7, 68.6], caught 1, falls 0 []
+CHECKS passed=1 failed=0
+exit 0 test_flights_soup.gd:test_soup 120 s
+== test_flights_soup.gd:test_only_behind
+FLOWN Soup, only behind her: 60 s, ended false, steps at [], caught 8, falls 0 []
+FLOWN Soup, only behind her, from between: 45 s, ended false, steps at [], caught 6, falls 0 []
+FLOWN Soup, only behind her, from last: 45 s, ended false, steps at [], caught 6, falls 0 []
+CHECKS passed=1 failed=0
+exit 0 test_flights_soup.gd:test_only_behind 21 s
+== test_flights_soup.gd:test_clouds
+FLOWN Soup, hides in the clouds 1: 86 s, ended true, steps at [14.2, 44.5, 58.1, 83.6], caught 0, falls 0 []
+FLOWN Soup, hides in the clouds 2: 75 s, ended true, steps at [14.2, 24.8, 48.2, 73.4], caught 0, falls 0 []
+FLOWN Soup, hides in the clouds 3: 85 s, ended true, steps at [14.2, 44.1, 57.8, 82.7], caught 0, falls 0 []
+FLOWN Soup, hides in the clouds 4: 66 s, ended true, steps at [14.2, 24.8, 40.4, 63.6], caught 0, falls 0 []
+FLOWN Soup, hides in the clouds 5: 80 s, ended true, steps at [14.2, 24.8, 52.5, 77.5], caught 0, falls 0 []
+CLOUDS behind, in cloud: { "looks": 2, "noticed": 2, "caught": 0, "saved": 2 }
+CLOUDS behind, not in cloud: { "looks": 8, "noticed": 8, "caught": 0, "saved": 3 }
+CLOUDS between, not in cloud: { "looks": 5, "noticed": 0, "caught": 0, "saved": 2 }
+CLOUDS between, in cloud: { "looks": 4, "noticed": 1, "caught": 0, "saved": 1 }
+CLOUDS last, in cloud: { "looks": 9, "noticed": 3, "caught": 0, "saved": 4 }
+CHECKS passed=1 failed=0
+exit 0 test_flights_soup.gd:test_clouds 45 s
+== test_flights_soup.gd:test_waiting
+FLOWN Soup, never touches the stick: 80 s, ended false, steps at [], caught 11, falls 0 []
+CHECKS passed=1 failed=0
+exit 0 test_flights_soup.gd:test_waiting 13 s

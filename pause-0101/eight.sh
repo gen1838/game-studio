@@ -1,0 +1,1 @@
+W=/tmp/claude-0/s/599889995537/scratchpad; cd $W; rm -f eight.done; SIZE=700x700 ./turn.sh sf/go.sh l8.txt --as=nobody 2>&1 | grep -E "ERROR|SCRIPT|SAY" >eight.log; cp sf/out/y_*.png sf/keep/; echo >eight.done

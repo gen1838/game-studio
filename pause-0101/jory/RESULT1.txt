@@ -1,0 +1,7 @@
+BAKED jory_ledge: rock 8998 and 1800 triangles, things 0, cloth 0, 0 built things, 0 boxes, 0.1 s
+BAKED soft jory_ledge: rock 20579 and 0 triangles, things 0, cloth 0, 1973 tufts in 34 fields, 0.2 s
+--own needs git: git ls-tree -r -z HEAD
+fatal: not a git repository (or any of the parent directories): .git
+
+kite-405ad0ad118a, the working tree, ready after 32.0 s
+all 3 passed in 52 s
