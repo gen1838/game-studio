@@ -45,6 +45,19 @@
  },
  "air": [
   {
+   "id": "bay_air",
+   "kind": "warm",
+   "at": [
+    115,
+    2050
+   ],
+   "radius": 20,
+   "lift": 2.5,
+   "top": 205,
+   "seeds": 120,
+   "shows": "seeds in the bay to the right of the deck, as in flight 12: the open side"
+  },
+  {
    "id": "bank_1",
    "kind": "cloud",
    "at": [

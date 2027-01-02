@@ -21,7 +21,7 @@ func test_the_toll(t: Check) -> void:
 func test_other_hands(t: Check) -> void:
 	for who: String in ["careful", "beginner", "clumsy"]:
 		for number in 3:
-			var how := await Pilots.fly(t, "unfinished/the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(["north", "south"], number + 1, who), 400.0)
+			var how := await Pilots.fly(t, "the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(["north", "south"], number + 1, who), 400.0)
 			_tell("%s %d" % [who, number + 1], how)
 			t.ok(how["ended"], "%s %d lands" % [who, number + 1])
 			for key: String in ["110", "200", "220", "230", "180"]:
@@ -53,7 +53,7 @@ func _fly(t: Check, ways: Array, number: int, most: float, stop_at := 1000, from
 			var facts: FlightFacts = Game.world.runner.get(&"facts")
 			if facts.step in ["second", "runa"]:
 				_lowest[ways[1]] = minf(_lowest.get(ways[1], INF), facts.player.position.y)
-	return await Pilots.fly(t, "unfinished/the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(ways, number), most, stop_at, watch, from)
+	return await Pilots.fly(t, "the_toll", func(_map: LaneMap, _step: int) -> Object: return Carter.new(ways, number), most, stop_at, watch, from)
 
 
 func _tell(who: String, how: Dictionary) -> void:

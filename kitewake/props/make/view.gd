@@ -17,7 +17,7 @@ func _ready() -> void:
 			wish = JSON.parse_string(FileAccess.get_file_as_string(one.trim_prefix("--view=")))
 	add_child(light)
 	light.dress()
-	light.set_sea(-60.0)
+	light.set_sea(wish.get("sea", -60.0))
 	light.set_hour(wish.get("hour", 8.0))
 	RenderingServer.global_shader_parameter_set(&"kite_at", Vector4(0, -100000, 0, 0))
 	if wish.has("sun_way"): # the way the light goes, as in the approved picture
@@ -129,11 +129,16 @@ func _ground() -> void:
 ## Only in this copy: sky/pieces.json stays as it is. What a kite can hit is not changed.
 func _island(wish: Dictionary) -> void:
 	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://flights/map.json"))
+	map["islands"].merge(JSON.parse_string(FileAccess.get_file_as_string("res://flights/the_crack.json"))["new_islands"])
 	var place: Dictionary = map["islands"][wish["id"]]
 	var list: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://sky/pieces.json"))
 	SkyPieces.use_list(list)
 	var baked := SkyIsland.finished(wish["id"], place)
-	print("placed: ", baked.pieces.keys())
+	for part: String in baked.loose:
+		for one: String in ["things", "cloth"]:
+			for from: Object in [baked, load("res://sky/baked/soft_jory_ledge.res")]:
+				var mesh: ArrayMesh = from.loose[part][one]
+				print("at: ", part, " ", one, " ", mesh.surface_get_array_len(0) / 3 if mesh else 0, " triangles ", mesh.get_aabb() if mesh else "")
 	var swap: Dictionary = wish.get("swap", {})
 	for called: String in swap:
 		var one: Dictionary = swap[called]

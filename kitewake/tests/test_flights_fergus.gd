@@ -2,7 +2,7 @@ extends RefCounted
 ## Flight 12: heavy, through weak warm air, then down through cloud to a dark harbour that only an echo announces.
 
 const Pilots := preload("res://tests/flights_pilots.gd")
-const FLIGHT := "unfinished/both_of_us"
+const FLIGHT := "both_of_us"
 
 
 func test_with_ears(t: Check) -> void:
@@ -35,6 +35,34 @@ func _was_quiet(t: Check, who: String, how: Dictionary) -> void:
 	t.ok(how["still"], "%s: and no wind blows in it" % who)
 
 
+## Behind the deck stands the cliff, with a cleft in it straight ahead. Whoever comes in at full speed and does not brake loses at most
+## 30 s, and nothing before the last checkpoint, whichever of the two he flies into. (The lead, 30 December.)
+## The cleft cost 31 to 33 s, until there was warm air in it ("cleft_air", 2 January).
+func test_into_the_cliff(t: Check) -> void:
+	var usual := await _fly(t, Home.new("beginner", 1, true), 200.0, "home")
+	for aim: String in ["rock face", "cleft"]:
+		var how := await _fly(t, Past.new("beginner", 1, true) if aim == "rock face" else Cleft.new("beginner", 1, true), 200.0, "home")
+		_tell("Fergus, into the cliff, %s" % aim, how)
+		Pilots.tell("CLIFF %s: usual %.1f s, with the overshoot %.1f s" % [aim, usual["seconds"], how["seconds"]])
+		t.equal(how["falls"], 1, "%s: he falls once" % aim)
+		t.ok(how["ended"], "%s: and gets home afterwards" % aim)
+		t.ok(how["seconds"] - usual["seconds"] <= 30.0, "%s: it costs %.1f s, at most 30" % [aim, how["seconds"] - usual["seconds"]])
+		t.equal(how["back_in"], ["home"], "%s: he begins again at the last checkpoint" % aim)
+
+
+## Whoever flies past the deck at full speed and turns as soon as he sees that he has missed it gets round before the cliff, and lands.
+func test_goes_round_again(t: Check) -> void:
+	for who: String in ["expert", "beginner", "clumsy"]:
+		var how := await _fly(t, Again.new(who, 1, true), 200.0, "home")
+		_tell("Fergus, goes round again, %s" % who, how)
+		t.ok(how["ended"], "%s gets home" % who)
+		t.equal(how["where"], [], "%s does not touch the rock" % who)
+
+
+func hands() -> Object:
+	return Home.new("beginner", 1, true)
+
+
 func test_nobody_flies(t: Check) -> void:
 	var how := await _fly(t, Pilots.Idle.new(), 60.0)
 	t.ok(not how["ended"], "not won by itself")
@@ -51,7 +79,11 @@ func _fly(t: Check, pilot: Object, most: float, from := "") -> Dictionary:
 		if in_it.call():
 			seen["words"].append(key)
 	var on_goal := func(text: String) -> void: on_words.call("", text) if not text.is_empty() else null
+	var back_in := []
 	var watch := func() -> void:
+		var facts: FlightFacts = Game.world.runner.get(&"facts") if Game.world != null and Game.world.runner != null else null
+		if facts != null and facts.falls > back_in.size() and facts.step != "" and not Game.world.player.fallen:
+			back_in.append(facts.step)
 		if in_it.call():
 			seen["quiet"] += 1.0 / 60.0
 			seen["still"] = seen["still"] and Sound._it != null and Sound._it._still
@@ -61,6 +93,7 @@ func _fly(t: Check, pilot: Object, most: float, from := "") -> Dictionary:
 	Events.line_spoken.disconnect(on_words)
 	Events.goal_changed.disconnect(on_goal)
 	how.merge(seen)
+	how["back_in"] = back_in
 	return how
 
 
@@ -72,7 +105,7 @@ func _tell(who: String, how: Dictionary) -> void:
 class Home:
 	extends RefCounted
 	## Metres to the cliff at which he spreads his wings: 100 m before the deck.
-	const BRAKE_AT := 165.0
+	const BRAKE_AT := 217.0
 	const REACTS := 0.4
 	var who := ""
 	var ears := true
@@ -139,3 +172,41 @@ class Home:
 			asked.bell = true
 			_ring_in = 2.2
 		return asked
+
+
+## Flies over the deck at full speed the first time, into the cliff behind it, to the right of its cleft. After that as he should.
+class Past:
+	extends Home
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		if Game.world.runner.get(&"facts").falls > 0:
+			return super(kite, delta)
+		# Beyond the deck he aims into the rock, well behind its face at z 2018: aimed at the face itself he would circle before it.
+		return Steering.ask(kite, Steering.toward(kite, Vector3(74.0, 159.0, 1940.0) if kite.position.z > 2074.0 else Vector3(104.0, 159.0, 1970.0)))
+
+
+## The same, but on dead straight into the cleft, and he never gives up.
+class Cleft:
+	extends Home
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		if Game.world.runner.get(&"facts").falls > 0:
+			return super(kite, delta)
+		return Steering.ask(kite, Steering.toward(kite, Vector3(74.0, 159.0, 1940.0)))
+
+
+## Straight on over the deck without a brake the first time, then round and in once more.
+class Again:
+	extends Home
+	var _past := false
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var deck: Dictionary = Game.world.runner.get(&"facts").decks["sunday.harbour"]
+		_past = _past or (deck["at"] - kite.position).dot(deck["way"]) < -deck["length"] * 0.5
+		if _past:
+			_round = _round or not _began_round
+			_began_round = true
+			return super(kite, delta)
+		return Steering.ask(kite, Steering.toward(kite, deck["at"] + deck["way"] * 20.0 + Vector3.UP * 9.0))
+
+	var _began_round := false

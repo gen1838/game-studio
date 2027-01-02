@@ -42,6 +42,8 @@ static func make(m: IslandMaker, p: Dictionary) -> bool:
 		"log_pile": _log_pile(m, p)
 		"charcoal": _charcoal(m, p)
 		"trunk_rope": _trunk_rope(m, p)
+		"jory_camp": SkyCamp.camp(m)
+		"jory_sits": SkyCamp.sitting(m)
 		_: return false
 	return true
 
