@@ -1,3 +1,5 @@
+Third hand-over, see NOTES-3.txt: the round-checks of 13 and 14 FAIL. Changed since the second: both_of_us.json, nobody_saw.json,
+test_flights_fergus.gd, test_flights_sunday_round.gd. The list is the same.
 Against main d6d7325. Copy from /tmp/claude-0/s/599889995537/scratchpad/sunfix
 deleted kitewake/flights/unfinished/both_of_us.json
 deleted kitewake/flights/unfinished/lamp_at_sunday.json

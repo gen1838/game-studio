@@ -1,0 +1,36 @@
+SUNDAY, third hand-over, 2 January 2027 (flights 12, 13, 14). Nothing committed, no limit changed, island not baked again.
+CLOSED later on 2 January, the lead's decision: left (no fall, lands within 90 s) is required only if a step lands on sunday.harbour: 12, not 13, 14.
+One run, all 27 passed: sunday_round, sky_world, flights_data. Left still: 13 has 1 fall; 14 has 4 falls, 11 not landed. Right, straight on: 162 of 162 clean.
+Nobody is stuck in 13 or 14 (read in the code, not flown): a fall goes to a checkpoint or the start. land.patch is all of it. FAILS/NOT_RUN of these below is old.
+Scripted pilots, not people. Figures: scratchpad/sunfix3/RESULT.txt, flown.txt; "probe" = own.txt of the earlier run, overwritten.
+
+STATE: NOT finished. test_flights_sunday_round FAILS in 13 and 14, on the new left rule. 15 of 17 test functions pass: the round-check
+of 12, the own tests of 12, 13, 14, test_flights_data. NOT_RUN: test_sky_world (checks named ways against rock), whole suite, real device.
+
+1. ROUND-CHECK. Right 36 of 36 and straight on 18 of 18 clean in each flight. Left, 36 flown each:
+  flight   clean   touched rock   of these: landed   fell   neither within 90 s   clean at the far end
+  12         17        19              19              0        0                     7 of 12
+  13         22        14              13              1        0                     6 of 12
+  14         20        16               1              4       11                     5 of 12
+The one in 13 (22 m/s, 14 m up, turn at the far end, level) had 5 knocks. Landing again took 33 to 47 s in 12 and 13.
+14: likely cause, NOT tested: its cold air sinks 3 m/s everywhere but over the bakery, and my landing pilot first goes back to a
+gate 330 m before the deck and 62 m above it. If so it is not about left: anybody who misses the deck in 14 may be unable to
+come back. No step of 13 or 14 asks for a landing on this deck. The test was not bent round either fault.
+DECISION of the lead: must 14 allow a second try at the deck, and may left cost a fall in 13?
+
+2. THE CLEFT. "cleft_air" in flight 12: radius 18 m, usual lift of 8 m/s, a few seeds, ends 58 m short of the deck.
+test_into_the_cliff flies both aims and passes: rock face 27.4 s, cleft 26.5 s (limit 30).
+But read this: the cleft pilot passes because he falls SOONER, not because he is lifted out. He steers at a point inside the rock.
+  12 nearby aims into the cleft:   without the air  9 of 12 within 30 s, worst 33.0
+                                   with the air    11 of 12 within 30 s, worst 40.0 (x 74, y 164)
+So the place is better, not safe, and the test holds one aim of these. A column of radius 24 two metres further back gave 38.7.
+Who keeps the stick still IS carried out over the edge without a fall, but then flies round: 62.2 s (71.3 without the air; probe).
+Going round without touching anything already costs about 40 s, so the limit of 30 can only hold for somebody who falls.
+
+3. THE OPEN SIDE. "bay_air" in 12 and 13: gold seeds and strokes in the bay to the right (radius 20, weak lift 2.5), off the dark cliff
+that keeps the day's warmth, like the dark rocks of 12. It ends 15 m from the deck. sheet-3.jpg, both pictures from flight 12: straight
+ahead it stands right of the cleft, and it stays in view in the right turn. Whether people read it as "this way" is untested.
+NOT in 14: its file says the bakery is the only warm air at Sunday at night.
+
+Script runs: the first full run did not count (a name clash kept the round-checks from loading; its air gave 33.1 and 32.8 s).
+Then one probe of 7 air shapes, then the full proof above.
