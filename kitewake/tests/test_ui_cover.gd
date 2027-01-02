@@ -56,17 +56,18 @@ func test_the_sky_is_behind_every_screen(check: Check) -> void:
 	await begin(check)
 	Game.to_title()
 	var sky: UiScenery = ui.get(&"_scenery")
+	var dawn: UiDawn = ui.get(&"_dawn")
 	for what: StringName in [&"", &"flights", &"settings", &"book"]:
 		if what != &"":
 			ui.call(&"_do", what)
 		await wait(2)
-		t.ok(sky.is_visible_in_tree() and not sky.deck, "title, %s: the sky, without the deck" % what)
+		t.ok(dawn.is_visible_in_tree() and not sky.is_visible_in_tree(), "title, %s: the brush menu's own morning" % what)
 		if what != &"":
 			ui.call(&"_close")
 	Game.to_harbour()
 	await wait(2)
-	t.ok(sky.is_visible_in_tree() and sky.deck, "harbour: the sky and the deck")
+	t.ok(sky.is_visible_in_tree() and sky.deck and not dawn.is_visible_in_tree(), "harbour: the sky and the deck")
 	Game.start_flight("first_flight")
 	await wait(2)
-	t.ok(not sky.is_visible_in_tree(), "in flight there is the real one")
+	t.ok(not sky.is_visible_in_tree() and not dawn.is_visible_in_tree(), "in flight there is the real one")
 	await finish()

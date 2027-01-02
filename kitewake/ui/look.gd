@@ -23,6 +23,13 @@ const ISLAND := Color("6fa3a0")
 const SUN := Color("f0d798")
 ## Tint of whoever listens in a harbour talk.
 const LISTENER := Color(0.72, 0.76, 0.8)
+## The brush menu, ui/title_brush.gd: the name, the string, the words on the planks, and the chosen one on its stroke. The
+## words need 4.5 to 1 on the shaded planks, BRUSH_ON the same on BRUSH_CHOSEN.
+const BRUSH_NAME := Color("252a5a")
+const BRUSH_STRING := Color(0.24, 0.19, 0.26, 0.75)
+const BRUSH_WORDS := Color("fbeacb")
+const BRUSH_CHOSEN := Color("ec8a4c")
+const BRUSH_ON := Color("1b1f3a")
 
 # Borders and texture.
 const BORDER := 3.0

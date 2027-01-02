@@ -23,9 +23,12 @@ extends CanvasLayer
 const OFFER_TICKS := 4
 
 var display := UiDisplay.new()
+var title_turn := UiTitleTurn.new()
 
 var _root := Control.new()
 var _scenery := UiScenery.new()
+## The painted morning behind the brush menu.
+var _dawn := UiDawn.new()
 var _stack: Array[UiMenu] = []
 var _rate := Label.new()
 ## True while the ui itself asks Game for another phase.
@@ -47,6 +50,7 @@ func _ready() -> void:
 	_root.theme = UiLook.theme()
 	add_child(_root)
 	_root.add_child(_scenery)
+	_root.add_child(_dawn)
 	_root.add_child(display)
 	display.air_line.danger = display.mirror.in_danger
 	_rate.position = Vector2(8.0, 4.0)
@@ -85,6 +89,7 @@ func _enter(phase: StringName, from: StringName = &"") -> void:
 	_scenery.visible = phase in [Game.TITLE, Game.HARBOUR]
 	_scenery.deck = phase == Game.HARBOUR
 	_scenery.queue_redraw()
+	_dawn.visible = false
 	_close_all()
 	if phase in [Game.TITLE, Game.HARBOUR]:
 		display.clear()
@@ -157,8 +162,12 @@ func _close_all() -> void:
 # Screens
 
 func _open_title() -> void:
-	var title := UiTitle.new()
+	var title := title_turn.next()
 	title.wants.connect(_do)
+	# Each main menu brings its own picture; the painted sky stays behind one that has none.
+	var brush := title as UiTitleBrush
+	_dawn.visible = brush != null
+	_scenery.visible = brush == null
 	_open(title)
 
 
@@ -190,6 +199,7 @@ func _open_harbour() -> void:
 func _open_flights() -> void:
 	var list := UiHarbour.new()
 	list.listing = true
+	list.wants.connect(_do)
 	list.flight_chosen.connect(_fly)
 	_open(list)
 

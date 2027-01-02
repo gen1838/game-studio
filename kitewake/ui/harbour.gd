@@ -72,6 +72,9 @@ func _list_flights(list: VBoxContainer) -> void:
 		rows.add_child(made)
 		if flight["name"] == next["name"] or first == null:
 			first = made
+	# The main menu has no line of its own for it.
+	if UiFlights.has_practice():
+		rows.add_child(button(UiText.of("practice"), func() -> void: wants.emit(&"practice")))
 	list.add_child(button(UiText.of("back"), back))
 
 
