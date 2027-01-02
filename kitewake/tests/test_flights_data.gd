@@ -3,7 +3,7 @@ extends RefCounted
 ## starts and checkpoints inside rock, words that are too long. Anyone who edits a flight can run it:
 ## node kitewake/tools/test.mjs flights_data
 
-const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
+const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if", "cover",
 		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with", "roll", "high_cloud"]
 
 

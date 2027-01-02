@@ -38,7 +38,7 @@ func _fly(t: Check, who: String, number: int, most: float, from := "", watch := 
 			watch.call()
 	var warned := func(_kite: Node3D, _target: Node3D) -> void: how["shots"] += 1
 	Events.attack_warned.connect(warned)
-	how.merge(await Pilots.fly(t, "unfinished/please_bank_left", func(map: LaneMap, _step: int) -> Object: return Closer.new(map, who, number), most, 1000, both, from))
+	how.merge(await Pilots.fly(t, "please_bank_left", func(map: LaneMap, _step: int) -> Object: return Closer.new(map, who, number), most, 1000, both, from))
 	Events.attack_warned.disconnect(warned)
 	return how
 

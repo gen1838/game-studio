@@ -69,6 +69,8 @@ func test_pictures(t: Check) -> void:
 			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_toll.gd").new().call(&"hands")
 		"soup":
 			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_soup.gd").Shadow.new("clouds", 1)
+		"please_bank_left":
+			hands = func(map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_bank.gd").Closer.new(map, "rocks beginner", 1)
 		"the_goose":
 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
