@@ -52,6 +52,13 @@ float kw_tri(vec3 p, vec3 n, float s) {
 	w /= (w.x + w.y + w.z);
 	return texture(nz, p.zy * s).r * w.x + texture(nz, p.xz * s).r * w.y + texture(nz, p.xy * s).r * w.z;
 }
+// The white of a slim bank close by. It goes by the direction you look in (v: to the eye) and by nothing else, so that
+// its body and its heaps are one. clean: that white, and how much of it.
+vec3 kw_white(vec3 v, vec4 clean) {
+	float drift = kw_tri(v, v, 0.21) * 0.65 + kw_tri(v, v, 0.6) * 0.35;
+	float k = clamp(smoothstep(0.25, 0.7, drift) - 0.35 * v.y, 0.0, 1.0);
+	return mix(mix(cloud_mid.rgb, cloud_lit.rgb, 0.55 + 0.45 * k), clean.rgb * mix(0.82, 1.0, k), clean.a);
+}
 
 // A kite's shadow, thrown straight ahead of it and never to a side, as if the sun stood behind the player. The
 // camera would not see a shadow straight below before the last three metres. It meets the kite at touch-down,

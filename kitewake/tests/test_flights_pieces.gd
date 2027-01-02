@@ -169,7 +169,7 @@ func test_checkpoints(t: Check) -> void:
 ## A rival who was shot down stays down, whatever happens to the player afterwards: after a fall, and put back without one.
 func test_the_fallen_stay_down(t: Check) -> void:
 	for falls: bool in [true, false]:
-		Pilots.start("unfinished/kind_regards")
+		Pilots.start("kind_regards")
 		await t.ticks(5)
 		# One rival: his fall ends the step, and the next one keeps a checkpoint.
 		Game.world.runner.call(&"skip_to", "first")

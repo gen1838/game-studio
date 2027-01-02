@@ -5,6 +5,8 @@ extends RefCounted
 ## long it takes says how far it is. "false": true is a bell that lies, "until" and "after" name a step.
 ## "tells": farther than so many metres a cracked bell sounds whole. "wanders": [x, y, z]: it hangs from a kite, and
 ## after each ring it has moved by that much, and next time back again.
+## "own": somebody rings it himself every so many seconds, as long as you are near enough to hear it.
+## "silent": it does not answer the player. A piece rings it.
 ## What the player heard is kept here for the conditions of lines.
 
 var player: Node3D = null
@@ -65,6 +67,11 @@ func update(seconds: float, done: Array[String]) -> void:
 			heard_rang = one["rang"]
 			heard_at = _seconds
 			behind = Steering.heading(player).dot(place(one["bell"]) - player.position) < 0.0
+	for id: String in _bells:
+		var every: float = _bells[id]["data"].get("own", 0.0)
+		if every > 0.0 and _is_there(id) and _seconds >= _bells[id].get("next", 0.0) and player.position.distance_to(place(id)) <= Rules.num("later.bell_reach"):
+			_bells[id]["next"] = _seconds + every
+			_strike(id)
 	# The kite refuses a second ring too soon after the first, but the player has pressed.
 	var asked: KiteInput = player.get(&"asked")
 	var pressed := asked != null and asked.bell
@@ -93,7 +100,7 @@ func _on_bell_answered(kite: Node3D, _at: Vector3, _false_bell: bool) -> void:
 
 func _is_there(id: String) -> bool:
 	var data: Dictionary = _bells[id]["data"]
-	return (not data.has("after") or data["after"] in _done) and (not data.has("until") or data["until"] not in _done)
+	return not data.get("silent", false) and (not data.has("after") or data["after"] in _done) and (not data.has("until") or data["until"] not in _done)
 
 
 func _strike(id: String) -> void:

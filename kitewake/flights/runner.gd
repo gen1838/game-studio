@@ -289,6 +289,10 @@ func _take(number: int) -> void:
 	if now.has("music"):
 		_play_music(now["music"])
 	_be_still(now.get("still", false))
+	if now.has("great_bell"):
+		_strike_great_bell(LaneMap.point(now["great_bell"]))
+	if now.has("sound"):
+		_play_sound(now["sound"])
 	if now.has("rings"):
 		facts.bells.ring_alone(now["rings"])
 	piece = FlightPiece.make(now, facts)
@@ -313,6 +317,21 @@ func _play_music(piece_name: String) -> void:
 		part.call(&"music_auto")
 	else:
 		part.call(&"music", piece_name)
+
+
+## "great_bell": [x, y, z] in a step: the steam hammer strikes it once, and the whole cloud lights from there.
+## By name, as the music, so that flights also load without sound/ and look/.
+func _strike_great_bell(place: Vector3) -> void:
+	for call: Array in [["res://sound/sound.gd", &"ring", ["bell_great", place]], ["res://look/effects/effects.gd", &"great_bell", [place]]]:
+		if ResourceLoader.exists(call[0]):
+			(load(call[0]) as GDScript).callv(call[1], call[2])
+
+
+## "sound": one sound as the step begins, by its name in sound/mix.json. By name, as the music.
+func _play_sound(cue: String) -> void:
+	var part := _world.get_parent().get_node_or_null(^"Sound") if _world.is_inside_tree() else null
+	if part != null and part.has_method(&"play"):
+		part.call(&"play", cue)
 
 
 ## "still": true in a step: no wind as long as the kite stands on a deck, and no words on the screen. By name, as the music.
@@ -404,8 +423,20 @@ func _keep(place: Dictionary) -> void:
 			"index": facts.pilots[id].get(&"index"), "hull": _hull_of(id),
 		}
 		_kept["kites"][id].merge(place.get("kites", {}).get(id, {}), true)
+	if place.get("line", false):
+		_keep_line(place)
 	_kept["fought"] = facts.bout.over > 0
 	_kept["whistled"] = not _waits_for_whistle
+
+
+## "line": true in a checkpoint: everybody on the flight's "roll" begins there behind the player, one after the other.
+func _keep_line(place: Dictionary) -> void:
+	var at := LaneMap.point(place["position"])
+	var back := Vector3.BACK.rotated(Vector3.UP, -deg_to_rad(place.get("yaw", 0.0)))
+	for i in facts.roll.size():
+		var spot := at + back * 16.0 * (i + 1) + back.cross(Vector3.UP) * (8.0 if i % 2 == 0 else -8.0) + Vector3.DOWN * 0.6 * (i + 1)
+		if _kept["kites"].has(facts.roll[i]) and facts.roll[i] not in facts.landed:
+			_kept["kites"][facts.roll[i]].merge({"position": [spot.x, spot.y, spot.z], "yaw": place.get("yaw", 0.0), "pitch": 0.0, "speed": place.get("speed", 30.0)}, true)
 
 
 ## Nobody says a thing twice because the player fell. What he had no time to read is said again.

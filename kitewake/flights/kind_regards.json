@@ -3,6 +3,7 @@
  "title": "Kind Regards",
  "about": "Fly {otto}'s bell to {halfloaf}. {vesna} guards you.",
  "story": "a2_f16",
+ "next": "soup",
  "sea_level": 80,
  "time_of_day": 15,
  "load": {
@@ -20,72 +21,6 @@
   "halfloaf",
   "halfloaf_tower"
  ],
- "new_islands": {
-  "goat_island": {
-   "centre": [
-    -590,
-    165,
-    2900
-   ],
-   "radius": 100,
-   "depth": 150,
-   "hills": [
-    {
-     "at": [
-      -600,
-      165,
-      2835
-     ],
-     "foot": 52,
-     "top": 14,
-     "height": 120
-    },
-    {
-     "at": [
-      -600,
-      165,
-      2965
-     ],
-     "foot": 52,
-     "top": 14,
-     "height": 140
-    },
-    {
-     "at": [
-      -600,
-      165,
-      3024
-     ],
-     "foot": 42,
-     "top": 17,
-     "height": 32
-    }
-   ],
-   "decks": {
-    "harbour": {
-     "at": [
-      -480,
-      167,
-      2900
-     ],
-     "yaw": 0,
-     "length": 60,
-     "width": 30
-    },
-    "runa": {
-     "at": [
-      -600,
-      200,
-      3031
-     ],
-     "yaw": 270,
-     "length": 40,
-     "width": 24
-    }
-   },
-   "note": "Mind the Goat: two horns and a saddle, place from the map of the environment role. The deck hangs on the side that looks towards Halfloaf. A first shape, not baked."
-  }
- },
  "race_to": "halfloaf.harbour",
  "start": {
   "position": [

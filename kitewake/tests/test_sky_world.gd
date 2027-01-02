@@ -232,8 +232,12 @@ func test_named_ways_are_free(t: Check) -> void:
 		var map := LaneMap.new(flights[called])
 		var points := {}
 		for kite: Dictionary in flights[called].get("kites", []):
-			for point: Dictionary in kite.get("path", []):
-				if point.has("fly"):
+			var bare := 0
+			for point: Variant in kite.get("path", []):
+				if point is Array: # a patrol's
+					bare += 1
+					points["%s's place %d" % [kite["id"], bare]] = LaneMap.point(point)
+				elif point.has("fly"):
 					points["%s's %s" % [kite["id"], point.get("name", "?")]] = LaneMap.point(point["fly"])
 		for step: Dictionary in flights[called]["steps"]:
 			if step.get("piece", "") in ["goto", "carry"] and step.has("place") and not map.decks().has(step["place"]):

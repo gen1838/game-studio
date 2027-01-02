@@ -25,6 +25,8 @@ const LAND_LAYER := 2
 const MIRROR_ONLY := 4
 const MAIN_ONLY := 8
 const SHADOW_FAR := 620.0
+## The white of a slim bank of cloud at any hour, and how much of it is mixed in.
+const CLEAN := Color(1.0, 0.98, 0.955, 0.85)
 const NO_KITE := Vector4(0.0, -99999.0, 0.0, 0.0)
 
 static var _paints: Dictionary[String, ShaderMaterial] = {}
@@ -40,6 +42,8 @@ var _dome := ShaderMaterial.new()
 var _seas: Array[MeshInstance3D] = []
 var _falling: WeatherLook = null
 var _dressed := false
+## This flight hides in slim banks: their inside is white and not the beige of the evening.
+var clean := false
 
 
 ## The one material made from sky/shaders/<name>.gdshader. `own` gives an island a copy for its colours.
@@ -225,6 +229,8 @@ func set_inside_cloud(amount: float, sight: float, clear: float, shape_sight := 
 	tell(&"soft_inside", smoothstep(0.3, 1.0, amount))
 	# White and lit through, not the blue of the distance.
 	var haze := (_hour["hz"] as Color).lerp(_hour["lit"], 0.45 * amount).lerp(_hour["cm"], 0.35 * amount)
+	if clean:
+		haze = haze.lerp(Color(CLEAN, 1.0), CLEAN.a * amount)
 	_tell_all(&"haze_col", haze)
 	_tell_all(&"haze_sun", (_hour["hs"] as Color).lerp(haze, amount * 0.85))
 	# Inside, the haze is the cloud. The heaps' own surfaces would only show as hard edges in the white.
