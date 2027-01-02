@@ -1,0 +1,29 @@
+Fergus in the game, 2 January 2027. Nothing committed.
+
+LAND   land.patch (git apply --binary on main 28cdc1e): look/models/fergus_pilot.glb and his lines for legs and neck in look/kite_mesh.gd.
+       The game takes <id of the kite>_pilot.glb by itself, so he now flies in every flight with a kite "fergus": in main that is flight 9.
+       No rule, flight or kite was changed. He still hangs under the plain grey stand-in kite; his own kite has no model.
+
+FACE   No shadow lines. In flight the sun throws no shadows on other people's kites (sky/light.gd); only Tam's own kite gets them.
+       Spectacles, loose hair and plait are clean in the picture from 3 m.
+
+COUNTS near 29,956 triangles, far 3,788 (from 150 m). With the stand-in kite 30,560; Barnaby's is 30,586, Vesna's 28,466.
+       Flight 9: at most 65 draws in the pictures taken. The street test passed, but it puts Barnaby in the street, not Fergus.
+
+TESTS  look, pilots, test_flights_data, test_flight_kite: 106 of 106. After that only the cameras of the pictures were changed.
+       In the first round the picture script itself failed (a fault in the scratch script, mended; not in the patch).
+
+OTHER FLIGHTS
+  11   flight-11/land.patch: nothing to enter, its kite is called "fergus" already.
+  13   no kite "fergus": nothing to enter.   14   the same; he only speaks.
+  12   he is the load "fergus" on the line (also in main, flights/unfinished/both_of_us.json) and shows as a crate.
+
+OPEN
+  1. fergus_rope.glb, for flight 12. flights/loads.gd would show props/fergus.glb. Before that: 268 triangles fewer (30,268, limit 30,000);
+     origin up to the rope, 0.1 m below the knot, for the game ties the rope there and the file's origin is at the feet;
+     then "hang" in flight 12 tried anew, or his legs leave the picture.
+  2. fergus_still.glb and fergus_sorry.glb: the game has no place that shows a person standing. The scene on the bare rock after 11 would need one.
+  3. Dark specks by the shoulder: known and accepted for now.
+
+NOT RUN  flight 9's own test (test_flights_thief); draws with Fergus in a street; flights 11 and 12 with him; his standing legs on a real deck
+         (only looked at in the air, the wing hides head and arms); a graphics card: all pictures come from the software renderer.
