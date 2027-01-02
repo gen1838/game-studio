@@ -1,0 +1,270 @@
+diff --git a/kitewake/flights/unfinished/please_bank_left.json b/kitewake/flights/please_bank_left.json
+similarity index 50%
+rename from kitewake/flights/unfinished/please_bank_left.json
+rename to kitewake/flights/please_bank_left.json
+index b174507..45b16bc 100644
+--- a/kitewake/flights/unfinished/please_bank_left.json
++++ b/kitewake/flights/please_bank_left.json
+@@ -18,182 +18,6 @@
+   "five_rocks_4",
+   "five_rocks_5"
+  ],
+- "new_islands": {
+-  "goat_island": {
+-   "centre": [
+-    -590,
+-    165,
+-    2900
+-   ],
+-   "radius": 100,
+-   "depth": 150,
+-   "hills": [
+-    {
+-     "at": [
+-      -600,
+-      165,
+-      2835
+-     ],
+-     "foot": 52,
+-     "top": 14,
+-     "height": 120
+-    },
+-    {
+-     "at": [
+-      -600,
+-      165,
+-      2965
+-     ],
+-     "foot": 52,
+-     "top": 14,
+-     "height": 140
+-    },
+-    {
+-     "at": [
+-      -600,
+-      165,
+-      3024
+-     ],
+-     "foot": 42,
+-     "top": 17,
+-     "height": 32
+-    }
+-   ],
+-   "decks": {
+-    "harbour": {
+-     "at": [
+-      -480,
+-      167,
+-      2900
+-     ],
+-     "yaw": 0,
+-     "length": 60,
+-     "width": 30
+-    },
+-    "runa": {
+-     "at": [
+-      -600,
+-      200,
+-      3031
+-     ],
+-     "yaw": 270,
+-     "length": 40,
+-     "width": 24
+-    }
+-   },
+-   "note": "Mind the Goat: two horns and a saddle, place from the map of the environment role. The deck hangs on the side that looks towards Halfloaf. A first shape, not baked."
+-  },
+-  "five_rocks_1": {
+-   "centre": [
+-    -1090,
+-    195,
+-    2870
+-   ],
+-   "radius": 44,
+-   "depth": 70,
+-   "hills": [
+-    {
+-     "at": [
+-      -1090,
+-      195,
+-      2870
+-     ],
+-     "foot": 42,
+-     "top": 30,
+-     "height": 85
+-    }
+-   ],
+-   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+-  },
+-  "five_rocks_2": {
+-   "centre": [
+-    -1260,
+-    195,
+-    2960
+-   ],
+-   "radius": 44,
+-   "depth": 70,
+-   "hills": [
+-    {
+-     "at": [
+-      -1260,
+-      195,
+-      2960
+-     ],
+-     "foot": 42,
+-     "top": 30,
+-     "height": 85
+-    }
+-   ],
+-   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+-  },
+-  "five_rocks_3": {
+-   "centre": [
+-    -1440,
+-    195,
+-    2870
+-   ],
+-   "radius": 44,
+-   "depth": 70,
+-   "hills": [
+-    {
+-     "at": [
+-      -1440,
+-      195,
+-      2870
+-     ],
+-     "foot": 42,
+-     "top": 30,
+-     "height": 85
+-    }
+-   ],
+-   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+-  },
+-  "five_rocks_4": {
+-   "centre": [
+-    -1620,
+-    195,
+-    2965
+-   ],
+-   "radius": 44,
+-   "depth": 70,
+-   "hills": [
+-    {
+-     "at": [
+-      -1620,
+-      195,
+-      2965
+-     ],
+-     "foot": 42,
+-     "top": 30,
+-     "height": 85
+-    }
+-   ],
+-   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+-  },
+-  "five_rocks_5": {
+-   "centre": [
+-    -1820,
+-    195,
+-    2890
+-   ],
+-   "radius": 44,
+-   "depth": 70,
+-   "hills": [
+-    {
+-     "at": [
+-      -1820,
+-      195,
+-      2890
+-     ],
+-     "foot": 42,
+-     "top": 30,
+-     "height": 85
+-    }
+-   ],
+-   "note": "One of the five rocks: a bare pillar, wide and high enough to hide a kite that flies at 180 to 270. A first shape, not baked."
+-  }
+- },
+  "start": {
+   "position": [
+    -770,
+@@ -255,7 +79,7 @@
+    ],
+    "checkpoint": {
+     "position": [
+-     -1400,
++     -1440,
+      232,
+      2800
+     ],
+@@ -264,9 +88,9 @@
+     "kites": {
+      "vesna": {
+       "position": [
+-       -1860,
++       -1910,
+        240,
+-       3030
++       3075
+       ],
+       "yaw": 0,
+       "speed": 32
+@@ -402,4 +226,4 @@
+    2870
+   ]
+  }
+-}
+\ No newline at end of file
++}
+diff --git a/kitewake/pilots/habits.json b/kitewake/pilots/habits.json
+index 9642e2b..b45a781 100644
+--- a/kitewake/pilots/habits.json
++++ b/kitewake/pilots/habits.json
+@@ -77,7 +77,7 @@
+     "catch_up_speed": { "value": 45, "unit": "m/s while you are further than her distance", "reason": "Guess. Or whoever flies away has peace" },
+     "runs_from": { "value": 160, "unit": "m: nearer, and she breaks away, until he is 1.3 times as far", "reason": "Flight 18. Without it whoever chased her in the open sat behind her for good and won in 50 s" },
+     "looks_round_place": { "value": 130, "unit": "m from her place to where she runs", "reason": "Guess. Among the rocks, not away from them" },
+-    "comes_to_see": { "value": 14, "unit": "s at most on her way to you and with you, open, after rock has stopped her shot", "reason": "Flight 18: the reward for the rock" },
++    "comes_to_see": { "value": 22, "unit": "s at most on her way to you and with you, open, after rock has stopped her shot", "reason": "Flight 18: the reward for the rock. Was 14: 26 of 61 visits to a simulated expert between the rocks ran out, 16 without any damage, and then she whistled right beside him" },
+     "sees_him": { "value": 80, "unit": "m from you, then she turns off ahead of you", "reason": "Guess. She does not ram you" },
+     "found_him": { "value": 4, "unit": "s in front of you, wings spread", "reason": "Guess. Time for several hits" },
+     "in_front": { "value": 60, "unit": "degrees from your nose: there you can see her, and only there she spreads her wings and the seconds of found_him count", "reason": "Before, she braked behind a simulated beginner and he never got to see her: 1 hit in 5 visits" },
+diff --git a/kitewake/tests/test_flights_bank.gd b/kitewake/tests/test_flights_bank.gd
+index 3f8c95c..ca48826 100644
+--- a/kitewake/tests/test_flights_bank.gd
++++ b/kitewake/tests/test_flights_bank.gd
+@@ -38,7 +38,7 @@ func _fly(t: Check, who: String, number: int, most: float, from := "", watch :=
+ 			watch.call()
+ 	var warned := func(_kite: Node3D, _target: Node3D) -> void: how["shots"] += 1
+ 	Events.attack_warned.connect(warned)
+-	how.merge(await Pilots.fly(t, "unfinished/please_bank_left", func(map: LaneMap, _step: int) -> Object: return Closer.new(map, who, number), most, 1000, both, from))
++	how.merge(await Pilots.fly(t, "please_bank_left", func(map: LaneMap, _step: int) -> Object: return Closer.new(map, who, number), most, 1000, both, from))
+ 	Events.attack_warned.disconnect(warned)
+ 	return how
+ 
+diff --git a/kitewake/tests/test_flights_data.gd b/kitewake/tests/test_flights_data.gd
+index 01d80b6..125148c 100644
+--- a/kitewake/tests/test_flights_data.gd
++++ b/kitewake/tests/test_flights_data.gd
+@@ -3,7 +3,7 @@ extends RefCounted
+ ## starts and checkpoints inside rock, words that are too long. Anyone who edits a flight can run it:
+ ## node kitewake/tools/test.mjs flights_data
+ 
+-const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
++const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if", "cover",
+ 		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with", "roll", "high_cloud"]
+ 
+ 
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index a637974..debb5fc 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -69,6 +69,8 @@ func test_pictures(t: Check) -> void:
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_toll.gd").new().call(&"hands")
+ 		"soup":
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_soup.gd").Shadow.new("clouds", 1)
++		"please_bank_left":
++			hands = func(map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_bank.gd").Closer.new(map, "rocks beginner", 1)
+ 		"the_goose":
+ 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
