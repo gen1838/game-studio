@@ -15,12 +15,18 @@ const FOLDER := "res://flights"
 const PRACTICE := "first_flight"
 
 
+## Read once: the end of a flight asks several times, and every reading cost as much as the rest of the harbour.
+static var _flights: Array[Dictionary] = []
+
+
 ## Every flight that is offered.
 static func all() -> Array[Dictionary]:
 	return _read().filter(is_offered)
 
 
 static func _read() -> Array[Dictionary]:
+	if not _flights.is_empty():
+		return _flights
 	var found: Array[Dictionary] = []
 	if DirAccess.dir_exists_absolute(FOLDER):
 		for file: String in DirAccess.get_files_at(FOLDER):
@@ -32,6 +38,7 @@ static func _read() -> Array[Dictionary]:
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["order"] < b["order"])
 	if found.is_empty():
 		found.append({"name": "first_flight", "order": 1, "title": "First flight", "story": "a1_f1"})
+	_flights = found
 	return found
 
 

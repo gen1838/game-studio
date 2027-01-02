@@ -16,6 +16,8 @@ var tall := 34.0:
 	set(to):
 		tall = to
 		_fit()
+## On dark paint: round and dark signs turn light, or they would be lost in it.
+var on_paint := false
 ## Slip as a whole gesture, or only its button.
 var whole := true
 
@@ -163,15 +165,15 @@ func _draw_piece(kind: String, box: Rect2) -> void:
 				_word(words.substr(i, 1), at + Vector2(one, one) * 0.5, 0.42)
 		"face":
 			var number := int(words)
-			UiLook.piece(self, UiLook.ring(middle, inner.size * 0.5), UiLook.INK, 0.0)
+			UiLook.piece(self, UiLook.ring(middle, inner.size * 0.5), _field(), line if on_paint else 0.0)
 			_face(kind.get_slice(":", 2), middle, number)
 		"pill", "trigger":
 			var shape := _round_box(inner, 0.34)
 			if kind.begins_with("trigger"):
 				shape = PackedVector2Array([inner.position + Vector2(inner.size.x * 0.2, 0), Vector2(inner.end.x - inner.size.x * 0.2, inner.position.y),
 					Vector2(inner.end.x, inner.position.y + tall * 0.35), inner.end, Vector2(inner.position.x, inner.end.y), Vector2(inner.position.x, inner.position.y + tall * 0.35)])
-			UiLook.piece(self, shape, UiLook.INK, 0.0)
-			_word(words, middle, 0.56, UiLook.LIGHT)
+			UiLook.piece(self, shape, _field(), line if on_paint else 0.0)
+			_word(words, middle, 0.56, _sign())
 		"stick":
 			UiLook.piece(self, UiLook.ring(middle, inner.size * 0.5), UiLook.LIGHT, line)
 			UiLook.piece(self, UiLook.ring(middle, inner.size * 0.33), UiLook.INK, 0.0)
@@ -199,16 +201,24 @@ func _face(called: String, middle: Vector2, _number: int) -> void:
 	var line := maxf(2.0, tall * 0.09)
 	match called:
 		"cross":
-			draw_line(middle + Vector2(-r, -r), middle + Vector2(r, r), UiLook.LIGHT, line, true)
-			draw_line(middle + Vector2(-r, r), middle + Vector2(r, -r), UiLook.LIGHT, line, true)
+			draw_line(middle + Vector2(-r, -r), middle + Vector2(r, r), _sign(), line, true)
+			draw_line(middle + Vector2(-r, r), middle + Vector2(r, -r), _sign(), line, true)
 		"circle":
-			draw_arc(middle, r, 0.0, TAU, 28, UiLook.LIGHT, line, true)
+			draw_arc(middle, r, 0.0, TAU, 28, _sign(), line, true)
 		"square":
-			UiLook.piece(self, PackedVector2Array([middle + Vector2(-r, -r), middle + Vector2(r, -r), middle + Vector2(r, r), middle + Vector2(-r, r)]), Color.TRANSPARENT, line, UiLook.LIGHT)
+			UiLook.piece(self, PackedVector2Array([middle + Vector2(-r, -r), middle + Vector2(r, -r), middle + Vector2(r, r), middle + Vector2(-r, r)]), Color.TRANSPARENT, line, _sign())
 		"triangle":
-			UiLook.piece(self, PackedVector2Array([middle + Vector2(0, -r * 1.15), middle + Vector2(r * 1.1, r * 0.8), middle + Vector2(-r * 1.1, r * 0.8)]), Color.TRANSPARENT, line, UiLook.LIGHT)
+			UiLook.piece(self, PackedVector2Array([middle + Vector2(0, -r * 1.15), middle + Vector2(r * 1.1, r * 0.8), middle + Vector2(-r * 1.1, r * 0.8)]), Color.TRANSPARENT, line, _sign())
 		_:
-			_word(called, middle, 0.62, UiLook.LIGHT)
+			_word(called, middle, 0.62, _sign())
+
+
+func _field() -> Color:
+	return UiLook.LIGHT if on_paint else UiLook.INK
+
+
+func _sign() -> Color:
+	return UiLook.INK if on_paint else UiLook.LIGHT
 
 
 func _word(words: String, middle: Vector2, share: float, colour := UiLook.INK) -> void:

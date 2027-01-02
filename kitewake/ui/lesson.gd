@@ -1,6 +1,6 @@
 class_name UiLesson
 extends Control
-## One step of the warm-up in flight 1: a large card with the movement to make on the device in use, what it is for,
+## One step of the warm-up in flight 1: broad paint with the movement to make on the device in use, what it is for,
 ## and a bar that fills. It reads `lesson` of the flight's runner every picture and keeps no time of its own, so a step
 ## stays until it is done: {"move": "dive", "climb" or "circle", "goal": key, "hint": key, "share": 0 to 1,
 ## "gained": metres, in "climb" only}. Empty: no step.
@@ -8,6 +8,7 @@ extends Control
 const PICTURE := 104.0
 const BAR := 18.0
 const PAD := 18.0
+const BODY := 22.0
 ## Seconds for one movement of the picture.
 const PACE := 1.6
 
@@ -19,11 +20,13 @@ var _picture := PICTURE
 var _hint_at := 0.0
 var _hint_x := 0.0
 var _bar_at := 0.0
+var _paint := UiStroke.make("card")
 
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	visible = false
+	add_child(_paint)
 
 
 ## A step belongs to its flight: the next one must not begin with the old card.
@@ -33,11 +36,12 @@ func clear() -> void:
 	visible = false
 
 
-## `at`: its lower left corner. `most`: its greatest width.
-func place(at: Vector2, most: float, delta: float) -> void:
+## `at`: its lower left corner. `most`: its greatest width. The paint comes in from the right edge of the screen, at `edge`.
+func place(at: Vector2, most: float, edge: float, delta: float) -> void:
 	now = read()
 	visible = not now.is_empty()
 	if now.is_empty():
+		_paint.clear()
 		return
 	# A new step, or the same one from its start, begins empty.
 	if float(now.get("share", 0.0)) <= 0.0:
@@ -46,7 +50,7 @@ func place(at: Vector2, most: float, delta: float) -> void:
 	# Large words need the whole width: then the picture is smaller and stands beside the goal alone.
 	var large := UiLook.text_scale > 1.2
 	_picture = 84.0 if large else PICTURE
-	var font := UiLook.font()
+	var font := UiStroke.font()
 	var wide := most - _picture - PAD * 3.0
 	_hint_at = PAD + font.get_multiline_string_size(Words.text(now["goal"]), HORIZONTAL_ALIGNMENT_LEFT, wide, _big()).y + 4.0
 	_hint_x = PAD * 2.0 + _picture
@@ -55,12 +59,14 @@ func place(at: Vector2, most: float, delta: float) -> void:
 		_hint_x = PAD
 		wide = most - PAD * 2.0
 	# The room is that of the story's own hint, so that the card keeps its size when the words change.
-	var words := maxf(font.get_multiline_string_size(Words.text(now["hint"]), HORIZONTAL_ALIGNMENT_LEFT, wide, UiLook.size(UiLook.BODY)).y, _letter() + 8.0)
+	var words := maxf(font.get_multiline_string_size(Words.text(now["hint"]), HORIZONTAL_ALIGNMENT_LEFT, wide, UiLook.size(BODY)).y, _letter() + 8.0)
 	if now.has("gained"):
-		words += font.get_height(UiLook.size(UiLook.BODY))
+		words += font.get_height(UiLook.size(BODY))
 	_bar_at = maxf(_hint_at + words, PAD + _picture) + 12.0
 	size = Vector2(most, _bar_at + BAR + PAD)
 	position = (at - Vector2(0.0, size.y)).round()
+	_paint.lay_card(-6.0, edge - position.x, 0.0, size.y)
+	_paint.want(true, delta)
 	queue_redraw()
 
 
@@ -91,7 +97,7 @@ static func way(move: String, turned_round: bool, side := -1.0) -> Vector2:
 
 ## The goal is large already, so the player's text size makes it no larger than the other words.
 static func _big() -> int:
-	return maxi(UiLook.TALK, UiLook.size(UiLook.BODY))
+	return maxi(27, UiLook.size(BODY))
 
 
 func _letter() -> float:
@@ -101,27 +107,30 @@ func _letter() -> float:
 func _draw() -> void:
 	if now.is_empty():
 		return
-	draw_style_box(UiPaper.panel(UiLook.PLATE, 7), Rect2(Vector2.ZERO, size))
-	var font := UiLook.font()
+	var cream: Color = UiStroke.PAINT["cream"][1]
+	var font := UiStroke.font()
 	var x := PAD * 2.0 + _picture
 	var wide := size.x - x - PAD
 	var high := _big()
-	draw_multiline_string(font, Vector2(x, PAD + font.get_ascent(high)), Words.text(now["goal"]), HORIZONTAL_ALIGNMENT_LEFT, wide, high, -1, UiLook.INK)
-	high = UiLook.size(UiLook.BODY)
+	draw_multiline_string(font, Vector2(x, PAD + font.get_ascent(high)), Words.text(now["goal"]), HORIZONTAL_ALIGNMENT_LEFT, wide, high, -1, cream)
+	high = UiLook.size(BODY)
 	x = _hint_x
 	wide = size.x - x - PAD
 	if is_done():
 		var tall := _letter()
 		UiLook.badge(self, Vector2(x + tall * 0.6, _hint_at + 4.0 + tall * 0.5), tall * 0.6)
-		UiLook.letters(self, UiText.of("done"), Vector2(x + tall * 1.5, _hint_at + 4.0), tall, UiLook.INK)
+		draw_string(UiStroke.font(true), Vector2(x + tall * 1.5, _hint_at + 4.0 + tall * 0.86), UiText.of("done"), HORIZONTAL_ALIGNMENT_LEFT, -1, int(tall * 1.2), cream)
 	else:
-		draw_multiline_string(font, Vector2(x, _hint_at + font.get_ascent(high)), Words.text(now["hint"]), HORIZONTAL_ALIGNMENT_LEFT, wide, high, -1, UiLook.INK)
+		draw_multiline_string(font, Vector2(x, _hint_at + font.get_ascent(high)), Words.text(now["hint"]), HORIZONTAL_ALIGNMENT_LEFT, wide, high, -1, cream)
 	if now.has("gained"):
-		draw_string(font, Vector2(x, _bar_at - 12.0 - font.get_descent(high)), UiText.of("gained") % maxi(0, roundi(now["gained"])), HORIZONTAL_ALIGNMENT_LEFT, wide, high, UiLook.INK)
+		draw_string(font, Vector2(x, _bar_at - 12.0 - font.get_descent(high)), UiText.of("gained") % maxi(0, roundi(now["gained"])), HORIZONTAL_ALIGNMENT_LEFT, wide, high, cream)
+	# The bar fills with paint: an empty bed, and over it the same dab as far as he has come.
 	var bar := Rect2(PAD, _bar_at, size.x - PAD * 2.0, BAR)
-	draw_rect(bar, Color(UiLook.INK, 0.16))
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * _share, BAR)), UiLook.FOCUS)
-	draw_rect(bar, UiLook.INK, false, 3.0)
+	draw_rect(bar, UiLook.INK)
+	draw_rect(bar, cream, false, 2.0)
+	var dab := UiStroke.texture("dab_cream")
+	var inner := bar.grow(-3.0)
+	draw_texture_rect_region(dab, Rect2(inner.position, Vector2(inner.size.x * _share, inner.size.y)), Rect2(30.0, 24.0, (dab.get_width() - 84.0) * _share, dab.get_height() - 48.0))
 	_draw_movement(Vector2(PAD + _picture * 0.5, PAD + _picture * 0.5))
 
 

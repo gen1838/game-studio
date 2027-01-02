@@ -7,6 +7,7 @@ extends Control
 
 const GOAL_SECONDS := 6.0
 const DONE_SECONDS := 0.7
+const HIGH := 23.0
 
 var words := ""
 var action: StringName = &""
@@ -20,6 +21,9 @@ var _words_at := Vector2.ZERO
 var _words_wide := 0.0
 var _until := -1.0
 var _done := false
+## The paint is being wiped away.
+var _goes := false
+var _stroke := UiStroke.make("low_2")
 ## How long the player has been doing what the prompt asks, and since when it shows.
 var _doing := 0.0
 var _since := 0.0
@@ -27,7 +31,10 @@ var _since := 0.0
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_stroke)
 	_glyph.tall = 36.0
+	_glyph.on_paint = true
+	_glyph.show_behind_parent = true
 	add_child(_glyph)
 	visible = false
 	Events.goal_changed.connect(_goal)
@@ -37,6 +44,8 @@ func clear() -> void:
 	words = ""
 	action = &""
 	_done = false
+	_goes = false
+	_stroke.clear()
 	visible = false
 
 
@@ -55,6 +64,7 @@ func show_line(text: String, with_action: StringName) -> void:
 	_doing = 0.0
 	_since = Game.seconds()
 	_done = false
+	_goes = false
 	_until = -1.0 if not action.is_empty() else Game.seconds() + GOAL_SECONDS
 	_glyph.tall = 36.0 * lerpf(1.0, UiLook.text_scale, 0.6)
 	_glyph.action = action
@@ -106,40 +116,48 @@ func _finish() -> void:
 	_until = Game.seconds() + DONE_SECONDS
 
 
-## `foot` is the middle of its lower edge, or the left end of it.
-func place(foot: Vector2, room: float, left := false) -> void:
+## `at`: where the words begin, and its lower edge. `room`: the most that button and words may be wide. The paint comes in
+## from the left edge of the screen.
+func place(at: Vector2, room: float, delta: float) -> void:
 	if _until >= 0.0 and Game.seconds() > _until:
+		_goes = true
+	_stroke.want(visible and not _goes, delta)
+	if visible and _goes and not _stroke.is_on():
 		visible = false
 		if _done:
 			clear()
 	if not visible:
 		return
-	var font := UiLook.font()
-	var high := UiLook.size(UiLook.BODY)
+	var font := UiStroke.font()
+	var high := UiLook.size(HIGH)
 	var glyph := _glyph.custom_minimum_size.x + 14.0 if not action.is_empty() else 0.0
 	var one_line := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x + 2.0
-	var above := glyph > 0.0 and one_line > room - glyph - 36.0 and (glyph > (room - 36.0) * 0.3
-		or font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, room - glyph - 36.0, high).y > font.get_height(high) * 3.5)
+	var above := glyph > 0.0 and one_line > room - glyph and (glyph > room * 0.3
+		or font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, room - glyph, high).y > font.get_height(high) * 3.5)
 	if above:
 		glyph = 0.0
-	_words_wide = minf(one_line, room - glyph - 36.0)
+	_words_wide = minf(one_line, room - glyph)
 	var text := font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, _words_wide, high)
-	size = Vector2(_words_wide + glyph + 36.0, maxf(text.y, _glyph.tall) + 16.0)
+	size = Vector2(at.x + _words_wide + glyph + 10.0, maxf(text.y, _glyph.tall) + 18.0)
 	if above:
 		size.y = _glyph.tall + 6.0 + text.y + 18.0
-	_words_at = Vector2(18.0 + glyph, _glyph.tall + 15.0 if above else (size.y - text.y) * 0.5)
-	position = (foot - Vector2(0.0 if left else size.x * 0.5, size.y)).round()
-	_glyph.position = Vector2(18.0, 9.0 if above else (size.y - _glyph.tall) * 0.5)
+	_words_at = Vector2(at.x + glyph, _glyph.tall + 15.0 if above else (size.y - text.y) * 0.5)
+	position = Vector2(0.0, at.y - size.y).round()
+	_glyph.position = Vector2(at.x, 9.0 if above else (size.y - _glyph.tall) * 0.5)
 	_glyph.size = _glyph.custom_minimum_size
+	_glyph.modulate.a = _stroke.words()
+	_stroke.lay(size.x, 0.0, size.y)
 	queue_redraw()
 
 
 func _draw() -> void:
-	var font := UiLook.font()
-	var high := UiLook.size(UiLook.BODY)
-	draw_style_box(UiPaper.tag(UiLook.PLATE, 5), Rect2(Vector2.ZERO, size))
-	draw_multiline_string(font, _words_at + Vector2(0.0, font.get_ascent(high)), words, HORIZONTAL_ALIGNMENT_LEFT, _words_wide, high, -1, UiLook.INK)
+	var font := UiStroke.font()
+	var high := UiLook.size(HIGH)
+	var cream := Color(UiStroke.PAINT["cream"][1], _stroke.words())
+	draw_multiline_string(font, _words_at + Vector2(0.0, font.get_ascent(high)), words, HORIZONTAL_ALIGNMENT_LEFT, _words_wide, high, -1, cream)
 	if _done:
-		var at := Vector2(size.x - 6.0, 4.0)
-		draw_circle(at, 17.0, UiLook.INK, true, -1.0, true)
-		draw_polyline(PackedVector2Array([at + Vector2(-8, 0), at + Vector2(-2, 7), at + Vector2(9, -7)]), UiLook.LIGHT, 4.0, true)
+		# At its left corner: at the right one it lay on the first word.
+		var at := _glyph.position + Vector2(0.0, 2.0)
+		draw_circle(at, 16.0, UiLook.INK, true, -1.0, true)
+		draw_circle(at, 13.5, cream, true, -1.0, true)
+		draw_polyline(PackedVector2Array([at + Vector2(-7, 0), at + Vector2(-2, 6), at + Vector2(8, -6)]), UiLook.INK, 4.0, true)

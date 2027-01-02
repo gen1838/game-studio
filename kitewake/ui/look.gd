@@ -260,15 +260,16 @@ static func badge(on: CanvasItem, middle: Vector2, radius: float) -> void:
 	on.draw_polyline(PackedVector2Array([middle + Vector2(-0.48, 0.02) * radius, middle + Vector2(-0.12, 0.4) * radius, middle + Vector2(0.5, -0.36) * radius]), LIGHT, maxf(2.0, radius * 0.26), true)
 
 
-## A few words on a small plate, for marks in the sky. `at` is the middle of its upper edge, or its left end.
+## A few words on a dab of paint, for marks in the sky. `at` is the middle of its upper edge, or its left end.
 ## It stays inside `room` and beside everything in `taken`. Returns where it is.
-static func name_tag(on: CanvasItem, words: String, at: Vector2, room: Rect2, taken: Array[Rect2], left := false) -> Rect2:
+static func name_tag(on: CanvasItem, words: String, at: Vector2, room: Rect2, taken: Array[Rect2], left := false, colour := "blue") -> Rect2:
 	var high := size(SMALL)
-	var wide := font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
+	var hand := UiStroke.font()
+	var wide := hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
 	var box := Rect2(at - Vector2(0.0 if left else wide * 0.5 + 9.0, 0.0), Vector2(wide + 18.0, high + 10.0))
 	box = free_place(box, room, taken)
-	on.draw_style_box(UiPaper.tag(PLATE, 8), box)
-	on.draw_string(font(), box.position + Vector2(9.0, 3.0 + high), words, HORIZONTAL_ALIGNMENT_LEFT, -1, high, INK)
+	UiStroke.dab(on, colour, box.grow(-3.0))
+	on.draw_string(hand, box.position + Vector2(9.0, 2.0 + high), words, HORIZONTAL_ALIGNMENT_LEFT, -1, high, INK if colour == "cream" else UiStroke.PAINT["cream"][2])
 	return box
 
 

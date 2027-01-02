@@ -21,6 +21,8 @@ static var _names: Dictionary = {}
 static var _heads: Dictionary[String, Texture2D] = {}
 ## Kept, because a picture that nobody holds is gone before it is drawn.
 static var _pictures: Dictionary[String, Texture2D] = {}
+## How wide a bust is for its height, so that the large picture is not asked for that in flight.
+static var _shapes: Dictionary[String, float] = {}
 
 
 func _init() -> void:
@@ -92,6 +94,56 @@ func draw_head(on: CanvasItem, who: String, frame: Rect2) -> void:
 		on.draw_texture_rect(small, frame, false)
 	else:
 		on.draw_texture_rect_region(drawn, frame, part)
+
+
+## The part of a portrait from the hair to the chest, with both shoulders.
+func _bust_part(who: String, drawn: Texture2D) -> Rect2:
+	var at: Array = _people[who].get("head", HEADS.get(who, HEAD))
+	var full := drawn.get_size()
+	return Rect2(0.0, at[1] * full.y, full.x, minf(at[3] * full.y * 1.32, full.y))
+
+
+func bust_size(who: String, tall: float) -> Vector2:
+	if not _shapes.has(who):
+		var part := _bust_part(who, picture(who))
+		_shapes[who] = part.size.x / part.size.y
+	return Vector2(tall * _shapes[who], tall)
+
+
+## `tall` is what stands above the paint; the picture goes on for a tenth below it.
+## The picture is premultiplied and made once, at `made_at`; `on` needs the material for it. `thin`: the opacity that
+## `on` has from its parents already; colours that are premultiplied must be told.
+func draw_bust(on: CanvasItem, who: String, at: Vector2, tall: float, made_at: float, strong: float, thin: float) -> void:
+	var made := _bust(on, who, made_at)
+	if made != null:
+		on.draw_texture_rect(made, Rect2(at, bust_size(who, tall)), false, Color(strong * thin, strong * thin, strong * thin, strong))
+
+
+func _bust(on: CanvasItem, who: String, tall: float) -> Texture2D:
+	var real := _real(on, bust_size(who, tall))
+	var key := "bust " + _key(who, real)
+	if not _heads.has(key):
+		var whole := picture(who).get_image()
+		if whole == null or whole.is_empty():
+			return null
+		if whole.is_compressed():
+			whole.decompress()
+		whole.convert(Image.FORMAT_RGBA8)
+		var made := whole.get_region(Rect2i(_bust_part(who, picture(who))))
+		made.premultiply_alpha()
+		made.resize(real.x, real.y, Image.INTERPOLATE_LANCZOS)
+		_heads[key] = ImageTexture.create_from_image(made)
+	return _heads[key]
+
+
+func prepare_busts(on: CanvasItem, whom: Array, tall: float) -> void:
+	for who: String in whom:
+		if not has(who):
+			continue
+		var before := _pictures.duplicate()
+		if picture(who) != null:
+			_bust(on, who, tall)
+		_pictures = before
 
 
 ## Loads portraits and makes their heads at this size, before the flight: in flight it would stop the picture.

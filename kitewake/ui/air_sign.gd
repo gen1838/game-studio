@@ -1,7 +1,7 @@
 class_name UiAirSign
 extends Control
-## What the air and the speed are doing to the player, said before he wonders: a small tag over the plate with speed and
-## height. Never red, because red means attack. It also keeps the smooth values that the plate draws.
+## What the air and the speed are doing to the player, said before he wonders: a small stroke over speed and
+## height. Never red, because red means attack. It also keeps the smooth values that UiNumbers draws.
 ## "ease": he pulls up and loses height all the same, because the speed is used up; "turn": because he turns hard.
 ## In the steady climb he does nothing wrong and nothing is said. "sink", "rise": the air itself moves.
 
@@ -27,6 +27,7 @@ const AIR_AFTER := 0.25
 const AIR_LEAST := 1.0
 ## After so long in rising air only the arrow is left.
 const RISE_WORDS := 4.0
+const HIGH := 21.0
 
 ## "", "ease", "turn", "sink" or "rise".
 var what := ""
@@ -46,11 +47,17 @@ var _air := ""
 var _air_for := 0.0
 var _air_since := 0.0
 var _air_last := -INF
+var _stroke := UiStroke.make("low_1")
+var _start := 46.0
+## What the paint carries; it stays while it is wiped away.
+var _shows := ""
+var _said := PackedStringArray()
 
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	visible = false
+	add_child(_stroke)
 	Events.kite_stalled.connect(func(kite: Node3D) -> void:
 		if Game.world != null and kite == Game.world.player:
 			_say_ease(kite))
@@ -68,6 +75,7 @@ func clear() -> void:
 	_air = ""
 	_air_for = 0.0
 	_air_last = -INF
+	_stroke.clear()
 	visible = false
 
 
@@ -141,24 +149,33 @@ func _watch_air(lift: float, delta: float) -> void:
 	_air_for = 0.0
 
 
-## `foot`: its lower left corner. Under a whistle there is only the whistle.
-func place(foot: Vector2, danger: bool) -> void:
+## `at`: where the words begin, and its lower edge. Under a whistle there is only the whistle.
+func place(at: Vector2, danger: bool, delta: float) -> void:
 	what = _why if Game.seconds() < _ease_until and _air != "sink" and not _teaches() else _air
 	if danger or Game.phase == Game.DOWN:
 		what = ""
-	visible = not what.is_empty()
-	if not visible:
+		_stroke.clear()
+	_stroke.want(not what.is_empty(), delta)
+	visible = _stroke.is_on()
+	if what.is_empty():
+		if visible:
+			queue_redraw()
 		return
-	var font := UiLook.font()
-	var high := UiLook.size(UiLook.SMALL)
+	_shows = what
+	_said = lines()
+	var high := UiLook.size(HIGH)
 	var wide := 0.0
-	var said := lines()
-	for line: String in said:
-		wide = maxf(wide, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x)
-	var icon := _icon()
-	size = Vector2(icon + 22.0 + (wide + 10.0 if wide > 0.0 else 0.0), maxf(font.get_height(high) * said.size(), icon) + 12.0)
-	position = (foot - Vector2(0.0, size.y)).round()
+	for line: String in _said:
+		wide = maxf(wide, hand().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x)
+	_start = at.x
+	size = Vector2(at.x + _icon() + (wide + 24.0 if wide > 0.0 else 14.0), maxf(hand().get_height(high) * _said.size(), _icon()) + 14.0)
+	position = Vector2(0.0, at.y - size.y).round()
+	_stroke.lay(size.x, 0.0, size.y)
 	queue_redraw()
+
+
+static func hand() -> Font:
+	return UiStroke.font(true)
 
 
 func lines() -> PackedStringArray:
@@ -178,20 +195,15 @@ func _icon() -> float:
 
 
 func _draw() -> void:
-	if what.is_empty():
+	if not _stroke.is_on():
 		return
-	var up := what == "rise"
-	draw_style_box(UiPaper.tag(UiLook.PLATE if up else UiLook.CALM, 10), Rect2(Vector2.ZERO, size))
-	var ink := UiLook.INK if up else UiLook.LIGHT
+	var ink := Color(UiStroke.PAINT["cream"][1], _stroke.words())
 	var icon := _icon()
-	var middle := Vector2(11.0 + icon * 0.5, size.y * 0.5)
-	chevrons(self, middle, 2, -1.0 if up else 1.0, icon * 0.8, ink)
-	var font := UiLook.font()
-	var high := UiLook.size(UiLook.SMALL)
-	var said := lines()
-	var base := (size.y - font.get_height(high) * said.size()) * 0.5 + font.get_ascent(high)
-	for i: int in said.size():
-		draw_string(font, Vector2(icon + 21.0, base + i * font.get_height(high)), said[i], HORIZONTAL_ALIGNMENT_LEFT, -1, high, ink)
+	chevrons(self, Vector2(_start + icon * 0.5, size.y * 0.5), 2, -1.0 if _shows == "rise" else 1.0, icon * 0.8, ink)
+	var high := UiLook.size(HIGH)
+	var base := (size.y - hand().get_height(high) * _said.size()) * 0.5 + hand().get_ascent(high)
+	for i: int in _said.size():
+		draw_string(hand(), Vector2(_start + icon + 12.0, base + i * hand().get_height(high)), _said[i], HORIZONTAL_ALIGNMENT_LEFT, -1, high, ink)
 
 
 ## Arrows without a shaft, one above the other. `down`: 1 points down, -1 up.
