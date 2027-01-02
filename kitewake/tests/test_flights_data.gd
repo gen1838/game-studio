@@ -4,7 +4,7 @@ extends RefCounted
 ## node kitewake/tools/test.mjs flights_data
 
 const FIELDS := ["order", "title", "about", "about_file", "story", "before", "after", "next", "sea_level", "time_of_day", "islands", "changes", "changes_if",
-		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
+		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with", "roll", "high_cloud"]
 
 
 func test_every_flight(t: Check) -> void:
@@ -67,7 +67,8 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 				"%s: %s joins at a step with a checkpoint" % [called, kite["id"]])
 		# Round and round is no race: a thief over the roofs.
 		t.ok(kite.get("pilot", "racer") != "racer" or kite.get("loop", false) or flight.has("race_to"), "%s: a race needs \"race_to\"" % called)
-		for point: Dictionary in kite.get("path", []):
+		# A patrol's path is bare places, [x, y, z].
+		for point: Dictionary in kite.get("path", []).filter(func(one: Variant) -> bool: return one is Dictionary):
 			reached.append(point.get("name", ""))
 			t.ok(not point.has("circle") or map.has_place(point["circle"]), "%s: %s circles a column that exists" % [called, kite["id"]])
 			t.ok(not point.has("land") or map.decks().has(point["land"]), "%s: %s lands on a deck that exists" % [called, kite["id"]])
@@ -80,7 +81,7 @@ func _flight(t: Check, flight: Dictionary, called: String) -> void:
 		for who: String in step.get("others", {}):
 			t.ok(who in kites, "%s: there is a kite \"%s\"" % [where, who])
 			_pilot(t, step["others"][who], "%s: %s" % [where, who])
-			for point: Dictionary in step["others"][who].get("path", []):
+			for point: Dictionary in step["others"][who].get("path", []).filter(func(one: Variant) -> bool: return one is Dictionary):
 				reached.append(point.get("name", ""))
 	var said: Array[String] = []
 	for line: Dictionary in flight.get("lines", []):

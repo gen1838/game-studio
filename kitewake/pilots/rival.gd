@@ -916,10 +916,15 @@ func _on_bolt_hit(kite: Node3D, by: Node3D, _damage: float, _position: Vector3) 
 ## once: he opens a tick later. An attack out of the sun still counts when he has moved out of line before the
 ## bolt arrives. The checks call it themselves.
 func struck_from(from: Vector3, by_target := true) -> void:
-	if _can_be_dazzled and not friend and not open and (state in REPOSITIONING or state in [LEAVE, LOST_YOU]) \
+	if _can_be_dazzled and not friend and not open and _off_guard() \
 			and _time - _dazzled_at > number(&"dazzled_again") and _time - _turned_at > number(&"turn_climb") \
 			and (is_in_sun(from, _kite.position) or by_target and _time - _in_sun_at < number(&"sun_memory")):
 		_surprised = true
+
+
+## States in which a hit out of the sun surprises him.
+func _off_guard() -> bool:
+	return state in REPOSITIONING or state in [LEAVE, LOST_YOU]
 
 
 ## True if whoever is at `eye` has to look into the sun to see `place_seen`.

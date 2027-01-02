@@ -47,6 +47,20 @@ class Goes:
 		return asked
 
 
+## Goes to a point and slips once in every attack.
+class GoesAndSlips:
+	extends Goes
+	var him: Fergus
+	var _answered := -INF
+
+	func think(kite: Node3D, delta: float) -> KiteInput:
+		var asked := super(kite, delta)
+		if him.state == Rival.WARN and him._warned_at != _answered and him._time - him._warned_at > 0.6:
+			_answered = him._warned_at
+			asked.slip = Vector2.RIGHT
+		return asked
+
+
 func test_numbers(t: Check) -> void:
 	var him := Fergus.new()
 	for key: String in ["hull", "warning_time", "volley_size", "bolt_damage", "dive_speed"]:
@@ -85,6 +99,52 @@ func test_lure(t: Check) -> void:
 		else:
 			t.ok(duel.time - out_at > 3.0, "he is seen %.1f s before he whistles" % (duel.time - out_at))
 		_stop(duel)
+
+
+## Whoever goes to the bell and slips cleanly keeps his hull and gets shots, but no opening, and Fergus is back in the white.
+## The next attack comes without hiding, and the same slip opens him. After that he hides again.
+func test_no_opening_out_of_the_trap(t: Check) -> void:
+	var ordinary := 0
+	for k in 6:
+		var duel := _duel("beginner", Duel.WAIT, true, k + 1)
+		var him: Fergus = duel.rival
+		var you := GoesAndSlips.new()
+		you.him = him
+		you.to = Vector3(0.0, 150.0, -4000.0)
+		duel.you.pilot = you
+		var states: Array[StringName] = []
+		var on_state := func(_from: StringName, to: StringName, _why: String) -> void: states.append(to)
+		var open_after: Array[bool] = [false, false, false]
+		var white := false
+		var clean := false
+		var went := false
+		while duel.time < 200.0 and duel.attacks.size() < 3:
+			duel.you.hull = 1000.0
+			duel.him.hull = him.number(&"hull")
+			if him.state == Fergus.HIDE and not went:
+				you.to = him.bell_at
+			elif him.state != Fergus.HIDE and him._trap and not went:
+				went = true
+				him.state_changed.connect(on_state)
+			elif went and not duel.attacks.is_empty():
+				you.to = Vector3(0.0, 150.0, duel.you.position.z - 1000.0)
+			if him.state == Fergus.GOES_HOME:
+				clean = clean or him._clean
+			duel.tick()
+			open_after[duel.attacks.size() - 1] = open_after[duel.attacks.size() - 1] or him.open and not duel.attacks.is_empty()
+			white = white or states.has(Fergus.GOES_HOME) and Air.sample(duel.him.position).cloud > 0.5
+		t.ok(went and clean, "run %d: he went, and slipped cleanly" % k)
+		t.ok(not open_after[0], "run %d: no opening out of the trap" % k)
+		t.equal(states.count(Fergus.GOES_HOME), 1, "run %d: once on his way home" % k)
+		t.ok(white, "run %d: into the white" % k)
+		var second := states.find(Rival.WARN, states.find(Fergus.GOES_HOME))
+		var hidden := states.find(Fergus.HIDE)
+		t.ok(second > 0 and (hidden < 0 or hidden > second), "run %d: the next attack comes without hiding" % k)
+		ordinary += int(open_after[1])
+		if duel.attacks.size() > 2:
+			t.ok(hidden > second, "run %d: before the third he hides again" % k)
+		_stop(duel)
+	t.ok(ordinary >= 5, "the next attack opens him: %d of 6" % ordinary)
 
 
 ## The answer to your ring is the cracked bell, as late as the sound needs.

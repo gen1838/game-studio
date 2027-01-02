@@ -1,0 +1,323 @@
+{
+ "order": 11,
+ "title": "Wrong Note",
+ "about": "Catch the thief who hides in cloud.",
+ "story": "a2_f11",
+ "next": "both_of_us",
+ "sea_level": 40,
+ "time_of_day": 16,
+ "islands": [
+  "doorstep",
+  "doorstep_low",
+  "shrug",
+  "sun_rock_north",
+  "sun_rock_north_west"
+ ],
+ "harbour": "shrug",
+ "start": {
+  "position": [
+   20,
+   250,
+   130
+  ],
+  "yaw": 180,
+  "pitch": 0,
+  "speed": 34
+ },
+ "air": [
+  {
+   "id": "bank_1",
+   "kind": "cloud",
+   "at": [
+    -170,
+    250,
+    330
+   ],
+   "size": [
+    230,
+    170,
+    230
+   ]
+  },
+  {
+   "id": "bank_2",
+   "kind": "cloud",
+   "at": [
+    210,
+    250,
+    480
+   ],
+   "size": [
+    230,
+    170,
+    230
+   ]
+  },
+  {
+   "id": "bank_3",
+   "kind": "cloud",
+   "at": [
+    -190,
+    250,
+    680
+   ],
+   "size": [
+    230,
+    170,
+    230
+   ]
+  },
+  {
+   "id": "bank_4",
+   "kind": "cloud",
+   "at": [
+    200,
+    250,
+    850
+   ],
+   "size": [
+    230,
+    170,
+    230
+   ]
+  },
+  {
+   "id": "bank_5",
+   "kind": "cloud",
+   "at": [
+    -120,
+    250,
+    1000
+   ],
+   "size": [
+    230,
+    170,
+    230
+   ]
+  },
+  {
+   "id": "north_air",
+   "kind": "warm",
+   "at": [
+    40,
+    800
+   ],
+   "top": 400,
+   "seeds": 240
+  },
+  {
+   "id": "north_west_air",
+   "kind": "warm",
+   "at": [
+    -280,
+    760
+   ],
+   "top": 400,
+   "seeds": 240
+  }
+ ],
+ "kites": [
+  {
+   "id": "fergus",
+   "pilot": "fergus",
+   "habit_at": 0.5,
+   "place": [
+    20,
+    250,
+    600
+   ],
+   "start": {
+    "position": [
+     -170,
+     250,
+     330
+    ],
+    "yaw": 180,
+    "speed": 30
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "first",
+   "piece": "fight",
+   "against": "fergus",
+   "until": 0.5,
+   "music": "",
+   "goal": "a2_f11_goal",
+   "hint": "a2_f11_hint",
+   "hint_when": [
+    {
+     "after": "a2_f11_100"
+    },
+    {
+     "since": 12
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "piece": "fight",
+   "against": "fergus",
+   "hint": "a2_f11_hint_2",
+   "button": "bell",
+   "hint_when": [
+    {
+     "after": "a2_f11_220"
+    },
+    {
+     "since": 12
+    }
+   ],
+   "checkpoint": {
+    "position": [
+     20,
+     240,
+     420
+    ],
+    "yaw": 180,
+    "speed": 34,
+    "kites": {
+     "fergus": {
+      "position": [
+       20,
+       265,
+       640
+      ],
+      "yaw": 180,
+      "pitch": 0,
+      "speed": 34
+     }
+    }
+   }
+  }
+ ],
+ "linger": 4,
+ "lines": [
+  {
+   "say": "a2_f11_190",
+   "when": {
+    "falls": 1,
+    "back": 3
+   }
+  },
+  {
+   "say": "a2_f11_200",
+   "when": {
+    "falls": 2,
+    "back": 3
+   },
+   "repeat": 15
+  },
+  {
+   "say": "a2_f11_100",
+   "when": {
+    "kite": "fergus",
+    "answers": 1
+   }
+  },
+  {
+   "say": "a2_f11_110",
+   "when": {
+    "after": "a2_f11_100",
+    "wait": 6,
+    "kite": "fergus",
+    "far": 140,
+    "step": "first",
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f11_120",
+   "when": {
+    "kite": "fergus",
+    "state": "comes_out",
+    "step": "first"
+   }
+  },
+  {
+   "say": "a2_f11_130",
+   "when": {
+    "kite": "fergus",
+    "state": "goes_home"
+   }
+  },
+  {
+   "say": "a2_f11_140",
+   "when": [
+    {
+     "dodge": "stayed",
+     "after": "a2_f11_120",
+     "quiet": true
+    },
+    {
+     "dodge": "early",
+     "after": "a2_f11_120",
+     "quiet": true
+    },
+    {
+     "dodge": "late",
+     "after": "a2_f11_120",
+     "quiet": true
+    }
+   ]
+  },
+  {
+   "say": "a2_f11_150",
+   "when": {
+    "dodge": "clean",
+    "quiet": true,
+    "kite": "fergus",
+    "trap": false
+   }
+  },
+  {
+   "say": "a2_f11_160",
+   "when": {
+    "in_white": 15,
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f11_180",
+   "when": {
+    "kite": "fergus",
+    "struck": 1
+   }
+  },
+  {
+   "say": "a2_f11_220",
+   "when": {
+    "step": "second",
+    "since": 5,
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f11_230",
+   "when": {
+    "step": "second",
+    "rang": 3,
+    "kite": "fergus",
+    "close": 330,
+    "after": "a2_f11_220",
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f11_240",
+   "when": {
+    "step": "second",
+    "dodge": "stayed",
+    "below": 170,
+    "quiet": true
+   }
+  },
+  {
+   "say": "a2_f11_210",
+   "when": {
+    "fallen": "fergus"
+   }
+  }
+ ]
+}

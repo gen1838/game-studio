@@ -12,9 +12,10 @@ const MAX_LINKS := 47
 ## the one at +x, as the file is turned in flight, [knee y, knee z, ankle y, ankle z, turn of the knee, of the ankle].
 const LEGS := {"tam_pilot": [[-0.12, -0.35, 0.07, -0.68, 0.77, 0.88], [-0.11, -0.36, 0.02, -0.71, 0.59, 0.89]],
 	"barnaby_pilot": [[-0.10, -0.39, 0.07, -0.71, 0.80, 0.985], [-0.11, -0.40, 0.01, -0.74, 0.68, 0.95]],
-	"vesna_pilot": [[-0.13, -0.42, -0.145, -0.80, 0.28, 0.80], [-0.12, -0.42, -0.13, -0.81, 0.27, 0.80]]}
+	"vesna_pilot": [[-0.13, -0.42, -0.145, -0.80, 0.28, 0.80], [-0.12, -0.42, -0.13, -0.81, 0.27, 0.80]],
+	"fergus_pilot": [[-0.15, -0.38, -0.14, -0.77, 0.13, 0.75], [-0.12, -0.39, -0.12, -0.78, 0.12, 0.75]]}
 ## Pilots whose neck bends inside the collar: its foot stays with the body when the head turns, as it does by 65 degrees on a deck.
-const NECKS: Array[String] = ["vesna_pilot", "barnaby_pilot"]
+const NECKS: Array[String] = ["vesna_pilot", "barnaby_pilot", "fergus_pilot"]
 ## A deck is this far below a kite's middle: RADIUS in flight/kite.gd.
 const DECK := 1.5
 ## Parts that belong to the pilot and not to the kite.
