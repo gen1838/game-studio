@@ -9,6 +9,11 @@ const FILE_FAR := "res://sky/baked/cloud_%d_far.res"
 ## And with a tenth, for the small picture in the mirror.
 const FILE_MIRROR := "res://sky/baked/cloud_%d_mirror.res"
 const FAR := 500.0
+## A bank this many times longer than it is wide is slim: see _slim_bank.
+const SLIM := 4.0
+const BODY := "res://sky/shaders/cloud_body.gdshader"
+## The mesh of the body against its egg, as in its shader.
+const WIDER := 1.06
 ## Seed, width, height, lumps. The last is small and flat: it hangs above warm air.
 const SHAPES := [[1, 240, 70, 13], [2, 300, 80, 13], [3, 260, 76, 13], [5, 90, 26, 11]]
 
@@ -65,7 +70,20 @@ static func _one(file: String, at: Transform3D, own: String) -> MeshInstance3D:
 	return shown
 
 
+static func slim(air: Dictionary) -> bool:
+	return air["kind"] == "cloud" and _is_slim(LaneMap.point(air["size"]))
+
+
+static func _is_slim(size: Vector3) -> bool:
+	return size.x > SLIM * size.z
+
+
 static func bank(to: Node3D, number: int, at: Vector3, size: Vector3, own := "") -> void:
+	var paint := SkyLight.paint("cloud", own)
+	paint.set_shader_parameter("clean", SkyLight.CLEAN if _is_slim(size) else Color(1, 1, 1, 0))
+	if _is_slim(size):
+		_slim_bank(to, number, at, size, own)
+		return
 	var chance := RandomNumberGenerator.new()
 	chance.seed = number
 	# Three layers of heaps, each kept inside the egg: wide in the middle, narrow at the bottom and the top.
@@ -81,3 +99,32 @@ static func bank(to: Node3D, number: int, at: Vector3, size: Vector3, own := "")
 			var wide: float = round_here * minf(size.x, size.z) * 0.62 / SHAPES[shape][1]
 			var high: float = size.y * 0.42 / SHAPES[shape][2]
 			put(to, shape, Transform3D(Basis(Vector3.UP, chance.randf() * TAU).scaled_local(Vector3(wide, high, wide * 1.25)), middle), false, own)
+
+
+## You are never farther than 40 m from the surface of a slim bank, where heaps have already begun to dissolve. So it has
+## a soft body of its own (cloud_body.gdshader) and its heaps, in their natural proportions, are only its relief from afar.
+static func _slim_bank(to: Node3D, number: int, at: Vector3, size: Vector3, own: String) -> void:
+	var chance := RandomNumberGenerator.new()
+	chance.seed = number
+	var half := size * 0.5
+	for along: float in [-0.74, -0.45, -0.15, 0.15, 0.45, 0.74]:
+		var shape := chance.randi() % 3
+		var box := (load(FILE % shape) as Mesh).get_aabb()
+		var round_here := sqrt(1.0 - along * along)
+		var big := 1.95 * round_here * minf(half.y / box.size.y, half.z / box.size.z) * chance.randf_range(0.92, 1.0)
+		var turned := Basis(Vector3.UP, chance.randf_range(-0.15, 0.15) + PI * (chance.randi() % 2)).scaled(Vector3.ONE * big)
+		put(to, shape, Transform3D(turned, at + Vector3(along * half.x, 0.0, 0.0) - turned * box.get_center()), false, own)
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	ball.radial_segments = 32
+	ball.rings = 16
+	var body := MeshInstance3D.new()
+	body.mesh = ball
+	body.material_override = SkyLight.paint(BODY, own)
+	(body.material_override as ShaderMaterial).set_shader_parameter("clean", SkyLight.CLEAN)
+	body.transform = Transform3D(Basis.from_scale(half * WIDER), at)
+	body.layers = SkyLight.MAIN_ONLY
+	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.sorting_offset = -half.x # drawn before its own heaps
+	to.add_child(body)

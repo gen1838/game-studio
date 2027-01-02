@@ -3,25 +3,27 @@
   "title": "Both of Us",
   "about": "Take {fergus} home. He is heavier than he looks.",
   "story": "a2_f12",
+  "next": "nobody_saw",
   "sea_level": 40,
   "time_of_day": 20.5,
   "crossbow": false,
   "load": {"id": "fergus", "weight": "heavy", "hang": [2.0, -1.1, -0.6]},
   "islands": ["sunday", "warm_rock_a", "warm_rock_b"],
-  "changes": {"sunday": {"decks": {"harbour": {"at": [74, 152, 2104], "yaw": 0, "length": 60, "width": 30}}}},
   "new_islands": {
-    "warm_rock_a": {"centre": [-60, 75, 3420], "radius": 36, "depth": 50, "colour": "dark", "note": "Fergus's warm rock, to the left of the start. Same shape as the sun rocks. Not baked."},
-    "warm_rock_b": {"centre": [170, 75, 2960], "radius": 36, "depth": 50, "colour": "dark", "note": "The second one. Not baked."}
+    "warm_rock_a": {"centre": [-60, 75, 3420], "radius": 36, "depth": 50, "colour": "dark", "note": "Fergus's warm rock, to the left of the start. Same shape as the sun rocks. Only here, not in map.json: at 75 m it fits none of the cloud's rises."},
+    "warm_rock_b": {"centre": [170, 75, 2960], "radius": 36, "depth": 50, "colour": "dark", "note": "The second one."}
   },
   "start": {"position": [60, 105, 3700], "yaw": 0, "pitch": 0, "speed": 27},
 
   "air": [
     {"id": "first_air", "kind": "warm", "at": [-60, 3420], "lift": 4, "top": 210, "seeds": 100, "shows": "few seeds over a dark rock that keeps the day's warmth"},
     {"id": "second_air", "kind": "warm", "at": [170, 2960], "lift": 4, "top": 290, "seeds": 100, "shows": "the same"},
-    {"id": "harbour_cloud", "kind": "cloud", "at": [74, 138, 2176], "size": [420, 110, 400], "hole": {"at": [74, 160, 2101], "size": [120, 80, 130]},
+    {"id": "bay_air", "kind": "warm", "at": [115, 2050], "radius": 20, "lift": 2.5, "top": 205, "seeds": 120, "shows": "seeds in the bay to the right of the deck, off Sunday's dark cliff that keeps the day's warmth: the open side, seen before the deck ends. Ends short of the deck."},
+    {"id": "cleft_air", "kind": "warm", "at": [71, 1998], "radius": 18, "top": 235, "seeds": 24, "shows": "a few seeds in the cleft straight ahead: whoever holds the stick still in there is carried up over its edge", "note": "Narrow on purpose, it ends 58 m short of the deck and does not reach the rock face beside the cleft."},
+    {"id": "harbour_cloud", "kind": "cloud", "at": [74, 138, 2176], "size": [420, 110, 400], "hole": {"at": [84, 160, 2090], "size": [170, 80, 152]},
       "note": "Lies against Sunday's cliff and hides the harbour, not the school above it. The room over the deck is too short to brake in: whoever waits until he sees the deck comes in too fast."}
   ],
-  "bells": [{"id": "cliff", "who": "tam", "place": [74, 158, 2070], "after": "school", "note": "Sunday's cliff gives Tam's own ring back."}],
+  "bells": [{"id": "cliff", "who": "tam", "place": [74, 158, 2018], "after": "school", "note": "Sunday's cliff gives Tam's own ring back."}],
   "places": {"before_sunday": [74, 218, 2520], "school": [100, 220, 2000]},
 
   "steps": [

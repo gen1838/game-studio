@@ -92,6 +92,7 @@ func _ready() -> void:
 	CloudTop.prepare()
 	add_child(_lamp_sample)
 	add_child(_light_sample)
+	add_child(_lane_light)
 
 
 ## World takes the effects of a flight out of the tree and frees them only at the end of the tick. What is still
@@ -142,8 +143,11 @@ func _process(delta: float) -> void:
 	seeds.follow(maxf(air.lift - 0.5, 0.0), delta)
 	leaves.follow(maxf(-air.lift - 0.5, 0.0), delta)
 	_shine(delta)
+	_burn(delta)
 	mist.follow(air.cloud)
 	var map: LaneMap = world.get(&"sky").get(&"map") if world != null and is_instance_valid(world.get(&"sky")) else null
+	# Fewer scraps in a slim bank, which has a soft body: at most three layers over each other.
+	mist.multimesh.visible_instance_count = 30 if map != null and map.air().any(func(air: Dictionary) -> bool: return SkyCloud.slim(air)) else -1
 	edge.near(map.air() if map != null else [], at, air.cloud)
 	_tie_loads()
 	line.follow(delta)
@@ -287,6 +291,17 @@ func _shine(delta: float) -> void:
 			add_child(_lamps[kite])
 		(_lamps[kite] as LampLook).follow(kite, patrol, _player(), delta)
 	_small_lights(kites)
+
+
+## The lane's lamp, when a step of the flight has lit it.
+var _lane_light := LaneLight.new()
+
+
+func _burn(delta: float) -> void:
+	var world := _world()
+	var runner: Variant = world.get(&"runner") if world != null else null
+	var facts: FlightFacts = runner.get(&"facts") if is_instance_valid(runner) else null
+	_lane_light.burn(LaneLight.lit(facts, runner.flight.get("steps", [])) if facts != null and facts.map != null else Vector3.INF, delta)
 
 
 func _small_lights(kites: Array) -> void:

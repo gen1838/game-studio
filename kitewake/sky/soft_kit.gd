@@ -14,6 +14,8 @@ class SoftBag extends SkyKit.Bag:
 	var said: Array[PackedInt32Array] = [] ## [from which corner on, kind]: what everything is until the next one; -1: as its colour tells
 	var earth: PackedInt32Array = [] ## from which corner on, up to which: trodden earth on snow, which keeps its colour and grows no moss
 
+	var wild: PackedInt32Array = [] ## from which corner on, up to which: torn cloth, which cloth.gdshader lets fly further (UV.y below 0)
+
 	func smooth(at: Array, ways: Array, colour: Color) -> void:
 		v.append_array([at[0], at[1], at[2]])
 		n.append_array([ways[0], ways[1], ways[2]])
@@ -35,6 +37,9 @@ class SoftBag extends SkyKit.Bag:
 		for k in range(0, earth.size() - 1, 2):
 			for i in range(earth[k], earth[k + 1]):
 				uv[i].x = CLAY_KIND
+		for k in range(0, wild.size() - 1, 2):
+			for i in range(wild[k], wild[k + 1]):
+				uv[i].y = -2.0
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = v

@@ -11,10 +11,10 @@ func test_the_way_up(t: Check) -> void:
 			if Game.phase == Game.FLYING and Game.world != null and Game.world.player != null:
 				most["y"] = maxf(most["y"], Game.world.player.position.y)
 				_no_raiders()
-		var how := await Pilots.fly(t, "unfinished/lamp_at_sunday", func(_map: LaneMap, _step: int) -> Object: return Lighter.new(_map, "beginner", plan, 1), 150.0, 1000, watch)
+		var how := await Pilots.fly(t, "lamp_at_sunday", func(_map: LaneMap, _step: int) -> Object: return Lighter.new(_map, "beginner", plan, 1), 150.0, 1000, watch)
 		print("FLOWN Lamp, never in the column, %s: highest %.0f m in 150 s, steps %s, falls %d %s" % [plan, most["y"], how["steps"], how["falls"], how["where"].slice(0, 4)])
 		t.ok(most["y"] < 260.0, "nobody gets up without the chimney")
-	var alone := await Pilots.fly(t, "unfinished/lamp_at_sunday", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, "beginner", "circles", 1), 150.0, 1000, _no_raiders)
+	var alone := await Pilots.fly(t, "lamp_at_sunday", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, "beginner", "circles", 1), 150.0, 1000, _no_raiders)
 	_tell("circles, no raiders", alone)
 	t.ok(alone["ended"] and alone["steps"][1] < 50.0, "the column carries him up")
 
@@ -48,6 +48,22 @@ func test_never_slipping(t: Check) -> void:
 		t.ok(how["lost"] > 0.0, "never slipping %d costs hull" % (number + 1))
 
 
+## The lamp on the mast is dark until the flight says that it is lit, and then it burns.
+func test_the_lamp_burns(t: Check) -> void:
+	Pilots.start("lamp_at_sunday")
+	await t.ticks(3)
+	var light: LaneLight = Game.world.find_children("*", "LaneLight", true, false)[0]
+	t.ok(not light.visible, "dark at the start")
+	Game.world.runner.skip_to("high")
+	await t.ticks(3)
+	t.ok(not light.visible, "dark on the way up")
+	Game.world.put(Game.world.player, {"position": [113, 262, 2045], "yaw": 0, "pitch": 0, "speed": 27})
+	await t.ticks(90)
+	t.ok(light.is_visible_in_tree(), "it burns")
+	t.ok(light.global_position.distance_to(Vector3(100.0, 258.65, 1997.5)) < 0.1, "in the glass on the mast")
+	Game.to_harbour()
+
+
 func _no_raiders() -> void:
 	if Game.phase == Game.FLYING and Game.world != null:
 		for other: Node3D in Game.world.kites():
@@ -71,7 +87,7 @@ func _fly(t: Check, who: String, plan: String, number: int, most: float, stop_at
 			hits["count"] += 1
 	Events.bolt_hit.connect(on_hit)
 	Events.attack_warned.connect(on_warned)
-	var how := await Pilots.fly(t, "unfinished/lamp_at_sunday", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, who, plan, number), most, stop_at, Callable(), from)
+	var how := await Pilots.fly(t, "lamp_at_sunday", func(map: LaneMap, _step: int) -> Object: return Lighter.new(map, who, plan, number), most, stop_at, Callable(), from)
 	Events.attack_warned.disconnect(on_warned)
 	Events.bolt_hit.disconnect(on_hit)
 	how["lost"] = hits["lost"]

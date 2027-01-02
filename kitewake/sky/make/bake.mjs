@@ -27,6 +27,6 @@ const run = (args) => {
 run(['--import']);
 const wish = process.argv[2];
 const text = run(['--script', 'res://sky/bake.gd', '--', `out=${join(sky, 'baked')}`, ...(wish ? [wish === 'all' ? wish : `only=${wish}`] : [])]);
-const lines = text.split(/\r?\n/).filter((line) => /BAKED|ERROR|^\s+at:/.test(line));
+const lines = text.split(/\r?\n/).filter((line) => /camp:|BAKED|ERROR|^\s+at:/.test(line));
 console.log(lines.slice(0, 30).join('\n') || 'Everything is up to date.');
 process.exit(lines.some((line) => /ERROR|NOT SAVED/.test(line)) ? 1 : 0);

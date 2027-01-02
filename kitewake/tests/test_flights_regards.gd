@@ -65,7 +65,7 @@ func hands() -> Object:
 
 
 func _fly(t: Check, who: String, number: int, most: float, from := "", watch := Callable()) -> Dictionary:
-	return await Pilots.fly(t, "unfinished/kind_regards", func(_map: LaneMap, _step: int) -> Object: return Laden.new(who, number), most, 1000, watch, from)
+	return await Pilots.fly(t, "kind_regards", func(_map: LaneMap, _step: int) -> Object: return Laden.new(who, number), most, 1000, watch, from)
 
 
 func _tell(who: String, how: Dictionary) -> void:

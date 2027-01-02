@@ -14,9 +14,14 @@
  "harbour": "sunday",
  "places": {
   "lamp": [
-   100,
+   113,
    260,
-   2000
+   2021
+  ],
+  "lantern": [
+   100,
+   258.65,
+   1997.5
   ]
  },
  "start": {
@@ -148,6 +153,7 @@
   {
    "id": "lit",
    "piece": "until",
+   "lights": "lantern",
    "when": [
     {
      "after": "a2_f14_180"

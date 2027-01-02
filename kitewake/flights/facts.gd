@@ -33,6 +33,7 @@ extends RefCounted
 ##   open, in_front, fallen: a rival's name  kite / struck: hits on him   kite / hull_below: share of his hull
 ##   felled_by_friend: that rival has fallen, and the last hit was not the player's
 ##   kite / higher, not_higher: he is at least, or at most, so many metres above the player
+##   kite / trap: Fergus attacks somebody who went to his cracked bell, or not
 ##   kite_near: that `kite` is `within` metres of a place
 ##   close, far: metres to `kite`           state: his pilot is in that state, "with" or "lost"
 ##   sunny: a rival's name: he has to look into the sun to see the player
@@ -56,7 +57,12 @@ extends RefCounted
 ##   said_twice: that line was said at least twice
 ##   posted: the letter from that door was delivered
 ##   threw: how the last throw missed, "far" or "fast", for a moment after it
+## With "listen": hears, lost_bell, covered: see pieces/listen.gd
 ## With several who follow: lost_count: exactly so many of them are lost now
+## With a "roll", the names of all who follow: missing: at least so many of them are not with you
+##   roll: the last ring's lamps came "dark" or "lit", in the last three seconds      fetches: he flies back to one
+##   rang_twice: he has just rung again, at most so many seconds after the last time
+##   found_him: the missing came to the ringer by themselves, in the last so many seconds
 ## With "stoke": ridden, missed_puffs: at least so many in a row      between_puffs: came in between two, so many seconds ago at most
 ##   carries: at least so many loads hang on his kite
 ## With "share": level: for so many seconds as high as the partner, and beside him      still: the bell has not swung for so many
@@ -107,6 +113,15 @@ var loads: Dictionary = {}
 var posted: Dictionary = {}
 ## How often each line was said. The runner keeps count.
 var said_times: Dictionary = {}
+## Who flies behind the player, in the order of the lamps on his mirror. A ring asks them all: `lit` are those who
+## are there, and `rolled_at` is that moment. ui/ shows it.
+var roll: Array = []
+var lit: Array[String] = []
+var rolled_at := -INF
+var found_him_at := -INF
+## Seconds between the player's last two rings.
+var ring_gap := INF
+var _rang_before := 0.0
 var flinched_at := -INF
 ## With "tune": how the last note came, "early", "late" or "right". With "doors": where he stands, and where he has been.
 var note := ""
@@ -124,6 +139,10 @@ var sent_on_at := -INF
 var wrong_bells := 0
 var wrong_at := -INF
 var guessed_at := -INF
+## Listening for a small bell in cloud.
+var heard_him_at := -INF
+var covered := ""
+var covered_at := -INF
 var rings := 0
 ## Seconds without a break in cloud.
 var in_white := 0.0
@@ -168,6 +187,7 @@ func _init(of_map: LaneMap) -> void:
 	map = of_map
 	decks = map.decks()
 	_sea = map.flight.get("sea_level", 0.0)
+	roll = map.flight.get("roll", [])
 
 
 ## Once a tick, before anything is asked.
@@ -178,6 +198,12 @@ func update(delta: float) -> void:
 		bout.update(delta)
 	if bells != null:
 		bells.update(seconds, done)
+	if bells != null and bells.rang_at != _rang_before:
+		ring_gap = bells.rang_at - _rang_before if _rang_before > 0.0 else INF
+		_rang_before = bells.rang_at
+	if not roll.is_empty() and bells != null and bells.rang_at > rolled_at and bells.rang_at > 0.0:
+		rolled_at = bells.rang_at
+		lit.assign(roll.filter(func(id: String) -> bool: return not is_missing(id)))
 	in_white = in_white + delta if Air.sample(player.position).cloud > 0.5 else 0.0
 	if is_instance_valid(player.get(&"wake_of")):
 		in_wake += delta
@@ -221,6 +247,14 @@ func is_here(id: String) -> bool:
 	return is_instance_valid(kites.get(id))
 
 
+func is_missing(id: String) -> bool:
+	return id not in landed and is_here(id) and pilots[id] is Follower and (pilots[id].state == Follower.LOST or pilots[id].waits_for_you())
+
+
+func missing() -> Array:
+	return roll.filter(is_missing)
+
+
 func inside(id: String) -> bool:
 	return _inside.get(id, false)
 
@@ -245,7 +279,7 @@ func recall(kept: Dictionary) -> void:
 	for field: String in kept:
 		set(field, kept[field].duplicate() if kept[field] is Array or kept[field] is Dictionary else kept[field])
 	# The clock goes back: what happened after that moment has not happened.
-	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at"]:
+	for field: StringName in [&"note_at", &"glinted_at", &"close_call_at", &"flinched_at", &"let_go_at", &"sent_on_at", &"wrong_at", &"guessed_at", &"threw_at", &"between_at", &"rolled_at", &"found_him_at", &"heard_him_at", &"covered_at"]:
 		set(field, -INF)
 
 
@@ -253,7 +287,7 @@ func recall(kept: Dictionary) -> void:
 static func known() -> Array[String]:
 	return ["at", "after", "unsaid", "wait", "near", "within", "passed", "in", "left", "been_in", "never_in", "above", "below",
 			"faster", "said_twice", "slower", "step", "done", "kite", "reached", "landed", "first_down", "overshot", "missed", "back", "spilling", "spilt", "bumps", "stalls",
-			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off"]
+			"since", "fell", "no_lift", "cloud", "heard_after", "heard_within", "behind", "rang_early", "no_ring", "answers", "wake", "no_wake", "falls", "not_done", "attacks", "attacks_over", "quiet", "dodge", "open", "in_front", "fallen", "felled_by_friend", "struck", "hull_below", "sunny", "close", "far", "state", "higher", "not_higher", "stalled", "hooked", "sinking", "crate_near", "flinched", "note", "threw", "posted", "astray", "moved", "crept", "slower_than", "kite_near", "glinted", "noticed", "close_call", "door", "visited", "door_left", "door_heard", "flag", "lost_count", "ridden", "missed_puffs", "between_puffs", "carries", "let_go", "sent_on", "wrong_bells", "right_bells", "wrong_now", "guessed", "rings", "in_white", "rang", "hurt", "hidden", "sheltered", "level", "still", "ahead_by", "behind_by", "gust", "gusts", "swings", "stolen", "robbed", "thieves_over", "driven_off", "trap", "missing", "roll", "fetches", "found_him", "rang_twice", "hears", "lost_bell", "covered"]
 
 
 func _holds(field: String, value: Variant, when: Dictionary) -> bool:
@@ -437,6 +471,12 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return bells.rang_at > 0.0 and seconds - bells.rang_at <= value
 		"rings":
 			return rings >= value
+		"hears":
+			return seconds - heard_him_at <= value
+		"lost_bell":
+			return is_finite(heard_him_at) and seconds - heard_him_at >= value
+		"covered":
+			return covered == value and seconds - covered_at <= 1.0
 		"threw":
 			return threw == value and seconds - threw_at <= 1.0
 		"ridden":
@@ -469,6 +509,20 @@ func _holds(field: String, value: Variant, when: Dictionary) -> bool:
 			return thieves_over >= value
 		"driven_off":
 			return thieves_over - stolen_in_all >= value
+		"trap":
+			return is_here(when["kite"]) and pilots[when["kite"]].get(&"_trap") == value
+		"missing":
+			return missing().size() >= value
+		"roll":
+			return seconds - rolled_at <= 3.0 and value == ("lit" if lit.size() == roll.size() else "dark")
+		"fetches":
+			return value == missing().any(func(id: String) -> bool:
+				var to: Vector3 = kites[id].position - player.position
+				return to.length() < 350.0 and rad_to_deg(Steering.heading(player).angle_to(to)) < 40.0)
+		"rang_twice":
+			return ring_gap <= value and seconds - bells.rang_at <= 1.0
+		"found_him":
+			return seconds - found_him_at <= value
 		"wait", "within", "kite":
 			return true
 	push_error("Flight: no condition is called \"%s\"" % field)
