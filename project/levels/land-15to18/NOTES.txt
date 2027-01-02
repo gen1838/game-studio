@@ -1,0 +1,68 @@
+Flights 15 The Toll, 16 Kind Regards, 17 Soup, 18 Please Bank Left. Levels, 2 January 2027.
+
+PATCHES, made on bb7f1ec, checked in a throwaway index on main 28cdc1e. From the root:
+  git apply --3way project/levels/land-15to18/land.patch        15, 16 and 17
+  git apply --3way project/levels/land-15to18/flight-18.patch   18, only after land.patch
+No conflicts. Main with both is, file for file under kitewake/, what was flown. Not run again on main after applying;
+main with land.patch alone has not been run at all (flown with 18 in place).
+They replace the five older patches (flight-15 to -18, pictures-tool).
+Without 18: soup.json names please_bank_left as "next". Main already has two flights whose "next" is missing
+(answers_home, last_answers). 18 stays in flights/unfinished/, with main's older checkpoint; the new one comes with its patch.
+
+SKY FILES: none in the patches. island_maker.gd, place_things.gd, pieces.json, goat_island.json, sunday.json, map.json, the bakes and
+props of the worktree differ from bb7f1ec only because Sunday and Goat were copied in for flying. Main has had them since cdebe25,
+and they are identical there. The flights need nothing more.
+Outside flights and tests only pilots/patrol.gd changes, for 17: the glint and mirror width from numbers.json (already on main),
+"lamp_turn" and "lamp_wait" for each kite.
+
+CHECKS: 15, 16, 17 and the single fights of 18 passed; data, pieces and patrol 25 of 25. 15, 16 and 17 were flown on 1 January, 18 on both days.
+
+FLIGHT 18 AGAINST THE LIMITS (handover-next-levels.md, line 62). 20 fights a line, 240 s, series of 2 January.
+In brackets the series of 1 January, same flight and same seeds.
+  rocks clumsy, at least 16 won      16 (17)        met, nothing to spare
+  rocks beginner, at least 19        20 (20)        met
+  rocks expert, 20                   19 (19)        MISSED
+  waits under 10 s                   see below      MISSED as written
+  open clumsy, fewer won than rocks  12 (11)        met
+  open beginner, fewer won           13 (17)        met
+  open expert, may be as fast if he falls more: 20 of 20, 71.5 s against 118 s, falls 5 against 2   met
+  line 140 in every run              180 of 180     met
+"Waits under 10 s": the longest time hidden in one rocks fight was 25 s clumsy, 14 s beginner, 16 s expert; 10 s or more in 22 of 60.
+The older JOB.txt in git says "waits: fewer than half won", so line 62 may mean under 10 of 20 wins for who stays behind the
+first rock. That would be met: 5, 6 and 1. The designer should say which; the limit is not changed here.
+
+THE MISSED RUNS. All ended at 240 s with Vesna still flying; nobody was beaten for good.
+  expert 11 (both series): 6 hits, hull 0.34 left, 17 whistles, shot down once at 200 s.
+  clumsy 8: hull 0.41, one fall. clumsy 9: no hit at all, one fall at 185 s. clumsy 12: 0.36. clumsy 18: 0.49, hidden up to 25 s.
+  Close behind: expert 13 won at 227 s, after a fall.
+  Seven expert runs are almost the same flight (76 to 78 s), so 20 fights say less than 20.
+
+JUDGEMENT: 18 waits. 15, 16 and 17 can go in without it.
+  1. The same expert run missed in both series, and clumsy stands exactly on its limit.
+  2. The flight teaches rock to rock, yet the expert is 40 % faster in the open and wins every time. The limit allows that, but
+     the lesson does not pay for good players.
+  3. It has become slower: 142, 124 and 118 s against 117.5, 85 and 78 s on 29 December (npc's notes; older version, other computer).
+  For it: the rocks do protect (falls 4 against 47 in the open), and no run broke.
+  Before it lands: npc and levels find out why fights drag on once she is hurt (my guess, not tested: she keeps her place and few
+  openings come between the rocks). Then the rocks lines again, 20 each.
+
+PICTURES, seen as a player, most important first. Five stills a flight; what moves was not judged. Nothing mended.
+15  1. First view: the goal is a grey shape at the left edge, half behind leaves; a bare rock fills the middle. Levels.
+    2. Good and bad air look alike in weight; the gold of the right way is a thin edge behind the far rock. Effects, with levels.
+    3. The big rock near by has flat facets and smeared colour, no fine detail. Environment.
+    4. The ledge deck is a bare board floating over the rock, no edge or supports to see. Props.
+16  1. At the whistle the raider is a few pixels, hidden by his own red mark next to the aim ring. UX, with npc.
+    2. The bell covers the lower right and is as big as the kite; it hides what comes from there. Gameplay (camera), with props.
+    3. The bell is plain smooth yellow, without wear or ornament. Props.
+    4. Halfloaf, the goal, is pale and hard to see in the first picture. Levels, with environment.
+17  1. Inside the cloud the screen is flat beige with hard see-through sheets and cut edges; it reads as broken, and the flight
+       is spent there. Effects, with environment.
+    2. A huge thin ring and hard white wedges (probably her mirror's beam) cross the screen unexplained. Effects, with UX.
+    3. Vesna is a speck with a white dot, in two pictures not to be seen at all; her glint is what the flight is about. UX, with npc.
+    4. The clouds outside look like dripping wax. Environment.
+    5. The leaves of the bad air are as strong as anything that matters. Effects.
+18  1. Close to, the rock has the texture of fur, grey and red in hard patches. The flight is spent beside these rocks. Environment.
+    2. "SLIP!" stands over the hint "Go from rock to rock": two orders at once, and the big one is not the lesson. UX, with levels.
+    3. Vesna is hardly to be seen at long range, so the player cannot tell which side of the rock is safe. UX, with npc.
+    4. The rocks are alike, and nothing shows which is next. Levels, with environment.
+    5. In the shade the rock turns into a dark mass with hard shadow patches. Environment.

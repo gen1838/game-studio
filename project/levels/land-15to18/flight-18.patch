@@ -1,6 +1,6 @@
 diff --git a/kitewake/flights/please_bank_left.json b/kitewake/flights/please_bank_left.json
 new file mode 100644
-index 0000000..75d6ed0
+index 0000000..45b16bc
 --- /dev/null
 +++ b/kitewake/flights/please_bank_left.json
 @@ -0,0 +1,229 @@
@@ -85,7 +85,7 @@ index 0000000..75d6ed0
 +   ],
 +   "checkpoint": {
 +    "position": [
-+     -1400,
++     -1440,
 +     232,
 +     2800
 +    ],
@@ -94,9 +94,9 @@ index 0000000..75d6ed0
 +    "kites": {
 +     "vesna": {
 +      "position": [
-+       -1860,
++       -1910,
 +       240,
-+       3030
++       3075
 +      ],
 +      "yaw": 0,
 +      "speed": 32
@@ -659,7 +659,7 @@ index 3f8c95c..ca48826 100644
  	return how
  
 diff --git a/kitewake/tests/test_flights_data.gd b/kitewake/tests/test_flights_data.gd
-index 0b7eacc..b6e9dbd 100644
+index f409853..a234f0e 100644
 --- a/kitewake/tests/test_flights_data.gd
 +++ b/kitewake/tests/test_flights_data.gd
 @@ -3,7 +3,7 @@ extends RefCounted
@@ -671,3 +671,16 @@ index 0b7eacc..b6e9dbd 100644
  		"start", "air", "places", "race_to", "race_from", "kites", "steps", "linger", "cuts_words", "lines", "failed", "lost", "crossbow", "sky", "signs", "weather", "choice", "bells", "harbour", "new_islands", "load", "only_with"]
  
  
+diff --git a/kitewake/tests/test_flights_pictures.gd b/kitewake/tests/test_flights_pictures.gd
+index 7b45035..30d4a76 100644
+--- a/kitewake/tests/test_flights_pictures.gd
++++ b/kitewake/tests/test_flights_pictures.gd
+@@ -46,6 +46,8 @@ func test_pictures(t: Check) -> void:
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_toll.gd").new().call(&"hands")
+ 		"soup":
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_soup.gd").Shadow.new("clouds", 1)
++		"please_bank_left":
++			hands = func(map: LaneMap, _step: int) -> Object: return load("res://tests/test_flights_bank.gd").Closer.new(map, "rocks beginner", 1)
+ 		"the_goose":
+ 			var goose: GDScript = load("res://tests/test_flights_goose.gd")
+ 			hands = func(_map: LaneMap, _step: int) -> Object: return goose.new().call(&"hands")
