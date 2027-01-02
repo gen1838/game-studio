@@ -3,8 +3,8 @@ extends Control
 ## The round brass mirror at the top. A second, small and slow camera looks back; signs drawn over it show
 ## each kite behind you, because a rival 110 m away is only ten units wide.
 ## It comes out only while somebody or a bell is behind you: in a climb it hangs over the way ahead.
-## An attack hangs the rival's red pennant under it, with a word and, if he can slip, the button. That works without the
-## picture too, and without the mirror.
+## In an attack it stays as quiet as ever: his red pennant shows in the glass, and slip_sign.gd says the rest. That works
+## without the picture too, and without the mirror.
 
 const WIDE := 132.0
 const RIM := 9.0
@@ -24,19 +24,21 @@ var others: Dictionary[Node3D, String] = {}
 ## Friends who aim at somebody for the player, with their words: "Vesna is helping". No danger, so no pennant.
 var helpers: Dictionary[Node3D, String] = {}
 
-## Where its parts were drawn last, in its own space: "mirror", "warning", "name 1" and so on. The display
+## Where its parts were drawn last, in its own space: "mirror", "name 1" and so on. The display
 ## keeps everything else off them.
 var parts: Dictionary[String, Rect2] = {}
 
 ## Who still follows you, on the rim. A ring asks; see lamps.gd.
 var lamps := UiLamps.new()
 
+## What names must not cover, in its own space. The display fills it.
+var keep_off: Array[Rect2] = []
+
 var _view := SubViewport.new()
 var _camera := Camera3D.new()
 ## Attackers whose whistle is meant for the player.
 var _warnings: Dictionary[Node3D, bool] = {}
 var _frame := 0
-var _slip := UiGlyph.new()
 var _faces := UiFaces.new()
 var _stays_until := -1.0
 ## Clean dodges ever, to stop reminding somebody who knows.
@@ -58,10 +60,6 @@ func _ready() -> void:
 	_camera.cull_mask = 1 | World.MIRROR_ONLY
 	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_view.add_child(_camera)
-	_slip.action = &"slip"
-	_slip.tall = 32.0
-	_slip.visible = false
-	add_child(_slip)
 	lamps.size = size
 	add_child(lamps)
 	Events.attack_warned.connect(_warn)
@@ -123,6 +121,19 @@ func clear() -> void:
 	_stays_until = -1.0
 
 
+## Who attacks the player, the first of them, or null.
+func attacker() -> Node3D:
+	for kite: Node3D in _warnings:
+		if is_here(kite):
+			return kite
+	return null
+
+
+## A slip helps now, and he still has to learn it.
+func teaches_slip() -> bool:
+	return _can_slip() and _teaches()
+
+
 ## True from the whistle until the attack has passed.
 func in_danger() -> bool:
 	return not _warnings.is_empty()
@@ -167,7 +178,6 @@ func _process(_delta: float) -> void:
 			if _view.msaa_3d != smooth:
 				_view.msaa_3d = smooth
 			_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-	_slip.visible = in_danger() and _can_slip() and _teaches()
 	queue_redraw()
 
 
@@ -191,18 +201,9 @@ func _draw() -> void:
 		return
 	var kind := Options.word("mirror")
 	var middle := Vector2(WIDE, WIDE) * 0.5
-	var hang := 0.0
 	if is_out():
-		hang = WIDE - 6.0
-		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(maxf(12.0 if in_danger() else 0.0, 8.0 if lamps.are_on() else 0.0))
+		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(8.0 if lamps.are_on() else 0.0)
 		var glass := WIDE * 0.5 - RIM
-		if in_danger():
-			# The rim grows teeth: a change of shape, not only of colour.
-			var teeth := PackedVector2Array()
-			for i: int in 48:
-				teeth.append(middle + Vector2.from_angle(TAU * i / 48.0) * (WIDE * 0.5 + (9.0 if i % 2 == 0 else -1.0)))
-			UiLook.halo(self, teeth, 3.0)
-			UiLook.piece(self, teeth, UiLook.DANGER, 3.0)
 		if kind == "picture":
 			_draw_glass(middle, glass)
 		else:
@@ -211,8 +212,6 @@ func _draw() -> void:
 		draw_arc(middle, glass + RIM * 0.5, 0.0, TAU, 64, UiLook.INK, RIM + 5.0, true)
 		draw_arc(middle, glass + RIM * 0.5, 0.0, TAU, 64, UiLook.METAL, RIM, true)
 		draw_arc(middle, glass + RIM * 0.62, PI * 1.1, PI * 1.6, 24, UiLook.PLATE, 2.0, true)
-	if in_danger():
-		_draw_warning(hang)
 
 
 ## The picture, turned over left and right as in any mirror.
@@ -227,9 +226,7 @@ func _draw_glass(middle: Vector2, radius: float) -> void:
 
 func _draw_signs(middle: Vector2, radius: float) -> void:
 	var eye := _eye()
-	var tags: Array[Rect2] = []
-	if in_danger():
-		tags.append(_warning_box(WIDE - 6.0))
+	var tags := keep_off.duplicate()
 	for bell: Dictionary in bells:
 		var place: Vector3 = bell["at"]
 		var at: Variant = _in_glass(eye, place, radius)
@@ -261,52 +258,11 @@ func _draw_signs(middle: Vector2, radius: float) -> void:
 		UiLook.piece(self, PackedVector2Array([spot + Vector2(-11, 0), spot + Vector2(0, -7), spot + Vector2(11, 0), spot + Vector2(0, 4)]), UiLook.PLATE, 2.5)
 
 
-## Names stand beside the glass, one under the other: under it hangs the warning.
+## Names stand beside the glass, one under the other.
 func _name_beside(words: String, tags: Array[Rect2]) -> Rect2:
 	var box := UiLook.name_tag(self, words, Vector2(WIDE + 16.0, WIDE * 0.1), Rect2(WIDE + 14.0, 0.0, 600.0, 400.0), tags, true)
 	parts["name %d" % (parts.size() + 1)] = box
 	return box
-
-
-## The whistle for the eye: the pennant, the word, and the button while it is being learned.
-func _draw_warning(top: float) -> void:
-	var middle := WIDE * 0.5
-	var letter := _warning_letter()
-	var word := _warning_word()
-	var wide := UiLook.letters_width(word, letter)
-	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
-	var box := _warning_box(top)
-	var half := box.size.x * 0.5 - 6.0
-	var tall := box.size.y - 12.0
-	var shape := PackedVector2Array([
-		Vector2(middle - half, top), Vector2(middle + half, top - 2.0), Vector2(middle + half - 5.0, top + tall),
-		Vector2(middle, top + tall - 20.0), Vector2(middle - half + 4.0, top + tall + 1.0)])
-	parts["warning"] = box
-	UiLook.halo(self, shape, 4.0)
-	UiLook.piece(self, shape, UiLook.DANGER, 4.0)
-	UiLook.stitches(self, Vector2(middle - half + 12.0, top + 8.0), Vector2(middle + half - 12.0, top + 7.0), UiLook.PLATE)
-	var left := middle - (wide + glyph) * 0.5
-	if _slip.visible:
-		var plate := Rect2(left - 5.0, top + 14.0, glyph - 4.0, 40.0)
-		draw_rect(plate, UiLook.PLATE)
-		draw_rect(plate, UiLook.INK, false, 2.0)
-		_slip.position = Vector2(left, top + 18.0)
-	UiLook.letters(self, word, Vector2(left + glyph, top + 34.0 - letter * 0.5), letter, UiLook.LIGHT)
-
-
-func _warning_word() -> String:
-	return UiText.of("slip_now" if _slip.visible else "whistle")
-
-
-func _warning_letter() -> float:
-	return 24.0 * lerpf(1.0, UiLook.text_scale, 0.6)
-
-
-func _warning_box(top: float) -> Rect2:
-	var letter := _warning_letter()
-	var glyph := _slip.custom_minimum_size.x + 14.0 if _slip.visible else 0.0
-	var half := (UiLook.letters_width(_warning_word(), letter) + glyph) * 0.5 + 26.0
-	return Rect2(WIDE * 0.5 - half, top, half * 2.0, letter + 56.0).grow(6.0)
 
 
 func _eye() -> Transform3D:

@@ -1,6 +1,9 @@
 extends "res://tests/test_ui_hands.gd"
 ## What shows in flight: lines from the air, warnings, prompts and the mirror.
 
+## Ticks in which paint has been wiped away for certain: UiStroke.SECONDS, and two.
+const GONE := 12
+
 
 func test_air_line_gives_way_to_a_warning(check: Check) -> void:
 	await begin(check)
@@ -13,14 +16,16 @@ func test_air_line_gives_way_to_a_warning(check: Check) -> void:
 	t.ok(line.visible, "a line shows")
 	Events.attack_warned.emit(rival, Game.world.player)
 	await wait(3)
-	t.ok(not line.visible, "the whistle takes it away")
+	t.ok(line._now.is_empty(), "the whistle takes it away")
+	await wait(GONE)
+	t.ok(not line.visible, "and its paint with it, at once")
 	t.ok(display().mirror.in_danger(), "and hangs out the pennant")
 	Events.line_spoken.emit("barnaby", "plain")
 	await wait(3)
 	Events.attack_ended.emit(rival)
 	await wait(4)
 	t.ok(line.visible and line._now["text"] == WORDS["must"]["text"], "a line that must be heard comes back: %s" % line._now)
-	await wait(300)
+	await wait(300 + GONE)
 	t.ok(not line.visible, "it goes, and chatter from the attack is dropped: %s" % line._now)
 	Events.attack_warned.emit(rival, Game.world.player)
 	await wait(3)
@@ -124,6 +129,7 @@ func test_only_the_spoken_line(check: Check) -> void:
 	use_own_words()
 	await fly_high()
 	var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
+	Game.world.player.set(&"hull", Rules.num("player_kite.hull") * 0.5)
 	Events.goal_changed.emit("goal")
 	Events.line_spoken.emit("barnaby", "must")
 	Events.kite_opened.emit(rival, 60.0)
@@ -137,8 +143,9 @@ func test_only_the_spoken_line(check: Check) -> void:
 	display().set(&"only_words", true)
 	await _hold(rival, Vector3(10, 0, 100), 3)
 	t.equal(display().parts.keys(), ["talk"], "only the spoken line has a place")
+	await _hold(rival, Vector3(10, 0, 100), GONE)
 	t.ok(display().air_line.visible and display().air_line.is_visible_in_tree(), "and it shows")
-	for part: Control in [display().plates[0], display().plates[1], display().mirror, display().lesson, display().air_sign, display().sheet]:
+	for part: Control in [display().numbers, display().wing_sign, display().slip_sign._stroke, display().mirror, display().lesson, display().air_sign, display().sheet]:
 		t.ok(not part.is_visible_in_tree(), "%s is away" % part.get_script().get_global_name())
 	t.equal(display().prompt.modulate.a, 0.0, "the goal is away")
 	Events.goal_changed.emit("[spread] Slow down first")
@@ -209,12 +216,12 @@ func test_names_without_a_portrait(check: Check) -> void:
 	t.equal(faces.name_of("book"), "", "the lane book is a page and has no name")
 	line.say("otto", "Mind the goat.")
 	await wait(3)
-	var narrow := line.size.x
+	var low := line.size.y
 	t.ok(line.visible and line._face_room() < 10.0, "no room is kept for a portrait that does not exist")
 	line.clear()
 	line.say("barnaby", "Mind the goat.")
 	await wait(3)
-	t.ok(line._face_room() > 60.0 and line.size.x > narrow + 50.0, "and it is kept for one that does")
+	t.ok(line._face_room() > 60.0 and line.size.y > low + 100.0, "and it is kept for one that does")
 	await finish()
 
 
@@ -248,7 +255,7 @@ func test_nothing_covers_anything(check: Check) -> void:
 	t.ok(not "" in longest.values(), "the story has all three: %s" % longest)
 	var window := t.tree.root.size
 	Options.put("help_slip", "always")
-	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1280, 800), Vector2i(1024, 768), Vector2i(2560, 1080)]:
 		t.tree.root.size = screen_size
 		for text_size: float in [1.0, 1.25, 1.5]:
 			Options.put("text_size", text_size)
@@ -266,6 +273,7 @@ func test_nothing_covers_anything(check: Check) -> void:
 			var before := Game.world.runner
 			var teacher := Teacher.new()
 			Game.world.runner = teacher
+			me.set(&"hull", Rules.num("player_kite.hull") * 0.5)
 			Events.goal_changed.emit(longest["goal"])
 			Events.line_spoken.emit("barnaby", longest["air"])
 			for kite: Node3D in [behind, ahead, friend]:
@@ -276,7 +284,6 @@ func test_nothing_covers_anything(check: Check) -> void:
 			await _hold_all(places, 5)
 			_nothing_covered(where + ", hint and talk", ["goal", "talk", "mirror"])
 			teacher.lesson = {"move": "climb", "goal": "a1_f1_goal_climb", "hint": "a1_f1_hint_climb", "share": 0.4, "gained": 23.0}
-			me.set(&"hull", Rules.num("player_kite.hull") * 0.5)
 			await _hold_all(places, 5)
 			_nothing_covered(where + ", a step", ["lesson", "talk", "mirror", "kite"])
 			Events.attack_warned.emit(hunter, friend)
@@ -285,7 +292,8 @@ func test_nothing_covers_anything(check: Check) -> void:
 			for kite: Node3D in [behind, ahead, friend]:
 				Events.bell_answered.emit(kite, me.global_transform * places[kite], false)
 			await _hold_all(places, 40)
-			_nothing_covered(where + ", warned", ["goal", "mirror", "warning"])
+			_nothing_covered(where + ", warned", ["mirror", "warning", "speed", "kite"])
+			t.ok(not _part("goal") and not _part("talk"), "%s: the red stroke is the only message and names the button itself" % where)
 			Events.kite_stalled.emit(me)
 			await _hold_all(places, 5)
 			_nothing_covered(where + ", warned and slow", ["warning"])
@@ -342,8 +350,7 @@ func _nothing_covered(where: String, wanted: Array) -> void:
 	for one: String in parts:
 		t.ok(screen_box.encloses(parts[one]), "%s: %s leaves the screen: %s" % [where, one, parts[one]])
 		for other: String in parts:
-			# The warning hangs from the mirror.
-			if one < other and not (one == "mirror" and other == "warning"):
+			if one < other:
 				t.ok(not parts[one].intersects(parts[other]), "%s: %s %s and %s %s" % [where, one, parts[one], other, parts[other]])
 
 
@@ -411,7 +418,7 @@ func test_words_keep_off_the_kite(check: Check) -> void:
 				var box: Rect2 = display().parts.get("sign", Rect2())
 				t.ok(box.has_area(), "%s: the sentence about the nose shows" % way[0])
 				for line: String in display().air_sign.lines() + PackedStringArray([UiText.of("turn_less")]):
-					t.ok(UiLook.font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiLook.size(UiLook.SMALL)).x + display().air_sign._icon() + 21.0 < box.size.x, "text %s: %s fits its sign" % [text_size, line])
+					t.ok(UiAirSign.hand().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiLook.size(UiAirSign.HIGH)).x + display().air_sign._icon() + 12.0 < box.size.x - display().edge(), "text %s: %s fits its sign" % [text_size, line])
 				for point: Vector3 in points.call():
 					t.ok(not box.has_point(camera.unproject_position(point)), "%s, text %s, %s: the sentence covers %s" % [screen_size, text_size, way[0], me.to_local(point)])
 	t.tree.root.size = window
@@ -535,7 +542,7 @@ func test_a_line_that_cuts_in(check: Check) -> void:
 	Events.line_spoken.emit("barnaby", "cut")
 	await wait(6)
 	t.ok(line.visible and line._now.get("text") == words["cut"]["text"], "it cuts in at once: %s" % line._now)
-	await wait(300)
+	await wait(300 + GONE)
 	t.ok(not line.visible, "those it removed do not come back: %s" % line._now)
 	var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
 	Events.line_spoken.emit("barnaby", "must")
@@ -544,7 +551,9 @@ func test_a_line_that_cuts_in(check: Check) -> void:
 	await wait(4)
 	Events.line_spoken.emit("barnaby", "cut")
 	await wait(4)
-	t.ok(not line.visible, "under a whistle it waits")
+	t.ok(line._now.is_empty(), "under a whistle it waits")
+	await wait(GONE)
+	t.ok(not line.visible, "and nothing is left on the screen")
 	Events.attack_ended.emit(rival)
 	await wait(6)
 	t.ok(line.visible and line._now.get("text") == words["cut"]["text"], "then it is the first: %s" % line._now)
@@ -596,7 +605,7 @@ func test_a_friend_who_aims(check: Check) -> void:
 		t.ok(not _part("sky") and not _part("name"), "%s: and no words beside it, only %s" % [where, display().parts.keys()])
 		for one: String in display().parts:
 			for other: String in display().parts:
-				if one < other and not (one == "mirror" and other == "warning"):
+				if one < other:
 					t.ok(not display().parts[one].intersects(display().parts[other]), "%s: %s and %s" % [where, one, other])
 		Events.attack_ended.emit(friend)
 		await _hold_all(places, 3)
@@ -621,7 +630,7 @@ func test_every_word_fits(check: Check) -> void:
 	var tallest := {"words": "", "lines": 0}
 	var keys := Words.keys().filter(func(key: String) -> bool: return Words.line(key).get("where", "") in ["hint", "goal", "air"])
 	t.ok(keys.size() > 100, "%d lines" % keys.size())
-	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1280, 800), Vector2i(1024, 768), Vector2i(2560, 1080)]:
 		t.tree.root.size = screen_size
 		for text_size: float in [1.0, 1.25, 1.5]:
 			Options.put("text_size", text_size)
@@ -636,9 +645,9 @@ func test_every_word_fits(check: Check) -> void:
 					var line := shown.air_line
 					line.clear()
 					line.say("barnaby", key)
-					line.place(Vector2.ZERO, air_room)
-					var room := line.size.x - line._face_room() - 32.0
-					_fits(where, line._now["text"], room, line.size.y - line._name_height() - 12.0, UiLook.size(UiLook.BODY + 1), 6)
+					line.place(Vector2.ZERO, air_room, shown.size.y * 0.6)
+					_fits(where, line._now["text"], line._words.x + 2.0, line.size.y - line._bust.y - line._name_tall() - 13.0, UiAirLine._high(), 6, UiStroke.font(true))
+					t.ok(line._start + line._words.x <= line._stroke.box.position.x + line._stroke.box.size.x * UiStroke.CLOSED, "%s: the words end on closed paint" % where)
 					continue
 				var prompt := shown.prompt
 				for button: String in [""] if Words.line(key)["where"] == "goal" else ["", "[slip] ", "[spread] ", "[steer] ", "[fire] ", "[bell] ", "[line] "]:
@@ -646,9 +655,9 @@ func test_every_word_fits(check: Check) -> void:
 						UiDevice.pad = pad
 						prompt.show_line(button + text, &"")
 						prompt._glyph.refresh()
-						prompt.place(Vector2.ZERO, goal_room, true)
-						_fits(where + " " + button, prompt.words, prompt._words_wide, prompt.size.y - prompt._words_at.y, UiLook.size(UiLook.BODY), 5)
-						t.ok(prompt.size.x <= goal_room + 1.0, "%s: %.0f wide" % [where, prompt.size.x])
+						prompt.place(Vector2(shown.edge(), 0.0), goal_room, 1.0 / 60.0)
+						_fits(where + " " + button, prompt.words, prompt._words_wide, prompt.size.y - prompt._words_at.y, UiLook.size(UiPrompt.HIGH), 5, UiStroke.font())
+						t.ok(prompt.size.x <= shown.edge() + goal_room + 11.0, "%s: %.0f wide" % [where, prompt.size.x])
 						t.ok(prompt._words_at.x + prompt._words_wide <= prompt.size.x, "%s: the words end in the box" % where)
 	UiDevice.pad = false
 	t.tree.root.size = window
@@ -656,13 +665,13 @@ func test_every_word_fits(check: Check) -> void:
 
 
 ## `lines`: more than so many are a tower and no hint.
-func _fits(where: String, text: String, wide: float, tall: float, high: int, lines: int) -> void:
+func _fits(where: String, text: String, wide: float, tall: float, high: int, lines: int, font: Font) -> void:
 	for word: String in text.split(" "):
-		var needs := UiLook.font().get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
+		var needs := font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x
 		t.ok(needs <= wide, "%s: \"%s\" needs %.0f and has %.0f" % [where, word, needs, wide])
 	var whole := TextParagraph.new()
 	whole.width = wide
-	whole.add_string(text, UiLook.font(), high)
+	whole.add_string(text, font, high)
 	t.ok(whole.get_size().y <= tall, "%s: %.0f tall in %.0f" % [where, whole.get_size().y, tall])
 	t.ok(whole.get_line_count() <= lines, "%s: %d lines" % [where, whole.get_line_count()])
 
@@ -686,6 +695,8 @@ func test_no_shots_without_a_crossbow(check: Check) -> void:
 		Game.start_flight(flight, 1)
 		await wait(3)
 		Game.world.player.call(&"lose_hull", 10.0, "test")
+		await wait(3)
+		var calm := display().numbers.size
 		# A flight may hand out the crossbow on the way, as flight 3 does with the first whistle.
 		for armed: bool in [false, true]:
 			if armed:
@@ -693,7 +704,7 @@ func test_no_shots_without_a_crossbow(check: Check) -> void:
 			await wait(3)
 			var where := "%s, crossbow %s" % [flight, armed]
 			t.ok(display().parts.has("kite"), "%s: the damage shows" % where)
-			t.equal(display().parts["kite"].size.y > display().plate_size().y - 1.0, armed, "%s: a row for shots" % where)
+			t.equal(display().numbers.size.x > calm.x + 60.0 or display().numbers.size.y > calm.y + 30.0, armed, "%s: room for the bolts" % where)
 			Game.pause()
 			await wait(3)
 			var said: Array = top().find_children("*", "Label", true, false).map(func(each: Label) -> String: return each.text)
@@ -920,10 +931,10 @@ func test_the_steady_climb_is_no_fault(check: Check) -> void:
 				Events.kite_stalled.emit(kite)
 				if not stalled:
 					stalled = true
-					signs.place(Vector2.ZERO, false)
+					signs.place(Vector2.ZERO, false, 1.0 / 60.0)
 					t.equal(signs.what, "ease", "%s: said at once in the stall" % each[0])
 			await t.ticks(1)
-			signs.place(Vector2.ZERO, false)
+			signs.place(Vector2.ZERO, false, 1.0 / 60.0)
 			if signs.what != "" and not signs.what in said:
 				said.append(signs.what)
 				late = i / 60.0
@@ -945,7 +956,7 @@ func test_the_steady_climb_is_no_fault(check: Check) -> void:
 			kite.velocity = kite.model.velocity
 			kite.global_transform = Transform3D(kite.model.basis, Vector3(0, 900, 0))
 			await t.ticks(1)
-			signs.place(Vector2.ZERO, false)
+			signs.place(Vector2.ZERO, false, 1.0 / 60.0)
 			said += signs.what
 		t.equal(said, "", "%s, 60 s of up: nothing is said" % device)
 		t.near(kite.model.velocity.y, 2.9, 0.3, "%s: it is the steady climb" % device)
@@ -1122,27 +1133,29 @@ func test_the_name_at_a_bell_keeps_off_the_kite(check: Check) -> void:
 	await finish()
 
 
-## The plates have no other place, so they thin out while Tam or anybody else is behind one, and only then.
-func test_the_plates_thin_out(check: Check) -> void:
+## The numbers and the hurt wing have no other place, so they thin out while Tam or anybody else is behind one, and only then.
+func test_the_numbers_thin_out(check: Check) -> void:
 	await begin(check)
 	Options.put("text_size", 1.5)
 	Options.apply(t.tree)
 	await fly_high()
 	var me := Game.world.player
 	Game.world.flight["crossbow"] = true
+	me.set(&"hull", Rules.num("player_kite.hull") * 0.5)
+	var plates: Array[Control] = [display().numbers, display().wing_sign]
 	var rival := Game.world.add_kite(&"barnaby", null, {})
 	rival.set_physics_process(false)
 	await _hold_all({rival: Vector3(0, 5, -80)}, 40)
-	t.equal([display().plates[0].modulate.a, display().plates[1].modulate.a], [1.0, 1.0], "nobody behind them: whole")
+	t.equal([plates[0].modulate.a, plates[1].modulate.a], [1.0, 1.0], "nobody behind them: whole")
 	for i: int in 2:
-		var plate := display().plates[i]
+		var plate: Control = plates[i]
 		for tick: int in 40:
 			var camera := me.get_viewport().get_camera_3d()
-			rival.global_position = camera.project_position(plate.get_rect().get_center(), 60.0)
+			rival.global_position = camera.project_position(plate.get_rect().get_center() + Vector2(0.0, (0.3 if i == 0 else -0.3) * plate.size.y), 60.0)
 			await t.ticks(1)
 		await t.tree.process_frame
 		t.near(plate.modulate.a, UiDisplay.THIN, 0.01, "plate %d: thin while he is behind it" % i)
-		t.equal(display().plates[1 - i].modulate.a, 1.0, "plate %d: the other one stays" % i)
+		t.equal(plates[1 - i].modulate.a, 1.0, "plate %d: the other one stays" % i)
 		await _hold_all({rival: Vector3(0, 5, -80)}, 60)
 		t.equal(plate.modulate.a, 1.0, "plate %d: whole again" % i)
 	Game.world.remove_kite(rival)
@@ -1158,9 +1171,9 @@ func test_the_plates_thin_out(check: Check) -> void:
 			await t.ticks(1)
 			await display().draw
 			for i: int in 2:
-				var over: bool = display()._own.any(display().plates[i].get_rect().intersects)
+				var over: bool = display()._own.any(plates[i].get_rect().intersects)
 				met += int(over)
-				whole[i] = whole[i] + 1 if over and display().plates[i].modulate.a > 0.5 else 0
+				whole[i] = whole[i] + 1 if over and plates[i].modulate.a > 0.5 else 0
 				worst = maxi(worst, whole[i])
 			await t.tree.process_frame
 	t.ok(met > 0, "she does get behind a plate in a hard slip")
@@ -1244,10 +1257,83 @@ func test_no_slip_is_asked_of_a_heavy_kite(check: Check) -> void:
 
 
 func _shows_warning(asks: bool, where: String) -> void:
-	var mirror := display().mirror
-	t.ok(mirror.in_danger() and mirror.parts.has("warning"), "%s: the pennant hangs" % where)
-	t.equal(mirror._slip.visible, asks, "%s: the slip button" % where)
-	t.equal(mirror._warning_word(), UiText.of("slip_now" if asks else "whistle"), "%s: the word" % where)
+	var sign := display().slip_sign
+	t.ok(display().mirror.in_danger() and display().parts.has("warning") and sign.is_on(), "%s: the red stroke is there" % where)
+	t.equal(sign._button.visible, asks, "%s: the slip button" % where)
+	t.equal(sign.says(), "slip" if asks else "whistle", "%s: the word" % where)
+
+
+## The red stroke comes from where he comes from and keeps that place, whatever Tam does, until the attack has ended.
+## Word and button are whole on the screen, and off Tam, her wings, the numbers, the wing and the mirror.
+func test_the_red_stroke_has_a_place(check: Check) -> void:
+	await begin(check)
+	var window := t.tree.root.size
+	Options.put("mirror", "picture")
+	for screen_size: Vector2i in [Vector2i(1280, 720), Vector2i(1280, 800), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+		t.tree.root.size = screen_size
+		for text_size: float in [1.0, 1.25, 1.5]:
+			Options.put("text_size", text_size)
+			Options.apply(t.tree)
+			await fly_high()
+			var me := Game.world.player
+			Game.world.flight["crossbow"] = true
+			me.set(&"hull", Rules.num("player_kite.hull") * 0.5)
+			var rival := Game.world.add_kite(&"rival", null, {})
+			rival.set_physics_process(false)
+			var sign := display().slip_sign
+			for each: Array in [["behind right", Vector3(30, 0, 80)], ["behind left", Vector3(-30, 0, 80)], ["below", Vector3(3, 2, 80)], ["ahead right", Vector3(12, 5, -90)], ["ahead left", Vector3(-12, 5, -90)]]:
+				for help: String in ["always", "never"]:
+					Options.put("help_slip", help)
+					var where := "%s, text %s, %s, help %s" % [screen_size, text_size, each[0], help]
+					await _hold_all({rival: each[1]}, 5)
+					Events.attack_warned.emit(rival, me)
+					await _hold_all({rival: each[1]}, 12)
+					t.equal(sign._way, each[0], "%s: from there" % where)
+					t.ok(Rect2(Vector2.ZERO, sign.size).has_point(sign._stroke.position), "%s: the paint hangs from a point on the screen, or it is not drawn" % where)
+					_nothing_covered(where, ["warning", "speed", "kite"])
+					var box: Rect2 = display().parts.get("warning", Rect2())
+					for own: Rect2 in display()._own:
+						t.ok(not box.intersects(own), "%s: %s covers her at %s" % [where, box, own])
+					if each[0] == "below":
+						t.ok(display().numbers.reach() <= sign._stroke.position.x - sign._stroke.box.size.y * 0.5 * UiSlipSign.CLOSED, "%s: the numbers' paint is not covered" % where)
+					var other: Vector3 = each[1] * Vector3(-1, 1, -1)
+					await _hold_all({rival: other}, 5)
+					t.ok(sign._way == each[0] and display().parts["warning"].position.distance_to(box.position) < 1.0, "%s: it keeps its place while he passes" % where)
+					Events.attack_ended.emit(rival)
+					await _hold_all({rival: other}, GONE)
+					t.ok(not sign.is_on() and not display().parts.has("warning"), "%s: gone with the attack" % where)
+	t.tree.root.size = window
+	await finish()
+
+
+## With "Less motion" paint is there or not, and with the mirror off the stroke and its word still warn.
+func test_paint_comes_and_goes(check: Check) -> void:
+	await begin(check)
+	await fly_high()
+	var stroke := UiStroke.make("red_1", "red")
+	t.tree.root.add_child(stroke)
+	stroke.want(true, 1.0 / 60.0)
+	t.ok(stroke._shown > 0.0 and stroke._shown < 0.5 and stroke.words() == 0.0, "it paints itself on, and the words wait for it")
+	for i: int in 12:
+		stroke.want(true, 1.0 / 60.0)
+	t.equal([stroke._shown, stroke.words()], [1.0, 1.0], "whole in a fifth of a second")
+	for i: int in 12:
+		stroke.want(false, 1.0 / 60.0)
+	t.ok(not stroke.is_on() and not stroke.visible, "and wiped away as quickly")
+	Options.put("reduce_motion", true)
+	stroke.want(true, 1.0 / 60.0)
+	t.equal([stroke._shown, stroke.words()], [1.0, 1.0], "less motion: there at once")
+	stroke.want(false, 1.0 / 60.0)
+	t.ok(not stroke.is_on(), "less motion: gone at once")
+	stroke.free()
+	Options.put("reduce_motion", false)
+	Options.put("mirror", "off")
+	var rival := Game.world.add_kite(&"rival", null, {"position": [0, 900, 100]})
+	await wait(70)
+	Events.attack_warned.emit(rival, Game.world.player)
+	await wait(12)
+	t.ok(display().parts.has("warning") and display().slip_sign.is_on(), "the mirror is off: the stroke warns")
+	await finish()
 
 
 ## Whoever leaves flight 1 in the middle of a step finds no card of it at the start of another flight.
