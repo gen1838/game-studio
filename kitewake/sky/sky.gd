@@ -39,6 +39,8 @@ var _stands := Vector2.ZERO
 var _rooms: Array[Array] = []
 var _signs: Dictionary[String, Node3D] = {}
 var _paints: Dictionary[String, Array] = {}
+## The slim banks of this flight, see SkyCloud.
+var _slim: Array[Dictionary] = []
 var _sea := 0.0
 var _sight := 25.0
 var _shape_sight := 60.0
@@ -71,6 +73,9 @@ func setup(flight: Dictionary) -> void:
 	light.set_hour(_hour_from, _grey)
 	for i in _air.size():
 		var air: Dictionary = _air[i]
+		if SkyCloud.slim(air):
+			_slim.append(air)
+			light.clean = true
 		_on[air["id"]] = true
 		if air.has("hole"):
 			var whole := air.duplicate()
@@ -193,6 +198,13 @@ func _process(delta: float) -> void:
 			var there := Air.new()
 			sample_air(kite, there)
 			here.cloud = (here.cloud + there.cloud) * 0.5
+	for air in _slim:
+		# It is small, and the camera is often on the other side of its edge than the kite. What counts is whether he is hidden.
+		SkyLight.paint(SkyCloud.BODY, air["id"]).set_shader_parameter("clear", clear)
+		if is_instance_valid(player):
+			var hidden := LaneMap.amount(air, player.get_global_transform_interpolated().origin)
+			if maxf(hidden, LaneMap.amount(air, eye)) > 0.0:
+				here.cloud = smoothstep(0.15, 0.7, hidden)
 	for room: Array in _rooms:
 		# In a clear room inside a cloud the white begins at the room's wall, wherever the camera looks.
 		var around := LaneMap.amount(room[0], eye)
@@ -201,6 +213,10 @@ func _process(delta: float) -> void:
 			clear = lerpf(clear, maxf(clear, wall), clampf((around - here.cloud) / around, 0.0, 1.0))
 			here.cloud = around
 	light.set_inside_cloud(here.cloud, _sight, clear, _shape_sight)
+	for air in _slim:
+		# From inside only its soft body is there: a heap would be a sheet in the white.
+		var away := ((eye - LaneMap.point(air["at"])) / (LaneMap.point(air["size"]) * 0.5)).length()
+		SkyLight.paint("cloud", air["id"]).set_shader_parameter("opacity", smoothstep(1.0, 1.3, away) * (1.0 - here.cloud))
 
 
 ## Where the shaders draw the shadow of the player's kite and of the nearest other one, see kw_under.

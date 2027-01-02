@@ -19,6 +19,8 @@ const WITH := &"with"
 const FADING := &"fading"
 const LOST := &"lost"
 const LAND := 1
+## The strong wind never carries anybody faster than this, m/s.
+const MOST_HURRY := 54.0
 
 var state: StringName = WITH
 ## The kite he follows, by its id in the flight.
@@ -26,6 +28,8 @@ var behind := "player"
 ## His wing is torn: he never climbs by himself. Only the wake lifts him, and the pull with which he joins you;
 ## otherwise he could sink below your wake and never come back into it.
 var torn := false
+## He waits where he is, like somebody who was lost, until you pass close by or `join` is called.
+var waits := false
 ## For Kite: so far behind another he still feels its wake.
 var wake_reach := Rules.num("later.wake_length")
 ## Metres along the way between him and the kite he follows.
@@ -74,10 +78,7 @@ func think(kite: Node3D, delta: float) -> KiteInput:
 	var leader := _leader()
 	if state == LOST:
 		if leader != null and leader.position.distance_to(_kite.position) < Rules.num("lead.rejoin_distance"):
-			_join_the_end()
-			_go(WITH, "you came for him")
-			_out_for = 0.0
-			_hurry_until = _time + _number(&"hurry")
+			join()
 		else:
 			_steer(asked, _circle(_middle, _number(&"wait_radius")), Rules.num("later.follower_speed_alone"))
 	if state != LOST:
@@ -100,7 +101,47 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 	_carrot = kite.position - kite.basis.z * 30.0
 	_middle = kite.position
 	_hurry_until = _number(&"hurry")
-	_go(WITH, "a new start")
+	_go(LOST if waits else WITH, "a new start")
+
+
+## True for him and for all who fly behind him while he waits: a group circles together and comes together.
+func waits_for_you() -> bool:
+	var pilot := self
+	for i in 20:
+		if pilot.waits:
+			return true
+		var kite := _kite_called(pilot.behind)
+		var next: Variant = kite.get(&"pilot") if kite != null else null
+		if not next is Follower or next == self:
+			return false
+		pilot = next
+	return false
+
+
+## Circles where he is until you come for him.
+func wait_here() -> void:
+	waits = true
+	if _kite != null:
+		_middle = _kite.position
+		_go(LOST, "he waits")
+
+
+## Comes to the end of your line, wherever he is. `most`: seconds of strong wind, at most, until he is in his place.
+func join(most := _number(&"hurry")) -> void:
+	if _kite == null:
+		# Before his first tick: he simply begins behind whoever `behind` names.
+		waits = false
+		return
+	if state != LOST:
+		# He is in the line already, but if the one before him has only just come, he hurries with him.
+		if _is_in_a_hurry(_leader()) and not _hurries():
+			_hurry_until = _time + most
+		return
+	_join_the_end(waits)
+	waits = false
+	_go(WITH, "you came for him")
+	_out_for = 0.0
+	_hurry_until = _time + most
 
 
 func _follow(asked: KiteInput, leader: Node3D, delta: float) -> void:
@@ -114,16 +155,26 @@ func _follow(asked: KiteInput, leader: Node3D, delta: float) -> void:
 	var able := lerpf(Rules.num("later.follower_speed_alone"), Rules.num("later.follower_speed_in_wake"),
 			clampf(_model.wake / Rules.num("later.wake_lift"), 0.0, 1.0))
 	if gap < Rules.num("later.follower_gap") + 3.0 and _kite.basis.z.dot(leader.basis.z) > 0.9 \
-			and _model.speed > float(leader.get(&"speed")) - 1.0 and absf(_kite.position.y - leader.position.y) < 5.0:
+			and _model.speed > float(leader.get(&"speed")) - 1.0 and absf(_kite.position.y - leader.position.y) < 5.0 \
+			and not _is_in_a_hurry(leader):
 		_hurry_until = -INF
 	if _hurries():
 		able = _number(&"hurry_speed")
+		if _is_in_a_hurry(leader):
+			# A long line would take minutes if each could only close his own gap after the one before him.
+			able = maxf(able, minf(float(leader.get(&"speed")) + 8.0, MOST_HURRY))
 		if _model.speed < able:
 			_model.speed += _number(&"hurry_pull") * delta
 	if _in_front > 0.0:
 		able = _number(&"slowest")
 	var wanted := float(leader.get(&"speed")) + (gap - Rules.num("later.follower_gap")) * _number(&"close_up")
 	_steer(asked, _carrot - _kite.position, minf(maxf(wanted, _number(&"slowest")), able))
+
+
+## Whoever follows somebody who is still catching up would lose him again as soon as he had his place.
+func _is_in_a_hurry(leader: Node3D) -> bool:
+	var pilot: Variant = leader.get(&"pilot") if leader != null else null
+	return pilot is Follower and pilot.state != LOST and pilot._hurries()
 
 
 func _hurries() -> bool:
@@ -147,6 +198,9 @@ func _find_the_way(leader: Node3D) -> void:
 			nearest = i
 			along = done
 	var aside := sqrt(least)
+	if nearest == places.size() - 1:
+		# He is behind all that is known of the way, as after a restart: the rest of it counts too.
+		along += aside
 	gap = along if aside < _number(&"beside_most") else maxf(along, at.distance_to(leader.position))
 	# On the other side of the line than the one before him, so that a long line stays on your path.
 	var before: Variant = leader.get(&"pilot")
@@ -198,21 +252,21 @@ func _leader() -> Node3D:
 		if kite == null:
 			return Game.world.player
 		var pilot: Variant = kite.get(&"pilot")
-		if pilot is Follower and (pilot.state == LOST or kite.get(&"fallen") == true):
+		if pilot is Follower and (pilot.state == LOST and not pilot.waits or kite.get(&"fallen") == true):
 			name = pilot.behind
 			continue
 		return kite if kite != _kite else Game.world.player
 	return Game.world.player
 
 
-## Behind the last of those who still follow.
-func _join_the_end() -> void:
+## Behind the last of those who still follow. `with_others`: those who waited behind him stay behind him.
+func _join_the_end(with_others := false) -> void:
 	var last := "player"
 	for i in 20:
 		var next := ""
 		for kite: Node3D in Game.world.kites():
 			var pilot: Variant = kite.get(&"pilot")
-			if kite != _kite and pilot is Follower and pilot.state != LOST and pilot._leader().name == last:
+			if kite != _kite and pilot is Follower and pilot.state != LOST and not pilot.waits_for_you() and pilot._leader().name == last:
 				next = kite.name
 		if next.is_empty():
 			break
@@ -220,7 +274,7 @@ func _join_the_end() -> void:
 	# Whoever flew behind him has closed up already, and must not follow him now.
 	for kite: Node3D in Game.world.kites():
 		var pilot: Variant = kite.get(&"pilot")
-		if kite != _kite and pilot is Follower and pilot.behind == str(_kite.name):
+		if kite != _kite and not with_others and pilot is Follower and pilot.behind == str(_kite.name):
 			pilot.behind = behind
 	behind = last
 

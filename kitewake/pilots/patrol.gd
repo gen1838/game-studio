@@ -6,10 +6,12 @@ extends RefCounted
 ## - Where he looks: `looks` "around" (the lamp goes round and round), "ahead" (it sweeps from side to side, and
 ##   behind him you are safe) or "back".
 ## - Without a lamp he looks back in a mirror, only `follow.mirror_look` seconds in every `follow.mirror_every`.
-##   One second before, the signal `mirror_glints`.
+##   `follow.mirror_warning` seconds before, the signal `mirror_glints`.
 ## - Cloud hides you, and rock.
 ## - Ring your bell within reach and the lamp turns to where it rang, for a while.
-## - The lamp never jumps: `follow.lamp_turn` degrees a second.
+## - The lamp never jumps: `follow.lamp_turn` degrees a second, or "lamp_turn" in his entry. With "lamp_wait": 4.5 it
+##   shines straight ahead for so many seconds first.
+## - The mirror sees less wide than a lamp: `follow.mirror_angle`.
 ## Numbers: rules/numbers.json, group `follow`, and pilots/habits.json, group `patrol`.
 
 signal state_changed(from: StringName, to: StringName, why: String)
@@ -34,6 +36,10 @@ var looking_now := true
 var lamp_way := Vector3.FORWARD
 var lamp_angle := Rules.num("follow.sight_angle")
 var lamp_reach := Rules.num("follow.sight_reach")
+## Degrees a second.
+var lamp_turn := Rules.num("follow.lamp_turn")
+## Seconds in which the lamp shines straight ahead before it begins to sweep.
+var lamp_wait := 0.0
 ## Points [x, y, z] in metres in the world, one after the other. After the last the first again, unless `loop` is
 ## false: then he flies straight on. May be changed at any time.
 var path: Array = []:
@@ -72,6 +78,8 @@ func setup(entry: Dictionary) -> void:
 		push_error("Patrol: nobody can look \"%s\"" % looks)
 		looks = "ahead"
 	lamp = bool(entry.get("lamp", lamp))
+	lamp_turn = float(entry.get("lamp_turn", lamp_turn))
+	lamp_wait = float(entry.get("lamp_wait", lamp_wait))
 	loop = bool(entry.get("loop", loop))
 	speed = float(entry.get("speed", speed))
 	kind_to_you = bool(entry.get("kind", kind_to_you))
@@ -149,8 +157,12 @@ func _begin(kite: Node3D, model: FlightModel) -> void:
 func _turn_lamp(delta: float) -> void:
 	var ahead := _flat(-_kite.basis.z)
 	var wide := _number(&"sweep") * 0.5
+	lamp_angle = Rules.num("follow.sight_angle" if lamp else "follow.mirror_angle")
 	if not lamp:
 		_use_mirror(ahead)
+		return
+	if _time < lamp_wait and _time >= _listens_until:
+		lamp_way = ahead
 		return
 	var wanted := _side * wide
 	if _time < _listens_until:
@@ -163,7 +175,7 @@ func _turn_lamp(delta: float) -> void:
 	# On the light side he does not sweep on while he is wondering who you are.
 	if _lit and not kind_to_you and _time >= _listens_until:
 		off = 0.0
-	_turned = wrapf(_turned + clampf(off, -1.0, 1.0) * minf(absf(off), Rules.num("follow.lamp_turn") * delta), -180.0, 180.0)
+	_turned = wrapf(_turned + clampf(off, -1.0, 1.0) * minf(absf(off), lamp_turn * delta), -180.0, 180.0)
 	if absf(off) < 1.0 and not _lit:
 		_side = -_side
 	lamp_way = ahead.rotated(Vector3.DOWN, deg_to_rad(_turned))
@@ -180,7 +192,8 @@ func _use_mirror(ahead: Vector3) -> void:
 	var before := fmod(maxf(_time - 1.0 / 60.0, 0.0), every)
 	var now := fmod(_time, every)
 	var begins := every - Rules.num("follow.mirror_look")
-	if before < begins - 1.0 and now >= begins - 1.0:
+	var warns := begins - Rules.num("follow.mirror_warning")
+	if before < warns and now >= warns:
 		mirror_glints.emit()
 	looking_now = now >= begins
 	lamp_way = ahead if looks == "ahead" else -ahead

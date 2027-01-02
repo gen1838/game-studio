@@ -52,7 +52,7 @@ func _fly(t: Check, who: String, number: int, most: float, stop_at := 1000, from
 					old["by"] = id
 				if facts.pilots[id].sees >= 1.0 and Engine.get_physics_frames() % 30 == 0:
 					old["caught"] += 1
-	var how := await Pilots.fly(t, "unfinished/nobody_saw", func(_map: LaneMap, _step: int) -> Object: return Shadow.new(who, number), most, stop_at, watch, from)
+	var how := await Pilots.fly(t, "nobody_saw", func(_map: LaneMap, _step: int) -> Object: return Shadow.new(who, number), most, stop_at, watch, from)
 	print("NOTE %s, how nearly seen in each step: %s" % [who, seen])
 	how["caught"] = caught["times"]
 	return how

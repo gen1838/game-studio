@@ -1,0 +1,41 @@
+## tr 3 2,5,11 rocks expert;open expert trace 10:36:41
+TABLE rocks expert: won 2/3, median 108 s [76,140], falls 1, line 140 in 3, broken 0
+TABLE open expert: won 3/3, median 46 s [36,46,109], falls 1, line 140 in 3, broken 0
+exit 0 10:38:31
+## base 3 20 rocks expert;open expert trace 10:39:18
+TABLE rocks expert: won 19/20, median 118 s [76,76,77,77,77,77,78,95,106,118,123,134,135,140,140,151,185,216,227], falls 2, line 140 in 20, broken 0
+TABLE open expert: won 20/20, median 71.5 s [32,36,36,37,45,46,48,53,53,66,77,85,98,100,101,108,109,111,113,185], falls 5, line 140 in 20, broken 0
+exit 0 10:47:12
+## one 3 5 rocks clumsy;rocks beginner;rocks expert;waits clumsy;waits beginner;waits expert;open clumsy;open beginner;open expert trace 10:47:33
+TABLE rocks clumsy: won 5/5, median 103 s [81,83,103,130,173], falls 0, line 140 in 5, broken 0
+TABLE rocks beginner: won 5/5, median 125 s [73,105,125,127,132], falls 0, line 140 in 5, broken 0
+TABLE rocks expert: won 5/5, median 77 s [76,76,77,138,172], falls 0, line 140 in 5, broken 0
+TABLE waits clumsy: won 2/5, median 111 s [98,124], falls 0, line 140 in 5, broken 0
+TABLE waits beginner: won 3/5, median 162 s [133,162,237], falls 1, line 140 in 5, broken 0
+TABLE waits expert: won 2/5, median 97.5 s [70,125], falls 0, line 140 in 5, broken 0
+TABLE open clumsy: won 3/5, median 133 s [89,133,196], falls 5, line 140 in 5, broken 0
+TABLE open beginner: won 4/5, median 97 s [63,93,101,130], falls 5, line 140 in 5, broken 0
+TABLE open expert: won 5/5, median 66 s [46,53,66,109,239], falls 2, line 140 in 5, broken 0
+exit 0 10:55:20
+## two 3 5 waits clumsy;waits beginner;waits expert;rocks clumsy;rocks beginner;rocks expert;open clumsy;open beginner;open expert trace 10:55:50
+TABLE waits clumsy: won 3/5, median 148 s [98,148,184], falls 0, line 140 in 5, broken 0
+TABLE waits beginner: won 1/5, median 162 s [162], falls 2, line 140 in 5, broken 0
+TABLE waits expert: won 2/5, median 110 s [70,150], falls 0, line 140 in 5, broken 0
+TABLE rocks clumsy: won 2/5, median 104.5 s [80,129], falls 1, line 140 in 5, broken 0
+TABLE rocks beginner: won 4/5, median 130.5 s [73,129,132,223], falls 1, line 140 in 5, broken 0
+TABLE rocks expert: won 5/5, median 127 s [86,87,127,172,210], falls 1, line 140 in 5, broken 0
+TABLE open clumsy: won 3/5, median 133 s [89,133,196], falls 5, line 140 in 5, broken 0
+TABLE open beginner: won 4/5, median 97 s [63,93,101,130], falls 5, line 140 in 5, broken 0
+TABLE open expert: won 5/5, median 66 s [46,53,66,109,177], falls 1, line 140 in 5, broken 0
+exit 0 11:04:39
+## full 3 20 rocks clumsy;rocks beginner;rocks expert;waits clumsy;waits beginner;waits expert;open clumsy;open beginner;open expert trace 11:04:59
+TABLE rocks clumsy: won 18/20, median 124 s [75,81,83,103,103,111,114,116,118,130,130,155,158,167,170,173,180,195], falls 0, line 140 in 20, broken 0
+TABLE rocks beginner: won 20/20, median 105 s [73,79,81,85,85,86,92,103,104,105,105,124,125,127,132,149,152,152,157,195], falls 0, line 140 in 20, broken 0
+TABLE rocks expert: won 20/20, median 101 s [76,76,77,77,77,77,78,81,83,84,118,119,120,123,134,135,135,138,161,172], falls 0, line 140 in 20, broken 0
+TABLE waits clumsy: won 14/20, median 146 s [73,73,98,124,129,131,131,161,162,166,167,174,176,195], falls 0, line 140 in 20, broken 0
+TABLE waits beginner: won 11/20, median 143 s [70,71,71,77,133,143,162,179,189,208,237], falls 2, line 140 in 20, broken 0
+TABLE waits expert: won 3/20, median 122 s [70,122,125], falls 2, line 140 in 20, broken 0
+TABLE open clumsy: won 11/20, median 117 s [50,85,89,96,112,117,129,133,185,196,201], falls 19, line 140 in 20, broken 0
+TABLE open beginner: won 14/20, median 98.5 s [50,63,76,82,84,93,96,101,124,125,125,130,133,234], falls 18, line 140 in 20, broken 0
+TABLE open expert: won 20/20, median 71.5 s [32,36,36,37,45,46,48,53,53,66,77,85,94,98,100,108,109,111,113,239], falls 6, line 140 in 20, broken 0
+exit 0 11:34:24

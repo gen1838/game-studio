@@ -1,0 +1,45 @@
+MAIN MENU A AND THE SWITCH (D73). Apply with "git apply --binary menu-a.patch" on the joined version plus the new display.
+sheet.jpg: the painting, then the game: 16:9 "Fly on"; "Choose a flight"; 150 % text; wide 21:9; 4:3.
+
+FAULTS
+- The start is slower: first picture after 1.7 and 1.9 s, before 1.4 and 1.2 s (two runs each, in turns, this computer without a
+  graphics card, others working on it). Two large pictures are read then. Later pictures at the title are not slower.
+- The scene is not drawn live. Built live, its first picture took 15 to 25 s here. So a tool makes it from the game's own models and
+  the game shows two finished layers, 4096 points wide. If Tam, the kite, Doorstep or the light changes, the tool must run again. On a
+  4K screen the layers are stretched about 1.9 times.
+- Short of the painting: the island is a dull lump with tiny houses, no bay; clouds are round and pale, without the painting's warm
+  edges; Tam's hair and goggles are rough, his scarf is heavy; no ink outlines on the planks, hardly any shadow under the kite; the
+  kite's right tip is cut off at 16:9; letters end in teeth rather than dry hairs.
+- The look took five rounds of changes after the first whole picture, not the three allowed, and then one change of the word size.
+- The proof was not one script: four of five pictures failed in it (my picture script, not the game) and were taken again in a second one.
+- The cover before a flight and the harbour still have the old flat sky. They do not match this menu.
+- D54: no twelve sketches were made for this; the approved painting stood in for them.
+
+MEASURED, title at 1280x720, old and new in turns, two runs each
+  old: 320 draws, 12,855 triangles, middle 92 and 89 ms, longest 163 and 148 ms
+  new:  18 draws,    420 triangles, middle 73 and 67 ms, longest 121 and 116 ms
+  First pictures after leaving a flight: old 46 137 100 87 85 91 and 28 99 99 95 95 112; new 42 131 88 87 51 51 and 10 45 39 36 40 39 ms.
+  A script of mine measured this, not tools/measure.mjs. The chosen word was made smaller after it.
+TESTS: test_ui_, test_core_, test_every_file_loads: all 92 passed on the final state, 7 of them new (tests/test_ui_title.gd).
+  I changed one older test, test_the_sky_is_behind_every_screen: the title now has its own picture.
+NOT RUN: a real graphics card, tools/measure.mjs, a real gamepad (tests send its events), the other tests, an exported program.
+  16:10 and 32:9 were checked by the layout test only, not by a picture.
+
+WHAT B NEEDS
+1. A class that extends UiTitle (ui/title.gd). It makes the four things in their order, what they ask for, the first choice and the note
+   about a broken save. Change entry() for the look of a line, list_gap(), and where `list` stands. Example: ui/title_brush.gd.
+2. Put the class second in `menus` in ui/title_turn.gd. That is the one place. The test with a stand-in proves A, B, A.
+3. B brings its own picture as its own child. Without one it has the old painted sky behind it.
+4. In test_ui_cover.gd and test_ui_title.gd the first menu is A; they stay as they are.
+The turn moves on only after a flight was started; to the harbour and back shows the same menu.
+
+CHANGED ON THE WAY, for the owner to know
+- "Practise flying" left the main menu, which has only the four things. It is now the last line of the flight list.
+- The first line says "Fly" until something was flown, then "Fly on", as before.
+- At 150 % these words grow by 25 %, the chosen one by 18 %, because they start larger. They stay at least as large as body text at 150 %.
+
+MAKING THE PICTURES AGAIN
+  <Godot 4.8> --path kitewake res://tools/dawn/bake.tscn   (window and graphics driver; about 2 minutes without a card)
+  I started it from inside the running game, since the program here takes no scene by name. The command itself is not tried.
+  name.py <folder>: the lettering and both strokes, for ui/dawn/. tam_sits.py: seated Tam for tools/dawn/, in two steps, first with
+  python3, then with Blender's Python and "glb"; needs hairmesh.pkl, which hairmesh.py beside Tam's sources makes.

@@ -1,0 +1,22 @@
+The painted flight display (D63, D70), on the joined version: cdebe25 plus what is staged in scratchpad/ownerset.
+git apply --binary project/kitewake/ui/handover-display/display.patch
+mirror.gd was changed on both sides and is joined by hand; lamps.gd and lamps.png are untouched.
+
+CHECKED on the joined version
+83 of 83 tests: test_ui_, test_look, test_flights_data, test_every_file_loads. The full suite is NOT_RUN.
+Pictures at 1920x1080 with the flights' own pilots: flight 1, flight 3 ("Slip!"), flight 16 ("Whistle!"), flight 27 with the lamps
+(4 there, 8 lost). Flights 3 and 16 also at 1024x768 with text at 150 %. There is no flight 18 in the joined version.
+Checked before the joining only: night, dusk, 16:10, wide, text at 150 % at 1920x1080. The night picture on the sheet is from there.
+
+CHANGED while joining, slip_sign.gd, only for an attack from straight behind: the S of "Slip!" hung over the edge of the red, and
+the corner of the paint's foot showed. The red is broader and taller, the sign stands a little further right.
+New check in test_ui_flight.gd: the paint hangs from a point on the screen; outside it Godot draws nothing.
+
+STILL SEEN: the W of "Whistle!" touches the ragged left edge of the red, from straight behind.
+
+TIME, before the joining, software drawing on a busy computer (load 9 to 11), so only a rough guide
+The display's script work per picture: speech and goal 0.62 ms on average, worst 5.7; the first 60 pictures of an attack 0.77 ms, worst 6.7.
+No figure of the old display to set against it.
+ui.gd at the end of a flight, once: 16 ends, middle 9.7 ms, least 3.3, most 40.8. The same probe gave nothing for the old display.
+In measure.mjs, two ends each: old 20.1 and 11.1 ms, new 3.2 and 23.4. Too scattered to call either faster.
+Frame times on a real graphics card: NOT_RUN.

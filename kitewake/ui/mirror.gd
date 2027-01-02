@@ -28,6 +28,9 @@ var helpers: Dictionary[Node3D, String] = {}
 ## keeps everything else off them.
 var parts: Dictionary[String, Rect2] = {}
 
+## Who still follows you, on the rim. A ring asks; see lamps.gd.
+var lamps := UiLamps.new()
+
 var _view := SubViewport.new()
 var _camera := Camera3D.new()
 ## Attackers whose whistle is meant for the player.
@@ -59,6 +62,8 @@ func _ready() -> void:
 	_slip.tall = 32.0
 	_slip.visible = false
 	add_child(_slip)
+	lamps.size = size
+	add_child(lamps)
 	Events.attack_warned.connect(_warn)
 	Events.attack_ended.connect(_forget)
 	# Whoever has fallen is in no danger any more, and hears what is said about it.
@@ -114,6 +119,7 @@ func clear() -> void:
 	others.clear()
 	helpers.clear()
 	bells.clear()
+	lamps.clear()
 	_stays_until = -1.0
 
 
@@ -122,10 +128,10 @@ func in_danger() -> bool:
 	return not _warnings.is_empty()
 
 
-## True while the glass itself shows. A bell, a friend's attacker or a helper behind you brings it out even when the
+## True while the glass itself shows. A bell, a friend's attacker, a helper behind you or the lamps bring it out even when the
 ## setting is off: they have no other place.
 func is_out() -> bool:
-	return not bells.is_empty() or others.keys().any(_is_behind) or helpers.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
+	return not bells.is_empty() or lamps.are_on() or others.keys().any(_is_behind) or helpers.keys().any(_is_behind) or Options.word("mirror") != "off" and Game.seconds() < _stays_until
 
 
 func _is_somebody_behind() -> bool:
@@ -145,6 +151,7 @@ func _process(_delta: float) -> void:
 		return
 	if _is_somebody_behind():
 		_stays_until = Game.seconds() + STAY
+	lamps.look_at_flight()
 	if not is_out():
 		# The next time it starts with a fresh picture.
 		_frame = 0
@@ -187,7 +194,7 @@ func _draw() -> void:
 	var hang := 0.0
 	if is_out():
 		hang = WIDE - 6.0
-		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(12.0 if in_danger() else 0.0)
+		parts["mirror"] = Rect2(0.0, 0.0, WIDE, WIDE).grow(maxf(12.0 if in_danger() else 0.0, 8.0 if lamps.are_on() else 0.0))
 		var glass := WIDE * 0.5 - RIM
 		if in_danger():
 			# The rim grows teeth: a change of shape, not only of colour.

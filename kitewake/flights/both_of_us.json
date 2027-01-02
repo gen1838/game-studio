@@ -1,0 +1,57 @@
+{
+  "order": 12,
+  "title": "Both of Us",
+  "about": "Take {fergus} home. He is heavier than he looks.",
+  "story": "a2_f12",
+  "next": "nobody_saw",
+  "sea_level": 40,
+  "time_of_day": 20.5,
+  "crossbow": false,
+  "load": {"id": "fergus", "weight": "heavy", "hang": [2.0, -1.1, -0.6]},
+  "islands": ["sunday", "warm_rock_a", "warm_rock_b"],
+  "new_islands": {
+    "warm_rock_a": {"centre": [-60, 75, 3420], "radius": 36, "depth": 50, "colour": "dark", "note": "Fergus's warm rock, to the left of the start. Same shape as the sun rocks. Only here, not in map.json: at 75 m it fits none of the cloud's rises."},
+    "warm_rock_b": {"centre": [170, 75, 2960], "radius": 36, "depth": 50, "colour": "dark", "note": "The second one."}
+  },
+  "start": {"position": [60, 105, 3700], "yaw": 0, "pitch": 0, "speed": 27},
+
+  "air": [
+    {"id": "first_air", "kind": "warm", "at": [-60, 3420], "lift": 4, "top": 210, "seeds": 100, "shows": "few seeds over a dark rock that keeps the day's warmth"},
+    {"id": "second_air", "kind": "warm", "at": [170, 2960], "lift": 4, "top": 290, "seeds": 100, "shows": "the same"},
+    {"id": "bay_air", "kind": "warm", "at": [115, 2050], "radius": 20, "lift": 2.5, "top": 205, "seeds": 120, "shows": "seeds in the bay to the right of the deck, off Sunday's dark cliff that keeps the day's warmth: the open side, seen before the deck ends. Ends short of the deck."},
+    {"id": "cleft_air", "kind": "warm", "at": [71, 1998], "radius": 18, "top": 235, "seeds": 24, "shows": "a few seeds in the cleft straight ahead: whoever holds the stick still in there is carried up over its edge", "note": "Narrow on purpose, it ends 58 m short of the deck and does not reach the rock face beside the cleft."},
+    {"id": "harbour_cloud", "kind": "cloud", "at": [74, 138, 2176], "size": [420, 110, 400], "hole": {"at": [84, 160, 2090], "size": [170, 80, 152]},
+      "note": "Lies against Sunday's cliff and hides the harbour, not the school above it. The room over the deck is too short to brake in: whoever waits until he sees the deck comes in too fast."}
+  ],
+  "bells": [{"id": "cliff", "who": "tam", "place": [74, 158, 2018], "after": "school", "note": "Sunday's cliff gives Tam's own ring back."}],
+  "places": {"before_sunday": [74, 218, 2520], "school": [100, 220, 2000]},
+
+  "steps": [
+    {"id": "first", "piece": "climb", "to": 110, "place": "first_air", "seeds": 100, "goal": "a2_f12_goal", "hint": "a2_f12_hint", "button": "steer"},
+    {"id": "second", "piece": "climb", "to": 195, "place": "second_air", "seeds": 100, "checkpoint": {"position": [-60, 160, 3400], "yaw": 20, "speed": 26}},
+    {"id": "school", "piece": "goto", "place": "before_sunday", "within": 80, "checkpoint": {"position": [170, 240, 2900], "yaw": 346, "speed": 26}},
+    {"id": "home", "piece": "land", "on": "sunday.harbour", "hint": "a2_f12_hint_2", "button": "bell", "checkpoint": {"position": [74, 220, 2540], "yaw": 0, "speed": 27}},
+    {"id": "quiet", "piece": "until", "when": {"since": 3.5}, "music": "", "still": true, "note": "Only Sunday's clock. Nobody speaks until it is over."}
+  ],
+  "harbour": "sunday",
+  "linger": 2,
+
+  "lines": [
+    {"say": "a2_f12_210", "when": {"back": 3, "falls": 1}},
+    {"say": "a2_f12_220", "when": {"back": 3, "after": "a2_f12_210"}, "repeat": 10},
+    {"say": "a2_f12_100", "when": {"at": 5}},
+    {"say": "a2_f12_110", "when": {"after": "a2_f12_100"}},
+    {"say": "a2_f12_120", "when": {"after": "a2_f12_110"}},
+    {"say": "a2_f12_130", "when": [{"in": "first_air", "after": "a2_f12_120"}, {"in": "second_air", "after": "a2_f12_120"}]},
+    {"say": "a2_f12_140", "when": [{"in": "first_air", "slower": 18, "not_done": "home"}, {"in": "second_air", "slower": 18, "not_done": "home"}], "repeat": 40, "most": 2},
+    {"say": "a2_f12_150", "when": {"crept": 6, "not_done": "home"}, "repeat": 40, "most": 2},
+    {"say": "a2_f12_160", "group": "astray", "when": {"astray": 15}, "repeat": 30, "most": 2},
+    {"say": "a2_f12_170", "when": {"step": "school", "near": "school", "within": 760}},
+    {"say": "a2_f12_180", "when": {"after": "a2_f12_170"}},
+    {"say": "a2_f12_190", "when": {"after": "a2_f12_180"}},
+    {"say": "a2_f12_200", "when": {"step": "home"}},
+    {"say": "a2_f12_240", "when": {"after": "a2_f12_200", "not_done": "home"}, "button": "bell"},
+    {"say": "a2_f12_250", "when": {"after": "a2_f12_240", "heard_after": 0, "not_done": "home"}},
+    {"say": "a2_f12_230", "when": {"done": "quiet"}}
+  ]
+}

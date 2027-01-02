@@ -115,6 +115,9 @@ void fragment() {
 		colour = mix(colour, LAMP_INK, dark);
 		strong = max(strong, max(held * 0.95, dark * 0.6));
 	}
+	if (part < 1.5 && lamp_strong < 0.99) { // a mirror's beam does not reach into cloud: no sheets there
+		strong *= 1.0 - smoothstep(0.0, 0.5, soft_inside);
+	}
 	ALBEDO = an_screen(colour, AN_WHITE);
 	ALPHA = clamp(strong * (part > 1.5 ? 1.0 : lamp_on * lamp_strong), 0.0, 1.0);
 }

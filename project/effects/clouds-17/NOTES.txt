@@ -1,0 +1,32 @@
+Flight 17, clouds. Effects, 2 January 2027. On main plus project/levels/land-15to18/land.patch:
+  git apply --3way project/effects/clouds-17/land.patch
+
+CAUSE: the flat beige inside was mostly a fault of the test pictures (flights_pilots.gd:78 turns the sky off, and with it
+the white); what a player really had was banks only 80 m thick filled with heaps squeezed narrow and stretched tall, whose
+surfaces begin to dissolve within 85 m, so that at the rim he saw their cut shells, and the sheets of Vesna's mirror beam.
+S/l1518/sheet-17.jpg was affected. "Before" in sheet.jpg was taken again with the sky running (left before, right after).
+
+WHAT WAS RIGHT ALREADY with the sky running: thick inside, kite in sight. Only duller (mauve grey).
+WHAT IS BETTER: no wax from outside; no shells or beam sheets at the rim or inside; warm white inside at dusk; the white
+closes round you by where the KITE is, not the camera: open sky in the picture means you can be seen.
+
+HOW: cloud_body.gdshader, one soft egg per bank, the same egg as the rule. Six heaps in natural proportions show only from
+outside. Only banks 4 times longer than wide (cloud.gd SLIM) get this: today flight 17 alone.
+Rules, cloud places and sizes are untouched. The mirror's beam (not a patrol's lamp) no longer draws inside cloud.
+
+CHECKS
+  PASS soup (5 runs), data, sky_world, look_painted on the final state: 31 of 31.
+  PASS sky_high_cloud, sky_doors, effects_end, effects_scene, patrol, with the above: 55 of 55, before one last number: the
+       heaps were made smaller (2.3 to 1.95), because they stuck out past the border and covered Vesna. Not run again after it.
+  Draws in the pictures of 17: 50 to 54, before 62 to 69. Limit 200.
+  The other flight is out_of_the_sun (6), not 9; its clouds use the same shapes. Taken before that last number, which it
+       does not use.
+  NOT MEASURED: layers over each other and time on a weak card. By design inside: one body, and 30 scraps instead of 70,
+       about one layer on average by estimate; three are not proven as the most at every point.
+
+TESTS CHANGED, both asked for by the lead: test_clouds always flies 5 runs. test_named_ways_are_free also reads plain
+points [x, y, z] and checks 6 m round them: all three of Vesna's points are free.
+
+OPEN: the leaves and streaks of the sinking air shine through the white, and the notice ring stays. Before the picture
+  tool is used again, test_flights_pictures.gd needs Game.world.sky.set_process(true) every tick; not in this patch.
+  Seen in still pictures only, nobody has played it.

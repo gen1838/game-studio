@@ -1,0 +1,28 @@
+FLIGHT 23, land-2.patch: replaces land.patch, Jory's camp included. git apply --binary on main (made on 28cdc1e; applies cleanly on d6d7325, not tested there).
+
+CAUSE. The blue sky at the ledge was mostly a fault of the PICTURES. tests/flights_pilots.gd:78 switches the sky's _process off to save
+time, and with it the white inside a cloud. Pictures taken through Pilots.fly show clear weather in any cloud. Picture tests must call
+Game.world.sky.set_process(true) every tick. With that, the old flight was already white at 150, 70 and 30 m (right column of the sheet).
+Really wrong were: the search began OUTSIDE the cloud, in the sun; at 70 m nothing of the ledge showed, at 30 m only a grey shape, no sail.
+
+CHANGED, only data in flights/the_crack.json:
+  "white" is wider (1300 x 660 x 640 m at -100, 180, -530). Its near edge is at z = -210, so still clear of the Crack's bay.
+  "white_ledge" is new: the same white behind the ledge, towards the island.
+  Both have the same "hole", 176 x 160 x 176 m round the ledge: clear air inside, white walls. Flight "ring_for_ladle" has one too.
+  "edge" and the checkpoint of the search lie deeper (z -370 and -300), so the search starts in the white.
+  Camp: the files from scratchpad/jory, jory_ledge baked again. No limit in a test was changed, no other flight touched.
+
+PROOF: test_flights_data (3) and test_flights_the_crack (8): all 11 passed. Scripted players, not people. Full set NOT run.
+  Whole way, three each, all ended, no falls: expert 73, 97, 89 s | beginner 86, 109, 100 s | clumsy 80, 143, 96 s.
+  Search alone 15 of 15, 26-85 s. Always fast / always ringing: not found in 100 s.
+SHEET, left new, right before (both with the camp): outside, start of the search, 150 m, 70 m, 30 m.
+
+OPEN
+  1. At 70 m the sail is in clear view of the camera, but on a straight approach the player's own kite and the bell's sign cover most of
+     it. What shows first is the ledge. Uncovered at 30 m.
+  2. The clumsy pilot scraped the ledge in 3 of 8 flights (one knock each, no fall), circling close by. Scripted pilots do not see,
+     so this says nothing about whether people see the rock in time. The pictures: whole ledge clear at 70 m, about 3 s at speed 23.
+     Other rock in the white shows as before, as a dark shape from about 60 m (not pictured).
+  3. The white is light grey-blue rather than pure white. That is the game's look inside all clouds; not touched.
+  4. The wider cloud is seen from the harbour as a larger bank (top left picture). Not looked at from the start of the flight.
+  5. Still open from NOTES.txt: 3 (the beginner's two knocks in the rock), 4 and 5.

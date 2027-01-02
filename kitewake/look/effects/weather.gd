@@ -46,6 +46,8 @@ func near(airs: Array, eye: Vector3, cloud: float) -> void:
 	for air: Dictionary in airs:
 		if air["kind"] != "cloud" or air.get("off", false):
 			continue
+		if SkyCloud.slim(air):
+			continue # it has a soft body of its own
 		var half := LaneMap.point(air["size"]) * 0.5
 		var at := LaneMap.point(air["at"])
 		var way := (eye - at) / half

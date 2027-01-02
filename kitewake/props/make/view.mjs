@@ -6,7 +6,7 @@ import * as lib from '../../tools/lib.mjs';
 const args = process.argv.slice(2);
 const size = lib.option(args, '--size') ?? '1920x1080';
 const more = lib.option(args, '--with');
-const ws = { base: join(lib.tools, 'own', 'props-view'), own: ['core', 'look', 'look/effects', 'sky', 'flights', 'rules', 'flight', 'pilots', 'props', 'project.godot'] };
+const ws = { base: join(lib.tools, 'own', 'props-view'), own: null };
 mkdirSync(ws.base, { recursive: true });
 await lib.needEngine();
 const files = lib.gather(ws);
