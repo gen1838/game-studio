@@ -1,0 +1,20 @@
+Against main d6d7325. Copy from /tmp/claude-0/s/599889995537/scratchpad/sunfix
+deleted kitewake/flights/unfinished/both_of_us.json
+deleted kitewake/flights/unfinished/lamp_at_sunday.json
+deleted kitewake/flights/unfinished/nobody_saw.json
+changed kitewake/look/effects/effects.gd
+changed kitewake/look/effects/small_light.gdshader
+changed kitewake/sky/baked/soft_sunday.res
+changed kitewake/sky/baked/sunday.res
+changed kitewake/sky/islands/sunday.json
+changed kitewake/tests/test_flights_data.gd
+changed kitewake/tests/test_flights_fergus.gd
+changed kitewake/tests/test_flights_lamp.gd
+changed kitewake/tests/test_flights_nobody_saw.gd
+changed kitewake/tests/test_flights_pictures.gd
+changed kitewake/tests/test_sky_world.gd
+new     kitewake/flights/both_of_us.json
+new     kitewake/flights/lamp_at_sunday.json
+new     kitewake/flights/nobody_saw.json
+new     kitewake/look/effects/lane_light.gd
+new     kitewake/tests/test_flights_sunday_round.gd
